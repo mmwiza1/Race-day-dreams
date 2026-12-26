@@ -1,0 +1,48 @@
+== length-20 seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:20 min
+stap:Review suggested workout
+wait:4
+pages:length-20:3
+== length-30 seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:30 min
+stap:Review suggested workout
+wait:4
+pages:length-30:3
+== length-45 seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:45 min
+stap:Review suggested workout
+wait:4
+pages:length-45:3
+== length-60 seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:60 min
+stap:Review suggested workout
+wait:4
+pages:length-60:3
+== length-75 seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:75 min
+stap:Review suggested workout
+wait:4
+pages:length-75:3
+== length-90 seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:90 min
+stap:Review suggested workout
+wait:4
+pages:length-90:3

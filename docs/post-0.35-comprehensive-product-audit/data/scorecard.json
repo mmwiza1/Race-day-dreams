@@ -1,0 +1,182 @@
+[
+ {
+  "area": "Running",
+  "weight": 8,
+  "score": 78,
+  "score_026": 70,
+  "confidence": "High",
+  "evidence": "Walked plan and season; simulations; release tests",
+  "held_back_by": "Long preparations plateau; last weeks of a long season (COACH-02, COACH-03)"
+ },
+ {
+  "area": "Strength",
+  "weight": 8,
+  "score": 74,
+  "score_026": 69,
+  "confidence": "High",
+  "evidence": "Programme made in the app; 36 generated programmes measured",
+  "held_back_by": "Two builders; workouts far shorter than asked (FUNC-02, COACH-05)"
+ },
+ {
+  "area": "Conditioning",
+  "weight": 4,
+  "score": 78,
+  "score_026": null,
+  "confidence": "Medium",
+  "evidence": "Real-storage journeys and tests; earlier pictures",
+  "held_back_by": "Not repeated by hand here"
+ },
+ {
+  "area": "Bouldering",
+  "weight": 3,
+  "score": 74,
+  "score_026": 70,
+  "confidence": "Medium",
+  "evidence": "Contract tests; earlier pictures",
+  "held_back_by": "Tracks well, coaches little"
+ },
+ {
+  "area": "HYROX",
+  "weight": 5,
+  "score": 78,
+  "score_026": null,
+  "confidence": "Medium",
+  "evidence": "Five real-storage journeys; 43 tests; sources checked",
+  "held_back_by": "Not a first goal; short runs in workouts (FUNC-01, COACH-04)"
+ },
+ {
+  "area": "Health intelligence",
+  "weight": 4,
+  "score": 68,
+  "score_026": null,
+  "confidence": "Low",
+  "evidence": "Stand-in data only",
+  "held_back_by": "Never proven on a phone (REL-01)"
+ },
+ {
+  "area": "Hybrid coaching",
+  "weight": 7,
+  "score": 74,
+  "score_026": 62,
+  "confidence": "High",
+  "evidence": "Whole-season simulation",
+  "held_back_by": "No word about rest days (COACH-01)"
+ },
+ {
+  "area": "Analytics",
+  "weight": 5,
+  "score": 84,
+  "score_026": 84,
+  "confidence": "High",
+  "evidence": "145 tests; pages with 26 weeks of data",
+  "held_back_by": "Pre-plan runs counted (DATA-01)"
+ },
+ {
+  "area": "User experience",
+  "weight": 7,
+  "score": 76,
+  "score_026": 70,
+  "confidence": "Medium",
+  "evidence": "65 surfaces scored",
+  "held_back_by": "Programme pages; names (UX-03)"
+ },
+ {
+  "area": "Navigation",
+  "weight": 5,
+  "score": 66,
+  "score_026": null,
+  "confidence": "High",
+  "evidence": "Walked",
+  "held_back_by": "Wrong pages from Calendar, Plan and Strength (NAV-01, NAV-04, NAV-05)"
+ },
+ {
+  "area": "Accessibility",
+  "weight": 5,
+  "score": 74,
+  "score_026": 66,
+  "confidence": "Medium",
+  "evidence": "Contrast, touch sizes, names, large text",
+  "held_back_by": "Form errors; no screen reader used (ACC-02)"
+ },
+ {
+  "area": "Visual consistency",
+  "weight": 3,
+  "score": 80,
+  "score_026": 78,
+  "confidence": "High",
+  "evidence": "All captured pages viewed",
+  "held_back_by": "Older goal set-up; strength headers (ARCH-01, UI-05)"
+ },
+ {
+  "area": "Data integrity",
+  "weight": 8,
+  "score": 90,
+  "score_026": 84,
+  "confidence": "High",
+  "evidence": "Four histories through real storage and back; signed update",
+  "held_back_by": "Nothing serious found"
+ },
+ {
+  "area": "Architecture",
+  "weight": 4,
+  "score": 74,
+  "score_026": 70,
+  "confidence": "High",
+  "evidence": "Whole tree measured",
+  "held_back_by": "Duplicate builders and storage rules (ARCH-02, ARCH-03)"
+ },
+ {
+  "area": "Performance",
+  "weight": 3,
+  "score": 82,
+  "score_026": 80,
+  "confidence": "Low",
+  "evidence": "Storage timed with five years of data on a computer",
+  "held_back_by": "No phone timings"
+ },
+ {
+  "area": "Security",
+  "weight": 4,
+  "score": 86,
+  "score_026": 80,
+  "confidence": "Medium",
+  "evidence": "Permissions, network, signing and libraries checked",
+  "held_back_by": "One low-rated library notice (SEC-01)"
+ },
+ {
+  "area": "Privacy",
+  "weight": 4,
+  "score": 90,
+  "score_026": 80,
+  "confidence": "High",
+  "evidence": "No account, analytics or ads; data stays on the device",
+  "held_back_by": "Nothing serious found"
+ },
+ {
+  "area": "Android maturity",
+  "weight": 5,
+  "score": 74,
+  "score_026": 78,
+  "confidence": "Medium",
+  "evidence": "Published app walked; release tests",
+  "held_back_by": "Routes that differ from iPhone; phone checks open"
+ },
+ {
+  "area": "iOS maturity",
+  "weight": 3,
+  "score": 62,
+  "score_026": 64,
+  "confidence": "Low",
+  "evidence": "36 simulator tests; source",
+  "held_back_by": "Unsigned; never on a phone"
+ },
+ {
+  "area": "Release engineering",
+  "weight": 5,
+  "score": 86,
+  "score_026": 78,
+  "confidence": "High",
+  "evidence": "Published, verified and promoted files",
+  "held_back_by": "Three unstable tests (REL-03)"
+ }
+]

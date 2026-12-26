@@ -1,0 +1,108 @@
+== gym-now seed=hybrid audit
+tab:Strength
+pages:strength:6
+top
+stap:Gym now
+pages:gymnow:4
+== gym-design seed=hybrid audit
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+pages:design:5
+stap:Review suggested workout
+wait:4
+pages:design-review:5
+stap:Find alternative
+wait:1
+pages:replace:2
+== gym-open seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Start open workout
+wait:2
+pages:open-live:2
+stapx:Add exercise
+wait:1
+pages:add-exercise:2
+== gym-build seed=hybrid audit
+tab:Strength
+tap:Gym now
+stap:Build a workout
+pages:build:4
+stap:Add exercise
+pages:choose-exercise:2
+stap:Back Squat
+wait:1
+pages:build-one:4
+== gym-log seed=hybrid audit
+tab:Strength
+tap:Log workout
+pages:log:5
+stap:Save
+shot:log-invalid
+== gym-history seed=hybrid audit
+tab:Strength
+stap:Recent workouts
+stapn:2:See all
+wait:1
+pages:gym-history:2
+stap:Back Squat
+pages:gym-detail:5
+== gym-goals seed=hybrid audit
+tab:Strength
+stap:All goals
+wait:1
+pages:goals:3
+stap:Open Back Squat
+wait:1
+pages:goal:6
+== gym-goalform seed=hybrid audit
+tab:Strength
+stap:All goals
+wait:1
+stap:Add a goal
+pages:goalform-kind:2
+== gym-pbs seed=hybrid audit
+tab:Strength
+stap:PBs
+pages:pbs:4
+stap:Historical
+pages:pbs-old:3
+== gym-progress seed=hybrid audit
+tab:Progress
+top
+tapx:Strength
+wait:1
+pages:strength-progress:6
+== gym-recovery seed=hybrid audit
+tab:Strength
+stap:Recovery & training
+wait:1
+pages:gym-recovery:5
+== gym-library seed=hybrid audit
+tab:Strength
+stap:Exercises
+pages:library:3
+stap:Back Squat
+pages:ex-overview:5
+stap:How to
+pages:ex-howto:5
+top
+stap:History
+wait:1
+pages:ex-history:3
+top
+stapx:Progress
+pages:ex-progress:5
+== gym-custom seed=hybrid
+tab:Strength
+stap:Exercises
+stap:custom
+pages:custom:4
+== gym-routines seed=hybrid
+tab:Progress
+top
+stap:Training trends
+pages:trends:6
+stap:Warm-ups
+pages:routines:3

@@ -1,0 +1,31 @@
+== deep-draft seed=hybrid audit
+tab:Strength
+stap:Create programme
+a stap:Build or review programmes
+stap:Templates & generated
+stap:Generate from my preferences
+wait:1
+pages:gen-form:5
+stap:Generate saved preview
+wait:10
+stap:Progression
+pages:prog-exercise:4
+== deep-revise seed=active
+tab:Strength
+stap:Create programme
+pages:prog-current:4
+stap:Review future programme changes
+pages:prog-changes:3
+== deep-own seed=hybrid audit
+tab:Strength
+stap:Create programme
+a stap:Build or review programmes
+stap:Build a programme from scratch
+stap:Add training block
+wait:1
+stap:Add workout
+wait:1
+stap:Add exercise
+pages:own-pick:2
+stap:Preview programme
+shot:own-preview

@@ -1,0 +1,225 @@
+type,id,name,platforms,android_evidence,iphone_evidence,shots,note
+feature,F01,Onboarding and starting choice,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F02,Today,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F03,Fatigue check-in,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F04,Weekly review and adjustments,Android and iPhone,Partially verified,Source inspected only,,From its screens
+feature,F05,Running plan,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F06,Calendar,Android and iPhone,Interactively verified,Verified using applicable prior evidence,,From its screens
+feature,F07,Race goals and seasons,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F08,HYROX race and division,Android and iPhone,Partially verified,Source inspected only,,From its screens
+feature,F09,HYROX programme,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F10,HYROX pacing and race day,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F11,HYROX results and simulations,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,,From its screens
+feature,F12,Run Now,Android and iPhone,Partially verified,Source inspected only,,From its screens
+feature,F13,GPS run recording and Live Coach,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,,From its screens
+feature,F14,Treadmill and past runs,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F15,Run detail and editing,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F16,Run comparison,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F17,Running imports,Android and iPhone,Source inspected only,Verified using applicable prior evidence,,From its screens
+feature,F18,Running progress,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F19,Gym Now,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F20,Live strength workout,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,,From its screens
+feature,F21,Workout builder and templates,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,,From its screens
+feature,F22,Structured conditioning,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F23,Mixed running and station workouts,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F24,Multi-metric logging,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F25,Past workout logging,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F26,Strength programme,Android and iPhone,Partially verified,Source inspected only,,From its screens
+feature,F27,Build my own programme,Android and iPhone,Interactively verified,Source inspected only,,From its screens
+feature,F28,Strength goals,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F29,Strength progress,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F30,Strength and conditioning personal bests,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F31,Recovery and muscle work,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F32,Exercise library and search,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F33,Exercise guides and muscle maps,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F34,"Preparation, mobility and cooldown",Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F35,Bouldering sessions,Android and iPhone,Partially verified,Source inspected only,,From its screens
+feature,F36,Climbing projects,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F37,Gym colour grades,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F38,Health data,Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F39,Weight and height,Android and iPhone,Interactively verified,Source inspected only,,From its screens
+feature,F40,Hybrid coordination,Android and iPhone,Interactively verified,Verified using applicable prior evidence,,From its screens
+feature,F41,Widgets,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,From its screens
+feature,F42,Reminders and notifications,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F43,"Settings, units and appearance",Android and iPhone,Partially verified,Verified using applicable prior evidence,,From its screens
+feature,F44,Backup and restore,Android and iPhone,Interactively verified,Verified using applicable prior evidence,,From its screens
+feature,F45,Storage and retention,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F46,Diagnostics,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F47,Application updates,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F48,Delete local data,Android and iPhone,Source inspected only,Source inspected only,,From its screens
+feature,F49,Training glossary,Android and iPhone,Source inspected only,Verified using applicable prior evidence,,From its screens
+feature,F50,Dream route map,Android and iPhone,Interactively verified,Verified using applicable prior evidence,,From its screens
+feature,F51,Writing to Health Connect and Apple Health,Android and iPhone,Source inspected only,Verified using applicable prior evidence,,From its screens
+screen,S001,Starting choice,Android and iPhone,Interactively verified,Source inspected only,onb-01 onb-02,First start
+screen,S002,Baseline: running you already do,Android and iPhone,Interactively verified,Source inspected only,onb-03 onb-04,No history
+screen,S003,Baseline: fill gaps,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S004,Baseline: optional assessment,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S005,Goal setup 1: goal,Android and iPhone,Interactively verified,Verified using applicable prior evidence,onb-05 onb-06 onb-07,"New, race chosen"
+screen,S006,Goal setup 2: approach,Android and iPhone,Interactively verified,Verified using applicable prior evidence,onb-09,New
+screen,S007,Goal setup 3: week,Android and iPhone,Interactively verified,Verified using applicable prior evidence,onb-10 onb-11 onb-12,"New, more options open"
+screen,S008,Goal setup 4: review and verdict,Android and iPhone,Interactively verified,Verified using applicable prior evidence,onb-13 onb-14 onb-15,Not feasible
+screen,S009,Date picker,Android and iPhone,Interactively verified,Verified using applicable prior evidence,onb-08,New
+screen,S010,Home (Today),Android and iPhone,Interactively verified,Verified using applicable prior evidence,empty-home-1 home-plan-1 home-plan-2 home-plan-3 home-restored-1 home-1 home-2 home-3 home-4 big-home-1 big-home-2 dark-home-1,"No plan, plan, restored history, large text"
+screen,S011,How am I doing (check-in),Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/03-check-in p:hybrid-coaching-0.30/04-check-in-suggestions,"Answers, suggestions"
+screen,S012,Weekly coaching review,Android and iPhone,Interactively verified,Source inspected only,weekly-1 weekly-2 weekly-3,"History, no plan"
+screen,S013,Preview plan change,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S014,Easier alternative after recovery,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S020,Plan (this week),Android and iPhone,Interactively verified,Verified using applicable prior evidence,plan-noplan-1 empty-plan-1 plan-1 plan-3 plan-gym-1 plan-week2 big-plan-1,"None, not feasible, active plan with gym"
+screen,S021,Whole running plan,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S022,Rebuild remaining programme,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S023,Planned workout,Android and iPhone,Interactively verified,Source inspected only,planned-1 planned-2 planned-3,Easy run
+screen,S024,Choose recorded run,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S030,Calendar: list,Android and iPhone,Interactively verified,Verified using applicable prior evidence,empty-calendar-1 cal-a cal-b,"Empty, history"
+screen,S031,Calendar: week,Android and iPhone,Interactively verified,Verified using applicable prior evidence,cal-month cal-month-2 big-cal-1,History and plan
+screen,S032,Calendar: month,Android and iPhone,Interactively verified,Source inspected only,cal-month cal-month-2 big-cal-1,History and plan
+screen,S033,Calendar: day details,Android and iPhone,Interactively verified,Source inspected only,cal-day nav01-result,Planned gym day
+screen,S040,Races (season),Android and iPhone,Interactively verified,Source inspected only,races-1 races-2 races-3,Four races with conflicts
+screen,S041,Add or edit a race,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,p:hyrox-0.35/10-race-goal p:hybrid-coaching-0.30/09-edit-race-priority,"New race, HYROX, priority"
+screen,S042,Rebuild for the season,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S043,Remove race,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S044,Race day (running),Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S045,HYROX set-up,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hyrox-0.35/11-category p:hyrox-0.35/12-assessment,New
+screen,S046,HYROX: Overview,Android and iPhone,Interactively verified,Source inspected only,hyrox-3 p:hyrox-0.35/01-overview p:hyrox-0.35/06-overview-large,"Little data, large text"
+screen,S047,HYROX: Stations,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hyrox-0.35/02-station p:hyrox-0.35/07-stations-large,"Assessed, unassessed"
+screen,S048,HYROX: Pacing,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hyrox-0.35/03-pacing,"Target, thin data"
+screen,S049,HYROX: Practice,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hyrox-0.35/04-practice,Part of the race
+screen,S050,HYROX: Race day,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hyrox-0.35/05-race-day-dark,Dark
+screen,S051,HYROX: Result,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,p:hyrox-0.35/08-result-form p:hyrox-0.35/09-result,"Form, saved"
+screen,S060,Run Now,Android and iPhone,Interactively verified,Source inspected only,runnow-1 runnow-2,Ready
+screen,S061,Run Now: step editor,Android,Source inspected only,Not applicable,,Not opened in this audit
+screen,S062,Record a run: ready,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,p:user-experience-0.29/14-location-off,Location off
+screen,S063,Location permission notice,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:user-experience-0.29/14-location-off,Location off
+screen,S064,Record a run: live,Android and iPhone,Source inspected only,Verified using applicable prior evidence,,Not opened in this audit
+screen,S065,Finish this run,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S066,Discard this run,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S067,Interrupted recording,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S068,Treadmill or manual run,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S069,How did it feel,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S070,Race run,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S080,Run detail,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:user-experience-0.29/20-gps-run-detail p:user-experience-0.29/21-gps-run-detail-200-dark,"GPS run, large and dark"
+screen,S081,Correct distance or time,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S082,Delete this run,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S083,Assign a shoe,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S084,Compare runs,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S085,Link run to plan,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S086,Workout and run history,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S090,Progress,Android and iPhone,Interactively verified,Verified using applicable prior evidence,empty-progress-1 prog-1 prog-2 prog-3 prog-4 prog-5 prog-6 big-prog-1,"Empty, 26 weeks"
+screen,S091,Personal bests (running),Android and iPhone,Interactively verified,Source inspected only,pbs-run,History
+screen,S092,Training trends,Android and iPhone,Interactively verified,Verified using applicable prior evidence,trends,History
+screen,S093,Recorded milestones,Android and iPhone,Interactively verified,Source inspected only,milestones,History
+screen,S094,Shoes,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S100,Weight,Android and iPhone,Interactively verified,Source inspected only,weight-1,Four readings
+screen,S101,Height and healthy-range settings,Android and iPhone,Interactively verified,Source inspected only,body-1,Off
+screen,S102,Health,Android and iPhone,Interactively verified,Source inspected only,health-1 p:health-intelligence-0.32/health-overview-light p:health-intelligence-0.32/health-overview-large p:health-intelligence-0.32/health-empty-light p:health-intelligence-0.32/health-resting-light,"Empty, no provider, populated, large, dark"
+screen,S103,Health measure detail,Android and iPhone,Interactively verified,Source inspected only,health-1 p:health-intelligence-0.32/health-overview-light p:health-intelligence-0.32/health-overview-large p:health-intelligence-0.32/health-empty-light p:health-intelligence-0.32/health-resting-light,"Empty, no provider, populated, large, dark"
+screen,S110,Strength,Android and iPhone,Interactively verified,Verified using applicable prior evidence,empty-strength-1 empty-strength-2 str-1 str-2 str-3 str-prog-1 str-prog-2 str-prog-3 big-str-1 dark-str-1,"Empty, history, active programme"
+screen,S111,Gym Now: design a workout,Android and iPhone,Interactively verified,Verified using applicable prior evidence,gymnow-1 gymnow-2 gymnow-3 big-gym-1 p:conditioning-0.34/30-choices p:conditioning-0.34/31-choices,Choices
+screen,S112,Gym Now: preview,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:conditioning-0.34/32-suggestion p:conditioning-0.34/34-suggestion-large-dark,"Conditioning, large, dark"
+screen,S113,Replace an exercise,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S114,Live strength workout,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,p:conditioning-0.34/10-ready p:conditioning-0.34/20-superset,"Blocks, sets"
+screen,S115,Live timed block,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:conditioning-0.34/11-circuit p:conditioning-0.34/22-emom p:conditioning-0.34/23-amrap p:conditioning-0.34/54-time-up p:conditioning-0.34/14-large-dark p:conditioning-0.34/12-ladder-round,"Circuit, EMOM, AMRAP, time up, large, dark"
+screen,S116,End block and round editing,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:conditioning-0.34/11-circuit p:conditioning-0.34/22-emom p:conditioning-0.34/23-amrap p:conditioning-0.34/54-time-up p:conditioning-0.34/14-large-dark p:conditioning-0.34/12-ladder-round,"Circuit, EMOM, AMRAP, time up, large, dark"
+screen,S117,"Runs and stations, one part at a time",Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hyrox-0.35/31-live-run p:hyrox-0.35/32-live-station p:hyrox-0.35/33-live-large-dark,"Run, station, large, dark"
+screen,S118,Add an exercise,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S119,Finish early,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S120,Discard unfinished workout,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S121,Workout summary,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:conditioning-0.34/15-summary p:conditioning-0.34/16-time p:hyrox-0.35/34-summary,Finished early
+screen,S122,Write failed: reload,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S123,Plate calculator,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S124,Build a workout,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,p:conditioning-0.34/01-structures p:conditioning-0.34/02-time p:conditioning-0.34/03-blocks p:conditioning-0.34/04-over p:conditioning-0.34/05-time-large-dark,"Empty, filled, over time, large"
+screen,S125,Build a workout: blocks,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:conditioning-0.34/01-structures p:conditioning-0.34/02-time p:conditioning-0.34/03-blocks p:conditioning-0.34/04-over p:conditioning-0.34/05-time-large-dark,"Empty, filled, over time, large"
+screen,S126,Build a workout: exercise target,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S127,Saved templates,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:conditioning-0.34/07-saved,One saved
+screen,S128,Choose exercise,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S130,Log a past workout,Android and iPhone,Interactively verified,Verified using applicable prior evidence,nav01-result,Prefilled
+screen,S131,Past workout: conditioning block,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S132,Past workout: guard dialogs,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S133,Strength workout detail,Android and iPhone,Source inspected only,Verified using applicable prior evidence,,Not opened in this audit
+screen,S134,Strength workout list,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S140,Strength programme,Android and iPhone,Interactively verified,Source inspected only,tmpl-1 act-3 sess-1 sess-2,"None, active"
+screen,S141,Programme wizard,Android and iPhone,Interactively verified,Source inspected only,wiz-1 wiz-2 wiz-3 wiz-4 gen-1 gen-2 gen-3 pref-1 pref-2 pref-3 pref-4,Older and current form
+screen,S142,Programme preview,Android and iPhone,Interactively verified,Source inspected only,gprev-1 gprev-2 gprev-3 gprev-why,New preview
+screen,S143,"Swap, progression and history of an exercise",Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S144,Build my own programme,Android and iPhone,Interactively verified,Source inspected only,bld-1,Start page only
+screen,S145,Activate programme,Android and iPhone,Interactively verified,Source inspected only,act-1,Confirm
+screen,S146,Planned strength session,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S147,Move or skip a session,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S148,Keep as extra workout,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S150,Strength progress,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S151,Strength personal bests,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S152,Earlier personal bests (typed in),Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S153,Strength goals,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:strength-goals-0.33/overview-empty p:strength-goals-0.33/overview-dark-large,"Empty, several, large, dark"
+screen,S154,Strength goal detail,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:strength-goals-0.33/02-experienced-1 p:strength-goals-0.33/large-goal-1,"Experienced, race season, large"
+screen,S155,Strength goal form,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:strength-goals-0.33/form-new p:strength-goals-0.33/form-large,"New, edit, large"
+screen,S156,Delete goal,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S157,Recovery and muscle work,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S160,Exercise library,Android and iPhone,Interactively verified,Verified using applicable prior evidence,lib-1,Starting points
+screen,S161,Custom exercise,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S162,Exercise: Overview,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:user-experience-0.29/10-mobility-guide-overview,Mobility guide
+screen,S163,Exercise: How to,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:user-experience-0.29/10-mobility-guide-overview,Mobility guide
+screen,S164,Exercise: Progress,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S165,Exclude an exercise,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S166,Routines,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S167,Routine,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S170,Bouldering home,Android and iPhone,Interactively verified,Source inspected only,climb-1,Empty
+screen,S171,Bouldering session,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S172,Add or edit problem,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/12-flash-by-default,New problem
+screen,S173,Bouldering review,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S174,Bouldering detail,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S175,Bouldering history,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S176,Climbing projects,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S177,Climbing project,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/14-project-history p:hybrid-coaching-0.30/10-new-project,"Sent, new"
+screen,S178,Project editor,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/14-project-history p:hybrid-coaching-0.30/10-new-project,"Sent, new"
+screen,S179,Plan a climbing day,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S180,Gym colour grades,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S190,Settings,Android and iPhone,Interactively verified,Verified using applicable prior evidence,settings-1 settings-2 settings-3,All sections
+screen,S191,Settings: training,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S192,Settings: health connection,Android and iPhone,Source inspected only,Verified using applicable prior evidence,,Not opened in this audit
+screen,S193,Settings: reminders,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S194,Settings: appearance and updates,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S195,Settings: training words,Android and iPhone,Source inspected only,Verified using applicable prior evidence,,Not opened in this audit
+screen,S196,Settings: backup and restore,Android and iPhone,Interactively verified,Source inspected only,settings-data settings-data-2 restore-result,Populated
+screen,S197,Restore confirmation and result,Android and iPhone,Interactively verified,Verified using applicable prior evidence,restore-confirm restore-result restore-result-2,"Confirm, working, done"
+screen,S198,Diagnostics review and export,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S199,Storage and recording detail,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S200,Delete local data,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S201,"Privacy, safety and licences",Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S202,Widget settings list,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S203,Widget set-up with preview,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S204,Widget set-up from the launcher,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S210,Widget: Stride,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox,"Previews, dark, large text"
+screen,S211,Widget: Clear,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox,"Previews, dark, large text"
+screen,S212,Widget: Agenda,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:product-maturity-0.31/widget-previews/1-clear-dark-small p:hyrox-0.35/40-widget-hyrox,"Previews, dark, large text"
+screen,S213,Lock Screen widget,iPhone,Not applicable,Source inspected only,,Not opened in this audit
+screen,S220,Health permission rationale,Android,Source inspected only,Not applicable,,Not opened in this audit
+screen,S221,Recording notification,Android,Source inspected only,Not applicable,,Not opened in this audit
+screen,S222,Rest and reminder notifications,Android and iPhone,Source inspected only,Source inspected only,,Not opened in this audit
+screen,S223,Old main activity,Android,Source inspected only,Not applicable,,Not opened in this audit
+journey,J01,New runner sets up and gets a plan,Android and iPhone,Interactively verified,Verified using applicable prior evidence,onb-01 onb-05 onb-09 onb-10 onb-13 onb-15 empty-home-1,Walked in the published app
+journey,J02,New strength athlete starts without running questions,Android and iPhone,Verified using applicable prior evidence,Source inspected only,onb-01 empty-strength-1,0.29 pictures and instrumented tests; the choice page was seen here
+journey,J03,New climber records a first session,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/12-flash-by-default,Instrumented and contract tests; 8 climbing contract tests rerun
+journey,J04,Hybrid athlete restores a history and builds a plan,Android and iPhone,Interactively verified,Source inspected only,restore-confirm restore-result-2 home-1 plan-1,Walked in the published app
+journey,J05,Record a GPS run and review it,Android and iPhone,Verified using applicable prior evidence,Verified using applicable prior evidence,planned-1 p:user-experience-0.29/14-location-off p:user-experience-0.29/20-gps-run-detail,Android run 51845454344 and iPhone run 51845454330; no phone
+journey,J06,Log a treadmill run,Android and iPhone,Verified using applicable prior evidence,Source inspected only,runnow-1,TreadmillEntryTest; entry page seen here
+journey,J07,"Gym Now: design, start, finish, see it in Progress",Android and iPhone,Partially verified,Verified using applicable prior evidence,gymnow-1 p:conditioning-0.34/32-suggestion p:conditioning-0.34/15-summary,Choices walked; start to finish proven on real storage by CriticalJourneysTest
+journey,J08,"Build a timed workout, do it, reuse it",Android and iPhone,Automatically verified against production architecture,Source inspected only,p:conditioning-0.34/02-time p:conditioning-0.34/54-time-up p:conditioning-0.34/07-saved,CriticalJourneysTest and 10 conditioning tests rerun
+journey,J09,"Log a past workout, edit it, delete it",Android and iPhone,Partially verified,Verified using applicable prior evidence,nav01-result plan-2,Form opened here; correction and deletion proven by the storage audit test
+journey,J10,Create a strength programme and activate it,Android and iPhone,Interactively verified,Source inspected only,wiz-1 bld-1 gen-1 pref-1 pref-4 gprev-1 act-1 sess-1 cal-day nav01-result,Made and activated in the published app; the session itself was not started here
+journey,J11,Set a strength goal and see it change the programme,Android and iPhone,Automatically verified against production architecture,Source inspected only,str-3 p:strength-goals-0.33/form-new p:strength-goals-0.33/02-experienced-1,13 goal tests and two critical journeys rerun
+journey,J12,Enter three half marathons and a HYROX,Android and iPhone,Interactively verified,Source inspected only,races-1 races-2 races-3 plan-1,"Walked, and simulated for the whole season"
+journey,J13,HYROX preparation from set-up to pacing,Android and iPhone,Automatically verified against production architecture,Source inspected only,p:hyrox-0.35/01-overview p:hyrox-0.35/20-programme-offer p:hyrox-0.35/31-live-run p:hyrox-0.35/03-pacing,Five critical journeys and 43 HYROX tests rerun
+journey,J14,HYROX result,Android and iPhone,Automatically verified against production architecture,Source inspected only,p:hyrox-0.35/08-result-form p:hyrox-0.35/09-result,CriticalJourneysTest rerun
+journey,J15,Check in when tired and accept a change,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/03-check-in p:hybrid-coaching-0.30/04-check-in-suggestions,HybridCoaching030Test in run 51845454344
+journey,J16,Weekly review,Android and iPhone,Interactively verified,Source inspected only,weekly-1 weekly-2 weekly-3,Walked in the published app
+journey,J17,Find an exercise and learn it,Android and iPhone,Partially verified,Source inspected only,lib-1 p:user-experience-0.29/10-mobility-guide-overview,Library opened; all pictures reviewed; catalogue checked
+journey,J18,Bouldering session with a project,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hybrid-coaching-0.30/10-new-project p:hybrid-coaching-0.30/14-project-history,Contract tests rerun; screens from 0.30
+journey,J19,Move and skip sessions,Android and iPhone,Partially verified,Verified using applicable prior evidence,cal-month cal-day,Calendar walked; moving is covered by instrumented tests
+journey,J20,Interrupted workout is recovered,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:user-experience-0.29/02-home-unfinished-session,Instrumented tests; no phone
+journey,J21,"Back up, erase, restore",Android and iPhone,Interactively verified,Verified using applicable prior evidence,settings-data settings-data-2 restore-confirm restore-result restore-result-2,Restore walked; four histories went through real storage and back
+journey,J22,Widget is set up and matches the app,Android and iPhone,Verified using applicable prior evidence,Source inspected only,p:hyrox-0.35/40-widget-hyrox,Widget tests; not placed in this audit
+journey,J23,Update from the previous version,Android and iPhone,Verified using applicable prior evidence,Source inspected only,,Signed update in run 51860018931
+journey,J24,"Health data connected, denied and revoked",Android and iPhone,Blocked by environment or device limitations,Source inspected only,health-1 p:health-intelligence-0.32/health-overview-light,Stand-in providers only; not available on the emulator
+journey,J25,Returning after a break,Android and iPhone,Automatically verified against production architecture,Source inspected only,weekly-3,"Policy simulations rerun; page seen, not completed"
+journey,J26,Large text and small screen,Android and iPhone,Partially verified,Source inspected only,p:hyrox-0.35/06-overview-large p:conditioning-0.34/14-large-dark,Main tabs at 200% and dark here where captured; other pages from earlier releases; no screen reader
+journey,J27,Diagnostics exported and reviewed,Android and iPhone,Verified using applicable prior evidence,Source inspected only,settings-data-2,0.31 tests
+journey,J28,Season of several years stays usable,Android and iPhone,Automatically verified against production architecture,Source inspected only,,Generated history through real storage; not a phone

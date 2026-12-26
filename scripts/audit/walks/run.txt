@@ -1,0 +1,172 @@
+== run-whole seed=planned audit
+tab:Plan
+stap:Programme details
+pages:plan-details:4
+top
+stap:Your races
+pages:races:5
+== run-rebuild seed=planned
+tab:Plan
+stap:Rebuild remaining programme
+pages:rebuild-dialog:1
+tap:Keep current plan
+shot:rebuild-kept
+== run-workout seed=planned audit
+tab:Home
+pages:home-planned:5
+top
+stap:View workout
+pages:workout:6
+== run-treadmill seed=planned
+tab:Home
+a stap:View workout
+i tapx:Record
+i wait:1
+stap:Log an indoor treadmill run
+pages:treadmill-form:3
+stap:Actual distance
+type:5.0
+hide
+stap:Actual duration
+type:32:00
+hide
+shot:treadmill-filled
+stap:Save treadmill run
+wait:3
+pages:treadmill-saved:3
+host:sql select id,source from activities order by rowid desc limit 2
+== run-choose seed=planned
+tab:Home
+stap:View workout
+a stap:Choose recorded run
+pages:choose-run:2
+== run-week seed=planned audit
+tab:Home
+stap:Weekly
+pages:weekly:5
+== run-checkin seed=planned audit
+tab:Home
+stap:Not feeling 100
+pages:checkin-1:2
+tap:Tired
+pages:checkin-2:3
+stap:See suggestions
+pages:checkin-3:4
+== run-now seed=planned audit
+tab:Home
+stap:Run now
+pages:run-now:4
+== run-gps seed=planned allow=1
+host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Run now
+stap:Start recording
+wait:2
+host:route 3.5 51.5000,-0.1200 51.5030,-0.1200 51.5030,-0.1150
+wait:25
+pages:run-live:2
+i home
+i open
+wait:3
+shot:run-live-back
+stap:Pause
+wait:1
+shot:run-paused
+stap:Resume
+wait:5
+stap:Finish
+pages:run-finish:1
+tap:Save recorded run
+wait:5
+pages:run-saved:6
+== run-discard seed=planned allow=1
+host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Run now
+stap:Start recording
+wait:8
+stap:Finish
+wait:1
+tap:Discard run
+wait:1
+shot:run-discard
+== run-interrupted seed=planned allow=1
+host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Run now
+stap:Start recording
+wait:12
+relaunch
+pages:interrupted-home:2
+== run-denied seed=planned
+host:privacy revoke location
+tab:Home
+stap:Run now
+i stap:Allow location access
+a stap:Start recording
+wait:2
+i sysdump
+shot:run-denied
+== run-detail seed=planned audit
+tab:Calendar
+tapx:List
+pages:cal-list:3
+stap:km
+pages:run-detail:8
+== run-correct seed=planned
+tab:Calendar
+tapx:List
+stap:km
+i stap:Manage and source
+stap:Manage this run
+pages:run-manage:2
+stap:Correct distance or time
+pages:run-correct:2
+stap:Distance (
+clear:8
+type:0
+hide
+stap:Save correction
+shot:run-correct-invalid
+stap:Distance (
+clear:8
+type:9.5
+hide
+stap:Save correction
+wait:3
+pages:run-corrected:2
+== run-delete seed=planned
+tab:Calendar
+tapx:List
+stap:km
+i stap:Manage and source
+stap:Manage this run
+stap:Delete run
+shot:run-delete-ask
+tap:Cancel
+shot:run-delete-kept
+== run-compare seed=planned
+tab:Calendar
+tapx:List
+stap:km
+stap:Compare
+pages:run-compare:4
+== run-races seed=planned audit
+tab:Home
+stap:Your races
+stap:Add a race
+pages:race-form:4
+stap:Save race
+shot:race-form-invalid
+== run-raceday seed=planned audit
+tab:Home
+stap:Race preparation
+pages:raceday:6
+== run-shoes seed=planned
+nav:Settings
+stap:Health and connected data
+stap:Your shoes
+pages:shoes:3

@@ -1,0 +1,25 @@
+== gym-live seed=hybrid audit
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:Review suggested workout
+wait:4
+stap:Start generated workout
+wait:4
+pages:live:5
+top
+stap:Finish early
+pages:finish-early:1
+tap:Keep training
+stap:Pause workout
+shot:live-paused
+stap:Resume workout
+host:save live
+== gym-recover seed=live
+pages:recover-home:2
+tab:Strength
+pages:recover-strength:2
+stap:Continue workout
+pages:recover-live:2
+stap:Discard
+shot:live-discard

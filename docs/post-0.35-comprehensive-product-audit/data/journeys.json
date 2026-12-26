@@ -1,0 +1,282 @@
+[
+ {
+  "id": "J01",
+  "name": "New runner sets up and gets a plan",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "onb-01 onb-05 onb-09 onb-10 onb-13 onb-15 empty-home-1",
+  "note": "Walked in the published app",
+  "type": "journey"
+ },
+ {
+  "id": "J02",
+  "name": "New strength athlete starts without running questions",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "onb-01 empty-strength-1",
+  "note": "0.29 pictures and instrumented tests; the choice page was seen here",
+  "type": "journey"
+ },
+ {
+  "id": "J03",
+  "name": "New climber records a first session",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/12-flash-by-default",
+  "note": "Instrumented and contract tests; 8 climbing contract tests rerun",
+  "type": "journey"
+ },
+ {
+  "id": "J04",
+  "name": "Hybrid athlete restores a history and builds a plan",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "restore-confirm restore-result-2 home-1 plan-1",
+  "note": "Walked in the published app",
+  "type": "journey"
+ },
+ {
+  "id": "J05",
+  "name": "Record a GPS run and review it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "planned-1 p:user-experience-0.29/14-location-off p:user-experience-0.29/20-gps-run-detail",
+  "note": "Android run 51845454344 and iPhone run 51845454330; no phone",
+  "type": "journey"
+ },
+ {
+  "id": "J06",
+  "name": "Log a treadmill run",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "runnow-1",
+  "note": "TreadmillEntryTest; entry page seen here",
+  "type": "journey"
+ },
+ {
+  "id": "J07",
+  "name": "Gym Now: design, start, finish, see it in Progress",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "gymnow-1 p:conditioning-0.34/32-suggestion p:conditioning-0.34/15-summary",
+  "note": "Choices walked; start to finish proven on real storage by CriticalJourneysTest",
+  "type": "journey"
+ },
+ {
+  "id": "J08",
+  "name": "Build a timed workout, do it, reuse it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:conditioning-0.34/02-time p:conditioning-0.34/54-time-up p:conditioning-0.34/07-saved",
+  "note": "CriticalJourneysTest and 10 conditioning tests rerun",
+  "type": "journey"
+ },
+ {
+  "id": "J09",
+  "name": "Log a past workout, edit it, delete it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "nav01-result plan-2",
+  "note": "Form opened here; correction and deletion proven by the storage audit test",
+  "type": "journey"
+ },
+ {
+  "id": "J10",
+  "name": "Create a strength programme and activate it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "wiz-1 bld-1 gen-1 pref-1 pref-4 gprev-1 act-1 sess-1 cal-day nav01-result",
+  "note": "Made and activated in the published app; the session itself was not started here",
+  "type": "journey"
+ },
+ {
+  "id": "J11",
+  "name": "Set a strength goal and see it change the programme",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "str-3 p:strength-goals-0.33/form-new p:strength-goals-0.33/02-experienced-1",
+  "note": "13 goal tests and two critical journeys rerun",
+  "type": "journey"
+ },
+ {
+  "id": "J12",
+  "name": "Enter three half marathons and a HYROX",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "races-1 races-2 races-3 plan-1",
+  "note": "Walked, and simulated for the whole season",
+  "type": "journey"
+ },
+ {
+  "id": "J13",
+  "name": "HYROX preparation from set-up to pacing",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/01-overview p:hyrox-0.35/20-programme-offer p:hyrox-0.35/31-live-run p:hyrox-0.35/03-pacing",
+  "note": "Five critical journeys and 43 HYROX tests rerun",
+  "type": "journey"
+ },
+ {
+  "id": "J14",
+  "name": "HYROX result",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/08-result-form p:hyrox-0.35/09-result",
+  "note": "CriticalJourneysTest rerun",
+  "type": "journey"
+ },
+ {
+  "id": "J15",
+  "name": "Check in when tired and accept a change",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/03-check-in p:hybrid-coaching-0.30/04-check-in-suggestions",
+  "note": "HybridCoaching030Test in run 51845454344",
+  "type": "journey"
+ },
+ {
+  "id": "J16",
+  "name": "Weekly review",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "weekly-1 weekly-2 weekly-3",
+  "note": "Walked in the published app",
+  "type": "journey"
+ },
+ {
+  "id": "J17",
+  "name": "Find an exercise and learn it",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "lib-1 p:user-experience-0.29/10-mobility-guide-overview",
+  "note": "Library opened; all pictures reviewed; catalogue checked",
+  "type": "journey"
+ },
+ {
+  "id": "J18",
+  "name": "Bouldering session with a project",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hybrid-coaching-0.30/10-new-project p:hybrid-coaching-0.30/14-project-history",
+  "note": "Contract tests rerun; screens from 0.30",
+  "type": "journey"
+ },
+ {
+  "id": "J19",
+  "name": "Move and skip sessions",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "cal-month cal-day",
+  "note": "Calendar walked; moving is covered by instrumented tests",
+  "type": "journey"
+ },
+ {
+  "id": "J20",
+  "name": "Interrupted workout is recovered",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:user-experience-0.29/02-home-unfinished-session",
+  "note": "Instrumented tests; no phone",
+  "type": "journey"
+ },
+ {
+  "id": "J21",
+  "name": "Back up, erase, restore",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Interactively verified",
+  "iphone_evidence": "Verified using applicable prior evidence",
+  "shots": "settings-data settings-data-2 restore-confirm restore-result restore-result-2",
+  "note": "Restore walked; four histories went through real storage and back",
+  "type": "journey"
+ },
+ {
+  "id": "J22",
+  "name": "Widget is set up and matches the app",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/40-widget-hyrox",
+  "note": "Widget tests; not placed in this audit",
+  "type": "journey"
+ },
+ {
+  "id": "J23",
+  "name": "Update from the previous version",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "",
+  "note": "Signed update in run 51860018931",
+  "type": "journey"
+ },
+ {
+  "id": "J24",
+  "name": "Health data connected, denied and revoked",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Blocked by environment or device limitations",
+  "iphone_evidence": "Source inspected only",
+  "shots": "health-1 p:health-intelligence-0.32/health-overview-light",
+  "note": "Stand-in providers only; not available on the emulator",
+  "type": "journey"
+ },
+ {
+  "id": "J25",
+  "name": "Returning after a break",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "weekly-3",
+  "note": "Policy simulations rerun; page seen, not completed",
+  "type": "journey"
+ },
+ {
+  "id": "J26",
+  "name": "Large text and small screen",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Partially verified",
+  "iphone_evidence": "Source inspected only",
+  "shots": "p:hyrox-0.35/06-overview-large p:conditioning-0.34/14-large-dark",
+  "note": "Main tabs at 200% and dark here where captured; other pages from earlier releases; no screen reader",
+  "type": "journey"
+ },
+ {
+  "id": "J27",
+  "name": "Diagnostics exported and reviewed",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Verified using applicable prior evidence",
+  "iphone_evidence": "Source inspected only",
+  "shots": "settings-data-2",
+  "note": "0.31 tests",
+  "type": "journey"
+ },
+ {
+  "id": "J28",
+  "name": "Season of several years stays usable",
+  "platforms": "Android and iPhone",
+  "android_evidence": "Automatically verified against production architecture",
+  "iphone_evidence": "Source inspected only",
+  "shots": "",
+  "note": "Generated history through real storage; not a phone",
+  "type": "journey"
+ }
+]

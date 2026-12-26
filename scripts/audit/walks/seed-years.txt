@@ -1,0 +1,19 @@
+== seed-five seed=empty android
+host:push hybrid-5-years.zip /sdcard/Download/hybrid-5-years.zip
+stap:Record my runs
+relaunch
+nav:Settings
+stap:Data and storage
+stap:Choose backup to restore
+wait:4
+tap:hybrid-5-years
+wait:4
+shot:restore-ask-five
+stap:Validate and replace
+wait:40
+shot:restore-done-five
+maybe:OK
+relaunch
+tab:Home
+shot:restored-home-five
+host:save years
