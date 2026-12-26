@@ -26,7 +26,7 @@ def reset(opts):
         if seed != "empty":
             t = d / "Library/Application Support"; t.mkdir(parents=True, exist_ok=True)
             shutil.copy(seeds / f"{seed}.sqlite", t / "racedaydreams.sqlite")
-    sim("ui", dev, "appearance", o.get("theme", "light")); sim("ui", dev, "content_size", o.get("text", "large"))
+    sim("ui", dev, "appearance", o.get("theme", "light")); sim("ui", dev, "content_size", {"big": "extra-extra-extra-large", "huge": "accessibility-extra-large"}.get(o.get("text", ""), o.get("text", "large")))
 
 def run(line):
     c, *a = line.split()

@@ -1,0 +1,125 @@
+== deep-finish seed=live
+tab:Strength
+stap:Continue workout
+stap:Save actual set
+wait:1
+pages:live-set-saved:2
+stap:Finish early and save
+shot:finish-early-ask
+stap:Finish
+wait:3
+pages:gym-summary:5
+host:sql select count(*) from strength_sessions
+tab:Progress
+tap:Strength training
+pages:progress-after-gym:3
+== deep-discard seed=live
+tab:Strength
+stap:Continue workout
+stap:Discard unfinished workout
+shot:discard-ask
+back
+shot:discard-kept
+== deep-plates seed=live
+tab:Strength
+stap:Continue workout
+stap:Plates
+pages:plates:2
+stap:Close
+== deep-block seed=hybrid audit
+tab:Strength
+tap:Gym now
+stap:Build a workout
+stap:Plan by time or blocks
+pages:blocks:3
+stap:Add block
+pages:block-kind:3
+stap:Save block
+wait:1
+pages:block-saved:3
+== deep-newdraft seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build a workout
+stap:Workout name
+type:Audit legs
+hide
+stap:Add exercise
+stap:Back Squat
+wait:1
+stap:Save exercise
+pages:builder-exercise:3
+stap:Save as a favourite
+wait:1
+shot:builder-favourite
+stap:New workout
+shot:builder-newdraft
+tap:Keep editing
+stap:Start this workout
+wait:3
+pages:builder-live:3
+== deep-log seed=hybrid audit
+tab:Strength
+tap:Log workout
+stap:Find an exercise
+type:Back Squat
+hide
+stap:Back Squat
+wait:1
+pages:log-exercise:4
+back
+pages:log-guard:1
+== deep-block-log seed=hybrid
+tab:Strength
+tap:Log workout
+stap:Add a block
+pages:log-block:3
+stap:Save block
+shot:log-block-invalid
+== deep-detail-delete seed=hybrid
+tab:Strength
+stap:Workout history
+stap:Back Squat
+stap:Delete workout
+shot:gym-delete-ask
+tap:Keep
+shot:gym-delete-kept
+== deep-goal seed=hybrid audit
+tab:Strength
+stap:Your goals
+stap:Open
+stap:Pause
+wait:1
+shot:goal-paused
+stap:Resume
+wait:1
+stap:Archive
+wait:1
+pages:goal-archived:2
+stap:Delete
+shot:goal-delete-ask
+tap:Keep goal
+== deep-pb-form seed=hybrid audit
+tab:Strength
+stap:PBs
+stap:Historical
+stap:Add historical PB
+pages:pb-form:3
+stap:Save historical PB
+shot:pb-form-invalid
+== deep-exclude seed=hybrid
+tab:Strength
+stap:Exercises
+stap:Back Squat
+stap:Exclude from recommendations
+shot:exclude-ask
+tap:Exclude exercise
+wait:1
+shot:exclude-done
+stap:Restore exercise
+== deep-custom-save seed=hybrid audit
+tab:Strength
+stap:Exercises
+stap:custom
+stap:Save
+shot:custom-invalid
