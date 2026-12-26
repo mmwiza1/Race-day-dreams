@@ -154,7 +154,7 @@ final class AuditWalk: XCTestCase {
             let p = a.split(separator: ":").map(String.init); var last = ""
             for i in 1...(Int(p.last!) ?? 3) {
                 let now = dump(nodes()); if now == last { break }; last = now
-                shot("\(p[0])-\(i)"); scroll(down: true, by: 0.5)
+                shot("\(p[0])-\(i)"); if i < (Int(p.last!) ?? 3) { scroll(down: true, by: 0.5) }
             }
         case "dump": log(dump(nodes()))
         case "sys":

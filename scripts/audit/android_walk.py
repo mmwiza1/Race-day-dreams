@@ -26,7 +26,11 @@ def nodes(x=None):
 def dump(ns): return "\n".join(f"{n['b'][0]},{n['b'][1]} {n['b'][2]-n['b'][0]}x{n['b'][3]-n['b'][1]} {n['k']}{' C' if n['c'] else ''}{' ON' if n['on'] else ''}{'' if n['en'] else ' OFF'} {n['t']!r}{' desc=' + repr(n['d']) if n['d'] else ''}" for n in ns if n["t"] or n["d"])
 def hits(a, exact, ns): a = a.lower(); return [n for n in ns if any((v.lower() == a) if exact else a in v.lower() for v in (n["t"], n["d"]) if v)]
 def swipe(down, part=.45):
-    a, b = int(H * .74), int(H * (.74 - part)); a, b = (a, b) if down else (b, a)
+    # Stay inside the open window: a swipe that starts beside a dialog closes it.
+    m = re.search(r'<node [^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', tree()); t, e = (int(m[2]), int(m[4])) if m else (0, H)
+    if e - t > H * .8: a, b = int(H * .74), int(H * (.74 - part))
+    else: a, b = int(t + (e - t) * .7), int(t + (e - t) * .3)
+    a, b = (a, b) if down else (b, a)
     sh("input", "swipe", "540", str(a), "540", str(b), "500"); time.sleep(.6)
 def tap(a, exact=False, seek=False, k=0, hold=False):
     for i in range(14 if seek else 4):
@@ -99,7 +103,8 @@ def run(s):
         for i in range(int(k)):
             now = dump(nodes())
             if now == last: break
-            last = now; shot(f"{n}-{i+1}"); swipe(True, .5)
+            last = now; shot(f"{n}-{i+1}")
+            if i + 1 < int(k): swipe(True, .5)
     elif c == "dump": log(dump(nodes()))
     elif c == "sys": tap(a, True)
     elif c == "home": sh("input", "keyevent", "KEYCODE_HOME"); time.sleep(1.5)

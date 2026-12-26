@@ -2,11 +2,6 @@
   "ios": [],
   "android": [
     {
-      "name": "start",
-      "api": 35,
-      "walks": "seed start"
-    },
-    {
       "name": "run",
       "api": 35,
       "walks": "seed run"

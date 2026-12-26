@@ -11,7 +11,7 @@ shot:picker
 dump
 tap:hybrid-26-weeks
 wait:4
-pages:restore-ask:2
+shot:restore-ask
 stap:Validate and replace
 wait:15
 shot:restore-done
