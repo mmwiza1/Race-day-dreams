@@ -127,7 +127,10 @@ jobs:
           python3 scripts/audit/ios/host.py "$device" /tmp/rdd-audit /tmp/rdd-seeds > /tmp/rdd-audit/host.txt 2>&1 &
           xcodebuild test-without-building -project scripts/audit/ios/AuditWalk.xcodeproj -scheme AuditWalk -destination "id=$device" -derivedDataPath /tmp/dd -parallel-testing-enabled NO > /tmp/rdd-audit/xcode.txt 2>&1 || true
           touch /tmp/rdd-audit/stop; tail -30 /tmp/rdd-audit/xcode.txt; grep -E "^==|FAILED|DONE" /tmp/rdd-audit/log.txt
+          # A walker that stopped early must not look like a finished one.
+          grep -q "WALKS DONE" /tmp/rdd-audit/log.txt
       - uses: actions/upload-artifact@v4
+        if: always()
         if: always()
         with:
           name: walk-ios-${{ matrix.part.name }}

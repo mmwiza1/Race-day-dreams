@@ -228,7 +228,7 @@ final class AuditWalk: XCTestCase {
                 log("== \(line.dropFirst(3)) @\(Int(Date().timeIntervalSince1970))")
                 app.terminate()
                 do { try host("reset " + p.dropFirst().joined(separator: " ")) } catch { log("FAILED reset \(error)"); bad = true; continue }
-                XCUIDevice.shared.orientation = .portrait
+                if XCUIDevice.shared.orientation.isLandscape { XCUIDevice.shared.orientation = .portrait }
                 app.launch(); sleep(5)
                 continue
             }
