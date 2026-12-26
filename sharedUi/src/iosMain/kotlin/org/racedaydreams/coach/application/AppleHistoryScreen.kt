@@ -479,13 +479,17 @@ private fun AppleSimilarRuns(state: CoachUiState, run: ActivityRecord, imperial:
 }
 
 /** Runs use the shared dating rule: the source's offset, else the device zone (audit B-01). */
-private fun comparisonDate(run: ActivityRecord): String {
-    val offset = org.racedaydreams.domain.activity.ActivityDates.offsetOf(run)
-    val localSeconds = (run.start().getEpochSecond() + offset.getTotalSeconds()) % 86_400
+private fun comparisonDate(run: ActivityRecord): String =
+    dateAndTime(run.start(), org.racedaydreams.domain.activity.ActivityDates.recordedOffset(run))
+
+/** "26 Dec 2026 · 07:15", in the recorded zone or else this iPhone's (UI-10). */
+internal fun dateAndTime(at: Instant, recorded: ZoneOffset?): String {
+    val offset = org.racedaydreams.domain.activity.ActivityDates.offsetAt(at, recorded)
+    val localSeconds = (at.getEpochSecond() + offset.getTotalSeconds()) % 86_400
     val seconds = (localSeconds + 86_400) % 86_400
     val h = (seconds / 3_600).toString().padStart(2, '0')
     val m = (seconds / 60 % 60).toString().padStart(2, '0')
-    return "${dateLabel(run)} · $h:$m"
+    return "${dateLabel(at, recorded)} · $h:$m"
 }
 
 private fun dateLabel(run: ActivityRecord): String =

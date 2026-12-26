@@ -15,7 +15,8 @@ stap:Delete workout
 wait:1
 see:Delete this workout?
 shot:done-delete-ask
-tapx:Delete workout
+a tapx:Delete workout
+i tapx:Delete
 wait:3
 unseen:Delete this workout?
 pages:done-delete-after:2
@@ -52,7 +53,10 @@ relaunch
 tab:Home
 stap:Add weight
 wait:1
+i stap:Measurement history & manual entry
+i wait:1
 see:80.5
+i unseen:T07:00
 shot:done-weight-kept
 == done-treadmill seed=planned
 host:sql select count(*) from activities

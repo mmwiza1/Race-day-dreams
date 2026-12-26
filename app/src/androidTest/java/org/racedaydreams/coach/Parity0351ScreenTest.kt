@@ -113,6 +113,25 @@ class Parity0351ScreenTest {
     }
 
     @Test
+    fun aWorkoutTimeIsNeverCutShortOnANarrowScreen() {
+        show(scale = 1.3f) {
+            androidx.compose.foundation.layout.Box(Modifier.width(320.dp)) {
+                org.racedaydreams.coach.strength.StrengthStatRow(
+                    listOf("1" to "Exercise", "1" to "Working set", "10:00:40" to "Workout time")
+                )
+            }
+        }
+        val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+        compose
+            .onNodeWithText("10:00:40")
+            .assertIsDisplayed()
+            .performSemanticsAction(androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult) {
+                it(layouts)
+            }
+        assertFalse("The time is cut short", layouts.single().hasVisualOverflow)
+    }
+
+    @Test
     fun exerciseTabsKeepTheirWholeNamesOnANarrowScreenAndWithLargeText() {
         val chosen = mutableStateOf("Overview")
         val scale = mutableStateOf(1f)

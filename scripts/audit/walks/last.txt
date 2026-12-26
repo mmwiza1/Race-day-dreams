@@ -1,4 +1,35 @@
-== last-live seed=hybrid audit
+# Corrections made after the first walks, and the steps those walks could not finish. Copies of journeys in the other files.
+== prog-make seed=hybrid audit
+tab:Strength
+stap:Create programme
+pages:prog-home:4
+top
+stap:Generate from my preferences
+wait:1
+pages:gen-form:5
+stap:Generate saved preview
+wait:12
+pages:prog-preview:8
+stap:Review activation
+wait:2
+shot:prog-activate
+tap:Activate programme
+wait:4
+shot:prog-active
+host:save active
+== prog-nav-cal seed=active
+tab:Calendar
+tapx:Month
+wait:1
+a stap:28 December
+i xy:48,721
+wait:1
+shot:cal-day-gym
+stap:Full body
+wait:2
+i unseen:Close sheet
+pages:nav-cal-gym:4
+== end-live seed=hybrid
 tab:Strength
 tap:Gym now
 stap:Design a workout for me
@@ -7,252 +38,146 @@ wait:4
 stap:Start generated workout
 wait:4
 top
-a raw
-stap:Save actual set
-wait:1
-shot:live-empty-tap
 field:1
 type:10
 hide
-wait:1
-shot:live-typed
-a raw
 stap:Save actual set
 wait:2
-pages:live-set-saved:3
-stap:Start rest timer
-wait:1
-top
-pages:live-rest:2
-stap:Pause workout
-wait:1
-shot:live-paused
-stap:Resume workout
-wait:1
-host:save live
-== last-recover seed=live
-pages:recover-home:2
-tab:Strength
-pages:recover-strength:2
-stap:Review workout
-wait:2
-pages:recover-live:2
-stap:Discard unfinished workout
-wait:1
-shot:live-discard-ask
-== last-finish seed=live
-tab:Strength
+host:save ended
+== end-finish seed=ended
+tab:Home
 stap:Review workout
 wait:2
 stap:Review unfinished workout
-wait:2
+wait:3
 stap:Finish and save workout
 wait:1
 shot:finish-early-ask
 tap:Finish early and save
 wait:3
+see:0:0
 pages:gym-summary:5
-host:sql select count(*) from strength_sessions
 stap:Done
 wait:2
+relaunch
 tab:Progress
 tap:Strength training
 pages:progress-after-gym:3
-== last-plates seed=hybrid
-tab:Strength
-tap:Log workout
-a stap:Log strength workout
-wait:1
-pages:log-form:4
-top
-stap:Plates
-wait:1
-pages:plates:2
-== last-log seed=hybrid audit
-tab:Strength
-tap:Log workout
-a stap:Log strength workout
-wait:1
-stap:Fill in last
-wait:1
-stap:Save exercise
-wait:2
-pages:log-saved:3
-back
-wait:1
-shot:log-guard
-relaunch
-tab:Strength
-shot:log-after-restart
-== last-logblock seed=hybrid
-tab:Strength
-tap:Log workout
-a stap:Log strength workout
-wait:1
-stap:Add a block
-wait:1
-pages:log-block:3
-== last-block seed=hybrid audit
-tab:Strength
-tap:Gym now
-stap:Build a workout
-stap:Plan by time or blocks
-stap:45 min
-wait:1
-pages:blocks:3
-stap:Add block
-wait:1
-pages:block-kind:4
-== last-builder seed=hybrid
-tab:Strength
-tap:Gym now
-stap:Build a workout
-stap:Workout name
-type:Audit legs
-hide
-stap:Add exercise
-stap:Back Squat
-wait:1
-stap:Minimum repetitions
-type:8
-hide
-stap:Maximum repetitions
-type:12
-hide
-stap:Save exercise
-wait:1
-pages:builder-exercise:3
-stap:Save as a favourite
-wait:1
-shot:builder-favourite
-stap:Start this workout
-wait:3
-pages:builder-live:2
-== last-delete seed=planned
-tab:Plan
-stap:View strength
-wait:1
-pages:gym-detail:4
-stap:Delete workout
-wait:1
-shot:gym-delete-ask
-== last-practice seed=hybrid
-tab:Strength
-stap:Example HYROX
-stapx:Practice
-wait:1
-stap:Review this workout
-wait:3
-shot:hx-first-press
-pages:hx-review2:5
-stap:Start this workout
-wait:4
-pages:hx-live2:3
-== last-raceday seed=planned allow=1
-i host:privacy grant location
-host:location 51.5000,-0.1200
-tab:Home
-stap:Race preparation
-stap:Prepare / start race
-wait:3
-pages:race-run:3
-== last-notes seed=hybrid android allow=1
-host:location 51.5000,-0.1200
-tab:Home
-top
-stap:Run now
-stap:Free run
-wait:6
-shell:cmd statusbar expand-notifications
-wait:2
-shot:run-notification
-dump
-shell:cmd statusbar collapse
-== last-custom-run seed=hybrid android
-tab:Home
-top
-stap:Run now
-stap:Custom workout
-wait:1
-pages:run-builder:3
-== last-rationale seed=hybrid android
-shell:am start -n org.racedaydreams/.health.HealthPermissionRationaleActivity
-wait:3
-pages:health-rationale:3
-== last-race-remove seed=hybrid
+== fix-race-remove seed=hybrid
 tab:Home
 stap:Your races
-stap:Edit race
+stap:Coming up
+a stapx:Example half 30 May
+i stapn:3:Edit race
 wait:1
+pages:race-edit:4
+top
 stap:Remove this race
 wait:1
 shot:race-remove-ask
 tap:Remove race
 wait:3
 pages:race-removed:3
-== last-weight seed=hybrid
+== done-delete seed=hybrid
+host:sql select count(*) from strength_sessions
+tab:Strength
+stap:Recent workouts
+stapn:2:See all
+wait:1
+a stap:View recorded workout
+i stap:View supporting workout
+wait:2
+a stap:Workout options
+i stap:Edit
+i wait:2
+stap:Delete workout
+wait:1
+see:Delete this workout?
+shot:done-delete-ask
+a tapx:Delete workout
+i tapx:Delete
+wait:3
+unseen:Delete this workout?
+pages:done-delete-after:2
+relaunch
+host:sql select count(*) from strength_sessions
+tab:Strength
+pages:done-delete-restart:2
+== done-weight seed=hybrid
 tab:Home
 stap:Add weight
 wait:1
-maybe:Record a measurement
+a stap:Record a measurement
+i stap:Measurement history & manual entry
 wait:1
-pages:body-add:2
-field:1
+a stap:Weight (
+i stap:Body weight (
 clear
 type:900
 hide
-stap:Save
+a stapx:Add weight
+i stap:Save body-weight measurement
 wait:1
-shot:body-invalid
-== last-dream seed=hybrid ios
-nav:Settings
-stapx:Training
-stap:Dream Route settings
+shot:done-weight-wrong
+a stap:Weight (
+i stap:Body weight (
+clear
+type:80.5
+hide
+a stapx:Add weight
+i stap:Save body-weight measurement
+wait:2
+pages:done-weight-saved:3
+relaunch
+tab:Home
+stap:Add weight
 wait:1
-pages:set-dream:3
-== last-own seed=hybrid audit
+i stap:Measurement history & manual entry
+i wait:1
+see:80.5
+i unseen:T07:00
+shot:done-weight-kept
+== hyrox seed=hybrid audit
 tab:Strength
-stap:Create programme
-stap:Build my own
-wait:1
-stap:Build a programme from scratch
-stap:Add training block
-wait:1
-tap:Save locally
-wait:1
-stap:Add workout
-wait:1
-tap:Save locally
-wait:1
-pages:own-workout:3
-stap:Add exercise
-wait:1
-pages:own-pick:2
-== last-dark seed=hybrid theme=dark ios
-pages:dark-home:2
+stap:Example HYROX
+pages:hyrox-overview:4
+top
+tap:Stations
+pages:hyrox-stations:6
+top
+tap:Pacing
+pages:hyrox-pacing:5
+top
+tap:Practice
+pages:hyrox-practice:5
+top
+tapx:Race day
+pages:hyrox-raceday:5
+== run-plan seed=hybrid audit
 tab:Plan
-shot:dark-plan
-tab:Calendar
-shot:dark-calendar
-tab:Progress
-shot:dark-progress
-tab:Strength
-shot:dark-strength
-== last-huge seed=hybrid text=huge ios
-pages:huge-home:3
-tab:Plan
-shot:huge-plan
-tab:Calendar
-shot:huge-calendar
-tab:Progress
-pages:huge-progress:2
-tab:Strength
-pages:huge-strength:2
-tap:Gym now
-pages:huge-gym:2
-== last-years seed=years ios
-pages:years-home:1
-tab:Calendar
-pages:years-calendar:2
-tab:Progress
-pages:years-progress:3
+pages:plan-seed:5
+top
+stap:Generate my programme
+wait:12
+pages:plan-made:6
+host:save planned
+== done-treadmill seed=planned
+host:sql select count(*) from activities
+tab:Home
+a stap:View workout
+a stap:Record actual run
+i tapx:Record
+wait:1
+stap:Log an indoor treadmill run
+stap:Actual distance
+type:5.0
+hide
+a stap:Actual duration
+i tap:Duration
+type:32:00
+hide
+shot:done-treadmill-filled
+tap:Save treadmill run
+wait:3
+pages:done-treadmill-saved:2
+host:sql select count(*) from activities

@@ -2,7 +2,8 @@
 tab:Home
 stap:Your races
 stap:Coming up
-stapx:Example half 30 May
+a stapx:Example half 30 May
+i stapn:3:Edit race
 wait:1
 pages:race-edit:4
 top

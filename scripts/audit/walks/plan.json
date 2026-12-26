@@ -1,21 +1,16 @@
 {
  "ios": [
   {
-   "name": "race",
+   "name": "last",
    "device": "iPhone-17",
-   "walks": "race proof"
-  },
-  {
-   "name": "live",
-   "device": "iPhone-17",
-   "walks": "fixes live end finish again"
+   "walks": "last"
   }
  ],
  "android": [
   {
-   "name": "race",
+   "name": "last",
    "api": 35,
-   "walks": "race"
+   "walks": "seed last"
   }
  ]
 }

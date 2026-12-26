@@ -9,6 +9,8 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import org.racedaydreams.coach.HostConfirmationRequest
+import org.racedaydreams.domain.time.Instants
+import org.racedaydreams.domain.time.Offsets
 import platform.Foundation.NSDate
 import platform.Foundation.NSTimeZone
 import platform.Foundation.dateWithTimeIntervalSince1970
@@ -54,6 +56,14 @@ class IosHostPresentationTest {
                     assertEquals(day, IosDateOnly.toIso(date), "$day in $zone")
                 }
             }
+    }
+
+    @Test
+    fun aMeasurementTimeIsWrittenInWords() {
+        val at = Instants.ofEpochSecond(1_798_327_113L)
+        // The zone it was recorded in wins; otherwise the page's own zone is used.
+        assertEquals("26 Dec 2026 · 23:18", dateAndTime(at, Offsets.ofTotalSeconds(0)))
+        assertEquals("27 Dec 2026 · 01:18", dateAndTime(at, Offsets.ofTotalSeconds(7_200)))
     }
 
     @Test
