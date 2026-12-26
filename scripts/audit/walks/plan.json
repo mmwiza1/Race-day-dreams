@@ -1,10 +1,46 @@
 {
- "ios": [],
+ "ios": [
+  {
+   "name": "plan",
+   "device": "iPhone-17",
+   "walks": "planned run"
+  },
+  {
+   "name": "gym",
+   "device": "iPhone-17",
+   "walks": "programme gym"
+  },
+  {
+   "name": "new",
+   "device": "iPhone-17",
+   "walks": "start planned r351"
+  },
+  {
+   "name": "rest",
+   "device": "iPhone-17",
+   "walks": "fixes last other"
+  }
+ ],
  "android": [
   {
-   "name": "end11",
+   "name": "plan",
    "api": 35,
-   "walks": "seed end"
+   "walks": "seed planned run"
+  },
+  {
+   "name": "gym",
+   "api": 35,
+   "walks": "seed programme gym"
+  },
+  {
+   "name": "new",
+   "api": 35,
+   "walks": "start seed planned r351"
+  },
+  {
+   "name": "rest",
+   "api": 35,
+   "walks": "seed planned fixes last other"
   }
  ]
 }

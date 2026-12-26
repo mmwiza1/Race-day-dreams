@@ -1,17 +1,25 @@
-# Audit only (post-0.35 product audit, checkpoint 20I). Walks the PUBLISHED 0.35.0-test1 files on an iPhone
-# simulator and an Android emulator with invented data and keeps the pictures. It builds no app, has no secret,
-# cannot write to the repository and is not part of any release check.
+# Walks the app as a person would on an iPhone simulator and an Android emulator, with invented data, and keeps
+# the pictures. It has no secret, cannot write to the repository and is not part of any release check.
+# files: "published" (scripts/audit/published.sha256), "branch" (built here, for looking while work goes on) or the number of a CI
+# run, whose release files are walked unchanged.
 name: Product audit walks
 on:
   push:
     branches: [audit/post-0.35-product-audit]
     paths: [scripts/audit/walks/plan.json]
   workflow_dispatch:
+    inputs:
+      files:
+        description: published, branch, or the CI run number whose files to walk
+        default: published
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: audit-walks-${{ github.run_id }}
 env:
+  WHICH: ${{ inputs.files || 'published' }}
+  GH_TOKEN: ${{ github.token }}
   FILES: https://github.com/${{ github.repository }}/releases/download/development
 jobs:
   plan:
@@ -24,9 +32,51 @@ jobs:
       - uses: actions/checkout@v5
       - id: p
         run: python3 -c "import json;p=json.load(open('scripts/audit/walks/plan.json'));[print(f'{k}={json.dumps(p[k])}') for k in ('ios','android')]" >> "$GITHUB_OUTPUT"
-  ios:
+  ios-app:
     needs: plan
-    if: needs.plan.outputs.ios != '[]'
+    if: inputs.files == 'branch' && needs.plan.outputs.ios != '[]'
+    runs-on: macos-26
+    timeout-minutes: 45
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '17'}
+      - uses: gradle/actions/setup-gradle@v4
+        timeout-minutes: 10
+      - run: |
+          set -euo pipefail
+          sh scripts/retry.sh 3 ./gradlew --version
+          ./gradlew --max-workers=2 --no-parallel :sharedUi:linkDebugFrameworkIosSimulatorArm64
+          xcodebuild -project iosApp/RaceDayDreams.xcodeproj -target RaceDayDreams -configuration Debug -sdk iphonesimulator \
+            ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out" \
+            RDD_FRAMEWORK_DIRECTORY="$PWD/sharedUi/build/bin/iosSimulatorArm64/debugFramework" -quiet build
+          ditto -c -k --keepParent out/RaceDayDreams.app app.zip
+      - uses: actions/upload-artifact@v4
+        with: {name: branch-ios, path: app.zip, retention-days: 7}
+  android-app:
+    needs: plan
+    if: inputs.files == 'branch' && needs.plan.outputs.android != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-java@v5
+        with: {distribution: temurin, java-version: '17'}
+      - uses: android-actions/setup-android@v3
+        with: {packages: platform-tools, log-accepted-android-sdk-licenses: false}
+      - uses: gradle/actions/setup-gradle@v4
+      - run: |
+          set -euo pipefail
+          sh scripts/retry.sh 3 sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
+          ./gradlew :app:assembleRelease
+          cp app/build/outputs/apk/release/app-release-unsigned.apk .
+      - uses: actions/upload-artifact@v4
+        with: {name: branch-android, path: app-release-unsigned.apk, retention-days: 7}
+  ios:
+    needs: [plan, ios-app]
+    if: ${{ !cancelled() && needs.plan.outputs.ios != '[]' && needs.ios-app.result != 'failure' }}
     strategy:
       fail-fast: false
       max-parallel: 4
@@ -39,12 +89,21 @@ jobs:
       TEST_RUNNER_AUDIT_DIR: /tmp/rdd-audit
     steps:
       - uses: actions/checkout@v5
-      - name: Fetch the published simulator app
+      - name: Fetch the simulator app
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 -o app.zip "$FILES/Race-Day-Dreams-0.35.0-test1-ios-simulator.zip"
-          echo "4c06a839b833717465c15228947930a2412611a350eca56273bc29133f247dac  app.zip" | shasum -a 256 -c
-          mkdir /tmp/published && ditto -x -k app.zip /tmp/published
+          mkdir /tmp/published
+          if [ "$WHICH" = branch ]; then
+            gh run download "$GITHUB_RUN_ID" -n branch-ios -D got; mv got/app.zip .
+          elif [ "$WHICH" != published ]; then
+            gh run download "$WHICH" -n ios-simulator-universal-unsigned -D got
+            (cd got && shasum -a 256 -c ./*.sha256); cat got/source-commit.txt; mv got/RaceDayDreams-simulator-universal.zip app.zip
+          else
+            file="$(awk '/simulator/{print $2}' scripts/audit/published.sha256)"
+            curl -fsSLO --retry 3 "$FILES/$file"
+            grep "$file" scripts/audit/published.sha256 | shasum -a 256 -c; mv "$file" app.zip
+          fi
+          ditto -x -k app.zip /tmp/published
       - name: Walk
         run: |
           set -euo pipefail
@@ -71,8 +130,8 @@ jobs:
           path: /tmp/rdd-audit
           retention-days: 90
   android:
-    needs: plan
-    if: needs.plan.outputs.android != '[]'
+    needs: [plan, android-app]
+    if: ${{ !cancelled() && needs.plan.outputs.android != '[]' && needs.android-app.result != 'failure' }}
     strategy:
       fail-fast: false
       matrix:
@@ -81,11 +140,23 @@ jobs:
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v5
-      - name: Fetch the published app
+      - name: Fetch the app
         run: |
           set -euo pipefail
-          curl -fsSL --retry 3 -o app.apk "$FILES/Race-Day-Dreams-0.35.0-test1.apk"
-          echo "6e81a4c1a480bd0b938ef53e256e6f1098bcc20a644789d756c89ebd77dd7fd0  app.apk" | sha256sum -c
+          if [ "$WHICH" = published ]; then
+            file="$(awk '/apk/{print $2}' scripts/audit/published.sha256)"
+            curl -fsSLO --retry 3 "$FILES/$file"
+            grep "$file" scripts/audit/published.sha256 | sha256sum -c; mv "$file" app.apk
+          else
+            if [ "$WHICH" = branch ]; then gh run download "$GITHUB_RUN_ID" -n branch-android -D got
+            else gh run download "$WHICH" -n Race-Day-Dreams-release-api-35 -D got; fi
+            sha256sum got/app-release-unsigned.apk
+            # An emulator needs some signature; this throwaway key exists only on this runner.
+            keytool -genkeypair -keystore walk.jks -storepass walking -alias walk -keyalg RSA -dname CN=walk -validity 2
+            tools="$(ls -d "$ANDROID_HOME"/build-tools/* | tail -1)"
+            "$tools/zipalign" -f 4 got/app-release-unsigned.apk app.apk
+            "$tools/apksigner" sign --ks walk.jks --ks-pass pass:walking app.apk
+          fi
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
       - uses: reactivecircus/android-emulator-runner@v2
