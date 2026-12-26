@@ -1,0 +1,1596 @@
+{
+ "S001": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51935639748/walk-android-a",
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 7,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S002": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 9,
+   "remaining": ""
+  }
+ },
+ "S003": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S004": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S005": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S006": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S007": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S008": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S010": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a",
+    "51936890193/walk-ios-b",
+    "51942294257/walk-ios-d"
+   ],
+   "states": [],
+   "pictures": 16,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-gym",
+    "51940010307/walk-android-other",
+    "51940010307/walk-android-programme",
+    "51940010307/walk-android-run",
+    "51940010307/walk-android-start",
+    "51942294257/walk-android-deep",
+    "51942294257/walk-android-lengths",
+    "51942294257/walk-android-programme"
+   ],
+   "states": [],
+   "pictures": 39,
+   "remaining": ""
+  }
+ },
+ "S011": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S012": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S014": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ },
+ "S020": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a",
+    "51936890193/walk-ios-b",
+    "51942294257/walk-ios-d"
+   ],
+   "states": [],
+   "pictures": 8,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-run",
+    "51940010307/walk-android-start",
+    "51942294257/walk-android-deep",
+    "51942294257/walk-android-programme"
+   ],
+   "states": [],
+   "pictures": 16,
+   "remaining": ""
+  }
+ },
+ "S021": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S023": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S030": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a",
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 6,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-other",
+    "51940010307/walk-android-run",
+    "51940010307/walk-android-start",
+    "51942294257/walk-android-deep"
+   ],
+   "states": [],
+   "pictures": 14,
+   "remaining": ""
+  }
+ },
+ "S031": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S032": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other",
+    "51942294257/walk-android-deep"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S033": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ },
+ "S040": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S041": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S044": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S045": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S046": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S047": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S048": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S049": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S050": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S060": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S062": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a",
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-run",
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 9,
+   "remaining": ""
+  }
+ },
+ "S064": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S065": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S067": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S069": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 8,
+   "remaining": ""
+  }
+ },
+ "S080": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 11,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 8,
+   "remaining": ""
+  }
+ },
+ "S083": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-android-deep"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S084": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-run"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S085": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-android-deep"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S090": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 9,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-other",
+    "51940010307/walk-android-start",
+    "51942294257/walk-android-deep"
+   ],
+   "states": [],
+   "pictures": 32,
+   "remaining": ""
+  }
+ },
+ "S091": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S092": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S094": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-b"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S102": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S110": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a",
+    "51936890193/walk-ios-c",
+    "51942294257/walk-ios-d"
+   ],
+   "states": [],
+   "pictures": 13,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-gym",
+    "51940010307/walk-android-start",
+    "51942294257/walk-android-deep",
+    "51942294257/walk-android-programme"
+   ],
+   "states": [],
+   "pictures": 27,
+   "remaining": ""
+  }
+ },
+ "S111": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-start",
+    "51940010307/walk-android-gym",
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 13,
+   "remaining": ""
+  }
+ },
+ "S112": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym",
+    "51942294257/walk-android-lengths"
+   ],
+   "states": [],
+   "pictures": 20,
+   "remaining": ""
+  }
+ },
+ "S113": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S114": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S118": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S124": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S126": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S128": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S130": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ },
+ "S140": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c",
+    "51942294257/walk-ios-d"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-programme",
+    "51942294257/walk-android-programme"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S141": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-android-programme"
+   ],
+   "states": [],
+   "pictures": 15,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-ios-d"
+   ],
+   "states": [],
+   "pictures": 12,
+   "remaining": ""
+  }
+ },
+ "S142": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-android-programme"
+   ],
+   "states": [],
+   "pictures": 10,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-ios-d"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S144": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c",
+    "51942294257/walk-ios-d"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-programme",
+    "51942294257/walk-android-programme"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S145": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-android-programme"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-ios-d"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ },
+ "S150": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 6,
+   "remaining": ""
+  }
+ },
+ "S151": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S152": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S153": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S154": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 6,
+   "remaining": ""
+  }
+ },
+ "S157": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S160": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S161": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S162": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S163": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S164": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-gym"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S166": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-c"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S170": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 6,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 6,
+   "remaining": ""
+  }
+ },
+ "S171": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S172": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S173": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-start"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S176": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ },
+ "S177": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ },
+ "S178": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S179": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ },
+ "S180": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ },
+ "S190": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other",
+    "51942294257/walk-android-deep"
+   ],
+   "states": [],
+   "pictures": 7,
+   "remaining": ""
+  }
+ },
+ "S191": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-android-deep"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S192": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S193": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S194": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  }
+ },
+ "S195": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 6,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S196": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S197": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51938696652/walk-android-gym",
+    "51938696652/walk-android-other",
+    "51938696652/walk-android-run",
+    "51938696652/walk-android-start",
+    "51939367843/walk-android-gym",
+    "51939367843/walk-android-other",
+    "51939367843/walk-android-run",
+    "51940010307/walk-android-gym",
+    "51940010307/walk-android-other",
+    "51940010307/walk-android-programme",
+    "51940010307/walk-android-run",
+    "51940010307/walk-android-start",
+    "51942294257/walk-android-deep",
+    "51942294257/walk-android-lengths",
+    "51942294257/walk-android-programme"
+   ],
+   "states": [],
+   "pictures": 32,
+   "remaining": ""
+  }
+ },
+ "S198": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ },
+ "S200": {
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51942294257/walk-android-deep"
+   ],
+   "states": [],
+   "pictures": 2,
+   "remaining": ""
+  }
+ },
+ "S201": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 4,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 5,
+   "remaining": ""
+  }
+ },
+ "S202": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  },
+  "android": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51940010307/walk-android-other"
+   ],
+   "states": [],
+   "pictures": 3,
+   "remaining": ""
+  }
+ },
+ "S203": {
+  "iphone": {
+   "class": "Automated native UI interaction with visual evidence",
+   "walks": [
+    "51936890193/walk-ios-a"
+   ],
+   "states": [],
+   "pictures": 1,
+   "remaining": ""
+  }
+ }
+}
