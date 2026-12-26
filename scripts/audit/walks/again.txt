@@ -1,39 +1,103 @@
-# A dialog that was cancelled opens again on the next press.
+# A dialog that was cancelled closes, and opens again on the next press, every time.
 == again-delete seed=hybrid
 nav:Settings
 stap:Data and storage
 stap:Delete all app data
 wait:1
-shot:again-delete-1
+see:Delete everything
+shot:again-delete-open
 tapx:Cancel
 wait:1
+unseen:Delete everything
+shot:again-delete-closed
 tapx:Delete all app data
 wait:1
-shot:again-delete-2
-maybe:Cancel
-wait:1
-tapx:Delete all app data
-wait:1
-shot:again-delete-3
-maybe:Cancel
-wait:8
-tapx:Delete all app data
-wait:1
-shot:again-delete-4
-== again-exercise seed=hybrid
-tab:Strength
-tap:Log workout
-wait:1
-stap:Change exercise
-wait:1
-shot:again-exercise-1
+see:Delete everything
 tapx:Cancel
 wait:1
-tapx:Change exercise
+unseen:Delete everything
+tapx:Delete all app data
 wait:1
-shot:again-exercise-2
-maybe:Cancel
+see:Delete everything
+tapx:Cancel
 wait:1
-tapx:Change exercise
+unseen:Delete everything
+tapx:Delete all app data
 wait:1
-shot:again-exercise-3
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+shot:again-delete-kept

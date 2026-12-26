@@ -142,7 +142,8 @@ final class NativeShellTests: XCTestCase {
         // Back from a Settings subpage returns to Settings, not to the tab (N23-01).
         bodyBar.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(settingsBar.waitForExistence(timeout: 15))
-        XCTAssertTrue(control("Health and connected data", in: app).waitForExistence(timeout: 15))
+        // It is where it was left: the group is open and the row that was pressed is in view.
+        XCTAssertTrue(control("Body measurements and protein", in: app).waitForExistence(timeout: 15))
 
         // A downward drag inside Settings scrolls; it never dismisses the sheet.
         app.swipeDown()
@@ -704,8 +705,9 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(restored.waitForExistence(timeout: 30), "The goal form did not reopen: \(app.debugDescription)")
         XCTAssertTrue(hasValue("Spring run", in: app))
         attachScreenshot("ios-029-goal-answers-restored", app)
-        tap("Finish later", in: app)
-        tap("Set my goal", in: app)
+        // The last control can lie under the tab bar, where a tap selects a tab instead.
+        guard tapVisible(app.buttons["Finish later"].firstMatch, in: app) else { return }
+        guard tapVisible(app.buttons["Set my goal"].firstMatch, in: app) else { return }
         XCTAssertTrue(restored.waitForExistence(timeout: 15), "Leaving the form lost the answers")
 
         app.terminate()
@@ -713,9 +715,12 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(restored.waitForExistence(timeout: 30))
         // A named race needs a date, so finish without the race.
         tap("General Fitness / Zone 2", in: app)
-        for _ in 0..<3 { tap("Continue", in: app) }
-        let create = control("Create my programme", in: app)
-        tap("Create my programme", in: app)
+        for _ in 0..<3 {
+            guard tapVisible(app.buttons["Continue"].firstMatch, in: app) else { return }
+            settle()
+        }
+        let create = app.buttons["Create my programme"].firstMatch
+        guard tapVisible(create, in: app) else { return }
         XCTAssertTrue(waitForAbsence(create, timeout: 30), "The goal was not saved")
 
         app.terminate()

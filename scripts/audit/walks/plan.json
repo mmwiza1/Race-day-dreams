@@ -1,9 +1,34 @@
 {
  "ios": [
   {
-   "name": "again",
+   "name": "live",
    "device": "iPhone-17",
-   "walks": "again"
+   "walks": "fixes live end again"
+  },
+  {
+   "name": "plan",
+   "device": "iPhone-17",
+   "walks": "planned r351 run"
+  },
+  {
+   "name": "settings",
+   "device": "iPhone-17",
+   "walks": "other"
+  },
+  {
+   "name": "gym",
+   "device": "iPhone-17",
+   "walks": "programme gym close"
+  },
+  {
+   "name": "setup",
+   "device": "iPhone-17",
+   "walks": "start"
+  },
+  {
+   "name": "small",
+   "device": "iPhone-SE-3rd-generation",
+   "walks": "small"
   }
  ],
  "android": [
