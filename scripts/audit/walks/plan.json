@@ -1,16 +1,16 @@
 {
  "ios": [
   {
-   "name": "last",
+   "name": "closing",
    "device": "iPhone-17",
-   "walks": "last"
+   "walks": "closing"
   }
  ],
  "android": [
   {
-   "name": "last",
+   "name": "closing",
    "api": 35,
-   "walks": "seed last"
+   "walks": "seed closing"
   }
  ]
 }
