@@ -1,21 +1,10 @@
 {
- "ios": [
-  {
-   "name": "m",
-   "device": "iPhone-17",
-   "walks": "planned last"
-  },
-  {
-   "name": "n",
-   "device": "iPhone-SE-3rd-generation",
-   "walks": "start"
-  }
- ],
+ "ios": [],
  "android": [
   {
-   "name": "last6",
+   "name": "run7",
    "api": 35,
-   "walks": "seed planned last"
+   "walks": "seed planned androidrun"
   }
  ]
 }

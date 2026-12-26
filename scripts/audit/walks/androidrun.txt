@@ -1,0 +1,76 @@
+== ar-gps seed=planned android allow=1
+host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Run now
+stap:Free run
+wait:2
+host:route 3.5 51.5000,-0.1200 51.5030,-0.1200 51.5030,-0.1150
+wait:25
+pages:run-live:2
+top
+tap:Route
+wait:2
+shot:run-live-route
+shell:cmd statusbar expand-notifications
+wait:2
+shot:run-notification
+shell:cmd statusbar collapse
+home
+open
+wait:3
+shot:run-live-back
+tap:Pause
+wait:1
+shot:run-paused
+tap:Resume
+wait:4
+tap:Finish & save
+wait:2
+pages:run-finish:2
+maybe:Save recorded run
+wait:5
+pages:run-saved:6
+host:sql select count(*) from activities
+== ar-interrupted seed=planned android allow=1
+host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Run now
+stap:Free run
+wait:12
+relaunch
+wait:2
+pages:interrupted-home:2
+== ar-denied seed=planned android
+host:privacy revoke location
+tab:Home
+stap:Run now
+stap:Free run
+wait:2
+stap:Start GPS recording
+wait:2
+shot:run-permission
+maybe:Don
+wait:2
+pages:run-denied:2
+== ar-treadmill seed=planned android
+tab:Home
+stap:Run now
+stap:treadmill
+wait:2
+pages:treadmill-form:3
+== ar-record seed=planned android
+tab:Plan
+stap:Easy run
+wait:1
+stap:Record actual run
+wait:2
+pages:record-run:4
+== ar-raceadd seed=hybrid android
+tab:Home
+stap:Your races
+pages:season:2
+stap:Add a race
+wait:1
+pages:race-form:3
