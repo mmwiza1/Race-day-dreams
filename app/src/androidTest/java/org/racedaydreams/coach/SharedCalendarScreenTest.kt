@@ -83,7 +83,13 @@ class SharedCalendarScreenTest {
             .onNodeWithContentDescription("17 November 2026, today, selected.", substring = true)
             .performScrollTo()
             .performClick()
-        compose.onNodeWithText(label).performScrollTo().assertIsDisplayed()
+        // The page stays in place here, as it does on iPhone, so only the panel's own rule can
+        // close it.
+        compose.runOnIdle { opened.set(null) }
+        compose.onNodeWithText(label).performScrollTo().assertIsDisplayed().performClick()
+        compose.runOnIdle { assertEquals(planned.id(), opened.get()) }
+        compose.onNodeWithText(label).assertDoesNotExist()
+        compose.onNodeWithText("November 2026").assertIsDisplayed()
     }
 
     @Test

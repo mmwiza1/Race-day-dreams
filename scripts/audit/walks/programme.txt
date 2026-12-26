@@ -52,6 +52,7 @@ wait:1
 shot:cal-day-gym
 stap:Full body
 wait:2
+i unseen:Close sheet
 pages:nav-cal-gym:4
 == prog-nav-done seed=active
 tab:Calendar

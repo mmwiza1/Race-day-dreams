@@ -249,7 +249,26 @@ fun SharedActivityCalendarScreen(
     var showDay by rememberSaveable { mutableStateOf(false) }
     val day = dates.parse(focus)
     val month = state.calendarView == "Month"
-    val open = CalendarLinks(workout, strength, activity, climb, createStrength, openRaces)
+    // iPhone keeps this page beneath the one it opens, so the day panel must close itself (NAV-01).
+    fun <T> leaving(go: (T) -> Unit): (T) -> Unit = {
+        showDay = false
+        go(it)
+    }
+    val open =
+        CalendarLinks(
+            leaving(workout),
+            leaving(strength),
+            leaving(activity),
+            leaving(climb),
+            {
+                showDay = false
+                createStrength()
+            },
+            {
+                showDay = false
+                openRaces()
+            },
+        )
     Column(Modifier.fillMaxSize()) {
         ViewSelector(
             listOf("List" to Glyph.LIST, "Week" to Glyph.VOLUME, "Month" to Glyph.CALENDAR),
