@@ -1,0 +1,258 @@
+== last-live seed=hybrid audit
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:Review suggested workout
+wait:4
+stap:Start generated workout
+wait:4
+top
+a raw
+stap:Save actual set
+wait:1
+shot:live-empty-tap
+field:1
+type:10
+hide
+wait:1
+shot:live-typed
+a raw
+stap:Save actual set
+wait:2
+pages:live-set-saved:3
+stap:Start rest timer
+wait:1
+top
+pages:live-rest:2
+stap:Pause workout
+wait:1
+shot:live-paused
+stap:Resume workout
+wait:1
+host:save live
+== last-recover seed=live
+pages:recover-home:2
+tab:Strength
+pages:recover-strength:2
+stap:Continue workout
+wait:2
+pages:recover-live:2
+stap:Discard unfinished workout
+wait:1
+shot:live-discard-ask
+== last-finish seed=live
+tab:Strength
+stap:Continue workout
+wait:2
+stap:Finish and save workout
+wait:1
+shot:finish-early-ask
+tap:Finish early and save
+wait:3
+pages:gym-summary:5
+host:sql select count(*) from strength_sessions
+tab:Progress
+tap:Strength training
+pages:progress-after-gym:3
+== last-plates seed=hybrid
+tab:Strength
+tap:Log workout
+a stap:Log strength workout
+wait:1
+pages:log-form:4
+top
+stap:Plates
+wait:1
+pages:plates:2
+== last-log seed=hybrid audit
+tab:Strength
+tap:Log workout
+a stap:Log strength workout
+wait:1
+stap:Fill in last
+wait:1
+stap:Save exercise
+wait:2
+pages:log-saved:3
+back
+wait:1
+shot:log-guard
+relaunch
+tab:Strength
+shot:log-after-restart
+== last-logblock seed=hybrid
+tab:Strength
+tap:Log workout
+a stap:Log strength workout
+wait:1
+stap:Add a block
+wait:1
+pages:log-block:3
+== last-block seed=hybrid audit
+tab:Strength
+tap:Gym now
+stap:Build a workout
+i stap:Plan by time or blocks
+stap:45 min
+wait:1
+pages:blocks:3
+stap:Add block
+wait:1
+pages:block-kind:4
+== last-builder seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build a workout
+stap:Workout name
+type:Audit legs
+hide
+stap:Add exercise
+stap:Back Squat
+wait:1
+stap:Minimum repetitions
+type:8
+hide
+stap:Maximum repetitions
+type:12
+hide
+stap:Save exercise
+wait:1
+pages:builder-exercise:3
+stap:Save as a favourite
+wait:1
+shot:builder-favourite
+stap:Start this workout
+wait:3
+pages:builder-live:2
+== last-delete seed=planned
+tab:Plan
+stap:View strength
+wait:1
+pages:gym-detail:4
+stap:Delete workout
+wait:1
+shot:gym-delete-ask
+== last-practice seed=hybrid
+tab:Strength
+stap:Example HYROX
+stapx:Practice
+wait:1
+stap:Review this workout
+wait:3
+a shot:hx-first-press
+a stap:Review this workout
+a wait:3
+pages:hx-review2:5
+i stap:Back to Gym Now
+i wait:3
+i shot:hx-back-entry
+i stap:Build a workout
+i wait:2
+stap:Start this workout
+wait:4
+pages:hx-live2:3
+== last-raceday seed=planned allow=1
+i host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Race preparation
+stap:Prepare / start race
+wait:3
+pages:race-run:3
+== last-notes seed=hybrid android allow=1
+host:location 51.5000,-0.1200
+tab:Home
+top
+stap:Run now
+stap:Free run
+wait:6
+shell:cmd statusbar expand-notifications
+wait:2
+shot:run-notification
+dump
+shell:cmd statusbar collapse
+== last-custom-run seed=hybrid android
+tab:Home
+top
+stap:Run now
+stap:Custom workout
+wait:1
+pages:run-builder:3
+== last-rationale seed=hybrid android
+shell:am start -n org.racedaydreams/.health.HealthPermissionRationaleActivity
+wait:3
+pages:health-rationale:3
+== last-race-remove seed=hybrid
+tab:Home
+stap:Your races
+stap:Edit race
+wait:1
+stap:Remove this race
+wait:1
+shot:race-remove-ask
+tap:Remove race
+wait:3
+pages:race-removed:3
+== last-weight seed=hybrid
+tab:Home
+stap:Add weight
+wait:1
+pages:body-add:2
+field:1
+clear
+type:900
+hide
+stap:Save
+wait:1
+shot:body-invalid
+== last-dream seed=hybrid ios
+nav:Settings
+stapx:Training
+stap:Dream Route settings
+wait:1
+pages:set-dream:3
+== last-own seed=hybrid audit
+tab:Strength
+stap:Create programme
+a stap:Build or review programmes
+stap:Build a programme from scratch
+stap:Add training block
+wait:1
+tap:Save locally
+wait:1
+stap:Add workout
+wait:1
+tap:Save locally
+wait:1
+pages:own-workout:3
+stap:Add exercise
+wait:1
+pages:own-pick:2
+== last-dark seed=hybrid theme=dark ios
+pages:dark-home:2
+tab:Plan
+shot:dark-plan
+tab:Calendar
+shot:dark-calendar
+tab:Progress
+shot:dark-progress
+tab:Strength
+shot:dark-strength
+== last-huge seed=hybrid text=huge ios
+pages:huge-home:3
+tab:Plan
+shot:huge-plan
+tab:Calendar
+shot:huge-calendar
+tab:Progress
+pages:huge-progress:2
+tab:Strength
+pages:huge-strength:2
+tap:Gym now
+pages:huge-gym:2
+== last-years seed=years ios
+pages:years-home:1
+tab:Calendar
+pages:years-calendar:2
+tab:Progress
+pages:years-progress:3

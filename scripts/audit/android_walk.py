@@ -89,11 +89,12 @@ def run(s):
     elif c == "nav": tap(a, True)
     elif c == "field":
         for _ in range(12):
-            f = [n for n in nodes() if n["k"] == "EditText" and n["b"][3] - n["b"][1] > 60]
+            # A set box has no name of its own: the live workout reports it as nameless plain text.
+            f = [n for n in nodes() if (n["k"] == "EditText" or n["k"] == "TextView" and n["c"] and not n["t"] and not n["d"]) and n["b"][3] - n["b"][1] > 60]
             if len(f) >= int(a): b = f[int(a) - 1]["b"]; sh("input", "tap", str((b[0] + b[2]) // 2), str((b[1] + b[3]) // 2)); time.sleep(1); return
             swipe(True, .3)
         raise Stop("no field " + a)
-    elif c == "raw": [log("  RAW " + x[:420]) for x in re.findall(r"<node [^>]*EditText[^>]*>", tree())]
+    elif c == "raw": [log("  RAW " + x[:420]) for x in re.findall(r"<node [^>]*>", tree()) if "EditText" in x or 'focusable="true"' in x and ' text="" ' in x and 'content-desc=""' in x]
     elif c == "xy": sh("input", "tap", *a.split(",")); time.sleep(.8)
     elif c == "type": sh("input", "text", a.replace(" ", "%s")); time.sleep(.5)
     elif c == "clear": sh("input", "keyevent", "KEYCODE_MOVE_END", *["KEYCODE_DEL"] * int(a or 12)); time.sleep(.3)
