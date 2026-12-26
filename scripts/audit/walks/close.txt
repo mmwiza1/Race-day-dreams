@@ -1,0 +1,86 @@
+== close-move seed=planned audit
+tab:Home
+stap:View workout
+stap:Move or skip
+wait:1
+shot:run-move-open
+stap:Move this workout only
+wait:2
+shot:run-move-same
+stap:Skip this session
+wait:3
+pages:run-skipped:2
+tab:Home
+pages:home-skipped:2
+tab:Plan
+pages:plan-skipped:3
+== close-gymmove seed=active audit
+tab:Strength
+stap:Recovery & training
+wait:1
+stap:Review schedule options
+wait:1
+pages:gym-move-options:4
+stap:Preview move to
+wait:3
+pages:gym-move-preview:4
+== close-planned seed=active
+tab:Strength
+tap:Gym now
+stap:Start planned workout
+wait:3
+pages:planned-gym:4
+== close-extra seed=active
+tab:Strength
+tap:Gym now
+stap:Design a workout for me
+stap:Review suggested workout
+wait:4
+stap:Start generated workout
+wait:4
+top
+field:1
+type:10
+hide
+stap:Save actual set
+wait:2
+stap:Finish and save workout
+wait:1
+tap:Finish early and save
+wait:3
+pages:extra-summary:4
+stap:Keep as extra workout
+wait:1
+shot:extra-ask
+== close-template seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Favourite workouts
+wait:1
+pages:favourites:2
+== close-cond seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build a workout
+i stap:Plan by time or blocks
+wait:1
+pages:blocks-entry:3
+== close-pin seed=active android
+nav:Settings
+stap:Widgets
+stap:Race countdown
+wait:3
+shot:widget-pin-ask
+maybe:Add to home screen
+maybe:Add automatically
+wait:2
+nav:Settings
+stap:Widgets
+stap:Week plan
+wait:3
+maybe:Add to home screen
+maybe:Add automatically
+wait:2
+home
+wait:3
+shot:widget-launcher
