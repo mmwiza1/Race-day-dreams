@@ -93,10 +93,25 @@ fun SharedTrainingPlanScreen(
                 }
                 strengthProgramme?.let { StrengthProgrammeLink(it) }
             } else ScreenHeader(Discipline.RUNNING, Glyph.FLAG, "Your programme", "Plan")
+            val strengthFirst =
+                state.primaryFocus == org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH
+            // NAV-06: strength is this athlete's plan, so it is offered before running.
+            if (strengthDates == null && strengthFirst)
+                Panel {
+                    Text(
+                        "Strength",
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Bold,
+                    )
+                    Text(
+                        "No strength programme yet. Create one to see your week here, or train from Strength whenever you like."
+                    )
+                    CoachButton("Create a strength programme", createStrength)
+                }
             races?.let { open -> SeasonRow(state, today, open) }
             Panel {
                 Text(
-                    if (strengthDates != null) "Running" else "Your next chapter",
+                    if (strengthDates != null || strengthFirst) "Running" else "Your next chapter",
                     style = MaterialTheme.typography.titleLarge,
                     fontWeight = FontWeight.Bold,
                 )

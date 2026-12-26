@@ -194,6 +194,8 @@ pages:race-removed:3
 tab:Home
 stap:Add weight
 wait:1
+maybe:Record a measurement
+wait:1
 pages:body-add:2
 field:1
 clear

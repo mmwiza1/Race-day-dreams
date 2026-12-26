@@ -166,6 +166,36 @@ class Reliability0351ScreenTest {
         }
     }
 
+    /** NAV-06: with no programme yet, a strength-first athlete is offered one before running. */
+    @Test
+    fun strengthFirstWithoutAProgrammeIsOfferedOne() {
+        val state =
+            CoachUiState(
+                loading = false,
+                primaryFocus = org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH,
+            )
+        show {
+            SharedTrainingPlanScreen(
+                state,
+                AndroidCoachCalendarDates,
+                { "Week of $it" },
+                { formatDistance(it, state) },
+                { actions.add("generate") },
+                { _, _ -> },
+                {},
+                { actions.add("goal") },
+                {},
+                { _, _ -> },
+                { _, _, _ -> },
+                {},
+                createStrength = { actions.add("create") },
+            )
+        }
+        press("Create a strength programme")
+        press("Set my goal")
+        compose.runOnIdle { assertEquals(listOf("create", "goal"), actions) }
+    }
+
     /** NAV-01: a session that is gone says so and offers a way on. */
     @Test
     fun aMissingSessionIsExplained() {

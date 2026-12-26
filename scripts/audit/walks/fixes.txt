@@ -41,8 +41,7 @@ pages:climb-all:2
 nav:Settings
 stap:Widgets
 wait:1
-a stap:New widgets start
-i xy:100,265
+stap:New widgets start
 wait:2
 pages:widget-setup:6
 stapx:Clear
