@@ -139,15 +139,8 @@ stapx:Practice
 wait:1
 stap:Review this workout
 wait:3
-a shot:hx-first-press
-a stap:Review this workout
-a wait:3
+shot:hx-first-press
 pages:hx-review2:5
-i stap:Back to Gym Now
-i wait:3
-i shot:hx-back-entry
-i stap:Build a workout
-i wait:2
 stap:Start this workout
 wait:4
 pages:hx-live2:3
@@ -214,7 +207,8 @@ pages:set-dream:3
 == last-own seed=hybrid audit
 tab:Strength
 stap:Create programme
-a stap:Build or review programmes
+stap:Build my own
+wait:1
 stap:Build a programme from scratch
 stap:Add training block
 wait:1

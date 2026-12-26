@@ -1,6 +1,6 @@
 == r-hyrox-first seed=empty
 stap:Train for a race
-a maybe:Looks right
+a stap:Looks right
 stap:HYROX
 stap:Continue
 wait:1
@@ -14,7 +14,7 @@ wait:4
 pages:r-hyrox-race:3
 == r-setup-problem seed=empty
 stap:Train for a race
-a maybe:Looks right
+a stap:Looks right
 stapx:10K
 stap:I have a specific race in mind
 stap:Continue
@@ -29,8 +29,7 @@ stapx:Practice
 wait:1
 stap:Review this workout
 wait:3
-see:Start this workout
-pages:r-practice-first:3
+shot:r-practice-first
 stap:Start this workout
 wait:4
 pages:r-practice-live:2
@@ -48,14 +47,20 @@ stap:View workout
 wait:1
 pages:r-planned:6
 top
-stap:Skip
+stap:Move or skip
+wait:1
+down
+shot:r-planned-options
+stap:Skip this
 wait:2
 shot:r-planned-skip
 == r-planned-move seed=planned
 tab:Home
 stap:View workout
 wait:1
-stap:Move
+stap:Move or skip
+wait:1
+stap:Move to
 wait:2
 shot:r-planned-move
 == r-delete-cancel seed=hybrid
@@ -67,6 +72,7 @@ pages:r-delete:3
 tapx:Cancel
 wait:1
 shot:r-delete-cancelled
+relaunch
 tab:Home
 pages:r-delete-kept:2
 == r-settings-dark seed=hybrid theme=dark
@@ -103,13 +109,13 @@ tab:Calendar
 tapx:List
 pages:r-huge-list:3
 tab:Strength
-stap:Exercise library
+stap:Exercises
 stap:Back Squat
 wait:2
 pages:r-huge-exercise:3
 == r-exercise seed=hybrid
 tab:Strength
-stap:Exercise library
+stap:Exercises
 wait:1
 pages:r-library:2
 stap:Back Squat
@@ -118,3 +124,22 @@ pages:r-exercise:3
 back
 wait:1
 shot:r-library-back
+== r-own-programme seed=hybrid
+tab:Strength
+stap:Create programme
+wait:1
+stap:Build my own
+wait:1
+pages:r-own:2
+stap:Build a programme from scratch
+wait:2
+shot:r-own-draft
+== r-settings-keep seed=hybrid
+nav:Settings
+stap:Appearance
+stapx:Teal
+wait:1
+relaunch
+nav:Settings
+stap:Appearance
+pages:r-set-kept:2

@@ -34,7 +34,9 @@ fun SharedStrengthGenerationScreen(
     onBack: () -> Unit,
     onActivated: () -> Unit,
     initialDraftId: String? = null,
+    buildOwn: (() -> Unit)? = null,
 ) {
+    val hostBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current
     var section by rememberSaveable { mutableStateOf("library") }
     var templateId by rememberSaveable { mutableStateOf<String?>(null) }
     var workoutId by rememberSaveable { mutableStateOf<String?>(null) }
@@ -72,9 +74,11 @@ fun SharedStrengthGenerationScreen(
     }
     key(section, state.draft?.id(), workoutId) {
         CoachPage {
-            TextButton(onClick = ::back, enabled = enabled) {
-                Text(if (workoutId != null) "Programme preview" else "Back")
-            }
+            // The first page's "Back" only leaves the screen; native navigation already has that.
+            if (section != "library" || !hostBack)
+                TextButton(onClick = ::back, enabled = enabled) {
+                    Text(if (workoutId != null) "Programme preview" else "Back")
+                }
             CoachHeading(
                 when (section) {
                     "configure" -> "Shape your programme"
@@ -108,6 +112,14 @@ fun SharedStrengthGenerationScreen(
                 ) {
                     Text("Generate from my preferences")
                 }
+                if (buildOwn != null)
+                    OutlinedButton(
+                        onClick = buildOwn,
+                        enabled = enabled,
+                        modifier = Modifier.fillMaxWidth(),
+                    ) {
+                        Text("Build my own or open a draft")
+                    }
                 OutlinedButton(onClick = model::openHistory, enabled = enabled) {
                     Text("Programme revision history")
                 }

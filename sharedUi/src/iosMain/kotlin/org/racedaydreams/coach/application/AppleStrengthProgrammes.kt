@@ -101,6 +101,7 @@ internal fun AppleStrengthProgrammes(
                 {},
                 onBack = { if (reviewDraftId == null) leave() else onBack() },
                 onActivated = activated,
+                buildOwn = { page = ProgrammePage.BUILDER }.takeIf { reviewDraftId == null },
             )
         ProgrammePage.CUSTOM ->
             SharedCustomStrengthExerciseScreen(

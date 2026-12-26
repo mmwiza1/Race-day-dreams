@@ -47,6 +47,10 @@ fun NavGraphBuilder.strengthGraph(
                 programmeModel().reload()
                 if (!nav.popBackStack("gym", false)) nav.navigate("gym") { launchSingleTop = true }
             },
+            buildOwn = {
+                if (!nav.popBackStack("gym-programme-builder", false))
+                    nav.navigate("gym-programme-builder")
+            },
         )
     }
     composable("strength/recovery") {

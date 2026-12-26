@@ -23,24 +23,24 @@
  ],
  "android": [
   {
-   "name": "plan",
-   "api": 35,
-   "walks": "seed planned run"
-  },
-  {
    "name": "gym",
    "api": 35,
-   "walks": "seed programme gym"
+   "walks": "seed programme close"
   },
   {
    "name": "new",
    "api": 35,
-   "walks": "start seed planned r351"
+   "walks": "seed planned r351 androidrun"
   },
   {
-   "name": "rest",
+   "name": "live",
    "api": 35,
-   "walks": "seed planned fixes last other"
+   "walks": "seed end last"
+  },
+  {
+   "name": "small",
+   "api": 35,
+   "walks": "seed fixes extra"
   }
  ]
 }

@@ -38,6 +38,7 @@ pages:build-one:4
 tab:Strength
 tap:Log workout
 pages:log:5
+a stap:Log strength workout
 stap:Save
 shot:log-invalid
 == gym-history seed=hybrid audit
@@ -46,7 +47,7 @@ stap:Recent workouts
 stapn:2:See all
 wait:1
 pages:gym-history:2
-stap:Back Squat
+stap:exercises
 pages:gym-detail:5
 == gym-goals seed=hybrid audit
 tab:Strength
@@ -104,5 +105,3 @@ tab:Progress
 top
 stap:Training trends
 pages:trends:6
-stap:Warm-ups
-pages:routines:3

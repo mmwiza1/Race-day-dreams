@@ -200,11 +200,21 @@ internal fun SectionHeaderCard(
                 Box(
                     Modifier.size(40.dp)
                         .clip(androidx.compose.foundation.shape.CircleShape)
-                        .background(MaterialTheme.colorScheme.primaryContainer)
+                        // An open section has the circle's own colour behind it, so they change
+                        // places.
+                        .background(
+                            if (open) MaterialTheme.colorScheme.primary
+                            else MaterialTheme.colorScheme.primaryContainer
+                        )
                         .clearAndSetSemantics {},
                     contentAlignment = Alignment.Center,
                 ) {
-                    GlyphIcon(glyph, MaterialTheme.colorScheme.onPrimaryContainer, 22.dp)
+                    GlyphIcon(
+                        glyph,
+                        if (open) MaterialTheme.colorScheme.onPrimary
+                        else MaterialTheme.colorScheme.onPrimaryContainer,
+                        22.dp,
+                    )
                 }
             Column(Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(2.dp)) {
                 Text(
