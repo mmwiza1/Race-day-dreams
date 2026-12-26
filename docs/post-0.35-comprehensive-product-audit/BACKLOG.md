@@ -4,8 +4,8 @@ Every finding, most important first: severity, then proposed release, then size.
 
 | # | Finding | Kind | Severity | Size | Release | Change |
 |---|---|---|---|---|---|---|
-| 1 | **REL-01** Health connections have not been proven on phones | Phone check | High | S | Owner, any time | Run section 1 of the device checklist and keep a diagnostics file. |
-| 2 | **REL-02** Recording, timers, notifications, widgets and battery have not been proven on phones | Phone check | High | M | Owner, any time | Run sections 2 to 5 of the checklist. |
+| 1 | **REL-01** Health connections have not been proven on phones | Phone check | High | S | Owner, any time | Do checks 2 to 6 of the device checklist and keep a diagnostics file. |
+| 2 | **REL-02** Recording, timers, notifications, widgets and battery have not been proven on phones | Phone check | High | M | Owner, any time | Do checks 7, 8 and 12 to 16 of the device checklist. |
 | 3 | **NAV-01** Opening a planned gym workout from Calendar gives an empty past-workout form | Navigation | High | S | 0.35.1 | Use one shared route for planned strength on both platforms, look in both programmes, and add a test for each. Fall back to the form only for a past day with no plan. |
 | 4 | **FUNC-02** On Android, "Create programme" on the Strength tab opens the old six-week generator | Function | High | M | 0.35.1 | Send every "create" button to the current generator. Keep old programmes readable, then retire the old generator. |
 | 5 | **COACH-05** Programmes largely ignore longer session lengths | Coaching | High | M | 0.36 | Fill towards the asked time within safe weekly sets for the level (more exercises, warm-up, longer rest, optional conditioning), and say plainly when the app chooses to stay shorter. |

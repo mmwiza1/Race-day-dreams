@@ -5,7 +5,7 @@ Simulated athletes show how the rules behave. They do not show that real people 
 ## Is the research honest?
 
 Yes, mostly. The policy documents for 0.33, 0.34 and 0.35 label each rule as evidence, adapted evidence, convention, own judgement or not enough evidence.
-Sources sit in those documents; 140 different links were collected. In this audit:
+Sources sit in those documents ([strength](../strength-goals-0.33/17A-RESEARCH-AND-ARCHITECTURE.md), [conditioning](../conditioning-0.34/18A-RESEARCH-AND-POLICY.md), [HYROX](../hyrox-0.35/19A-RESEARCH-AND-POLICY.md)); 140 different links were collected. In this audit:
 
 - The current HYROX rulebooks (Singles, Doubles, Relay, Adaptive) are still at the linked addresses.
 - Three MDPI papers opened and match what is claimed. 23 PubMed Central links answered with a robot check, so **their content was not read again**.
@@ -44,6 +44,19 @@ Synthetic assumptions: halves on 9 May (B), 16 May (A) and 30 May (B), HYROX on 
 Partly by design. A step needs two sessions at the top of the range at the planned effort, then the smallest real weight step. In steady training that gives 22 steps in 26 weeks.
 Without recorded effort it gives 15. A successful lifter is therefore not held back for long; a lifter who does not record effort is. The app should say that recording effort brings faster steps.
 
+## Does a workout fill the time asked for?
+
+No, for 45 minutes and more (COACH-05). Mean planned minutes over a 12-week programme, three days a week ([all values](data/programme-duration.tsv)):
+
+| Equipment, level | Asked 20 | Asked 45 | Asked 60 | Asked 90 |
+|---|---|---|---|---|
+| Bodyweight, beginner | 20 | 22 | 22 | 22 |
+| Full gym, beginner | 19 | 21 | 21 | 21 |
+| Full gym, intermediate | 27 | 49 | 49 | 49 |
+| Full gym, experienced | 27 | 52 | 55 | 55 |
+
+A short beginner workout can be right. Asking for a time and then not using it, without a word, is not. It is the other side of an earlier finding (PA26-002), when workouts ran over.
+
 ## By discipline
 
 - **Running.** The strongest coaching here: levels, taper, several races, return after a break. Weakest at long preparations (COACH-03).
@@ -60,14 +73,14 @@ Scores are judgements to the nearest five.
 | | Running | Strength | Conditioning | Bouldering | HYROX | Hybrid | Health |
 |---|---|---|---|---|---|---|---|
 | Research foundation | 80 | 85 | 75 | 60 | 75 | 70 | 80 |
-| Personal fit | 80 | 80 | 75 | 45 | 75 | 75 | 75 |
-| Programme structure | 75 | 80 | 75 | 30 | 75 | 70 | – |
+| Personal fit | 80 | 70 | 75 | 45 | 75 | 75 | 75 |
+| Programme structure | 75 | 70 | 75 | 30 | 75 | 70 | – |
 | Progression | 65 | 75 | 70 | 35 | 65 | 65 | – |
 | Adaptation | 75 | 75 | 65 | 45 | 70 | 70 | 70 |
 | Recovery | 75 | 80 | 70 | 60 | 75 | 60 | 75 |
 | Explained in plain words | 85 | 85 | 75 | 70 | 80 | 80 | 85 |
 | Equipment choices | – | 80 | 80 | – | 75 | – | – |
 | Works over months (simulated) | 65 | 75 | 70 | 35 | 65 | 60 | – |
-| **Mean, to the nearest five** | **75** | **80** | **75** | **50** | **75** | **70** | **75** |
+| **Mean, to the nearest five** | **75** | **75** | **75** | **50** | **75** | **70** | **75** |
 
 Highest-value improvements: see full rest days across sports, limit running after the last race, let long plans keep building, show the effect of races on a strength goal.

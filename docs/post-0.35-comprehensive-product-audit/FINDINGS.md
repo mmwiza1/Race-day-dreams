@@ -166,7 +166,7 @@ Severity: Critical 0, High 6, Medium 17, Low 17, Informational 1. Total 41.
 - **Source:** sharedHealth
 - **Cause:** No device here
 - **Impact:** The most personal data path is unproven
-- **Remediation:** Run section 1 of the device checklist and keep a diagnostics file.
+- **Remediation:** Do checks 2 to 6 of the device checklist and keep a diagnostics file.
 - **Effort:** S
 - **Dependencies:** Owner's phone
 - **Confidence:** High
@@ -191,7 +191,7 @@ Severity: Critical 0, High 6, Medium 17, Low 17, Informational 1. Total 41.
 - **Source:** Platform code
 - **Cause:** No device here
 - **Impact:** A lost long run is the worst failure this app could have
-- **Remediation:** Run sections 2 to 5 of the checklist.
+- **Remediation:** Do checks 7, 8 and 12 to 16 of the device checklist.
 - **Effort:** M
 - **Dependencies:** Owner's phone
 - **Confidence:** High

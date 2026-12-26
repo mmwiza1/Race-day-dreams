@@ -50,7 +50,7 @@ The post-0.26 audits left 30 technical (PA26) and 34 interactive (UX26) findings
 | Mitigated, limit remains | PA26-003 (hand-over-hand pulls and rower sets are not chosen automatically, by decision); PA26-004 (few bodyweight pulling and arm options); PA26-022 (outside causes of CI failure) |
 | Resolved since 0.31 | PA26-023 (health trends and saving runs on iPhone, 0.32) |
 | Waiting for a phone | USER-BUG-001 (Health Connect on the Galaxy S24), Android 17, Apple Health, GPS permission, widgets on a launcher, TalkBack and VoiceOver, battery |
-| Regressions found by this audit | Listed in the findings register with the earlier number |
+| Regressions of closed findings | None confirmed. NAV-01 and NAV-05 affect programmes from the current generator; when they first appeared was not established |
 
 "Resolved" rests on the register of each release and on its tests passing in run 51845454344 on the
 released source. Items marked interactive in the coverage matrix were also seen again in the app.
