@@ -26,6 +26,7 @@ A repair release. Buttons lead where they say, iPhone catches up with Android, a
 - The iPhone widget pages in Settings drew their parts on top of each other.
 - Strength workouts in Calendar, Plan and Home could open the wrong page or none.
 - "Create a gym programme" opened an older form. It now opens the current one.
+- On iPhone, the Calendar's day panel stayed on top of the workout it opened, and a finished workout's time could lose its last digit.
 - Strength goals ignored effort recorded as reps in reserve.
 - Some forms showed a technical message instead of saying what to correct.
 - Home called a day without a plan a rest day.
