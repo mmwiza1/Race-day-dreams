@@ -6,6 +6,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
+import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.time.*
 import org.junit.Assert.*
@@ -62,6 +63,8 @@ class Reliability0351ScreenTest {
         next()
         compose.onNodeWithTag("goal-problem").assert(hasText("race date", substring = true))
         compose.onNodeWithText("Race date").performScrollTo().performTextReplacement("${day.plusWeeks(12)}")
+        // The keyboard opens after typing and moves the page; close it before tapping.
+        closeSoftKeyboard()
         next()
         compose.onNodeWithText("Step 2 of 4 · Your approach").assertExists()
         next()
