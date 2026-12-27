@@ -1,0 +1,490 @@
+package org.racedaydreams.domain.coaching
+
+import java.io.File
+import java.util.Locale
+import kotlin.test.*
+import org.racedaydreams.domain.*
+import org.racedaydreams.domain.climbing.PlannedClimb
+import org.racedaydreams.domain.hyrox.*
+import org.racedaydreams.domain.race.*
+import org.racedaydreams.domain.recovery.HybridCoordination
+import org.racedaydreams.domain.settings.PrimaryFocus
+import org.racedaydreams.domain.strength.*
+import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.time.DayOfWeek.*
+
+/**
+ * 0.37: whole seasons for invented athletes, before and after. Set SEASON_OUT to write the tables;
+ * SEASON_CHECK=0 only measures, for the older release.
+ */
+class SeasonAssurance037Test {
+    private val checked = System.getenv("SEASON_CHECK") != "0"
+
+    private fun f(value: Double) = "%.1f".format(Locale.ROOT, value)
+
+    @Test
+    fun everySeason() {
+        val days =
+            StringBuilder(
+                "season\tdate\tday\tkind of day\trun\trun km\tgym\tminutes\thard leg sets\tall leg sets\tother sets\n"
+            )
+        val weeks =
+            StringBuilder(
+                "season\tweek\tmonday\trace\trun km\tlong run km\tkey runs\tgym sessions\thard leg sets\tall leg sets\tother sets\tsingle-leg sets\tgoal lift sets\tHYROX\tin-workout run m\tconditioning\tcomplete rest days\teasy running days\tdemanding leg days in a row\n"
+            )
+        val summary =
+            StringBuilder(
+                "season\tweeks\tcomplete rest days\tlongest without rest\tlongest run of demanding leg days\tdays with 3+ demanding leg days in a row\tgym with demanding legs before a hard run\tof those before a long run\thard leg sets before a hard run\tall leg sets before a hard run\tpeak km\tpeak week\tlongest run km\tlargest rise after a race week %\tgoal lift sets\tgoal lift weeks\tsingle-leg sets\tstation weeks\tlongest gap without stations\tmost in-workout run m\tadvice shown\tdifferent advice\tno rest day notes\n"
+            )
+        val volume =
+            StringBuilder(
+                "season\tmuscle\tdirect sets, usual week\tinvolved sets, usual week\tdirect sets, busiest week\n"
+            )
+        for (athlete in Athletes037.all) {
+            val season = Season037(athlete)
+            val all = season.days
+            for (d in all) days.append(
+                listOf(
+                        athlete.name,
+                        d.date,
+                        d.date.getDayOfWeek(),
+                        d.kind,
+                        d.run?.category()?.name ?: "",
+                        f(d.run?.distanceKm() ?: 0.0),
+                        d.gym?.definition()?.title() ?: if (d.climb) "Climbing" else "",
+                        d.gym?.estimatedMinutes() ?: 0,
+                        d.hardLowerSets,
+                        d.lowerSets,
+                        d.otherSets,
+                    )
+                    .joinToString("\t") + "\n"
+            )
+            var row = 0
+            var legRow = 0
+            val rows =
+                all.map {
+                    row = if (it.rest) 0 else row + 1
+                    row
+                }
+            val legRows =
+                all.map {
+                    legRow = if (it.demandingLegs) legRow + 1 else 0
+                    legRow
+                }
+            val goals = athlete.lifts.map { it.id }
+            val km =
+                (0 until athlete.weeks).map { w ->
+                    season.week(w).sumOf { it.run?.distanceKm() ?: 0.0 }
+                }
+            for (w in 0 until athlete.weeks) {
+                val week = season.week(w)
+                weeks.append(
+                    listOf(
+                            athlete.name,
+                            w + 1,
+                            week[0].date,
+                            week
+                                .mapNotNull { it.race }
+                                .joinToString("+") { "${it.title} (${it.priority.name})" },
+                            f(km[w]),
+                            f(
+                                week
+                                    .filter { it.run?.category() == WorkoutCategory.LONG_RUN }
+                                    .maxOfOrNull { it.run!!.distanceKm() ?: 0.0 } ?: 0.0
+                            ),
+                            week
+                                .filter {
+                                    it.hardRun && it.run?.category() != WorkoutCategory.LONG_RUN
+                                }
+                                .joinToString("+") { it.run!!.category().name },
+                            week.count { it.gym != null },
+                            week.sumOf { it.hardLowerSets },
+                            week.sumOf { it.lowerSets },
+                            week.sumOf { it.otherSets },
+                            week.sumOf { it.oneLegSets },
+                            week.sumOf { d -> goals.sumOf { d.sets(it) } },
+                            week
+                                .filter { it.hyrox }
+                                .joinToString("+") { it.gym!!.definition().title()!! },
+                            week.sumOf { it.runMetres },
+                            week.count { it.conditioning },
+                            week.count { it.rest },
+                            week.count { it.kind == "easy run" || it.kind == "recovery run" },
+                            (0..6).maxOf { legRows[w * 7 + it] },
+                        )
+                        .joinToString("\t") + "\n"
+                )
+            }
+            val before =
+                all.zipWithNext().filter { (a, b) ->
+                    a.gym != null && (b.hardRun || b.race?.hyrox == null && b.race != null)
+                }
+            val stationGaps =
+                (0 until athlete.weeks)
+                    .map { w -> season.week(w).any { it.hyrox } }
+                    .let { has ->
+                        var gap = 0
+                        has.map {
+                                gap = if (it) 0 else gap + 1
+                                gap
+                            }
+                            .max()
+                    }
+            // Each morning's advice, as the app would read the week.
+            val shown = mutableListOf<HybridCoordination.Advice>()
+            for (today in all.map { it.date }) shown +=
+                HybridCoordination.review(sessions(all, today), RaceSeason(athlete.races), today)
+                    .filter {
+                        it.date.toEpochDay() - today.toEpochDay() < HybridCoordination.HOME_DAYS
+                    }
+            val afterRace =
+                (1 until athlete.weeks).filter { w ->
+                    w >= 1 && season.week(w - 1).any { it.race != null } ||
+                        w >= 2 && season.week(w - 2).any { it.race != null }
+                }
+            summary.append(
+                listOf(
+                        athlete.name,
+                        athlete.weeks,
+                        all.count { it.rest },
+                        rows.max(),
+                        legRows.max(),
+                        legRows.count { it >= 3 },
+                        before.count { it.first.hardLegs },
+                        before.count { (a, b) ->
+                            a.hardLegs && b.run?.category() == WorkoutCategory.LONG_RUN
+                        },
+                        before.sumOf { it.first.hardLowerSets },
+                        before.sumOf { it.first.lowerSets },
+                        f(km.max()),
+                        km.indexOf(km.max()) + 1,
+                        f(all.maxOf { it.run?.distanceKm() ?: 0.0 }),
+                        afterRace
+                            .filter { km[it - 1] > 0 }
+                            .maxOfOrNull { ((km[it] / km[it - 1] - 1) * 100).toInt() } ?: "",
+                        all.sumOf { d -> goals.sumOf { d.sets(it) } },
+                        (0 until athlete.weeks).count { w ->
+                            season.week(w).any { d -> goals.any { d.sets(it) > 0 } }
+                        },
+                        all.sumOf { it.oneLegSets },
+                        (0 until athlete.weeks).count { w -> season.week(w).any { it.hyrox } },
+                        if (athlete.races.any { it.hyrox != null }) stationGaps else "",
+                        all.maxOf { it.runMetres },
+                        shown.size,
+                        shown.map { it.key }.distinct().size,
+                        shown.count { it.kind.name.startsWith("NO_") },
+                    )
+                    .joinToString("\t") + "\n"
+            )
+            if (athlete.gymDays.isNotEmpty()) {
+                val usual = minOf(6, athlete.weeks - 1)
+                val direct = season.muscles(season.week(usual), true)
+                val indirect = season.muscles(season.week(usual), false)
+                val most = (0 until athlete.weeks).map { season.muscles(season.week(it), true) }
+                for (r in MuscleRegion.entries) if ((direct[r] ?: 0) + (indirect[r] ?: 0) > 0)
+                    volume.append(
+                        "${athlete.name}\t${r.label()}\t${direct[r] ?: 0}\t${indirect[r] ?: 0}\t${most.maxOf { it[r] ?: 0 }}\n"
+                    )
+            }
+            if (checked) check(athlete, season)
+            System.getenv("SEASON_OUT")?.let {
+                File(it, "notes").mkdirs()
+                File(it, "notes/${athlete.name.replace(Regex("[^A-Za-z0-9]+"), "-")}.txt")
+                    .writeText(season.notes.joinToString("\n"))
+            }
+        }
+        System.getenv("SEASON_OUT")?.let {
+            File(it, "days.tsv").writeText(days.toString())
+            File(it, "weeks.tsv").writeText(weeks.toString())
+            File(it, "summary.tsv").writeText(summary.toString())
+            File(it, "muscles.tsv").writeText(volume.toString())
+        }
+    }
+
+    private fun check(athlete: Season037.Athlete, season: Season037) {
+        for (race in athlete.races) assertTrue(
+            season.days.none { it.date == race.date && it.gym != null },
+            "${athlete.name}: gym on ${race.title}",
+        )
+    }
+
+    private fun sessions(all: List<Season037.Day>, today: LocalDate) = buildList {
+        for (d in all) if (d.date.toEpochDay() - today.toEpochDay() in 0..7) {
+            d.run?.let { add(HybridCoordination.run(it)) }
+            d.session?.let { add(it) }
+            if (d.climb) add(HybridCoordination.climb(PlannedClimb("climb-${d.date}", d.date)))
+        }
+    }
+}
+
+internal object Athletes037 {
+    private fun race(
+        distance: RaceDistance,
+        day: LocalDate,
+        priority: RacePriority,
+        name: String,
+        seconds: Long? = null,
+    ) =
+        SeasonRace(
+            "$name-$day",
+            RaceGoal(
+                distance,
+                name,
+                day,
+                if (seconds == null) GoalMode.FINISH else GoalMode.TARGET_TIME,
+                seconds?.let { Durations.ofSeconds(it) },
+            ),
+            priority,
+        )
+
+    private fun hyrox(
+        day: LocalDate,
+        priority: RacePriority,
+        days: Int,
+        kit: Set<HyroxStation> = HyroxStation.entries.toSet(),
+    ) =
+        SeasonRace(
+            "hyrox",
+            RaceGoal(RaceDistance.HYROX, "Invented HYROX", day, GoalMode.FINISH, null),
+            priority,
+            hyrox =
+                HyroxRace.starting(HyroxDivision.MEN)
+                    .copy(
+                        experience = HyroxExperience.FIRST,
+                        equipment = kit,
+                        gymDays = days,
+                        fullSimulation = false,
+                    ),
+        )
+
+    private val start = LocalDate.of(2027, 1, 4)
+
+    private fun sunday(weeks: Int) = start.plusDays(weeks * 7L - 1)
+
+    /** Invented dates and priorities: nothing here is a confirmed booking. */
+    val mayAndHyrox =
+        listOf(
+            race(
+                RaceDistance.HALF_MARATHON,
+                LocalDate.of(2027, 5, 9),
+                RacePriority.B,
+                "First half",
+            ),
+            race(
+                RaceDistance.HALF_MARATHON,
+                LocalDate.of(2027, 5, 16),
+                RacePriority.A,
+                "Main half",
+                7199,
+            ),
+            race(
+                RaceDistance.HALF_MARATHON,
+                LocalDate.of(2027, 5, 30),
+                RacePriority.B,
+                "Third half",
+            ),
+            hyrox(LocalDate.of(2027, 6, 26), RacePriority.B, 3),
+        )
+    private val squat = Season037.Lift("back-squat", 100.0, 10)
+    private val bench = Season037.Lift("bench-press", 80.0, 8)
+    private val four = setOf(SUNDAY, TUESDAY, THURSDAY, SATURDAY)
+    private val three = setOf(MONDAY, WEDNESDAY, FRIDAY)
+    private val P = GymProgramme.Priority.entries.associateBy { it.name }
+    private val G = GymProgramme.Goal.entries.associateBy { it.name }
+
+    fun owner(
+        name: String,
+        minutes: Int = 60,
+        priority: String = "BALANCED",
+        goal: String = "GENERAL",
+        ill: Int? = null,
+    ) =
+        Season037.Athlete(
+            name,
+            26,
+            32.0,
+            14.0,
+            four,
+            three,
+            minutes,
+            goal = G.getValue(goal),
+            priority = P.getValue(priority),
+            races = mayAndHyrox,
+            lifts = listOf(squat),
+            illWeek = ill,
+        )
+
+    val owners =
+        listOf(
+            owner("Three halves, balanced, 60 min"),
+            owner("Three halves, balanced, 45 min", 45),
+            owner("Three halves, running first, 60 min", priority = "RUNNING_FIRST"),
+            owner(
+                "Three halves, strength first, 60 min",
+                priority = "STRENGTH_FIRST",
+                goal = "STRENGTH",
+            ),
+            owner("Three halves, interrupted, 60 min", ill = 9),
+        )
+
+    val all =
+        owners +
+            listOf(
+                Season037.Athlete(
+                    "Beginner runner, 10K",
+                    12,
+                    12.0,
+                    5.0,
+                    setOf(TUESDAY, THURSDAY, SUNDAY),
+                    emptySet(),
+                    races = listOf(race(RaceDistance.TEN_K, sunday(12), RacePriority.A, "10K")),
+                ),
+                Season037.Athlete(
+                    "Experienced runner, marathon",
+                    24,
+                    50.0,
+                    20.0,
+                    setOf(MONDAY, TUESDAY, THURSDAY, SATURDAY, SUNDAY),
+                    setOf(WEDNESDAY, FRIDAY),
+                    45,
+                    GymProgramme.Goal.SUPPORT_RUNNING,
+                    GymProgramme.Priority.RUNNING_FIRST,
+                    races =
+                        listOf(race(RaceDistance.MARATHON, sunday(24), RacePriority.A, "Marathon")),
+                ),
+                Season037.Athlete(
+                    "Strength only",
+                    12,
+                    0.0,
+                    0.0,
+                    emptySet(),
+                    setOf(MONDAY, TUESDAY, THURSDAY, FRIDAY),
+                    60,
+                    GymProgramme.Goal.STRENGTH,
+                    GymProgramme.Priority.STRENGTH_FIRST,
+                    lifts = listOf(squat),
+                    focus = PrimaryFocus.STRENGTH,
+                ),
+                Season037.Athlete(
+                    "Running-first hybrid, half",
+                    16,
+                    28.0,
+                    12.0,
+                    four,
+                    setOf(MONDAY, WEDNESDAY),
+                    45,
+                    GymProgramme.Goal.SUPPORT_RUNNING,
+                    GymProgramme.Priority.RUNNING_FIRST,
+                    races =
+                        listOf(race(RaceDistance.HALF_MARATHON, sunday(16), RacePriority.A, "Half")),
+                ),
+                Season037.Athlete(
+                    "Strength-first hybrid, 10K",
+                    12,
+                    18.0,
+                    8.0,
+                    setOf(TUESDAY, THURSDAY, SUNDAY),
+                    setOf(MONDAY, WEDNESDAY, FRIDAY, SATURDAY),
+                    60,
+                    GymProgramme.Goal.STRENGTH,
+                    GymProgramme.Priority.STRENGTH_FIRST,
+                    lifts = listOf(squat),
+                    races = listOf(race(RaceDistance.TEN_K, sunday(12), RacePriority.B, "10K")),
+                ),
+                Season037.Athlete(
+                    "HYROX first",
+                    16,
+                    25.0,
+                    10.0,
+                    setOf(TUESDAY, THURSDAY, SUNDAY),
+                    three,
+                    60,
+                    GymProgramme.Goal.GENERAL,
+                    races = listOf(hyrox(sunday(16), RacePriority.A, 3)),
+                ),
+                Season037.Athlete(
+                    "Climbing and strength",
+                    8,
+                    12.0,
+                    5.0,
+                    setOf(WEDNESDAY, SATURDAY),
+                    setOf(MONDAY, FRIDAY),
+                    60,
+                    GymProgramme.Goal.STRENGTH,
+                    climbDays = setOf(TUESDAY, SUNDAY),
+                    longDay = null,
+                ),
+                Season037.Athlete(
+                    "Returning after a break, 10K",
+                    8,
+                    12.0,
+                    5.0,
+                    setOf(TUESDAY, THURSDAY, SUNDAY),
+                    setOf(MONDAY, FRIDAY),
+                    45,
+                    level = GymProgramme.Experience.BEGINNER,
+                    history = 4,
+                    races = listOf(race(RaceDistance.TEN_K, sunday(8), RacePriority.A, "10K")),
+                ),
+                Season037.Athlete(
+                    "Limited time, half",
+                    12,
+                    18.0,
+                    10.0,
+                    setOf(WEDNESDAY, SUNDAY),
+                    setOf(FRIDAY),
+                    30,
+                    races =
+                        listOf(race(RaceDistance.HALF_MARATHON, sunday(12), RacePriority.A, "Half")),
+                ),
+                Season037.Athlete(
+                    "Dumbbells only, 10K",
+                    12,
+                    20.0,
+                    8.0,
+                    setOf(TUESDAY, THURSDAY, SUNDAY),
+                    three,
+                    45,
+                    kit = setOf("dumbbell", "bench"),
+                    races = listOf(race(RaceDistance.TEN_K, sunday(12), RacePriority.A, "10K")),
+                ),
+                Season037.Athlete(
+                    "Marathon with two earlier races",
+                    24,
+                    35.0,
+                    15.0,
+                    four,
+                    setOf(MONDAY, WEDNESDAY),
+                    45,
+                    priority = GymProgramme.Priority.RUNNING_FIRST,
+                    races =
+                        listOf(
+                            race(RaceDistance.TEN_K, sunday(10), RacePriority.C, "10K"),
+                            race(RaceDistance.HALF_MARATHON, sunday(17), RacePriority.B, "Half"),
+                            race(RaceDistance.MARATHON, sunday(24), RacePriority.A, "Marathon"),
+                        ),
+                ),
+                Season037.Athlete(
+                    "Squat and bench goals, half",
+                    16,
+                    25.0,
+                    12.0,
+                    setOf(TUESDAY, THURSDAY, SUNDAY),
+                    three,
+                    60,
+                    lifts = listOf(squat, bench),
+                    races =
+                        listOf(race(RaceDistance.HALF_MARATHON, sunday(16), RacePriority.A, "Half")),
+                ),
+                Season037.Athlete(
+                    "Hybrid, four weeks to 10K",
+                    4,
+                    20.0,
+                    8.0,
+                    setOf(TUESDAY, THURSDAY, SUNDAY),
+                    setOf(MONDAY, FRIDAY),
+                    45,
+                    races = listOf(race(RaceDistance.TEN_K, sunday(4), RacePriority.A, "10K")),
+                ),
+            )
+}
