@@ -65,12 +65,12 @@ a stap:View workout
 a stap:Record actual run
 i tapx:Record
 wait:1
-stap:Log an indoor treadmill run
+i stap:Log an indoor treadmill run
+a stap:Indoor treadmill run
 stap:Actual distance
 type:5.0
-hide
-a stap:Actual duration
-i stap:Duration
+a hide
+stap:Duration
 type:32:00
 hide
 shot:done-treadmill-filled
