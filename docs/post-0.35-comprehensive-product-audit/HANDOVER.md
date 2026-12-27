@@ -3,8 +3,7 @@
 **State:** checkpoints 20A to 20I are finished as far as this environment allows. The draft pull request is #110, branch `audit/post-0.35-product-audit`. The owner approved the audit and its
 merge without an app release. Fixes belong in their own branch, starting from `main`.
 
-**First step:** release 0.35.1 in [ROADMAP.md](ROADMAP.md). Begin with FUNC-04 and FUNC-05: both are small, and the cause and source line are in [FINDINGS.md](FINDINGS.md).
-Then NAV-01, because the test for it also covers NAV-05.
+**Since then:** 0.35.1 is published and resolved its 26 findings ([evidence](../reliability-parity-0.35.1/PUBLICATION_EVIDENCE.md)). The next release in [ROADMAP.md](ROADMAP.md) is 0.36, which waits for the owner's approval.
 
 ## Not done, and what it needs
 

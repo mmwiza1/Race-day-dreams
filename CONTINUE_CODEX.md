@@ -20,18 +20,15 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — post-0.35 audit approved; 0.35.1 in progress
+## Current checkpoint — 0.35.1-test1 / 53 published; nothing further authorised
 
-- The audit (20A to 20I, PR #110) is approved: `docs/post-0.35-comprehensive-product-audit/README.md`. `FINDINGS.md` there is the authoritative backlog, `ROADMAP.md` the approved order.
-- Authorised: 0.35.1-test1 / 53 only, 26 findings, one remediation PR, checkpoints 21A to 21E. **There is no 0.35.2. Do not begin 0.36.**
-- Work is on `fix/0.35.1-reliability-parity`, one draft PR. What changed and how it was checked: `docs/reliability-parity-0.35.1/REMEDIATION.md`.
-- 21B, 21C and OWNER-SET-01 are implemented and walked on both platforms. The walks found four faults, corrected in `17102fdee`
-  (`REMEDIATION.md`, "21D").
-- The full run passed on `684f2404d`: Android `52032044080`, Shared and iOS `52032044087`. Main can promote those files. No app code has
-  changed since. All 26 findings were seen working: `docs/reliability-parity-0.35.1/SCREEN_EVIDENCE.md`; the register is up to date.
-- Next: a promotion rehearsal, then 21E (merge PR #111 with a clean title and body, signed upgrade 52 to 53, publish, verify, report).
-- Change nothing but documents and walk scripts before the merge: anything else makes those passed runs unusable.
-- New permanent rules: "Assurance of screens, routes and data" in AGENTS.md.
+- 0.35.1, checkpoints 21A to 21E, is complete. PR #111, release commit `f078096b8`, built from `684f2404d`.
+- Start with `docs/reliability-parity-0.35.1/`: `REMEDIATION.md`, `SCREEN_EVIDENCE.md`, `PARITY.md` and `PUBLICATION_EVIDENCE.md`.
+- `docs/post-0.35-comprehensive-product-audit/FINDINGS.md` is the authoritative backlog: 26 resolved, 37 outstanding, 2 need a phone.
+  `ROADMAP.md` gives the approved order. To record a change, add a line to `scripts/audit/resolutions.py` and run `scripts/audit/findings.py`.
+- **Do not begin 0.36 without the owner's approval.** There is no 0.35.2. Before 0.36, add a HYROX race to the signed update data.
+- Open for the owner: whether iPhone should get Android's filtered history or keep the Calendar list (`PARITY.md`).
+- Permanent rules: "Assurance of screens, routes and data" in AGENTS.md. Tests must not depend on the weekday.
 
 ## Earlier checkpoint — 0.35.0-test1 / 52 published
 
