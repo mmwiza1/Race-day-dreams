@@ -602,6 +602,8 @@ object HyroxSessions {
 
         fun slot(index: Int, work: Work) = Slot("hyrox-$index", work.exercise, work.target, null)
 
+        // 0.37: an hour with one lift in front still has time for a full station part.
+        val roomy = request.minutes >= 60 && request.strength.size == 1
         when (request.kind) {
             Kind.STATIONS,
             Kind.EASY -> {
@@ -609,8 +611,8 @@ object HyroxSessions {
                     when {
                         request.kind == Kind.EASY ||
                             request.minutes < 30 ||
-                            request.strength.isNotEmpty() -> 2
-                        request.minutes < 45 -> 3
+                            request.strength.isNotEmpty() && !roomy -> 2
+                        request.minutes < 45 || request.strength.isNotEmpty() -> 3
                         else -> 4
                     }
                 val rounds =
@@ -658,7 +660,8 @@ object HyroxSessions {
                         0,
                         maxOf(0, most),
                     )
-                val count = if (request.minutes < 45 || request.strength.isNotEmpty()) 1 else 2
+                val count =
+                    if (request.minutes < 45 || request.strength.isNotEmpty() && !roomy) 1 else 2
                 for (stations in count downTo 1) for (at in level downTo 0) {
                     val (rounds, metres) = runLevels[at]
                     val works = works(choose(request, stations), rounds, false)

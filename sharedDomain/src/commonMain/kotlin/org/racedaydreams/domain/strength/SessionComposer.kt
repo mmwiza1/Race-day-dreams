@@ -21,7 +21,15 @@ internal object SessionComposer {
     )
 
     /** Which session of the week this is. Ordinals alternate squat and hinge, push and pull. */
-    data class Shape(val template: String, val ordinal: Int, val lowerOrdinal: Int)
+    data class Shape(
+        val template: String,
+        val ordinal: Int,
+        val lowerOrdinal: Int,
+        /** 0.37: an upper-body session that still opens with the athlete's lower-body goal lift. */
+        val goalLift: Boolean = false,
+        /** 0.37: this whole-body session works one leg at a time, for people who also run. */
+        val singleLeg: Boolean = false,
+    )
 
     class Session(
         val lifts: List<Lift>,
@@ -59,6 +67,7 @@ internal object SessionComposer {
                 shape.lowerOrdinal,
                 athlete.favourites,
                 athlete.excluded,
+                shape.singleLeg,
             )
         val kinds = selection.slots.associate { (slot, id) -> id to slot }
         val lower = lower(shape.template)
