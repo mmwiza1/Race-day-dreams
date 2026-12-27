@@ -98,7 +98,7 @@ class UpgradePathTest {
         assertRecordingAndChoices()
         assertStructuredWorkouts()
         assertDecisionsAndDrafts()
-        assertNotNull(GymProgrammeStore(context).current())
+        assertOlderBlockMoved()
         assertTrue(SupportStore.exportData(ProfileDatabase.get(context).readableDatabase).toString().contains("upgrade-running"))
         assertNotNull(SqliteUserPreferencesRepository(context).load())
         assertEquals(
@@ -106,6 +106,25 @@ class UpgradePathTest {
             InstalledApp.read(context).versionCode,
         )
         args.getString("nextApk")?.let { verifyRealArtifacts(it, args.getString("foreignApk")!!) }
+    }
+
+    private fun olderBlockSeeded() =
+        ProfileDatabase.get(context).readableDatabase
+            .rawQuery("SELECT 1 FROM gym_plan_versions WHERE plan_id='upgrade-gym'", null)
+            .use { it.moveToFirst() }
+
+    private fun assertOlderBlockMoved() {
+        assertNull(GymProgrammeStore(context).current())
+        val older = GymProgrammeStore(context).versions().single { it.id() == "upgrade-gym" }
+        val current = OlderGymBlocks.current(context)!!
+        assertEquals("converted:upgrade-gym" to 1, current.id() to current.revision())
+        assertEquals(12, older.sessions().size)
+        assertEquals(
+            older.sessions().map { s -> listOf(s.id(), s.date(), s.title(), s.exercises().map { it.exerciseId() to it.sets() }) },
+            current.workouts().map { w ->
+                listOf(w.id(), w.date(), w.definition().title(), w.definition().slots().map { it.exercise().id() to it.target()!!.sets() })
+            },
+        )
     }
 
     /** Second, smaller seed: a structured programme that is current, which the main seed cannot also hold. */
@@ -654,7 +673,7 @@ class UpgradePathTest {
         assertFalse(SqliteAchievementsRepository(context).celebrations())
         val programmes = SqliteStrengthProgrammingRepository(context)
         assertEquals("Upgrade programme", programmes.programme("upgrade-accepted", 1)!!.name())
-        assertEquals(setOf("upgrade-accept", "upgrade-stop"), programmes.decisions().map { it.id() }.toSet())
+        assertEquals(setOf("upgrade-accept", "upgrade-stop", "converted:upgrade-gym:v1"), programmes.decisions().map { it.id() }.toSet())
     }
 
     /**
@@ -967,11 +986,15 @@ class UpgradePathTest {
             .use { c -> generateSequence { if (c.moveToNext()) c.getString(0) else null }.toList() }
 
     /** Every row of every table, the schema version and the appearance preference. */
+    /**
+     * Every row as stored. The one change an update may make is left out here and checked by
+     * [assertOlderBlockMoved]: opening the database turns the active older block into the programme.
+     */
     private fun fingerprint(): String {
         val db = ProfileDatabase.get(context).readableDatabase
         val digest = MessageDigest.getInstance("SHA-256")
         digest.update("user_version=${db.version}\n".toByteArray())
-        for (table in tables()) {
+        for (table in tables() - setOf("gym_current", "strength_programme_current").filter { olderBlockSeeded() }.toSet()) {
             val rows = mutableListOf<String>()
             db.rawQuery("SELECT * FROM \"$table\"", null).use { c ->
                 while (c.moveToNext())
@@ -984,6 +1007,7 @@ class UpgradePathTest {
                             }
                         }
             }
+            rows.removeAll { "converted:upgrade-gym" in it }
             digest.update("$table:${rows.size}\n".toByteArray())
             rows.sorted().forEach { digest.update((it + "\n").toByteArray()) }
         }
