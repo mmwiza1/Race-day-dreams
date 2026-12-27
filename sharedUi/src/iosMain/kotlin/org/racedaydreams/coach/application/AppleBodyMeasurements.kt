@@ -36,7 +36,7 @@ internal fun AppleBodyMeasurements(
                 },
                 formatWeightDate = { measurementDate(it.at(), it.offset()) },
                 formatHeightDate = { measurementDate(it.at(), it.offset()) },
-                formatEvidenceTime = { it.toString() },
+                formatEvidenceTime = { dateAndTime(it, null) },
                 heightIsOld = {
                     val now = AppleRecordingClock.now()
                     it.at()

@@ -267,6 +267,10 @@ class HybridCoaching030Test {
         launch()
         tab("Calendar")
         click("Week")
+        // The climb is tomorrow, which on a Sunday is in the next week.
+        if (today.dayOfWeek == DayOfWeek.SUNDAY) {
+            compose.onNodeWithContentDescription("Next week").bring().performClick()
+        }
         await("Bouldering", substring = true)
         compose.onAllNodesWithText("Bouldering", substring = true).onFirst().bring()
         capture("15-calendar-three-sports")

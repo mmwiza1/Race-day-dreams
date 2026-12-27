@@ -249,7 +249,26 @@ fun SharedActivityCalendarScreen(
     var showDay by rememberSaveable { mutableStateOf(false) }
     val day = dates.parse(focus)
     val month = state.calendarView == "Month"
-    val open = CalendarLinks(workout, strength, activity, climb, createStrength, openRaces)
+    // iPhone keeps this page beneath the one it opens, so the day panel must close itself (NAV-01).
+    fun <T> leaving(go: (T) -> Unit): (T) -> Unit = {
+        showDay = false
+        go(it)
+    }
+    val open =
+        CalendarLinks(
+            leaving(workout),
+            leaving(strength),
+            leaving(activity),
+            leaving(climb),
+            {
+                showDay = false
+                createStrength()
+            },
+            {
+                showDay = false
+                openRaces()
+            },
+        )
     Column(Modifier.fillMaxSize()) {
         ViewSelector(
             listOf("List" to Glyph.LIST, "Week" to Glyph.VOLUME, "Month" to Glyph.CALENDAR),
@@ -666,10 +685,17 @@ private fun CalendarEntryRow(
                 action({ open.climb(entry.id()) }, text)
             entry.category() == CalendarData.Category.RACE && entry.id() == null ->
                 action(open.races, text)
-            entry.category() == CalendarData.Category.STRENGTH &&
-                entry.state() == CalendarData.State.PLANNED ->
-                action({ open.strength(d.toString()) }, "$text · $strengthAction")
-            entry.category() == CalendarData.Category.STRENGTH -> plain()
+            entry.category() == CalendarData.Category.STRENGTH -> {
+                // Planned, missed and recorded workouts all open: the entry says which one it is.
+                val id = entry.id()
+                if (id == null) plain()
+                else
+                    action(
+                        { open.strength(id) },
+                        if (entry.state() == CalendarData.State.PLANNED) "$text · $strengthAction"
+                        else text,
+                    )
+            }
             entry.id() != null && entry.state() != CalendarData.State.SKIPPED ->
                 action({ open.workout(requireNotNull(entry.id())) }, text)
             else -> plain()

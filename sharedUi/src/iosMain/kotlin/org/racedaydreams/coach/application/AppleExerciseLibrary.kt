@@ -25,6 +25,10 @@ internal fun AppleExerciseLibrary(
     session: AppleCoachSession<*>,
     initialExercise: String? = null,
     initialSection: String = "Overview",
+    /** Opens an exercise as its own page, whose Back returns to the list as it was left. */
+    openExercise: ((String) -> Unit)? = null,
+    /** Opens a recorded workout as its own page. */
+    openRecord: ((String) -> Unit)? = null,
     back: () -> Unit,
 ) {
     val state by session.services.operations.state.collectAsState()
@@ -45,6 +49,7 @@ internal fun AppleExerciseLibrary(
     var exerciseId by remember { mutableStateOf(initialExercise) }
     var sourceId by remember { mutableStateOf<String?>(null) }
     var custom by remember { mutableStateOf(false) }
+    val open: (String) -> Unit = openExercise ?: { exerciseId = it }
     val id = exerciseId
     val source = sourceId
     val strength = session.services.strength
@@ -58,16 +63,18 @@ internal fun AppleExerciseLibrary(
                 onBack = { custom = false },
                 onSaved = { newId ->
                     session.services.operations.refresh()
-                    exerciseId = newId
                     custom = false
+                    open(newId)
                 },
             )
         }
         id != null -> {
             androidx.compose.foundation.layout.Column {
-                androidx.compose.material3.TextButton(onClick = { exerciseId = null }) {
-                    Text("Back to exercise library")
-                }
+                // An exercise with its own page has the page's Back (UI-07).
+                if (id != initialExercise)
+                    androidx.compose.material3.TextButton(onClick = { exerciseId = null }) {
+                        Text("Back to exercise library")
+                    }
                 Box(Modifier.weight(1f)) {
                     if (state.exercises.none { it.id() == id }) Text("Exercise unavailable")
                     else
@@ -78,7 +85,7 @@ internal fun AppleExerciseLibrary(
                             strength::exerciseExclusion,
                             strength::saveExercise,
                             strength::deleteHistorical,
-                            { sourceId = it },
+                            openRecord ?: { sourceId = it },
                             AppleCalendarDates::label,
                             ::number,
                             ::displaySet,
@@ -123,7 +130,7 @@ internal fun AppleExerciseLibrary(
                     SharedExerciseBrowseScreen(
                         state,
                         onCreateCustom = strength::saveExercise,
-                        open = { exerciseId = it },
+                        open = open,
                         thumbnail = { exercise ->
                             Surface(
                                 shape = MaterialTheme.shapes.small,

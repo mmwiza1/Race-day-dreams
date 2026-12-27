@@ -31,6 +31,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
@@ -82,6 +83,8 @@ fun SharedGymWorkoutBuilderScreen(
     formatTarget: (GymWorkoutDefinition.Slot) -> String,
     formatNumber: (Double) -> String,
 ) {
+    // Practice opens this page directly, so it cannot rely on Gym Now having read saved workouts.
+    LaunchedEffect(model) { if (model.state.value.loading) model.refresh() }
     val draft = state.builder
     var editorOpen by rememberSaveable { mutableStateOf(false) }
     var editingSlotId by rememberSaveable { mutableStateOf<String?>(null) }

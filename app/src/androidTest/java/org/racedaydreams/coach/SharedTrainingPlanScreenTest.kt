@@ -124,9 +124,10 @@ class SharedTrainingPlanScreenTest {
         show(CoachUiState(loading = false))
         compose.onNodeWithText("Your next chapter").assertIsDisplayed()
         compose.runOnIdle { assertTrue(actions.isEmpty()) }
-        compose.onNodeWithText("Generate my programme").performScrollTo().performClick()
-        compose.onNodeWithText("Edit goal and routine").performScrollTo().performClick()
-        compose.runOnIdle { assertEquals(listOf("generate", "goal"), actions) }
+        // A programme needs a goal first, so there is one way on.
+        compose.onNodeWithText("Set my goal").performScrollTo().performClick()
+        compose.onAllNodesWithText("Edit goal and routine").assertCountEquals(0)
+        compose.runOnIdle { assertEquals(listOf("goal"), actions) }
     }
 
     @Test
@@ -344,9 +345,9 @@ class SharedTrainingPlanScreenTest {
         compose.runOnIdle { assertEquals(listOf("workout:original/long"), actions) }
         compose.onNodeWithText("Cool-down · 6 min").performScrollTo().performClick()
         compose.runOnIdle { assertEquals("routine:cool-demanding:original/long", actions.last()) }
-        // The gym session opens that day's strength workout.
+        // The gym session opens by its own identity (NAV-01, NAV-05).
         compose.onNodeWithText("View strength workout").performScrollTo().performClick()
-        compose.runOnIdle { assertEquals("strength:${day.plusDays(1)}", actions.last()) }
+        compose.runOnIdle { assertEquals("strength:gym/wednesday", actions.last()) }
         // Programme details list phases as milestones with their own explanations.
         compose.onNodeWithText("Programme details").performScrollTo().performClick()
         compose.onNodeWithText("Milestones").performScrollTo().assertIsDisplayed()

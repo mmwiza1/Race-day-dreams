@@ -1,5 +1,7 @@
 # Screens reviewed and scored (checkpoint 20D)
 
+> Written for 0.35.0. Since then, the screens changed in 0.35.1 are shown in [SCREEN_EVIDENCE.md](../reliability-parity-0.35.1/SCREEN_EVIDENCE.md).
+
 **Android only, kept as first scored.** Checkpoint 20I scored both platforms: [SCREEN_SCORES_20I.md](SCREEN_SCORES_20I.md).
 
 66 of 145 surfaces have a total. The others are **unassessed**, not passed or failed: most are dialogs or states that were not opened again.

@@ -72,6 +72,9 @@ internal class IosShellServices(
     /** Restores a reviewed backup (set by the app host once the runtime exists). */
     var restore: (ReviewedBackup) -> Unit = { runCatching { it.close() } }
 
+    /** Deletes everything the app keeps on this iPhone (set by the app host, as above). */
+    var deleteData: () -> Unit = {}
+
     val workoutKey = "healthkit.workouts"
     val weightKey = "healthkit.weight"
     val heightKey = "healthkit.height"
@@ -120,11 +123,30 @@ internal fun IosRouteScreen(
                 onRestoreFailed = { services.restoreOutcome(BackupText.restoreFailed(it)) },
                 lastOpened = services.settingsSection,
                 openWidgets = { nav.open(IosRoute.Widgets) },
+                deleteData = services.deleteData,
+                training = {
+                    ActionGroup(null) {
+                        ActionRow(
+                            "Edit race goal and availability",
+                            "Goal, race date and weekly routine",
+                        ) {
+                            nav.open(IosRoute.Goals)
+                        }
+                        ActionRow("Review running baseline") { nav.open(IosRoute.Baseline) }
+                        ActionRow("Shoes and mileage") { nav.open(IosRoute.Shoes) }
+                    }
+                },
             ) {
-                CoachButton("Body measurements and protein") { nav.open(IosRoute.Body) }
-                CoachButton("Your shoes") { nav.open(IosRoute.Shoes) }
                 IosHealthControls(session, services, bodyOnly = false)
-                CoachButton("Sleep, heart and activity readings") { nav.open(IosRoute.Health) }
+                ActionGroup(null) {
+                    ActionRow(
+                        "Health and recovery",
+                        "Sleep, heart and activity readings, and what this app adds",
+                    ) {
+                        nav.open(IosRoute.Health)
+                    }
+                    ActionRow("Body measurements and protein") { nav.open(IosRoute.Body) }
+                }
             }
         }
         IosRoute.Widgets ->
@@ -205,12 +227,25 @@ internal fun IosRouteScreen(
             AppleCalendar(
                 session,
                 route.workoutId,
-                route.strengthDate,
                 strengthId = route.strengthId,
                 startPlanned = { nav.open(IosRoute.Recording(workoutId = it)) },
-                logPlannedStrength = openDatedGym,
+                startStrength = openDatedGym,
+                openStrength = { nav.open(IosRoute.Calendar(strengthId = it)) },
+                strengthHistory = { nav.open(IosRoute.StrengthHistory) },
+                record = { id ->
+                    AppleStrengthRecord(
+                        state,
+                        id,
+                        edit = { nav.open(IosRoute.StrengthLog(id)) },
+                        openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
+                    ) {
+                        nav.back()
+                    }
+                },
                 activity = openActivity,
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                routine = { nav.open(IosRoute.Routine(it)) },
+                openStrengthRecord = { nav.open(IosRoute.StrengthRecord(it)) },
                 climb = { nav.open(it?.let(IosRoute::BoulderingDetail) ?: IosRoute.Bouldering) },
                 createStrength = { nav.open(IosRoute.Programmes) },
                 openRaces = { nav.open(IosRoute.Races) },
@@ -219,9 +254,24 @@ internal fun IosRouteScreen(
             AppleRunningPlan(
                 session,
                 openWorkout = { nav.open(IosRoute.Calendar(workoutId = it)) },
-                openStrength = { nav.open(IosRoute.Calendar(strengthDate = it.toString())) },
+                openStrength = { nav.open(IosRoute.Calendar(strengthId = it)) },
                 openRaces = { nav.open(IosRoute.Races) },
                 createStrength = { nav.open(IosRoute.Programmes) },
+                routine = { nav.open(IosRoute.Routine(it)) },
+                routines = { nav.open(IosRoute.Routines) },
+                activity = openActivity,
+                climb = { nav.open(it?.let(IosRoute::BoulderingDetail) ?: IosRoute.Bouldering) },
+            )
+        IosRoute.Goals ->
+            AppleGoalForm(
+                session,
+                state,
+                addRace = { nav.replace(IosRoute.Goals, IosRoute.Races) },
+                saved = {
+                    nav.back()
+                    nav.open(IosRoute.Plan)
+                },
+                leave = nav::back,
             )
         IosRoute.Races ->
             SharedRaceSeason(
@@ -229,7 +279,7 @@ internal fun IosRouteScreen(
                 AppleCalendarDates,
                 remember(session) { RaceSeasonActions(session.services.runningPlan) },
                 openRaceDay = { nav.open(IosRoute.RaceDay(it)) },
-                setUpGoal = { nav.open(IosRoute.Plan) },
+                setUpGoal = { nav.open(IosRoute.Goals) },
             ) { label, value, change ->
                 AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
             }
@@ -237,7 +287,7 @@ internal fun IosRouteScreen(
             SharedCheckIn(state, AppleCalendarDates, session.services.checkIns) {
                 nav.open(IosRoute.Weekly)
             }
-        IosRoute.Weekly -> AppleWeeklyReview(session, state) { nav.open(IosRoute.Plan) }
+        IosRoute.Weekly -> AppleWeeklyReview(session, state) { nav.open(IosRoute.Goals) }
         IosRoute.Baseline ->
             AppleBaselineSummary(
                 state,
@@ -253,10 +303,7 @@ internal fun IosRouteScreen(
             SharedManualBaselineScreen(
                 state,
                 appleHomePresentation(state).decimal,
-                { seconds ->
-                    val rounded = kotlin.math.round(seconds).toLong()
-                    "${rounded / 60}:${(rounded % 60).toString().padStart(2, '0')}"
-                },
+                org.racedaydreams.coach.activity.RunDetailText::pace,
                 save = {
                     session.services.baseline.saveManualBaseline(it) {
                         nav.replace(IosRoute.Baseline, IosRoute.Baseline)
@@ -267,39 +314,18 @@ internal fun IosRouteScreen(
                 discardDraft = { session.services.settings.discardBaselineDraft() },
             )
         is IosRoute.Gym ->
-            Column {
-                // Gym Now's related pages. Each is pushed, so Back returns here.
-                TextButton(onClick = { nav.open(IosRoute.Programmes) }) {
-                    Text("Strength programmes")
-                }
-                FlowRow {
-                    TextButton(onClick = { nav.open(IosRoute.Exercises) }) {
-                        Text("Exercises & technique")
-                    }
-                    TextButton(onClick = { nav.open(IosRoute.StrengthAnalytics) }) {
-                        Text("Strength trends")
-                    }
-                    TextButton(onClick = { nav.open(IosRoute.Achievements) }) {
-                        Text("Recorded milestones")
-                    }
-                    TextButton(onClick = { nav.open(IosRoute.TrainingRecovery) }) {
-                        Text("Recovery & training balance")
-                    }
-                }
-                Box(Modifier.weight(1f)) {
-                    key(route.date) {
-                        AppleGymScreen(
-                            session,
-                            route.date,
-                            openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
-                            openRoutine = { nav.open(IosRoute.Routine(it)) },
-                            openLibrary = { nav.open(IosRoute.Exercises) },
-                            recoveryCaution = state.recoverySignals?.askHowTheyFeel == true,
-                            builder = route.builder,
-                        ) {
-                            nav.back()
-                        }
-                    }
+            // Its related pages are on the Strength tab, as on Android (UI-07).
+            key(route.date) {
+                AppleGymScreen(
+                    session,
+                    route.date,
+                    openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                    openRoutine = { nav.open(IosRoute.Routine(it)) },
+                    openLibrary = { nav.open(IosRoute.Exercises) },
+                    recoveryCaution = state.recoverySignals?.askHowTheyFeel == true,
+                    builder = route.builder,
+                ) {
+                    nav.back()
                 }
             }
         IosRoute.TrainingRecovery -> {
@@ -325,12 +351,38 @@ internal fun IosRouteScreen(
         }
         is IosRoute.RecoveryPreview ->
             AppleStrengthProgrammes(session, route.draftId) { nav.back() }
-        IosRoute.Programmes -> AppleStrengthProgrammes(session) { nav.back() }
-        IosRoute.Exercises -> AppleExerciseLibrary(session) { nav.back() }
+        IosRoute.Programmes ->
+            AppleStrengthProgrammes(
+                session,
+                openSession = { nav.open(IosRoute.Calendar(strengthId = it)) },
+            ) {
+                nav.back()
+            }
+        IosRoute.Exercises ->
+            AppleExerciseLibrary(
+                session,
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                openRecord = { nav.open(IosRoute.StrengthRecord(it)) },
+            ) {
+                nav.back()
+            }
         is IosRoute.ExerciseProgress ->
-            AppleExerciseLibrary(session, route.exerciseId, route.section) { nav.back() }
+            AppleExerciseLibrary(
+                session,
+                route.exerciseId,
+                route.section,
+                openRecord = { nav.open(IosRoute.StrengthRecord(it)) },
+            ) {
+                nav.back()
+            }
         IosRoute.StrengthHistory ->
-            AppleHistoryScreen(session, strengthOnly = true, open = openActivity)
+            AppleHistoryScreen(
+                session,
+                openStrength = { nav.open(IosRoute.StrengthRecord(it)) },
+                openClimb = { nav.open(IosRoute.BoulderingDetail(it)) },
+                strengthOnly = true,
+                open = openActivity,
+            )
         IosRoute.StrengthAnalytics ->
             SharedStrengthAnalyticsScreen(
                 state.strengthSessions,
@@ -411,7 +463,8 @@ internal fun IosRouteScreen(
                 open = { link ->
                     nav.open(
                         when (link) {
-                            StrengthLink.PROGRAMME -> IosRoute.Programmes
+                            StrengthLink.PROGRAMME,
+                            StrengthLink.CREATE -> IosRoute.Programmes
                             StrengthLink.ANALYTICS -> IosRoute.StrengthAnalytics
                             StrengthLink.MILESTONES -> IosRoute.Achievements
                             StrengthLink.HISTORY -> IosRoute.StrengthHistory
@@ -426,6 +479,9 @@ internal fun IosRouteScreen(
                     )
                 },
                 openWorkout = { nav.open(IosRoute.StrengthRecord(it)) },
+                openSession = { nav.open(IosRoute.Calendar(strengthId = it)) },
+                unfinished = rememberAppleUnfinishedWork(session, state),
+                openUnfinished = { nav.open(unfinishedRoute(it)) },
                 climbing = climbingState.sessions,
                 climbingDraft = climbingState.draft != null,
                 gradeSystem = climbingState.gradeSystem,
@@ -545,10 +601,7 @@ internal fun IosRouteScreen(
                 AppleCalendarDates.today(),
                 AppleCalendarDates::label,
                 { it.toString().removeSuffix(".0") },
-                { seconds ->
-                    val rounded = kotlin.math.round(seconds).toLong()
-                    "${rounded / 60}:${(rounded % 60).toString().padStart(2, '0')}"
-                },
+                org.racedaydreams.coach.activity.RunDetailText::pace,
                 start = { version, workout, hilly ->
                     nav.open(IosRoute.Recording(workout, version, hilly))
                 },
@@ -560,9 +613,9 @@ internal fun IosRouteScreen(
                 allRaces = { nav.open(IosRoute.Races) },
                 hyrox =
                     org.racedaydreams.coach.hyrox.HyroxActions(
-                        review = { workout ->
-                            session.gym.review(workout).also {
-                                if (it == null) nav.open(IosRoute.Gym(builder = true))
+                        review = { workout, refused ->
+                            session.gym.review(workout, refused) {
+                                nav.open(IosRoute.Gym(builder = true))
                             }
                         },
                         save = { race, saved, failed ->
@@ -725,41 +778,23 @@ private fun IosHome(
     val firstRun = !state.loading && !state.busy && state.primaryFocus == null
     LaunchedEffect(firstRun) { chrome.setSettingsAvailable(!firstRun) }
     val record = { nav.open(IosRoute.Recording()) }
-    // UX26-005: re-read when any recovery owner changes; a run being recorded now has its own bar.
-    val retained by session.recording.recovery.collectAsState()
-    val gym by session.gym.state.collectAsState()
-    val climbing by session.bouldering.state.collectAsState()
-    val unfinished =
-        rememberUnfinishedWork(
-                { session.services.unfinishedWork() },
-                state,
-                retained,
-                gym,
-                climbing,
-            )
-            .filterNot { it.live }
+    val unfinished = rememberAppleUnfinishedWork(session, state)
     val openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit = {
-        when (it) {
-            org.racedaydreams.domain.presentation.UnfinishedWork.Kind.RUN -> record()
-            org.racedaydreams.domain.presentation.UnfinishedWork.Kind.STRENGTH ->
-                nav.open(IosRoute.Gym())
-            org.racedaydreams.domain.presentation.UnfinishedWork.Kind.BOULDERING ->
-                nav.open(IosRoute.Bouldering)
-        }
+        nav.open(unfinishedRoute(it))
     }
     if (state.loading) {
         CoachPage { Text("Loading local training…") }
     } else if (firstRun) {
         SharedStartingPath(
             record = { session.services.settings.startingPath("record") { record() } },
-            race = { session.services.settings.startingPath("race") { nav.open(IosRoute.Plan) } },
+            race = { session.services.settings.startingPath("race") { nav.open(IosRoute.Goals) } },
             strength = {
                 session.services.settings.primaryFocus(PrimaryFocus.STRENGTH) {
                     nav.open(IosRoute.Gym())
                 }
             },
             hybrid = {
-                session.services.settings.startingPath("hybrid") { nav.open(IosRoute.Plan) }
+                session.services.settings.startingPath("hybrid") { nav.open(IosRoute.Goals) }
             },
             bouldering = {
                 session.services.settings.primaryFocus(PrimaryFocus.STRENGTH) {
@@ -778,7 +813,7 @@ private fun IosHome(
             open = { route ->
                 nav.open(
                     when {
-                        route == "gym" -> IosRoute.Programmes
+                        route == "gym" || route == "gym-programme-templates" -> IosRoute.Programmes
                         route == "exercises" || route == "strength/pbs" -> IosRoute.Exercises
                         route.startsWith("history") -> IosRoute.StrengthHistory
                         route == "strength/recovery" -> IosRoute.TrainingRecovery
@@ -787,7 +822,7 @@ private fun IosHome(
                     }
                 )
             },
-            openSession = { nav.open(IosRoute.Calendar(strengthDate = today.toString())) },
+            openSession = { nav.open(IosRoute.Calendar(strengthId = it)) },
             gymNow = { nav.open(IosRoute.Gym()) },
             week =
                 WeekAtAGlance.nextSevenDays(
@@ -846,7 +881,7 @@ internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
                 IosRoute.Recording(workoutId = route.removePrefix(prefix))
             else null
         }
-        route == "goals" -> IosRoute.Plan
+        route == "goals" -> IosRoute.Goals
         route == "races" -> IosRoute.Races
         route == "check-in" -> IosRoute.CheckIn
         route == "calendar" -> IosRoute.Calendar()
@@ -854,11 +889,7 @@ internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
         route == "bouldering" -> IosRoute.Bouldering
         route.startsWith("activity/") -> IosRoute.Activity(route.removePrefix("activity/"))
         route.startsWith("gym/session/") -> {
-            val id = route.removePrefix("gym/session/")
-            val date =
-                state.authoredGymProgramme?.workouts()?.firstOrNull { it.id() == id }?.date()
-                    ?: state.gymProgramme?.sessions()?.firstOrNull { it.id() == id }?.date()
-            IosRoute.Calendar(strengthDate = date?.toString())
+            IosRoute.Calendar(strengthId = route.removePrefix("gym/session/"))
         }
         route.startsWith("strength?date=") ->
             IosRoute.Gym(AppleCalendarDates.parse(route.removePrefix("strength?date=")))
@@ -973,3 +1004,34 @@ private val appleGoalPresentation =
         { AppleRecordingClock.now() },
         AppleCalendarDates::label,
     )
+
+/**
+ * UX26-005: unfinished training, for Home and the Strength tab. Read again when any recovery owner
+ * changes; a run being recorded now has its own bar.
+ */
+@Composable
+private fun rememberAppleUnfinishedWork(
+    session: AppleCoachSession<*>,
+    state: CoachUiState,
+): List<org.racedaydreams.domain.presentation.UnfinishedWork> {
+    val retained by session.recording.recovery.collectAsState()
+    val gym by session.gym.state.collectAsState()
+    val climbing by session.bouldering.state.collectAsState()
+    return rememberUnfinishedWork(
+            { session.services.unfinishedWork() },
+            state,
+            retained,
+            gym,
+            climbing,
+        )
+        .filterNot { it.live }
+}
+
+private fun unfinishedRoute(
+    kind: org.racedaydreams.domain.presentation.UnfinishedWork.Kind
+): IosRoute =
+    when (kind) {
+        org.racedaydreams.domain.presentation.UnfinishedWork.Kind.RUN -> IosRoute.Recording()
+        org.racedaydreams.domain.presentation.UnfinishedWork.Kind.STRENGTH -> IosRoute.Gym()
+        org.racedaydreams.domain.presentation.UnfinishedWork.Kind.BOULDERING -> IosRoute.Bouldering
+    }

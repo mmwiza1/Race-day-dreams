@@ -108,6 +108,22 @@ enum class Glyph(internal val path: String) {
     /** Advanced options: three sliders. */
     TUNE(
         "M3,17 L3,19 L9,19 L9,17 Z M3,5 L3,7 L13,7 L13,5 Z M13,21 L13,19 L21,19 L21,17 L13,17 L13,15 L11,15 L11,21 Z M7,9 L7,11 L3,11 L3,13 L7,13 L7,15 L9,15 L9,9 Z M21,13 L21,11 L11,11 L11,13 Z M15,9 L17,9 L17,7 L21,7 L21,5 L17,5 L17,3 L15,3 Z"
+    ),
+    /** Home-screen widgets: tiles of different sizes. */
+    GRID(
+        "M3,3 L13,3 L13,11 L3,11 Z M15,3 L21,3 L21,11 L15,11 Z M3,13 L9,13 L9,21 L3,21 Z M11,13 L21,13 L21,21 L11,21 Z"
+    ),
+    /** Explanations: an open book. */
+    BOOK(
+        "M2,4 L9,4 L11,5.5 L11,21 L9,19.5 L2,19.5 Z M13,5.5 L15,4 L22,4 L22,19.5 L15,19.5 L13,21 Z"
+    ),
+    /** Privacy and safety: a shield with a tick cut out. */
+    SHIELD(
+        "M12,1.5 L21,5 L21,11 C21,16.5 17.2,21.3 12,22.5 C6.8,21.3 3,16.5 3,11 L3,5 Z M10.5,16.5 L17.5,9.5 L16,8 L10.5,13.5 L8,11 L6.5,12.5 Z"
+    ),
+    /** App updates: a download arrow above its tray. */
+    UPDATE(
+        "M10.5,3 L13.5,3 L13.5,10 L18,10 L12,16 L6,10 L10.5,10 Z M4,18.5 L20,18.5 L20,21 L4,21 Z"
     );
 
     internal val vector: ImageVector by lazy {

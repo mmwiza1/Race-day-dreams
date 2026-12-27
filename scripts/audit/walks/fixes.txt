@@ -1,9 +1,11 @@
 == fix-race-remove seed=hybrid
 tab:Home
 stap:Your races
-stap:Example half 30 May
+stap:Coming up
+stapn:3:Edit race
 wait:1
 pages:race-edit:4
+top
 stap:Remove this race
 wait:1
 shot:race-remove-ask
@@ -15,7 +17,7 @@ tab:Progress
 stap:Body weight
 wait:1
 pages:body:3
-stap:Add
+stap:Record a measurement
 wait:1
 shot:body-add
 field:1
@@ -40,8 +42,7 @@ pages:climb-all:2
 nav:Settings
 stap:Widgets
 wait:1
-a stap:New widgets start
-i xy:100,265
+stap:New widgets start
 wait:2
 pages:widget-setup:6
 stapx:Clear
@@ -57,20 +58,19 @@ wait:2
 shot:widget-saved
 == fix-prep-routines seed=planned
 tab:Plan
-a stap:View routines
-i stap:Optional movement support
+stap:View routines
 wait:1
 pages:routines:4
-== fix-delete seed=hybrid android
+== fix-delete seed=hybrid
 nav:Settings
 stap:Data and storage
-stap:Delete local app data
+stap:Delete all app data
 wait:1
 shot:delete-ask
-tapx:Delete
+tapx:Delete everything
 wait:4
 shot:deleted
-shell:ls -la /data/data/org.racedaydreams/databases /data/data/org.racedaydreams/shared_prefs
+a shell:ls -la /data/data/org.racedaydreams/databases /data/data/org.racedaydreams/shared_prefs
 relaunch
 wait:2
 shot:deleted-restart

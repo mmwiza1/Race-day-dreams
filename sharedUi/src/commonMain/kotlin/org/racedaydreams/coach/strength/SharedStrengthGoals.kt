@@ -598,7 +598,7 @@ private fun PerformanceProgress(
                 plural(recent.map { it.workoutId }.distinct().size, "workout"),
                 plural(recent.size, "comparable working set"),
             )
-            val effort = recent.mapNotNull { it.set.rpe() }
+            val effort = recent.mapNotNull { it.set.coachingRpe() }
             FigureRow(
                 "Effort",
                 if (effort.isEmpty()) "Not recorded"

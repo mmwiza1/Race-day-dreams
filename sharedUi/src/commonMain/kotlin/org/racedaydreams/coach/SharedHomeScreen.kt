@@ -100,7 +100,7 @@ private fun RunningTodayScreen(
     baseline: () -> Unit,
     @Suppress("UNUSED_PARAMETER") assessment: () -> Unit,
     history: () -> Unit,
-    @Suppress("UNUSED_PARAMETER") plan: () -> Unit,
+    plan: () -> Unit,
     workout: (String) -> Unit,
     record: () -> Unit,
     quick: (String) -> Unit,
@@ -154,6 +154,9 @@ private fun RunningTodayScreen(
         }
     val climbing = (climbed || plannedClimb != null) && hasRoute("bouldering")
     val intended = state.intendedStrengthDay(currentDate, currentDate)
+    // UX-01: a goal without a programme is a missing step, not a rest day.
+    val noPlan = state.profile != null && state.currentPlan == null && !state.loading
+    val needsRace = state.profile?.needsHyroxRace() == true && hasRoute("races")
     val advice = remember(state, currentDate) { state.hybridAdvice(currentDate).firstOrNull() }
 
     // 1. Today: one hero with the day's training, its one primary action and, on hybrid days,
@@ -169,7 +172,7 @@ private fun RunningTodayScreen(
         Modifier.testTag("today-hero"),
     ) {
         if (today != null) {
-            HeroTitle(presentation.workoutName(today.category()))
+            HeroTitle(presentation.workoutName(today))
             val run =
                 today.segments().firstOrNull {
                     it.kind() == org.racedaydreams.domain.WorkoutSegment.Kind.RUN
@@ -231,6 +234,21 @@ private fun RunningTodayScreen(
                         }
                 )
             )
+        } else if (noPlan && !climbing) {
+            HeroTitle(if (needsRace) "Add your HYROX race" else "Create your running plan")
+            Text(
+                if (needsRace)
+                    "Its date, category and equipment shape the programme that leads up to it."
+                else "Your goal is saved. The next step is a programme that leads up to it.",
+                style = MaterialTheme.typography.bodyLarge,
+            )
+            HeroPrimaryAction(
+                Discipline.RUNNING,
+                if (needsRace) "Add my HYROX race" else "Create my running plan",
+            ) {
+                if (needsRace) quick("races") else plan()
+            }
+            gymToday?.let { gym -> GymTodayCompanion(gym, presentation, quick) }
         } else if (intended && !climbing) {
             // UX26-004: chosen for strength, but nothing is set up for it yet.
             HeroTitle("Strength day")
@@ -252,26 +270,14 @@ private fun RunningTodayScreen(
             upcoming.firstOrNull()?.let { next ->
                 HeroSecondaryActions(
                     listOf(
-                        "Next run · ${presentation.workoutName(next.category())} · ${presentation.shortDate(next.date())}" to
+                        "Next run · ${presentation.workoutName(next)} · ${presentation.shortDate(next.date())}" to
                             {
                                 workout(next.id())
                             }
                     )
                 )
             }
-            gymToday?.let { gym ->
-                CompanionSession(
-                    Discipline.STRENGTH,
-                    Glyph.DUMBBELL,
-                    "Today's strength",
-                    gym.title(),
-                    null,
-                ) {
-                    CoachButton("View strength session") {
-                        quick("gym/session/${presentation.encodeRouteComponent(gym.id())}")
-                    }
-                }
-            }
+            gymToday?.let { gym -> GymTodayCompanion(gym, presentation, quick) }
         }
 
         if (climbing)
@@ -291,7 +297,9 @@ private fun RunningTodayScreen(
             }
 
         // UX26-004: the same honest strength day beside a run or a climb.
-        if (intended && (today != null || climbing) && hasRoute("gym-programme-templates"))
+        if (
+            intended && (today != null || climbing || noPlan) && hasRoute("gym-programme-templates")
+        )
             CompanionSession(
                 Discipline.STRENGTH,
                 Glyph.DUMBBELL,
@@ -390,7 +398,7 @@ private fun RunningTodayScreen(
                     WeekAtAGlance.weekdays[next.date().getDayOfWeek().getValue() - 1],
                     next.date().getDayOfMonth(),
                     Discipline.RUNNING,
-                    presentation.workoutName(next.category()),
+                    presentation.workoutName(next),
                     presentation.shortDate(next.date()),
                     // The platform distance formatter honours the user's km/mi setting (B-04).
                     next.distanceKm()?.let { presentation.distance(it * 1000) }
@@ -409,25 +417,27 @@ private fun RunningTodayScreen(
                 season.unresolved(currentDate).lastOrNull() ?: season.next(currentDate)
             }
         val main = state.season.primary(currentDate)
-        val raceDate = next?.date ?: goal.raceDate()
+        // UX-06: the season's main race leads; a nearer one is named below it. A race that has
+        // passed still comes first, until its outcome is given.
+        val shown = next?.takeIf { it.date.toEpochDay() < currentDate.toEpochDay() } ?: main ?: next
+        val nearer = next?.takeIf { it.id != shown?.id }
+        val raceDate = shown?.date ?: goal.raceDate()
         if (raceDate != null) {
             val days = raceDate.toEpochDay() - currentDate.toEpochDay()
             CountdownCard(
                 days,
                 homeRaceCountdownLabel(days),
-                next?.title ?: goal.raceName().ifBlank { goal.distance().label() },
+                shown?.title ?: goal.raceName().ifBlank { goal.distance().label() },
                 presentation.friendlyDate(raceDate),
-                if (days < 0 && next != null && hasRoute("races")) ({ quick("races") }) else race,
+                if (days < 0 && shown != null && hasRoute("races")) ({ quick("races") }) else race,
             )
             if (state.races.size > 1 && hasRoute("races"))
                 ActionGroup(null) {
                     ActionRow(
                         "Your races",
-                        main
-                            ?.takeIf { it.id != next?.id }
-                            ?.let {
-                                "Main race: ${it.title} · ${daysAway(it.date.toEpochDay() - currentDate.toEpochDay()).lowercase()}"
-                            } ?: "${state.season.ahead(currentDate).size} coming up",
+                        nearer?.let {
+                            "Next race: ${it.title} · ${daysAway(it.date.toEpochDay() - currentDate.toEpochDay()).lowercase()}"
+                        } ?: "${state.season.ahead(currentDate).size} coming up",
                         tag = "home-races",
                     ) {
                         quick("races")
@@ -548,3 +558,22 @@ internal fun TodayHeader(dateLabel: String) {
         )
     }
 }
+
+/** An older programme's session today, when no run is planned. */
+@Composable
+private fun GymTodayCompanion(
+    gym: org.racedaydreams.domain.strength.GymProgramme.Session,
+    presentation: HomePresentation,
+    quick: (String) -> Unit,
+) =
+    CompanionSession(Discipline.STRENGTH, Glyph.DUMBBELL, "Today's strength", gym.title(), null) {
+        CoachButton("View strength session") {
+            quick("gym/session/${presentation.encodeRouteComponent(gym.id())}")
+        }
+    }
+
+/** The planned run's own name; a first short "long run" is named for what it does (UX-07). */
+internal fun HomePresentation.workoutName(workout: org.racedaydreams.domain.PlannedWorkout) =
+    if (org.racedaydreams.domain.presentation.CalendarData.shortEndurance(workout))
+        org.racedaydreams.domain.presentation.CalendarData.label(workout)
+    else workoutName(workout.category())

@@ -69,6 +69,8 @@ class CoachActivity : ComponentActivity() {
         enableEdgeToEdge()
         model = ViewModelProvider(this)[CoachViewModel::class.java]
         ProcessLifecycleOwner.get().lifecycle.addObserver(processForeground)
+        if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_DATA_DELETED, false))
+            model.restoreOutcome.value = org.racedaydreams.domain.presentation.DeletionText.DONE
         // A recreated activity restores its own navigation; its original intent is not replayed.
         val updates = intent.consumeOpenUpdates()
         val reminder = ReminderNavigation.consume(intent)
@@ -203,6 +205,8 @@ private fun CoachApp(
                 popUpTo(nav.graph.id) { inclusive = true }
                 launchSingleTop = true
             }
+            // FUNC-01: a first HYROX goal continues with the race itself.
+            if (state.profile?.needsHyroxRace() == true) nav.navigate("races")
             model.acknowledgeProfileSaved(state.savedProfileRevision)
         }
     }
@@ -250,7 +254,7 @@ private fun CoachApp(
             nav.currentBackStackEntryFlow.first()
             openUpdates.value = false
             // Open the section that holds App updates, as the notification text says.
-            model.settingsSection.value = "settings-app"
+            model.settingsSection.value = SettingsCategory.UPDATES.tag
             nav.navigate("settings") { launchSingleTop = true }
         }
     }
@@ -390,26 +394,39 @@ private fun CoachApp(
         }
     }
     if (resetDialog)
-        AlertDialog(
-            onDismissRequest = { resetDialog = false },
-            title = { Text("Delete local app data?") },
-            text = {
-                Text(
-                    "This deletes your local profile, goals, activities, results, shoes and draft. It does not delete records held by Health Connect. This cannot be undone without a backup."
-                )
-            },
-            confirmButton = {
-                TextButton(
-                    onClick = {
+        DeleteDataDialog(
+            org.racedaydreams.domain.presentation.DeletionText.Platform.ANDROID,
+            // Nothing readable is left to back up when the app could not load it.
+            backup =
+                if (state.error != null && state.profile == null && state.activities.isEmpty()) null
+                else {
+                    {
                         resetDialog = false
-                        model.reset()
+                        export.launch("race-day-dreams-backup.json")
                     }
-                ) {
-                    Text("Delete")
-                }
+                },
+            delete = {
+                resetDialog = false
+                model.reset()
             },
-            dismissButton = { TextButton(onClick = { resetDialog = false }) { Text("Cancel") } },
+            cancel = { resetDialog = false },
         )
+    // Every screen and draft of the deleted data goes with its activity; the new one starts at the
+    // first page and says what happened.
+    val deleted by model.dataDeleted.collectAsState()
+    val activity = LocalContext.current
+    LaunchedEffect(deleted) {
+        if (deleted)
+            activity.startActivity(
+                android.content
+                    .Intent(activity, CoachActivity::class.java)
+                    .putExtra(EXTRA_DATA_DELETED, true)
+                    .addFlags(
+                        android.content.Intent.FLAG_ACTIVITY_NEW_TASK or
+                            android.content.Intent.FLAG_ACTIVITY_CLEAR_TASK
+                    )
+            )
+    }
     val restoreOutcome by model.restoreOutcome.collectAsState()
     restoreOutcome?.let { outcome ->
         AlertDialog(
@@ -446,6 +463,8 @@ private fun CoachApp(
             dismissButton = { TextButton(onClick = { restoreUri = null }) { Text("Cancel") } },
         )
 }
+
+private const val EXTRA_DATA_DELETED = "org.racedaydreams.DATA_DELETED"
 
 /** True once for an intent from the update notification; the extra is removed after reading. */
 private fun android.content.Intent?.consumeOpenUpdates(): Boolean {

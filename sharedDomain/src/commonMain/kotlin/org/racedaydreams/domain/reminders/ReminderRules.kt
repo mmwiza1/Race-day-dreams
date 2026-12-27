@@ -3,6 +3,7 @@ package org.racedaydreams.domain.reminders
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.coaching.coachingReadOnlyList
 import org.racedaydreams.domain.coaching.performanceDecimal
+import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.time.*
 
 /** Typed wall-clock facts, independent of Android/Apple notification and time-zone APIs. */
@@ -109,7 +110,9 @@ object ReminderRules {
                 WorkoutCategory.EASY_RUN -> "Easy run"
                 WorkoutCategory.ZONE_2_RUN -> "Zone 2 run"
                 WorkoutCategory.STEADY_RUN -> "Steady run"
-                WorkoutCategory.LONG_RUN -> "Long run"
+                WorkoutCategory.LONG_RUN ->
+                    if (CalendarData.shortEndurance(entry.workout())) "Easy endurance run"
+                    else "Long run"
                 WorkoutCategory.PROGRESSION_RUN -> "Progression run"
                 WorkoutCategory.TEMPO_THRESHOLD_RUN -> "Tempo run"
                 WorkoutCategory.INTERVALS -> "Intervals"

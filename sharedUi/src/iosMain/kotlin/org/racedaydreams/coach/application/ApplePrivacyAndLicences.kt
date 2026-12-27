@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.stateDescription
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.CoachCard
+import org.racedaydreams.coach.FitnessGuidanceCard
 import platform.Foundation.NSBundle
 
 private val bundledNotices =
@@ -42,6 +43,7 @@ internal fun ApplePrivacyAndLicences() {
         )
         Text("The app does not encrypt exported backup files. Save them somewhere you trust.")
     }
+    FitnessGuidanceCard()
     CoachCard {
         Text("About and licences", style = MaterialTheme.typography.titleLarge)
         var selected by remember { mutableStateOf<String?>(null) }

@@ -99,37 +99,22 @@ class PrimaryFocusOnboardingTest {
         assertFalse(SqliteUserPreferencesRepository(context).load().isPresent)
         assertNull(CoachingStore(context).current())
         compose.onNodeWithText("Create a gym programme").performScrollTo().performClick()
-        // Home's hero opens the gym programme above Home; its own button starts the setup.
-        awaitCondition("gym programme above Home") {
-            compose
-                .onAllNodesWithText("I manage my own strength training")
-                .fetchSemanticsNodes()
-                .isNotEmpty() &&
-                compose.onAllNodesWithText("Create a gym programme").fetchSemanticsNodes().size == 1
-        }
+        // Home's hero opens the current programme generator above Home (FUNC-02).
+        await("Templates & generation")
         assertTrue(compose.onAllNodesWithText("Back").fetchSemanticsNodes().isNotEmpty())
-        compose.onNodeWithText("Create a gym programme").performScrollTo().performClick()
-        compose.onNodeWithText("Mon").performScrollTo().performClick()
-        compose.onNodeWithText("Thu").performScrollTo().performClick()
+        compose.onNodeWithText("Generate from my preferences").performScrollTo().performClick()
+        await("Shape your programme")
 
         scenario!!.recreate()
-        await("Your gym preferences")
-        compose.onNodeWithText("Mon").performScrollTo().assertIsSelected()
-        compose.onNodeWithText("Thu").performScrollTo().assertIsSelected()
-        compose.onNodeWithText("General strength & fitness").performScrollTo().assertIsSelected()
-        compose.onNodeWithText("Strength first").performScrollTo().assertIsSelected()
-        compose.onNodeWithText("Preview six-week block").performScrollTo().performClick()
-        await("Preview — not applied")
+        await("Shape your programme")
+        compose.onNodeWithText("Generate saved preview").performScrollTo().performClick()
+        await("Review every block")
         assertNull(GymProgrammeStore(context).current())
-        compose.onNodeWithText("Accept this programme").performScrollTo().performClick()
-        awaitCondition("accepted gym programme to be persisted") {
-            GymProgrammeStore(context).current() != null
-        }
-        await("Change programme settings")
-        val programme = GymProgrammeStore(context).current()!!
-        assertEquals(GymProgramme.Goal.GENERAL, programme.settings().goal())
-        assertEquals(GymProgramme.Priority.STRENGTH_FIRST, programme.settings().priority())
-        assertEquals(12, programme.sessions().size)
+        compose.onNodeWithText("Review activation").performScrollTo().performClick()
+        compose.onNodeWithText("Activate programme").performClick()
+        await("Why this revision?")
+        // The older generator is never used for a new programme.
+        assertNull(GymProgrammeStore(context).current())
         assertFalse(SqliteUserPreferencesRepository(context).load().isPresent)
         assertNull(CoachingStore(context).current())
 
@@ -138,9 +123,7 @@ class PrimaryFocusOnboardingTest {
         launch()
         await("Your strength training")
         compose.onNodeWithText("Plan").performClick()
-        await("Change programme settings")
-        compose.onNodeWithText("Gym programme").performScrollTo().assertIsDisplayed()
-        assertEquals(programme, GymProgrammeStore(context).current())
+        await("Why this revision?")
         assertFalse(SqliteUserPreferencesRepository(context).load().isPresent)
         assertNull(CoachingStore(context).current())
     }

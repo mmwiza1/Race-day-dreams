@@ -1160,7 +1160,15 @@ private fun GymExercisePicker(
                             onClick = { onChoose(exercise) },
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                         ) {
-                            Text(exercise.name())
+                            Column(Modifier.fillMaxWidth()) {
+                                Text(exercise.name())
+                                // The added run is not a catalogue exercise.
+                                if (exercise != org.racedaydreams.domain.hyrox.RunSegment.exercise)
+                                    Text(
+                                        org.racedaydreams.coach.gymExerciseContext(exercise),
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                            }
                         }
                     }
             }

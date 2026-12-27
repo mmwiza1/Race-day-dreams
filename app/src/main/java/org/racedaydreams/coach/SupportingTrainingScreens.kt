@@ -67,16 +67,6 @@ fun DreamRouteSection(activity: org.racedaydreams.domain.activity.ActivityRecord
 }
 
 @Composable
-fun MobilitySupportCard(open: () -> Unit) {
-    GuidanceCard(guidanceMint()) {
-        Text("Mobility this week", style = MaterialTheme.typography.titleMedium)
-        Text("2–4 short sessions suggested")
-        Text("Next: Hips & glutes · 8 min", style = MaterialTheme.typography.bodyMedium)
-        TextButton(onClick = open) { Text("View routines") }
-    }
-}
-
-@Composable
 fun WarmupSupportLink(id: String, related: String, open: () -> Unit) {
     val context = LocalContext.current
     val completed by

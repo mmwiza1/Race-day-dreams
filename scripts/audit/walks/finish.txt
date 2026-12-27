@@ -1,0 +1,87 @@
+# Journeys that change saved data and then check what was really stored.
+== done-delete seed=hybrid
+host:sql select count(*) from strength_sessions
+tab:Strength
+stap:Recent workouts
+stapn:2:See all
+wait:1
+a stap:View recorded workout
+i stap:View supporting workout
+wait:2
+a stap:Workout options
+i stap:Edit
+i wait:2
+stap:Delete workout
+wait:1
+see:Delete this workout?
+shot:done-delete-ask
+a tapx:Delete workout
+i tapx:Delete
+wait:3
+unseen:Delete this workout?
+pages:done-delete-after:2
+relaunch
+host:sql select count(*) from strength_sessions
+tab:Strength
+pages:done-delete-restart:2
+== done-weight seed=hybrid
+tab:Home
+stap:Add weight
+wait:1
+a stap:Record a measurement
+i stap:Measurement history & manual entry
+wait:1
+a stap:Weight (
+i stap:Body weight (
+clear
+type:900
+hide
+a stapx:Add weight
+i stap:Save body-weight measurement
+wait:1
+shot:done-weight-wrong
+a stap:Weight (
+i stap:Body weight (
+clear
+type:80.5
+hide
+a stapx:Add weight
+i stap:Save body-weight measurement
+wait:2
+pages:done-weight-saved:3
+relaunch
+tab:Home
+stap:Add weight
+wait:1
+i stap:Measurement history & manual entry
+i wait:1
+see:80.5
+i unseen:T07:00
+shot:done-weight-kept
+== done-treadmill seed=planned
+host:sql select count(*) from activities
+tab:Home
+a stap:View workout
+a stap:Record actual run
+i tapx:Record
+wait:1
+i stap:Log an indoor treadmill run
+a stap:Indoor treadmill run
+stap:Actual distance
+type:5.0
+a hide
+stap:Duration
+type:32:00
+hide
+shot:done-treadmill-filled
+tap:Save treadmill run
+wait:3
+pages:done-treadmill-saved:2
+host:sql select count(*) from activities
+== done-settings-training seed=hybrid
+nav:Settings
+top
+tapx:Training
+wait:1
+see:Primary focus
+pages:done-settings-training:5

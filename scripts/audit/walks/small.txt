@@ -1,0 +1,25 @@
+# 0.35.1: the smallest supported screens. Android draws 320 x 533 dp; iPhone runs this part on an SE.
+== s-settings seed=hybrid size=840x1400
+nav:Settings
+pages:s-set:5
+stap:Appearance
+pages:s-set-open:2
+== s-settings-huge seed=hybrid size=840x1400 text=huge
+nav:Settings
+pages:s-set-huge:7
+== s-pages seed=hybrid size=840x1400
+pages:s-home:2
+tab:Strength
+pages:s-strength:2
+tab:Calendar
+tapx:List
+pages:s-list:2
+nav:Settings
+stap:Widgets
+wait:1
+pages:s-widgets:2
+== s-first seed=empty size=840x1400
+wait:1
+stap:Train for a race
+wait:1
+pages:s-goal:3

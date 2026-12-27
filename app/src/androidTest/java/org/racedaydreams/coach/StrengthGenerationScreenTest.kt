@@ -30,6 +30,7 @@ class StrengthGenerationScreenTest {
     private val models = mutableListOf<StrengthGenerationViewModel>()
     private lateinit var model: StrengthGenerationViewModel
     private var activations = 0
+    private var ownBuilds = 0
     private val programmes
         get() = SqliteStrengthProgrammingRepository(app)
 
@@ -1131,6 +1132,14 @@ class StrengthGenerationScreenTest {
         await { model.state.value.draft != null }
     }
 
+    /** FUNC-02: "Create programme" opens here, so building one by hand must start from here too. */
+    @Test
+    fun buildingYourOwnStartsFromTheTemplatesPage() {
+        install()
+        click("Build my own or open a draft")
+        compose.runOnIdle { assertEquals(1, ownBuilds) }
+    }
+
     private fun install(largeDark: Boolean = false, dark: Boolean = largeDark) {
         compose.runOnIdle { model = create(SavedStateHandle()) }
         compose.setContent {
@@ -1143,7 +1152,12 @@ class StrengthGenerationScreenTest {
                 ) {
                     // A themed page behind the screen, as the app shell provides.
                     androidx.compose.material3.Surface {
-                        StrengthGenerationScreen(model, {}, { activations++ })
+                        StrengthGenerationScreen(
+                            model,
+                            {},
+                            { activations++ },
+                            buildOwn = { ownBuilds++ },
+                        )
                     }
                 }
             }

@@ -82,7 +82,15 @@ fun SharedRaceSeason(
 ) {
     val today = dates.today()
     val season = remember(state.races) { state.season }
-    var editing by rememberSaveable { mutableStateOf<String?>(null) }
+    // FUNC-01: someone who chose HYROX as the first goal continues with the race itself.
+    val hyroxFirst =
+        state.profile?.needsHyroxRace() == true && season.ahead(today).none { it.isHyrox }
+    var editing by rememberSaveable {
+        mutableStateOf(
+            if (hyroxFirst && state.currentPlan == null && season.races.isEmpty()) actions.newId()
+            else null
+        )
+    }
     val open = editing
     if (open != null) {
         RaceForm(
@@ -162,7 +170,11 @@ fun SharedRaceSeason(
                 { editing = race.id },
             )
         }
-        CoachButton("Add a race") { editing = actions.newId() }
+        if (hyroxFirst && !state.busy)
+            QuietNote("Your goal is HYROX. Add the race to get your category and equipment right.")
+        CoachButton(if (hyroxFirst) "Add my HYROX race" else "Add a race") {
+            editing = actions.newId()
+        }
         val past = season.races.filter { !it.isAhead(today) && !it.isUnresolved(today) }.reversed()
         if (past.isNotEmpty())
             ExpandableSection(
@@ -382,7 +394,13 @@ private fun RaceForm(
 ) {
     val today = dates.today()
     var distance by
-        rememberSaveable(id) { mutableStateOf(existing?.distance ?: RaceDistance.TEN_K) }
+        rememberSaveable(id) {
+            mutableStateOf(
+                existing?.distance
+                    ?: if (state.profile?.needsHyroxRace() == true) RaceDistance.HYROX
+                    else RaceDistance.TEN_K
+            )
+        }
     var name by rememberSaveable(id) { mutableStateOf(existing?.goal?.raceName().orEmpty()) }
     var date by rememberSaveable(id) { mutableStateOf(existing?.date?.toString().orEmpty()) }
     var mode by rememberSaveable(id) { mutableStateOf(existing?.goal?.mode() ?: GoalMode.FINISH) }

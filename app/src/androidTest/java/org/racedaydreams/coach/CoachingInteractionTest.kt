@@ -38,7 +38,7 @@ class CoachingInteractionTest {
     @Test fun savedDisciplineColoursAreLoadedAfterRelaunch() {
         fun openAppearance() {
             compose.onNodeWithText("Settings").performClick()
-            compose.onNodeWithTag("settings-app").performScrollTo().performClick()
+            compose.onNodeWithTag("settings-appearance").performScrollTo().performClick()
         }
         launch()
         openAppearance()

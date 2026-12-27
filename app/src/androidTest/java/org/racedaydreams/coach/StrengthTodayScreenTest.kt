@@ -35,7 +35,7 @@ class StrengthTodayScreenTest {
         }
         compose.onNodeWithText("Your strength training").assertIsDisplayed()
         compose.onNodeWithText("Create a gym programme").performScrollTo().performClick()
-        compose.runOnIdle { assertEquals("gym", destination) }
+        compose.runOnIdle { assertEquals("gym-programme-templates", destination) }
         compose.onNodeWithText("Log a spontaneous workout").performScrollTo().performClick()
         compose.runOnIdle { assertEquals("strength/log", destination) }
         compose.onAllNodesWithText("Run now").assertCountEquals(0)

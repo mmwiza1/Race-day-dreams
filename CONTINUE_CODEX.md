@@ -24,6 +24,13 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 
 - The audit (20A to 20I, PR #110) is approved: `docs/post-0.35-comprehensive-product-audit/README.md`. `FINDINGS.md` there is the authoritative backlog, `ROADMAP.md` the approved order.
 - Authorised: 0.35.1-test1 / 53 only, 26 findings, one remediation PR, checkpoints 21A to 21E. **There is no 0.35.2. Do not begin 0.36.**
+- Work is on `fix/0.35.1-reliability-parity`, one draft PR. What changed and how it was checked: `docs/reliability-parity-0.35.1/REMEDIATION.md`.
+- 21B, 21C and OWNER-SET-01 are implemented and walked on both platforms. The walks found four faults, corrected in `17102fdee`
+  (`REMEDIATION.md`, "21D").
+- The full run passed on `684f2404d`: Android `52032044080`, Shared and iOS `52032044087`. Main can promote those files. No app code has
+  changed since. All 26 findings were seen working: `docs/reliability-parity-0.35.1/SCREEN_EVIDENCE.md`; the register is up to date.
+- Next: a promotion rehearsal, then 21E (merge PR #111 with a clean title and body, signed upgrade 52 to 53, publish, verify, report).
+- Change nothing but documents and walk scripts before the merge: anything else makes those passed runs unusable.
 - New permanent rules: "Assurance of screens, routes and data" in AGENTS.md.
 
 ## Earlier checkpoint — 0.35.0-test1 / 52 published

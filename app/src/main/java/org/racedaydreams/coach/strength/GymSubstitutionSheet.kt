@@ -3,6 +3,7 @@ package org.racedaydreams.coach.strength
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import org.racedaydreams.coach.gymExerciseContext
 
 /** Platform lifecycle adapter; shared production UI renders the existing acknowledged flow. */
 @Composable

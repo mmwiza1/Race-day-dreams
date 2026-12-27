@@ -7,6 +7,7 @@ import java.time.*
 import java.time.format.*
 import java.util.Locale
 import org.racedaydreams.coach.friendlyDate
+import org.racedaydreams.coach.gymExerciseContext
 import org.racedaydreams.domain.strength.*
 
 /** Original Android lifecycle, strict UK input parser and exact labels for shared authoring UI. */

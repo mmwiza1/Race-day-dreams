@@ -51,6 +51,8 @@ enum class StrengthLink(val title: String, val summary: String) {
     GYM_NOW("Gym now", "Start a planned or spontaneous workout"),
     LOG("Log workout", "Record what you actually did"),
     PROGRAMME("Gym programme", "Your strength programme"),
+    /** Only offered while there is no programme. */
+    CREATE("Create programme", "Goal, days, time and equipment"),
     ANALYTICS("Strength trends", "Working sets and exercise frequency"),
     PBS("PBs & progression", "Recorded bests and history"),
     MILESTONES("Recorded milestones", "Recognition from genuine training"),
@@ -921,7 +923,16 @@ fun SharedStrengthDashboard(
     openGoal: ((String) -> Unit)? = null,
     /** 0.35: opens a HYROX race; shown only to people who have one. */
     openRace: ((String) -> Unit)? = null,
+    /** 0.35.1: opens a planned or recorded session by its identity. */
+    openSession: (String) -> Unit = {},
+    /** 0.35.1 NAV-08: the unfinished work Home shows; this tab's own kinds are repeated here. */
+    unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
+    openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit = {},
 ) = CoachPage {
+    val waiting =
+        unfinished.filterNot {
+            it.kind == org.racedaydreams.domain.presentation.UnfinishedWork.Kind.RUN
+        }
     // 0.25 Part 8F.2: an action-oriented dashboard. What is next, what was trained and how it
     // went, where the work went, what to consider, then recent PBs and workouts. Every figure is
     // from one analytics snapshot shared with Progress and the exercise pages.
@@ -976,7 +987,13 @@ fun SharedStrengthDashboard(
                 .map { link -> link.title to { open(link) } },
     )
 
-    NextStrengthSessionCard(next, schedule != null, today, format, links, open)
+    UnfinishedWorkCard(
+        waiting,
+        { shortDate(org.racedaydreams.domain.activity.ActivityDates.deviceDate(it)) },
+        openUnfinished,
+    )
+
+    NextStrengthSessionCard(next, schedule != null, today, format, links, open, openSession)
 
     openRace?.let { org.racedaydreams.coach.hyrox.HyroxCard(state, today, it) }
 
@@ -1095,7 +1112,15 @@ fun SharedStrengthDashboard(
                         fontWeight = androidx.compose.ui.text.font.FontWeight.SemiBold,
                     )
                     Text(
-                        if (climbingDraft) "Unsaved session · tap to resume"
+                        if (
+                            climbingDraft &&
+                                waiting.none {
+                                    it.kind ==
+                                        org.racedaydreams.domain.presentation.UnfinishedWork.Kind
+                                            .BOULDERING
+                                }
+                        )
+                            "Unsaved session · tap to resume"
                         else if (climbing.isEmpty()) "Time a session and log your climbs"
                         else
                             "${plural(climbs.sessions, "session")} · ${plural(climbs.sends, "send")}" +
@@ -1293,9 +1318,10 @@ internal fun DashboardRow(
 ) {
     val content: @Composable () -> Unit = {
         Row(
-            Modifier.fillMaxWidth().heightIn(min = 48.dp).padding(vertical = 8.dp).semantics(
-                mergeDescendants = true
-            ) {},
+            Modifier.fillMaxWidth()
+                .heightIn(min = 48.dp)
+                .padding(vertical = 8.dp)
+                .readAsOne(insideButton = onClick != null),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
@@ -1357,8 +1383,7 @@ private fun <T> MoreDetail(
                 Row(
                     Modifier.fillMaxWidth()
                         .heightIn(min = 48.dp)
-                        .padding(horizontal = 16.dp, vertical = 8.dp)
-                        .semantics(mergeDescendants = true) {},
+                        .padding(horizontal = 16.dp, vertical = 8.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
                     Column(Modifier.weight(1f)) {

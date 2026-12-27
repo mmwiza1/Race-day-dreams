@@ -9,6 +9,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.semantics
@@ -62,12 +63,19 @@ fun CoachShell(
                     // The full name at a capped size: large text no longer turns it into "RDD"
                     // (C-06).
                     title = {
+                        // Settings names itself here; the other pages follow in 0.38.
+                        val settings = route == "settings"
+                        val title = if (settings) "Settings" else "Race Day Dreams"
                         Text(
-                            "Race Day Dreams",
+                            title,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
                             style = cappedTextStyle(MaterialTheme.typography.titleLarge),
-                            modifier = Modifier.semantics { contentDescription = "Race Day Dreams" },
+                            modifier =
+                                Modifier.semantics {
+                                    contentDescription = title
+                                    if (settings) heading()
+                                },
                         )
                     },
                     navigationIcon = {

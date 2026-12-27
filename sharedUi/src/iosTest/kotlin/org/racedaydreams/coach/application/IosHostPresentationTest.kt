@@ -9,8 +9,9 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import org.racedaydreams.coach.HostConfirmationRequest
+import org.racedaydreams.domain.time.Instants
+import org.racedaydreams.domain.time.Offsets
 import platform.Foundation.NSDate
-import platform.Foundation.NSLocale
 import platform.Foundation.NSTimeZone
 import platform.Foundation.dateWithTimeIntervalSince1970
 import platform.Foundation.defaultTimeZone
@@ -58,6 +59,14 @@ class IosHostPresentationTest {
     }
 
     @Test
+    fun aMeasurementTimeIsWrittenInWords() {
+        val at = Instants.ofEpochSecond(1_798_327_113L)
+        // The zone it was recorded in wins; otherwise the page's own zone is used.
+        assertEquals("26 Dec 2026 · 23:18", dateAndTime(at, Offsets.ofTotalSeconds(0)))
+        assertEquals("27 Dec 2026 · 01:18", dateAndTime(at, Offsets.ofTotalSeconds(7_200)))
+    }
+
+    @Test
     fun invalidTextHasNoDate() {
         listOf("", "Not set", "2026-02-30", "07/12/2026").forEach {
             assertNull(IosDateOnly.toDate(it), it)
@@ -78,16 +87,9 @@ class IosHostPresentationTest {
     }
 
     @Test
-    fun labelsFollowTheLocaleButNeverShiftTheDay() {
+    fun labelsMatchTheRestOfTheAppAndNeverShiftTheDay() {
         NSTimeZone.setDefaultTimeZone(zone("Pacific/Pago_Pago"))
-        assertEquals(
-            "7 Dec 2026",
-            IosDateOnly.label("2026-12-07", NSLocale(localeIdentifier = "en_GB")),
-        )
-        assertEquals(
-            "Dec 7, 2026",
-            IosDateOnly.label("2026-12-07", NSLocale(localeIdentifier = "en_US")),
-        )
+        assertEquals("7 Dec 2026", IosDateOnly.label("2026-12-07"))
     }
 
     @Test

@@ -7,7 +7,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
@@ -34,10 +37,7 @@ fun SharedWorkoutCard(
         Text(
             "${dates.label(workout.date())} · ${if (completed) "Completed" else if (workout.date().toEpochDay() < dates.today().toEpochDay()) "Workout not completed" else "Planned"}"
         )
-        Text(
-            presentation.workoutName(workout.category()),
-            style = MaterialTheme.typography.titleMedium,
-        )
+        Text(presentation.workoutName(workout), style = MaterialTheme.typography.titleMedium)
         Text(
             workout.distanceKm()?.let { presentation.distance(it * 1000) }
                 ?: workout.duration()?.let { "${it.getSeconds() / 60} min" }
@@ -71,8 +71,18 @@ fun SharedPlannedWorkoutScreen(
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
     val paceFactor = if (imperial) 1.609344 else 1.0
     var recording by rememberSaveable { mutableStateOf(false) }
+    // What the last move or skip did. Not every host has a message bar, so the page says it.
+    var skipped by rememberSaveable(id) { mutableStateOf(false) }
+    var moved by rememberSaveable(id) { mutableStateOf(false) }
+    var refused by rememberSaveable(id) { mutableStateOf<String?>(null) }
     CoachPage {
-        if (workout == null) {
+        if (workout == null && skipped) {
+            CoachHeading("Session skipped")
+            Text(
+                "It is no longer in your plan. Your other sessions stay as they are.",
+                Modifier.testTag("session-skipped").semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        } else if (workout == null) {
             CoachHeading("Workout unavailable")
             Text(
                 "The current programme no longer contains this workout. Completed prescriptions remain linked to their preserved version."
@@ -99,7 +109,7 @@ fun SharedPlannedWorkoutScreen(
                     state.weeklyReview,
                 )
             HeroSurface(Discipline.RUNNING, Glyph.RUN, dates.label(workout.date())) {
-                HeroTitle(presentation.workoutName(workout.category()))
+                HeroTitle(presentation.workoutName(workout))
                 StatRow(listOf(Stat("Planned target", target)))
                 Text(requireNotNull(briefing.title()), style = MaterialTheme.typography.bodyLarge)
                 if (estimatedDistance)
@@ -172,11 +182,15 @@ fun SharedPlannedWorkoutScreen(
             CoachHeading("Workout structure")
             workout.segments().forEachIndexed { index, segment ->
                 CoachCard {
+                    val strides = segment.strideText()
+                    // The easy running and the strides after it are both runs; name them apart.
                     Text(
-                        "${index + 1}. ${segment.kind().name.lowercase().replace('_',' ').replaceFirstChar{it.uppercase()}}",
+                        "${index + 1}. ${if (strides != null) "Strides" else segment.kind().name.lowercase().replace('_',' ').replaceFirstChar{it.uppercase()}}",
                         style = MaterialTheme.typography.titleMedium,
                     )
-                    segment.distanceKm()?.let { Text(presentation.distance(it * 1000)) }
+                    // Strides are counted and timed; their distance is only an estimate.
+                    if (strides != null) Text(strides)
+                    else segment.distanceKm()?.let { Text(presentation.distance(it * 1000)) }
                     segment.duration()?.let {
                         val seconds = it.getSeconds()
                         val minutes = seconds / 60
@@ -217,7 +231,22 @@ fun SharedPlannedWorkoutScreen(
                 workout.category() != WorkoutCategory.RACE &&
                     state.runResponses.none { it.plannedWorkoutId() == workout.id() }
             ) {
-                TextButton(onClick = { moving = !moving }) { Text("Move or skip this session") }
+                TextButton(
+                    onClick = {
+                        moving = !moving
+                        moved = false
+                        refused = null
+                    }
+                ) {
+                    Text("Move or skip this session")
+                }
+                if (moved)
+                    Text(
+                        "Moved to ${dates.label(workout.date())}.",
+                        Modifier.testTag("session-moved").semantics {
+                            liveRegion = LiveRegionMode.Polite
+                        },
+                    )
                 if (moving) {
                     if (workout.date().toEpochDay() > dates.today().toEpochDay())
                         TextButton(onClick = { moveDate = dates.today().toString() }) {
@@ -245,10 +274,44 @@ fun SharedPlannedWorkoutScreen(
                         )
                     CoachButton(
                         "Move this workout only",
-                        { runningPlan.changeWorkout(workout.id(), dates.parse(moveDate)) },
+                        {
+                            refused = null
+                            if (proposed == null) refused = "Choose a date."
+                            else if (proposed == workout.date())
+                                refused = "Choose a different date."
+                            else
+                                runningPlan.changeWorkout(
+                                    workout.id(),
+                                    proposed,
+                                    onSuccess = {
+                                        moved = true
+                                        moving = false
+                                    },
+                                    onFailure = { refused = it },
+                                )
+                        },
                     )
-                    OutlinedButton(onClick = { runningPlan.changeWorkout(workout.id()) }) {
+                    OutlinedButton(
+                        onClick = {
+                            refused = null
+                            runningPlan.changeWorkout(
+                                workout.id(),
+                                onSuccess = { skipped = true },
+                                onFailure = { refused = it },
+                            )
+                        }
+                    ) {
                         Text("Skip this session")
+                    }
+                    refused?.let {
+                        Text(
+                            it,
+                            color = MaterialTheme.colorScheme.error,
+                            modifier =
+                                Modifier.testTag("session-refused").semantics {
+                                    liveRegion = LiveRegionMode.Assertive
+                                },
+                        )
                     }
                 }
             }
@@ -473,14 +536,22 @@ private fun SharedCompletionForm(
                 if (!submitting) {
                     try {
                         val distance =
-                            km.toDouble() *
+                            requireNotNull(km.trim().replace(',', '.').toDoubleOrNull()) {
+                                "Enter the distance you ran, for example 5.2."
+                            } *
                                 (if (state.profile?.preferences()?.units() == UnitSystem.IMPERIAL)
                                     1.609344
                                 else 1.0)
                         val elapsed = PaceCalculator.parseTime(duration)
                         val startDate = if (details) dates.parse(date) else null
                         val startTime = if (details) canonicalTime(time) else null
-                        val effort = rpe.takeIf { it.isNotBlank() }?.toDouble()
+                        val effort =
+                            rpe.takeIf { it.isNotBlank() }
+                                ?.let {
+                                    requireNotNull(it.trim().toDoubleOrNull()) {
+                                        "Enter effort as a number from 0 to 10."
+                                    }
+                                }
                         val attempt =
                             completionAttempt
                                 ?: runningEvidence.newCompletionAttempt().also {

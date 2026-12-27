@@ -38,6 +38,10 @@ object WeekAtAGlance {
             "December",
         )
 
+    /** "December 2026", where the day does not matter. */
+    fun monthAndYear(date: LocalDate): String =
+        "${monthNames[date.getMonthValue() - 1]} ${date.getYear()}"
+
     fun weekStart(today: LocalDate): LocalDate =
         today.minusDays((today.getDayOfWeek().getValue() - 1).toLong())
 
@@ -129,7 +133,13 @@ object WeekAtAGlance {
                             past -> SessionMark.MISSED
                             else -> SessionMark.PLANNED
                         },
-                        workoutName(workout.category()),
+                        if (
+                            org.racedaydreams.domain.presentation.CalendarData.shortEndurance(
+                                workout
+                            )
+                        )
+                            org.racedaydreams.domain.presentation.CalendarData.label(workout)
+                        else workoutName(workout.category()),
                     )
             }
             repeat(unplannedRuns.count { it == day }) {

@@ -1,13 +1,15 @@
 package org.racedaydreams.coach.application
 
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
+import androidx.compose.ui.Modifier
 import kotlinx.datetime.TimeZone
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.UnitSystem
-import org.racedaydreams.domain.coaching.goalFor
-import org.racedaydreams.domain.presentation.CalendarData
-import org.racedaydreams.domain.presentation.StrengthPrescriptionText
 import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.recording.AppleRecordingClock
@@ -72,16 +74,64 @@ internal object AppleCalendarDates : CoachCalendarDates {
 internal fun calendarDetailNeedsInPageBack(hostProvidesNavigation: Boolean, openedAsPage: Boolean) =
     !(hostProvidesNavigation && openedAsPage)
 
+/** A planned strength session: what it contains, and starting it. */
+@Composable
+private fun AppleStrengthSession(
+    session: AppleCoachSession<*>,
+    state: CoachUiState,
+    planned: StrengthDestination.Planned,
+    start: () -> Unit,
+) {
+    // The day's sessions are chosen in Gym now, which records actual sets separately.
+    val authored = state.authoredGymProgramme
+    if (authored != null) {
+        org.racedaydreams.coach.strength.SharedAuthoredProgrammeWorkout(
+            authored,
+            planned.id,
+            start,
+            AppleCalendarDates::label,
+        ) {
+            appleGymTarget(it, state.massUnit)
+        }
+        return
+    }
+    val workout = state.gymProgramme?.sessions()?.firstOrNull { it.id() == planned.id } ?: return
+    CoachPage {
+        CoachHeading(workout.title())
+        Text(AppleCalendarDates.label(workout.date()))
+        workout.exercises().forEach { exercise ->
+            CoachCard {
+                Text(
+                    state.exercises.firstOrNull { it.id() == exercise.exerciseId() }?.name()
+                        ?: "Exercise unavailable",
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                Text(
+                    exercise.seconds()?.let { "${exercise.sets()} sets of $it seconds" }
+                        ?: exercise.metres()?.let { "${exercise.sets()} sets of $it metres" }
+                        ?: "${exercise.sets()} sets of ${exercise.minimumReps()}–${exercise.maximumReps()} repetitions"
+                )
+            }
+        }
+        CoachButton("Start workout", start)
+    }
+}
+
 @Composable
 internal fun AppleCalendar(
     session: AppleCoachSession<*>,
     initialWorkout: String?,
-    initialStrength: String?,
+    /** A strength session opened as its own page. */
     strengthId: String? = null,
     startPlanned: (String) -> Unit,
-    logPlannedStrength: (LocalDate) -> Unit,
+    startStrength: (LocalDate) -> Unit,
+    openStrength: (String) -> Unit,
+    strengthHistory: () -> Unit = {},
+    record: @Composable (String) -> Unit = {},
     activity: (String) -> Unit,
     openExercise: ((String) -> Unit)? = null,
+    routine: (String) -> Unit = {},
+    openStrengthRecord: (String) -> Unit = openStrength,
     climb: (String?) -> Unit = {},
     createStrength: () -> Unit = {},
     openRaces: () -> Unit = {},
@@ -89,125 +139,70 @@ internal fun AppleCalendar(
     val state by session.services.operations.state.collectAsState()
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
     var plannedId by remember(initialWorkout) { mutableStateOf(initialWorkout) }
-    var strengthDate by remember(initialStrength) { mutableStateOf(initialStrength) }
     val runId = plannedId
-    val gymDate = strengthDate
     // N23-28: a workout opened as its own native page (from Home, Plan, Strength or a reminder) has
     // the native Back, which returns to where it was opened from. Only a workout chosen inside the
     // calendar itself needs the in-page control to return to the calendar.
     val inPageBack =
         calendarDetailNeedsInPageBack(
             LocalHostProvidesNavigation.current,
-            openedAsPage = initialWorkout != null || initialStrength != null,
+            openedAsPage = initialWorkout != null,
         )
     when {
         runId != null ->
-            CoachPage {
-                if (inPageBack) CoachButton("Back to calendar") { plannedId = null }
-                val workout =
-                    (state.currentPlan?.plan()?.workouts() ?: state.plannedWorkouts).firstOrNull {
-                        it.id() == runId
-                    }
-                if (workout == null) Text("This planned workout is unavailable.")
-                else {
-                    CoachHeading(CalendarData.label(workout.category()))
-                    Text(AppleCalendarDates.label(workout.date()))
-                    workout.distanceKm()?.let { Text(distanceLabel(it * 1_000, imperial)) }
-                    workout.duration()?.let { Text("${it.getSeconds() / 60} min planned") }
-                    val completed =
-                        state.runResponses.any { it.plannedWorkoutId() == runId } ||
-                            state.activities.any { it.plannedWorkoutId() == runId }
-                    val hyroxRace =
-                        workout.category() == org.racedaydreams.domain.WorkoutCategory.RACE &&
-                            state.currentPlan?.goalFor(workout, state.races)?.distance() ==
-                                org.racedaydreams.domain.RaceDistance.HYROX
-                    if (state.currentPlan != null && !completed && !hyroxRace) {
-                        CoachButton("Start with Live Coach") { startPlanned(runId) }
-                    }
-                    val plan = state.currentPlan
-                    if (
-                        plan != null &&
-                            !completed &&
-                            workout.date().toEpochDay() >= AppleCalendarDates.today().toEpochDay()
-                    )
-                        org.racedaydreams.coach.RunningPreparationPanel(
-                            session.services.preparation,
-                            workout,
-                            plan.goalFor(workout, state.races).distance().kilometres(),
-                            state.activities,
-                            state.strengthSessions,
-                            onGuide = openExercise,
-                        )
-                    workout.segments().forEach { segment ->
-                        CoachCard {
-                            Text(
-                                segment.kind().name.lowercase().replace('_', ' ').replaceFirstChar {
-                                    it.uppercase()
-                                }
-                            )
-                            segment.duration()?.let { Text("${it.getSeconds() / 60} min") }
-                            segment.distanceKm()?.let { Text(distanceLabel(it * 1_000, imperial)) }
-                            segment.rpe()?.let {
-                                Text(
-                                    "Aim for a ${StrengthPrescriptionText.effortDescription(it)} effort."
+            Column {
+                if (inPageBack)
+                    TextButton(onClick = { plannedId = null }) { Text("Back to calendar") }
+                Box(Modifier.weight(1f)) {
+                    // Android's page (FUNC-07): the same purpose, structure, moving, skipping,
+                    // logging by hand and linking, all through the shared coordinators.
+                    SharedPlannedWorkoutScreen(
+                        state,
+                        session.services.runningPlan,
+                        session.services.runningEvidence,
+                        runId,
+                        appleHomePresentation(state),
+                        AppleCalendarDates,
+                        canonicalTime = { it.trim() },
+                        openActivity = activity,
+                        startRun = { _, workout -> startPlanned(workout) },
+                        routine = { id, _ -> routine(id) },
+                        dateInput = { label, value, change ->
+                            AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
+                        },
+                        warmup = { _, _, open ->
+                            TextButton(onClick = open) { Text("View warm-up") }
+                        },
+                        input = { label, value, change, decimal ->
+                            if (label.contains("YYYY-MM-DD"))
+                                AppleDateField(
+                                    label.replace(" (YYYY-MM-DD)", ""),
+                                    label,
+                                    value,
+                                    change,
                                 )
-                            }
-                        }
-                    }
+                            else CoachTextInput(label, value, change, decimal)
+                        },
+                        preparation = session.services.preparation,
+                        openExercise = openExercise,
+                    )
                 }
             }
-        gymDate != null ->
-            CoachPage {
-                if (inPageBack) CoachButton("Back to calendar") { strengthDate = null }
-                val date = AppleCalendarDates.parse(gymDate)
-                CoachHeading("Planned strength")
-                Text(AppleCalendarDates.label(date))
-                val authored = state.authoredGymProgramme
-                val hasSession =
-                    authored?.workouts()?.any { it.date() == date }
-                        ?: (state.gymProgramme?.sessions()?.any { it.date() == date } == true)
-                if (hasSession) {
-                    CoachButton("Log strength workout") { logPlannedStrength(date) }
-                }
-                if (authored != null) {
-                    authored
-                        .workouts()
-                        .filter {
-                            it.date() == date && (strengthId == null || it.id() == strengthId)
-                        }
-                        .forEach { workout ->
-                            CoachCard {
-                                Text(workout.definition().title())
-                                workout.definition().slots().forEach { Text(it.exercise().name()) }
-                            }
-                        }
-                } else {
-                    state.gymProgramme
-                        ?.sessions()
-                        ?.filter {
-                            it.date() == date && (strengthId == null || it.id() == strengthId)
-                        }
-                        .orEmpty()
-                        .forEach { workout ->
-                            CoachCard {
-                                Text(workout.title())
-                                workout.exercises().forEach { exercise ->
-                                    Text(
-                                        state.exercises
-                                            .firstOrNull { it.id() == exercise.exerciseId() }
-                                            ?.name() ?: "Exercise unavailable"
-                                    )
-                                }
-                            }
-                        }
-                }
+        strengthId != null ->
+            // One rule for planned, recorded and missing sessions on both platforms (NAV-01).
+            when (val open = state.strengthDestination(strengthId)) {
+                is StrengthDestination.Recorded -> record(open.id)
+                is StrengthDestination.Planned ->
+                    AppleStrengthSession(session, state, open) { startStrength(open.date) }
+                StrengthDestination.Missing ->
+                    if (!state.loading) StrengthSessionMissing(createStrength, strengthHistory)
             }
         else ->
             SharedActivityCalendarScreen(
                 state = state,
                 onViewChange = { session.services.settings.setting("calendar.view", it) },
                 workout = { plannedId = it },
-                strength = { strengthDate = it },
+                strength = openStrength,
                 activity = activity,
                 dates = AppleCalendarDates,
                 distanceLabel = { distanceLabel(it, imperial) },
@@ -215,7 +210,9 @@ internal fun AppleCalendar(
                 climb = climb,
                 createStrength = createStrength,
                 openRaces = openRaces,
-                history = { AppleHistoryScreen(session, open = activity) },
+                history = {
+                    AppleHistoryScreen(session, openStrengthRecord, climb, open = activity)
+                },
             )
     }
 }

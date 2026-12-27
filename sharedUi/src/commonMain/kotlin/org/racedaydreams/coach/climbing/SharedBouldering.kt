@@ -605,7 +605,7 @@ private fun ClimbRow(problem: ClimbingProblem, state: BoulderingState, edit: (()
             Modifier.fillMaxWidth()
                 .heightIn(min = 72.dp)
                 .padding(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related)
-                .semantics(mergeDescendants = true) {},
+                .readAsOne(insideButton = edit != null),
             horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
             verticalAlignment = Alignment.CenterVertically,
         ) {

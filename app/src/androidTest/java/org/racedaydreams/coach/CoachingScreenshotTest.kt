@@ -562,8 +562,11 @@ class CoachingScreenshotTest {
             )
         val coaching = CoachingStore(context)
         coaching.saveCurrent(version)
+        val today = LocalDate.now()
         workouts
-            .filter { it.date() < monday }
+            // This week's Wednesday run is recorded too once it has passed: without it, a weekend
+            // is seven days after the last run and the review rightly offers a return instead.
+            .filter { it.date() < monday || it.date() == monday.plusDays(2) && it.date() < today }
             .forEach { workout ->
                 val date = workout.date().atTime(10, 0).toInstant(ZoneOffset.UTC)
                 val id = "piece5b-run-${workout.date()}"
@@ -1340,11 +1343,7 @@ class CoachingScreenshotTest {
             await("Strength")
             click("Strength")
             await("Next strength session")
-            // 0.29: the bouldering card with the same heading is always shown below this tile.
-            compose
-                .onNode(hasText("Bouldering") and hasClickAction())
-                .performScrollTo()
-                .performClick()
+            compose.onNodeWithTag("strength-bouldering-card").performScrollTo().performClick()
             await("Start bouldering session")
             capture("bouldering-empty")
             closeScenario()
@@ -2793,7 +2792,7 @@ class CoachingScreenshotTest {
                         context.resources.configuration.uiMode and
                             android.content.res.Configuration.UI_MODE_NIGHT_MASK,
                     )
-                compose.onNodeWithText("Create a gym programme").performScrollTo().performClick()
+                compose.onNodeWithText("Plan").performClick()
                 await("Build or review programmes")
                 compose
                     .onNodeWithText("Build or review programmes")
@@ -2899,16 +2898,6 @@ class CoachingScreenshotTest {
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 await("Your strength training")
                 compose.onNodeWithText("Create a gym programme").performScrollTo().performClick()
-                await("Build or review programmes")
-                compose
-                    .onNodeWithText("Build or review programmes")
-                    .performScrollTo()
-                    .performClick()
-                await("Saved drafts")
-                compose
-                    .onNodeWithText("Templates & generated programmes")
-                    .performScrollTo()
-                    .performClick()
                 await("Templates & generation")
                 if (suffix == "-large-font")
                     Assert.assertTrue(context.resources.configuration.fontScale >= 1.99f)
@@ -4043,7 +4032,7 @@ class CoachingScreenshotTest {
             context.getSharedPreferences(org.racedaydreams.update.UpdatePreferencesStore.NAME, 0)
         fun openUpdates() {
             click("Settings")
-            openSettingsSection("settings-app")
+            openSettingsSection("settings-updates")
             await("App updates")
             alignHeadingOrPageEnd("App updates")
         }
@@ -4160,7 +4149,7 @@ class CoachingScreenshotTest {
     fun capturesPlainHealthAndRunningInstructionsInAllModes() {
         withRefinementCaptureModes { suffix ->
             click("Settings")
-            openSettingsSection("settings-training")
+            openSettingsSection("settings-health")
             compose.onNodeWithText("Health and recovery").performScrollTo().performClick()
             await("Resting heart rate")
             alignHeading("Heart and fitness")
@@ -4280,7 +4269,7 @@ class CoachingScreenshotTest {
                 if (suffix == "brand-light" && android.os.Build.VERSION.SDK_INT >= 31) {
                     // Exercise the real preference control, not only fixture writes.
                     click("Settings")
-                    openSettingsSection("settings-app")
+                    openSettingsSection("settings-appearance")
                     await("Appearance")
                     val deviceColours = compose.onNodeWithText("Use device colours")
                     deviceColours.performScrollTo().performClick()
@@ -5253,9 +5242,13 @@ class CoachingScreenshotTest {
         try {
             alignHeading(text)
         } catch (notAligned: AssertionError) {
-            val heading = compose.onNodeWithText(text)
+            val named = hasText(text) and isHeading() and !hasClickAction()
+            val target =
+                if (compose.onAllNodes(named).fetchSemanticsNodes().size == 1) named
+                else hasText(text)
+            val heading = compose.onNode(target)
             heading.assertIsDisplayed()
-            val container = compose.onNode(hasScrollAction() and hasAnyDescendant(hasText(text)))
+            val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
             val range =
                 container.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
             Assert.assertTrue(
@@ -5461,7 +5454,8 @@ class CoachingScreenshotTest {
     private fun alignHeading(text: String) {
         // The strength logger also names the current exercise in its exercise switcher (a
         // selected chip), so when a heading with this text exists, align that heading.
-        val headingMatch = hasText(text) and isHeading()
+        // A Settings group can hold a card of the same name; its header is the pressable one.
+        val headingMatch = hasText(text) and isHeading() and !hasClickAction()
         val target =
             if (compose.onAllNodes(headingMatch).fetchSemanticsNodes().size == 1) headingMatch
             else hasText(text)

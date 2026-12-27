@@ -142,7 +142,8 @@ final class NativeShellTests: XCTestCase {
         // Back from a Settings subpage returns to Settings, not to the tab (N23-01).
         bodyBar.buttons.element(boundBy: 0).tap()
         XCTAssertTrue(settingsBar.waitForExistence(timeout: 15))
-        XCTAssertTrue(control("Health and connected data", in: app).waitForExistence(timeout: 15))
+        // It is where it was left: the group is open and the row that was pressed is in view.
+        XCTAssertTrue(control("Body measurements and protein", in: app).waitForExistence(timeout: 15))
 
         // A downward drag inside Settings scrolls; it never dismisses the sheet.
         app.swipeDown()
@@ -204,21 +205,9 @@ final class NativeShellTests: XCTestCase {
     func testReminderOpensThePlannedWorkoutOnHome() {
         let app = freshApp(reminder: "@first")
         openRaceGoal(in: app)
-        // Three runs a week (the default) need at least three available days.
-        for day in ["Monday", "Wednesday", "Friday"] {
-            // Available running days precede the long-run and gym choices with the same names.
-            let runningDay = app.buttons.matching(NSPredicate(format: "label == %@", day)).firstMatch
-            if !runningDay.isSelected {
-                guard tapVisible(runningDay, in: app) else { return }
-            }
-            let selected = XCTNSPredicateExpectation(predicate: NSPredicate(format: "selected == true"), object: runningDay)
-            guard XCTWaiter.wait(for: [selected], timeout: 10) == .completed else {
-                XCTFail("\(day) did not become an available running day")
-                return
-            }
-        }
-        tap("Save goal", in: app)
-        tap("Generate my programme", in: app)
+        // Approach, week and review keep their suggestions.
+        for _ in 0..<3 { tap("Continue", in: app) }
+        tap("Create my programme", in: app)
         let workout = app.navigationBars["Planned workout"]
         XCTAssertTrue(workout.waitForExistence(timeout: 30), "The reminder did not open the workout")
         XCTAssertTrue(app.tabBars.buttons["Home"].isSelected)
@@ -259,16 +248,17 @@ final class NativeShellTests: XCTestCase {
     // MARK: - Part 6C: native interactions
 
     /// The race date (optional) opens a native date picker sheet. Cancel keeps the value; Done
-    /// sets exactly the chosen calendar day; Clear date removes it.
+    /// sets exactly the chosen calendar day.
     func testRaceDateUsesTheNativePickerAndCancelKeepsTheValue() {
         let app = freshApp()
         openRaceGoal(in: app)
-        let unset = control("Race date (optional), Not set", in: app)
-        XCTAssertTrue(reveal("Race date (optional), Not set", in: app))
+        tap("I have a specific race in mind", in: app)
+        let unset = control("Race date, Not set", in: app)
+        XCTAssertTrue(reveal("Race date, Not set", in: app))
         unset.tap()
         let picker = app.datePickers.firstMatch
         XCTAssertTrue(picker.waitForExistence(timeout: 15), "No native date picker")
-        let sheet = app.navigationBars["Race date (optional)"]
+        let sheet = app.navigationBars["Race date"]
         XCTAssertTrue(sheet.buttons["Cancel"].isHittable)
         XCTAssertTrue(sheet.buttons["Done"].isHittable)
         // Changing the day and then cancelling leaves the field unchanged.
@@ -283,11 +273,9 @@ final class NativeShellTests: XCTestCase {
         sheet.buttons["Done"].tap()
         XCTAssertTrue(waitForAbsence(picker))
         XCTAssertTrue(
-            control("Race date (optional), \(chosen)", in: app).waitForExistence(timeout: 10),
+            control("Race date, \(chosen)", in: app).waitForExistence(timeout: 10),
             "Done did not set the chosen day \(chosen)"
         )
-        tap("Clear date", in: app)
-        XCTAssertTrue(unset.waitForExistence(timeout: 10), "Clear date did not remove the race date")
         let values = diagnostics(app)
         XCTAssertEqual(values["datePickers"], 2, "Each tap presents exactly one picker")
         XCTAssertEqual(values["sessions"], 1)
@@ -635,13 +623,14 @@ final class NativeShellTests: XCTestCase {
     private func interactionTour(appearance: String) {
         let app = freshApp(appearance: appearance)
         openRaceGoal(in: app)
-        XCTAssertTrue(reveal("Race date (optional), Not set", in: app))
-        tap("Race date (optional), Not set", in: app)
+        tap("I have a specific race in mind", in: app)
+        XCTAssertTrue(reveal("Race date, Not set", in: app))
+        tap("Race date, Not set", in: app)
         let picker = app.datePickers.firstMatch
         XCTAssertTrue(picker.waitForExistence(timeout: 15))
         settle()
         attachScreenshot("ios-shell-date-race-\(appearance)", app)
-        app.navigationBars["Race date (optional)"].buttons["Cancel"].tap()
+        app.navigationBars["Race date"].buttons["Cancel"].tap()
         XCTAssertTrue(waitForAbsence(picker))
 
         selectTab("Progress", in: app)
@@ -699,11 +688,12 @@ final class NativeShellTests: XCTestCase {
     /// was left. Saving clears them, so the next launch opens Home and no second goal is offered.
     func testGoalAnswersSurviveEndingTheAppUntilTheyAreSaved() {
         let app = freshApp()
-        let restored = control("Your unsaved answers are back. Save them below, or discard them.", in: app)
+        let restored = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label CONTAINS %@", "Your unsaved answers are back.")).firstMatch
         tap("Train for a race", in: app)
-        tap("Generate my programme", in: app)
-        XCTAssertFalse(restored.exists)
         tap("10K", in: app)
+        XCTAssertFalse(restored.exists)
+        tap("I have a specific race in mind", in: app)
         tap("Race name (optional)", in: app)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         app.typeText("Spring run")
@@ -715,24 +705,23 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(restored.waitForExistence(timeout: 30), "The goal form did not reopen: \(app.debugDescription)")
         XCTAssertTrue(hasValue("Spring run", in: app))
         attachScreenshot("ios-029-goal-answers-restored", app)
-        for day in ["Monday", "Wednesday", "Friday"] {
-            // Available running days precede the long-run and gym choices with the same names.
-            guard tapVisible(app.buttons.matching(NSPredicate(format: "label == %@", day)).firstMatch, in: app)
-            else { return }
-            settle()
-        }
-        tap("Back to plan", in: app)
-        tap("Generate my programme", in: app)
-        XCTAssertTrue(restored.waitForExistence(timeout: 15), "Back lost the answers")
+        // The last control can lie under the tab bar, where a tap selects a tab instead.
+        guard tapVisible(app.buttons["Finish later"].firstMatch, in: app) else { return }
+        guard tapVisible(app.buttons["Set my goal"].firstMatch, in: app) else { return }
+        XCTAssertTrue(restored.waitForExistence(timeout: 15), "Leaving the form lost the answers")
 
         app.terminate()
         app.launch()
         XCTAssertTrue(restored.waitForExistence(timeout: 30))
-        // A named race needs a date, so save without the race. The three days chosen before the app
-        // ended are needed too: without them saving is refused.
+        // A named race needs a date, so finish without the race.
         tap("General Fitness / Zone 2", in: app)
-        tap("Save goal", in: app)
-        XCTAssertTrue(control("Generate my programme", in: app).waitForExistence(timeout: 20))
+        for _ in 0..<3 {
+            guard tapVisible(app.buttons["Continue"].firstMatch, in: app) else { return }
+            settle()
+        }
+        let create = app.buttons["Create my programme"].firstMatch
+        guard tapVisible(create, in: app) else { return }
+        XCTAssertTrue(waitForAbsence(create, timeout: 30), "The goal was not saved")
 
         app.terminate()
         app.launch()
@@ -740,8 +729,42 @@ final class NativeShellTests: XCTestCase {
         settle()
         XCTAssertTrue(app.tabBars.buttons["Home"].isSelected, "A saved goal reopened the form")
         selectTab("Plan", in: app)
-        XCTAssertTrue(control("Generate my programme", in: app).waitForExistence(timeout: 15))
+        settle()
         XCTAssertFalse(restored.exists)
+        XCTAssertFalse(control("Set my goal", in: app).exists, "The saved goal was offered again")
+    }
+
+    /// PRIV-01: deleting explains itself, Cancel changes nothing, and confirming leaves a new app.
+    func testDeletingAllAppDataStartsTheAppAgain() {
+        let app = freshApp()
+        tap("Focus on strength", in: app)
+        selectTab("Progress", in: app)
+        tapBarButton("Settings", in: app)
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
+        tap("Data and storage", in: app)
+        tap("Delete all app data", in: app)
+        let confirm = control("Delete everything", in: app)
+        XCTAssertTrue(confirm.waitForExistence(timeout: 15))
+        attachScreenshot("ios-0351-delete-explanation", app)
+        control("Cancel", in: app).tap()
+        XCTAssertTrue(waitForAbsence(confirm))
+        XCTAssertEqual(diagnostics(app)["sessions"], 1, "Cancel changed something")
+
+        tap("Delete all app data", in: app)
+        XCTAssertTrue(confirm.waitForExistence(timeout: 15))
+        confirm.tap()
+        let done = app.alerts["All app data deleted"]
+        XCTAssertTrue(done.waitForExistence(timeout: 30), "No result: \(app.debugDescription)")
+        done.buttons["OK"].tap()
+        XCTAssertTrue(waitForAbsence(done))
+        XCTAssertTrue(control("Make today yours", in: app).waitForExistence(timeout: 15))
+        let values = diagnostics(app)
+        XCTAssertEqual(values["sessions"], 2)
+        XCTAssertEqual(values["closed"], 1)
+
+        app.terminate()
+        app.launch()
+        XCTAssertTrue(control("Make today yours", in: app).waitForExistence(timeout: 30), "Data came back")
     }
 
     /// UX26-022: a restore says what is on the device now, stays until OK, and runs once.
@@ -800,7 +823,6 @@ final class NativeShellTests: XCTestCase {
 
     private func openRaceGoal(in app: XCUIApplication) {
         tap("Train for a race", in: app)
-        tap("Generate my programme", in: app)
         tap("5K", in: app)
     }
 
@@ -815,7 +837,7 @@ final class NativeShellTests: XCTestCase {
     }
 
     /// Picks [day] in the inline calendar, [monthsAhead] months after the one it opened on, and
-    /// returns the day as the app shows it (medium style, device locale).
+    /// returns the day as the app shows it ("7 Dec 2026").
     @discardableResult
     private func chooseDay(_ day: Int, monthsAhead: Int, in picker: XCUIElement) -> String {
         for _ in 0..<monthsAhead {
@@ -834,7 +856,7 @@ final class NativeShellTests: XCTestCase {
         return Self.dayLabel(parts)
     }
 
-    /// A calendar day as the app's date fields show it: medium style in the device locale, with
+    /// A calendar day as the app's date fields show it: "7 Dec 2026", with
     /// no time-zone conversion.
     private static func dayLabel(_ parts: DateComponents) -> String {
         var utc = Calendar(identifier: .gregorian)
@@ -844,9 +866,8 @@ final class NativeShellTests: XCTestCase {
         let formatter = DateFormatter()
         formatter.calendar = utc
         formatter.timeZone = utc.timeZone
-        formatter.locale = Locale.current
-        formatter.dateStyle = .medium
-        formatter.timeStyle = .none
+        formatter.locale = Locale(identifier: "en_US_POSIX")
+        formatter.dateFormat = "d MMM yyyy"
         return formatter.string(from: utc.date(from: noon)!)
     }
 

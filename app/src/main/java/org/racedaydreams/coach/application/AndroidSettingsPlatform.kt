@@ -97,7 +97,7 @@ class AndroidSettingsPlatform(
     override fun reset() {
         reminders.cancelAllScheduled()
         try {
-            profiles.clear()
+            org.racedaydreams.data.LocalDataDeletion.erase(app, profiles::clear)
         } finally {
             reminders.reconcile()
         }

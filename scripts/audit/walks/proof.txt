@@ -1,0 +1,27 @@
+# Corrected findings that no other journey looks at: DATA-02, UI-06, DOC-01 and UX-01.
+== proof-goal-effort seed=hybrid
+tab:Strength
+stap:All goals
+wait:1
+stap:Open Back Squat
+wait:1
+pages:proof-goal:6
+== proof-pb-message seed=hybrid
+tab:Strength
+stap:PBs
+stap:Historical
+stap:Add historical PB
+wait:1
+stap:Save historical PB
+wait:1
+see:Choose an exercise
+shot:proof-pb-message
+== proof-safety seed=hybrid
+nav:Settings
+stapx:Privacy, safety and licences
+wait:1
+pages:proof-safety:6
+== proof-home seed=hybrid
+tab:Home
+see:Create my running plan
+pages:proof-home:3

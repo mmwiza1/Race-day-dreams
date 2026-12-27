@@ -4,6 +4,8 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -293,14 +295,21 @@ fun StrengthStat(value: String, label: String, modifier: Modifier = Modifier) {
             Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(2.dp),
         ) {
-            Text(
+            // Shrinks to fit: a clipped "0:00:40" would read as a different time.
+            BasicText(
                 value,
                 style =
                     MaterialTheme.typography.headlineSmall.copy(
+                        color = LocalContentColor.current,
                         fontWeight = FontWeight.Bold,
                         fontFeatureSettings = "tnum",
                     ),
                 maxLines = 1,
+                autoSize =
+                    TextAutoSize.StepBased(
+                        minFontSize = 12.sp,
+                        maxFontSize = MaterialTheme.typography.headlineSmall.fontSize,
+                    ),
             )
             Text(
                 label,

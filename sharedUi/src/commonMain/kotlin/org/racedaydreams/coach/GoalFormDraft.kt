@@ -11,7 +11,7 @@ import org.racedaydreams.domain.time.DayOfWeek
  * so a draft restored from either platform opens on the other. The `*Text` fields hold input that
  * the typed fields cannot; Android ignores them.
  */
-internal data class GoalFormDraft(
+data class GoalFormDraft(
     val distance: RaceDistance,
     val raceName: String,
     val raceDate: String,
@@ -24,14 +24,17 @@ internal data class GoalFormDraft(
     val gymDays: Set<DayOfWeek>,
     val schedule: ScheduleType,
     val units: UnitSystem,
+    /** A specific race, with its date. HYROX races are added in Your races instead. */
+    val event: Boolean = false,
+    /** Where setup was left, 0 to 3. */
+    val step: Int = 0,
 ) {
     fun encode(): String =
         buildJsonObject {
                 put("version", 1)
-                // One page here, so Android reopens its first step with every answer filled in.
-                put("step", 0)
+                put("step", step)
                 put("distance", distance.name)
-                put("event", distance != RaceDistance.GENERAL_FITNESS && validDate() != null)
+                put("event", event)
                 put("raceName", raceName)
                 put("raceDate", validDate())
                 put("raceDateText", raceDate)
@@ -83,6 +86,10 @@ internal data class GoalFormDraft(
                             days("gymDays"),
                             ScheduleType.valueOf(text("scheduleType")),
                             UnitSystem.valueOf(text("units")),
+                            // Before 0.35.1 the iPhone form had no such choice, only the fields.
+                            optional("event") == "true" ||
+                                optional("raceDateText").orEmpty().isNotBlank(),
+                            optional("step")?.toIntOrNull()?.takeIf { it in 0..3 } ?: 0,
                         )
                     }
                     .getOrNull()

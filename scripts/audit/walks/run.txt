@@ -23,7 +23,8 @@ pages:treadmill-form:3
 stap:Actual distance
 type:5.0
 hide
-stap:Actual duration
+a stap:Actual duration
+i tapx:Duration
 type:32:00
 hide
 shot:treadmill-filled
@@ -178,7 +179,7 @@ a stap:Training trends
 a stap:View and manage shoes
 i nav:Settings
 i stapx:Training
-i stap:Your shoes
+i stap:Shoes and mileage
 wait:1
 pages:shoes:3
 == run-race-add seed=planned android

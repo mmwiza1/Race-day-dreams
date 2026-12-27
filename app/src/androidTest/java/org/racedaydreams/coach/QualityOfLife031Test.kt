@@ -108,7 +108,7 @@ class QualityOfLife031Test {
     @Test
     fun trainingWordsOpenFromSettings() {
         show { CoachPage { GlossarySettingsRow() } }
-        compose.onNodeWithTag("settings-glossary").performScrollTo().performClick()
+        compose.onNodeWithTag("settings-training-words").performScrollTo().performClick()
         compose.onNodeWithText("Tempo").performScrollTo().assertIsDisplayed()
         compose.reviewRootCapture(context, "qol-words")
         compose.onNodeWithText("Climbing grades").performScrollTo().assertIsDisplayed()

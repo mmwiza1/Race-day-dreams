@@ -193,7 +193,7 @@ object TrainingWidget {
             Discipline.RUNNING,
             workout.id(),
             workout.date().toEpochDay(),
-            CalendarData.label(category),
+            CalendarData.label(workout),
             principal,
             pace
                 ?: effort

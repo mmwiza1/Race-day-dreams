@@ -129,10 +129,7 @@ class Hyrox035ScreenTest {
                             raceId = state.races.single().id,
                             hyrox =
                                 HyroxActions(
-                                    review = {
-                                        reviewed = it
-                                        null
-                                    },
+                                    review = { workout, _ -> reviewed = workout },
                                     save = { changed, saved, _ ->
                                         state = state.copy(races = listOf(changed))
                                         saved()

@@ -103,8 +103,9 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))
         app.typeText("Bench Press")
         // Wait for the results to reflect the typed query. The search field also reads
-        // "Bench Press" after entry, so select the button.
-        let benchPressResult = app.buttons["Bench Press"].firstMatch
+        // "Bench Press" after entry, so select the button, which goes on to say muscle and equipment.
+        let benchPressResult = app.buttons.matching(
+            NSPredicate(format: "label BEGINSWITH %@", "Bench Press\n")).firstMatch
         XCTAssertTrue(
             benchPressResult.waitForExistence(timeout: 15),
             "Bench Press did not appear in the exercise results: \(app.debugDescription)"

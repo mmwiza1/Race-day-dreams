@@ -126,8 +126,9 @@ fun SharedHistoricalPbScreen(
     }
 }
 
+/** One historical PB, with messages that say what is missing (UI-06). */
 @Composable
-private fun HistoricalPbForm(
+fun HistoricalPbForm(
     existing: HistoricalStrengthRecord?,
     exercises: List<StrengthExercise>,
     unit: MassUnit,

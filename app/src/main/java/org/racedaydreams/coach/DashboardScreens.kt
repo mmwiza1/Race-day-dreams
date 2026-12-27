@@ -18,15 +18,17 @@ import org.racedaydreams.domain.UnitSystem
 @Composable fun StrengthDashboard(
     state:CoachUiState,
     bouldering:org.racedaydreams.coach.climbing.BoulderingViewModel?,
+    unfinished:List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
     open:(String)->Unit,
 ):Unit {
     val climbing = bouldering?.coordinator?.state?.collectAsState()?.value
-    StrengthDashboardContent(state, climbing, open)
+    StrengthDashboardContent(state, climbing, unfinished, open)
 }
 
 @Composable private fun StrengthDashboardContent(
     state:CoachUiState,
     climbing:org.racedaydreams.coach.climbing.BoulderingState?,
+    unfinished:List<org.racedaydreams.domain.presentation.UnfinishedWork>,
     open:(String)->Unit,
 )=SharedStrengthDashboard(
     state,
@@ -42,6 +44,7 @@ import org.racedaydreams.domain.UnitSystem
             StrengthLink.GYM_NOW -> "gym-now"
             StrengthLink.LOG -> "strength/log"
             StrengthLink.PROGRAMME -> "gym"
+            StrengthLink.CREATE -> "gym-programme-templates"
             StrengthLink.ANALYTICS -> "strength/analytics"
             StrengthLink.PBS -> "strength/pbs"
             StrengthLink.MILESTONES -> "achievements"
@@ -54,6 +57,9 @@ import org.racedaydreams.domain.UnitSystem
     )
     },
     openWorkout = { open("strength/source/${android.net.Uri.encode(it)}") },
+    openSession = { open("gym/session/${android.net.Uri.encode(it)}") },
+    unfinished = unfinished,
+    openUnfinished = { open(unfinishedRoute(it)) },
     climbing = climbing?.sessions.orEmpty(),
     climbingDraft = climbing?.draft != null,
     openExercise = { open(exerciseProgressRoute(it)) },

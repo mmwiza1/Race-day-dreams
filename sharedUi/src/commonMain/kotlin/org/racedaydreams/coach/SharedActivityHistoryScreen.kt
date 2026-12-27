@@ -18,17 +18,23 @@ import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.currentCoroutineContext
 import kotlinx.coroutines.isActive
+import org.racedaydreams.coach.climbing.climbingTime
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
+import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.activity.ActivityRecord
+import org.racedaydreams.domain.climbing.ClimbingSession
+import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.Instant
+import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.domain.time.ZoneOffset
 
 @Composable
 fun SharedActivityHistoryScreen(
     state: CoachUiState,
     open: (String) -> Unit,
-    allStrength: () -> Unit,
+    openStrength: (String) -> Unit,
+    openClimb: (String) -> Unit,
     loadSummaryPage: suspend (Instant?, String?, Int) -> List<ActivityRecord>,
     activityDate: (ActivityRecord) -> String,
     strengthDate: (Instant, ZoneOffset) -> String,
@@ -69,10 +75,29 @@ fun SharedActivityHistoryScreen(
         }
     }
     val workoutPbs = org.racedaydreams.coach.strength.rememberWorkoutPbs(state.strengthSessions)
-    val groups = remember(visible) { visible.groupBy(activityDate) }
     // A parent refresh can replace the source before LaunchedEffect starts its new
     // query. Do not advertise the old page as ready during that transition.
     val historyPending = loading || state.busy || (!error && loadedSource != state.activities)
+    // Runs arrive in pages, newest first. Other workouts join them only as far back as the runs
+    // reach, so the list stays in date order and nothing appears above a run still to load.
+    val groups =
+        remember(
+            visible,
+            hasMore,
+            historyPending,
+            error,
+            state.strengthSessions,
+            state.climbingSessions,
+        ) {
+            val reached = visible.lastOrNull()?.start()
+            RecordedWorkout.merge(
+                visible,
+                state.strengthSessions,
+                state.climbingSessions,
+                since = reached.takeIf { hasMore },
+                waiting = reached == null && historyPending && !error,
+            )
+        }
     val listState = rememberLazyListState()
     HostScrollToTop(listState)
     Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
@@ -92,7 +117,7 @@ fun SharedActivityHistoryScreen(
                 ScreenHeader(
                     Discipline.RUNNING,
                     Glyph.LIST,
-                    "Recorded runs · list view",
+                    "Recorded workouts · list view",
                     "Activity calendar",
                 )
                 Text(
@@ -103,43 +128,6 @@ fun SharedActivityHistoryScreen(
                 )
             }
             if (syncStatus != null) item { syncStatus() }
-            if (state.strengthSessions.isNotEmpty())
-                item { SectionLabel("Strength history", Glyph.DUMBBELL, ChartHue.PLUM) }
-            items(
-                state.strengthSessions.sortedByDescending { it.startedAt() }.take(20),
-                key = { "strength:" + it.id() },
-            ) { session ->
-                RecordedWorkoutSummaryRow(Discipline.STRENGTH, Glyph.DUMBBELL) {
-                    Text(
-                        strengthDate(session.startedAt(), session.offset()),
-                        style = MaterialTheme.typography.labelLarge,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    )
-                    Text(
-                        "Strength workout",
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                    val exercises = session.exercises().size
-                    val count = "$exercises ${if (exercises == 1) "exercise" else "exercises"}"
-                    Text(
-                        if (session.hasRecordedDuration())
-                            "${session.duration().getSeconds() / 60} min · $count"
-                        else count,
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                    )
-                    session.exercises().forEach { RowDetail(it.exercise().name()) }
-                    org.racedaydreams.coach.strength.WorkoutPbBadge(workoutPbs[session.id()])
-                    RowDetail("Completed")
-                }
-            }
-            if (state.strengthSessions.size > 20)
-                item {
-                    TextButton(onClick = allStrength, modifier = Modifier.heightIn(min = 48.dp)) {
-                        Text("View all strength history")
-                    }
-                }
             if (error)
                 item {
                     Text("History could not be loaded. Your records are retained.")
@@ -154,10 +142,33 @@ fun SharedActivityHistoryScreen(
                     }
                 }
             if (groups.isNotEmpty())
-                item(key = "runs-label") { SectionLabel("Recorded runs", Glyph.RUN, ChartHue.BLUE) }
-            groups.forEach { (date, activities) ->
-                item(key = "date:$date") { HistoryDateLabel(date) }
-                items(activities, key = { it.id() }) { activity ->
+                item(key = "workouts-label") {
+                    SectionLabel("Recorded workouts", Glyph.LIST, ChartHue.BLUE)
+                }
+            groups.forEach { (date, entries) ->
+                item(key = "date:$date") {
+                    HistoryDateLabel(
+                        when (val first = entries.first()) {
+                            is RecordedWorkout.Run -> activityDate(first.activity)
+                            is RecordedWorkout.Strength ->
+                                strengthDate(first.session.startedAt(), first.session.offset())
+                            is RecordedWorkout.Climb ->
+                                strengthDate(first.session.startedAt, first.session.offset)
+                        }
+                    )
+                }
+                items(entries, key = { it.key }) { entry ->
+                    if (entry is RecordedWorkout.Strength) {
+                        RecordedStrengthRow(entry.session, workoutPbs[entry.session.id()]) {
+                            openStrength(entry.session.id())
+                        }
+                        return@items
+                    }
+                    if (entry is RecordedWorkout.Climb) {
+                        RecordedClimbRow(entry.session) { openClimb(entry.session.id) }
+                        return@items
+                    }
+                    val activity = (entry as RecordedWorkout.Run).activity
                     RecordedWorkoutRow(
                         Discipline.RUNNING,
                         Glyph.RUN,
@@ -242,9 +253,163 @@ fun SharedActivityHistoryScreen(
                         onClick = { page++ },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) {
-                        Text("Load more recorded runs")
+                        Text("Load more workouts")
                     }
                 }
+        }
+    }
+}
+
+/** Any finished workout, so one list can hold them all in date order (NAV-07). */
+internal sealed class RecordedWorkout(val key: String, val at: Instant, val date: LocalDate) {
+    class Run(val activity: ActivityRecord) :
+        RecordedWorkout(activity.id(), activity.start(), ActivityDates.localDate(activity))
+
+    class Strength(val session: StrengthSession) :
+        RecordedWorkout(
+            "strength:" + session.id(),
+            session.startedAt(),
+            ActivityDates.localDate(session.startedAt(), session.offset()),
+        )
+
+    class Climb(val session: ClimbingSession) :
+        RecordedWorkout(
+            "climb:" + session.id,
+            session.startedAt,
+            ActivityDates.localDate(session.startedAt, session.offset),
+        )
+
+    companion object {
+        /** Days newest first, each with its workouts newest first. */
+        fun merge(
+            runs: List<ActivityRecord>,
+            strength: List<StrengthSession>,
+            climbs: List<ClimbingSession>,
+            /** The oldest run loaded so far while there are more; earlier workouts wait. */
+            since: Instant? = null,
+            /** The first runs are still loading. */
+            waiting: Boolean = false,
+        ): Map<LocalDate, List<RecordedWorkout>> {
+            if (waiting) return emptyMap()
+            val others =
+                (strength.map(::Strength) + climbs.map(::Climb)).filter {
+                    since == null || it.at >= since
+                }
+            return (runs.map(::Run) + others)
+                .sortedWith(
+                    compareByDescending<RecordedWorkout> { it.date.toEpochDay() }
+                        .thenByDescending { it.at }
+                )
+                .groupBy { it.date }
+        }
+    }
+}
+
+/** One finished strength workout in any list: what was done, and a tap opens it. */
+@Composable
+internal fun RecordedStrengthRow(
+    session: StrengthSession,
+    pbs: List<org.racedaydreams.domain.strength.StrengthAchievements.Achievement>?,
+    date: String? = null,
+    open: () -> Unit,
+) =
+    RecordedWorkoutRow(Discipline.STRENGTH, Glyph.DUMBBELL, onClick = open) {
+        date?.let {
+            Text(
+                it,
+                style = MaterialTheme.typography.labelLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+        Text(
+            "Strength workout",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        val exercises = session.exercises().size
+        val count = "$exercises ${if (exercises == 1) "exercise" else "exercises"}"
+        Text(
+            if (session.hasRecordedDuration())
+                "${session.duration().getSeconds() / 60} min · $count"
+            else count,
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+        )
+        // The workout itself lists everything; a row stays short.
+        val names = session.exercises().map { it.exercise().name() }
+        RowDetail(
+            names.take(4).joinToString(", ") +
+                if (names.size > 4) " and ${names.size - 4} more" else ""
+        )
+        org.racedaydreams.coach.strength.WorkoutPbBadge(pbs)
+        RowDetail("Completed")
+    }
+
+@Composable
+private fun RecordedClimbRow(session: ClimbingSession, open: () -> Unit) =
+    RecordedWorkoutRow(Discipline.BOULDERING, Glyph.PEAK, onClick = open) {
+        Text(
+            "Bouldering",
+            style = MaterialTheme.typography.titleMedium,
+            fontWeight = FontWeight.SemiBold,
+        )
+        val problems = session.problems.size
+        Text(
+            "${climbingTime(session.durationSeconds)} · $problems ${if (problems == 1) "problem" else "problems"}",
+            style = MaterialTheme.typography.titleSmall,
+            fontWeight = FontWeight.Bold,
+        )
+        if (session.location.isNotBlank()) RowDetail(session.location)
+        RowDetail("Completed")
+    }
+
+/** Every finished strength workout, newest first; each opens. */
+@Composable
+fun SharedStrengthHistory(
+    state: CoachUiState,
+    date: (Instant, ZoneOffset) -> String,
+    open: (String) -> Unit,
+) {
+    val pbs = org.racedaydreams.coach.strength.rememberWorkoutPbs(state.strengthSessions)
+    val sessions =
+        remember(state.strengthSessions) {
+            state.strengthSessions.sortedByDescending { it.startedAt() }
+        }
+    val listState = rememberLazyListState()
+    HostScrollToTop(listState)
+    Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
+        LazyColumn(
+            state = listState,
+            modifier = Modifier.fillMaxHeight().widthIn(max = 840.dp).fillMaxWidth(),
+            contentPadding = PaddingValues(20.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
+        ) {
+            item {
+                ScreenHeader(
+                    Discipline.STRENGTH,
+                    Glyph.DUMBBELL,
+                    "Recorded workouts",
+                    "Strength history",
+                )
+            }
+            if (sessions.isEmpty())
+                item {
+                    RecordedWorkoutSummaryRow(Discipline.STRENGTH, Glyph.DUMBBELL) {
+                        RowDetail(
+                            "No strength workouts yet. Finish one in Gym now or log one you've done.",
+                            MaterialTheme.colorScheme.onSurface,
+                        )
+                    }
+                }
+            items(sessions, key = { it.id() }) { session ->
+                RecordedStrengthRow(
+                    session,
+                    pbs[session.id()],
+                    date(session.startedAt(), session.offset()),
+                ) {
+                    open(session.id())
+                }
+            }
         }
     }
 }

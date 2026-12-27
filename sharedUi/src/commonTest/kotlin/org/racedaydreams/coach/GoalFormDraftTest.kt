@@ -20,6 +20,8 @@ class GoalFormDraftTest {
             setOf(DayOfWeek.MONDAY),
             ScheduleType.FIXED,
             UnitSystem.IMPERIAL,
+            event = true,
+            step = 2,
         )
 
     @Test
@@ -40,6 +42,8 @@ class GoalFormDraftTest {
         assertEquals("3", opened.runsPerWeek)
         assertNull(opened.longRunDay)
         assertEquals(3, opened.runningDays.size)
+        assertEquals(2, opened.step, "Setup continues at the step that was left")
+        assertTrue(opened.event)
     }
 
     @Test

@@ -9,6 +9,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.datetime.TimeZone
+import org.racedaydreams.coach.gymExerciseContext
 import org.racedaydreams.coach.strength.*
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.presentation.StrengthPrescriptionText
@@ -80,7 +81,7 @@ internal fun AppleGymScreen(
                 state,
                 workout,
                 entry,
-                { it.name() },
+                ::gymExerciseContext,
                 { slot -> appleGymTarget(slot, state.massUnit) },
                 ::number,
             )
@@ -101,7 +102,7 @@ internal fun AppleGymScreen(
                 entry,
                 { PaceCalculator.formatTime(Durations.ofMillis(it)) },
                 { set, exercise -> actual(set, exercise, state.massUnit) },
-                { it.name() },
+                ::gymExerciseContext,
                 { slot -> appleGymTarget(slot, state.massUnit) },
                 AppleCalendarDates::label,
                 exerciseThumbnail = { exerciseId ->

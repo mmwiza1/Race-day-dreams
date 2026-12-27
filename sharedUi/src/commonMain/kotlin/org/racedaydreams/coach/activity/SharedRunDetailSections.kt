@@ -156,7 +156,7 @@ fun SharedPlannedAndActual(
     } else
         Panel {
             Text(
-                "Planned: ${CalendarData.label(planned.category())}",
+                "Planned: ${CalendarData.label(planned)}",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -285,7 +285,7 @@ fun SharedRunPlanFeedback(
                 "Preserved planned workout · version ${version.version()}",
                 style = MaterialTheme.typography.titleMedium,
             )
-            Text("${date(planned.date())} · ${CalendarData.label(planned.category())}")
+            Text("${date(planned.date())} · ${CalendarData.label(planned)}")
             planned.distanceKm()?.let { Text("Planned distance: ${distance(it * 1000)}") }
             planned.duration()?.let { Text("Planned duration: ${it.getSeconds() / 60} min") }
             Text(planned.note() ?: "No recorded explanation.")
@@ -323,7 +323,7 @@ fun SharedRunPlanFeedback(
                             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                         ) {
                             Text(
-                                "${date(w.date())} · ${CalendarData.label(w.category())} · ${w.distanceKm()?.let { distance(it * 1000) } ?: "timed"}"
+                                "${date(w.date())} · ${CalendarData.label(w)} · ${w.distanceKm()?.let { distance(it * 1000) } ?: "timed"}"
                             )
                         }
                     }

@@ -311,7 +311,11 @@ public final class OnboardingView extends ScrollView {
         Button next =
                 button(
                         draft.step == 3
-                                ? (saving ? R.string.onboarding_saving : R.string.onboarding_save)
+                                ? (saving
+                                        ? R.string.onboarding_saving
+                                        : newHyrox()
+                                                ? R.string.onboarding_save_hyrox
+                                                : R.string.onboarding_save)
                                 : R.string.onboarding_continue);
         next.setTag("onboarding-primary");
         buttons.addView(next, buttonParams());
@@ -332,9 +336,13 @@ public final class OnboardingView extends ScrollView {
         post(() -> scrollTo(0, keepScroll ? scroll : 0));
     }
 
-    /** HYROX races are made in Your races; one that is already the goal stays selectable. */
+    /**
+     * HYROX can be the first goal (FUNC-01); the race form then asks for its date and category.
+     * Later HYROX races are made in Your races; one that is already the goal stays selectable.
+     */
     private RaceDistance[] goalDistances() {
         java.util.List<RaceDistance> all = new java.util.ArrayList<>(RaceDistance.running());
+        if (!editing) all.add(RaceDistance.HYROX);
         if (!all.contains(draft.distance)) all.add(draft.distance);
         return all.toArray(new RaceDistance[0]);
     }
@@ -352,6 +360,9 @@ public final class OnboardingView extends ScrollView {
                         draft.event = false;
                         draft.goalMode = GoalMode.FINISH;
                         draft.strategy = TrainingStrategy.ZONE_2;
+                    } else if (newHyrox()) {
+                        draft.event = false;
+                        draft.goalMode = GoalMode.FINISH;
                     }
                     changed();
                     updateGoalStep();
@@ -410,14 +421,25 @@ public final class OnboardingView extends ScrollView {
         updateGoalStep();
     }
 
+    /** A first HYROX goal: its date, category and target are asked with the race, not here. */
+    private boolean newHyrox() {
+        return draft.distance == RaceDistance.HYROX && !editing;
+    }
+
     /** Reflects the current goal choices in the existing views, without a rebuild (C-01). */
     private void updateGoalStep() {
         boolean fitness = draft.distance == RaceDistance.GENERAL_FITNESS;
+        boolean hyrox = newHyrox();
         goalFitnessNote.setVisibility(fitness ? VISIBLE : GONE);
+        goalEvent.setVisibility(hyrox ? GONE : VISIBLE);
         goalEvent.setChecked(draft.event);
-        goalEvent.setEnabled(!fitness && !saving);
+        goalEvent.setEnabled(!fitness && !hyrox && !saving);
         goalEventHint.setText(
-                fitness ? R.string.onboarding_general_event_hint : R.string.onboarding_event_hint);
+                hyrox
+                        ? R.string.onboarding_hyrox_hint
+                        : fitness
+                                ? R.string.onboarding_general_event_hint
+                                : R.string.onboarding_event_hint);
         goalEventFields.setVisibility(draft.event ? VISIBLE : GONE);
         showDistanceConflict(goalMismatch);
     }
@@ -459,7 +481,9 @@ public final class OnboardingView extends ScrollView {
                     changed();
                 },
                 value ->
-                        draft.distance != RaceDistance.GENERAL_FITNESS || value == GoalMode.FINISH);
+                        draft.distance != RaceDistance.GENERAL_FITNESS && !newHyrox()
+                                || value == GoalMode.FINISH);
+        if (newHyrox()) note(R.string.onboarding_hyrox_target_hint);
         disclosure(
                 "What do these mean?",
                 R.string.onboarding_finish_explanation,

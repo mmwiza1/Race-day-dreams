@@ -2,11 +2,7 @@
 tab:Strength
 stap:Create programme
 pages:prog-home:4
-a stap:Build or review programmes
-a wait:1
-a pages:prog-build:2
-stap:Templates & generated
-pages:prog-wizard:7
+top
 stap:Generate from my preferences
 wait:1
 pages:gen-form:5
@@ -30,18 +26,33 @@ pages:plan-active:4
 == prog-nav-plan seed=active
 tab:Plan
 pages:plan-gym-only:2
+top
+stap:Next week
+wait:1
 stap:Full body
 wait:2
 pages:nav-plan-gym:3
+== prog-overview seed=active
+tab:Strength
+stap:Open programme
+wait:2
+pages:prog-page:5
+== prog-plan-run seed=active
+tab:Plan
+stap:Recorded run
+wait:2
+pages:nav-plan-run:2
 == prog-nav-cal seed=active
 tab:Calendar
 tapx:Month
 wait:1
-stap:28 December
+a stap:28 December
+i xy:48,721
 wait:1
 shot:cal-day-gym
 stap:Full body
 wait:2
+i unseen:Close sheet
 pages:nav-cal-gym:4
 == prog-nav-done seed=active
 tab:Calendar
@@ -53,19 +64,12 @@ pages:nav-plan-done:3
 == prog-custom seed=hybrid
 tab:Strength
 stap:Create programme
-a stap:Build or review programmes
+stap:Build my own
+wait:1
+pages:prog-builder:2
 stap:Build a programme from scratch
 wait:1
 pages:prog-own:6
-== prog-old seed=hybrid android audit
-tab:Strength
-stap:Create programme
-stap:Create a gym programme
-pages:old-form:4
-stap:Preview six-week block
-wait:3
-pages:old-preview:4
-stap:Cancel
 == prog-old-plan seed=hybrid android
 tab:Home
 stap:Strength day

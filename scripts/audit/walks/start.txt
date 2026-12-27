@@ -72,19 +72,21 @@ stap:Optional baseline assessment
 pages:baseline-assess:4
 == i-race seed=empty audit ios
 stap:Train for a race
-shot:i-race-landing
-stap:Generate my programme
-wait:3
-pages:i-goalform:5
-top
-stap:Half
-stap:Save goal
-wait:6
-pages:i-made:4
-== i-race-edit seed=empty ios
-stap:Train for a race
-stap:Edit goal and routine
 wait:1
-pages:i-goalform-edit:1
+pages:setup-goal:3
+top
+stapx:Half Marathon
+stap:Continue
+wait:1
+pages:setup-approach:3
+stap:Continue
+wait:1
+pages:setup-week:4
+stap:Continue
+wait:1
+pages:setup-verdict:4
+stap:Create my programme
+wait:12
+pages:setup-made:4
 relaunch
-pages:i-race-after:2
+shot:setup-relaunch

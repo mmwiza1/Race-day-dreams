@@ -341,8 +341,13 @@ class RunningPlanCoordinator(
             )
         }
 
-    fun changeWorkout(workoutId: String, movedTo: LocalDate? = null) =
-        operations.submit {
+    fun changeWorkout(
+        workoutId: String,
+        movedTo: LocalDate? = null,
+        onSuccess: () -> Unit = {},
+        onFailure: (String) -> Unit = {},
+    ) =
+        operations.submit(onSuccess = onSuccess, onFailure = onFailure) {
             val current = coaching.current() ?: throw IllegalArgumentException("No current plan.")
             val workout =
                 current.plan().workouts().firstOrNull { it.id() == workoutId }

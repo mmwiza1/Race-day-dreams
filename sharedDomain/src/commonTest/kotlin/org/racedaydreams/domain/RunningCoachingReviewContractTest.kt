@@ -589,7 +589,25 @@ class RunningCoachingReviewContractTest {
                 emptyList(),
                 null,
             )
-        assertEquals("Take care with today's intensity", high.title())
+        // An easy run has no intensity to take care with (UX-07); a tempo run has.
+        assertEquals("Keep today's run easy", high.title())
+        val tempo = { id: String, day: LocalDate ->
+            workout(id, day, WorkoutCategory.TEMPO_THRESHOLD_RUN)
+        }
+        val t1 = tempo("t1", today.minusDays(3))
+        val t2 = tempo("t2", today.minusDays(2))
+        val t = tempo("t", today)
+        assertEquals(
+            "Take care with today's intensity",
+            WorkoutContext.briefing(
+                    t,
+                    listOf(t, t1, t2),
+                    listOf(run("x", t1, 8.0), run("y", t2, 9.0)),
+                    emptyList(),
+                    null,
+                )
+                .title(),
+        )
         assertFails { (high.observations() as MutableList).clear() }
         assertTrue(
             WorkoutContext.moveWarnings(w, null, listOf(w), emptyList())

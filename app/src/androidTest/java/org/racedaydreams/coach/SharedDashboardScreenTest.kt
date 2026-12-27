@@ -151,7 +151,7 @@ class SharedDashboardScreenTest {
             .assert(hasAnyDescendant(hasText("No strength programme", substring = true)))
         compose.onAllNodesWithText("Log workout").assertCountEquals(1)
         compose.onNodeWithText("Create programme").performScrollTo().performClick()
-        assertEquals(StrengthLink.PROGRAMME, links.last())
+        assertEquals(StrengthLink.CREATE, links.last())
 
         // Muscle coverage is the shared anatomical map with a text equivalent and the overlap
         // caveat: region counts never add up to the workout's working sets.
@@ -161,7 +161,7 @@ class SharedDashboardScreenTest {
 
         // Bench press beat its earlier best in this period; the PB opens its exercise analytics.
         compose
-            .onAllNodes(hasText("Bench Press") and hasAnyAncestor(hasClickAction()))
+            .onAllNodes(hasText("Bench Press") and hasClickAction())
             .onFirst()
             .performScrollTo()
             .performClick()
@@ -169,7 +169,7 @@ class SharedDashboardScreenTest {
 
         // Recent workouts open the actual recorded session.
         compose
-            .onNode(hasText("Back Squat, Overhead Press, My machine") and hasAnyAncestor(hasClickAction()))
+            .onNode(hasText("Back Squat, Overhead Press, My machine") and hasClickAction())
             .performScrollTo()
             .performClick()
         assertEquals("today", workouts.last())
@@ -373,7 +373,7 @@ class SharedDashboardScreenTest {
         compose.onNodeWithText("Distance this week").assertDoesNotExist()
         compose.onNodeWithTag("kpi-Distance").assertDoesNotExist()
         compose
-            .onAllNodes(hasText("Bench Press") and hasAnyAncestor(hasClickAction()))
+            .onAllNodes(hasText("Bench Press") and hasClickAction())
             .onFirst()
             .performScrollTo()
             .performClick()

@@ -170,7 +170,8 @@ class GymNowViewModel(application: Application, retained: SavedStateHandle) :
 
     fun removeFavourite(definition: GymWorkoutDefinition) = shared.removeFavourite(definition)
 
-    fun review(definition: GymWorkoutDefinition): String? = shared.review(definition)
+    fun review(definition: GymWorkoutDefinition, refused: (String) -> Unit, opened: () -> Unit) =
+        shared.review(definition, refused, opened)
 
     fun startBuilder(onReady: () -> Unit) = shared.startBuilder(onReady)
 

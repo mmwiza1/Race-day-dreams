@@ -172,7 +172,11 @@ class SharedHomeScreenTest {
         // Today's own distance: the plain fact line, not a tappable Coming up row that may
         // show the same distance for a later session.
         compose
-            .onNode(hasText("${decimal(5.0)} km") and !hasAnyAncestor(hasClickAction()))
+            .onNode(
+                hasText("${decimal(5.0)} km") and
+                    !hasClickAction() and
+                    !hasAnyAncestor(hasClickAction())
+            )
             .assertExists()
         compose.onNodeWithText("5:00–6:00/km").assertExists()
         compose.onNodeWithText("Start with Live Coach").performScrollTo().performClick()

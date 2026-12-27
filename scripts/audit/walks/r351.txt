@@ -1,0 +1,149 @@
+== r-hyrox-first seed=empty
+stap:Train for a race
+a stap:Looks right
+stap:HYROX
+stap:Continue
+wait:1
+stap:Continue
+wait:1
+stap:Continue
+wait:1
+pages:r-hyrox-review:2
+stap:Save and add my race
+wait:4
+pages:r-hyrox-race:3
+== r-setup-problem seed=empty
+stap:Train for a race
+a stap:Looks right
+stapx:10K
+stap:I have a specific race in mind
+stap:Continue
+wait:1
+pages:r-setup-problem:3
+relaunch
+pages:r-setup-back:2
+== r-practice seed=hybrid
+tab:Strength
+stap:Example HYROX
+stapx:Practice
+wait:1
+stap:Review this workout
+wait:3
+shot:r-practice-first
+stap:Start this workout
+wait:4
+pages:r-practice-live:2
+== r-history seed=hybrid
+tab:Calendar
+tapx:List
+pages:r-list:4
+top
+stap:exercises
+wait:2
+pages:r-list-strength:3
+== r-planned seed=planned
+tab:Home
+stap:View workout
+wait:1
+pages:r-planned:6
+top
+stap:Move or skip
+wait:1
+down
+shot:r-planned-options
+stapx:Skip this session
+wait:2
+see:Session skipped
+shot:r-planned-skip
+relaunch
+tab:Plan
+pages:r-planned-skipped-plan:2
+== r-planned-move seed=planned
+tab:Home
+stap:View workout
+wait:1
+stap:Move or skip
+wait:1
+stapx:Move this workout only
+wait:2
+shot:r-planned-move-same
+== r-delete-cancel seed=hybrid
+nav:Settings
+stap:Data and storage
+stap:Delete all app data
+wait:1
+pages:r-delete:3
+tapx:Cancel
+wait:1
+shot:r-delete-cancelled
+relaunch
+tab:Home
+pages:r-delete-kept:2
+== r-settings-dark seed=hybrid theme=dark
+nav:Settings
+pages:r-set-dark:3
+top
+stap:Appearance
+pages:r-set-dark-open:2
+stap:App updates
+pages:r-set-dark-updates:2
+== r-settings-huge seed=hybrid text=huge
+nav:Settings
+pages:r-set-huge:6
+stap:App updates
+pages:r-set-huge-updates:3
+== r-settings-pages seed=hybrid
+nav:Settings
+stap:Training words
+wait:1
+shot:r-set-words
+tapx:Close
+wait:1
+shot:r-set-words-back
+stap:Widgets
+wait:1
+shot:r-set-widgets
+back
+wait:1
+stap:Reminders
+wait:1
+pages:r-set-reminders:3
+== r-huge seed=hybrid text=huge
+tab:Calendar
+tapx:List
+pages:r-huge-list:3
+tab:Strength
+stap:Exercises
+stap:Back Squat
+wait:2
+pages:r-huge-exercise:3
+== r-exercise seed=hybrid
+tab:Strength
+stap:Exercises
+wait:1
+pages:r-library:2
+stap:Back Squat
+wait:2
+pages:r-exercise:3
+back
+wait:1
+shot:r-library-back
+== r-own-programme seed=hybrid
+tab:Strength
+stap:Create programme
+wait:1
+stap:Build my own
+wait:1
+pages:r-own:2
+stap:Build a programme from scratch
+wait:2
+shot:r-own-draft
+== r-settings-keep seed=hybrid
+nav:Settings
+stap:Appearance
+stapx:Teal
+wait:1
+relaunch
+nav:Settings
+stap:Appearance
+pages:r-set-kept:2

@@ -47,6 +47,10 @@ fun NavGraphBuilder.strengthGraph(
                 programmeModel().reload()
                 if (!nav.popBackStack("gym", false)) nav.navigate("gym") { launchSingleTop = true }
             },
+            buildOwn = {
+                if (!nav.popBackStack("gym-programme-builder", false))
+                    nav.navigate("gym-programme-builder")
+            },
         )
     }
     composable("strength/recovery") {
@@ -127,7 +131,16 @@ fun NavGraphBuilder.strengthGraph(
     ) { destination ->
         val date = destination.arguments?.getString("date")
         if (date != null) StrengthScreen(readState(), model, date, onLeave = { nav.popBackStack() })
-        else StrengthDashboard(readState(), boulderingModel?.invoke()) { nav.navigate(it) }
+        else {
+            val state = readState()
+            StrengthDashboard(
+                state,
+                boulderingModel?.invoke(),
+                org.racedaydreams.coach.rememberUnfinishedWork(model::unfinishedWork, state),
+            ) {
+                nav.navigate(it)
+            }
+        }
     }
 
     boulderingModel?.let { owner -> boulderingGraph(nav) { owner().coordinator } }
@@ -222,19 +235,43 @@ fun NavGraphBuilder.strengthGraph(
     }
 
     composable("gym") {
-        GymProgrammeScreen(readState(), model, author = { nav.navigate("gym-programme-builder") }) {
+        GymProgrammeScreen(
+            readState(),
+            model,
+            create = { nav.navigate("gym-programme-templates") },
+            author = { nav.navigate("gym-programme-builder") },
+        ) {
             nav.navigate("gym/session/${Uri.encode(it)}")
         }
     }
 
     composable("gym/session/{id}") { destination ->
-        GymSessionScreen(
-            readState(),
-            model,
-            destination.arguments?.getString("id"),
-            log = { nav.navigate("strength?date=$it") },
-            start = { nav.navigate("gym-now") },
-        )
+        val state = readState()
+        when (val open = state.strengthDestination(destination.arguments?.getString("id"))) {
+            is StrengthDestination.Planned ->
+                GymSessionScreen(
+                    state,
+                    model,
+                    open.id,
+                    log = { nav.navigate("strength?date=$it") },
+                    start = { nav.navigate("gym-now") },
+                )
+            is StrengthDestination.Recorded ->
+                StrengthScreen(
+                    state,
+                    model,
+                    section = "history",
+                    sourceId = open.id,
+                    onLeave = { nav.popBackStack() },
+                    openExercise = { nav.navigate(exerciseProgressRoute(it)) },
+                )
+            StrengthDestination.Missing ->
+                if (!state.loading)
+                    StrengthSessionMissing(
+                        programme = { nav.navigate("gym") },
+                        history = { nav.navigate("history?kind=STRENGTH") },
+                    )
+        }
     }
 
     composable("exercises") {

@@ -34,7 +34,7 @@ internal fun AppleWidgetSettings(
     state: CoachUiState,
     edit: (String?) -> Unit,
     restore: () -> Unit,
-) {
+) = CoachPage {
     val today = TrainingWidget.today()
     val snapshot =
         remember(state) { WidgetSnapshot.build(state, today, TimeZone.currentSystemDefault().id) }
@@ -111,7 +111,7 @@ internal fun AppleWidgetEditor(
     id: String?,
     save: (WidgetSetups, () -> Unit) -> Unit,
     back: () -> Unit,
-) {
+) = CoachPage {
     val today = TrainingWidget.today()
     val snapshot =
         remember(state) { WidgetSnapshot.build(state, today, TimeZone.currentSystemDefault().id) }

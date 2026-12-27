@@ -1,0 +1,103 @@
+# A dialog that was cancelled closes, and opens again on the next press, every time.
+== again-delete seed=hybrid
+nav:Settings
+stap:Data and storage
+stap:Delete all app data
+wait:1
+see:Delete everything
+shot:again-delete-open
+tapx:Cancel
+wait:1
+unseen:Delete everything
+shot:again-delete-closed
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+tapx:Delete all app data
+wait:1
+see:Delete everything
+tapx:Cancel
+wait:1
+unseen:Delete everything
+shot:again-delete-kept

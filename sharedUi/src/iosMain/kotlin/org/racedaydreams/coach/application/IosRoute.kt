@@ -69,23 +69,19 @@ sealed class IosRoute(
 
     /**
      * The calendar. With no arguments it is the Calendar tab's root. With a planned workout or a
-     * strength date it is a detail pushed from the screen that opened it (Plan, Home or Strength),
-     * so Back returns there instead of leaving the person on another tab.
+     * strength session it is a detail pushed from the screen that opened it (Plan, Home or
+     * Strength), so Back returns there instead of leaving the person on another tab.
      */
-    data class Calendar(
-        val workoutId: String? = null,
-        val strengthDate: String? = null,
-        val strengthId: String? = null,
-    ) :
+    data class Calendar(val workoutId: String? = null, val strengthId: String? = null) :
         IosRoute(
-            if (workoutId == null && strengthDate == null) "Calendar"
+            if (workoutId == null && strengthId == null) "Calendar"
             else if (workoutId != null) "Planned workout" else "Strength session",
             null,
             "HISTORY",
         ) {
         override val presentation: IosPresentation
             get() =
-                if (workoutId == null && strengthDate == null) IosPresentation.TAB_ROOT
+                if (workoutId == null && strengthId == null) IosPresentation.TAB_ROOT
                 else IosPresentation.PUSH
     }
 
@@ -122,6 +118,9 @@ sealed class IosRoute(
     }
 
     // Running.
+    /** 0.35.1: the goal steps, opened from the screen that asked for them. */
+    data object Goals : IosRoute("Goal and routine", ColourDiscipline.RUNNING, "GOALS")
+
     data object Weekly : IosRoute("Weekly review", ColourDiscipline.RUNNING, "WEEKLY")
 
     data object Baseline : IosRoute("Baseline", ColourDiscipline.RUNNING, "BASELINE")
@@ -320,12 +319,15 @@ sealed class IosRoute(
                 "STRENGTH_GOALS",
                 "STRENGTH_GOAL",
                 "STRENGTH_GOAL_FORM",
+                // 0.35.1 additions, with no former page.
+                "GOALS",
             )
 
         /** One representative route per former page (arguments are sample values). */
         fun samples(date: LocalDate): List<IosRoute> =
             listOf(
                 Home,
+                Goals,
                 Recording(),
                 Calendar(),
                 Plan,

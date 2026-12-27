@@ -62,7 +62,11 @@ object WorkoutContext {
                     "Recent comparable sessions are available. Keep the opening work controlled; completion alone does not prove fitness improved."
             )
         return Briefing(
-            if (hardGym || high >= 2) "Take care with today's intensity"
+            if (hardGym || high >= 2)
+            // Only a demanding run has intensity to take care with (UX-07).
+            if (GymProgrammeGenerator.demanding(workout.category()))
+                    "Take care with today's intensity"
+                else "Keep today's run easy"
             else if (recent.isEmpty()) "Start with the planned effort"
             else "Keep today's purpose in focus",
             Immutable.copyList(reasons),

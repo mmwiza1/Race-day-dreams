@@ -370,16 +370,7 @@ internal object QualityWorkouts {
                 3.0,
                 "Easy conversational running.",
             ),
-            WorkoutSegment(
-                WorkoutSegment.Kind.RUN,
-                .4,
-                null,
-                null,
-                null,
-                null,
-                5.0,
-                "6 × 20-second strides: quick but relaxed, not sprints; walk or jog back to recover fully between them.",
-            ),
+            WorkoutSegment(WorkoutSegment.Kind.RUN, .4, null, null, null, null, 5.0, STRIDES),
         )
 
     private fun round1(value: Double) = kotlin.math.round(value * 10) / 10.0
@@ -400,3 +391,10 @@ internal object QualityWorkouts {
         else "$m:${s.toString().padStart(2, '0')}"
     }
 }
+
+private const val STRIDES =
+    "6 × 20-second strides: quick but relaxed, not sprints; walk or jog back to recover fully between them."
+
+/** What a stride part asks for, by count and time; null for any other part (UX-07). */
+fun WorkoutSegment.strideText(): String? =
+    guidance()?.takeIf { it == STRIDES }?.substringBefore(':')

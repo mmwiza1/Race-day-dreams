@@ -42,6 +42,8 @@ internal constructor(
         data class Failed(val message: String) : State<Nothing>
 
         data object Restoring : State<Nothing>
+
+        data object Deleting : State<Nothing>
     }
 
     private val mutableState = MutableStateFlow<State<S>>(State.Opening)
@@ -142,6 +144,34 @@ internal constructor(
             open()
             state.first { it is State.Ready && it.generation > before || it is State.Failed }
             onReplaced()
+        }
+        return true
+    }
+
+    /**
+     * Closes the session, runs [erase] on the closed data and opens a new session, whatever [erase]
+     * did, so the app always shows what is really there. [onDone] gets null when everything is
+     * gone.
+     */
+    fun delete(erase: suspend () -> Unit, onDone: (Exception?) -> Unit): Boolean {
+        check(mainThread())
+        val ready = mutableState.value as? State.Ready ?: return false
+        mutableState.value = State.Deleting
+        scope.launch {
+            var problem: Exception? = null
+            try {
+                closed++
+                closeSession(ready.session)
+                erase()
+            } catch (cancelled: CancellationException) {
+                throw cancelled
+            } catch (failure: Exception) {
+                problem = failure
+            }
+            val before = generation
+            open()
+            state.first { it is State.Ready && it.generation > before || it is State.Failed }
+            onDone(problem)
         }
         return true
     }

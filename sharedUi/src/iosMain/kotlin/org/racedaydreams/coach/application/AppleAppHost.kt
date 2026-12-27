@@ -4,10 +4,12 @@ import androidx.compose.runtime.mutableStateOf
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import kotlinx.datetime.Instant
 import org.racedaydreams.coach.diagnostics.AppleDiagnostics
 import org.racedaydreams.coach.reminders.AppleNotificationRouting
 import org.racedaydreams.domain.presentation.BackupText
+import org.racedaydreams.domain.presentation.DeletionText
 import org.racedaydreams.domain.reminders.ReminderSettings
 import org.racedaydreams.health.body.BodyReadWindow
 import org.racedaydreams.recording.AppleRecordingClock
@@ -32,10 +34,14 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
             preferences = NSUserDefaults.standardUserDefaults,
             settingsSection = mutableStateOf(null),
         )
+    val deletion = AppleLocalDataDeletion(databasePath, services.preferences, bundleIdentifier)
     val runtime =
         processRuntime
             ?: IosAppRuntime(
-                    openSession = { openAppleSession(databasePath, bundleIdentifier, services) },
+                    openSession = {
+                        withContext(applicationIoDispatcher()) { deletion.finishInterrupted() }
+                        openAppleSession(databasePath, bundleIdentifier, services)
+                    },
                     closeSession = { it.close() },
                 )
                 .also { processRuntime = it }
@@ -75,6 +81,24 @@ fun raceDayViewController(databasePath: String, bundleIdentifier: String): UIVie
         if (recordingInProgress)
             services.restoreOutcome(BackupText.restoreFailed(RESTORE_DURING_RECORDING))
         if (!started) runCatching { reviewed.close() }
+    }
+    services.deleteData = {
+        val recorder = runtime.session?.recording
+        if (recorder != null && (recorder.recordingId != null || recorder.finalisation.finishing))
+            services.restoreOutcome(DeletionText.FAILED.copy(detail = DeletionText.RECORDING))
+        else
+            runtime.delete({ withContext(applicationIoDispatcher()) { deletion.erase() } }) {
+                failure ->
+                services.settingsSection.value = null
+                services.setupResumeChecked = false
+                // Every screen and draft of the deleted data goes with its stack; Home comes first.
+                coordinator.resetAfterRestore {
+                    coordinator.select(IosTab.HOME)
+                    services.restoreOutcome(
+                        if (failure == null) DeletionText.DONE else DeletionText.FAILED
+                    )
+                }
+            }
     }
     IosReminderDelivery(
             router = AppleNotificationRouting.router,
@@ -194,9 +218,7 @@ private suspend fun openAppleSession(
                     error("Use the app reminder settings.")
             }
         },
-        shortDate = {
-            "${it.getDayOfMonth().toString().padStart(2, '0')}/${it.getMonthValue().toString().padStart(2, '0')}"
-        },
+        shortDate = { AppleCalendarDates.label(it).substringBeforeLast(' ') },
     )
 }
 

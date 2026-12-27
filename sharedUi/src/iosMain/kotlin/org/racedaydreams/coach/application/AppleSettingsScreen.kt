@@ -17,22 +17,36 @@ import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
+import kotlinx.datetime.TimeZone
 import kotlinx.serialization.json.JsonObject
 import kotlinx.serialization.json.jsonPrimitive
+import org.racedaydreams.coach.CoachCard
 import org.racedaydreams.coach.CoachPage
+import org.racedaydreams.coach.CoachUiState
+import org.racedaydreams.coach.DeleteDataAction
+import org.racedaydreams.coach.DeleteDataDialog
 import org.racedaydreams.coach.DestructiveConfirmation
-import org.racedaydreams.coach.ExpandableSection
 import org.racedaydreams.coach.Glyph
+import org.racedaydreams.coach.SettingsCategory
+import org.racedaydreams.coach.SettingsIntroduction
+import org.racedaydreams.coach.SettingsPageLink
+import org.racedaydreams.coach.SettingsSection
 import org.racedaydreams.coach.SharedBackupSettings
 import org.racedaydreams.coach.SharedPrimaryFocusSettings
+import org.racedaydreams.coach.SharedReminderSettings
 import org.racedaydreams.coach.diagnostics.AppleDiagnostics
 import org.racedaydreams.coach.documents.AppleBackupDocuments
+import org.racedaydreams.domain.presentation.DeletionText
+import org.racedaydreams.domain.reminders.ReminderSettings
 import org.racedaydreams.domain.storage.DetailRetention
 import org.racedaydreams.recording.AppleRecordingDiagnostics
 import org.racedaydreams.storage.LocalBackupOperations.ReviewedBackup
 import org.racedaydreams.storage.SqliteRecordingInventory
+import platform.Foundation.NSBundle
 import platform.Foundation.NSProcessInfo
 import platform.Foundation.NSURL
+import platform.UIKit.UIApplication
+import platform.UIKit.UIApplicationOpenSettingsURLString
 import platform.UIKit.UIViewController
 
 /**
@@ -52,6 +66,8 @@ fun AppleSettingsScreen(
     onRestoreFailed: (String?) -> Unit,
     lastOpened: MutableState<String?>? = null,
     openWidgets: () -> Unit = {},
+    deleteData: () -> Unit = {},
+    training: @Composable () -> Unit = {},
     health: @Composable () -> Unit = {},
 ) {
     val state by session.services.operations.state.collectAsState()
@@ -60,6 +76,7 @@ fun AppleSettingsScreen(
     var exporting by remember { mutableStateOf(false) }
     var message by remember { mutableStateOf<String?>(null) }
     var diagnosticPreview by remember { mutableStateOf<String?>(null) }
+    var confirmDelete by remember { mutableStateOf(false) }
     var confirmClear by remember { mutableStateOf(false) }
     var diagnosticRuns by remember { mutableStateOf<List<JsonObject>?>(null) }
     fun previewReport(run: JsonObject? = null) {
@@ -196,60 +213,33 @@ fun AppleSettingsScreen(
 
     CoachPage {
         // The native navigation bar titles this sheet (N23-23); no second "Settings" heading.
-        Text("Grouped by what you are changing. Open a section to edit it.")
-        ExpandableSection(
-            "Training",
-            "Primary focus, session choices and Dream routes",
-            "settings-training",
-            lastOpened = lastOpened,
-            glyph = Glyph.FLAG,
-        ) {
+        SettingsIntroduction()
+        SettingsSection(SettingsCategory.TRAINING, lastOpened) {
             SharedPrimaryFocusSettings(state) { session.services.settings.primaryFocus(it) }
             org.racedaydreams.coach.SharedPreparationSettings(
                 session.services.preparation,
                 enabled = !state.busy,
             )
+            training()
             AppleScheduleSettings(session.runningSupport)
             AppleDreamSettings(session.runningSupport)
         }
-        ExpandableSection(
-            "Health and connected data",
-            "Apple Health, body measurements and shoes",
-            "settings-health",
-            lastOpened = lastOpened,
-            glyph = Glyph.HEART,
-        ) {
-            health()
-        }
-        ExpandableSection(
-            "Appearance",
-            "Discipline colours",
-            "settings-appearance",
-            lastOpened = lastOpened,
-            glyph = Glyph.SPARK,
-        ) {
+        SettingsSection(SettingsCategory.HEALTH, lastOpened) { health() }
+        SettingsSection(SettingsCategory.REMINDERS, lastOpened) { AppleReminders(session, state) }
+        SettingsSection(SettingsCategory.APPEARANCE, lastOpened) {
+            CoachCard {
+                Text("Appearance", style = MaterialTheme.typography.titleLarge)
+                Text("Follows your iPhone's light or dark appearance and text size.")
+            }
             org.racedaydreams.coach.theme.DisciplineColourSettings(
                 state.disciplineColours,
                 state.busy,
                 session.services.settings::colour,
             )
         }
-        org.racedaydreams.coach.ActionGroup(null) {
-            org.racedaydreams.coach.ActionRow(
-                "Widgets",
-                "What your Home Screen shows, and how it looks",
-                tag = "settings-widgets",
-                onClick = openWidgets,
-            )
-        }
+        SettingsPageLink(SettingsCategory.WIDGETS, openWidgets)
         org.racedaydreams.coach.GlossarySettingsRow()
-        ExpandableSection(
-            "Data and storage",
-            "Backup, restore, GPX import, recording storage and diagnostics",
-            "settings-data",
-            lastOpened = lastOpened,
-            glyph = Glyph.LIST,
-        ) {
+        SettingsSection(SettingsCategory.DATA, lastOpened) {
             SharedBackupSettings(
                 busy = state.busy || exporting || importing,
                 restore = ::importApp,
@@ -409,22 +399,97 @@ fun AppleSettingsScreen(
                     }
                 }
             }
+            DeleteDataAction(!state.busy && !exporting && !importing) { confirmDelete = true }
+            if (confirmDelete)
+                DeleteDataDialog(
+                    DeletionText.Platform.IPHONE,
+                    backup = {
+                        confirmDelete = false
+                        export(AppleBackupDocuments.Kind.APP)
+                    },
+                    delete = {
+                        confirmDelete = false
+                        deleteData()
+                    },
+                    cancel = { confirmDelete = false },
+                )
         }
-        ExpandableSection(
-            "Privacy, safety and licences",
-            "How your data is kept, fitness guidance and open-source notices",
-            "settings-about",
-            lastOpened = lastOpened,
-            glyph = Glyph.CHECK,
-        ) {
-            ApplePrivacyAndLicences()
-        }
+        SettingsSection(SettingsCategory.PRIVACY, lastOpened) { ApplePrivacyAndLicences() }
+        SettingsSection(SettingsCategory.UPDATES, lastOpened) { AppleVersion() }
         val feedback = message ?: state.error ?: state.message ?: reminderFailure
         if (feedback != null) {
             Text(feedback, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         }
     }
 }
+
+/** iPhone's part of the shared reminder form: asking to notify, and where to change it. */
+@Composable
+private fun AppleReminders(session: AppleCoachSession<*>, state: CoachUiState) {
+    val scope = rememberCoroutineScope()
+    var notice by remember { mutableStateOf<String?>(null) }
+    SharedReminderSettings(
+        state,
+        TimeZone.currentSystemDefault().id,
+        notice,
+        save = { chosen ->
+            notice = null
+            scope.launch {
+                val allowed =
+                    chosen.mode == ReminderSettings.Mode.DISABLED ||
+                        try {
+                            session.reminders.requestPermission()
+                        } catch (cancelled: CancellationException) {
+                            throw cancelled
+                        } catch (_: Exception) {
+                            false
+                        }
+                if (!allowed)
+                    notice =
+                        "Notifications are turned off for this app, so reminders stay disabled. Allow them in your iPhone's settings, then save again."
+                session.services.settings.saveReminderPreferences(
+                    if (allowed) chosen else chosen.copy(mode = ReminderSettings.Mode.DISABLED)
+                )
+            }
+        },
+        openNotificationSettings = {
+            NSURL.URLWithString(UIApplicationOpenSettingsURLString)?.let {
+                UIApplication.sharedApplication.openURL(it, emptyMap<Any?, Any>(), null)
+            }
+        },
+    )
+}
+
+/** An iPhone app cannot fetch or install its own update, so this says what is installed and how. */
+@Composable
+private fun AppleVersion() {
+    val bundle = NSBundle.mainBundle
+    val version = bundle.objectForInfoDictionaryKey("CFBundleShortVersionString")
+    val build = bundle.objectForInfoDictionaryKey("CFBundleVersion")
+    CoachCard {
+        Text(
+            "App updates",
+            Modifier.semantics { heading() },
+            style = MaterialTheme.typography.titleLarge,
+        )
+        Text("Installed: $version (build $build)")
+        Text(
+            "The app does not check for updates on iPhone. New versions are on the project's release page. Install one the same way you installed this one; your data stays."
+        )
+        OutlinedButton(
+            {
+                NSURL.URLWithString(RELEASES)?.let {
+                    UIApplication.sharedApplication.openURL(it, emptyMap<Any?, Any>(), null)
+                }
+            },
+            Modifier.fillMaxWidth().heightIn(min = 48.dp),
+        ) {
+            Text("Open release page")
+        }
+    }
+}
+
+private const val RELEASES = "https://github.com/mmwiza1/Race-day-dreams/releases/tag/development"
 
 @Composable
 private fun AppleRecordingStorage(documents: AppleBackupDocuments) {

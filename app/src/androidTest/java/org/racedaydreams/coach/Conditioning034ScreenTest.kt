@@ -28,6 +28,7 @@ import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.racedaydreams.coach.gymExerciseContext
 import org.racedaydreams.coach.strength.*
 import org.racedaydreams.domain.settings.ColourDiscipline
 import org.racedaydreams.coach.theme.*
@@ -322,7 +323,7 @@ class Conditioning034ScreenTest {
                 "practice",
                 now(),
             )
-        act { assertNull(model.review(made.definition)) }
+        act { model.review(made.definition, { throw AssertionError(it) }) {} }
         page = "builder"
         compose.waitForIdle()
         capture("30-simulation-review")

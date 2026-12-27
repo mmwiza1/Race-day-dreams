@@ -99,7 +99,9 @@ private final class NativeWidgetPreview: NSObject, AppleWidgetPreview {
             .clipShape(RoundedRectangle(cornerRadius: 24))
             .ignoresSafeArea()
         let controller = UIHostingController(rootView: widget)
-        controller.view.backgroundColor = .clear
+        // Compose shows native views through an opening, so a clear corner would show the window.
+        // This is the colour of WidgetPreviewFrame around it.
+        controller.view.backgroundColor = UIColor(red: 143 / 255, green: 163 / 255, blue: 191 / 255, alpha: 1)
         controller.view.isUserInteractionEnabled = false
         // The view does not keep its controller, which it needs to follow light and dark.
         objc_setAssociatedObject(controller.view!, &Self.owner, controller, .OBJC_ASSOCIATION_RETAIN_NONATOMIC)

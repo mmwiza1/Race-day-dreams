@@ -566,6 +566,8 @@ internal fun NextStrengthSessionCard(
     format: StrengthFormat,
     links: List<StrengthLink>,
     open: (StrengthLink) -> Unit,
+    /** Opens [next] itself. */
+    openSession: (String) -> Unit,
 ) =
     Panel(Modifier.testTag("strength-next-session")) {
         Text(
@@ -616,19 +618,25 @@ internal fun NextStrengthSessionCard(
         ) {
             // Gym now and Log workout already lead the hero above, so this card only offers the
             // programme action that fits: open the session, adjust or create the programme.
-            if (StrengthLink.PROGRAMME in links)
+            if (next != null)
                 Button(
-                    onClick = { open(StrengthLink.PROGRAMME) },
+                    onClick = { openSession(next.id) },
                     modifier = Modifier.heightIn(min = CoachSpace.Touch),
                 ) {
-                    Text(
-                        when {
-                            next != null -> "Open session"
-                            hasProgramme -> "Open programme"
-                            else -> "Create programme"
-                        }
-                    )
+                    Text("Open session")
                 }
+            if (StrengthLink.PROGRAMME in links) {
+                val label = if (hasProgramme) "Open programme" else "Create programme"
+                val openProgramme = {
+                    open(if (hasProgramme) StrengthLink.PROGRAMME else StrengthLink.CREATE)
+                }
+                if (next == null)
+                    Button(openProgramme, Modifier.heightIn(min = CoachSpace.Touch)) { Text(label) }
+                else
+                    OutlinedButton(openProgramme, Modifier.heightIn(min = CoachSpace.Touch)) {
+                        Text(label)
+                    }
+            }
         }
     }
 
@@ -1302,7 +1310,7 @@ internal fun VolumeByExerciseCard(
                     Modifier.fillMaxWidth()
                         .heightIn(min = CoachSpace.Touch)
                         .padding(vertical = 6.dp)
-                        .semantics(mergeDescendants = true) {},
+                        .readAsOne(insideButton = openExercise != null),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {

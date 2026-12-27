@@ -228,6 +228,13 @@ internal fun Modifier.buttonRole(): Modifier = semantics {
 }
 
 /**
+ * Reads a row as one item. A pressable row is already one item, and grouping its text a second time
+ * inside it leaves iPhone with a button that has no name beside text that is not a button (ACC-06).
+ */
+internal fun Modifier.readAsOne(insideButton: Boolean): Modifier =
+    if (insideButton) this else semantics(mergeDescendants = true) {}
+
+/**
  * Whether every word of [texts] fits a column of [width] on one line. Side-by-side layouts stack
  * when this is false, so a narrow column wraps between words and never inside one (UX26-028).
  */
@@ -637,8 +644,7 @@ fun ScheduleRow(
         Row(
             Modifier.fillMaxWidth()
                 .heightIn(min = 64.dp)
-                .padding(horizontal = 16.dp, vertical = 8.dp)
-                .semantics(mergeDescendants = true) {},
+                .padding(horizontal = 16.dp, vertical = 8.dp),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
@@ -688,7 +694,7 @@ fun CountdownCard(
 ) {
     val content: @Composable () -> Unit = {
         Row(
-            Modifier.fillMaxWidth().padding(16.dp).semantics(mergeDescendants = true) {},
+            Modifier.fillMaxWidth().padding(16.dp).readAsOne(insideButton = onClick != null),
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(16.dp),
         ) {
