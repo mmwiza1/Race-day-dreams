@@ -1,0 +1,65 @@
+number	group	request	disposition	existing_ids	proposed_id	rationale
+1	A	Bench bird dog row	new	bird-dog,dumbbell-row	bench-bird-dog-row	One hand and opposite-side support pairing on a bench under unilateral load. Group A asset retained.
+2	A	Kettlebell sumo deadlift	new	sumo-deadlift	kettlebell-sumo-deadlift	Central single handle, floor height and grip differ materially from the barbell. Group A asset retained.
+3	A	Banded pause squat	new	pause-squat,lateral-band-walk	banded-pause-squat	Pause squat is a barbell prescription. Mini-loop records resistance setting rather than lifted mass. Group A asset retained.
+4	A	Single-arm dumbbell bench press	new	dumbbell-bench-press	single-arm-dumbbell-bench-press	Unilateral balance and per-side work differ from two simultaneous implements. Group A asset retained.
+5	A	Dynamic plank leg raises	new	single-leg-plank	dynamic-plank-leg-raise	Repetition-based forearm plank. Grounded and raised positions already shown. The existing timer-based hold remains separate.
+6	A	Side V-ups	new	side-plank-hip-lift,oblique-crunch	side-v-up	Lateral flexion and bilateral leg lift around the grounded lower hip. Group A asset retained.
+7	A	Standing bilateral dumbbell Arnold press	new	arnold-press	standing-dumbbell-arnold-press	The existing guide specifically requires seated back support. Unsupported stance introduces distinct trunk demand and a separate performance context. Same load basis.
+8	A	Plate-weighted dead bug	new	dead-bug,medicine-ball-dead-bug	plate-weighted-dead-bug	Existing stationary-ball variant is reps-only. Plate-specific grip and optional measurable external load need a distinct convention. Group A asset retained.
+9	B	Hollow body rocks	new	anchored-band-straight-leg-hold	hollow-body-rock	Unloaded, repeated rolling of a fixed hollow shape rather than an anchored hold.
+10	B	Kneeling ab wheel rollout	equivalent	ab-wheel		Existing guide starts on knees and uses an ab wheel. Retain ID, art and reps. Add descriptive search alias.
+11	B	Standing ab wheel rollout	new	ab-wheel	standing-ab-wheel-rollout	Feet remain supported and knees stay off the floor. Distinct difficulty and much longer lever.
+12	B	Long-lever plank	new	plank	long-lever-plank	Elbows placed in front of shoulders for a different static loading position.
+13	B	Body saw plank	new	plank	body-saw-plank	Repeated forearm-plank translation using foot sliders, with fixed elbows.
+14	B	Stability ball stir-the-pot	new	plank	stability-ball-stir-the-pot	Circular forearm motion on the ball, with feet anchored.
+15	B	Stability ball rollout	new	ab-wheel	stability-ball-rollout	Kneeling forearms roll the ball straight forward and back. Different implement and contacts.
+16	B	Plank walkout	new	inchworm	plank-walkout	Hands walk out and back while feet stay fixed. Existing inchworm advances feet to finish.
+17	C	Plank dumbbell pull-through	new	plank-shoulder-tap,dumbbell-row	plank-dumbbell-pull-through	Closed-chain three-point support while dragging across the floor. No row.
+18	C	High plank shoulder taps	equivalent	plank-shoulder-tap		Already explicitly named in search aliases, guide and illustration. Preserve reps and ID.
+19	C	Bear plank shoulder taps	new	bear-plank,plank-shoulder-tap	bear-plank-shoulder-tap	Quadruped hover and reduced base differ from tall-plank taps.
+20	C	Bear crawl	covered	bear-crawl		Existing low alternating forward crawl, distance profile and art.
+21	C	Lateral bear crawl	new	bear-crawl	lateral-bear-crawl	Low lateral travel with hand and foot coordination and explicit sets per direction.
+22	C	Half-kneeling Pallof press	new	pallof-press,banded-pallof-press	half-kneeling-pallof-press	Half-kneeling base changes pelvic control. Adopt chest-height cable for the initial configuration.
+23	C	Pallof press with overhead reach	new	pallof-press	pallof-press-overhead-reach	Chest press continues into a vertical arm reach without cable-driven rotation or lumbar extension.
+24	C	Stability ball plank knee tuck	new	swiss-ball-leg-curl,high-plank	stability-ball-plank-knee-tuck	Prone hand support and knee tuck on ball differ from supine hamstring curl.
+25	C	Bear plank	covered	bear-plank		Existing static knee-hover guide and duration profile match the owner specification.
+26	C	Medicine ball squeeze bear plank	new	bear-plank	medicine-ball-squeeze-bear-plank	Sustained knee adduction adds a distinct task to the hover.
+27	D	Side plank hip dips	equivalent	side-plank-hip-lift		Existing side plank hip lift covers dip-and-return. Add exact alias distinct from bilateral forearm plank hip dip.
+28	D	Side plank reach-through	new	side-plank,plank-hip-dip	side-plank-reach-through	Controlled thoracic rotation with upper arm passing under torso.
+29	D	Side plank with dynamic leg raise	new	side-plank,side-plank-hip-lift	side-plank-leg-raise	Top-leg abduction and repeated return with stable pelvis, distinct from static star.
+30	D	Star side plank	new	side-plank,side-plank-hip-lift	star-side-plank	Static X-shaped position with top leg raised on straight support arm. Separate duration prescription. A forearm version of 29 uses reps.
+31	D	Kneeling cable woodchop	new	pallof-press,russian-twist	kneeling-cable-woodchop	Tall-kneeling controlled high-to-low diagonal cable motion, allowing measured torso rotation.
+32	D	Low-to-high cable lift	new	pallof-press,russian-twist	low-to-high-cable-lift	Standing diagonal low-to-high movement with hip pivot and cross-body reach. Different direction and base from 31.
+33	D	Dumbbell side bend	new	suitcase-carry,heel-touch-crunch	dumbbell-side-bend	Standing controlled lateral flexion against a single load, distinct from resisting lateral flexion.
+34	D	Supine windshield wipers	new	lying-windshield-wipers	supine-windshield-wiper-strength	Proposed bent-knee airborne pair for controlled trunk rotation. Existing mobility exercise keeps both feet on the floor.
+35	E	Single-leg raises	new	hanging-leg-raise,dead-bug	supine-single-leg-raise	Floor support and a stationary extended leg distinguish this from hanging and alternating kicks.
+36	E	Reverse crunch	covered	reverse-crunch		Existing pelvis curls off the floor. Preserve supplied guide, art and reps.
+37	E	Flutter kicks	new	anchored-band-flutter-kick	flutter-kick	Bodyweight alternating vertical leg kicks with no band or anchor, a genuine home option.
+38	E	Scissor kicks	new	anchored-band-flutter-kick,dead-bug	scissor-kick	Horizontal open-and-cross action, alternating which straight leg crosses on top.
+39	E	Seated knee tucks	new	reverse-crunch	seated-knee-tuck	Seated balance with hip and knee flexion and controlled leg extension. No supine pelvic curl.
+40	E	Toe-touch crunch	new	floor-crunch	toe-touch-crunch	Vertical raised-leg position and short upward reach distinguish it from the feet-down crunch.
+41	E	Weighted crunch	configuration	floor-crunch,weighted-sit-up		Chest-held plate configuration for short-range floor crunch. Preserve historical unloaded records and their reps profile.
+42	E	Cable crunch	covered	cable-crunch		Existing kneeling high-cable rope crunch demonstrates both positions.
+43	E	Hanging knee raise with rotation	new	hanging-knee-raise	hanging-rotational-knee-raise	Add side-specific controlled pelvic rotation to bent-knee hanging lift.
+44	E	L-sit	new	hanging-leg-raise	l-sit	Hands support a static parallel-bar seat with legs extended. Distinct loading from hanging.
+45	E	Tuck L-sit	new	hanging-knee-raise	tuck-l-sit	Same support but knees bent, a meaningful duration progression stage with different difficulty.
+46	E	Strict toes-to-bar	discoverability	toes-to-bar		Current guide uses a straight-arm hang, controlled curl and reset. Add strict wording/alias and explicit no kip, no new ID or illustration.
+47	E	Alternating Cross-Body Medicine Ball Hollow Press	new	medicine-ball-dead-bug,oblique-crunch	alternating-cross-body-medicine-ball-hollow-press	Continuous diagonal handoff under sustained trunk flexion differs from a stationary dead bug.
+48	F	Prone trunk extension	new	back-extension-forty-five-degree	prone-trunk-extension	Small prone floor lift through trunk with pelvis and legs supported, distinct from bench hip extension.
+49	F	Alternating superman	new	bird-dog,back-extension-forty-five-degree	alternating-superman	Prone contralateral arm and leg lifts, pelvis supports body on floor.
+50	F	Sorensen hold	new	back-extension-forty-five-degree	sorensen-hold	Static horizontal trunk endurance with secured feet and pelvis on a horizontal support.
+51	F	Reverse hyperextension	covered	reverse-hyperextension		Existing machine guide raises legs while torso stays supported. Preserve ID, guide, and controlled limit at torso line.
+52	F	Resistance band bird dog	new	bird-dog	banded-bird-dog	Contractile loading from a long band between one hand and opposite foot. Setting only, independent of bodyweight reference.
+53	F	Prone swimmer	new	prone-y-raise,quadruped-thoracic-rotation	prone-swimmer	Prone arm sweep through an arc, legs and pelvis down. Distinct from alternating arm and leg lift.
+54	G	Pike push-up	new	push-up,dumbbell-shoulder-press	pike-push-up	Inverted-V floor press adds a no-equipment vertical push progression.
+55	G	Bench or chair dip	equivalent	bench-dip		Bench dip already uses a stable surface. A secured chair can be specified as an equipment alternative if guide clearance and stability are adequate.
+56	G	Doorframe or towel row	new	inverted-row	doorframe-row	Select secure doorframe lean row as supported, shallow-range household pull. Defer towel rig and ordinary moving door.
+57	G	Bodyweight triceps extension	new	overhead-cable-extension,push-up	bodyweight-triceps-extension	Stable counter or wall extension supplies elbow-extension work without cables or load. Entry uses a fixed stable support.
+58	G	Isometric towel curl	new	dumbbell-curl	isometric-towel-curl	Foot-anchored voluntary elbow-flexion isometric. Record time only. No inferred force or load.
+59	H	Weighted Push-Up equipment	configuration	weighted-push-up		Preserve one ID. Existing vest artwork may be reused if mechanically sound. Add supervised plate art and distinct performance histories.
+60	H	SkiErg measurement	configuration	ski-erg		Measurement enhancement to existing conditioning definition, not new equipment or artwork.
+61	J	Single-Arm Kettlebell Gorilla Row	new	standing-single-arm-staggered-stance-dumbbell-row,dumbbell-row	single-arm-kettlebell-gorilla-row	A wide, square hinge and unsupported pull from between the feet challenge rotation control.
+62	J	Dumbbell Foot-Elevated Single-Leg Glute Bridge	configuration	foot-elevated-single-leg-glute-bridge		One dumbbell adds resistance to the existing floor-supported unilateral bridge.
+63	J	V-Up	new	side-v-up	v-up	Raise both legs and the torso together in the sagittal plane with long legs throughout.
+64	J	Medicine Ball Slam	configuration	medicine-ball-slam		Existing overhead slam is reps only. Add optional ball load. Retain art and guide.
