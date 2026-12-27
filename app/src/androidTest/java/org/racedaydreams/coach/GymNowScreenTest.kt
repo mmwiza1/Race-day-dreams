@@ -765,7 +765,7 @@ class GymNowScreenTest {
 
     @Test
     fun earlyFinishRequiresChoiceAndRetainsTheStartedProgrammeVersion() {
-        val original = io { OlderGymBlocks.upgraded(application, programme()) }
+        val original = io { OlderGymBlocks.upgraded(application, programme(laterSession = true)) }
         install()
         click("Start planned workout")
         click("Start this session")
@@ -783,7 +783,8 @@ class GymNowScreenTest {
             val next =
                 StrengthProgrammeEditor.fewerSets(
                         original,
-                        "bench-session",
+                        // The finished one can never be rewritten; a later one can.
+                        "later-session",
                         LocalDate.now(),
                         Instant.now(),
                         emptySet(),
@@ -1163,7 +1164,7 @@ class GymNowScreenTest {
         assertNull("Real gym operation failed: ${model.state.value.error}", model.state.value.error)
     }
 
-    private fun programme(): GymProgramme {
+    private fun programme(laterSession: Boolean = false): GymProgramme {
         val today = LocalDate.now()
         return GymProgramme(
             "screen-programme",
@@ -1182,29 +1183,33 @@ class GymNowScreenTest {
             ),
             today,
             today.plusDays(41),
-            listOf(
-                GymProgramme.Session(
-                    "bench-session",
-                    today,
-                    "Upper body",
-                    listOf(
-                        GymProgramme.Prescription(
-                            "bench-press",
-                            3,
-                            5,
-                            8,
-                            null,
-                            null,
-                            6,
-                            8,
-                            120,
-                            "Choose manageable actual load",
-                            80.0,
-                        )
-                    ),
-                    "Original prescription is retained when another version is accepted.",
+            listOfNotNull(
+                    "bench-session" to today,
+                    ("later-session" to today.plusDays(7)).takeIf { laterSession },
                 )
-            ),
+                .map { (id, date) ->
+                    GymProgramme.Session(
+                        id,
+                        date,
+                        "Upper body",
+                        listOf(
+                            GymProgramme.Prescription(
+                                "bench-press",
+                                3,
+                                5,
+                                8,
+                                null,
+                                null,
+                                6,
+                                8,
+                                120,
+                                "Choose manageable actual load",
+                                80.0,
+                            )
+                        ),
+                        "Original prescription is retained when another version is accepted.",
+                    )
+                },
             emptyList(),
         )
     }

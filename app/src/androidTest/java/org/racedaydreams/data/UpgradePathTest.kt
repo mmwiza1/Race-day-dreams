@@ -956,7 +956,7 @@ class UpgradePathTest {
         val exercise = StrengthExercise.starters().first()
         coaching.saveStrength(StrengthSession("upgrade-strength", at, ZoneOffset.UTC, Duration.ofMinutes(45), 6.0, "Retained gym session",
             listOf(StrengthSession.ExerciseSets(exercise, listOf(StrengthSession.SetEntry("upgrade-set", 5, 40.0, 6.0, false))))))
-        OlderGymBlocks.save(context, OlderGymBlocks.block("upgrade-gym", 1, 60.0))
+        OlderGymBlocks.save(context, OlderGymBlocks.sixWeeks("upgrade-gym", today))
     }
 
     private fun tables(): List<String> =

@@ -592,10 +592,10 @@ fun SharedStrengthProgrammeBuilderScreen(
     }
     confirmActivate?.let { review ->
         ProgrammeConfirmation(
-            "Activate this programme?",
-            "${review.programme.name()} starts ${presentation.formatDate(review.programme.start())}. ${if (review.before == null) "It becomes your active strength programme." else "It replaces the current programme immediately, including when its first workout is in the future. Previous versions and actual workouts remain preserved."} Targets are intentions, not completed sets.",
+            "Start this programme?",
+            "${review.programme.name()} starts ${presentation.formatDate(review.programme.start())}. ${if (review.before == null) "It becomes your gym programme." else "It replaces your current gym programme straight away, even if that date is later. Earlier versions, your recorded sets and your PBs stay."} Nothing is marked as done for you.",
             state,
-            "Activate programme",
+            "Start programme",
             { confirmActivate = null },
         ) {
             model.activate(review) {

@@ -83,6 +83,47 @@ public final class OlderGymBlocks {
                 List.of());
     }
 
+    /** Six weeks on fixed dates, with a timed exercise: the same whatever the clock says. */
+    public static GymProgramme sixWeeks(String id, LocalDate start) {
+        var settings =
+                new GymProgramme.Settings(
+                        GymProgramme.Goal.STRENGTH,
+                        GymProgramme.Priority.BALANCED,
+                        GymProgramme.Experience.INTERMEDIATE,
+                        EnumSet.of(start.plusDays(2).getDayOfWeek(), start.plusDays(6).getDayOfWeek()),
+                        2,
+                        Set.of("full gym"),
+                        45,
+                        GymProgramme.Effort.RPE);
+        var sessions = new java.util.ArrayList<GymProgramme.Session>();
+        for (int week = 0; week < 6; week++) {
+            var upper = start.plusDays(week * 7L + 2);
+            var lower = start.plusDays(week * 7L + 6);
+            sessions.add(session(id + "-" + upper, upper, "Upper body", "bench-press", 60.0));
+            var squat = session(id + "-" + lower, lower, "Lower body strength", "back-squat", null);
+            sessions.add(
+                    new GymProgramme.Session(
+                            squat.id(),
+                            lower,
+                            squat.title(),
+                            List.of(
+                                    squat.exercises().get(0),
+                                    new GymProgramme.Prescription(
+                                            "plank", 2, 0, 0, 30, null, 6, 7, 60, "Hold steady", null)),
+                            squat.explanation()));
+        }
+        return new GymProgramme(
+                id,
+                1,
+                start.atTime(12, 0).toInstant(java.time.ZoneOffset.UTC),
+                "Accepted before the update",
+                settings,
+                start,
+                start.plusDays(41),
+                sessions,
+                List.of());
+    }
+
     private static GymProgramme.Session session(
             String id, LocalDate date, String title, String exercise, Double kg) {
         return new GymProgramme.Session(

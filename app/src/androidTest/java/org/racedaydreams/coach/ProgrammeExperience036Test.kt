@@ -292,7 +292,9 @@ class ProgrammeExperience036Test {
         assertNull(programmes.currentReference())
         click("Start this programme")
         capture("08-start")
-        click("Start programme")
+        // In a dialog, which does not scroll.
+        compose.onNodeWithText("Start programme").performClick()
+        settle()
         assertNotNull(programmes.currentReference())
 
         // The planned workout for today now leads, and the suggestion stays one tap away.
