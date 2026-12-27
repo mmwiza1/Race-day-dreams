@@ -108,7 +108,14 @@ class Generation025Test {
             val covered = roles(programme)
             val label = "$equipment f=$frequency $experience"
             assertTrue(Role.HORIZONTAL_PULL in covered || Role.VERTICAL_PULL in covered, label)
-            assertTrue(Role.VERTICAL_PULL in covered, "vertical pull $label")
+            // 0.36 (COACH-06): full pull-ups are the only vertical pull without a gym, and they are
+            // not planned for beginners. The programme says so instead.
+            if (experience == GymProgramme.Experience.BEGINNER && "full gym" !in equipment)
+                assertTrue(
+                    programme.tradeoffs().any { "full pull-ups are not planned" in it.lowercase() },
+                    "pull-up note $label",
+                )
+            else assertTrue(Role.VERTICAL_PULL in covered, "vertical pull $label")
             assertTrue(Role.HINGE in covered || Role.HIP_EXTENSION in covered, "hinge $label")
             assertTrue(Role.SQUAT in covered || Role.UNILATERAL in covered, "squat $label")
         }

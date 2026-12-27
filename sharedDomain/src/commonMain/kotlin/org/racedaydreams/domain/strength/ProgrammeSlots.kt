@@ -564,7 +564,8 @@ internal object ProgrammeSlots {
             suitable.ifEmpty {
                 if (slot.kind != Kind.ACCESSORY)
                     notes +=
-                        "No ${slot.name} exercise suited to ${settings.experience().name.lowercase()} experience fits this equipment, so a more complex variation is used. Review its technique guide."
+                        "No ${slot.name} exercise suited to ${settings.experience().name.lowercase()} experience fits this equipment, so a more complex variation is used. Review its technique guide." +
+                            supportedRow(slot, settings)
                 eligible
             }
         // A 20-minute session prefers variations without barbell set-up, so it can still hold a
@@ -590,6 +591,18 @@ internal object ProgrammeSlots {
         val window = minOf(pool.size, 3)
         return pool[sessionOrdinal % window]
     }
+
+    /** A free-standing row is harder to hold still than one with a hand on a bench or chair. */
+    private fun supportedRow(slot: Slot, settings: StrengthProgramme.Settings): String =
+        if (
+            Role.HORIZONTAL_PULL in slot.roles &&
+                settings.equipment().any {
+                    it == ExerciseMetadata.Equipment.DUMBBELLS ||
+                        it == ExerciseMetadata.Equipment.KETTLEBELLS
+                }
+        )
+            " If you have a bench or a sturdy chair, add it to your equipment for a supported row."
+        else ""
 
     private fun sameIsolationTarget(id: String, preferred: List<String>): Boolean {
         val areas = ExerciseMetadataCatalog.require(id).primaryAreas()

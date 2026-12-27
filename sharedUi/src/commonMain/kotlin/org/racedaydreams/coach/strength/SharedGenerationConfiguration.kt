@@ -32,6 +32,8 @@ fun ColumnScope.SharedGenerationConfiguration(
     formatLabel: (String) -> String,
     /** UX26-004: strength days chosen during setup; empty when none were. */
     chosenDays: Set<DayOfWeek> = emptySet(),
+    /** 0.36: a goal exercise the last preview could not train; its equipment is offered here. */
+    reconsider: MissingGoal? = null,
     generate: (String, LocalDate, Int, StrengthProgramme.Settings, Boolean) -> Unit,
 ) {
     val template =
@@ -99,7 +101,9 @@ fun ColumnScope.SharedGenerationConfiguration(
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(initial?.settings()?.equipment()?.map { it.name } ?: emptyList<String>())
         }
-    var showEquipment by rememberSaveable(templateId, initial?.id()) { mutableStateOf(false) }
+    val wanted = reconsider?.needs.orEmpty()
+    var showEquipment by
+        rememberSaveable(templateId, initial?.id()) { mutableStateOf(wanted.isNotEmpty()) }
     var recovery by
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(
@@ -209,6 +213,19 @@ fun ColumnScope.SharedGenerationConfiguration(
             )
         }
     }
+    if (wanted.isNotEmpty() && wanted.any { it.name !in equipment })
+        SemanticCard(Tile.Insight) {
+            Text(
+                "${reconsider!!.name} needs ${wanted.joinToString(" and ") { MissingGoal.label(it) }}. Add this only if you can use it."
+            )
+            OutlinedButton(
+                onClick = { equipment = (equipment + wanted.map { it.name }).distinct() },
+                enabled = enabled,
+                modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+            ) {
+                Text("I have this equipment")
+            }
+        }
     TextButton(onClick = { showEquipment = !showEquipment }, enabled = enabled) {
         Text("Available equipment · ${equipment.size} capabilities")
     }

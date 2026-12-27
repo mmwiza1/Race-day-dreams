@@ -162,6 +162,42 @@ class CriticalJourneysTest {
         fun open(block: WorkoutBlock) = act { model.startBlock(block.id) }
     }
 
+    /** 0.36 (UX-05): a goal the plan cannot train is part of what the preview shows. */
+    @Test
+    fun aGoalLiftWithoutItsEquipmentIsShownUntilThePlanTrainsIt() {
+        val app = App()
+        app.activeGoal()
+        val model = planner(app)
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        val without =
+            plan(model, 6, days, null, setOf(ExerciseMetadata.Equipment.DUMBBELLS)).missingGoals
+        assertEquals("bench-press", without.single().exerciseId)
+        assertEquals(MissingGoal.Reason.EQUIPMENT, without.single().reason)
+        assertTrue(ExerciseMetadata.Equipment.BARBELL in without.single().needs)
+        // The goal itself is untouched, and choosing the equipment brings the lift back.
+        assertEquals(1, app.goals.goals().active.size)
+        assertEquals(emptyList(), plan(model, 6, days, null).missingGoals)
+
+        fun design(equipment: String) =
+            app.act {
+                app.model.generate(
+                    GymNowWorkouts.Request(
+                        45,
+                        setOf(equipment),
+                        GymNowWorkouts.Focus.FULL_BODY,
+                        GymProgramme.Goal.GENERAL,
+                        GymProgramme.Experience.INTERMEDIATE,
+                        GymProgramme.Priority.STRENGTH_FIRST,
+                        GymProgramme.Effort.RPE,
+                    )
+                )
+            }
+        design("dumbbells")
+        assertEquals("bench-press", app.state.generatedMissingGoals.single().exerciseId)
+        design("full gym")
+        assertEquals(emptyList(), app.state.generatedMissingGoals)
+    }
+
     private fun planner(app: App): SharedStrengthGenerationCoordinator {
         val retained = arrayOfNulls<String>(1)
         return SharedStrengthGenerationCoordinator(

@@ -75,6 +75,7 @@ import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
 import org.racedaydreams.domain.strength.GymProgramme
+import org.racedaydreams.domain.strength.ReviewedAlternatives
 import org.racedaydreams.domain.strength.SessionPlan
 import org.racedaydreams.domain.strength.WorkoutBlock
 import org.racedaydreams.domain.time.Instant
@@ -968,6 +969,9 @@ private fun OneOffWorkoutPicker(
             if (groups.isNotEmpty() || conditioning)
                 StrengthChipAction("Regenerate suggested workout", Glyph.SPARK, generate, enabled)
         }
+        state.generatedMissingGoals.forEach { goal ->
+            MissingGoalNotice(goal, "workout", enabled) { showPreview = false }
+        }
         Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
             val structure = suggestion.definition().structure()
             suggestion.definition().slots().forEachIndexed { index, slot ->
@@ -1005,7 +1009,8 @@ private fun OneOffWorkoutPicker(
                             )
                             if (review.choices.isEmpty())
                                 Text(
-                                    "No compatible alternative fits the chosen equipment and target."
+                                    ReviewedAlternatives.whyNone(slot.exercise().id())
+                                        ?: "No compatible alternative fits the chosen equipment and target."
                                 )
                             review.choices.forEach { alternative ->
                                 TextButton(

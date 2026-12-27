@@ -241,9 +241,8 @@ class PrimaryFocusOnboardingTest {
             .performScrollTo()
             .assertIsDisplayed()
 
-        androidx.test.espresso.Espresso.pressBack()
-        await("Today's strength")
-        compose.onNodeWithText("Log today's strength workout").performScrollTo().performClick()
+        // Home starts the workout; logging it afterwards by hand is on the session itself.
+        compose.onNodeWithText("Log this workout by hand").performScrollTo().performClick()
         await("Hide workout form")
         compose
             .onNodeWithText(

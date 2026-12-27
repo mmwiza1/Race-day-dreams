@@ -109,6 +109,8 @@ data class GymNowState(
     val builder: GymBuilderDraft,
     val generated: GymNowWorkouts.Suggestion? = null,
     val generatedSwap: GeneratedWorkoutSwap? = null,
+    /** 0.36: goal exercises this suggestion cannot train with the chosen equipment. */
+    val generatedMissingGoals: List<MissingGoal> = emptyList(),
     val finishEarlyRequired: Boolean = false,
     val substitution: GymSwapState? = null,
     val association: GymAssociationCoordinator.View? = null,
@@ -964,6 +966,7 @@ class SharedGymNowCoordinator(
                             )
                                 next.copy(
                                     generated = null,
+                                    generatedMissingGoals = emptyList(),
                                     generatedSwap = null,
                                     generatedPreparation = null,
                                     generatedEstimateMinutes = null,
@@ -2011,7 +2014,9 @@ class SharedGymNowCoordinator(
     /** 0.34: one conditioning or mixed workout for today. A programme is never changed. */
     fun generateConditioning(request: ConditioningCoach.Request, caution: Boolean = false) =
         command {
-            mutable.update { it.copy(generated = null, generatedSwap = null) }
+            mutable.update {
+                it.copy(generated = null, generatedSwap = null, generatedMissingGoals = emptyList())
+            }
             val context = goalInputs.conditioning(nearbySessions()).copy(caution = caution)
             val excluded =
                 mutable.value.archivedExerciseIds + exclusions.exclusions().map { it.exerciseId() }
@@ -2065,6 +2070,7 @@ class SharedGymNowCoordinator(
             mutable.update {
                 it.copy(
                     generated = suggestion,
+                    generatedMissingGoals = emptyList(),
                     generatedPreparation = null,
                     generatedEstimateMinutes =
                         WorkoutDuration.estimatedMinutes(suggestion.definition()),
@@ -2135,7 +2141,9 @@ class SharedGymNowCoordinator(
     fun generate(request: GymNowWorkouts.Request) = command {
         generatedConditioning = null
         generatedRequest = request
-        mutable.update { it.copy(generated = null, generatedSwap = null) }
+        mutable.update {
+            it.copy(generated = null, generatedSwap = null, generatedMissingGoals = emptyList())
+        }
         val excluded =
             mutable.value.archivedExerciseIds + exclusions.exclusions().map { it.exerciseId() }
         val goals = goalsForToday()
@@ -2183,6 +2191,7 @@ class SharedGymNowCoordinator(
         mutable.update {
             it.copy(
                 generated = suggestion,
+                generatedMissingGoals = missingGoals(suggestion, request, goals.policy, excluded),
                 generatedPreparation = preparationEstimate(suggestion, request),
                 generatedEstimateMinutes =
                     WorkoutDuration.estimatedMinutes(
@@ -2193,6 +2202,24 @@ class SharedGymNowCoordinator(
             )
         }
     }
+
+    /**
+     * Only a goal the chosen equipment rules out: a one-off upper-body workout is right to leave
+     * out a squat, and an exercise turned off or without room is explained with the limits below.
+     */
+    private fun missingGoals(
+        suggestion: GymNowWorkouts.Suggestion,
+        request: GymNowWorkouts.Request,
+        policy: StrengthGoalPolicy,
+        excluded: Set<String>,
+    ): List<MissingGoal> =
+        MissingGoal.of(
+                policy.goals,
+                suggestion.definition().slots().map { it.exercise().id() },
+                GymNowWorkouts.capabilities(request.equipment()),
+                excluded,
+            )
+            .filter { it.reason == MissingGoal.Reason.EQUIPMENT }
 
     /**
      * The preview's preparation line: the default level's time and whether it fits the time the

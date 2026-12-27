@@ -43,4 +43,6 @@ data class StrengthGenerationState(
     /** 0.35: the HYROX race ahead, and why an earlier plan for it no longer fits. */
     val hyroxRace: org.racedaydreams.domain.race.SeasonRace? = null,
     val hyroxReasons: List<String> = emptyList(),
+    /** 0.36: goal exercises the open preview does not train, and why. */
+    val missingGoals: List<MissingGoal> = emptyList(),
 )

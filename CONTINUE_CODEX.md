@@ -34,7 +34,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - `22C-ONE-ARCHITECTURE.md`: one programme type, generator, composer and time estimate. Older blocks are converted when the app opens or restores;
   their originals stay readable. `OneProgrammeArchitecture036Test` fails if released code can create an older block again. Never add a second route.
 - Tests seed older blocks with `OlderGymBlocks` (shared storage tests and Android tests), and build a current programme with `StrengthFixtures`.
-- Progress: 22A, 22B and 22C done. Next: 22D (exercise choice, pulling, alternatives, goals, length-aware sessions).
+- `22D-EXERCISE-SELECTION.md`: beginner pulling, reviewed partial alternatives, goals a plan leaves out, length rules for conditioning and HYROX.
+- Progress: 22A to 22D done. Next: 22E (programme form and Gym Now entry, prefilled from what the app knows).
 
 ## Previous checkpoint — 0.35.1-test1 / 53 published
 

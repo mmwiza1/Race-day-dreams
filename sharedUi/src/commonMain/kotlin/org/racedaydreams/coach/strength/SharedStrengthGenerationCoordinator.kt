@@ -73,7 +73,12 @@ class SharedStrengthGenerationCoordinator(
     private fun refresh(value: StrengthGenerationState): StrengthGenerationState {
         val rows = repository.list(21, value.page * 20)
         val choices = user.choices()
-        val custom = programmes.customExercises().map { it.exercise().id() }.toSet()
+        val customNames =
+            programmes.customExercises().associate { it.exercise().id() to it.exercise().name() }
+        val custom = customNames.keys
+        val turnedOff =
+            exclusions.exclusions().map { it.exerciseId() }.toSet() +
+                choices.filter { it.archived() }.map { it.exerciseId() }
         val preserved =
             value.draft?.programme()?.let { programmes.programme(it.id(), it.revision()) }
         val baseReview =
@@ -85,6 +90,21 @@ class SharedStrengthGenerationCoordinator(
             if (value.historyOpen) programmes.versions(21, value.historyPage * 20) else emptyList()
         val race = hyroxRace(season.season(), today())
         return value.copy(
+            missingGoals =
+                value.draft
+                    ?.programme()
+                    ?.let { programme ->
+                        MissingGoal.of(
+                            goals.goals().active,
+                            programme.workouts().flatMap { workout ->
+                                workout.definition().slots().map { it.exercise().id() }
+                            },
+                            programme.settings().equipment(),
+                            turnedOff,
+                            { customNames[it] },
+                        )
+                    }
+                    .orEmpty(),
             hyroxRace = race,
             hyroxReasons =
                 value.draft

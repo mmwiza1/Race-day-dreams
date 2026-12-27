@@ -137,16 +137,25 @@ class ExerciseSubstitutionContractTest {
                 val replacement = ExerciseMetadataCatalog.require(choice.exercise().id())
                 assertNotEquals(original.id(), choice.exercise().id())
                 assertFalse(choice.exercise().id() in excluded)
-                assertEquals(metadata.primaryRole(), replacement.primaryRole())
-                assertTrue(replacement.primaryAreas().any { it in metadata.primaryAreas() })
                 assertTrue(replacement.suitability().appropriateFor(experience))
                 assertTrue(replacement.equipment().availableWith(equipment))
-                assertTrue(
-                    ExerciseSubstitutionEngine.compatibleTask(
-                        original.measurement(),
-                        choice.exercise().measurement(),
+                // 0.36: only a reviewed partial alternative, which says so, may differ here.
+                if (choice.partial)
+                    assertTrue(
+                        ReviewedAlternatives.partial(original.id()).any {
+                            it.id == choice.exercise().id()
+                        }
                     )
-                )
+                else {
+                    assertEquals(metadata.primaryRole(), replacement.primaryRole())
+                    assertTrue(replacement.primaryAreas().any { it in metadata.primaryAreas() })
+                    assertTrue(
+                        ExerciseSubstitutionEngine.compatibleTask(
+                            original.measurement(),
+                            choice.exercise().measurement(),
+                        )
+                    )
+                }
                 assertEquals(
                     original.measurement() != choice.exercise().measurement(),
                     choice.measurementChanged(),

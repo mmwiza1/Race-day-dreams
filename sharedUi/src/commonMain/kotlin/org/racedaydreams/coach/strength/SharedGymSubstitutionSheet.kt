@@ -39,6 +39,7 @@ import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.domain.strength.ExerciseMetadata
 import org.racedaydreams.domain.strength.ExerciseSubstitutionEngine
+import org.racedaydreams.domain.strength.ReviewedAlternatives
 import org.racedaydreams.domain.strength.StrengthExercise
 
 /** Intent-ranked, explicitly accepted choices for this workout only. No programme mutation. */
@@ -204,9 +205,11 @@ fun SharedGymSubstitutionSheet(
                     )
                     if (swap.suggestions.isEmpty()) {
                         SemanticCard(Tile.Insight) {
+                            val none = ReviewedAlternatives.whyNone(swap.original.id())
                             Text("No comparable alternative matches these choices.")
                             Text(
-                                "Check available equipment or choose Show alternatives. No unrelated exercise has been added to fill this list."
+                                none
+                                    ?: "Check available equipment or choose Show alternatives. No unrelated exercise has been added to fill this list."
                             )
                         }
                     }
@@ -223,7 +226,13 @@ fun SharedGymSubstitutionSheet(
                             rememberSaveable(suggestion.exercise().id()) { mutableStateOf(false) }
                         val explanation = suggestion.explanation()
                         Text(
-                            if (explanationExpanded || !explanation.contains(". ")) explanation
+                            // A partial alternative always says what does not carry over.
+                            if (
+                                explanationExpanded ||
+                                    suggestion.partial ||
+                                    !explanation.contains(". ")
+                            )
+                                explanation
                             else explanation.substringBefore(". ") + "."
                         )
                         OutlinedButton(
@@ -233,19 +242,20 @@ fun SharedGymSubstitutionSheet(
                         ) {
                             Text("Choose ${suggestion.exercise().name()}")
                         }
-                        TextButton(
-                            onClick = { explanationExpanded = !explanationExpanded },
-                            modifier =
-                                Modifier.heightIn(min = 48.dp).semantics {
-                                    contentDescription =
-                                        "${if(explanationExpanded) "Hide" else "Show"} explanation for ${suggestion.exercise().name()}"
-                                },
-                        ) {
-                            Text(
-                                if (explanationExpanded) "Hide explanation"
-                                else "Why this alternative?"
-                            )
-                        }
+                        if (!suggestion.partial)
+                            TextButton(
+                                onClick = { explanationExpanded = !explanationExpanded },
+                                modifier =
+                                    Modifier.heightIn(min = 48.dp).semantics {
+                                        contentDescription =
+                                            "${if(explanationExpanded) "Hide" else "Show"} explanation for ${suggestion.exercise().name()}"
+                                    },
+                            ) {
+                                Text(
+                                    if (explanationExpanded) "Hide explanation"
+                                    else "Why this alternative?"
+                                )
+                            }
                     }
                 }
                 if (swap.suggestions.size > swap.visibleLimit) {

@@ -12,6 +12,9 @@ object SessionPlan {
 
     val PRESET_MINUTES: List<Int> = listOf(20, 30, 45, 60, 75, 90)
 
+    /** A plan that fills less of the chosen time than this says why, however it was made. */
+    const val TARGET_PERCENT: Int = 85
+
     /** Where the time goes. [remaining] is below zero when the plan is over its limit. */
     data class Budget(
         val total: Int?,

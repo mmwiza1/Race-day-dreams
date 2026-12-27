@@ -104,10 +104,13 @@ fun SharedProgrammeSwapDialog(
                                     canonical.measurement() == review.original.measurement() &&
                                     canonical.region() == review.original.region()
                             Text(
-                                if (supported)
-                                    "No comparable alternative matches this context. Review equipment, exclusions or the programme before changing it."
-                                else
-                                    "No automatic match is inferred for this custom or retained task. Add a replacement with fresh targets to the dated workout, then remove this slot. History remains preserved."
+                                ReviewedAlternatives.whyNone(review.original.id())?.takeIf {
+                                    supported
+                                }
+                                    ?: if (supported)
+                                        "No comparable alternative matches this context. Review equipment, exclusions or the programme before changing it."
+                                    else
+                                        "No automatic match is inferred for this custom or retained task. Add a replacement with fresh targets to the dated workout, then remove this slot. History remains preserved."
                             )
                         }
                     }
@@ -119,11 +122,15 @@ fun SharedProgrammeSwapDialog(
                                 style = MaterialTheme.typography.titleLarge,
                             )
                             Text(presentation.formatExercise(suggestion.exercise()))
-                            Text(
-                                suggestion.explanation().substringBefore(". ") +
-                                    if (suggestion.explanation().contains(". ")) "." else ""
-                            )
-                            WhyDetails(suggestion.explanation(), "Why this alternative?")
+                            // A partial alternative always says what does not carry over.
+                            if (suggestion.partial) Text(suggestion.explanation())
+                            else {
+                                Text(
+                                    suggestion.explanation().substringBefore(". ") +
+                                        if (suggestion.explanation().contains(". ")) "." else ""
+                                )
+                                WhyDetails(suggestion.explanation(), "Why this alternative?")
+                            }
                             OutlinedButton(
                                 onClick = {
                                     selectedId = suggestion.exercise().id()

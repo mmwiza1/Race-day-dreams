@@ -355,10 +355,10 @@ class SharedHomeScreenTest {
         compose.onNode(hasText("Start with Live Coach") and inHero).performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf("execute/version%2Fone/today%2Fone"), actions) }
         compose
-            .onNode(hasText("Log today's strength workout") and inCompanion and inHero)
+            .onNode(hasText("Start strength workout") and inCompanion and inHero)
             .performScrollTo()
             .performClick()
-        compose.runOnIdle { assertEquals("strength?date=$day", actions.last()) }
+        compose.runOnIdle { assertEquals("gym-now", actions.last()) }
         compose
             .onNode(hasText("View strength session") and inCompanion and inHero)
             .performScrollTo()

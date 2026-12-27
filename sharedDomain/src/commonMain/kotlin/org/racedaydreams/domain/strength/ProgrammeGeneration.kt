@@ -545,15 +545,31 @@ internal class Generation(
 
         /** What to say when no row or pull-up fits: never that something else replaces one. */
         fun pullingNote(settings: Settings, lifts: List<Lift>): String? {
-            if (lifts.any { it.pulling }) return null
+            val beginner = settings.experience() == GymProgramme.Experience.BEGINNER
+            val bar = ExerciseMetadata.Equipment.PULL_UP_BAR in settings.equipment()
+            if (lifts.any { it.pulling })
+                return if (
+                    beginner &&
+                        bar &&
+                        lifts.none {
+                            it.metadata.primaryRole() == ExerciseMetadata.Role.VERTICAL_PULL
+                        }
+                )
+                    "Full pull-ups are not planned for beginners, so rows do the pulling. Add pull-ups yourself if you can repeat them with control."
+                else null
             val wants = lifts.any { !TrainingExposure.lowerBody(it.exercise) }
             if (!wants) return null
             val prone = lifts.any { it.id in ProgrammeSlots.upperBack.preferred }
-            return "No row or pull-up fits your equipment" +
+            return (if (beginner && bar)
+                "No row fits your equipment, and full pull-ups are not planned for beginners. You can add them yourself if you can repeat them with control"
+            else "No row or pull-up fits your equipment") +
                 (if (prone)
                     ". Prone raises or band pull-aparts train the upper back instead; they are not equivalent to a row."
                 else ", so this plan has none.") +
-                " Dumbbells, a cable or row machine, a pull-up bar or a band with a secure anchor would add one."
+                (if (beginner)
+                    " Dumbbells, kettlebells, a low bar, a cable or row machine, or a band with a secure anchor would add a row."
+                else
+                    " Dumbbells, a cable or row machine, a pull-up bar or a band with a secure anchor would add one.")
         }
     }
 }

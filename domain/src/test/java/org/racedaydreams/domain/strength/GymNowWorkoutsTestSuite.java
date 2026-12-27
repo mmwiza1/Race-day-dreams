@@ -178,6 +178,9 @@ public final class GymNowWorkoutsTestSuite {
                                                 .anyMatch(
                                                         s ->
                                                                 s.contains("row")
+                                                                        && !s.contains(
+                                                                                "so rows do the"
+                                                                                    + " pulling")
                                                                         && (s.contains("pull-up")
                                                                                 || s.contains(
                                                                                         "not equivalent")));

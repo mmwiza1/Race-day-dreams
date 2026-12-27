@@ -454,6 +454,12 @@ object GymNowWorkouts {
                         "band anchor" -> add(Equipment.SECURE_BAND_ANCHOR)
                         "stable step" -> add(Equipment.STABLE_STEP)
                         "stable chair" -> add(Equipment.STABLE_CHAIR)
+                        "adjustable bench" -> {
+                            add(Equipment.BENCH)
+                            add(Equipment.ADJUSTABLE_BENCH)
+                        }
+                        // A fixed bar at about hip height, such as one in a rack or a dip station.
+                        "low bar" -> add(Equipment.SECURE_LOW_BAR)
                         "medicine ball" -> add(Equipment.MEDICINE_BALL)
                         "weight plate" -> add(Equipment.WEIGHT_PLATE)
                     }

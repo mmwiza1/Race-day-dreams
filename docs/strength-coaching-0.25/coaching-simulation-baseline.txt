@@ -244,6 +244,7 @@ settings: goal=STRENGTH priority=STRENGTH_FIRST experience=EXPERIENCED frequency
 # Part 2 — Gym Now one-off workouts
 
 - G1 full body, 30 min, full gym, beginner: goblet-squat 3x, dumbbell-bench-press 3x, seated-cable-row 2x, plank 2x
+    limitation: Full pull-ups are not planned for beginners, so rows do the pulling. Add pull-ups yourself if you can repeat them with control.
 - G2 upper, 45 min, full gym, intermediate: bench-press 3x, seated-cable-row 3x, lat-pulldown 2x, overhead-press 2x, lateral-raise 3x, dumbbell-curl 2x
 - G3 lower, 45 min, dumbbells and bench: goblet-squat 4x, hip-thrust 2x, single-leg-rdl 2x, plank 3x, single-leg-calf-raise-bodyweight 3x
 - G4 full body, 30 min, bodyweight only: bodyweight-squat 2x, push-up 2x, prone-y-raise 2x, plank 2x, single-leg-glute-bridge 2x, pike-push-up 2x

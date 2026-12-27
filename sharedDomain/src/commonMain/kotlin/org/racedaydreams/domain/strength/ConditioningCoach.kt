@@ -966,9 +966,18 @@ object ConditioningCoach {
                     "${ready.joinToString(" and ") { it.block.title }}: you have repeated this at its highest repetitions. If it still feels controlled, choose a slightly heavier weight."
             }
         goalLeftOut(type, slots, request, context)?.let { notes += it }
-        if (unused >= 300)
+        if (unused * 100 > total * (100 - SessionPlan.TARGET_PERCENT)) {
+            val work = built.sumOf { workSeconds(it.block, it.slots) }
+            val why =
+                when {
+                    type == Type.EASY -> "Easy days stay short on purpose."
+                    work >= workLimit(request.experience) * 85 / 100 ->
+                        "${workLimit(request.experience) / 60} minutes of conditioning work is the limit for your experience level."
+                    else -> "Another full round would not fit your time and today's limits."
+                }
             notes +=
-                "About ${unused / 60} minutes are left over. This is enough conditioning for one session; use the time to rest longer, or finish early."
+                "About ${(unused + 59) / 60} minutes are left over. $why Use the time to rest longer, or finish early."
+        }
         val reasons =
             built
                 .flatMap { item -> item.slots.zip(item.movements) }

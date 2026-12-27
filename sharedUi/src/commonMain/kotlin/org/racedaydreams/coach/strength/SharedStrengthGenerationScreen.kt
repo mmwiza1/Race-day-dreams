@@ -47,6 +47,8 @@ fun SharedStrengthGenerationScreen(
     var deletion by remember {
         mutableStateOf<ConcreteStrengthProgrammeDraftRepository.Summary?>(null)
     }
+    // The goal that sent the athlete back to the form, so the form can point at what it needs.
+    var reconsider by remember { mutableStateOf<MissingGoal?>(null) }
     val enabled = !state.busy && !state.loading
     fun back() {
         if (!enabled) return
@@ -226,6 +228,7 @@ fun SharedStrengthGenerationScreen(
                     state.draft?.programme(),
                     state.error,
                     state.chosenDays,
+                    reconsider?.takeIf { state.draft != null },
                 ) { name, start, weeks, settings, recovery ->
                     val compatibleTemplate =
                         templateId?.takeIf {
@@ -262,6 +265,23 @@ fun SharedStrengthGenerationScreen(
                                 "Accepted prescription · read only. Removing this preview does not remove history."
                             )
                         else {
+                            state.missingGoals.forEach { goal ->
+                                MissingGoalNotice(
+                                    goal,
+                                    "programme",
+                                    enabled,
+                                    if (
+                                        goal.reason == MissingGoal.Reason.EQUIPMENT ||
+                                            goal.reason == MissingGoal.Reason.NO_ROOM
+                                    )
+                                        ({
+                                            templateId = programme.templateId()
+                                            reconsider = goal
+                                            section = "configure"
+                                        })
+                                    else null,
+                                )
+                            }
                             Text("Edit dated workouts below. Activation is your choice.")
                             Button(
                                 onClick = { confirmation = draft to newId() },
@@ -273,6 +293,7 @@ fun SharedStrengthGenerationScreen(
                             TextButton(
                                 onClick = {
                                     templateId = programme.templateId()
+                                    reconsider = null
                                     section = "configure"
                                 },
                                 enabled = enabled,
@@ -532,6 +553,13 @@ fun SharedStrengthGenerationScreen(
                         else
                             "${reviewed.programme().name()} starts ${presentation.formatDate(reviewed.programme().start())}. Activation replaces current programming immediately, even if the start date is in the future. Historical versions, entered sets and PBs remain. Nothing is completed automatically."
                     )
+                    state.missingGoals.forEach {
+                        Text(
+                            it.title("programme") + ".",
+                            Modifier.padding(top = CoachSpace.Related),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                     state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
@@ -602,6 +630,7 @@ private fun ColumnScope.GenerationConfiguration(
     initial: StrengthProgramme?,
     externalError: String?,
     chosenDays: Set<org.racedaydreams.domain.time.DayOfWeek>,
+    reconsider: MissingGoal?,
     generate: (String, LocalDate, Int, StrengthProgramme.Settings, Boolean) -> Unit,
 ) =
     SharedGenerationConfiguration(
@@ -616,5 +645,6 @@ private fun ColumnScope.GenerationConfiguration(
         weekdayLabel = { presentation.weekdayLabel(it, true) },
         formatLabel = ::programmeLabel,
         chosenDays = chosenDays,
+        reconsider = reconsider,
         generate = generate,
     )
