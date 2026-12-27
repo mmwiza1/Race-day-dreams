@@ -24,6 +24,9 @@ import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import java.time.Duration
 import java.time.Instant
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
@@ -31,19 +34,17 @@ import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.data.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
 
-/**
- * UX26-006 on a GPS-recorded run with a route, splits, heart rate and one pause, through the real
- * recording store and detail screen. The route is synthetic.
- */
-@RunWith(AndroidJUnit4::class)
-class GpsRunDetailTest {
-    @get:Rule val compose = createComposeRule()
-    private val application = ApplicationProvider.getApplicationContext<Application>()
-    private val instrumentation = InstrumentationRegistry.getInstrumentation()
-    private val models = ViewModelStore()
-    private var scale by mutableFloatStateOf(1f)
-    private var dark by mutableStateOf(false)
-    private var state by mutableStateOf(CoachUiState(loading = false))
+/** A GPS-recorded run with a synthetic route, through the real recording store and detail screen. */
+abstract class GpsRunDetailFixture(effects: CoroutineContext) {
+    @OptIn(ExperimentalTestApi::class)
+    @get:Rule
+    val compose = createComposeRule(effectContext = effects)
+    protected val application = ApplicationProvider.getApplicationContext<Application>()
+    protected val instrumentation = InstrumentationRegistry.getInstrumentation()
+    protected val models = ViewModelStore()
+    protected var scale by mutableFloatStateOf(1f)
+    protected var dark by mutableStateOf(false)
+    protected var state by mutableStateOf(CoachUiState(loading = false))
 
     @Before fun clear() = SqliteUserPreferencesRepository(application).clear()
 
@@ -54,7 +55,7 @@ class GpsRunDetailTest {
     }
 
     /** 3.2 km round a loop at a changing pace, with a two-minute stop after 1.5 km. */
-    private fun record(): String {
+    protected fun record(): String {
         val start = Instant.parse("2026-11-15T09:00:00Z")
         val engine = RunMetricsEngine(0, start)
         var metres = 0.0
@@ -89,7 +90,7 @@ class GpsRunDetailTest {
         return store.finish(store.unfinished()!!, null)
     }
 
-    private fun show(id: String) {
+    protected fun show(id: String) {
         lateinit var model: CoachViewModel
         instrumentation.runOnMainSync {
             model = CoachViewModel(application, SavedStateHandle())
@@ -109,19 +110,19 @@ class GpsRunDetailTest {
         await("Your recorded route")
     }
 
-    private fun await(text: String) =
+    protected fun await(text: String) =
         compose.waitUntil(60_000) {
             compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         }
 
-    private fun top(text: String): Float =
+    protected fun top(text: String): Float =
         compose
             .onAllNodesWithText(text, substring = true)
             .fetchSemanticsNodes()
             .minOfOrNull { it.positionInRoot.y } ?: Float.NaN
 
     /** The page as consecutive screens, and how many screens down each part starts. */
-    private fun capture(name: String) {
+    protected fun capture(name: String) {
         compose.waitForIdle()
         val page = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))
         val screen = page.fetchSemanticsNode().size.height
@@ -157,7 +158,11 @@ class GpsRunDetailTest {
         page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -1_000_000f) }
         compose.waitForIdle()
     }
+}
 
+/** UX26-006 on a GPS-recorded run with a route, splits, heart rate and one pause. */
+@RunWith(AndroidJUnit4::class)
+class GpsRunDetailTest : GpsRunDetailFixture(EmptyCoroutineContext) {
     @Test
     fun representativeRunIsCaptured() {
         show(record())
@@ -205,6 +210,25 @@ class GpsRunDetailTest {
     }
 
     @Test
+    fun largeDarkTextKeepsTheFiguresAndSections() {
+        scale = 2f
+        dark = true
+        show(record())
+        capture("21-gps-run-detail-200-dark")
+        compose.onNodeWithTag("run-detail-manage").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Manage and source").assertIsDisplayed()
+        compose.onNodeWithText("Moving time").performScrollTo().assertIsDisplayed()
+    }
+}
+
+/**
+ * The page loads the run and its splits on background threads. As in the app, their results come
+ * back on the main thread here; the default test dispatcher would carry on in the background thread.
+ * Scrolls run one step late with this dispatcher, so tests that scroll stay in the class above.
+ */
+@RunWith(AndroidJUnit4::class)
+class GpsRunCorrectionTest : GpsRunDetailFixture(StandardTestDispatcher()) {
+    @Test
     fun aCorrectedRunShowsItsNewFiguresWithoutTheOldSplits() {
         val id = record()
         show(id)
@@ -232,16 +256,5 @@ class GpsRunDetailTest {
         assertTrue(words.toString(), words.any { "18:20" in it })
         // The measured distance may not appear as this run's distance anywhere.
         assertTrue(words.toString(), words.none { Regex("(^|\\D)3\\.1( ?km|$)").containsMatchIn(it) })
-    }
-
-    @Test
-    fun largeDarkTextKeepsTheFiguresAndSections() {
-        scale = 2f
-        dark = true
-        show(record())
-        capture("21-gps-run-detail-200-dark")
-        compose.onNodeWithTag("run-detail-manage").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Manage and source").assertIsDisplayed()
-        compose.onNodeWithText("Moving time").performScrollTo().assertIsDisplayed()
     }
 }
