@@ -253,6 +253,12 @@ class Assurance036Test {
                 // while the session said nothing else was suitable.
                 if (a.priority == P.RUNNING_FIRST && minutes >= 30)
                     assertTrue(weekly(Role.UNILATERAL) >= 1.0, "$name single-leg work")
+                // A one-arm row did not fit after the press, so 20 minutes had no pulling at all.
+                if (a.name != "bodyweight only")
+                    assertTrue(
+                        weekly(Role.HORIZONTAL_PULL) + weekly(Role.VERTICAL_PULL) >= 1.0,
+                        "$name pulling",
+                    )
                 if (a.name == "bodyweight only" && minutes >= 45)
                     assertTrue(weekly(Role.CALF) >= 1.0, "$name calves")
                 if (a.lift != null)

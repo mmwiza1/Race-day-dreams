@@ -131,7 +131,7 @@ settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 min
 ## P8b time-constrained, 20 minutes
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=20 equipment=[full gym]
   MONDAY Full body 1: goblet-squat 2x6-10, dumbbell-bench-press 2x6-10, seated-cable-row 2x6-10 | est. 15 min of 20 | model 19 min
-  WEDNESDAY Full body 2: trap-bar-deadlift 2x6-10, dumbbell-shoulder-press 2x6-10, lat-pulldown 2x6-10 | est. 15 min of 20 | model 19 min
+  WEDNESDAY Full body 2: trap-bar-deadlift 2x6-10, lat-pulldown 2x6-10, dumbbell-shoulder-press 2x6-10 | est. 15 min of 20 | model 19 min
   FRIDAY Full body 3: goblet-squat 2x6-10, dumbbell-bench-press 2x6-10, seated-cable-row 2x6-10 | est. 15 min of 20 | model 19 min
   six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=NO
   six-week distinct exercises: 6 (dumbbell-bench-press, dumbbell-shoulder-press, goblet-squat, lat-pulldown, seated-cable-row, trap-bar-deadlift); weekly sessions identical across weeks: true

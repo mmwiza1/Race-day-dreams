@@ -1,0 +1,12 @@
+work	earlier workouts	runs	median ms	95th percentile ms	slowest ms
+Programme created, saved and previewed	10	20	44.9	57.9	57.9
+Saved preview opened	10	20	9.7	23.0	23.0
+Workout edited in the preview	10	20	23.7	42.4	42.4
+Programme screen loaded	10	20	4.2	6.7	6.7
+Later workouts prepared for a change	10	20	39.2	50.7	50.7
+Programme created, saved and previewed	1000	20	33.8	59.5	59.5
+Saved preview opened	1000	20	8.1	11.5	11.5
+Workout edited in the preview	1000	20	22.9	29.8	29.8
+Programme screen loaded	1000	20	3.8	4.6	4.6
+Later workouts prepared for a change	1000	20	37.5	47.1	47.1
+Older block moved, 12 sessions	12 sessions	20	14.9	34.4	34.4

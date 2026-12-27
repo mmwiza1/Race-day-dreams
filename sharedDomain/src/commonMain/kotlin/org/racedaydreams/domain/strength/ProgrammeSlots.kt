@@ -296,12 +296,11 @@ internal object ProgrammeSlots {
                             else lowerMain
                         val lowerFollow =
                             if (shortLower.name == lowerMain.name) lowerSecondary else otherPattern
-                        // After power and leg work, 20 minutes hold one upper-body lift: pull and
-                        // push take turns.
+                        // 20 minutes may hold only one upper-body lift, after power work or when
+                        // the row is done one arm at a time: pull and push take turns.
                         val pullFirst =
-                            powerSlot != null &&
-                                settings.sessionMinutes() <= 20 &&
-                                sessionOrdinal % 2 == 0
+                            settings.sessionMinutes() <= 20 &&
+                                sessionOrdinal % 2 == if (powerSlot != null) 0 else 1
                         listOfNotNull(
                             powerSlot,
                             shortLower,
