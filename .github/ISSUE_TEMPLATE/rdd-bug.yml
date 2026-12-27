@@ -1,0 +1,25 @@
+name: Report a bug
+description: Describe a reproducible problem
+title: "[bug] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use invented examples. Remove personal details, GPS routes and health data. Never attach backups or secrets."
+  - type: textarea
+    id: answer1
+    attributes:
+      label: "What happened and what did you expect?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer2
+    attributes:
+      label: "Steps to reproduce with invented records"
+    validations:
+      required: true
+  - type: textarea
+    id: answer3
+    attributes:
+      label: "Build, device, OS and how often it occurs"
+    validations:
+      required: true

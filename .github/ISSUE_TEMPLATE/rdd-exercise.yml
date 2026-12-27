@@ -1,0 +1,25 @@
+name: Request an exercise
+description: Suggest a movement or equipment option
+title: "[exercise] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use invented examples. Remove personal details, GPS routes and health data. Never attach backups or secrets."
+  - type: textarea
+    id: answer1
+    attributes:
+      label: "Movement name, aliases and closest existing exercise"
+    validations:
+      required: true
+  - type: textarea
+    id: answer2
+    attributes:
+      label: "Equipment, setup, execution and finish"
+    validations:
+      required: true
+  - type: textarea
+    id: answer3
+    attributes:
+      label: "How should reps, load, duration, distance or sides be counted?"
+    validations:
+      required: true

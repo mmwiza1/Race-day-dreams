@@ -1,0 +1,25 @@
+name: Share device results
+description: Report real-device compatibility
+title: "[device] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use invented examples. Remove personal details, GPS routes and health data. Never attach backups or secrets."
+  - type: textarea
+    id: answer1
+    attributes:
+      label: "Model, OS, app build and permissions enabled"
+    validations:
+      required: true
+  - type: textarea
+    id: answer2
+    attributes:
+      label: "What did you test and how?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer3
+    attributes:
+      label: "GPS, battery, sensors, health or widget results and limits"
+    validations:
+      required: true

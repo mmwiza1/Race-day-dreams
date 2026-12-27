@@ -1,0 +1,25 @@
+name: Correct an illustration
+description: Flag a technique or equipment discrepancy
+title: "[art] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use invented examples. Remove personal details, GPS routes and health data. Never attach backups or secrets."
+  - type: textarea
+    id: answer1
+    attributes:
+      label: "Exercise, variant and build"
+    validations:
+      required: true
+  - type: textarea
+    id: answer2
+    attributes:
+      label: "Which frame, limb, grip or piece of equipment is wrong?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer3
+    attributes:
+      label: "What should change and why?"
+    validations:
+      required: true
