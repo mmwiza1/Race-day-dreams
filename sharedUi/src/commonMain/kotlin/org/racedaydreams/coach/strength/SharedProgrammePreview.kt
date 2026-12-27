@@ -24,13 +24,13 @@ fun SharedProgrammePreviewContent(
         WhyDetails(programme.tradeoffs().joinToString("\n"), "Programme trade-offs")
     programme.blocks().forEach { block ->
         SectionLabel(
-            block.name(),
+            block.name().replaceFirstChar { it.uppercase() },
             Glyph.FLAG,
             ChartHue.PLUM,
             caption = "${formatDate(block.start())} – ${formatDate(block.end())}",
         )
         Panel {
-            WhyDetails(block.explanation(), "Block emphasis")
+            WhyDetails(block.explanation(), "What these weeks are for")
             // Concrete dated prescriptions are shown as retained, never reconstructed from the
             // first week.
             var limit by remember(block.id()) { mutableIntStateOf(7) }

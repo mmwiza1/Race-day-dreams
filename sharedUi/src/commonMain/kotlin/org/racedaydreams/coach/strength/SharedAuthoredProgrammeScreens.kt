@@ -46,14 +46,14 @@ fun SharedAuthoredProgrammeOverview(
         programme.blocks().forEach { block ->
             // Block header: the block (phase) name, its dates and length, then its sessions.
             SectionLabel(
-                block.name(),
+                block.name().replaceFirstChar { it.uppercase() },
                 Glyph.FLAG,
                 ChartHue.PLUM,
                 caption =
                     "${formatDate(block.start())} – ${formatDate(block.end())} · ${block.weeks()} weeks",
             )
             Panel(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp)) {
-                WhyDetails(block.explanation(), "Block emphasis")
+                WhyDetails(block.explanation(), "What these weeks are for")
                 var limit by
                     remember(programme.id(), programme.revision(), block.id()) {
                         mutableIntStateOf(7)
