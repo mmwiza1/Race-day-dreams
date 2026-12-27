@@ -173,7 +173,7 @@ stap:Actual distance
 type:5.0
 hide
 a stap:Actual duration
-i tap:Duration
+i stap:Duration
 type:32:00
 hide
 shot:done-treadmill-filled
