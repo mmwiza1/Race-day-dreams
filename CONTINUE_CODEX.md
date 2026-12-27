@@ -30,7 +30,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - The permanent signed-update data must gain a HYROX race and an older programme (`scripts/upgrade-fixture.json`, `UpgradePathTest`).
 - `SessionLength036Test` with `SESSION_OUT_DIR` set writes every maker's minutes at every length; compare with the 0.35.1 table in `data/`.
 - Recorded for later, not to be built now: iPhone history filters (0.38) and an Exercise Wiki (proposed 0.41), in the audit's `ROADMAP.md`.
-- Progress: 22A done.
+- `22B-RESEARCH-AND-POLICY.md` decides session length, set limits, the time model and the pass marks. Do not raise a set limit to reach a length.
+- Progress: 22A and 22B done. Next: 22C.
 
 ## Previous checkpoint — 0.35.1-test1 / 53 published
 
