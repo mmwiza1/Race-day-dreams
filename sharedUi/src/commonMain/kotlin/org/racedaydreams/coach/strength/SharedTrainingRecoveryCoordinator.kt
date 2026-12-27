@@ -200,7 +200,7 @@ class SharedTrainingRecoveryCoordinator(
                         it.copy(
                             busy = false,
                             notice =
-                                "Preview saved. Your active programme has not changed; review and activate separately.",
+                                "Preview saved. Your current programme has not changed. Review this one and start it separately.",
                         )
                     }
                     open(id)

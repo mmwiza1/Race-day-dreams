@@ -465,7 +465,7 @@ fun SharedStrengthProgrammeBuilderScreen(
                     Text("Reload saved draft")
                 }
             } else {
-                Text("Open a saved draft to continue. Nothing has been activated.")
+                Text("Open a saved draft to continue. Nothing has started.")
                 TextButton(onClick = { section = "drafts" }) { Text("View drafts") }
             }
         }

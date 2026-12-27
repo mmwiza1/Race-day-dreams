@@ -428,7 +428,10 @@ class SharedStrengthGenerationCoordinator(
                     emptyList(),
                 )
             repository.save(draft, 0)
-            before.copy(draft = draft, notice = "Preview saved · activation is your choice.")
+            before.copy(
+                draft = draft,
+                notice = "Preview saved. Nothing starts until you choose Start.",
+            )
         }
 
     private fun edit(
@@ -891,7 +894,7 @@ class SharedStrengthGenerationCoordinator(
             before.copy(
                 draft = next,
                 swapReview = null,
-                notice = "Replacement proposal saved. Review and activate when ready.",
+                notice = "Replacement saved. Review it and start it when you are ready.",
             )
         }
 
@@ -1014,8 +1017,7 @@ class SharedStrengthGenerationCoordinator(
             repository.activate(reviewed, decisionId)
             before.copy(
                 draft = null,
-                notice =
-                    "Programme activated. Previous versions and all entered sets remain preserved.",
+                notice = "Programme started. Earlier versions and all your sets are kept.",
             )
         }
 }

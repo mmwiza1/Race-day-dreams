@@ -154,7 +154,7 @@ fun SharedTrainingRecoveryContent(
                             }
                         }
                 QuietNote(
-                    "Saving a preview does not move a session. Review and activate separately; your running plan stays unchanged."
+                    "Saving a preview does not move a session. Review it and start it separately; your running plan stays unchanged."
                 )
             }
         }

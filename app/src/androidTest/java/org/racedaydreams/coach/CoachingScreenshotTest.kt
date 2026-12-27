@@ -1981,6 +1981,8 @@ class CoachingScreenshotTest {
             "hybrid-same-day",
             emptyList(),
         )
+        SqlitePrimaryFocusRepository(context)
+            .save(org.racedaydreams.domain.settings.PrimaryFocus.HYBRID)
         val originalFont = shell("settings get system font_scale").trim()
         val originalNight =
             shell("cmd uimode night").let {
@@ -2709,16 +2711,16 @@ class CoachingScreenshotTest {
                 compose.onNodeWithText("Build my own programme").performScrollTo().performClick()
                 await("Saved drafts")
                 compose.onNodeWithText("Open draft").performScrollTo().performClick()
-                await("Programme builder")
-                compose.onNodeWithText("Programme builder").assertIsDisplayed()
+                await("Programme settings")
+                compose.onNodeWithText("Build my own programme").assertIsDisplayed()
                 capture("strength-programme-builder$suffix")
                 compose.onNodeWithText("Show programme preview").performScrollTo().performClick()
-                await("Review programme")
-                compose.onNodeWithText("Review programme").assertIsDisplayed()
+                await("Programme preview")
+                compose.onNodeWithText("Programme preview").assertIsDisplayed()
                 capture("strength-programme-preview$suffix")
                 if (suffix.isEmpty()) {
                     compose.onNodeWithText("Keep editing draft").performScrollTo().performClick()
-                    await("Programme builder")
+                    await("Programme settings")
                     compose
                         .onNodeWithText("Create custom exercise")
                         .performScrollTo()
@@ -2921,11 +2923,11 @@ class CoachingScreenshotTest {
                 compose.onNodeWithText("Build my own programme").performScrollTo().performClick()
                 await("Saved drafts")
                 compose
-                    .onNodeWithText("Templates & generated programmes")
+                    .onNodeWithText("Let the app plan it, or use a template")
                     .performScrollTo()
                     .performClick()
                 await("Create gym programme")
-                compose.onNodeWithText("Change future workouts").performScrollTo().performClick()
+                openReadyAction("Change future workouts")
                 await("Programme preview")
                 compose.onNodeWithText("Programme preview").assertIsDisplayed()
                 compose.onNodeWithText("Proposed revision 2", substring = true).assertExists()
@@ -2971,6 +2973,19 @@ class CoachingScreenshotTest {
     @Test
     fun capturesPreservedProgrammeHistoryInLightDarkAndLargeText() =
         captureAuthoredReviewScenes("history")
+
+    private fun openReadyAction(label: String) {
+        val action = hasText(label) and hasClickAction()
+        compose.waitUntil(20000) {
+            compose.onAllNodes(action and isEnabled()).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose
+            .onNode(action)
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertIsEnabled()
+            .performClick()
+    }
 
     private fun captureAuthoredReviewScenes(kind: String) {
         EveningReminders(context, FeatureStore(context)).cancelAllScheduled()
@@ -3046,19 +3061,6 @@ class CoachingScreenshotTest {
             shell("cmd uimode night").let {
                 if (it.contains("yes")) "yes" else if (it.contains("auto")) "auto" else "no"
             }
-        fun openReadyAction(label: String) {
-            val action = hasText(label) and hasClickAction()
-            compose.waitUntil(20000) {
-                compose.onAllNodes(action and isEnabled()).fetchSemanticsNodes().isNotEmpty()
-            }
-            compose
-                .onNode(action)
-                .performScrollTo()
-                .assertIsDisplayed()
-                .assertIsEnabled()
-                .performClick()
-        }
-
         var originalFailure: Throwable? = null
         try {
             listOf("", "-dark", "-large-font").forEach { suffix ->
@@ -3080,7 +3082,7 @@ class CoachingScreenshotTest {
                 compose.onNodeWithText("Build my own programme").performScrollTo().performClick()
                 await("Saved drafts")
                 // Both screens can publish labels while their initial database reads are pending.
-                openReadyAction("Templates & generated programmes")
+                openReadyAction("Let the app plan it, or use a template")
                 await("Create gym programme")
                 if (kind == "history") {
                     openReadyAction("Earlier versions")
@@ -3119,6 +3121,8 @@ class CoachingScreenshotTest {
                     await(heading)
                     compose.onNodeWithText(heading).assertIsDisplayed()
                     if (kind == "progression") {
+                        // The set count follows the length asked for (0.36), so read the plan.
+                        val planned = workout.definition().slots().first().target()!!
                         compose.onNodeWithText("Here's what to do").assertIsDisplayed()
                         compose.onNodeWithText("Keep my current target").assertIsDisplayed()
                         // At 200% the entry viewport cannot contain every instruction. Capture
@@ -3134,14 +3138,16 @@ class CoachingScreenshotTest {
                         compose.onNodeWithText("Here's what to do").assertIsDisplayed()
                         compose
                             .onNode(
-                                hasText("Complete 2 sets of 4–6 repetitions.") and
-                                    hasAnyAncestor(hasTestTag("progression-review"))
+                                hasText(
+                                    "Complete ${planned.sets()} sets of ${planned.minimumReps()}–${planned.maximumReps()} repetitions."
+                                ) and hasAnyAncestor(hasTestTag("progression-review"))
                             )
                             .assertIsDisplayed()
                         compose
                             .onNode(
-                                hasText("Rest for 3 minutes between sets.") and
-                                    hasAnyAncestor(hasTestTag("progression-review"))
+                                hasText(
+                                    "Rest for ${planned.restSeconds()!! / 60} minutes between sets."
+                                ) and hasAnyAncestor(hasTestTag("progression-review"))
                             )
                             .assertIsDisplayed()
                         capture("strength-programme-progression-instructions$suffix")
@@ -3289,7 +3295,7 @@ class CoachingScreenshotTest {
                     capture("strength-programme-progression-safeguards$suffix")
                     val activationWarning =
                         compose.onNodeWithText(
-                            "Saving this suggestion won't change your active programme. You can review and activate it separately."
+                            "Saving this suggestion won't change your current programme. You can review it and start it separately."
                         )
                     // The safeguards item is taller at 200% in 0.28, so the footer can sit outside
                     // the composed lazy range. Bring it into composition before aligning.

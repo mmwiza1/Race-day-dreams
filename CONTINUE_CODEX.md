@@ -41,6 +41,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - Assurance: `Assurance036Test` (180 programmes, `ASSURANCE_OUT` writes tables), `Timings036Test`, `AuditSeason035Test` (`AUDIT_GYM_MINUTES`),
   and walk `r36` in `scripts/audit/walks`.
 - `22F-ASSURANCE.md` has the comparison, the weaker results, the season scenario and speed. `EXAMPLE-WORKOUTS.md` is real generator output.
+- `CoachingScreenshotTest` runs only in the full checks, not in the focused Android run. After changing a label or the generator, run its strength
+  tests on an emulator first. Without hardware acceleration three of them time out (0.35.1 does too): preparation, workout builder, future revision.
 - Progress: 22A to 22F done. 22G: full checks on the final commit, merge, publish `0.36.0-test1` / 54, evidence on `main`.
 
 ## Previous checkpoint — 0.35.1-test1 / 53 published

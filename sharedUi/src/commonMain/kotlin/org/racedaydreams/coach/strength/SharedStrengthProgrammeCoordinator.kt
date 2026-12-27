@@ -174,7 +174,7 @@ class SharedStrengthProgrammeCoordinator(
             current.copy(
                 draft = draft,
                 preview = null,
-                notice = "Draft saved locally. Nothing has been activated.",
+                notice = "Draft saved on this phone. Nothing has started.",
             )
         }
 
@@ -405,7 +405,7 @@ class SharedStrengthProgrammeCoordinator(
                 "Choose today or a future start date before activating a new programme."
             }
             require(repository.programme(draft.programmeId(), draft.baseRevision() + 1) == null) {
-                "This draft was already activated. Duplicate it for a new programme; preserved revisions cannot be overwritten."
+                "This draft was already started. Duplicate it for a new programme; preserved revisions cannot be overwritten."
             }
             val custom = repository.customExercises().associateBy { it.exercise().id() }
             val excluded =
@@ -442,14 +442,13 @@ class SharedStrengthProgrammeCoordinator(
             require(
                 draft.revision() == review.draftRevision && repository.draft(draft.id()) == draft
             ) {
-                "The draft changed after review. Reload and preview again; nothing was activated."
+                "The draft changed after review. Reload and preview again; nothing was started."
             }
             repository.activateDraft(review.programme, review.before, review.decisionId, draft)
             current.copy(
                 preview = null,
                 draft = null,
-                notice =
-                    "Programme activated by your choice. Previous versions and actual sets are preserved.",
+                notice = "Programme started. Earlier versions and all your sets are kept.",
             )
         }
 

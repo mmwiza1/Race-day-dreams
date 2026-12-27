@@ -790,11 +790,8 @@ private fun IosHome(
         SharedStartingPath(
             record = { session.services.settings.startingPath("record") { record() } },
             race = { session.services.settings.startingPath("race") { nav.open(IosRoute.Goals) } },
-            strength = {
-                session.services.settings.primaryFocus(PrimaryFocus.STRENGTH) {
-                    nav.open(IosRoute.Gym())
-                }
-            },
+            // Home then offers a gym programme and an unplanned workout, as on Android.
+            strength = { session.services.settings.primaryFocus(PrimaryFocus.STRENGTH) },
             hybrid = {
                 session.services.settings.startingPath("hybrid") { nav.open(IosRoute.Goals) }
             },

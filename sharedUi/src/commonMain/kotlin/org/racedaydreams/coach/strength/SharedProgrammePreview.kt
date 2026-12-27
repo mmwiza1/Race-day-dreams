@@ -19,7 +19,7 @@ fun SharedProgrammePreviewContent(
     Text(
         "${programme.settings().frequency()} sessions/week · ${programme.blocks().sumOf { it.weeks() }} weeks · ${goalLabel(programme.settings().goal().name)}"
     )
-    Text("Not activated. Review targets and trade-offs before choosing to use this programme.")
+    Text("Not started. Review the targets and what it trades off before you choose it.")
     if (programme.tradeoffs().isNotEmpty())
         WhyDetails(programme.tradeoffs().joinToString("\n"), "Programme trade-offs")
     programme.blocks().forEach { block ->
