@@ -27,11 +27,10 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - Work is on `fix/0.35.1-reliability-parity`, one draft PR. What changed and how it was checked: `docs/reliability-parity-0.35.1/REMEDIATION.md`.
 - 21B, 21C and OWNER-SET-01 are implemented and walked on both platforms. The walks found four faults, corrected in `17102fdee`
   (`REMEDIATION.md`, "21D").
-- The run on `17102fdee` failed one Android test of 1,064, only because it ran on a Sunday: it planned a climb for tomorrow and looked in
-  this week. The test is corrected; no app code changed. Its iPhone shared tests never started (no free Mac), so both runs start afresh.
-- Next: that full Android and iPhone run, the `closing` walk (`scripts/audit/walks/closing.txt`) on both platforms, then the findings
-  register, a promotion rehearsal, and 21E (merge, signed upgrade 52 to 53, publish).
-- Do not push a commit without `[skip ci]` while the full run is going: it would start the run again.
+- The full run passed on `684f2404d`: Android `52032044080`, Shared and iOS `52032044087`. Main can promote those files. No app code has
+  changed since. All 26 findings were seen working: `docs/reliability-parity-0.35.1/SCREEN_EVIDENCE.md`; the register is up to date.
+- Next: a promotion rehearsal, then 21E (merge PR #111 with a clean title and body, signed upgrade 52 to 53, publish, verify, report).
+- Change nothing but documents and walk scripts before the merge: anything else makes those passed runs unusable.
 - New permanent rules: "Assurance of screens, routes and data" in AGENTS.md.
 
 ## Earlier checkpoint — 0.35.0-test1 / 52 published

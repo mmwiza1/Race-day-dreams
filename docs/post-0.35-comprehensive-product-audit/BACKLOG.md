@@ -1,5 +1,7 @@
 # Backlog
 
+> Written for 0.35.0. Since then, every finding planned for 0.35.1 is resolved; what became of each is in [FINDINGS.md](FINDINGS.md).
+
 Every finding, most important first: severity, then proposed release, then size. S is small, M medium, L large. Sizes are relative, not dates.
 
 | # | Finding | Kind | Severity | Size | Release | Change |

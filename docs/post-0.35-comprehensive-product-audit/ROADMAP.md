@@ -5,6 +5,8 @@ The phone checks (REL-01, REL-02) can start now, beside any release.
 
 ## 0.35.1 Functional reliability and platform parity
 
+**Done on 27 December 2026: all 26 findings resolved.** What was done and what still limits each: [FINDINGS.md](FINDINGS.md). How each looks now: [screen evidence](../reliability-parity-0.35.1/SCREEN_EVIDENCE.md).
+
 - **Aim:** Every link opens what it names, nothing the app offers is unusable, and iPhone has the daily actions Android has.
 - **Findings (26):** FUNC-04, FUNC-05, UX-08, NAV-01, NAV-05, NAV-04, NAV-06, FUNC-02, FUNC-01, DOC-01, ACC-05, DATA-02, UI-06, UX-01, UX-06, UX-07, FUNC-07, FUNC-06, PRIV-01, PRIV-02, NAV-07, NAV-08, ACC-06, UI-07, UI-09, UI-10
 - **Needs first:** None. **Size:** L. **Risk:** Medium: routes and page frames; erasing data must be complete and must ask first.

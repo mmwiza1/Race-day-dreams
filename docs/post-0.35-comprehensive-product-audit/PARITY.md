@@ -1,5 +1,7 @@
 # Android and iPhone compared (checkpoint 20I)
 
+> Written for 0.35.0. Since then, the comparison after 0.35.1 is in [PARITY.md](../reliability-parity-0.35.1/PARITY.md).
+
 Made by `scripts/audit/parity_20i.py` from the published app on both platforms: an Android 15 emulator and iPhone 17 and iPhone SE simulators. 48 capabilities compared: 18 same, 17 differs, 5 broken on one, 5 missing on iphone, 3 platform's own way.
 
 **In short:** the shared parts match closely: plans, coaching, live workouts, bests and climbing behave the same. The faults sit in the frames each platform builds for itself.
