@@ -1,0 +1,367 @@
+maker	athlete	equipment	level	asked	planned	shortest	longest	preparation	ramp-ups	work	rest	changes	conditioning	optional	cooldown	exercises	sets
+programme	balanced	bodyweight	beginner	20	17.6	12	22	3.0	0.0	7.6	3.0	4.0	0.0	0.0	0.0	4.0	6.3
+Gym Now	balanced	bodyweight	beginner	20	17.0	17	17	3.0	0.0	6.0	4.0	4.0	0.0	0.0	0.0	4.0	8.0
+programme	running first	bodyweight	beginner	20	17.6	12	22	3.0	0.0	7.6	3.0	4.0	0.0	0.0	0.0	4.0	6.3
+Gym Now	running first	bodyweight	beginner	20	17.0	17	17	3.0	0.0	6.0	4.0	4.0	0.0	0.0	0.0	4.0	8.0
+programme	balanced	bodyweight	beginner	30	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	bodyweight	beginner	30	29.3	29	29	5.0	0.0	11.3	8.0	5.0	0.0	0.0	0.0	5.0	13.0
+programme	running first	bodyweight	beginner	30	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	bodyweight	beginner	30	29.3	29	29	5.0	0.0	11.3	8.0	5.0	0.0	0.0	0.0	5.0	13.0
+programme	balanced	bodyweight	beginner	45	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	bodyweight	beginner	45	33.5	34	34	5.0	0.0	13.5	10.0	5.0	0.0	0.0	0.0	5.0	15.0
+programme	running first	bodyweight	beginner	45	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	bodyweight	beginner	45	33.5	34	34	5.0	0.0	13.5	10.0	5.0	0.0	0.0	0.0	5.0	15.0
+programme	balanced	bodyweight	beginner	60	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	bodyweight	beginner	60	35.3	35	35	5.0	0.0	14.3	10.0	6.0	0.0	0.0	0.0	6.0	16.0
+programme	running first	bodyweight	beginner	60	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	bodyweight	beginner	60	35.3	35	35	5.0	0.0	14.3	10.0	6.0	0.0	0.0	0.0	6.0	16.0
+programme	balanced	bodyweight	beginner	75	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	bodyweight	beginner	75	35.3	35	35	5.0	0.0	14.3	10.0	6.0	0.0	0.0	0.0	6.0	16.0
+programme	running first	bodyweight	beginner	75	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	bodyweight	beginner	75	35.3	35	35	5.0	0.0	14.3	10.0	6.0	0.0	0.0	0.0	6.0	16.0
+programme	balanced	bodyweight	beginner	90	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+programme	running first	bodyweight	beginner	90	21.5	14	26	5.0	0.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+programme	balanced	bodyweight	intermediate	20	18.8	18	20	3.0	0.0	7.0	5.7	3.2	0.0	0.0	0.0	3.2	7.0
+Gym Now	balanced	bodyweight	intermediate	20	17.0	17	17	3.0	0.0	6.0	4.0	4.0	0.0	0.0	0.0	4.0	8.0
+programme	running first	bodyweight	intermediate	20	18.7	18	20	3.0	0.0	7.4	5.1	3.2	0.0	0.0	0.0	3.2	7.0
+Gym Now	running first	bodyweight	intermediate	20	17.0	17	17	3.0	0.0	6.0	4.0	4.0	0.0	0.0	0.0	4.0	8.0
+programme	balanced	bodyweight	intermediate	30	31.6	23	35	5.0	0.0	13.5	9.2	4.0	0.0	0.0	0.0	4.0	11.3
+Gym Now	balanced	bodyweight	intermediate	30	26.0	26	26	5.0	0.0	9.0	8.0	4.0	0.0	0.0	0.0	4.0	12.0
+programme	running first	bodyweight	intermediate	30	25.2	23	27	5.0	0.0	10.1	6.1	4.0	0.0	0.0	0.0	4.0	8.8
+Gym Now	running first	bodyweight	intermediate	30	30.0	30	30	5.0	0.0	11.0	8.0	6.0	0.0	0.0	0.0	6.0	13.0
+programme	balanced	bodyweight	intermediate	45	41.3	28	45	5.0	0.0	18.4	12.2	5.7	0.0	0.0	0.0	5.7	16.1
+Gym Now	balanced	bodyweight	intermediate	45	41.6	42	42	5.0	0.0	16.1	14.5	6.0	0.0	0.0	0.0	6.0	19.0
+programme	running first	bodyweight	intermediate	45	32.1	28	33	5.0	0.0	13.6	7.8	5.7	0.0	0.0	0.0	5.7	12.2
+Gym Now	running first	bodyweight	intermediate	45	35.2	35	35	5.0	0.0	13.2	11.0	6.0	0.0	0.0	0.0	6.0	16.0
+programme	balanced	bodyweight	intermediate	60	41.3	28	45	5.0	0.0	18.4	12.2	5.7	0.0	0.0	0.0	5.7	16.1
+Gym Now	balanced	bodyweight	intermediate	60	50.4	50	50	5.0	0.0	19.9	18.5	7.0	0.0	0.0	0.0	7.0	24.0
+programme	running first	bodyweight	intermediate	60	32.1	28	33	5.0	0.0	13.6	7.8	5.7	0.0	0.0	0.0	5.7	12.2
+Gym Now	running first	bodyweight	intermediate	60	35.2	35	35	5.0	0.0	13.2	10.0	7.0	0.0	0.0	0.0	7.0	16.0
+programme	balanced	bodyweight	intermediate	75	41.3	28	45	5.0	0.0	18.4	12.2	5.7	0.0	0.0	0.0	5.7	16.1
+Gym Now	balanced	bodyweight	intermediate	75	50.4	50	50	5.0	0.0	19.9	18.5	7.0	0.0	0.0	0.0	7.0	24.0
+programme	running first	bodyweight	intermediate	75	32.1	28	33	5.0	0.0	13.6	7.8	5.7	0.0	0.0	0.0	5.7	12.2
+Gym Now	running first	bodyweight	intermediate	75	35.2	35	35	5.0	0.0	13.2	10.0	7.0	0.0	0.0	0.0	7.0	16.0
+programme	balanced	bodyweight	intermediate	90	41.3	28	45	5.0	0.0	18.4	12.2	5.7	0.0	0.0	0.0	5.7	16.1
+programme	running first	bodyweight	intermediate	90	32.1	28	33	5.0	0.0	13.6	7.8	5.7	0.0	0.0	0.0	5.7	12.2
+programme	balanced	bodyweight	experienced	20	18.8	18	20	3.0	0.0	6.9	5.8	3.1	0.0	0.0	0.0	3.1	7.0
+Gym Now	balanced	bodyweight	experienced	20	17.0	17	17	3.0	0.0	6.0	4.0	4.0	0.0	0.0	0.0	4.0	8.0
+programme	running first	bodyweight	experienced	20	18.6	18	20	3.0	0.0	7.3	5.2	3.1	0.0	0.0	0.0	3.1	7.0
+Gym Now	running first	bodyweight	experienced	20	17.0	17	17	3.0	0.0	6.0	4.0	4.0	0.0	0.0	0.0	4.0	8.0
+programme	balanced	bodyweight	experienced	30	32.4	23	35	5.0	0.0	13.9	9.6	4.0	0.0	0.0	0.0	4.0	11.7
+Gym Now	balanced	bodyweight	experienced	30	26.0	26	26	5.0	0.0	9.0	8.0	4.0	0.0	0.0	0.0	4.0	12.0
+programme	running first	bodyweight	experienced	30	25.4	23	27	5.0	0.0	10.2	6.2	4.0	0.0	0.0	0.0	4.0	8.9
+Gym Now	running first	bodyweight	experienced	30	30.0	30	30	5.0	0.0	11.0	8.0	6.0	0.0	0.0	0.0	6.0	13.0
+programme	balanced	bodyweight	experienced	45	42.4	28	45	5.0	0.0	19.0	12.8	5.7	0.0	0.0	0.0	5.7	16.5
+Gym Now	balanced	bodyweight	experienced	45	41.6	42	42	5.0	0.0	16.1	14.5	6.0	0.0	0.0	0.0	6.0	19.0
+programme	running first	bodyweight	experienced	45	32.2	28	33	5.0	0.0	13.7	7.9	5.7	0.0	0.0	0.0	5.7	12.3
+Gym Now	running first	bodyweight	experienced	45	35.2	35	35	5.0	0.0	13.2	11.0	6.0	0.0	0.0	0.0	6.0	16.0
+programme	balanced	bodyweight	experienced	60	42.4	28	45	5.0	0.0	19.0	12.8	5.7	0.0	0.0	0.0	5.7	16.5
+Gym Now	balanced	bodyweight	experienced	60	58.1	58	58	5.0	0.0	23.6	22.5	7.0	0.0	0.0	0.0	7.0	28.0
+programme	running first	bodyweight	experienced	60	32.2	28	33	5.0	0.0	13.7	7.9	5.7	0.0	0.0	0.0	5.7	12.3
+Gym Now	running first	bodyweight	experienced	60	35.2	35	35	5.0	0.0	13.2	10.0	7.0	0.0	0.0	0.0	7.0	16.0
+programme	balanced	bodyweight	experienced	75	42.4	28	45	5.0	0.0	19.0	12.8	5.7	0.0	0.0	0.0	5.7	16.5
+Gym Now	balanced	bodyweight	experienced	75	58.1	58	58	5.0	0.0	23.6	22.5	7.0	0.0	0.0	0.0	7.0	28.0
+programme	running first	bodyweight	experienced	75	32.2	28	33	5.0	0.0	13.7	7.9	5.7	0.0	0.0	0.0	5.7	12.3
+Gym Now	running first	bodyweight	experienced	75	35.2	35	35	5.0	0.0	13.2	10.0	7.0	0.0	0.0	0.0	7.0	16.0
+programme	balanced	bodyweight	experienced	90	42.4	28	45	5.0	0.0	19.0	12.8	5.7	0.0	0.0	0.0	5.7	16.5
+programme	running first	bodyweight	experienced	90	32.2	28	33	5.0	0.0	13.7	7.9	5.7	0.0	0.0	0.0	5.7	12.3
+programme	balanced	dumbbells and bench	beginner	20	18.6	13	22	3.0	1.0	7.6	3.0	4.0	0.0	0.0	0.0	4.0	6.3
+Gym Now	balanced	dumbbells and bench	beginner	20	17.1	17	17	3.0	3.0	4.1	4.0	3.0	0.0	0.0	0.0	3.0	6.0
+programme	running first	dumbbells and bench	beginner	20	18.6	13	22	3.0	1.0	7.6	3.0	4.0	0.0	0.0	0.0	4.0	6.3
+Gym Now	running first	dumbbells and bench	beginner	20	17.1	17	17	3.0	3.0	4.1	4.0	3.0	0.0	0.0	0.0	3.0	6.0
+programme	balanced	dumbbells and bench	beginner	30	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	dumbbells and bench	beginner	30	30.0	30	30	5.0	4.5	8.0	8.5	4.0	0.0	0.0	0.0	4.0	10.0
+programme	running first	dumbbells and bench	beginner	30	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	dumbbells and bench	beginner	30	30.0	30	30	5.0	4.5	8.0	8.5	4.0	0.0	0.0	0.0	4.0	10.0
+programme	balanced	dumbbells and bench	beginner	45	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	dumbbells and bench	beginner	45	43.5	43	43	5.0	7.5	13.0	11.0	7.0	0.0	0.0	0.0	7.0	15.0
+programme	running first	dumbbells and bench	beginner	45	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	dumbbells and bench	beginner	45	43.5	43	43	5.0	7.5	13.0	11.0	7.0	0.0	0.0	0.0	7.0	15.0
+programme	balanced	dumbbells and bench	beginner	60	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	dumbbells and bench	beginner	60	44.8	45	45	5.0	7.5	13.8	10.5	8.0	0.0	0.0	0.0	8.0	16.0
+programme	running first	dumbbells and bench	beginner	60	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	dumbbells and bench	beginner	60	44.8	45	45	5.0	7.5	13.8	10.5	8.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	dumbbells and bench	beginner	75	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	dumbbells and bench	beginner	75	44.8	45	45	5.0	7.5	13.8	10.5	8.0	0.0	0.0	0.0	8.0	16.0
+programme	running first	dumbbells and bench	beginner	75	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	dumbbells and bench	beginner	75	44.8	45	45	5.0	7.5	13.8	10.5	8.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	dumbbells and bench	beginner	90	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+programme	running first	dumbbells and bench	beginner	90	22.5	15	26	5.0	1.0	8.8	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+programme	balanced	dumbbells and bench	intermediate	20	20.3	20	22	3.0	1.5	7.0	5.7	3.2	0.0	0.0	0.0	3.2	7.0
+Gym Now	balanced	dumbbells and bench	intermediate	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	running first	dumbbells and bench	intermediate	20	19.9	19	22	3.0	1.5	7.4	4.8	3.2	0.0	0.0	0.0	3.2	7.0
+Gym Now	running first	dumbbells and bench	intermediate	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	balanced	dumbbells and bench	intermediate	30	33.1	25	36	5.0	1.5	13.5	9.2	4.0	0.0	0.0	0.0	4.0	11.3
+Gym Now	balanced	dumbbells and bench	intermediate	30	29.3	29	29	5.0	4.5	7.8	9.0	3.0	0.0	0.0	0.0	3.0	9.0
+programme	running first	dumbbells and bench	intermediate	30	27.8	25	29	5.0	1.5	11.0	6.4	4.0	0.0	0.0	0.0	4.0	9.4
+Gym Now	running first	dumbbells and bench	intermediate	30	30.0	30	30	5.0	4.5	8.0	8.5	4.0	0.0	0.0	0.0	4.0	10.0
+programme	balanced	dumbbells and bench	intermediate	45	47.3	35	51	5.0	1.5	22.0	12.8	6.0	0.0	0.0	0.0	6.0	17.0
+Gym Now	balanced	dumbbells and bench	intermediate	45	44.2	44	44	5.0	6.0	12.7	15.5	5.0	0.0	0.0	0.0	5.0	16.0
+programme	running first	dumbbells and bench	intermediate	45	38.5	35	40	5.0	1.5	17.4	8.7	6.0	0.0	0.0	0.0	6.0	13.7
+Gym Now	running first	dumbbells and bench	intermediate	45	44.7	45	45	5.0	9.0	12.7	11.0	7.0	0.0	0.0	0.0	7.0	15.0
+programme	balanced	dumbbells and bench	intermediate	60	47.3	35	51	5.0	1.5	22.0	12.8	6.0	0.0	0.0	0.0	6.0	17.0
+Gym Now	balanced	dumbbells and bench	intermediate	60	58.9	59	59	5.0	9.0	17.9	20.0	7.0	0.0	0.0	0.0	7.0	21.0
+programme	running first	dumbbells and bench	intermediate	60	38.5	35	40	5.0	1.5	17.4	8.7	6.0	0.0	0.0	0.0	6.0	13.7
+Gym Now	running first	dumbbells and bench	intermediate	60	46.4	46	46	5.0	9.0	13.4	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	dumbbells and bench	intermediate	75	47.3	35	51	5.0	1.5	22.0	12.8	6.0	0.0	0.0	0.0	6.0	17.0
+Gym Now	balanced	dumbbells and bench	intermediate	75	64.1	64	64	5.0	9.0	20.1	22.0	8.0	0.0	0.0	0.0	8.0	24.0
+programme	running first	dumbbells and bench	intermediate	75	38.5	35	40	5.0	1.5	17.4	8.7	6.0	0.0	0.0	0.0	6.0	13.7
+Gym Now	running first	dumbbells and bench	intermediate	75	46.4	46	46	5.0	9.0	13.4	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	dumbbells and bench	intermediate	90	47.3	35	51	5.0	1.5	22.0	12.8	6.0	0.0	0.0	0.0	6.0	17.0
+programme	running first	dumbbells and bench	intermediate	90	38.5	35	40	5.0	1.5	17.4	8.7	6.0	0.0	0.0	0.0	6.0	13.7
+programme	balanced	dumbbells and bench	experienced	20	20.3	20	22	3.0	1.5	6.9	5.8	3.1	0.0	0.0	0.0	3.1	7.0
+Gym Now	balanced	dumbbells and bench	experienced	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	running first	dumbbells and bench	experienced	20	19.8	19	22	3.0	1.5	7.3	4.9	3.1	0.0	0.0	0.0	3.1	7.0
+Gym Now	running first	dumbbells and bench	experienced	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	balanced	dumbbells and bench	experienced	30	33.9	25	36	5.0	1.5	13.9	9.6	4.0	0.0	0.0	0.0	4.0	11.7
+Gym Now	balanced	dumbbells and bench	experienced	30	29.3	29	29	5.0	4.5	7.8	9.0	3.0	0.0	0.0	0.0	3.0	9.0
+programme	running first	dumbbells and bench	experienced	30	28.1	25	29	5.0	1.5	11.1	6.5	4.0	0.0	0.0	0.0	4.0	9.5
+Gym Now	running first	dumbbells and bench	experienced	30	30.0	30	30	5.0	4.5	8.0	8.5	4.0	0.0	0.0	0.0	4.0	10.0
+programme	balanced	dumbbells and bench	experienced	45	50.3	36	52	5.0	1.5	23.7	13.5	6.7	0.0	0.0	0.0	6.7	18.2
+Gym Now	balanced	dumbbells and bench	experienced	45	44.2	44	44	5.0	6.0	12.7	15.5	5.0	0.0	0.0	0.0	5.0	16.0
+programme	running first	dumbbells and bench	experienced	45	43.8	36	46	5.0	1.5	20.5	10.1	6.7	0.0	0.0	0.0	6.7	15.8
+Gym Now	running first	dumbbells and bench	experienced	45	44.7	45	45	5.0	9.0	12.7	11.0	7.0	0.0	0.0	0.0	7.0	15.0
+programme	balanced	dumbbells and bench	experienced	60	53.4	36	57	5.0	1.5	25.5	14.7	6.7	0.0	0.0	0.0	6.7	19.4
+Gym Now	balanced	dumbbells and bench	experienced	60	58.9	59	59	5.0	9.0	17.9	20.0	7.0	0.0	0.0	0.0	7.0	21.0
+programme	running first	dumbbells and bench	experienced	60	43.8	36	46	5.0	1.5	20.5	10.1	6.7	0.0	0.0	0.0	6.7	15.8
+Gym Now	running first	dumbbells and bench	experienced	60	46.4	46	46	5.0	9.0	13.4	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	dumbbells and bench	experienced	75	53.4	36	57	5.0	1.5	25.5	14.7	6.7	0.0	0.0	0.0	6.7	19.4
+Gym Now	balanced	dumbbells and bench	experienced	75	71.5	72	72	5.0	9.0	23.0	25.5	9.0	0.0	0.0	0.0	9.0	28.0
+programme	running first	dumbbells and bench	experienced	75	43.8	36	46	5.0	1.5	20.5	10.1	6.7	0.0	0.0	0.0	6.7	15.8
+Gym Now	running first	dumbbells and bench	experienced	75	46.4	46	46	5.0	9.0	13.4	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	dumbbells and bench	experienced	90	53.4	36	57	5.0	1.5	25.5	14.7	6.7	0.0	0.0	0.0	6.7	19.4
+programme	running first	dumbbells and bench	experienced	90	43.8	36	46	5.0	1.5	20.5	10.1	6.7	0.0	0.0	0.0	6.7	15.8
+programme	balanced	full gym	beginner	20	16.4	11	20	3.0	1.0	5.4	3.0	4.0	0.0	0.0	0.0	4.0	6.3
+Gym Now	balanced	full gym	beginner	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	running first	full gym	beginner	20	16.4	11	20	3.0	1.0	5.4	3.0	4.0	0.0	0.0	0.0	4.0	6.3
+Gym Now	running first	full gym	beginner	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	balanced	full gym	beginner	30	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	full gym	beginner	30	29.7	30	30	5.0	6.0	6.7	7.0	5.0	0.0	0.0	0.0	5.0	10.0
+programme	running first	full gym	beginner	30	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	full gym	beginner	30	29.7	30	30	5.0	6.0	6.7	7.0	5.0	0.0	0.0	0.0	5.0	10.0
+programme	balanced	full gym	beginner	45	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	full gym	beginner	45	43.8	44	44	5.0	9.0	10.8	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	running first	full gym	beginner	45	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	full gym	beginner	45	43.8	44	44	5.0	9.0	10.8	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	full gym	beginner	60	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	full gym	beginner	60	43.8	44	44	5.0	9.0	10.8	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	running first	full gym	beginner	60	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	full gym	beginner	60	43.8	44	44	5.0	9.0	10.8	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	full gym	beginner	75	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	balanced	full gym	beginner	75	43.8	44	44	5.0	9.0	10.8	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	running first	full gym	beginner	75	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+Gym Now	running first	full gym	beginner	75	43.8	44	44	5.0	9.0	10.8	11.0	8.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	full gym	beginner	90	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+programme	running first	full gym	beginner	90	20.3	13	25	5.0	1.0	6.6	3.8	4.0	0.0	0.0	0.0	4.0	7.0
+programme	balanced	full gym	intermediate	20	24.2	23	25	3.0	4.5	5.8	5.7	5.2	0.0	0.0	0.0	3.2	7.0
+Gym Now	balanced	full gym	intermediate	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	running first	full gym	intermediate	20	23.8	23	24	3.0	4.5	6.3	4.8	5.2	0.0	0.0	0.0	3.2	7.0
+Gym Now	running first	full gym	intermediate	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	balanced	full gym	intermediate	30	34.6	27	37	5.0	4.5	9.9	9.2	6.0	0.0	0.0	0.0	4.0	11.3
+Gym Now	balanced	full gym	intermediate	30	29.4	29	29	5.0	4.5	5.9	9.0	5.0	0.0	0.0	0.0	3.0	9.0
+programme	running first	full gym	intermediate	30	30.8	27	32	5.0	4.5	8.7	6.7	6.0	0.0	0.0	0.0	4.0	9.7
+Gym Now	running first	full gym	intermediate	30	28.6	29	29	5.0	4.5	6.1	7.0	6.0	0.0	0.0	0.0	4.0	9.0
+programme	balanced	full gym	intermediate	45	49.1	38	52	5.0	6.0	16.3	12.8	9.0	0.0	0.0	0.0	6.0	17.0
+Gym Now	balanced	full gym	intermediate	45	44.3	44	44	5.0	7.5	9.8	15.0	7.0	0.0	0.0	0.0	5.0	15.0
+programme	running first	full gym	intermediate	45	41.8	38	43	5.0	6.0	13.2	8.7	9.0	0.0	0.0	0.0	6.0	13.7
+Gym Now	running first	full gym	intermediate	45	43.3	43	43	5.0	9.0	9.3	10.0	10.0	0.0	0.0	0.0	7.0	14.0
+programme	balanced	full gym	intermediate	60	49.1	38	52	5.0	6.0	16.3	12.8	9.0	0.0	0.0	0.0	6.0	17.0
+Gym Now	balanced	full gym	intermediate	60	59.7	60	60	5.0	9.0	14.7	21.0	10.0	0.0	0.0	0.0	7.0	22.0
+programme	running first	full gym	intermediate	60	41.8	38	43	5.0	6.0	13.2	8.7	9.0	0.0	0.0	0.0	6.0	13.7
+Gym Now	running first	full gym	intermediate	60	49.9	50	50	5.0	10.5	11.9	11.5	11.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	full gym	intermediate	75	49.1	38	52	5.0	6.0	16.3	12.8	9.0	0.0	0.0	0.0	6.0	17.0
+Gym Now	balanced	full gym	intermediate	75	67.4	67	67	5.0	10.5	17.9	23.0	11.0	0.0	0.0	0.0	8.0	24.0
+programme	running first	full gym	intermediate	75	41.8	38	43	5.0	6.0	13.2	8.7	9.0	0.0	0.0	0.0	6.0	13.7
+Gym Now	running first	full gym	intermediate	75	49.9	50	50	5.0	10.5	11.9	11.5	11.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	full gym	intermediate	90	49.1	38	52	5.0	6.0	16.3	12.8	9.0	0.0	0.0	0.0	6.0	17.0
+programme	running first	full gym	intermediate	90	41.8	38	43	5.0	6.0	13.2	8.7	9.0	0.0	0.0	0.0	6.0	13.7
+programme	balanced	full gym	experienced	20	24.2	23	25	3.0	4.5	5.8	5.8	5.1	0.0	0.0	0.0	3.1	7.0
+Gym Now	balanced	full gym	experienced	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	running first	full gym	experienced	20	23.8	23	24	3.0	4.5	6.3	4.9	5.1	0.0	0.0	0.0	3.1	7.0
+Gym Now	running first	full gym	experienced	20	18.9	19	19	3.0	4.5	3.9	4.5	3.0	0.0	0.0	0.0	3.0	6.0
+programme	balanced	full gym	experienced	30	35.3	27	37	5.0	4.5	10.2	9.6	6.0	0.0	0.0	0.0	4.0	11.7
+Gym Now	balanced	full gym	experienced	30	29.4	29	29	5.0	4.5	5.9	9.0	5.0	0.0	0.0	0.0	3.0	9.0
+programme	running first	full gym	experienced	30	31.2	27	32	5.0	4.5	8.8	6.8	6.0	0.0	0.0	0.0	4.0	9.8
+Gym Now	running first	full gym	experienced	30	28.6	29	29	5.0	4.5	6.1	7.0	6.0	0.0	0.0	0.0	4.0	9.0
+programme	balanced	full gym	experienced	45	52.1	41	54	5.0	6.0	17.6	13.5	10.0	0.0	0.0	0.0	7.0	18.6
+Gym Now	balanced	full gym	experienced	45	44.3	44	44	5.0	7.5	9.8	15.0	7.0	0.0	0.0	0.0	5.0	15.0
+programme	running first	full gym	experienced	45	47.3	41	49	5.0	6.0	15.5	10.8	10.0	0.0	0.0	0.0	7.0	16.8
+Gym Now	running first	full gym	experienced	45	43.3	43	43	5.0	9.0	9.3	10.0	10.0	0.0	0.0	0.0	7.0	14.0
+programme	balanced	full gym	experienced	60	55.3	41	57	5.0	6.0	19.0	15.3	10.0	0.0	0.0	0.0	7.0	20.4
+Gym Now	balanced	full gym	experienced	60	59.7	60	60	5.0	9.0	14.7	21.0	10.0	0.0	0.0	0.0	7.0	22.0
+programme	running first	full gym	experienced	60	47.3	41	49	5.0	6.0	15.5	10.8	10.0	0.0	0.0	0.0	7.0	16.8
+Gym Now	running first	full gym	experienced	60	49.9	50	50	5.0	10.5	11.9	11.5	11.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	full gym	experienced	75	55.3	41	57	5.0	6.0	19.0	15.3	10.0	0.0	0.0	0.0	7.0	20.4
+Gym Now	balanced	full gym	experienced	75	74.8	75	75	5.0	10.5	20.8	26.5	12.0	0.0	0.0	0.0	9.0	28.0
+programme	running first	full gym	experienced	75	47.3	41	49	5.0	6.0	15.5	10.8	10.0	0.0	0.0	0.0	7.0	16.8
+Gym Now	running first	full gym	experienced	75	49.9	50	50	5.0	10.5	11.9	11.5	11.0	0.0	0.0	0.0	8.0	16.0
+programme	balanced	full gym	experienced	90	55.3	41	57	5.0	6.0	19.0	15.3	10.0	0.0	0.0	0.0	7.0	20.4
+programme	running first	full gym	experienced	90	47.3	41	49	5.0	6.0	15.5	10.8	10.0	0.0	0.0	0.0	7.0	16.8
+conditioning	general	bodyweight	beginner	20	15.5	16	16	3.0	0.0	0.0	0.0	0.0	10.5	0.0	2.0	5.0	10.0
+conditioning	strength and fitness	bodyweight	beginner	20	15.5	16	16	3.0	0.0	0.0	0.0	0.0	10.5	0.0	2.0	5.0	10.0
+conditioning	general	bodyweight	beginner	30	25.9	26	26	5.0	0.0	0.0	0.0	1.0	16.9	0.0	3.0	6.0	15.0
+conditioning	strength and fitness	bodyweight	beginner	30	25.8	26	26	5.0	0.0	0.0	0.0	1.0	16.8	0.0	3.0	5.0	14.0
+conditioning	general	bodyweight	beginner	45	40.0	40	40	6.0	0.0	0.0	0.0	1.0	29.0	0.0	4.0	6.0	24.0
+conditioning	strength and fitness	bodyweight	beginner	45	36.0	36	36	6.0	0.0	0.0	0.0	1.0	25.0	0.0	4.0	5.0	20.0
+conditioning	general	bodyweight	beginner	60	58.4	58	58	8.0	0.0	0.0	0.0	2.0	43.4	0.0	5.0	9.0	36.0
+conditioning	strength and fitness	bodyweight	beginner	60	51.1	51	51	8.0	0.0	0.0	0.0	2.0	36.1	0.0	5.0	7.0	28.0
+conditioning	general	bodyweight	beginner	75	71.3	71	71	10.0	0.0	11.3	8.0	7.0	30.0	0.0	5.0	11.0	37.0
+conditioning	strength and fitness	bodyweight	beginner	75	66.8	67	67	10.0	0.0	9.8	9.0	7.0	26.0	0.0	5.0	10.0	31.0
+conditioning	general	bodyweight	beginner	90	80.0	80	80	10.0	0.0	11.3	8.0	8.0	37.8	0.0	5.0	13.0	42.0
+conditioning	strength and fitness	bodyweight	beginner	90	66.8	67	67	10.0	0.0	9.8	9.0	7.0	26.0	0.0	5.0	10.0	31.0
+conditioning	general	bodyweight	intermediate	20	19.0	19	19	3.0	0.0	0.0	0.0	0.0	14.0	0.0	2.0	5.0	15.0
+conditioning	strength and fitness	bodyweight	intermediate	20	19.0	19	19	3.0	0.0	0.0	0.0	0.0	14.0	0.0	2.0	5.0	15.0
+conditioning	general	bodyweight	intermediate	30	27.0	27	27	5.0	0.0	0.0	0.0	1.0	18.0	0.0	3.0	6.0	18.0
+conditioning	strength and fitness	bodyweight	intermediate	30	27.0	27	27	5.0	0.0	0.0	0.0	1.0	18.0	0.0	3.0	5.0	17.0
+conditioning	general	bodyweight	intermediate	45	42.7	43	43	6.0	0.0	0.0	0.0	1.0	31.7	0.0	4.0	6.0	30.0
+conditioning	strength and fitness	bodyweight	intermediate	45	39.0	39	39	6.0	0.0	9.0	12.0	5.0	0.0	3.0	4.0	6.0	14.0
+conditioning	general	bodyweight	intermediate	60	52.9	53	53	8.0	0.0	0.0	0.0	2.0	37.9	0.0	5.0	9.0	36.0
+conditioning	strength and fitness	bodyweight	intermediate	60	44.0	44	44	8.0	0.0	9.0	12.0	5.0	0.0	5.0	5.0	6.0	14.0
+conditioning	general	bodyweight	intermediate	75	70.9	71	71	10.0	0.0	9.0	8.0	6.0	32.9	0.0	5.0	10.0	42.0
+conditioning	strength and fitness	bodyweight	intermediate	75	54.5	55	55	10.0	0.0	13.5	15.0	6.0	0.0	5.0	5.0	7.0	17.0
+conditioning	general	bodyweight	intermediate	90	81.8	82	82	10.0	0.0	9.0	8.0	7.0	42.8	0.0	5.0	12.0	49.0
+conditioning	strength and fitness	bodyweight	intermediate	90	75.8	76	76	10.0	0.0	19.3	28.5	8.0	0.0	5.0	5.0	9.0	26.0
+conditioning	general	bodyweight	experienced	20	19.0	19	19	3.0	0.0	0.0	0.0	0.0	14.0	0.0	2.0	5.0	5.0
+conditioning	strength and fitness	bodyweight	experienced	20	19.0	19	19	3.0	0.0	0.0	0.0	0.0	14.0	0.0	2.0	5.0	15.0
+conditioning	general	bodyweight	experienced	30	30.0	30	30	5.0	0.0	0.0	0.0	1.0	21.0	0.0	3.0	6.0	6.0
+conditioning	strength and fitness	bodyweight	experienced	30	27.0	27	27	5.0	0.0	0.0	0.0	1.0	18.0	0.0	3.0	5.0	17.0
+conditioning	general	bodyweight	experienced	45	39.0	39	39	6.0	0.0	0.0	0.0	1.0	28.0	0.0	4.0	6.0	6.0
+conditioning	strength and fitness	bodyweight	experienced	45	39.0	39	39	6.0	0.0	9.0	12.0	5.0	0.0	3.0	4.0	6.0	14.0
+conditioning	general	bodyweight	experienced	60	55.0	55	55	8.0	0.0	0.0	0.0	2.0	40.0	0.0	5.0	9.0	9.0
+conditioning	strength and fitness	bodyweight	experienced	60	44.0	44	44	8.0	0.0	9.0	12.0	5.0	0.0	5.0	5.0	6.0	14.0
+conditioning	general	bodyweight	experienced	75	66.0	66	66	10.0	0.0	9.0	8.0	6.0	28.0	0.0	5.0	10.0	18.0
+conditioning	strength and fitness	bodyweight	experienced	75	54.5	55	55	10.0	0.0	13.5	15.0	6.0	0.0	5.0	5.0	7.0	17.0
+conditioning	general	bodyweight	experienced	90	79.0	79	79	10.0	0.0	9.0	8.0	7.0	40.0	0.0	5.0	12.0	20.0
+conditioning	strength and fitness	bodyweight	experienced	90	75.8	76	76	10.0	0.0	19.3	28.5	8.0	0.0	5.0	5.0	9.0	26.0
+conditioning	general	dumbbells and bench	beginner	20	16.0	16	16	3.0	0.0	0.0	0.0	0.0	11.0	0.0	2.0	5.0	10.0
+conditioning	strength and fitness	dumbbells and bench	beginner	20	16.0	16	16	3.0	0.0	0.0	0.0	0.0	11.0	0.0	2.0	5.0	10.0
+conditioning	general	dumbbells and bench	beginner	30	23.5	24	24	5.0	0.0	0.0	0.0	2.0	13.5	0.0	3.0	6.0	12.0
+conditioning	strength and fitness	dumbbells and bench	beginner	30	24.7	25	25	5.0	0.0	0.0	0.0	2.0	14.7	0.0	3.0	5.0	12.0
+conditioning	general	dumbbells and bench	beginner	45	42.0	42	42	6.0	0.0	0.0	0.0	2.0	30.0	0.0	4.0	6.0	24.0
+conditioning	strength and fitness	dumbbells and bench	beginner	45	38.0	38	38	6.0	0.0	0.0	0.0	2.0	26.0	0.0	4.0	5.0	20.0
+conditioning	general	dumbbells and bench	beginner	60	53.1	53	53	8.0	0.0	0.0	0.0	4.0	36.1	0.0	5.0	9.0	30.0
+conditioning	strength and fitness	dumbbells and bench	beginner	60	50.0	50	50	8.0	0.0	0.0	0.0	4.0	33.0	0.0	5.0	7.0	25.0
+conditioning	general	dumbbells and bench	beginner	75	73.0	73	73	10.0	4.5	8.0	8.5	8.0	29.0	0.0	5.0	10.0	34.0
+conditioning	strength and fitness	dumbbells and bench	beginner	75	67.0	67	67	10.0	4.5	5.5	9.0	8.0	25.0	0.0	5.0	9.0	28.0
+conditioning	general	dumbbells and bench	beginner	90	82.5	82	82	10.0	4.5	8.0	8.5	10.0	36.5	0.0	5.0	13.0	40.0
+conditioning	strength and fitness	dumbbells and bench	beginner	90	80.1	80	80	10.0	4.5	5.5	9.0	10.0	36.1	0.0	5.0	11.0	36.0
+conditioning	general	dumbbells and bench	intermediate	20	19.8	20	20	3.0	0.0	0.0	0.0	0.0	14.8	0.0	2.0	5.0	15.0
+conditioning	strength and fitness	dumbbells and bench	intermediate	20	19.8	20	20	3.0	0.0	0.0	0.0	0.0	14.8	0.0	2.0	5.0	15.0
+conditioning	general	dumbbells and bench	intermediate	30	25.0	25	25	5.0	0.0	0.0	0.0	2.0	15.0	0.0	3.0	6.0	15.0
+conditioning	strength and fitness	dumbbells and bench	intermediate	30	29.0	29	29	5.0	0.0	0.0	0.0	2.0	19.0	0.0	3.0	5.0	17.0
+conditioning	general	dumbbells and bench	intermediate	45	41.2	41	41	6.0	0.0	0.0	0.0	2.0	29.2	0.0	4.0	6.0	27.0
+conditioning	strength and fitness	dumbbells and bench	intermediate	45	41.2	41	41	6.0	3.0	3.5	6.5	6.0	12.2	0.0	4.0	9.0	18.0
+conditioning	general	dumbbells and bench	intermediate	60	54.9	55	55	8.0	0.0	0.0	0.0	3.0	38.9	0.0	5.0	9.0	36.0
+conditioning	strength and fitness	dumbbells and bench	intermediate	60	52.5	52	52	8.0	3.0	5.3	13.0	6.0	12.2	0.0	5.0	9.0	21.0
+conditioning	general	dumbbells and bench	intermediate	75	70.5	70	70	10.0	4.5	7.8	9.0	6.0	28.2	0.0	5.0	9.0	36.0
+conditioning	strength and fitness	dumbbells and bench	intermediate	75	69.2	69	69	10.0	3.0	5.3	13.0	6.0	26.9	0.0	5.0	9.0	33.0
+conditioning	general	dumbbells and bench	intermediate	90	81.2	81	81	10.0	4.5	7.8	9.0	7.0	37.9	0.0	5.0	12.0	45.0
+conditioning	strength and fitness	dumbbells and bench	intermediate	90	76.5	77	77	10.0	3.0	5.3	13.0	6.0	34.3	0.0	5.0	9.0	39.0
+conditioning	general	dumbbells and bench	experienced	20	19.0	19	19	3.0	0.0	0.0	0.0	0.0	14.0	0.0	2.0	5.0	5.0
+conditioning	strength and fitness	dumbbells and bench	experienced	20	19.8	20	20	3.0	0.0	0.0	0.0	0.0	14.8	0.0	2.0	5.0	15.0
+conditioning	general	dumbbells and bench	experienced	30	30.0	30	30	5.0	0.0	0.0	0.0	2.0	20.0	0.0	3.0	6.0	6.0
+conditioning	strength and fitness	dumbbells and bench	experienced	30	29.0	29	29	5.0	0.0	0.0	0.0	2.0	19.0	0.0	3.0	5.0	17.0
+conditioning	general	dumbbells and bench	experienced	45	40.0	40	40	6.0	0.0	0.0	0.0	2.0	28.0	0.0	4.0	6.0	6.0
+conditioning	strength and fitness	dumbbells and bench	experienced	45	41.2	41	41	6.0	3.0	3.5	6.5	6.0	12.2	0.0	4.0	9.0	18.0
+conditioning	general	dumbbells and bench	experienced	60	56.0	56	56	8.0	0.0	0.0	0.0	3.0	40.0	0.0	5.0	9.0	9.0
+conditioning	strength and fitness	dumbbells and bench	experienced	60	52.5	52	52	8.0	3.0	5.3	13.0	6.0	12.2	0.0	5.0	9.0	21.0
+conditioning	general	dumbbells and bench	experienced	75	70.3	70	70	10.0	4.5	7.8	9.0	6.0	28.0	0.0	5.0	9.0	15.0
+conditioning	strength and fitness	dumbbells and bench	experienced	75	69.2	69	69	10.0	3.0	5.3	13.0	6.0	26.9	0.0	5.0	9.0	33.0
+conditioning	general	dumbbells and bench	experienced	90	83.3	83	83	10.0	4.5	7.8	9.0	7.0	40.0	0.0	5.0	12.0	18.0
+conditioning	strength and fitness	dumbbells and bench	experienced	90	76.5	77	77	10.0	3.0	5.3	13.0	6.0	34.3	0.0	5.0	9.0	39.0
+conditioning	general	full gym	beginner	20	16.0	16	16	3.0	0.0	0.0	0.0	0.0	11.0	0.0	2.0	5.0	10.0
+conditioning	strength and fitness	full gym	beginner	20	16.0	16	16	3.0	0.0	0.0	0.0	0.0	11.0	0.0	2.0	5.0	10.0
+conditioning	general	full gym	beginner	30	24.0	24	24	5.0	0.0	0.0	0.0	2.0	14.0	0.0	3.0	6.0	12.0
+conditioning	strength and fitness	full gym	beginner	30	24.7	25	25	5.0	0.0	0.0	0.0	2.0	14.7	0.0	3.0	5.0	12.0
+conditioning	general	full gym	beginner	45	43.0	43	43	6.0	0.0	0.0	0.0	2.0	31.0	0.0	4.0	6.0	24.0
+conditioning	strength and fitness	full gym	beginner	45	38.0	38	38	6.0	0.0	0.0	0.0	2.0	26.0	0.0	4.0	5.0	20.0
+conditioning	general	full gym	beginner	60	50.0	50	50	8.0	0.0	0.0	0.0	4.0	33.0	0.0	5.0	9.0	27.0
+conditioning	strength and fitness	full gym	beginner	60	50.0	50	50	8.0	0.0	0.0	0.0	4.0	33.0	0.0	5.0	7.0	25.0
+conditioning	general	full gym	beginner	75	70.4	70	70	10.0	6.0	6.7	7.0	9.0	26.7	0.0	5.0	11.0	31.0
+conditioning	strength and fitness	full gym	beginner	75	70.0	70	70	10.0	4.5	5.0	11.5	8.0	26.0	0.0	5.0	9.0	29.0
+conditioning	general	full gym	beginner	90	79.8	80	80	10.0	6.0	6.7	7.0	11.0	34.1	0.0	5.0	14.0	37.0
+conditioning	strength and fitness	full gym	beginner	90	79.0	79	79	10.0	4.5	5.0	11.5	10.0	33.0	0.0	5.0	11.0	34.0
+conditioning	general	full gym	intermediate	20	19.8	20	20	3.0	0.0	0.0	0.0	0.0	14.8	0.0	2.0	5.0	15.0
+conditioning	strength and fitness	full gym	intermediate	20	19.8	20	20	3.0	0.0	0.0	0.0	0.0	14.8	0.0	2.0	5.0	15.0
+conditioning	general	full gym	intermediate	30	22.7	23	23	5.0	0.0	0.0	0.0	2.0	12.7	0.0	3.0	6.0	12.0
+conditioning	strength and fitness	full gym	intermediate	30	29.0	29	29	5.0	0.0	0.0	0.0	2.0	19.0	0.0	3.0	5.0	17.0
+conditioning	general	full gym	intermediate	45	39.8	40	40	6.0	0.0	0.0	0.0	2.0	27.8	0.0	4.0	6.0	24.0
+conditioning	strength and fitness	full gym	intermediate	45	42.1	42	42	6.0	3.0	3.5	6.5	7.0	12.1	0.0	4.0	7.0	14.0
+conditioning	general	full gym	intermediate	60	57.9	58	58	8.0	0.0	0.0	0.0	4.0	40.9	0.0	5.0	9.0	36.0
+conditioning	strength and fitness	full gym	intermediate	60	53.8	54	54	8.0	3.0	3.5	12.5	8.0	13.8	0.0	5.0	7.0	17.0
+conditioning	general	full gym	intermediate	75	71.2	71	71	10.0	4.5	5.9	9.0	9.0	27.8	0.0	5.0	9.0	33.0
+conditioning	strength and fitness	full gym	intermediate	75	72.1	72	72	10.0	3.0	3.5	12.5	8.0	30.1	0.0	5.0	7.0	27.0
+conditioning	general	full gym	intermediate	90	86.2	86	86	10.0	4.5	5.9	9.0	11.0	40.9	0.0	5.0	12.0	45.0
+conditioning	strength and fitness	full gym	intermediate	90	80.3	80	80	10.0	3.0	3.5	12.5	8.0	38.3	0.0	5.0	7.0	32.0
+conditioning	general	full gym	experienced	20	19.0	19	19	3.0	0.0	0.0	0.0	0.0	14.0	0.0	2.0	5.0	5.0
+conditioning	strength and fitness	full gym	experienced	20	19.8	20	20	3.0	0.0	0.0	0.0	0.0	14.8	0.0	2.0	5.0	15.0
+conditioning	general	full gym	experienced	30	30.0	30	30	5.0	0.0	0.0	0.0	2.0	20.0	0.0	3.0	6.0	6.0
+conditioning	strength and fitness	full gym	experienced	30	29.0	29	29	5.0	0.0	0.0	0.0	2.0	19.0	0.0	3.0	5.0	17.0
+conditioning	general	full gym	experienced	45	40.0	40	40	6.0	0.0	0.0	0.0	2.0	28.0	0.0	4.0	6.0	6.0
+conditioning	strength and fitness	full gym	experienced	45	42.1	42	42	6.0	3.0	3.5	6.5	7.0	12.1	0.0	4.0	7.0	14.0
+conditioning	general	full gym	experienced	60	57.0	57	57	8.0	0.0	0.0	0.0	4.0	40.0	0.0	5.0	9.0	9.0
+conditioning	strength and fitness	full gym	experienced	60	53.8	54	54	8.0	3.0	3.5	12.5	8.0	13.8	0.0	5.0	7.0	17.0
+conditioning	general	full gym	experienced	75	71.4	71	71	10.0	4.5	5.9	9.0	9.0	28.0	0.0	5.0	9.0	15.0
+conditioning	strength and fitness	full gym	experienced	75	72.1	72	72	10.0	3.0	3.5	12.5	8.0	30.1	0.0	5.0	7.0	27.0
+conditioning	general	full gym	experienced	90	85.4	85	85	10.0	4.5	5.9	9.0	11.0	40.0	0.0	5.0	12.0	18.0
+conditioning	strength and fitness	full gym	experienced	90	80.3	80	80	10.0	3.0	3.5	12.5	8.0	38.3	0.0	5.0	7.0	32.0
+HYROX	stations	full gym	beginner	20	14.3	14	14	3.0	0.0	0.0	0.0	0.0	10.3	0.0	1.0	2.0	6.0
+HYROX	mixed	full gym	beginner	20	13.5	13	13	3.0	0.0	0.0	0.0	0.0	9.5	0.0	1.0	2.0	4.0
+HYROX	part	full gym	beginner	20	17.5	18	18	3.0	0.0	0.0	0.0	0.0	13.5	0.0	1.0	8.0	8.0
+HYROX	full	full gym	beginner	20	87.3	87	87	3.0	0.0	0.0	0.0	0.0	83.3	0.0	1.0	16.0	16.0
+HYROX	easy	full gym	beginner	20	10.3	10	10	3.0	0.0	0.0	0.0	0.0	6.3	0.0	1.0	2.0	4.0
+HYROX	stations	full gym	beginner	30	22.8	23	23	6.0	0.0	0.0	0.0	0.0	13.8	0.0	3.0	3.0	9.0
+HYROX	mixed	full gym	beginner	30	18.5	18	18	6.0	0.0	0.0	0.0	0.0	9.5	0.0	3.0	2.0	4.0
+HYROX	part	full gym	beginner	30	27.3	27	27	6.0	0.0	0.0	0.0	0.0	18.3	0.0	3.0	8.0	8.0
+HYROX	full	full gym	beginner	30	92.3	92	92	6.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	beginner	30	15.3	15	15	6.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0
+HYROX	stations	full gym	beginner	45	27.0	27	27	6.0	0.0	0.0	0.0	0.0	18.0	0.0	3.0	4.0	12.0
+HYROX	mixed	full gym	beginner	45	20.0	20	20	6.0	0.0	0.0	0.0	0.0	11.0	0.0	3.0	3.0	6.0
+HYROX	part	full gym	beginner	45	32.1	32	32	6.0	0.0	0.0	0.0	0.0	23.1	0.0	3.0	8.0	8.0
+HYROX	full	full gym	beginner	45	92.3	92	92	6.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	beginner	45	15.3	15	15	6.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0
+HYROX	stations	full gym	beginner	60	31.0	31	31	10.0	0.0	0.0	0.0	0.0	18.0	0.0	3.0	4.0	12.0
+HYROX	mixed	full gym	beginner	60	24.0	24	24	10.0	0.0	0.0	0.0	0.0	11.0	0.0	3.0	3.0	6.0
+HYROX	part	full gym	beginner	60	36.1	36	36	10.0	0.0	0.0	0.0	0.0	23.1	0.0	3.0	8.0	8.0
+HYROX	full	full gym	beginner	60	96.3	96	96	10.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	beginner	60	19.3	19	19	10.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0
+HYROX	stations	full gym	beginner	75	31.0	31	31	10.0	0.0	0.0	0.0	0.0	18.0	0.0	3.0	4.0	12.0
+HYROX	mixed	full gym	beginner	75	24.0	24	24	10.0	0.0	0.0	0.0	0.0	11.0	0.0	3.0	3.0	6.0
+HYROX	part	full gym	beginner	75	36.1	36	36	10.0	0.0	0.0	0.0	0.0	23.1	0.0	3.0	8.0	8.0
+HYROX	full	full gym	beginner	75	96.3	96	96	10.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	beginner	75	19.3	19	19	10.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0
+HYROX	stations	full gym	beginner	90	31.0	31	31	10.0	0.0	0.0	0.0	0.0	18.0	0.0	3.0	4.0	12.0
+HYROX	mixed	full gym	beginner	90	24.0	24	24	10.0	0.0	0.0	0.0	0.0	11.0	0.0	3.0	3.0	6.0
+HYROX	part	full gym	beginner	90	36.1	36	36	10.0	0.0	0.0	0.0	0.0	23.1	0.0	3.0	8.0	8.0
+HYROX	full	full gym	beginner	90	96.3	96	96	10.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	beginner	90	19.3	19	19	10.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0
+HYROX	stations	full gym	experienced	20	18.2	18	18	3.0	0.0	0.0	0.0	0.0	14.2	0.0	1.0	2.0	8.0
+HYROX	mixed	full gym	experienced	20	19.0	19	19	3.0	0.0	0.0	0.0	0.0	15.0	0.0	1.0	2.0	6.0
+HYROX	part	full gym	experienced	20	17.7	18	18	3.0	0.0	0.0	0.0	0.0	13.7	0.0	1.0	6.0	6.0
+HYROX	full	full gym	experienced	20	87.3	87	87	3.0	0.0	0.0	0.0	0.0	83.3	0.0	1.0	16.0	16.0
+HYROX	easy	full gym	experienced	20	10.3	10	10	3.0	0.0	0.0	0.0	0.0	6.3	0.0	1.0	2.0	4.0
+HYROX	stations	full gym	experienced	30	27.8	28	28	6.0	0.0	0.0	0.0	0.0	18.8	0.0	3.0	3.0	12.0
+HYROX	mixed	full gym	experienced	30	24.0	24	24	6.0	0.0	0.0	0.0	0.0	15.0	0.0	3.0	2.0	6.0
+HYROX	part	full gym	experienced	30	27.3	27	27	6.0	0.0	0.0	0.0	0.0	18.3	0.0	3.0	8.0	8.0
+HYROX	full	full gym	experienced	30	92.3	92	92	6.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	experienced	30	15.3	15	15	6.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0
+HYROX	stations	full gym	experienced	45	33.5	34	34	6.0	0.0	0.0	0.0	0.0	24.5	0.0	3.0	4.0	16.0
+HYROX	mixed	full gym	experienced	45	26.2	26	26	6.0	0.0	0.0	0.0	0.0	17.2	0.0	3.0	3.0	9.0
+HYROX	part	full gym	experienced	45	36.9	37	37	6.0	0.0	0.0	0.0	0.0	27.9	0.0	3.0	8.0	8.0
+HYROX	full	full gym	experienced	45	92.3	92	92	6.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	experienced	45	15.3	15	15	6.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0
+HYROX	stations	full gym	experienced	60	37.5	38	38	10.0	0.0	0.0	0.0	0.0	24.5	0.0	3.0	4.0	16.0
+HYROX	mixed	full gym	experienced	60	30.2	30	30	10.0	0.0	0.0	0.0	0.0	17.2	0.0	3.0	3.0	9.0
+HYROX	part	full gym	experienced	60	40.9	41	41	10.0	0.0	0.0	0.0	0.0	27.9	0.0	3.0	8.0	8.0
+HYROX	full	full gym	experienced	60	96.3	96	96	10.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	experienced	60	19.3	19	19	10.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0
+HYROX	stations	full gym	experienced	75	37.5	38	38	10.0	0.0	0.0	0.0	0.0	24.5	0.0	3.0	4.0	16.0
+HYROX	mixed	full gym	experienced	75	30.2	30	30	10.0	0.0	0.0	0.0	0.0	17.2	0.0	3.0	3.0	9.0
+HYROX	part	full gym	experienced	75	40.9	41	41	10.0	0.0	0.0	0.0	0.0	27.9	0.0	3.0	8.0	8.0
+HYROX	full	full gym	experienced	75	96.3	96	96	10.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	experienced	75	19.3	19	19	10.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0
+HYROX	stations	full gym	experienced	90	37.5	38	38	10.0	0.0	0.0	0.0	0.0	24.5	0.0	3.0	4.0	16.0
+HYROX	mixed	full gym	experienced	90	30.2	30	30	10.0	0.0	0.0	0.0	0.0	17.2	0.0	3.0	3.0	9.0
+HYROX	part	full gym	experienced	90	40.9	41	41	10.0	0.0	0.0	0.0	0.0	27.9	0.0	3.0	8.0	8.0
+HYROX	full	full gym	experienced	90	96.3	96	96	10.0	0.0	0.0	0.0	0.0	83.3	0.0	3.0	16.0	16.0
+HYROX	easy	full gym	experienced	90	19.3	19	19	10.0	0.0	0.0	0.0	0.0	6.3	0.0	3.0	2.0	4.0

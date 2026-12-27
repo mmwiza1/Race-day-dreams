@@ -20,14 +20,24 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.35.1-test1 / 53 published; nothing further authorised
+## Current checkpoint — 0.36 Unified programme intelligence, in development
+
+- Owner approved 0.35.1 and authorised 0.36 (22A–22G), including merge and publication as `0.36.0-test1` / 54 once its criteria are met. One branch,
+  `feature/0.36-programme-intelligence`, and one draft PR. **Do not begin 0.37.**
+- Start with `docs/programme-intelligence-0.36/`. `22A-INVESTIGATION.md` has the consumer map, the baselines and the target: one programme type and
+  store, one generator, one session composer, one time estimate, and older blocks converted once with their originals kept.
+- Findings in scope: ARCH-02, COACH-05, UX-05, UX-03, UX-04, UI-05, COACH-06, UX-11. Every one needs a result in `scripts/audit/resolutions.py`.
+- The permanent signed-update data must gain a HYROX race and an older programme (`scripts/upgrade-fixture.json`, `UpgradePathTest`).
+- `SessionLength036Test` with `SESSION_OUT_DIR` set writes every maker's minutes at every length; compare with the 0.35.1 table in `data/`.
+- Recorded for later, not to be built now: iPhone history filters (0.38) and an Exercise Wiki (proposed 0.41), in the audit's `ROADMAP.md`.
+- Progress: 22A done.
+
+## Previous checkpoint — 0.35.1-test1 / 53 published
 
 - 0.35.1, checkpoints 21A to 21E, is complete. PR #111, release commit `f078096b8`, built from `684f2404d`.
 - Start with `docs/reliability-parity-0.35.1/`: `REMEDIATION.md`, `SCREEN_EVIDENCE.md`, `PARITY.md` and `PUBLICATION_EVIDENCE.md`.
 - `docs/post-0.35-comprehensive-product-audit/FINDINGS.md` is the authoritative backlog: 26 resolved, 37 outstanding, 2 need a phone.
   `ROADMAP.md` gives the approved order. To record a change, add a line to `scripts/audit/resolutions.py` and run `scripts/audit/findings.py`.
-- **Do not begin 0.36 without the owner's approval.** There is no 0.35.2. Before 0.36, add a HYROX race to the signed update data.
-- Open for the owner: whether iPhone should get Android's filtered history or keep the Calendar list (`PARITY.md`).
 - Permanent rules: "Assurance of screens, routes and data" in AGENTS.md. Tests must not depend on the weekday.
 
 ## Earlier checkpoint — 0.35.0-test1 / 52 published

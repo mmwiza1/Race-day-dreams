@@ -68,6 +68,13 @@ The phone checks (REL-01, REL-02) can start now, beside any release.
 - **Checks:** Its own plan.
 - **Done when:** A written decision for each.
 
+## Added by the owner after the audit (27 December 2026)
+
+Recorded only. Neither is started without the owner's instruction.
+
+- **0.38, extra requirement: iPhone history filters.** iPhone's workout history gets the filters Android has, instead of only the Calendar list.
+- **Proposed 0.41, Exercise Wiki and Training Education.** For each exercise: fuller guidance, benefits, main and supporting adaptations, do's and don'ts, and how it helps particular sports.
+
 ## Every finding has a place
 
 | Where | Findings |
