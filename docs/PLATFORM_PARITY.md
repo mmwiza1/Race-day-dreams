@@ -33,6 +33,8 @@ listed several finished iPhone features as missing.
 | Live workouts, Gym Now, programmes, templates, library, custom exercises, warm-ups | Same | – |
 | Past-workout log | Same | One form since 0.31. iPhone keeps an unfinished one after leaving; Android asks first |
 | History, records, personal bests and older bests, analytics, recovery | Same | – |
+| Making a programme, its preview, suggested set-up and Gym Now start (0.36) | Same | One shared screen each |
+| Older gym blocks: moved to the current programme, original readable (0.36) | Same | – |
 | Strength goals: overview, detail, form, history, programme and Gym Now (0.33) | Same | – |
 | Workout blocks: builder, templates, circuits, EMOM, AMRAP, live timers, history (0.34) | Same | – |
 | Conditioning in Gym Now, programmes and Progress (0.34) | Same | – |

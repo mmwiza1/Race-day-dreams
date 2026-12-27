@@ -40,13 +40,14 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - Upgrade check: `scripts/upgrade-snapshot.py` proves an older block becomes the same programme, session by session. A HYROX race is seeded too.
 - Assurance: `Assurance036Test` (180 programmes, `ASSURANCE_OUT` writes tables), `Timings036Test`, `AuditSeason035Test` (`AUDIT_GYM_MINUTES`),
   and walk `r36` in `scripts/audit/walks`.
-- Progress: 22A to 22E done. 22F (assurance) is in progress; then 22G (release).
+- `22F-ASSURANCE.md` has the comparison, the weaker results, the season scenario and speed. `EXAMPLE-WORKOUTS.md` is real generator output.
+- Progress: 22A to 22F done. 22G: full checks on the final commit, merge, publish `0.36.0-test1` / 54, evidence on `main`.
 
 ## Previous checkpoint — 0.35.1-test1 / 53 published
 
 - 0.35.1, checkpoints 21A to 21E, is complete. PR #111, release commit `f078096b8`, built from `684f2404d`.
 - Start with `docs/reliability-parity-0.35.1/`: `REMEDIATION.md`, `SCREEN_EVIDENCE.md`, `PARITY.md` and `PUBLICATION_EVIDENCE.md`.
-- `docs/post-0.35-comprehensive-product-audit/FINDINGS.md` is the authoritative backlog: 26 resolved, 37 outstanding, 2 need a phone.
+- `docs/post-0.35-comprehensive-product-audit/FINDINGS.md` is the authoritative backlog: 34 resolved, 29 outstanding, 2 need a phone.
   `ROADMAP.md` gives the approved order. To record a change, add a line to `scripts/audit/resolutions.py` and run `scripts/audit/findings.py`.
 - Permanent rules: "Assurance of screens, routes and data" in AGENTS.md. Tests must not depend on the weekday.
 

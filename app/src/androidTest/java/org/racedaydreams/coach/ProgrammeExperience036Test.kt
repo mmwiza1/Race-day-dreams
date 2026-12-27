@@ -208,7 +208,9 @@ class ProgrammeExperience036Test {
         val folder = File(context.filesDir, "programme-0.36").apply { mkdirs() }
         File(folder, "$name.png").outputStream().use {
             compose
-                .onRoot()
+                // The last root is an open dialog, or the page when there is none.
+                .onAllNodes(isRoot())
+                .onLast()
                 .captureToImage()
                 .asAndroidBitmap()
                 .compress(Bitmap.CompressFormat.PNG, 100, it)

@@ -60,7 +60,7 @@ With less equipment or as a beginner, an exercise can still have no alternative.
 
 ## A goal lift the plan leaves out (UX-05)
 
-`MissingGoal` compares the goals with the plan itself. The notice sits above "Review activation", is repeated in the activation dialog, and is never folded away.
+`MissingGoal` compares the goals with the plan itself. The notice sits above "Start this programme", is repeated in the dialog that starts it, and is never folded away.
 Gym Now shows it above the exercises when equipment is the reason.
 
 - It gives the real reason: missing equipment by name, turned off by the athlete, the athlete's own exercise, or no room.

@@ -6,13 +6,17 @@ engine for planned and spontaneous training.
 
 ## Choosing a workout
 
+The page leads with today's planned workout when there is one, otherwise with Generate a workout. Planned
+workouts are offered only with a programme.
+
 - **Start planned workout** shows the retained programme's sessions. Starting one
   freezes its programme ID, version, session and prescription. If the displayed
   programme has changed, the athlete must review the refreshed session first.
-- **Quick workout** asks for available time, equipment and upper/lower/full-body
-  focus. It uses the current planner's general-fitness, beginner and conservative
-  effort guidance. Review the proposed exercises before starting.
-- **Build a workout** supports a name and ordered exercise slots, with add, edit,
+- **Generate a workout** (since 0.36, one action instead of Quick workout and Generate one for me) asks
+  for time, equipment, focus and kind of workout, with goal, experience, priority and effort under More
+  choices. It starts from the current programme or recorded workouts and says so. Review it before starting.
+  It is never stored as the athlete's programme or added to the calendar.
+- **Build my own workout** supports a name and ordered exercise slots, with add, edit,
   move, duplicate and remove controls. Targets may use repetitions, duration or
   distance as supported by the exercise; an open slot has no prescribed target.
   Optional RPE/RIR guidance, rest and load references remain intentions.
@@ -22,13 +26,8 @@ engine for planned and spontaneous training.
 - **Favourite workouts** start a selected frozen revision. Editing and saving
   creates a later revision; removing a favourite does not erase prior versions or
   workouts. The picker reads bounded pages.
-- **Generate one for me** also lets the athlete choose goal, experience, training
-  priority and RPE/RIR guidance. It delegates selection to the current gym planner
-  and explains limitations. Its temporary selection block is never stored as the
-  athlete's programme or added to the calendar.
 
-An **open workout** is available for choosing exercises while training. Quick,
-custom, repeated, favourite, generated and open workouts remain extra training.
+An **open workout** is available for choosing exercises while training. Custom, repeated, favourite, generated and open workouts remain extra training.
 They do not silently satisfy a same-day programme session. Only an explicitly
 started planned execution carries its exact preserved programme association.
 

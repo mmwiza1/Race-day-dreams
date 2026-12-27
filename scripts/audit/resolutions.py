@@ -36,3 +36,13 @@ r("NAV-08", D, R, "Resolved", "The Strength tab shows the same unfinished-workou
 r("UI-07", D, R, "Resolved", "One Back, no fixed links, tabs wrap, and each exercise shows its muscle and equipment once.", "Pages inside Gym now and the custom exercise form still have a written Back beside the arrow (0.38 forms work).")
 r("UI-09", D, R, "Resolved", "One movement-support card in Plan, as on Android.")
 r("UI-10", D, R, "Resolved", "One style each for dates, times, pace and distance on iPhone. The rulebook note on the HYROX race day page is in words on both platforms.")
+
+R = "0.36.0"
+r("ARCH-02", D, R, "Resolved", "One programme type, one generator, one session length rule and one time estimate. A block made by the older generator becomes the current programme once, with nothing changed; the original stays readable. A test fails if released code can create one again.", "Code that reads older blocks stays for history and backups. Gym Now still chooses exercises for a single workout itself.")
+r("COACH-05", D, R, "Resolved", "The time asked for is a limit and a target. In 180 simulated programmes no session ran over (1,795 before) and none was clearly short without a reason (3,371 before). 75 and 90 minutes can be chosen.", "Beginners, runners and bodyweight-only athletes who ask for 75 or 90 minutes get about 60, and are told why.")
+r("UX-05", D, R, "Resolved", "A goal lift the plan cannot train is shown beside the start button and again before starting, with its reason and a button to review equipment. It is never folded away. Equipment is suggested from recorded workouts.", "Equipment is suggested only when a recorded exercise leaves no doubt.")
+r("COACH-06", D, R, "Resolved", "Beginners get a pull with every kind of equipment that allows one, and a plain statement when none does. Full pull-ups are no longer a beginner fallback. Exercises without an alternative: 22 before, 1 now.", "Body weight alone offers no real pull. Cable internal rotation has no honest alternative.")
+r("UX-03", D, R, "Resolved", "One name for each action on both platforms.")
+r("UX-04", D, R, "Resolved", "Gym Now leads with today's planned workout or a generated one, and offers a planned workout only when there is a programme.")
+r("UX-11", D, R, "Resolved", "Forms start from the current programme, or from at least three recorded workouts, and say so. Saved preferences are never changed.", "Experienced is never suggested.")
+r("UI-05", D, R, "Resolved", "Strength programme and Gym Now pages share one header, button order and Back.", "Application-wide forms are 0.38 work.")
