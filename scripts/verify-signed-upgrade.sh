@@ -61,7 +61,9 @@ activity=$(adb shell cmd package resolve-activity --brief -a android.intent.acti
     tr -d '\r' | tail -n 1)
 case "$activity" in "$pkg"/*) ;; *) fail "no launcher activity ($activity)" ;; esac
 
-launch() { # label
+loads() { adb shell "grep initial_dashboard_load $data/no_backup/diagnostics/events.jsonl 2>/dev/null" | cksum; }
+launch() { # label [seeded]: with seeded data, also wait until the app has read it
+    loaded=$(loads)
     adb logcat -c
     adb shell am start -W -n "$activity" > "$work/start.out"
     # `am start -W` stops waiting after Android's fixed 10 seconds. That alone means slow, not failed: go on
@@ -80,6 +82,15 @@ launch() { # label
     if adb logcat -d -b crash | grep -q "Process: $pkg"; then
         adb logcat -d -b crash >&2
         fail "$1 crashed"
+    fi
+    if [ "${2:-}" = seeded ]; then
+        # The window can appear before the database opens, and opening it is what moves older data.
+        waited=0
+        until test "$(loads)" != "$loaded"; do
+            waited=$((waited + 1))
+            test "$waited" -le "${RDD_WINDOW_SECONDS:-60}" || fail "$1 never finished loading its data"
+            sleep 1
+        done
     fi
     adb shell am force-stop "$pkg"
     echo "SIGNED_UPGRADE $1 launched, showed its window and did not crash"
@@ -119,7 +130,7 @@ for part in files no_backup; do
 done
 adb shell chcon -R "$context" "$data/databases" "$data/shared_prefs"
 
-launch "baseline $old_code"
+launch "baseline $old_code" seeded
 pull baseline
 first_install=$(package_field firstInstallTime)
 user_id=$(adb shell stat -c %u "$data" | tr -d '\r')
@@ -134,7 +145,7 @@ pull upgraded
 python3 "$root/scripts/upgrade-snapshot.py" compare "$work/baseline.json" "$work/upgraded.json" --mode identical
 
 # 4. The candidate runs over the existing data.
-launch "candidate $new_code"
+launch "candidate $new_code" seeded
 pull launched
 python3 "$root/scripts/upgrade-snapshot.py" compare "$work/baseline.json" "$work/launched.json" --mode preserved
 adb uninstall "$pkg" >/dev/null

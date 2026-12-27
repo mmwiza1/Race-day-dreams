@@ -14,7 +14,8 @@ spec.loader.exec_module(version)
 
 ADB = '''#!/bin/sh
 case "$*" in
-    *"am start"*) echo "Status: $RDD_START" ;;
+    *initial_dashboard_load*) cat "$0.started" 2>/dev/null ;;
+    *"am start"*) echo "Status: $RDD_START"; [ "$RDD_LOADS" = no ] || echo x >> "$0.started" ;;
     *"dumpsys window"*) [ "$RDD_SHOWN" = no ] || echo "mCurrentFocus=Window{1 u0 org.racedaydreams/.Main}" ;;
     *pidof*) [ "$RDD_ALIVE" = no ] && exit 1; echo 42 ;;
     *"-b crash"*) [ "$RDD_CRASH" = yes ] && echo "Process: org.racedaydreams, PID: 42" ;;
@@ -69,21 +70,23 @@ class ReleaseToolsTest(unittest.TestCase):
 
     def test_a_slow_start_passes_only_if_the_app_really_appears(self):
         text = (ROOT / 'scripts/verify-signed-upgrade.sh').read_text()
-        launch = text[text.index('launch() {'):text.index('\npull() {')]
+        launch = text[text.index('loads() {'):text.index('\npull() {')]
         adb = self.root / 'adb'
         adb.write_text(ADB)
         adb.chmod(0o755)
         (self.root / 'check.sh').write_text(
-            'set -eu\npkg=org.racedaydreams\nactivity=$pkg/.Main\nwork=$1\n'
-            'fail() { echo "FAILED: $*" >&2; exit 1; }\n' + launch + '\nlaunch app\n')
+            'set -eu\npkg=org.racedaydreams\ndata=/data\nactivity=$pkg/.Main\nwork=$1\n'
+            'fail() { echo "FAILED: $*" >&2; exit 1; }\n' + launch + '\nlaunch app $2\n')
 
-        def run(start='ok', shown='yes', alive='yes', crash='no'):
+        def run(start='ok', shown='yes', alive='yes', crash='no', loads='yes', seeded=''):
             env = dict(os.environ, PATH=f'{self.root}:{os.environ["PATH"]}', RDD_WINDOW_SECONDS='2',
-                       RDD_START=start, RDD_SHOWN=shown, RDD_ALIVE=alive, RDD_CRASH=crash)
-            return subprocess.run(['sh', str(self.root / 'check.sh'), str(self.root)], env=env,
+                       RDD_START=start, RDD_SHOWN=shown, RDD_ALIVE=alive, RDD_CRASH=crash, RDD_LOADS=loads)
+            return subprocess.run(['sh', str(self.root / 'check.sh'), str(self.root), seeded], env=env,
                                   capture_output=True, text=True, timeout=20).returncode
         self.assertEqual(0, run())
         self.assertEqual(0, run(start='timeout'))
+        self.assertEqual(0, run(seeded='seeded'))
+        self.assertNotEqual(0, run(seeded='seeded', loads='no'))
         for bad in (dict(start='timeout', shown='no'), dict(start='timeout', crash='yes'),
                     dict(start='timeout', alive='no'), dict(start='error'), dict(crash='yes'), dict(shown='no')):
             with self.subTest(**bad):

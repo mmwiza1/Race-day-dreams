@@ -63,6 +63,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - Pull requests test the signed update between two builds of the *same* source, so a schema change meets the published schema only on
   `main`. Before merging one, run `scripts/verify-signed-upgrade.sh` locally with the published APK and a release build, both re-signed with
   a throwaway key.
+  The check waits until the app has read its data (0.36). Before that it could close a slow app first and never test a migration, so
+  read the result: `added:` must name what the migration makes.
 - A change of database or backup version needs the Android tests in `org.racedaydreams.data` and `portability` run locally first. The shared
   tests do not use Android's `BackupManager`.
 - Mark the PR ready **before** the final push, or only the reduced checks run.

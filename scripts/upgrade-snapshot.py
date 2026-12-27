@@ -95,10 +95,11 @@ def _preferences(path):
 
 
 def _event(line):
-    # A repeated event is merged into the earlier one, which only moves its count and last time.
+    # A repeated event is merged into the earlier one, which keeps its start and takes the newest
+    # occurrence's count, last time, measured duration and operation number (Diagnostics.kt).
     event = json.loads(line)
-    event.pop('repeat', None)
-    event.pop('lastAt', None)
+    for newest in ('repeat', 'lastAt', 'durationMillis', 'operationId'):
+        event.pop(newest, None)
     return json.dumps(event, sort_keys=True, ensure_ascii=False)
 
 
@@ -284,11 +285,18 @@ def _records(tables, name):
     return [dict(zip(table['columns'], json.loads(row))) for row in table['rows']]
 
 
+def _repetitions(exercise):
+    """An older timed or measured exercise says 0 repetitions where the current format says none."""
+    counted = exercise['minReps'], exercise['maxReps']
+    measured = exercise['seconds'] is not None or exercise['metres'] is not None
+    return (None, None) if measured and counted == (0, 0) else counted
+
+
 def _older_sessions(payload):
     """What each session of an older block asked for, in the words both formats share."""
     return [
         [s['id'], s['date'], s['title'],
-         [[e['exerciseId'], e['sets'], e['minReps'], e['maxReps'], e['seconds'], e['metres'],
+         [[e['exerciseId'], e['sets'], *_repetitions(e), e['seconds'], e['metres'],
            e['minRpe'], e['maxRpe'], e['rest'], e['referenceKg']] for e in s['exercises']]]
         for s in payload['sessions']
     ]
