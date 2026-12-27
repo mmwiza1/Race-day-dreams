@@ -1,10 +1,10 @@
 == last-live seed=hybrid audit
 tab:Strength
 tap:Gym now
-stap:Design a workout for me
+stap:Generate a workout
 stap:Review suggested workout
 wait:4
-stap:Start generated workout
+stap:Start this workout
 wait:4
 top
 a raw
@@ -60,8 +60,8 @@ tap:Strength training
 pages:progress-after-gym:3
 == last-plates seed=hybrid
 tab:Strength
-tap:Log workout
-a stap:Log strength workout
+tap:Log a past workout
+a stap:Log a past workout
 wait:1
 pages:log-form:4
 top
@@ -70,8 +70,8 @@ wait:1
 pages:plates:2
 == last-log seed=hybrid audit
 tab:Strength
-tap:Log workout
-a stap:Log strength workout
+tap:Log a past workout
+a stap:Log a past workout
 wait:1
 stap:Fill in last
 wait:1
@@ -86,8 +86,8 @@ tab:Strength
 shot:log-after-restart
 == last-logblock seed=hybrid
 tab:Strength
-tap:Log workout
-a stap:Log strength workout
+tap:Log a past workout
+a stap:Log a past workout
 wait:1
 stap:Add a block
 wait:1
@@ -95,7 +95,7 @@ pages:log-block:3
 == last-block seed=hybrid audit
 tab:Strength
 tap:Gym now
-stap:Build a workout
+stap:Build my own workout
 stap:Plan by time or blocks
 stap:45 min
 wait:1
@@ -106,7 +106,7 @@ pages:block-kind:4
 == last-builder seed=hybrid
 tab:Strength
 tap:Gym now
-stap:Build a workout
+stap:Build my own workout
 stap:Workout name
 type:Audit legs
 hide
@@ -212,10 +212,10 @@ wait:1
 pages:set-dream:3
 == last-own seed=hybrid audit
 tab:Strength
-stap:Create programme
+stap:Create gym programme
 stap:Build my own
 wait:1
-stap:Build a programme from scratch
+stap:Start a blank programme
 stap:Add training block
 wait:1
 tap:Save locally

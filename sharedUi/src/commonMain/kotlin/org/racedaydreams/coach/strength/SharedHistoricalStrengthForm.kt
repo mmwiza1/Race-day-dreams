@@ -173,9 +173,7 @@ fun SharedHistoricalStrengthForm(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
-        StrengthWorkoutTitle(
-            if (editing != null) "Edit strength workout" else "Log strength workout"
-        )
+        StrengthWorkoutTitle(if (editing != null) "Edit strength workout" else "Log a past workout")
         if (restored)
             CoachCard {
                 Text(

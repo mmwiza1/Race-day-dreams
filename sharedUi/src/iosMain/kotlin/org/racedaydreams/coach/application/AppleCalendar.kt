@@ -203,7 +203,6 @@ internal fun AppleCalendar(
                 activity = activity,
                 dates = AppleCalendarDates,
                 distanceLabel = { distanceLabel(it, imperial) },
-                strengthAction = "View workout",
                 climb = climb,
                 createStrength = createStrength,
                 openRaces = openRaces,

@@ -114,6 +114,7 @@ jobs:
           mkdir -p /tmp/rdd-audit/shots /tmp/rdd-seeds
           gunzip -c scripts/audit/seeds/hybrid.sqlite.gz > /tmp/rdd-seeds/hybrid.sqlite
           gunzip -c scripts/audit/seeds/years.sqlite.gz > /tmp/rdd-seeds/years.sqlite
+          gunzip -c scripts/audit/seeds/older-block.sqlite.gz > /tmp/rdd-seeds/older-block.sqlite
           cp scripts/audit/seeds/*.zip /tmp/rdd-seeds/
           runtime="$(xcrun simctl list runtimes -j | python3 -c 'import json,sys;print([r["identifier"] for r in json.load(sys.stdin)["runtimes"] if r["isAvailable"] and r["platform"]=="iOS"][-1])')"
           device="$(xcrun simctl create audit "com.apple.CoreSimulator.SimDeviceType.${{ matrix.part.device }}" "$runtime")"

@@ -170,7 +170,7 @@ class SharedCalendarScreenTest {
             .performClick()
         compose.onNodeWithText("Zone 2 run · 5.0 km · Planned").assertExists()
         compose
-            .onNodeWithText("Lower body strength · programmed strength · Planned · Log workout")
+            .onNodeWithText("Lower body strength · programmed strength · Planned · View workout")
             .performScrollTo()
             .performClick()
         compose.runOnIdle { assertEquals("gym/today", strength.get()) }

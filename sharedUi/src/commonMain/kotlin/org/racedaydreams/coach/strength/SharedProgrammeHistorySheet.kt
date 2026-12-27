@@ -53,7 +53,7 @@ fun SharedProgrammeHistoryContent(
                     Text("Back to programme library")
                 }
                 Text(
-                    "Programme revision history",
+                    "Earlier versions",
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.semantics { heading() },
                 )

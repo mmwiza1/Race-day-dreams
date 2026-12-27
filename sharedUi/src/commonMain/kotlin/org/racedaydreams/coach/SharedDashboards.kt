@@ -50,10 +50,10 @@ enum class ProgressLink(val title: String, val summary: String) {
 /** Existing Strength destinations; each platform shows the ones it supports. */
 enum class StrengthLink(val title: String, val summary: String) {
     GYM_NOW("Gym now", "Start a planned or spontaneous workout"),
-    LOG("Log workout", "Record what you actually did"),
+    LOG("Log a past workout", "Record what you actually did"),
     PROGRAMME("Gym programme", "Your strength programme"),
     /** Only offered while there is no programme. */
-    CREATE("Create programme", "Goal, days, time and equipment"),
+    CREATE("Create gym programme", "Goal, days, time and equipment"),
     ANALYTICS("Strength trends", "Working sets and exercise frequency"),
     PBS("PBs & progression", "Recorded bests and history"),
     MILESTONES("Recorded milestones", "Recognition from genuine training"),

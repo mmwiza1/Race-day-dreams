@@ -62,7 +62,7 @@ class HistoricalStrengthForm031Test {
     fun anIncompleteSetIsExplainedAloudAndNothingIsSaved() {
         open(fontScale = 2f, dark = true)
         compose
-            .onNode(hasText("Log strength workout") and isHeading())
+            .onNode(hasText("Log a past workout") and isHeading())
             .assertExists()
         enter("Reps", "")
         compose.onNodeWithText("Add set").performScrollTo().performClick()

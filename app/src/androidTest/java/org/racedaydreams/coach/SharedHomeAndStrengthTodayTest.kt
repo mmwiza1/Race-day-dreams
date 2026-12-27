@@ -46,7 +46,7 @@ class SharedHomeAndStrengthTodayTest {
         compose.onNode(hasText("0 / 1") and hasText("Programmed sessions done")).assertExists()
         compose.onNodeWithText("View workout details").performScrollTo().performClick()
         compose.runOnIdle {assertEquals(listOf("session:session/id"),actions)}
-        compose.onNodeWithText("Log today's workout").performScrollTo().performClick()
+        compose.onNodeWithText("Log this workout by hand").performScrollTo().performClick()
         compose.runOnIdle {assertEquals(listOf("session:session/id","strength?date=2026-11-15"),actions)}
     }
     @Test fun completedWorkoutAt200PercentKeepsEvidenceAndHistoryActionsScrollable() {

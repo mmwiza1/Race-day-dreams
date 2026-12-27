@@ -626,7 +626,7 @@ internal fun NextStrengthSessionCard(
                     Text("Open session")
                 }
             if (StrengthLink.PROGRAMME in links) {
-                val label = if (hasProgramme) "Open programme" else "Create programme"
+                val label = if (hasProgramme) "Open programme" else "Create gym programme"
                 val openProgramme = {
                     open(if (hasProgramme) StrengthLink.PROGRAMME else StrengthLink.CREATE)
                 }

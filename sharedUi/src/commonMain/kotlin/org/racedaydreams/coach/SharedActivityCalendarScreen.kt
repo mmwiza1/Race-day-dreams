@@ -233,7 +233,6 @@ fun SharedActivityCalendarScreen(
     activity: (String) -> Unit,
     dates: CoachCalendarDates,
     distanceLabel: (Double) -> String,
-    strengthAction: String = "Log workout",
     /** 0.30: opens a saved climb, or the bouldering page when the climb is only planned. */
     climb: (String?) -> Unit = {},
     /** UX26-004: sets up strength training for the chosen days. */
@@ -330,22 +329,13 @@ fun SharedActivityCalendarScreen(
                                 open,
                                 dates,
                                 distanceLabel,
-                                strengthAction,
                             )
                         }
                     }
             } else
                 repeat(7) {
                     val d = start.plusDays(it.toLong())
-                    CalendarDay(
-                        state,
-                        d,
-                        entries[d].orEmpty(),
-                        open,
-                        dates,
-                        distanceLabel,
-                        strengthAction,
-                    )
+                    CalendarDay(state, d, entries[d].orEmpty(), open, dates, distanceLabel)
                 }
         }
     }
@@ -548,7 +538,6 @@ private fun CalendarDay(
     open: CalendarLinks,
     dates: CoachCalendarDates,
     distanceLabel: (Double) -> String,
-    strengthAction: String,
 ) {
     val isToday = d == dates.today()
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
@@ -587,9 +576,7 @@ private fun CalendarDay(
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
-            entries.forEach { entry ->
-                CalendarEntryRow(s, d, entry, open, distanceLabel, strengthAction)
-            }
+            entries.forEach { entry -> CalendarEntryRow(s, d, entry, open, distanceLabel) }
         }
     }
 }
@@ -601,7 +588,6 @@ private fun CalendarEntryRow(
     entry: CalendarData.Entry,
     open: CalendarLinks,
     distanceLabel: (Double) -> String,
-    strengthAction: String,
 ) {
     Row(
         verticalAlignment = Alignment.CenterVertically,
@@ -688,7 +674,7 @@ private fun CalendarEntryRow(
                 else
                     action(
                         { open.strength(id) },
-                        if (entry.state() == CalendarData.State.PLANNED) "$text · $strengthAction"
+                        if (entry.state() == CalendarData.State.PLANNED) "$text · View workout"
                         else text,
                     )
             }

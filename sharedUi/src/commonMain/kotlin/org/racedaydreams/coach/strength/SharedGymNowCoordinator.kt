@@ -111,6 +111,8 @@ data class GymNowState(
     val generatedSwap: GeneratedWorkoutSwap? = null,
     /** 0.36: goal exercises this suggestion cannot train with the chosen equipment. */
     val generatedMissingGoals: List<MissingGoal> = emptyList(),
+    /** 0.36 (UX-11): what a new suggestion can start from, and where that came from. */
+    val suggested: SuggestedSetup = SuggestedSetup(),
     val finishEarlyRequired: Boolean = false,
     val substitution: GymSwapState? = null,
     val association: GymAssociationCoordinator.View? = null,
@@ -754,7 +756,27 @@ class SharedGymNowCoordinator(
         val plates: PlateSetups,
         val structures: List<StructureTemplate>,
         val cues: BlockCues,
+        val suggested: SuggestedSetup,
     )
+
+    private var suggestedFrom: Pair<Any, SuggestedSetup>? = null
+
+    /** Read again only when the programme or the newest workout changes, not after every set. */
+    private fun suggested(
+        programme: StrengthProgramme?,
+        recent: List<StrengthSession>,
+    ): SuggestedSetup {
+        val key = Triple(programme?.id(), programme?.revision(), recent.firstOrNull()?.id())
+        suggestedFrom
+            ?.takeIf { it.first == key }
+            ?.let {
+                return it.second
+            }
+        val history = if (programme == null && recent.isNotEmpty()) recentActual(60) else recent
+        return SuggestedSetup.of(programme?.settings(), history, now()).also {
+            suggestedFrom = key to it
+        }
+    }
 
     private fun panel(page: Int): Panel {
         val saved = favouriteWorkouts(21, page * 20)
@@ -804,6 +826,7 @@ class SharedGymNowCoordinator(
             PlateSettings.read(settings),
             structures.all(),
             BlockCues.read(settings),
+            suggested(authored, recent),
         )
     }
 
@@ -952,6 +975,7 @@ class SharedGymNowCoordinator(
                             plates = fresh?.plates ?: previous.plates,
                             structures = fresh?.structures ?: previous.structures,
                             cues = fresh?.cues ?: previous.cues,
+                            suggested = fresh?.suggested ?: previous.suggested,
                         )
                         .let { next ->
                             // 0.28 UX26-014: a finished generated workout must not leave its
@@ -960,8 +984,8 @@ class SharedGymNowCoordinator(
                             val finished = snapshot?.accepted()?.execution()
                             if (
                                 finished?.status() == GymExecution.Status.FINISHED &&
-                                    (finished.origin() == GymExecution.Origin.GENERATED ||
-                                        finished.origin() == GymExecution.Origin.QUICK) &&
+                                    finished.prescription()?.id() ==
+                                        next.generated?.definition()?.id() &&
                                     next.generated != null
                             )
                                 next.copy(
@@ -2371,14 +2395,14 @@ class SharedGymNowCoordinator(
         }
     }
 
-    fun startGenerated(quick: Boolean, onReady: () -> Unit) =
+    fun startGenerated(onReady: () -> Unit) =
         start(onReady) {
             val definition =
                 mutable.value.generated?.definition()
                     ?: error("Generate and review a workout first.")
             coordinator.start(
                 newId(),
-                if (quick) GymExecution.Origin.QUICK else GymExecution.Origin.GENERATED,
+                GymExecution.Origin.GENERATED,
                 definition,
                 null,
                 offsetAt(now()),

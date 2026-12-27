@@ -577,7 +577,7 @@ class Conditioning034ScreenTest {
     @Test
     fun gymNowSuggestsConditioningOnlyWhenItIsChosen() {
         install()
-        click("Design a workout for me")
+        click("Generate a workout")
         assertEquals(0, compose.onAllNodesWithText("Blocks and finisher").fetchSemanticsNodes().size)
         click("Conditioning")
         capture("30-choices")
@@ -608,7 +608,7 @@ class Conditioning034ScreenTest {
     @Test
     fun gymNowMakesTimedBlocksAndARoundTakesOneTap() {
         install()
-        click("Design a workout for me")
+        click("Generate a workout")
         click("Conditioning")
         click("45 min")
         click("Dumbbells")
@@ -625,7 +625,7 @@ class Conditioning034ScreenTest {
         assertTrue(blocks.take(5).all { it.kind == WorkoutBlock.Kind.TIMED })
         text("Block 2").performScrollTo()
         capture("51-timed-suggestion")
-        act { model.startGenerated(true) { page = "workout" } }
+        act { model.startGenerated { page = "workout" } }
         startBlock()
         pass(60)
         // The first weight is the athlete's own; after that a round is one tap.

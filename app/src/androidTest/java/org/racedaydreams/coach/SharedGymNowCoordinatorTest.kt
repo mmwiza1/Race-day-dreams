@@ -403,7 +403,7 @@ class SharedGymNowCoordinatorTest {
         assertEquals(blocks, after.structure()!!.blocks)
         f.model.editGenerated()
         assertEquals(blocks, f.model.state.value.builder.structure!!.blocks)
-        val live = command(f) { f.model.startGenerated(quick = false) {} }
+        val live = command(f) { f.model.startGenerated {} }
         assertEquals(
             blocks.map { it.id },
             live.view!!.observed()!!.prescription()!!.structure()!!.blocks.map { it.id },
@@ -428,7 +428,7 @@ class SharedGymNowCoordinatorTest {
                 )
             }
         assertNotNull(generated.error, generated.generated)
-        val live = command(f) { f.model.startGenerated(quick = false) {} }
+        val live = command(f) { f.model.startGenerated {} }
         // A workout finishes only with recorded evidence, so log one set on the first exercise.
         val observed = live.view!!.observed()!!
         val first = observed.slots().first { it.id() == observed.selectedSlotId() }.exercise()

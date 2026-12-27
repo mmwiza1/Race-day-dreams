@@ -51,7 +51,6 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.ChartHue
 import org.racedaydreams.coach.CoachFilterChip
-import org.racedaydreams.coach.CoachHeading
 import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachSpace
@@ -132,8 +131,6 @@ fun SharedGymNowScreen(
                 Text(if (section == "Overview") "Back" else "Back to Gym Now")
             }
         when (section) {
-            "Quick workout",
-            "Design a workout for me" -> CoachHeading(section)
             "Overview" -> Unit
             else -> ScreenHeader(Discipline.STRENGTH, sectionGlyph(section), "Gym Now", section)
         }
@@ -190,63 +187,76 @@ fun SharedGymNowScreen(
         }
         when (section) {
             "Overview" -> {
+                val programme = state.programme
+                val due =
+                    remember(programme, today, state.completedProgrammeSessions) {
+                        programme?.workouts()?.firstOrNull {
+                            it.date() == today && it.id() !in state.completedProgrammeSessions
+                        }
+                    }
+                // The likeliest choice first: today's planned session, or a suggested workout.
                 HeroSurface(Discipline.STRENGTH, Glyph.DUMBBELL, "Gym Now") {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-                        HeroTitle("Train your way")
+                        HeroTitle(due?.definition()?.title() ?: "Train your way")
                         Text(
-                            "Follow a programme or choose a one-off workout. Spontaneous training stays separate from planned sessions.",
+                            if (due != null)
+                                "Planned for today · ${exerciseCount(due.definition().slots().size)} · about ${due.estimatedMinutes()} min"
+                            else
+                                "Say how long you have and what you want to train. You can review and change the workout before you start.",
                             style = MaterialTheme.typography.bodyLarge,
                             color = LocalContentColor.current.copy(alpha = 0.85f),
                         )
                     }
-                    GymStartAction("Start open workout", mayStart) { model.startFree(onWorkout) }
-                    Text(
-                        "Choose exercises as you go. You choose the sets and weights.",
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
+                    if (due != null)
+                        GymStartAction("Start today's planned workout", mayStart) {
+                            model.startPlanned(due.id(), onWorkout)
+                        }
+                    else GymStartAction(GENERATE, mutable, Glyph.SPARK) { section = GENERATE }
                 }
                 SectionLabel(
-                    "Choose a workout",
+                    "Other ways to start",
                     Glyph.LIST,
                     ChartHue.PLUM,
-                    caption = "From your programme, a one-off session or your own plan",
+                    caption = "One-off workouts stay separate from your programme",
                 )
                 GymOptionTiles {
+                    if (programme != null)
+                        GymOptionTile(
+                            "Start planned workout",
+                            "Choose an upcoming or earlier session from your programme",
+                            Glyph.CALENDAR,
+                            mutable,
+                        ) {
+                            section = "Planned workouts"
+                        }
+                    if (due != null)
+                        GymOptionTile(
+                            GENERATE,
+                            "A suggestion for your time, focus and equipment",
+                            Glyph.SPARK,
+                            mutable,
+                        ) {
+                            section = GENERATE
+                        }
                     GymOptionTile(
-                        "Start planned workout",
-                        "Follow the session saved in your programme",
-                        Glyph.CALENDAR,
-                        mutable,
-                    ) {
-                        section = "Planned workouts"
-                    }
-                    GymOptionTile(
-                        "Design a workout for me",
-                        "Choose your focus and review a suggested workout",
-                        Glyph.SPARK,
-                        mutable,
-                    ) {
-                        section = "Design a workout for me"
-                    }
-                    GymOptionTile(
-                        "Quick workout",
-                        "A simple one-off session for the time and equipment you have",
-                        Glyph.DUMBBELL,
-                        mutable,
-                    ) {
-                        section = "Quick workout"
-                    }
-                    GymOptionTile(
-                        "Build a workout",
-                        "Choose exercises, sets and targets",
+                        "Build my own workout",
+                        "Choose exercises, sets and targets, or a saved structure",
                         Glyph.LIST,
                         mutable,
                     ) {
                         model.newBuilder()
                         onBuild()
                     }
+                    GymOptionTile(
+                        "Start open workout",
+                        "Begin now and add exercises as you go",
+                        Glyph.PLAY,
+                        mayStart,
+                    ) {
+                        model.startFree(onWorkout)
+                    }
                 }
-                SectionLabel("Saved and recent", Glyph.FLAG, ChartHue.PLUM)
+                SectionLabel("Saved and recent workouts", Glyph.FLAG, ChartHue.PLUM)
                 GymOptionTiles {
                     GymOptionTile(
                         "Favourite workouts",
@@ -278,18 +288,17 @@ fun SharedGymNowScreen(
                 val programme = state.programme
                 if (programme == null) {
                     Text(
-                        "There is no active gym programme. You can create one from Strength, or choose a one-off workout here."
+                        "There is no active gym programme. You can create one from Strength, or generate a one-off workout here."
                     )
-                    OutlinedButton(onClick = { section = "Quick workout" }, enabled = mutable) {
-                        Text("Choose a quick workout")
+                    OutlinedButton(onClick = { section = GENERATE }, enabled = mutable) {
+                        Text(GENERATE)
                     }
                 } else {
                     SectionLabel(
                         programme.name(),
                         Glyph.CALENDAR,
                         ChartHue.PLUM,
-                        caption =
-                            "Version ${programme.revision()} · each session starts exactly as planned",
+                        caption = "Each session starts exactly as planned",
                     )
                     val sessions =
                         remember(programme) {
@@ -323,7 +332,7 @@ fun SharedGymNowScreen(
                         if (ordered.isEmpty()) Text("No strength session is planned for this date.")
                     } else {
                         Text(
-                            "Today and upcoming sessions first. Earlier prescriptions remain available; there is no catch-up requirement.",
+                            "Today and upcoming sessions first. Earlier sessions stay available; you do not have to catch up.",
                             style = MaterialTheme.typography.bodyMedium,
                             color = caption,
                         )
@@ -432,13 +441,11 @@ fun SharedGymNowScreen(
                         }
                 }
             }
-            "Quick workout",
-            "Design a workout for me" ->
+            GENERATE ->
                 OneOffWorkoutPicker(
                     state = state,
                     model = model,
                     formatTarget = formatTarget,
-                    quick = section == "Quick workout",
                     mayStart = mayStart,
                     enabled = mutable,
                     onWorkout = onWorkout,
@@ -447,7 +454,9 @@ fun SharedGymNowScreen(
                     recoveryCaution = recoveryCaution,
                 )
             "Favourite workouts" -> {
-                Text("Start a saved prescription with empty actual sets, or edit a new revision.")
+                Text(
+                    "Start a workout you saved, or edit it. Your earlier results stay as they are."
+                )
                 if (state.favourites.isEmpty()) {
                     Text("No favourite workouts on this page yet.")
                     OutlinedButton(
@@ -468,7 +477,7 @@ fun SharedGymNowScreen(
                             fontWeight = FontWeight.SemiBold,
                         )
                         Text(
-                            "${definition.slots().size} exercises · revision ${definition.revision()}",
+                            "${exerciseCount(definition.slots().size)}",
                             style = MaterialTheme.typography.labelLarge,
                             color = chartAccent(ChartHue.PLUM).strong,
                         )
@@ -525,7 +534,7 @@ fun SharedGymNowScreen(
             }
             "Repeat previous workout" -> {
                 Text(
-                    "Repeat the intended structure with empty actuals. Previous loads are not copied into a new log."
+                    "Do a recent workout again with empty sets. Earlier weights are not copied into the new log."
                 )
                 if (state.recent.isEmpty())
                     Text("No completed strength workouts yet. Start an open workout or build one.")
@@ -619,7 +628,6 @@ private fun OneOffWorkoutPicker(
     state: GymNowState,
     model: SharedGymNowCoordinator,
     formatTarget: (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot) -> String,
-    quick: Boolean,
     mayStart: Boolean,
     enabled: Boolean,
     onWorkout: () -> Unit,
@@ -628,28 +636,28 @@ private fun OneOffWorkoutPicker(
     recoveryCaution: Boolean = false,
 ) {
     // 0.34: strength stays the default, so nothing changes for people who do not choose this.
-    var conditioningChosen by rememberSaveable(quick) { mutableStateOf(false) }
-    val conditioning = conditioningChosen && !quick
-    var objective by
-        rememberSaveable(quick) { mutableStateOf(ConditioningCoach.Objective.GENERAL.name) }
-    var style by
-        rememberSaveable(quick) { mutableStateOf(ConditioningCoach.Style.RECOMMENDED.name) }
-    var blockCount by rememberSaveable(quick) { mutableIntStateOf(0) }
-    var finisher by rememberSaveable(quick) { mutableStateOf(false) }
-    var pattern by rememberSaveable(quick) { mutableStateOf("") }
-    var minutes by rememberSaveable(quick) { mutableStateOf(30) }
-    var equipment by rememberSaveable(quick) { mutableStateOf(listOf("bodyweight")) }
-    var focus by rememberSaveable(quick) { mutableStateOf(GymNowWorkouts.Focus.FULL_BODY.name) }
-    var groups by rememberSaveable(quick) { mutableStateOf(emptyList<String>()) }
-    var variant by rememberSaveable(quick) { mutableIntStateOf(0) }
-    var goal by rememberSaveable(quick) { mutableStateOf(GymProgramme.Goal.GENERAL.name) }
-    var experience by
-        rememberSaveable(quick) { mutableStateOf(GymProgramme.Experience.BEGINNER.name) }
-    var priority by
-        rememberSaveable(quick) { mutableStateOf(GymProgramme.Priority.STRENGTH_FIRST.name) }
-    var effort by rememberSaveable(quick) { mutableStateOf(GymProgramme.Effort.RPE.name) }
-    var showPreview by rememberSaveable(quick) { mutableStateOf(false) }
-    var error by rememberSaveable(quick) { mutableStateOf<String?>(null) }
+    var conditioningChosen by rememberSaveable { mutableStateOf(false) }
+    val conditioning = conditioningChosen
+    var objective by rememberSaveable { mutableStateOf(ConditioningCoach.Objective.GENERAL.name) }
+    var style by rememberSaveable { mutableStateOf(ConditioningCoach.Style.RECOMMENDED.name) }
+    var blockCount by rememberSaveable { mutableIntStateOf(0) }
+    var finisher by rememberSaveable { mutableStateOf(false) }
+    var pattern by rememberSaveable { mutableStateOf("") }
+    // 0.36 (UX-11): starts from what the athlete has already chosen or recorded, and says so.
+    val suggested = state.suggested
+    var minutes by rememberSaveable { mutableStateOf(suggested.minutes ?: 45) }
+    var equipment by rememberSaveable { mutableStateOf(suggested.labels()) }
+    var focus by rememberSaveable { mutableStateOf(GymNowWorkouts.Focus.FULL_BODY.name) }
+    var groups by rememberSaveable { mutableStateOf(emptyList<String>()) }
+    var variant by rememberSaveable { mutableIntStateOf(0) }
+    var goal by rememberSaveable { mutableStateOf(GymProgramme.Goal.GENERAL.name) }
+    var experience by rememberSaveable {
+        mutableStateOf((suggested.experience ?: GymProgramme.Experience.BEGINNER).name)
+    }
+    var priority by rememberSaveable { mutableStateOf(GymProgramme.Priority.STRENGTH_FIRST.name) }
+    var effort by rememberSaveable { mutableStateOf(GymProgramme.Effort.RPE.name) }
+    var showPreview by rememberSaveable { mutableStateOf(false) }
+    var error by rememberSaveable { mutableStateOf<String?>(null) }
 
     val generate: () -> Unit = {
         try {
@@ -699,9 +707,12 @@ private fun OneOffWorkoutPicker(
         Text("Preparing your workout…", style = MaterialTheme.typography.bodyMedium)
     } else if (suggestion == null) {
         Text(
-            "A one-off prescription for today. It will not change your programme or complete a planned session."
+            "A one-off workout for today. It does not change your programme or complete a planned session."
         )
-        if (!quick) {
+        suggested.explanation()?.let {
+            SemanticCard(Tile.Insight) { Text(it, Modifier.testTag("suggested-setup")) }
+        }
+        run {
             Text("Kind of workout", style = MaterialTheme.typography.titleMedium)
             ChoiceChips(
                 listOf(false to "Strength", true to "Conditioning"),
@@ -709,7 +720,6 @@ private fun OneOffWorkoutPicker(
                 enabled,
             ) {
                 conditioningChosen = it
-                if (!it && minutes > 75) minutes = 75
                 variant = 0
                 showPreview = false
             }
@@ -725,8 +735,7 @@ private fun OneOffWorkoutPicker(
             horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
         ) {
-            (listOf(20, 30, 45, 60, 75) + if (conditioning) listOf(90) else emptyList()).forEach {
-                value ->
+            (SessionPlan.PRESET_MINUTES + minutes).distinct().sorted().forEach { value ->
                 CoachFilterChip(
                     selected = minutes == value,
                     onClick = {
@@ -738,36 +747,46 @@ private fun OneOffWorkoutPicker(
                 )
             }
         }
-        Text("Equipment available", style = MaterialTheme.typography.titleMedium)
-        OutlinedButton(
-            onClick = {
-                equipment = listOf("bodyweight")
-                showPreview = false
-            },
-            enabled = enabled,
-        ) {
-            Text(
-                if (EquipmentChoices.bodyweightOnly(equipment)) "Bodyweight only selected"
-                else "No equipment / Bodyweight only"
-            )
-        }
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        ) {
-            GYM_EQUIPMENT.forEach { value ->
-                CoachFilterChip(
-                    selected = EquipmentChoices.selected(value, equipment),
+        if (conditioning) {
+            ExpandableSection(
+                title = "Equipment",
+                summary =
+                    "Selected: " +
+                        EquipmentChoices.effective(equipment).joinToString {
+                            EquipmentChoices.label(it)
+                        },
+                tag = "gym-now-equipment",
+                initiallyExpanded = suggested.equipment.isEmpty(),
+            ) {
+                OutlinedButton(
                     onClick = {
-                        equipment = EquipmentChoices.toggle(equipment, value)
+                        equipment = listOf("bodyweight")
                         showPreview = false
                     },
                     enabled = enabled,
-                    label = { Text(EquipmentChoices.label(value)) },
-                )
+                ) {
+                    Text(
+                        if (EquipmentChoices.bodyweightOnly(equipment)) "Bodyweight only selected"
+                        else "No equipment / Bodyweight only"
+                    )
+                }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
+                    GYM_EQUIPMENT.forEach { value ->
+                        CoachFilterChip(
+                            selected = EquipmentChoices.selected(value, equipment),
+                            onClick = {
+                                equipment = EquipmentChoices.toggle(equipment, value)
+                                showPreview = false
+                            },
+                            enabled = enabled,
+                            label = { Text(EquipmentChoices.label(value)) },
+                        )
+                    }
+                }
             }
-        }
-        if (conditioning)
             ConditioningChoices(
                 objective,
                 experience,
@@ -786,6 +805,7 @@ private fun OneOffWorkoutPicker(
                 variant = 0
                 showPreview = false
             }
+        }
         if (!conditioning) {
             Text("Focus", style = MaterialTheme.typography.titleMedium)
             FlowRow(
@@ -805,7 +825,53 @@ private fun OneOffWorkoutPicker(
                     )
                 }
             }
-            if (!quick) {
+            ExpandableSection(
+                title = "Equipment",
+                summary =
+                    "Selected: " +
+                        EquipmentChoices.effective(equipment).joinToString {
+                            EquipmentChoices.label(it)
+                        },
+                tag = "gym-now-equipment",
+                initiallyExpanded = suggested.equipment.isEmpty(),
+            ) {
+                OutlinedButton(
+                    onClick = {
+                        equipment = listOf("bodyweight")
+                        showPreview = false
+                    },
+                    enabled = enabled,
+                ) {
+                    Text(
+                        if (EquipmentChoices.bodyweightOnly(equipment)) "Bodyweight only selected"
+                        else "No equipment / Bodyweight only"
+                    )
+                }
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
+                    GYM_EQUIPMENT.forEach { value ->
+                        CoachFilterChip(
+                            selected = EquipmentChoices.selected(value, equipment),
+                            onClick = {
+                                equipment = EquipmentChoices.toggle(equipment, value)
+                                showPreview = false
+                            },
+                            enabled = enabled,
+                            label = { Text(EquipmentChoices.label(value)) },
+                        )
+                    }
+                }
+            }
+
+            ExpandableSection(
+                title = "More choices",
+                summary =
+                    "Muscle groups, goal and level · ${gymEnumLabel(experience)}, ${gymGoalLabel(GymProgramme.Goal.valueOf(goal)).lowercase()}",
+                tag = "gym-now-more-choices",
+                initiallyExpanded = suggested.experience == null,
+            ) {
                 Text(
                     "Or choose one or more muscle groups",
                     style = MaterialTheme.typography.titleMedium,
@@ -908,10 +974,7 @@ private fun OneOffWorkoutPicker(
                         }
                     }
                 }
-            } else
-                Text(
-                    "Quick workouts use general fitness, beginner experience and conservative effort targets. Use Design a workout for me to choose a different goal or experience."
-                )
+            }
         }
 
         Button(
@@ -953,7 +1016,7 @@ private fun OneOffWorkoutPicker(
             // A start within reach at the top of a long workout; the full start action stays
             // after the cards, once the person has reviewed them.
             NamedChipAction("Start", "Start this workout now", Glyph.PLAY, mayStart) {
-                model.startGenerated(quick, onWorkout)
+                model.startGenerated(onWorkout)
             }
             StrengthChipAction("Edit workout choices", Glyph.TUNE, { showPreview = false }, enabled)
             if (conditioning)
@@ -1041,9 +1104,7 @@ private fun OneOffWorkoutPicker(
         suggestion.limitations().forEach { limitation ->
             Text(limitation, style = MaterialTheme.typography.bodySmall)
         }
-        GymStartAction(if (quick) "Start quick workout" else "Start generated workout", mayStart) {
-            model.startGenerated(quick, onWorkout)
-        }
+        GymStartAction("Start this workout", mayStart) { model.startGenerated(onWorkout) }
         // 0.26 Part 9E: preparation is offered after Start, never before it.
         state.generatedPreparation?.let {
             Text(
@@ -1167,6 +1228,9 @@ private fun GeneratedExerciseCard(
     }
 }
 
+/** The one way to ask for a suggested workout (UX-04). */
+private const val GENERATE = "Generate a workout"
+
 private val GYM_EQUIPMENT = GymProgramme.SUPPORTED_EQUIPMENT
 
 internal fun gymEnumLabel(value: String) =
@@ -1193,7 +1257,7 @@ private data class PlannedSessionDisplay(
 private fun sectionGlyph(section: String) =
     when (section) {
         "Planned workouts" -> Glyph.CALENDAR
-        "Design a workout for me" -> Glyph.SPARK
+        GENERATE -> Glyph.SPARK
         "Favourite workouts" -> Glyph.FLAG
         "Repeat previous workout" -> Glyph.TREND
         else -> Glyph.DUMBBELL

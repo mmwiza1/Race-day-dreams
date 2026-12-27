@@ -63,7 +63,7 @@ fun SharedStrengthTodayScreen(
                 HeroSecondaryActions(
                     buildList {
                         if (!summary.todayCompleted())
-                            add("Log today's workout" to { open("strength?date=$today") })
+                            add("Log this workout by hand" to { open("strength?date=$today") })
                         add("View workout details" to { openSession(session.id()) })
                     }
                 )
@@ -75,7 +75,7 @@ fun SharedStrengthTodayScreen(
                     else "No gym session is planned today. Rest or train independently."
                 )
                 if (!hasProgramme)
-                    HeroPrimaryAction(Discipline.STRENGTH, "Create a gym programme") {
+                    HeroPrimaryAction(Discipline.STRENGTH, "Create gym programme") {
                         open("gym-programme-templates")
                     }
                 else HeroSecondaryActions(listOf("View gym programme" to { open("gym") }))
@@ -108,7 +108,7 @@ fun SharedStrengthTodayScreen(
                         gymNow,
                     )
                 else
-                    QuickStart("Log a spontaneous workout", Glyph.LIST, Discipline.STRENGTH) {
+                    QuickStart("Log a past workout", Glyph.LIST, Discipline.STRENGTH) {
                         open("strength/log")
                     },
                 // PA26-009: climbers reach a session, history and progress from Home in one tap.

@@ -119,7 +119,7 @@ fun SharedTrainingPlanScreen(
                     Text(
                         "No strength programme yet. Create one to see your week here, or train from Strength whenever you like."
                     )
-                    CoachButton("Create a strength programme", createStrength)
+                    CoachButton("Create gym programme", createStrength)
                 }
             races?.let { open -> SeasonRow(state, today, open) }
             Panel {
@@ -385,7 +385,7 @@ private fun PlanWeek(
                                 )
                             }
                         entry.label() == INTENDED_STRENGTH ->
-                            StrengthSession(entry, "Create a programme", onClick = createStrength)
+                            StrengthSession(entry, "Create gym programme", onClick = createStrength)
                         entry.category() == CalendarData.Category.STRENGTH ->
                             StrengthSession(entry) { entry.id()?.let(strength) }
                         opener(entry) != null -> OpenSession(entry) { opener(entry)?.invoke() }

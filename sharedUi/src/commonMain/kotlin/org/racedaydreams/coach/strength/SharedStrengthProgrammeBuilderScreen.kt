@@ -90,9 +90,11 @@ fun SharedStrengthProgrammeBuilderScreen(
                         else if (section == "edit") "Saved drafts" else "Back"
                     )
                 }
-            CoachHeading(
-                if (section == "drafts") "Strength programmes"
-                else if (section == "preview") "Review programme" else "Programme builder"
+            ScreenHeader(
+                Discipline.STRENGTH,
+                if (section == "preview") Glyph.CALENDAR else Glyph.TUNE,
+                "Gym programme",
+                if (section == "preview") "Programme preview" else "Build my own programme",
             )
             if (state.loading || state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
             state.error?.let {
@@ -107,25 +109,19 @@ fun SharedStrengthProgrammeBuilderScreen(
             }
             if (section == "drafts") {
                 Text(
-                    "Build a programme without a race goal. Draft edits save locally; nothing starts until you review and activate."
+                    "Choose the weeks, days and exercises yourself. Your draft is saved as you go; nothing starts until you have reviewed it and chosen Start."
                 )
-                Button(
-                    onClick = {
-                        model.newDraft {
-                            section = "edit"
-                            expandedDay =
-                                model.state.value.draft
-                                    ?.blocks()
-                                    ?.firstOrNull()
-                                    ?.days()
-                                    ?.firstOrNull()
-                                    ?.id()
-                        }
-                    },
-                    enabled = enabled,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text("Build a programme from scratch")
+                StrengthPrimaryButton("Start a blank programme", enabled) {
+                    model.newDraft {
+                        section = "edit"
+                        expandedDay =
+                            model.state.value.draft
+                                ?.blocks()
+                                ?.firstOrNull()
+                                ?.days()
+                                ?.firstOrNull()
+                                ?.id()
+                    }
                 }
                 if (onTemplates != null)
                     OutlinedButton(
@@ -133,7 +129,7 @@ fun SharedStrengthProgrammeBuilderScreen(
                         enabled = enabled,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("Templates & generated programmes")
+                        Text("Let the app plan it, or use a template")
                     }
                 if (onCreateCustom != null)
                     TextButton(onClick = onCreateCustom, enabled = enabled) {
@@ -199,12 +195,8 @@ fun SharedStrengthProgrammeBuilderScreen(
                     ::programmeLabel,
                     presentation.formatTarget,
                 )
-                Button(
-                    onClick = { confirmActivate = state.preview },
-                    enabled = enabled,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text("Review activation")
+                StrengthPrimaryButton("Start this programme", enabled) {
+                    confirmActivate = state.preview
                 }
                 OutlinedButton(
                     onClick = {
@@ -460,12 +452,8 @@ fun SharedStrengthProgrammeBuilderScreen(
                 ) {
                     Text("Add training block")
                 }
-                Button(
-                    onClick = { model.preview { section = "preview" } },
-                    enabled = enabled,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text("Preview programme")
+                StrengthPrimaryButton("Show programme preview", enabled) {
+                    model.preview { section = "preview" }
                 }
                 TextButton(
                     onClick = { model.duplicateDraft { expandedDay = null } },
@@ -718,10 +706,13 @@ private fun ProgrammeSettingsDialog(
             }
         }
         TextButton(onClick = { showEquipment = !showEquipment }) {
-            Text("Equipment · ${equipment.size} capabilities")
+            Text(
+                if (equipment.isEmpty()) "Equipment · bodyweight only"
+                else "Equipment · ${equipment.size} selected"
+            )
         }
         if (showEquipment) {
-            Text("Select complete setups. Bodyweight movements need no equipment checkbox.")
+            Text("Choose what you can really use. Bodyweight exercises are always included.")
             FlowRow(
                 horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
                 verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),

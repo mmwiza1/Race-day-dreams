@@ -123,7 +123,7 @@ class ExerciseSelection036Test {
         }
         // They come after every like-for-like alternative.
         val rope = choices("rope-climb", GymProgramme.Experience.EXPERIENCED).map { it.partial }
-        assertEquals(rope.sorted(), rope)
+        assertEquals(rope.sortedBy { if (it) 1 else 0 }, rope)
     }
 
     @Test

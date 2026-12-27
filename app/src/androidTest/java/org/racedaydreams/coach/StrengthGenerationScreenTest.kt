@@ -91,8 +91,8 @@ class StrengthGenerationScreenTest {
             }
         }
         await { model.state.value.draft?.id() == value.id() }
-        compose.onNodeWithText("Review every block").assertIsDisplayed()
-        click("Review activation")
+        compose.onNodeWithText("Programme preview").assertIsDisplayed()
+        click("Start this programme")
         compose.onNodeWithText("Keep reviewing").performClick()
         assertEquals(0, activations)
         assertNull(io { programmes.currentReference() })
@@ -105,13 +105,13 @@ class StrengthGenerationScreenTest {
     @Test
     fun templateConfigurationCreatesDatedEditablePreviewAndNeedsExplicitActivation() {
         install()
-        click("Configure 2-day Full Body")
+        click("Use 2-day Full Body")
         compose
             .onNodeWithText("Programme duration · weeks (1–26)")
             .performScrollTo()
             .performTextReplacement("4")
         androidx.test.espresso.Espresso.closeSoftKeyboard()
-        click("Generate saved preview")
+        click("Show programme preview")
         await { model.state.value.draft != null }
         val candidate = model.state.value.draft!!.programme()
         assertEquals("full-body-2", candidate.templateId())
@@ -122,11 +122,11 @@ class StrengthGenerationScreenTest {
         )
         assertFalse(candidate.tradeoffs().isEmpty())
         assertNull(io { programmes.currentReference() })
-        click("Review activation")
+        click("Start this programme")
         compose.onNodeWithText("Keep reviewing").performClick()
         assertNull(io { programmes.currentReference() })
-        click("Review activation")
-        compose.onNodeWithText("Activate programme").performClick()
+        click("Start this programme")
+        compose.onNodeWithText("Start programme").performClick()
         await { activations == 1 }
         assertEquals(candidate, io { programmes.programme(candidate.id(), 1) })
         assertTrue(io { CoachingStore(app).strength().isEmpty() })
@@ -229,7 +229,7 @@ class StrengthGenerationScreenTest {
             "${friendlyDate(mixed.date())} · ${mixed.definition().title()} · about ${mixed.estimatedMinutes()} min"
         // Each block first lists its next six workouts.
         while (compose.onAllNodesWithText(row).fetchSemanticsNodes().isEmpty()) compose
-            .onAllNodesWithText("Show more dated workouts")
+            .onAllNodesWithText("Show more workouts")
             .onFirst()
             .performScrollTo()
             .performClick()
@@ -261,8 +261,8 @@ class StrengthGenerationScreenTest {
         val arguments = androidx.test.platform.app.InstrumentationRegistry.getArguments()
         val large = arguments.getString("largeText") == "true"
         install(largeDark = large, dark = arguments.getString("part2Evidence") == "dark" || large)
-        click("Configure 4-day Upper / Lower")
-        click("Available equipment · 0 capabilities")
+        click("Use 4-day Upper / Lower")
+        click("Equipment · bodyweight only")
         compose.onNodeWithText("Barbells · 0 of 3").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Dumbbells", substring = false).performScrollTo()
         compose.reviewRootCapture(app, "programme-equipment")
@@ -274,12 +274,12 @@ class StrengthGenerationScreenTest {
     @Test
     fun darkLargeTextLibraryAndRecoveryRemainScrollableAndDoNotActivate() {
         install(largeDark = true)
-        compose.onNodeWithText("Templates & generation").assertIsDisplayed()
-        click("Configure 4-day Upper / Lower")
-        compose.onNodeWithText("Shape your programme").assertIsDisplayed()
-        click("Available equipment · 0 capabilities")
+        compose.onNodeWithText("Create gym programme").assertIsDisplayed()
+        click("Use 4-day Upper / Lower")
+        compose.onNodeWithText("Your programme choices").assertIsDisplayed()
+        click("Equipment · bodyweight only")
         compose.onNodeWithText("Dumbbells", substring = false).performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("Generate saved preview").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Show programme preview").performScrollTo().assertIsDisplayed()
         assertNull(io { programmes.currentReference() })
     }
 
@@ -358,7 +358,7 @@ class StrengthGenerationScreenTest {
         val original = model.state.value.draft!!
         compose.runOnIdle { model.activate(original, "initial-future-edit") { activations++ } }
         await { activations == 1 }
-        click("Review future programme changes")
+        click("Change future workouts")
         await { model.state.value.draft?.programme()?.parentRevision() == 1 }
         val future = model.state.value.draft!!
         assertEquals(original.programme().blocks(), future.programme().blocks())
@@ -374,8 +374,8 @@ class StrengthGenerationScreenTest {
             original.programme(),
             io { programmes.programme(original.programme().id(), 1) },
         )
-        click("Review activation")
-        compose.onNodeWithText("Activate programme").performClick()
+        click("Start this programme")
+        compose.onNodeWithText("Start programme").performClick()
         await { activations == 2 }
         assertEquals(2, io { programmes.currentReference()!!.revision() })
         assertEquals(edited.programme(), io { programmes.programme(original.programme().id(), 2) })
@@ -421,7 +421,7 @@ class StrengthGenerationScreenTest {
                 )!!
                 .execution()
         }
-        click("Review future programme changes")
+        click("Change future workouts")
         await { model.state.value.draft?.programme()?.parentRevision() == 1 }
         assertTrue(first.id() in model.state.value.protectedWorkoutIds)
         val before = model.state.value.draft!!
@@ -493,14 +493,14 @@ class StrengthGenerationScreenTest {
         val original = model.state.value.draft!!
         compose.runOnIdle { model.activate(original, "initial-frequency") { activations++ } }
         await { activations == 1 }
-        click("Review future programme changes")
+        click("Change future workouts")
         await { model.state.value.draft?.programme()?.parentRevision() == 1 }
         val future = model.state.value.draft!!
-        click("Regenerate future programme")
+        click("Change choices and plan future workouts again")
         compose.onNodeWithText("Start date · dd/mm/yyyy").assert(hasSetTextAction().not())
         click("2")
         compose.onNodeWithText("Customised structure").assertExists()
-        click("Generate saved preview")
+        click("Show programme preview")
         await { model.state.value.draft?.id() != future.id() }
         val candidate = model.state.value.draft!!.programme()
         assertEquals(2, candidate.settings().frequency())
@@ -508,8 +508,8 @@ class StrengthGenerationScreenTest {
         assertNull(candidate.templateId())
         assertEquals(original.programme().start(), candidate.start())
         assertEquals(1, io { programmes.currentReference()!!.revision() })
-        click("Review activation")
-        compose.onNodeWithText("Activate programme").performClick()
+        click("Start this programme")
+        compose.onNodeWithText("Start programme").performClick()
         await { activations == 2 }
         assertEquals(candidate, io { programmes.programme(candidate.id(), 2) })
         assertEquals(original.programme(), io { programmes.programme(candidate.id(), 1) })
@@ -557,8 +557,8 @@ class StrengthGenerationScreenTest {
         )
         assertEquals(1, io { programmes.currentReference()!!.revision() })
         click("Programme preview")
-        click("Review activation")
-        compose.onNodeWithText("Activate programme").performClick()
+        click("Start this programme")
+        compose.onNodeWithText("Start programme").performClick()
         await { activations == 2 }
         assertEquals(
             proposed.programme(),
@@ -907,7 +907,7 @@ class StrengthGenerationScreenTest {
             model.activate(model.state.value.draft!!, "history-second-revision") { activations++ }
         }
         await { activations == 2 }
-        click("Programme revision history")
+        click("Earlier versions")
         await { model.state.value.history.size == 2 }
         compose
             .onNode(hasScrollToIndexAction())
@@ -916,7 +916,7 @@ class StrengthGenerationScreenTest {
         await { model.state.value.historicalProgramme != null }
         assertEquals(original.programme(), model.state.value.historicalProgramme)
         compose.onNodeWithText("${original.programme().name()} · revision 1").assertIsDisplayed()
-        compose.onNodeWithText("Activate programme").assertDoesNotExist()
+        compose.onNodeWithText("Start programme").assertDoesNotExist()
         assertEquals(revision2, io { programmes.programme(original.programme().id(), 2) })
         assertEquals(2, io { programmes.currentReference()!!.revision() })
         assertEquals(evidence.toSet(), io { CoachingStore(app).strength().toSet() })
@@ -1090,7 +1090,7 @@ class StrengthGenerationScreenTest {
         val original = model.state.value.draft!!
         compose.runOnIdle { model.activate(original, "initial-programme-swap") { activations++ } }
         await { activations == 1 }
-        click("Review future programme changes")
+        click("Change future workouts")
         await { model.state.value.draft?.programme()?.parentRevision() == 1 }
         return original
     }
@@ -1132,11 +1132,13 @@ class StrengthGenerationScreenTest {
         await { model.state.value.draft != null }
     }
 
-    /** FUNC-02: "Create programme" opens here, so building one by hand must start from here too. */
+    /**
+     * FUNC-02: "Create gym programme" opens here, so building one by hand must start from here too.
+     */
     @Test
     fun buildingYourOwnStartsFromTheTemplatesPage() {
         install()
-        click("Build my own or open a draft")
+        click("Build my own programme")
         compose.runOnIdle { assertEquals(1, ownBuilds) }
     }
 

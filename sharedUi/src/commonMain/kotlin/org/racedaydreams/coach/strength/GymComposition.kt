@@ -39,6 +39,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.ChartHue
+import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.coach.Discipline
 import org.racedaydreams.coach.Eyebrow
 import org.racedaydreams.coach.Glyph
@@ -76,7 +77,12 @@ internal fun GymGlyphDisc(glyph: Glyph, size: Dp = 40.dp) {
  * the frozen hero action it can be disabled while saving or while a workout is unfinished.
  */
 @Composable
-internal fun GymStartAction(label: String, enabled: Boolean, onClick: () -> Unit) {
+internal fun GymStartAction(
+    label: String,
+    enabled: Boolean,
+    glyph: Glyph = Glyph.PLAY,
+    onClick: () -> Unit,
+) {
     val strength = Discipline.STRENGTH
     Button(
         onClick = onClick,
@@ -90,13 +96,32 @@ internal fun GymStartAction(label: String, enabled: Boolean, onClick: () -> Unit
         contentPadding = PaddingValues(horizontal = 20.dp, vertical = 14.dp),
         modifier = Modifier.fillMaxWidth().heightIn(min = 64.dp),
     ) {
-        GlyphIcon(Glyph.PLAY, androidx.compose.material3.LocalContentColor.current, 22.dp)
+        GlyphIcon(glyph, androidx.compose.material3.LocalContentColor.current, 22.dp)
         Spacer(Modifier.width(10.dp))
         Text(
             label,
             style = MaterialTheme.typography.titleMedium,
             fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
         )
+    }
+}
+
+/** The one main action of a strength page that does not start a workout (UI-05). */
+@Composable
+internal fun StrengthPrimaryButton(label: String, enabled: Boolean = true, onClick: () -> Unit) {
+    Button(
+        onClick = onClick,
+        enabled = enabled,
+        colors =
+            ButtonDefaults.buttonColors(
+                containerColor = Discipline.STRENGTH.accent(),
+                contentColor = Discipline.STRENGTH.onAccent(),
+            ),
+        contentPadding =
+            PaddingValues(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related),
+        modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+    ) {
+        Text(label, style = MaterialTheme.typography.labelLarge)
     }
 }
 

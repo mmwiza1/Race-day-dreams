@@ -831,7 +831,7 @@ final class NativeShellTests: XCTestCase {
         selectTab("Strength", in: app)
         XCTAssertTrue(control("Gym now", in: app).waitForExistence(timeout: 15))
         tap("Gym now", in: app)
-        tap("Build a workout", in: app)
+        tap("Build my own workout", in: app)
         tap("Add exercise", in: app)
         tap("Bench Press", in: app)
     }

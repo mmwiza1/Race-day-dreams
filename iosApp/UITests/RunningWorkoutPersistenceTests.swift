@@ -96,8 +96,9 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
     func testHistoricalStrengthWorkoutFeedsRecordsAndCanBeEditedAndDeleted() {
         let app = freshApp()
         selectTab("Strength", in: app)
-        tap("Log workout", in: app)
-        XCTAssertTrue(control("Log strength workout", in: app).waitForExistence(timeout: 15))
+        tap("Log a past workout", in: app)
+        // The form has the same title as the button, so wait for something only the form shows.
+        XCTAssertTrue(control("Change exercise", in: app).waitForExistence(timeout: 15))
         tap("Change exercise", in: app)
         tap("Search exercises by name or alias", in: app)
         XCTAssertTrue(app.keyboards.firstMatch.waitForExistence(timeout: 10))

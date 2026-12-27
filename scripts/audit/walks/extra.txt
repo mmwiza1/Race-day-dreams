@@ -2,7 +2,7 @@
 tab:Strength
 top
 stap:Gym now
-stap:Design a workout for me
+stap:Generate a workout
 stapx:Conditioning
 wait:1
 pages:cond-form:4
@@ -74,9 +74,9 @@ a pages:run-step:2
 == x-guard seed=hybrid
 tab:Strength
 top
-stap:Log workout
+stap:Log a past workout
 wait:1
-a stap:Log strength workout
+a stap:Log a past workout
 wait:1
 stap:Fill in last
 wait:1
@@ -140,8 +140,8 @@ pages:set-dream:3
 == x-small seed=hybrid
 tab:Strength
 top
-stap:Log workout
-a stap:Log strength workout
+stap:Log a past workout
+a stap:Log a past workout
 wait:1
 stap:Plates
 wait:1

@@ -27,7 +27,7 @@ fun SharedAuthoredProgrammeOverview(
 ) {
     CoachPage {
         ScreenHeader(Discipline.STRENGTH, Glyph.CALENDAR, "Gym programme", programme.name())
-        if (author != null) GymRowAction("Build or review programmes", true, author)
+        if (author != null) GymRowAction("Build my own programme", true, author)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
                 "Programme revision ${programme.revision()}",
@@ -100,8 +100,8 @@ fun SharedNoProgramme(
     Text(
         "Create one from your days, session length and equipment. Logging workouts and Gym now work without one."
     )
-    CoachButton("Create a gym programme", create)
-    if (author != null) GymRowAction("Build or review programmes", true, author)
+    StrengthPrimaryButton("Create gym programme", onClick = create)
+    if (author != null) GymRowAction("Build my own programme", true, author)
     SharedOlderProgrammes(older, formatDate)
 }
 

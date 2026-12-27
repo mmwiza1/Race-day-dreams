@@ -173,7 +173,7 @@ class Reliability0351ScreenTest {
                 createStrength = { actions.add("create") },
             )
         }
-        press("Create a strength programme")
+        press("Create gym programme")
         press("Set my goal")
         compose.runOnIdle { assertEquals(listOf("create", "goal"), actions) }
     }

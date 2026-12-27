@@ -835,7 +835,7 @@ class CoachingScreenshotTest {
         capture("training-trends")
         back()
         click("Strength")
-        await("Log workout")
+        await("Log a past workout")
         capture("strength")
         compose.onNodeWithTag("strength-muscle-map").performScrollTo()
         compose.waitForIdle()
@@ -942,13 +942,13 @@ class CoachingScreenshotTest {
         capture("exercise-plank-howto")
         back()
         back()
-        compose.onNodeWithText("Log workout").performScrollTo().performClick()
+        compose.onNodeWithText("Log a past workout").performScrollTo().performClick()
         compose.waitForIdle()
-        await("Log strength workout")
-        click("Log strength workout")
+        await("Log a past workout")
+        click("Log a past workout")
         compose.onNodeWithText("Copy all sets from last time").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Last time").assertIsDisplayed()
-        compose.onNode(hasText("Log strength workout") and isHeading()).assertIsDisplayed()
+        compose.onNode(hasText("Log a past workout") and isHeading()).assertIsDisplayed()
         capture("strength-log-previous")
         compose.onNodeWithText("Change exercise").performScrollTo().performClick()
         compose.onNodeWithTag("exercise-search").performTextReplacement("Plank")
@@ -1475,7 +1475,7 @@ class CoachingScreenshotTest {
                             hasClickAction()
                     )
                     .performClick()
-                await("Log workout")
+                await("Log a past workout")
                 compose.onNodeWithText("Strength trends").performScrollTo().performClick()
                 await("See what you recorded, rather than what your programme planned.")
                 await("This week so far")
@@ -1665,7 +1665,7 @@ class CoachingScreenshotTest {
                             hasClickAction()
                     )
                     .performClick()
-                await("Log workout")
+                await("Log a past workout")
                 compose.onNodeWithText("Exercises").performScrollTo().performClick()
                 awaitExerciseSearch()
                 compose
@@ -1715,7 +1715,7 @@ class CoachingScreenshotTest {
                             hasClickAction()
                     )
                     .performClick()
-                await("Log workout")
+                await("Log a past workout")
                 compose.onNodeWithText("Exercises").performScrollTo().performClick()
                 awaitExerciseSearch()
                 for (id in ExpandedExerciseGuides.identities().sorted()) {
@@ -1807,7 +1807,7 @@ class CoachingScreenshotTest {
                             hasClickAction()
                     )
                     .performClick()
-                await("Log workout")
+                await("Log a past workout")
                 compose.onNodeWithText("Exercises").performScrollTo().performClick()
                 awaitExerciseSearch()
                 val list = compose.onNodeWithTag("exercise-browser-list")
@@ -2094,7 +2094,7 @@ class CoachingScreenshotTest {
                             hasClickAction()
                     )
                     .performClick()
-                await("Log workout")
+                await("Log a past workout")
                 compose
                     .onNodeWithText("Recovery & training balance")
                     .performScrollTo()
@@ -2144,7 +2144,7 @@ class CoachingScreenshotTest {
                 if (savedId == null) {
                     scenario = ActivityScenario.launch(CoachActivity::class.java)
                     openGymNow()
-                    compose.onNodeWithText("Build a workout").performScrollTo().performClick()
+                    compose.onNodeWithText("Build my own workout").performScrollTo().performClick()
                     await("Workout name")
                     scenario?.onActivity { activity ->
                         val model = ViewModelProvider(activity)[GymNowViewModel::class.java]
@@ -2249,7 +2249,7 @@ class CoachingScreenshotTest {
             scenario = ActivityScenario.launch(CoachActivity::class.java)
             openGymNow()
             capture("gym-now")
-            compose.onNodeWithText("Build a workout").performScrollTo().performClick()
+            compose.onNodeWithText("Build my own workout").performScrollTo().performClick()
             await("Workout name")
             scenario?.onActivity { activity ->
                 val model = ViewModelProvider(activity)[GymNowViewModel::class.java]
@@ -2705,17 +2705,14 @@ class CoachingScreenshotTest {
                             android.content.res.Configuration.UI_MODE_NIGHT_MASK,
                     )
                 compose.onNodeWithText("Plan").performClick()
-                await("Build or review programmes")
-                compose
-                    .onNodeWithText("Build or review programmes")
-                    .performScrollTo()
-                    .performClick()
+                await("Build my own programme")
+                compose.onNodeWithText("Build my own programme").performScrollTo().performClick()
                 await("Saved drafts")
                 compose.onNodeWithText("Open draft").performScrollTo().performClick()
                 await("Programme builder")
                 compose.onNodeWithText("Programme builder").assertIsDisplayed()
                 capture("strength-programme-builder$suffix")
-                compose.onNodeWithText("Preview programme").performScrollTo().performClick()
+                compose.onNodeWithText("Show programme preview").performScrollTo().performClick()
                 await("Review programme")
                 compose.onNodeWithText("Review programme").assertIsDisplayed()
                 capture("strength-programme-preview$suffix")
@@ -2809,8 +2806,8 @@ class CoachingScreenshotTest {
                 shell("cmd uimode night ${if (suffix == "-dark") "yes" else "no"}")
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 await("Your strength training")
-                compose.onNodeWithText("Create a gym programme").performScrollTo().performClick()
-                await("Templates & generation")
+                compose.onNodeWithText("Create gym programme").performScrollTo().performClick()
+                await("Create gym programme")
                 if (suffix == "-large-font")
                     Assert.assertTrue(context.resources.configuration.fontScale >= 1.99f)
                 if (suffix == "-dark")
@@ -2819,11 +2816,11 @@ class CoachingScreenshotTest {
                         context.resources.configuration.uiMode and
                             android.content.res.Configuration.UI_MODE_NIGHT_MASK,
                     )
-                compose.onNodeWithText("Templates & generation").assertIsDisplayed()
+                compose.onNodeWithText("Create gym programme").assertIsDisplayed()
                 capture("strength-templates$suffix")
                 compose.onNodeWithText("Open Strength development").performScrollTo().performClick()
-                await("Review every block")
-                compose.onNodeWithText("Review every block").assertIsDisplayed()
+                await("Programme preview")
+                compose.onNodeWithText("Programme preview").assertIsDisplayed()
                 capture("strength-generated-preview$suffix")
                 val workout = programme.workouts().minBy { it.date() }
                 compose
@@ -2832,14 +2829,17 @@ class CoachingScreenshotTest {
                     )
                     .performScrollTo()
                     .performClick()
-                await("Dated workout")
-                compose.onNodeWithText("Dated workout").assertIsDisplayed()
+                await("Planned workout")
+                compose.onNodeWithText("Planned workout").assertIsDisplayed()
                 capture("strength-generated-workout$suffix")
                 compose.onNodeWithText("Programme preview").performScrollTo().performClick()
-                await("Review every block")
-                compose.onNodeWithText("Generate another preview").performScrollTo().performClick()
-                await("Shape your programme")
-                compose.onNodeWithText("Shape your programme").assertIsDisplayed()
+                await("Programme preview")
+                compose
+                    .onNodeWithText("Change choices and plan again")
+                    .performScrollTo()
+                    .performClick()
+                await("Your programme choices")
+                compose.onNodeWithText("Your programme choices").assertIsDisplayed()
                 capture("strength-template-settings$suffix")
                 Assert.assertNull(SqliteStrengthProgrammingRepository(context).currentReference())
                 Assert.assertTrue(CoachingStore(context).strength().isEmpty())
@@ -2917,23 +2917,17 @@ class CoachingScreenshotTest {
                     .performClick()
                 await("Gym programme")
                 compose.onNodeWithText("Gym programme").performScrollTo().performClick()
-                await("Build or review programmes")
-                compose
-                    .onNodeWithText("Build or review programmes")
-                    .performScrollTo()
-                    .performClick()
+                await("Build my own programme")
+                compose.onNodeWithText("Build my own programme").performScrollTo().performClick()
                 await("Saved drafts")
                 compose
                     .onNodeWithText("Templates & generated programmes")
                     .performScrollTo()
                     .performClick()
-                await("Templates & generation")
-                compose
-                    .onNodeWithText("Review future programme changes")
-                    .performScrollTo()
-                    .performClick()
-                await("Review every block")
-                compose.onNodeWithText("Review every block").assertIsDisplayed()
+                await("Create gym programme")
+                compose.onNodeWithText("Change future workouts").performScrollTo().performClick()
+                await("Programme preview")
+                compose.onNodeWithText("Programme preview").assertIsDisplayed()
                 compose.onNodeWithText("Proposed revision 2", substring = true).assertExists()
                 if (suffix == "-large-font")
                     Assert.assertTrue(context.resources.configuration.fontScale >= 1.99f)
@@ -2945,11 +2939,11 @@ class CoachingScreenshotTest {
                     )
                 capture("strength-future-preview$suffix")
                 compose
-                    .onNodeWithText("Regenerate future programme")
+                    .onNodeWithText("Change choices and plan future workouts again")
                     .performScrollTo()
                     .performClick()
-                await("Shape your programme")
-                compose.onNodeWithText("Shape your programme").assertIsDisplayed()
+                await("Your programme choices")
+                compose.onNodeWithText("Your programme choices").assertIsDisplayed()
                 compose.onNodeWithText("Start date · dd/mm/yyyy").assert(hasSetTextAction().not())
                 capture("strength-future-settings$suffix")
                 Assert.assertEquals(1, repository.currentReference()!!.revision())
@@ -3082,17 +3076,14 @@ class CoachingScreenshotTest {
                     .performClick()
                 await("Gym programme")
                 compose.onNodeWithText("Gym programme").performScrollTo().performClick()
-                await("Build or review programmes")
-                compose
-                    .onNodeWithText("Build or review programmes")
-                    .performScrollTo()
-                    .performClick()
+                await("Build my own programme")
+                compose.onNodeWithText("Build my own programme").performScrollTo().performClick()
                 await("Saved drafts")
                 // Both screens can publish labels while their initial database reads are pending.
                 openReadyAction("Templates & generated programmes")
-                await("Templates & generation")
+                await("Create gym programme")
                 if (kind == "history") {
-                    openReadyAction("Programme revision history")
+                    openReadyAction("Earlier versions")
                     await("Review ${programme.name()} revision 1")
                     compose
                         .onNode(hasScrollToIndexAction())
@@ -3101,10 +3092,10 @@ class CoachingScreenshotTest {
                     await("${programme.name()} · revision 1")
                     compose.onNodeWithText("${programme.name()} · revision 1").assertIsDisplayed()
                 } else {
-                    openReadyAction("Review future programme changes")
+                    openReadyAction("Change future workouts")
                     // API 28 software emulation can still be persisting the full durable
                     // preview at the ordinary UI deadline. Keep the actual preview assertion.
-                    await("Review every block", timeoutMillis = 60000)
+                    await("Programme preview", timeoutMillis = 60000)
                     val workout = programme.workouts().first()
                     compose
                         .onNodeWithText(
@@ -3112,7 +3103,7 @@ class CoachingScreenshotTest {
                         )
                         .performScrollTo()
                         .performClick()
-                    await("Dated workout")
+                    await("Planned workout")
                     compose
                         .onNodeWithText(
                             if (kind == "progression")
@@ -4999,7 +4990,7 @@ class CoachingScreenshotTest {
             awaitMaterialWideWindow(minimumFontScale = 1.99f)
             // Every destination remains reachable when enlarged labels exceed the rail viewport.
             compose.onNodeWithText("Strength").performScrollTo().assertIsDisplayed().performClick()
-            await("Log workout")
+            await("Log a past workout")
             compose.onNodeWithText("Home").performScrollTo().performClick()
             awaitHomeReady(false)
             capture("home-material-wide-large-font")
@@ -5194,7 +5185,7 @@ class CoachingScreenshotTest {
         compose
             .onNode((hasText("Strength") or hasContentDescription("Strength")) and hasClickAction())
             .performClick()
-        await("Log workout")
+        await("Log a past workout")
         compose.onNodeWithText("Gym now").performScrollTo().performClick()
         await("Train your way")
         awaitGymReady()
@@ -5599,7 +5590,7 @@ class CoachingScreenshotTest {
 
     private fun awaitHomeReady(
         strength: Boolean,
-        expectedAction: String = if (strength) "Log today's workout" else "Run now",
+        expectedAction: String = if (strength) "Log this workout by hand" else "Run now",
     ) {
         compose.waitUntil(20000) {
             // Use this scenario's model as well as semantics: a retiring activity's

@@ -198,6 +198,259 @@ class CriticalJourneysTest {
         assertEquals(emptyList(), app.state.generatedMissingGoals)
     }
 
+    /** 0.36 (UX-11): forms start from recorded workouts, then from the programme in use. */
+    @Test
+    fun formsStartFromWhatIsRecordedAndNeverChangeTheProgramme() {
+        val app = App()
+        app.act { app.model.refresh() }
+        assertEquals(SuggestedSetup(), app.state.suggested)
+        repeat(3) {
+            app.act {
+                app.model.generate(
+                    GymNowWorkouts.Request(
+                        30,
+                        setOf("dumbbells", "bench"),
+                        GymNowWorkouts.Focus.UPPER,
+                        GymProgramme.Goal.GENERAL,
+                        GymProgramme.Experience.BEGINNER,
+                        GymProgramme.Priority.STRENGTH_FIRST,
+                        GymProgramme.Effort.RPE,
+                    )
+                )
+            }
+            app.act { app.model.startGenerated {} }
+            assertEquals(GymExecution.Origin.GENERATED, app.execution.origin())
+            app.act { app.model.updateForm { it.copy(kilograms = "12", repetitions = "10") } }
+            app.act { app.model.saveSet() }
+            seconds += 1800
+            app.act { app.model.finish(true) }
+        }
+        val recorded = app.state.suggested
+        assertEquals(SuggestedSetup.Source.WORKOUTS, recorded.source)
+        assertTrue("dumbbells" in recorded.labels())
+        assertFalse("full gym" in recorded.labels())
+
+        val model = planner(app)
+        assertEquals(recorded.equipment, settle(model) { reload() }.suggested.equipment)
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        val state = plan(model, 4, days, null, setOf(ExerciseMetadata.Equipment.KETTLEBELLS))
+        assertEquals(8, state.overview!!.total)
+        assertEquals(listOf("kettlebells"), state.overview!!.equipment)
+        settle(model) { activate(state.draft!!, "accept", {}) }
+
+        app.act { app.model.refresh() }
+        assertEquals(SuggestedSetup.Source.PROGRAMME, app.state.suggested.source)
+        assertTrue("kettlebells" in app.state.suggested.labels())
+        // A workout for other equipment today leaves the programme's own choices alone.
+        app.act {
+            app.model.generate(
+                GymNowWorkouts.Request(
+                    20,
+                    setOf("full gym"),
+                    GymNowWorkouts.Focus.FULL_BODY,
+                    GymProgramme.Goal.STRENGTH,
+                    GymProgramme.Experience.EXPERIENCED,
+                    GymProgramme.Priority.STRENGTH_FIRST,
+                    GymProgramme.Effort.RPE,
+                )
+            )
+        }
+        assertEquals(
+            state.draft!!.programme().settings(),
+            app.programmes
+                .currentReference()!!
+                .let { app.programmes.programme(it.id(), it.revision())!! }
+                .settings(),
+        )
+    }
+
+    /**
+     * 0.36: one programme from first preview to its replacement, through real storage: edited,
+     * used, interrupted by a restart, stopped early, corrected, progressed from the evidence,
+     * replaced, and restored elsewhere with every earlier version and result as it was.
+     */
+    @Test
+    fun aProgrammeIsMadeUsedCorrectedProgressedReplacedAndRestored() {
+        val app = App()
+        app.act { app.model.refresh() }
+        app.activeGoal()
+        val model = planner(app)
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        val previewed = plan(model, 6, days, null).draft!!.programme()
+        assertNull(app.programmes.currentReference(), "A preview changes nothing")
+        assertTrue(
+            previewed.workouts().any { w ->
+                w.definition().slots().any { it.exercise().id() == "bench-press" }
+            }
+        )
+        // Edited before it is accepted.
+        val opening = previewed.workouts().first()
+        val dropped = opening.definition().slots().last()
+        val edited = settle(model) { removeSlot(opening.id(), dropped.id()) }.draft!!
+        settle(model) { activate(edited, "accept-1", {}) }
+        val first = app.programmes.currentReference()!!
+        fun stored(reference: StrengthProgrammingRepository.Reference, from: App = app) =
+            from.programmes.programme(reference.id(), reference.revision())!!
+        assertEquals(edited.programme().workouts(), stored(first).workouts())
+        assertFalse(
+            stored(first).workouts().first().definition().slots().any { it.id() == dropped.id() }
+        )
+
+        fun lift(app: App, kilograms: String, repetitions: String) {
+            app.act {
+                app.model.updateForm {
+                    it.copy(kilograms = kilograms, repetitions = repetitions, effort = "7")
+                }
+            }
+            app.act { app.model.saveSet() }
+        }
+        /** Every set of the goal lift, and one set of everything else. */
+        fun train(app: App, workout: StrengthProgramme.Workout, kilograms: String) {
+            app.act { app.model.refresh() }
+            app.act { app.model.startPlanned(workout.id()) {} }
+            for (slot in
+                workout.definition().slots().filter { it.exercise().id() == "bench-press" }) {
+                app.act { app.model.select(slot.id()) }
+                repeat(slot.target()!!.sets()) {
+                    seconds += 180
+                    lift(app, kilograms, "${slot.target()!!.maximumReps()}")
+                }
+            }
+            seconds += 600
+            app.act { app.model.finish(true) }
+        }
+
+        // Interrupted after one set: the app restarts, the workout and programme are both there.
+        app.act { app.model.refresh() }
+        app.act { app.model.startPlanned(opening.id()) {} }
+        val bench =
+            app.execution.prescription()!!.slots().first { it.exercise().id() == "bench-press" }
+        app.act { app.model.select(bench.id()) }
+        lift(app, "60", "${bench.target()!!.maximumReps()}")
+        process = "after-restart"
+        seconds += 300
+        val again = App(app.db)
+        again.act { again.model.refresh() }
+        assertEquals(first.id(), again.state.programme!!.id())
+        again.act { again.model.recover(again.gym.unfinished().single().id()!!) {} }
+        again.act { again.model.resume() }
+        assertEquals(1, again.execution.actualSets().size)
+        repeat(bench.target()!!.sets() - 1) {
+            seconds += 180
+            lift(again, "60", "${bench.target()!!.maximumReps()}")
+        }
+        again.act { again.model.finish(true) }
+        val partial = again.gym.recentActual(5).single()
+        assertEquals(bench.target()!!.sets(), partial.exercises().sumOf { it.sets().size })
+        again.act { again.model.refresh() }
+        assertTrue(opening.id() in again.state.completedProgrammeSessions)
+
+        // Corrected afterwards: the workout keeps its place in the programme.
+        val form =
+            HistoricalStrengthForm(
+                partial,
+                today(),
+                ExerciseCatalog.exercises(),
+                MassUnit.KG,
+                false,
+                ::id,
+            )
+        form.openExercise("bench-press", 0)
+        form.editSet(0, false)
+        form.enterLoad("62.5")
+        assertTrue(form.commitSet(false))
+        assertTrue(form.saveExercise(false))
+        again.coaching.saveStrength(form.finish(partial.id(), now(), LocalZone.SYSTEM))
+        assertEquals(
+            62.5,
+            again.gym.recentActual(5).single().exercises().single().sets().maxOf { it.kilograms() },
+        )
+        again.act { again.model.refresh() }
+        assertTrue(opening.id() in again.state.completedProgrammeSessions)
+
+        // More evidence, then a reviewed change to what is still to come.
+        for (workout in
+            stored(first)
+                .workouts()
+                .drop(1)
+                .filter { w -> w.definition().slots().any { it.exercise().id() == "bench-press" } }
+                .take(3)) {
+            seconds =
+                java.time.Duration.between(
+                        start,
+                        workout.date().atTime(9, 0).toInstant(ZoneOffset.UTC),
+                    )
+                    .seconds
+            train(again, workout, "62.5")
+        }
+        seconds += 3600
+        val planner = planner(again)
+        settle(planner) { reload() }
+        val future = settle(planner) { prepareFuture {} }
+        val done = again.gym.recentActual(20)
+        assertEquals(4, future.protectedWorkoutIds.size)
+        val ahead =
+            future.draft!!.programme().workouts().filter { it.id() !in future.protectedWorkoutIds }
+        val target =
+            ahead
+                .filter { it.date().isAfter(today()) }
+                .firstNotNullOf { w ->
+                    w.definition()
+                        .slots()
+                        .firstOrNull { it.exercise().id() == "bench-press" }
+                        ?.let { w to it }
+                }
+        val advice =
+            settle(planner) { reviewProgression(target.first.id(), target.second.id()) }
+                .progressionReview!!
+                .advice
+        assertTrue(advice.reason().isNotBlank())
+        if (advice.proposedTarget() != null) settle(planner) { saveProgressionProposal() }
+        else
+            settle(planner) {
+                removeSlot(target.first.id(), target.first.definition().slots().last().id())
+            }
+        settle(planner) { activate(planner.state.value.draft!!, "accept-2", {}) }
+        val second = again.programmes.currentReference()!!
+        assertEquals(first.id(), second.id())
+        assertTrue(second.revision() > first.revision())
+        assertEquals(edited.programme().workouts(), stored(first, again).workouts())
+
+        // Replaced by a different programme; the old one and its results stay what they were.
+        val next = plan(planner, 4, setOf(DayOfWeek.TUESDAY), null)
+        settle(planner) { activate(next.draft!!, "accept-3", {}) }
+        val third = again.programmes.currentReference()!!
+        assertNotEquals(first.id(), third.id())
+        assertEquals(edited.programme().workouts(), stored(first, again).workouts())
+        assertEquals(done, again.gym.recentActual(20))
+
+        // Restored elsewhere: the same versions, results, goal, bests and links to the plan.
+        var bytes = ByteArray(0)
+        again.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        assertEquals(third, restored.programmes.currentReference())
+        for (version in listOf(first, second, third)) assertEquals(
+            stored(version, again),
+            stored(version, restored),
+        )
+        assertEquals(done, restored.gym.recentActual(20))
+        assertEquals(again.goals.goals(), restored.goals.goals())
+        assertEquals(
+            completedGymSessions(again.db, first.id()),
+            completedGymSessions(restored.db, first.id()),
+        )
+        assertEquals(4, completedGymSessions(restored.db, first.id()).size)
+        val bests = StrengthRecords.best(StrengthRecords.progression(done, now()))
+        assertTrue(bests.isNotEmpty())
+        assertEquals(
+            bests,
+            StrengthRecords.best(StrengthRecords.progression(restored.gym.recentActual(20), now())),
+        )
+        restored.act { restored.model.refresh() }
+        assertEquals(third.id(), restored.state.programme!!.id())
+    }
+
     private fun planner(app: App): SharedStrengthGenerationCoordinator {
         val retained = arrayOfNulls<String>(1)
         return SharedStrengthGenerationCoordinator(
@@ -912,7 +1165,7 @@ class CriticalJourneysTest {
                 .filter { it.kind == WorkoutBlock.Kind.TIMED && it.seconds!! >= 600 }
                 .map { it.seconds },
         )
-        app.act { app.model.startGenerated(true) {} }
+        app.act { app.model.startGenerated {} }
 
         // Whole rounds, one counted only, and part of a round when the time is up.
         app.open(planned.blocks[0])

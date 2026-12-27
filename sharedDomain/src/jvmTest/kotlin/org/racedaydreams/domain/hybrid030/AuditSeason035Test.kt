@@ -184,7 +184,7 @@ class AuditSeason035Test {
                             GymProgramme.Experience.INTERMEDIATE,
                             gymDays,
                             3,
-                            60,
+                            System.getenv("AUDIT_GYM_MINUTES")?.toInt() ?: 60,
                             GymNowWorkouts.capabilities(setOf("full gym")),
                         ),
                         start,

@@ -7,7 +7,7 @@ pages:gymnow:4
 == gym-design seed=hybrid audit
 tab:Strength
 tap:Gym now
-stap:Design a workout for me
+stap:Generate a workout
 pages:design:5
 stap:Review suggested workout
 wait:4
@@ -27,7 +27,7 @@ pages:add-exercise:2
 == gym-build seed=hybrid audit
 tab:Strength
 tap:Gym now
-stap:Build a workout
+stap:Build my own workout
 pages:build:4
 stap:Add exercise
 pages:choose-exercise:2
@@ -36,9 +36,9 @@ wait:1
 pages:build-one:4
 == gym-log seed=hybrid audit
 tab:Strength
-tap:Log workout
+tap:Log a past workout
 pages:log:5
-a stap:Log strength workout
+a stap:Log a past workout
 stap:Save
 shot:log-invalid
 == gym-history seed=hybrid audit

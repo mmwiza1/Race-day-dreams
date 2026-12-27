@@ -61,7 +61,7 @@ import org.racedaydreams.domain.strength.*
             }
         } else {
             if (savedWorkout) StrengthSavedNotice()
-            CoachButton("Log strength workout") {
+            CoachButton("Log a past workout") {
                 if (!draftPending) routineDate = null
                 savedWorkout = false
                 logging = true

@@ -202,7 +202,7 @@ sealed class IosRoute(
      */
     data class StrengthLog(val activityId: String? = null, val plannedDate: LocalDate? = null) :
         IosRoute(
-            if (activityId == null) "Log workout" else "Edit workout",
+            if (activityId == null) "Log a past workout" else "Edit workout",
             ColourDiscipline.STRENGTH,
             "STRENGTH_LOG",
         )

@@ -254,7 +254,7 @@ private fun RunningTodayScreen(
                 style = MaterialTheme.typography.bodyLarge,
             )
             if (hasRoute("gym-programme-templates"))
-                HeroPrimaryAction(Discipline.STRENGTH, "Create a strength programme") {
+                HeroPrimaryAction(Discipline.STRENGTH, "Create gym programme") {
                     quick("gym-programme-templates")
                 }
         } else {
@@ -307,7 +307,7 @@ private fun RunningTodayScreen(
                     onClick = { quick("gym-programme-templates") },
                     modifier = Modifier.heightIn(min = 48.dp),
                 ) {
-                    Text("Create a strength programme")
+                    Text("Create gym programme")
                 }
             }
 
@@ -500,7 +500,7 @@ private fun RunningTodayScreen(
         ActionRow("View activity history", null, null, onClick = history)
     }
     ActionGroup("Log and adjust", glyph = Glyph.LIST, hue = ChartHue.TEAL) {
-        ActionRow("Log strength", "Record a gym session you did") { quick("strength/log") }
+        ActionRow("Log a past workout", "Record a gym session you did") { quick("strength/log") }
         if (hasRoute("progress/weight")) ActionRow("Add weight") { quick("progress/weight") }
         ActionRow("Not feeling 100%?", "Check in and make the next day or two easier") {
             if (hasRoute("check-in")) quick("check-in") else weekly()

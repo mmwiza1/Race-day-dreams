@@ -202,7 +202,7 @@ class HybridCoaching030Test {
         await("Not feeling 100%?")
         capture("01-home-hybrid-day")
         // UX26-004: a chosen strength day is an intention with a direct next step.
-        compose.onNodeWithText("Create a strength programme").bring().assertExists()
+        compose.onNodeWithText("Create gym programme").bring().assertExists()
         capture("02-home-intended-strength-day")
 
         val before = runs()

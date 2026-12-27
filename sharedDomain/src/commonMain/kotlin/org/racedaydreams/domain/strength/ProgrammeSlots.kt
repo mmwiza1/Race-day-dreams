@@ -278,9 +278,24 @@ internal object ProgrammeSlots {
                         val shortLower =
                             if (singleLegDay(settings, lowerOrdinal, squatEmphasis))
                                 slot("single leg", Kind.MAIN, unilateral, Role.UNILATERAL)
+                            else if (
+                                running &&
+                                    settings.frequency() == 2 &&
+                                    settings.sessionMinutes() > 20 &&
+                                    !squatEmphasis
+                            )
+                            // 0.36: two short runner's sessions have no room for a separate
+                            // single-leg exercise, so the hip hinge is done one leg at a time.
+                            slot(
+                                    "hinge",
+                                    Kind.MAIN,
+                                    listOf("single-leg-rdl") + hinge,
+                                    Role.HINGE,
+                                    Role.HIP_EXTENSION,
+                                )
                             else lowerMain
                         val lowerFollow =
-                            if (shortLower === lowerMain) lowerSecondary else otherPattern
+                            if (shortLower.name == lowerMain.name) lowerSecondary else otherPattern
                         // After power and leg work, 20 minutes hold one upper-body lift: pull and
                         // push take turns.
                         val pullFirst =
@@ -333,7 +348,13 @@ internal object ProgrammeSlots {
         // template (upper-back work after pressing, a second row after vertical pulling, the
         // missing hip-extension pattern, arms after a full-body session). They are tried last, so
         // they only appear when time remains; they never add conditioning or repeat a movement.
-        if (settings.sessionMinutes() < 60 || running && template == "Lower") return withQuads
+        // Calves have no slot of their own on a full-body day, so they are offered last of all.
+        val calves =
+            if (short(settings) || withQuads.any { it.name == calfSlot.name }) emptyList()
+            else if (template in setOf("Upper", "Push", "Pull")) emptyList()
+            else listOf(Slot(calfSlot.name, calfSlot.kind, calf, calfSlot.roles, extra = true))
+        if (settings.sessionMinutes() < 60 || running && template == "Lower")
+            return withQuads + calves
         val extra =
             when (template) {
                 "Push" ->
@@ -370,7 +391,8 @@ internal object ProgrammeSlots {
         return withQuads +
             extra
                 .filter { e -> withQuads.none { it.name == e.name } }
-                .map { Slot(it.name, it.kind, it.preferred, it.roles, it.rotate, true) }
+                .map { Slot(it.name, it.kind, it.preferred, it.roles, it.rotate, true) } +
+            calves
     }
 
     /** Sessions of 30 minutes or less, which fit the main patterns plus at most one or two more. */

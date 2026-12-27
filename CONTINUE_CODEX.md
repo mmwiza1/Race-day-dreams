@@ -35,7 +35,12 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   their originals stay readable. `OneProgrammeArchitecture036Test` fails if released code can create an older block again. Never add a second route.
 - Tests seed older blocks with `OlderGymBlocks` (shared storage tests and Android tests), and build a current programme with `StrengthFixtures`.
 - `22D-EXERCISE-SELECTION.md`: beginner pulling, reviewed partial alternatives, goals a plan leaves out, length rules for conditioning and HYROX.
-- Progress: 22A to 22D done. Next: 22E (programme form and Gym Now entry, prefilled from what the app knows).
+- `22E-CREATION-AND-GYM-NOW.md`: Gym Now leads with the likeliest choice, forms start from `SuggestedSetup`, and the preview opens with `ProgrammeOverview`.
+  One name for each action. Reuse those names in tests, walks and Swift.
+- Upgrade check: `scripts/upgrade-snapshot.py` proves an older block becomes the same programme, session by session. A HYROX race is seeded too.
+- Assurance: `Assurance036Test` (180 programmes, `ASSURANCE_OUT` writes tables), `Timings036Test`, `AuditSeason035Test` (`AUDIT_GYM_MINUTES`),
+  and walk `r36` in `scripts/audit/walks`.
+- Progress: 22A to 22E done. 22F (assurance) is in progress; then 22G (release).
 
 ## Previous checkpoint — 0.35.1-test1 / 53 published
 

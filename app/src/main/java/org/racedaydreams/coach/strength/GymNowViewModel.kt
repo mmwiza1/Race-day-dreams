@@ -142,7 +142,7 @@ class GymNowViewModel(application: Application, retained: SavedStateHandle) :
 
     fun generate(request: GymNowWorkouts.Request) = shared.generate(request)
 
-    fun startGenerated(quick: Boolean, onReady: () -> Unit) = shared.startGenerated(quick, onReady)
+    fun startGenerated(onReady: () -> Unit) = shared.startGenerated(onReady)
 
     fun newBuilder() = shared.newBuilder()
 

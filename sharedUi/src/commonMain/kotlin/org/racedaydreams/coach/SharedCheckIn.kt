@@ -345,7 +345,7 @@ fun StrengthHomeNotes(
                 { quick("gym-programme-templates") },
                 Modifier.fillMaxWidth().heightIn(min = 48.dp),
             ) {
-                Text("Create a strength programme")
+                Text("Create gym programme")
             }
         }
     if (

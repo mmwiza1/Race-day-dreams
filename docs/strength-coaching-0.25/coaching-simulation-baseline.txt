@@ -80,15 +80,13 @@ settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 min
 
 ## P6b bodyweight only (S7 equipment restriction)
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=45 equipment=[bodyweight]
-  MONDAY Full body 1: bodyweight-squat 2x8-12, push-up 2x8-12, prone-y-raise 2x8-12, single-leg-glute-bridge 2x8-12, plank 2x30s, pike-push-up 3x6-10 | est. 29 min of 45 | model 31 min
-  WEDNESDAY Full body 2: glute-bridge 2x8-12, pike-push-up 3x6-10, prone-y-raise 2x8-12, reverse-lunge-bodyweight 2x8-12, dead-bug 2x8-12, push-up 2x8-12, squat-pulse 2x8-12 | est. 33 min of 45 | model 36 min
-  FRIDAY Full body 3: bodyweight-squat 2x8-12, push-up 2x8-12, prone-y-raise 2x8-12, single-leg-glute-bridge 2x8-12, side-plank 2x30s, pike-push-up 3x6-10 | est. 29 min of 45 | model 32 min
+  MONDAY Full body 1: bodyweight-squat 2x8-12, push-up 2x8-12, prone-y-raise 2x8-12, single-leg-glute-bridge 2x8-12, plank 2x30s, pike-push-up 3x6-10, single-leg-calf-raise-bodyweight 2x8-12 | est. 33 min of 45 | model 36 min
+  WEDNESDAY Full body 2: glute-bridge 2x8-12, pike-push-up 3x6-10, prone-y-raise 2x8-12, reverse-lunge-bodyweight 2x8-12, dead-bug 2x8-12, push-up 2x8-12, squat-pulse 2x8-12, single-leg-calf-raise-bodyweight 2x8-12 | est. 37 min of 45 | model 41 min
+  FRIDAY Full body 3: bodyweight-squat 2x8-12, push-up 2x8-12, prone-y-raise 2x8-12, single-leg-glute-bridge 2x8-12, side-plank 2x30s, pike-push-up 3x6-10, single-leg-calf-raise-bodyweight 2x8-12 | est. 33 min of 45 | model 37 min
   six-week movement roles: SQUAT=yes HINGE=NO UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=NO VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 11 (bodyweight-squat, dead-bug, glute-bridge, pike-push-up, plank, prone-y-raise, push-up, reverse-lunge-bodyweight, side-plank, single-leg-glute-bridge, squat-pulse); weekly sessions identical across weeks: false
+  six-week distinct exercises: 12 (bodyweight-squat, dead-bug, glute-bridge, pike-push-up, plank, prone-y-raise, push-up, reverse-lunge-bodyweight, side-plank, single-leg-calf-raise-bodyweight, single-leg-glute-bridge, squat-pulse); weekly sessions identical across weeks: false
   tradeoff: Original planning heuristics: adjust effort and volume to your experience; prescriptions are not actual sets.
   tradeoff: No row or pull-up fits your equipment. Prone raises or band pull-aparts train the upper back instead; they are not equivalent to a row. Dumbbells, a cable or row machine, a pull-up bar or a band with a secure anchor would add one.
-  tradeoff: Full body 2: Estimated about 38 of 45 minutes: your shoulders already have enough direct work, and nothing else suitable is left to add.
-  tradeoff: Full body 3: Estimated about 38 of 45 minutes: your glutes already have enough direct work, and nothing else suitable is left to add.
 
 ## P7 returning after a 10-week break (S6 missed sessions)
 settings: goal=STRENGTH priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=60 equipment=[full gym]

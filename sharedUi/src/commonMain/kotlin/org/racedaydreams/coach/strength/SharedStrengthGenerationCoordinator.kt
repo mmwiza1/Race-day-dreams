@@ -136,12 +136,38 @@ class SharedStrengthGenerationCoordinator(
                 coaching.exercises().filter {
                     ExerciseCatalog.definition(it.id()) != null || it.id() in custom
                 },
+            overview =
+                value.draft?.programme()?.let { ProgrammeOverview.of(it, goals.goals().active) },
+            suggested = suggested(),
             chosenDays = profiles.load()?.preferences()?.gymDays().orEmpty(),
             favourites =
                 choices.filter { it.favourite() && !it.archived() }.map { it.exerciseId() }.toSet(),
             archived = choices.filter { it.archived() }.map { it.exerciseId() }.toSet(),
             excluded = exclusions.exclusions().map { it.exerciseId() }.toSet(),
         )
+    }
+
+    private var suggestedFrom: Pair<Any, SuggestedSetup>? = null
+
+    /** The current programme's settings, or what recent workouts show. Never saved. */
+    private fun suggested(): SuggestedSetup {
+        val key = programmes.currentReference() to recentActual(1).firstOrNull()?.id()
+        suggestedFrom
+            ?.takeIf { it.first == key }
+            ?.let {
+                return it.second
+            }
+        val current =
+            programmes
+                .currentReference()
+                ?.takeIf { it.owner() == StrengthProgrammingRepository.Owner.AUTHORED }
+                ?.let { programmes.programme(it.id(), it.revision()) }
+        return SuggestedSetup.of(
+                current?.settings(),
+                if (current == null) recentActual(60) else emptyList(),
+                now(),
+            )
+            .also { suggestedFrom = key to it }
     }
 
     private fun command(
@@ -376,7 +402,9 @@ class SharedStrengthGenerationCoordinator(
                                 otherRaces,
                                 recoveryDays,
                                 goals.policy(),
-                                coaching.strength(),
+                                // Only the weeks just before the start shape a programme, so a
+                                // long history is not read in full.
+                                recentActual(RECENT_LIMIT),
                             )
                         )
                 }

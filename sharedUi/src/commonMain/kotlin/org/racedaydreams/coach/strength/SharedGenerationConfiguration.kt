@@ -9,6 +9,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardType
 import org.racedaydreams.coach.*
@@ -34,6 +35,8 @@ fun ColumnScope.SharedGenerationConfiguration(
     chosenDays: Set<DayOfWeek> = emptySet(),
     /** 0.36: a goal exercise the last preview could not train; its equipment is offered here. */
     reconsider: MissingGoal? = null,
+    /** 0.36 (UX-11): the current programme's choices, or what recent workouts show. */
+    suggested: SuggestedSetup = SuggestedSetup(),
     generate: (String, LocalDate, Int, StrengthProgramme.Settings, Boolean) -> Unit,
 ) {
     val template =
@@ -62,7 +65,10 @@ fun ColumnScope.SharedGenerationConfiguration(
     var experience by
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(
-                (initial?.settings()?.experience() ?: GymProgramme.Experience.BEGINNER).name
+                (initial?.settings()?.experience()
+                        ?: suggested.experience
+                        ?: GymProgramme.Experience.BEGINNER)
+                    .name
             )
         }
     var priority by
@@ -81,7 +87,10 @@ fun ColumnScope.SharedGenerationConfiguration(
     var minutes by
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(
-                (initial?.settings()?.sessionMinutes() ?: template?.suggestedMinutes() ?: 45)
+                (initial?.settings()?.sessionMinutes()
+                        ?: suggested.minutes
+                        ?: template?.suggestedMinutes()
+                        ?: 45)
                     .toString()
             )
         }
@@ -99,7 +108,9 @@ fun ColumnScope.SharedGenerationConfiguration(
         }
     var equipment by
         rememberSaveable(templateId, initial?.id()) {
-            mutableStateOf(initial?.settings()?.equipment()?.map { it.name } ?: emptyList<String>())
+            mutableStateOf(
+                (initial?.settings()?.equipment() ?: suggested.equipment).map { it.name }
+            )
         }
     val wanted = reconsider?.needs.orEmpty()
     var showEquipment by
@@ -117,9 +128,7 @@ fun ColumnScope.SharedGenerationConfiguration(
         SemanticCard(Tile.Insight) {
             if (it.frequency() != frequency) {
                 Text("Customised structure", style = MaterialTheme.typography.titleLarge)
-                Text(
-                    "A new $frequency-day split follows your goal. The previous template remains preserved in the original revision."
-                )
+                Text("A new $frequency-day split follows your goal instead of the template.")
             } else {
                 Text(requireNotNull(it.name()), style = MaterialTheme.typography.titleLarge)
                 Text(requireNotNull(it.emphasis()))
@@ -134,6 +143,10 @@ fun ColumnScope.SharedGenerationConfiguration(
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
     }
+    if (initial == null)
+        suggested.explanation()?.let {
+            SemanticCard(Tile.Insight) { Text(it, Modifier.testTag("suggested-setup")) }
+        }
     GenerationField(name, { name = it }, "Programme name", enabled)
     HostFormattedDateField(
         "Start date",
@@ -154,7 +167,7 @@ fun ColumnScope.SharedGenerationConfiguration(
     }
     if ((initial?.parentRevision() ?: 0) > 0)
         Text(
-            "Original start retained. This regeneration proposes future changes only; earlier and completed workouts keep their exact prescriptions."
+            "The start date stays. Only future workouts change; earlier and completed workouts stay as they are."
         )
     GenerationField(weeks, { weeks = it }, "Programme duration · weeks (1–26)", enabled, true)
     Text("Goal")
@@ -190,7 +203,16 @@ fun ColumnScope.SharedGenerationConfiguration(
             frequency = it.toInt()
         }
     } else Text("${template.frequency()} workouts per programme week · template structure")
-    GenerationField(minutes, { minutes = it }, "Usual session length · minutes", enabled, true)
+    Text("Time for each workout")
+    GenerationChoices(
+        SessionPlan.PRESET_MINUTES.map { it.toString() },
+        minutes,
+        enabled,
+        { "$it min" },
+    ) {
+        minutes = it
+    }
+    GenerationField(minutes, { minutes = it }, "Workout length · minutes (20–120)", enabled, true)
     Text("Available days · choose at least $frequency")
     if (initial == null && chosenDays.isNotEmpty())
         Text(
@@ -227,14 +249,33 @@ fun ColumnScope.SharedGenerationConfiguration(
             }
         }
     TextButton(onClick = { showEquipment = !showEquipment }, enabled = enabled) {
-        Text("Available equipment · ${equipment.size} capabilities")
+        Text(
+            if (equipment.isEmpty()) "Equipment · bodyweight only"
+            else "Equipment · ${equipment.size} selected"
+        )
     }
     Text(
-        "Bodyweight needs no checkbox. Select the equipment you can actually use; unavailable setups will not be prescribed."
+        "Choose what you can really use. Bodyweight exercises are always included, and nothing is planned that needs other equipment."
     )
     // Grouped under short headings (barbells, machines, benches and other) so the long list
     // scans quickly. Every option and its meaning are unchanged.
-    if (showEquipment)
+    if (showEquipment) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+        ) {
+            OutlinedButton(
+                onClick = {
+                    equipment = GymNowWorkouts.capabilities(setOf("full gym")).map { it.name }
+                },
+                enabled = enabled,
+            ) {
+                Text("Select a full gym")
+            }
+            TextButton(onClick = { equipment = emptyList() }, enabled = enabled) {
+                Text("Clear equipment")
+            }
+        }
         ExerciseMetadata.Equipment.values()
             .groupBy { it.group() }
             .toList()
@@ -265,6 +306,7 @@ fun ColumnScope.SharedGenerationConfiguration(
                     }
                 }
             }
+    }
     Row(
         Modifier.fillMaxWidth()
             .toggleable(
@@ -276,12 +318,12 @@ fun ColumnScope.SharedGenerationConfiguration(
     ) {
         Checkbox(recovery, null, enabled = enabled)
         Text(
-            "Include a lower-volume recovery / assessment block when duration supports it",
+            "Include an easier recovery week when the programme is long enough",
             Modifier.weight(1f),
         )
     }
     Text(
-        "No programme changes yet. Hybrid previews consider your retained demanding run days and race context without moving runs."
+        "Nothing starts yet. The plan keeps hard leg work away from your demanding runs and races, and never moves a run."
     )
     externalError?.let {
         Text(
@@ -290,37 +332,31 @@ fun ColumnScope.SharedGenerationConfiguration(
             modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
         )
     }
-    Button(
-        onClick = {
-            try {
-                val settings =
-                    StrengthProgramme.Settings(
-                        GymProgramme.Goal.valueOf(goal),
-                        GymProgramme.Priority.valueOf(priority),
-                        GymProgramme.Experience.valueOf(experience),
-                        days.map { weekday(it) }.toSet(),
-                        frequency,
-                        minutes.toIntOrNull()
-                            ?: throw IllegalArgumentException("Enter a whole session length."),
-                        equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
-                    )
-                generate(
-                    name,
-                    parseDate(date),
-                    weeks.toIntOrNull()
-                        ?: throw IllegalArgumentException("Enter whole programme weeks."),
-                    settings,
-                    recovery,
+    StrengthPrimaryButton("Show programme preview", enabled) {
+        try {
+            val settings =
+                StrengthProgramme.Settings(
+                    GymProgramme.Goal.valueOf(goal),
+                    GymProgramme.Priority.valueOf(priority),
+                    GymProgramme.Experience.valueOf(experience),
+                    days.map { weekday(it) }.toSet(),
+                    frequency,
+                    minutes.toIntOrNull()
+                        ?: throw IllegalArgumentException("Enter a whole session length."),
+                    equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
                 )
-                error = null
-            } catch (failure: Exception) {
-                error = failure.message ?: "Review these preferences."
-            }
-        },
-        enabled = enabled,
-        modifier = Modifier.fillMaxWidth(),
-    ) {
-        Text("Generate saved preview")
+            generate(
+                name,
+                parseDate(date),
+                weeks.toIntOrNull()
+                    ?: throw IllegalArgumentException("Enter whole programme weeks."),
+                settings,
+                recovery,
+            )
+            error = null
+        } catch (failure: Exception) {
+            error = failure.message ?: "Review these preferences."
+        }
     }
 }
 

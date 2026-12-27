@@ -21,6 +21,7 @@ import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.health.*
 import org.racedaydreams.storage.SqliteHealthSignals
+import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.storage.DetailRetention
@@ -358,6 +359,17 @@ class UpgradePathTest {
         AndroidDiagnostics.drain()
     }
 
+    /** 0.36: a HYROX race with the athlete's own answers, which no other seeded row holds. */
+    private fun hyroxRace(today: LocalDate) =
+        SeasonRace(
+            "upgrade-hyrox",
+            RaceGoal(RaceDistance.HYROX, "upgrade-hyrox", today.plusWeeks(20), GoalMode.FINISH, null),
+            RacePriority.B,
+            hyrox =
+                HyroxRace.starting(HyroxDivision.WOMEN)
+                    .copy(experience = HyroxExperience.FIRST, gymDays = 2, fullSimulation = false),
+        )
+
     /** 0.30 races, climbing project, planned climb, check-in and accepted change. */
     private fun seedSeason(today: LocalDate) {
         val season = SqliteSeason(AndroidSqlConnection.forApplication(context))
@@ -370,6 +382,7 @@ class UpgradePathTest {
         // The saved goal is already the season's main race.
         assertEquals("Upgrade Half", season.season().races.single().title)
         season.saveRace(race("upgrade-tune-up", 6, RacePriority.C), today)
+        season.saveRace(hyroxRace(today), today)
         season.saveProject(
             ClimbingProject(
                 "upgrade-project", "North wall slab", null, "North wall", "",
@@ -838,9 +851,15 @@ class UpgradePathTest {
     private fun assertSeason() {
         val season = SqliteSeason(AndroidSqlConnection.forApplication(context))
         assertEquals(
-            setOf("Upgrade Half" to RacePriority.A, "upgrade-tune-up" to RacePriority.C),
+            setOf(
+                "Upgrade Half" to RacePriority.A,
+                "upgrade-tune-up" to RacePriority.C,
+                "upgrade-hyrox" to RacePriority.B,
+            ),
             season.season().races.map { it.title to it.priority }.toSet(),
         )
+        val expected = hyroxRace(LocalDate.of(2026, 11, 18))
+        assertEquals(expected, season.season().races.single { it.id == expected.id })
         assertEquals(
             listOf(ClimbingProblemRef("upgrade-climb", "p3")),
             season.projects().single().problems,
