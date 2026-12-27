@@ -2928,9 +2928,12 @@ class CoachingScreenshotTest {
                     .performClick()
                 await("Create gym programme")
                 openReadyAction("Change future workouts")
-                await("Programme preview")
+                // A slow emulator can still be saving the whole preview.
+                await("Programme preview", timeoutMillis = 60000)
                 compose.onNodeWithText("Programme preview").assertIsDisplayed()
-                compose.onNodeWithText("Proposed revision 2", substring = true).assertExists()
+                compose
+                    .onNodeWithText("Proposed · changes workouts from", substring = true)
+                    .assertExists()
                 if (suffix == "-large-font")
                     Assert.assertTrue(context.resources.configuration.fontScale >= 1.99f)
                 if (suffix == "-dark")

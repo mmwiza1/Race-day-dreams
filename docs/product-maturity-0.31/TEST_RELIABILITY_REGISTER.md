@@ -4,6 +4,7 @@
 | --- | --- | --- |
 | Android 15 test crash seen in 0.30 | 23 test files closed and deleted the database, then a late background read reopened it in between | **Fixed.** `TestDatabase.reset` holds the lock readers need, and fails if any file is left. `TestDatabaseTest` forces the race |
 | Apple recording test stalls: 0.23, 0.28, and 23 and 24 December 2026 | Not known. After "Return to recording" the simulator waits 60 s per tap for "App animations complete". **Not only dark:** run 51450432508 stalled in light mode while dark passed. In the runs checked, the older banner version has never stalled, so the iOS 26 tab-bar return control is the first thing to examine | Open. It has always passed later without a change. CI keeps a screenshot and app log; this session could not download them (blocked host) |
+| The same Apple recording stall, 27 December 2026 (0.36, run 52141359812) | Light mode again: the 5-minute limit was reached. All other iPhone tests in that run passed. 0.36 does not change recording | **Open**, as above |
 | Apple taps lost after a flick | The list was still moving | Fixed in 0.29 (`scrollOn` ends at rest) |
 | Apple jobs cancelled | GitHub had no free Mac. Not a test failure | Re-run on the same commit; tell it apart in the 14E summary |
 | Gradle download timeout, HTTP 429 | Outside services | **Mitigated.** Downloads only are retried, never tests |
@@ -15,6 +16,7 @@
 | Two very large backup tests (above 8 and 16 MB) | By design. They take minutes on a slow emulator | Keep |
 
 | Upgrade script says "did not start" on a slow emulator | `am start -W` gives up after Android's fixed 10 seconds and prints `Status: timeout`. The script stops there, before its own stronger checks | **Corrected in 14E** as proposed below; `scripts/test-release-tools.py` covers it |
+| Android 15, 27 December 2026 (0.36, run 52141359824): `GpsRunDetailTest#aCorrectedRunShows…` failed once with "performMeasureAndLayout called during measure layout" | **Cause not proven.** Compose drew a frame while it still marked a layout as running; no app code is on the trace. The run-details page, the test and the libraries are the same as in 0.35.1. The same commit passed on Android 9 and 16, and 11 repeats on a local Android 9 emulator all passed. May be the crash left open in 0.34.1 (`docs/conditioning-0.34/ASSURANCE_0_34_1.md`) | **Open.** If it returns, look for an earlier exception during layout |
 | Two Android screen tests on the slow emulator (14B) | One lost a tap once, then passed; one long tour times out at a different step each run, on 14A code too | Both passed on CI emulators for 9, 15 and 16. Details in CHECKPOINT_14B_REPORT.md |
 
 ## Proposal for 14E: the upgrade start check
