@@ -118,3 +118,24 @@ Desktop Java, median of 20 (slowest twentieth in brackets), with an emulator run
 - Creating is slower because it now reads recent workouts and suggests a set-up. An early version read the whole history and took 85 ms; it now reads the last 100.
 - The programme screen now also reads the summary and earlier versions.
 - Calendar and Home times overlap between versions. The widget snapshot was 18–34 ms before and 27–44 ms after, in three noisy single runs. It may be slightly slower.
+
+## Walked in the real app
+
+Android 15 emulator, with 26 weeks of synthetic history restored from a backup that 0.35.1 wrote itself (GitHub run 52109875513, commit `355e8c928`).
+
+![An older six-week block after the update](images/walk-older-block.webp)
+![Creating, previewing and starting a programme](images/walk-create.webp)
+![Gym Now: start page, choices, a 90-minute workout and a live one](images/walk-gym-now.webp)
+
+| Walked | Result |
+|---|---|
+| Restore the 0.35.1 backup with a running six-week block | The block is the current programme; dates and sessions are the same; Home and Strength show the next one |
+| Create a programme from Strength, from Home and beside a race | All open the same page; suggested level, equipment and length are explained |
+| Preview, swap, start, then Home, Strength and Gym Now | Sessions of about 60, 58 and 60 minutes for 60 asked; all three pages follow the new programme |
+| Generate 30 and 90 minutes | 28 and 84 minutes |
+| Start, leave and find the workout again | Offered as unfinished |
+| Dark mode with the largest text | Everything can be read and reached |
+
+**Found and fixed:** after starting, block names lost their capital letter and the same explanation had another label.
+**Not seen in this walk:** the Plan and Calendar pages after starting. Three scripts tried to open a tab from a page that has none and stopped there.
+Device tests cover those pages.
