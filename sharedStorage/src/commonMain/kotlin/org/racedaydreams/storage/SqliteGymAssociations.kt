@@ -298,22 +298,34 @@ class SqliteGymAssociations(private val database: SqlDatabase, private val now: 
         }
 }
 
-/** Session IDs survive programme revisions; the recorded link retains its original revision. */
+/**
+ * Session IDs survive programme revisions; the recorded link retains its original revision. For a
+ * converted programme, work linked to the older block counts too.
+ */
 fun completedGymSessions(
     database: SqlDatabase,
     programmeId: String,
     exceptActual: String = "",
-): Set<String> {
-    val prefix = "$programmeId:v"
-    return database
-        .query(
-            "SELECT programme_key,session_id FROM strength_association_targets WHERE substr(programme_key,1,length(?))=? AND session_id IS NOT NULL AND actual_id<>?",
-            listOf(SqlValue.Text(prefix), SqlValue.Text(prefix), SqlValue.Text(exceptActual)),
-        )
-        .mapNotNull { row ->
-            row[1].sqlText().takeIf {
-                (row[0].sqlText().removePrefix(prefix).toIntOrNull() ?: 0) > 0
-            }
+    recordedOnly: Boolean = false,
+): Set<String> =
+    (listOf(programmeId) + listOfNotNull(OlderProgrammes.olderId(programmeId)))
+        .flatMap { id ->
+            val prefix = "$id:v"
+            database
+                .query(
+                    "SELECT programme_key,session_id FROM strength_association_targets WHERE substr(programme_key,1,length(?))=? AND session_id IS NOT NULL AND actual_id<>?" +
+                        if (recordedOnly) " AND actual_id IN (SELECT id FROM strength_sessions)"
+                        else "",
+                    listOf(
+                        SqlValue.Text(prefix),
+                        SqlValue.Text(prefix),
+                        SqlValue.Text(exceptActual),
+                    ),
+                )
+                .mapNotNull { row ->
+                    row[1].sqlText().takeIf {
+                        (row[0].sqlText().removePrefix(prefix).toIntOrNull() ?: 0) > 0
+                    }
+                }
         }
         .toSet()
-}

@@ -29,6 +29,7 @@ import org.racedaydreams.domain.presentation.DashboardAnalytics
 import org.racedaydreams.domain.presentation.DashboardAnalytics.Period
 import org.racedaydreams.domain.presentation.StrengthCoachingNotes
 import org.racedaydreams.domain.presentation.StrengthReport
+import org.racedaydreams.domain.strength.OlderProgrammes
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
@@ -855,13 +856,8 @@ internal fun programmeLinks(s: CoachUiState): Map<String, String> {
     val recorded = s.strengthSessions.map { it.id() }.toSet()
     return s.gymLinks.values
         .filter { link ->
-            val linked =
-                link
-                    .versionKey()
-                    .takeIf { it.startsWith("$id:v") }
-                    ?.removePrefix("$id:v")
-                    ?.toIntOrNull()
-            link.actualSessionId() in recorded && linked != null && linked in 1..version
+            link.actualSessionId() in recorded &&
+                OlderProgrammes.counts(link.versionKey(), id, version)
         }
         .associate { it.prescribedSessionId() to it.actualSessionId() }
 }

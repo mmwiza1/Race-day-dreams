@@ -181,6 +181,9 @@ object StrengthProgrammeEditor {
                 require(
                     before(workout.date(), proposed.effectiveFrom()) ||
                         workout.id() in completedWorkoutIds!! ||
+                        // A session the athlete already moved to another day may stay there.
+                        workout == before[workout.id()] &&
+                            proposed.settings().days() == previous.settings().days() ||
                         workout.date().getDayOfWeek() in proposed.settings().days()
                 ) {
                     "Future programming must respect available days."

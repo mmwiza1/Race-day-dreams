@@ -103,6 +103,7 @@ internal class SqliteApplicationBackupRestore(
             require(database.query("PRAGMA foreign_key_check").isEmpty()) {
                 "Restored data has missing references; previous data retained."
             }
+            convertOlderBlock(database)
         }
     }
 

@@ -21,14 +21,8 @@ class SqliteStrengthProgrammingRecords(private val database: SqlDatabase) {
                 requireNotNull(programme(reference.id(), reference.revision())) {
                     "The programme revision is unavailable."
                 }
-            val completed =
-                database
-                    .query(
-                        "SELECT DISTINCT t.session_id FROM strength_programme_revisions p JOIN strength_association_targets t ON t.programme_key=p.programme_id || ':v' || p.revision JOIN strength_sessions s ON s.id=t.actual_id WHERE p.programme_id=?",
-                        listOf(SqlValue.Text(retained.id())),
-                    )
-                    .map { it.single().sqlText() }
-                    .toSet()
+            // Only links to a workout that is still recorded protect a session.
+            val completed = completedGymSessions(database, retained.id(), recordedOnly = true)
             RevisionReview(
                 retained,
                 completed.intersect(retained.workouts().map { it.id() }.toSet()),

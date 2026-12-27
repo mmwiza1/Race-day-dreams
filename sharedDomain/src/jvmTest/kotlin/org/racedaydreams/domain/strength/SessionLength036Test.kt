@@ -108,8 +108,9 @@ class SessionLength036Test {
                 "balanced" to GymProgramme.Priority.BALANCED,
                 "running first" to GymProgramme.Priority.RUNNING_FIRST,
             )
-        for ((kit, equipment) in kits) for (level in GymProgramme.Experience.entries) for (minutes in
-            lengths) for ((athlete, priority) in priorities) {
+        for ((kit, equipment) in kits) for (level in
+            GymProgramme.Experience.entries) for (minutes in lengths) for ((athlete, priority) in
+            priorities) {
             row(
                 "programme",
                 athlete,
@@ -146,8 +147,8 @@ class SessionLength036Test {
                     ),
                 )
         }
-        for ((kit, equipment) in kits) for (level in GymProgramme.Experience.entries) for (minutes in
-            lengths) for (objective in
+        for ((kit, equipment) in kits) for (level in
+            GymProgramme.Experience.entries) for (minutes in lengths) for (objective in
             listOf(
                 ConditioningCoach.Objective.GENERAL,
                 ConditioningCoach.Objective.STRENGTH_AND_FITNESS,
@@ -171,7 +172,8 @@ class SessionLength036Test {
                 }
             ),
         )
-        for (experience in listOf(HyroxExperience.FIRST, HyroxExperience.EXPERIENCED)) for (minutes in
+        for (experience in
+            listOf(HyroxExperience.FIRST, HyroxExperience.EXPERIENCED)) for (minutes in
             lengths) for (kind in HyroxSessions.Kind.entries) {
             val race =
                 HyroxRace.starting(HyroxDivision.MEN)

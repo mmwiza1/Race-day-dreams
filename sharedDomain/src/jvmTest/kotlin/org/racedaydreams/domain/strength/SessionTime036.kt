@@ -44,9 +44,10 @@ internal data class SessionTime036(
                 work += seconds(slot) - r - change - warm
             }
             val timed = structure?.blocks?.filter { it.kind != WorkoutBlock.Kind.SETS }.orEmpty()
-            fun length(blocks: List<WorkoutBlock>) = blocks.sumOf { block ->
-                WorkoutDuration.blockSeconds(block, block.slotIds.map(slots::getValue))
-            }
+            fun length(blocks: List<WorkoutBlock>) =
+                blocks.sumOf { block ->
+                    WorkoutDuration.blockSeconds(block, block.slotIds.map(slots::getValue))
+                }
             changes += structure?.blocks?.dropLast(1)?.sumOf { it.transitionSeconds } ?: 0
             return SessionTime036(
                 structure?.preparationSeconds ?: ProgrammeTime.warmUpSeconds(asked),

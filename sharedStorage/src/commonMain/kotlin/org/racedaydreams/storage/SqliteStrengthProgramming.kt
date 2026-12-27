@@ -114,7 +114,8 @@ class SqliteStrengthProgramming(
                     require(
                         source == null ||
                             source.kind() != GymExecution.SourceKind.PROGRAMME ||
-                            source.id() != proposed.id()
+                            source.id() != proposed.id() &&
+                                source.id() != OlderProgrammes.olderId(proposed.id())
                     ) {
                         "Finish or discard the current gym workout before activating changes to its programme. Its sets and prescription remain preserved."
                     }
@@ -185,6 +186,68 @@ class SqliteStrengthProgramming(
             database.execute("DELETE FROM gym_current WHERE id=1")
             choice
         }
+
+    /** What happened to a six-week block that was still active in the older tables. */
+    enum class OlderBlock {
+        NONE,
+        CONVERTED,
+        /** Every session had been skipped, so it was closed. Its record stays. */
+        CLOSED,
+        /** It could not be carried over exactly, so nothing was changed. */
+        KEPT,
+    }
+
+    /**
+     * 0.36: makes an active older block the current programme, exactly as the athlete left it. Run
+     * after the database opens and after a restore. One transaction; doing it again does nothing.
+     * The older versions and decisions stay in their tables. No clock is read: the decision carries
+     * the block's own creation time, so the same data always gives the same result.
+     */
+    fun convertOlder(): OlderBlock {
+        if (database.query("SELECT 1 FROM gym_current LIMIT 1").isEmpty()) return OlderBlock.NONE
+        return try {
+            database.transaction {
+                val reference = checkNotNull(records.currentReference())
+                val older =
+                    checkNotNull(
+                        SqliteLegacyGymProgrammes(database, now) { error("Nothing is created") }
+                            .version(reference.id(), reference.revision())
+                    )
+                val custom =
+                    records.customExercises().associate { it.exercise().id()!! to it.exercise() }
+                val programme = OlderProgrammes.convert(older, custom)
+                val decisionId = OlderProgrammes.convertedId(reference.key())
+                sqlRequired(decisionId, "decision")
+                if (programme != null) {
+                    require(!legacyId(programme.id()))
+                    insert(programme)
+                    // Read back through the reader every screen uses before trusting it.
+                    require(records.programme(programme.id(), 1) == programme)
+                }
+                writeDecision(
+                    Decision(
+                        decisionId,
+                        reference,
+                        programme?.let { Reference(Owner.AUTHORED, it.id(), 1) },
+                        older.createdAt(),
+                        if (programme == null) "Every session in this block had been skipped."
+                        else "Your block moved to the current programme format, unchanged.",
+                        emptyList(),
+                        emptyList(),
+                    )
+                )
+                database.execute("DELETE FROM gym_current WHERE id=1")
+                if (programme != null)
+                    database.execute(
+                        "INSERT INTO strength_programme_current(id,programme_id,revision) VALUES(1,?,1)",
+                        texts(programme.id()),
+                    )
+                if (programme == null) OlderBlock.CLOSED else OlderBlock.CONVERTED
+            }
+        } catch (_: Exception) {
+            OlderBlock.KEPT
+        }
+    }
 
     /**
      * Internal history population, never activation: no clock/current-day/decision generation.
@@ -399,3 +462,12 @@ class SqliteStrengthProgramming(
             require(it.encodeToByteArray().size <= maximum) { "Authoring row is too large." }
         }
 }
+
+/** [SqliteStrengthProgramming.convertOlder] for places that open or restore a database. */
+fun convertOlderBlock(database: SqlDatabase): SqliteStrengthProgramming.OlderBlock =
+    SqliteStrengthProgramming(
+            database,
+            { error("A conversion reads no clock") },
+            { error("A conversion does not re-date sessions") },
+        )
+        .convertOlder()
