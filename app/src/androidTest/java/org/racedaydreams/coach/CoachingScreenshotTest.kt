@@ -212,31 +212,7 @@ class CoachingScreenshotTest {
             )
         val coach = CoachingStore(context)
         coach.saveCurrent(version)
-        val gymSettings =
-            GymProgramme.Settings(
-                GymProgramme.Goal.SUPPORT_RUNNING,
-                GymProgramme.Priority.RUNNING_FIRST,
-                GymProgramme.Experience.INTERMEDIATE,
-                EnumSet.of(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY),
-                2,
-                setOf("full gym"),
-                45,
-                GymProgramme.Effort.RPE,
-            )
-        GymProgrammeStore(context)
-            .save(
-                GymProgrammeGenerator()
-                    .generate(
-                        "demo-gym",
-                        1,
-                        now,
-                        "Test-only deterministic programme",
-                        gymSettings,
-                        today,
-                        plan.workouts(),
-                        emptyList(),
-                    )
-            )
+        OlderGymBlocks.upgraded(context, OlderGymBlocks.block("demo-gym", 1, 60.0))
         plan
             .workouts()
             .filter { it.date() < today }
@@ -996,32 +972,18 @@ class CoachingScreenshotTest {
         await("Discard this workout draft?")
         click("Discard draft")
         compose.onNodeWithText("Gym programme").performScrollTo().performClick()
-        await("Change programme settings")
+        await("Why this revision?")
         capture("gym-running-support")
         val next =
-            GymProgrammeStore(context).current().sessions().first { it.date() >= LocalDate.now() }
+            OlderGymBlocks.current(context)!!.workouts().first { it.date() > LocalDate.now() }
         compose
-            .onNodeWithText("${friendlyDate(next.date())} · ${next.title()}")
+            .onAllNodesWithText(next.definition().title(), substring = true)
+            .onFirst()
             .performScrollTo()
             .performClick()
-        await("Why this session?")
+        await("Change this session")
         capture("gym-workout-detail")
         back()
-        compose.onNodeWithText("Change programme settings").performScrollTo().performClick()
-        await("Your gym preferences")
-        alignHeading("Your gym preferences")
-        capture("gym-programme-setup")
-        compose.onNodeWithText("Get stronger").performScrollTo().performClick()
-        compose.onNodeWithText("Strength first").performScrollTo().performClick()
-        compose.onNodeWithText("Preview six-week block").performScrollTo().performClick()
-        await("Preview — not applied")
-        compose.onNodeWithText("Accept this programme").performScrollTo().performClick()
-        compose.waitUntil(20000) {
-            GymProgrammeStore(context).current().settings().priority() ==
-                GymProgramme.Priority.STRENGTH_FIRST
-        }
-        compose.waitForIdle()
-        capture("gym-strength-first")
         back()
         click("Settings")
         await("Health and connected data")
@@ -1204,30 +1166,7 @@ class CoachingScreenshotTest {
         SqlitePrimaryFocusRepository(context)
             .save(org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH)
         val today = LocalDate.now()
-        val settings =
-            GymProgramme.Settings(
-                GymProgramme.Goal.GENERAL,
-                GymProgramme.Priority.STRENGTH_FIRST,
-                GymProgramme.Experience.INTERMEDIATE,
-                setOf(today.dayOfWeek, today.plusDays(3).dayOfWeek),
-                2,
-                setOf("full gym"),
-                45,
-                GymProgramme.Effort.RPE,
-            )
-        val programme =
-            GymProgrammeGenerator()
-                .generate(
-                    "strength-home-block",
-                    1,
-                    Instant.now(),
-                    "Athlete selected a general strength block",
-                    settings,
-                    today,
-                    emptyList(),
-                    emptyList(),
-                )
-        GymProgrammeStore(context).save(programme)
+        OlderGymBlocks.upgraded(context, OlderGymBlocks.block("strength-home-block", 1, 60.0))
         val originalFont = shell("settings get system font_scale").trim()
         val originalNight =
             shell("cmd uimode night").let {
@@ -2022,53 +1961,26 @@ class CoachingScreenshotTest {
         // the run with the strength session nested inside it. The database is cleared after
         // each test, so no fixture state outlives this capture.
         val today = LocalDate.now()
-        val gym = GymProgrammeStore(context)
-        val seeded = requireNotNull(gym.current())
-        gym.save(
-            GymProgramme(
-                seeded.id(),
-                seeded.version() + 1,
-                Instant.now(),
-                "Test-only hybrid same-day programme",
-                GymProgramme.Settings(
-                    GymProgramme.Goal.SUPPORT_RUNNING,
-                    GymProgramme.Priority.RUNNING_FIRST,
-                    GymProgramme.Experience.INTERMEDIATE,
-                    setOf(today.dayOfWeek),
-                    1,
-                    setOf("full gym"),
-                    45,
-                    GymProgramme.Effort.RPE,
-                ),
+        val programmes = SqliteStrengthProgrammingRepository(context)
+        val instant = Instant.now()
+        programmes.activate(
+            strengthProgramme(
+                "hybrid-same-day",
                 today,
-                today.plusDays(41),
-                listOf(
-                    GymProgramme.Session(
-                        "hybrid-same-day",
-                        today,
-                        "Lower body strength",
-                        listOf(
-                            GymProgramme.Prescription(
-                                "back-squat",
-                                3,
-                                5,
-                                8,
-                                null,
-                                null,
-                                6,
-                                7,
-                                120,
-                                "Controlled working sets",
-                            )
-                        ),
-                        "Test-only session on the same day as the planned run",
-                    )
+                instant,
+                plannedStrength(
+                    "hybrid-today",
+                    today,
+                    "Lower body strength",
+                    instant,
+                    plannedSet("back-squat", 3, 5..8, rest = 120, effort = 6.0..7.0),
+                    plannedSet("romanian-deadlift", 2, 8..12, rest = 90, effort = 6.0..7.0),
                 ),
-                emptyList(),
-            )
+            ),
+            programmes.currentReference(),
+            "hybrid-same-day",
+            emptyList(),
         )
-        SqlitePrimaryFocusRepository(context)
-            .save(org.racedaydreams.domain.settings.PrimaryFocus.HYBRID)
         val originalFont = shell("settings get system font_scale").trim()
         val originalNight =
             shell("cmd uimode night").let {
@@ -2445,7 +2357,7 @@ class CoachingScreenshotTest {
             Assert.assertFalse(retained.partial())
             Assert.assertEquals(4, retained.actualSets().size)
             Assert.assertNull(retained.plannedAssociation())
-            Assert.assertNull(GymProgrammeStore(context).current())
+            Assert.assertNull(OlderGymBlocks.current(context))
             val actual = CoachingStore(context).strength().single()
             Assert.assertEquals(executionId, actual.id())
             Assert.assertEquals(60.0, actual.exercises().first().sets().first().kilograms(), 0.0)
@@ -2506,7 +2418,7 @@ class CoachingScreenshotTest {
                     ),
                     emptyList(),
                 )
-            GymProgrammeStore(context).save(associationPlan)
+            OlderGymBlocks.upgraded(context, associationPlan)
             scenario?.onActivity { activity ->
                 ViewModelProvider(activity)[GymNowViewModel::class.java].refreshAssociation()
             }

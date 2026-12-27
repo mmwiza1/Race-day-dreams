@@ -65,14 +65,7 @@ fun SharedHistoricalStrengthForm(
     val unit = state.massUnit
     val busy = state.busy
     val create = {
-        HistoricalStrengthForm(
-            editing,
-            day,
-            state.exercises,
-            unit,
-            state.gymProgramme?.settings()?.effort()?.name == "RIR",
-            newId,
-        )
+        HistoricalStrengthForm(editing, day, state.exercises, unit, state.plansEffortAsRir(), newId)
     }
     var restored by rememberSaveable { mutableStateOf(false) }
     val form =

@@ -90,7 +90,7 @@ class SpecialistEquipmentContractTest {
             if (!explicitOnly) continue
             for (labels in broadLabels) {
                 assertFalse(requirement.availableWith(GymNowWorkouts.capabilities(labels)), id)
-                assertFalse(GymProgrammeGenerator.available(id, labels), id)
+                assertFalse(SixWeeks.available(id, labels), id)
             }
         }
     }

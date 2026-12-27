@@ -26,7 +26,7 @@ internal fun appleGymCoordinator(
 ): SharedGymNowCoordinator {
     val now = AppleRecordingClock::now
     val executions = SqliteGymExecutions(database, now, PortableLegacyStrengthFingerprint)
-    val legacy = SqliteLegacyGymProgrammes(database, now, nextId)
+    val legacy = SqliteLegacyGymProgrammes(database)
     val defaults = NSUserDefaults.standardUserDefaults
     val epoch = NSUUID().UUIDString
     val alerts = AppleGymRestAlerts()
@@ -36,7 +36,6 @@ internal fun appleGymCoordinator(
         SqliteGymAssociations(database, now),
         programming,
         coaching,
-        legacy::current,
         legacy::version,
         executions::favourites,
         executions::recentActual,

@@ -65,14 +65,16 @@ import org.racedaydreams.coach.theme.DisciplineAppearance
 import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.data.CoachingStore
 import org.racedaydreams.data.DevelopmentStore
-import org.racedaydreams.data.GymProgrammeStore
+import org.racedaydreams.data.OlderGymBlocks
 import org.racedaydreams.data.SqliteGymExecutionRepository
+import org.racedaydreams.data.SqliteStrengthProgrammingRepository
 import org.racedaydreams.data.SqliteUserPreferencesRepository
 import org.racedaydreams.domain.settings.ColourDiscipline
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.GymExecution
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
+import org.racedaydreams.domain.strength.StrengthProgrammeEditor
 
 /** Production screens, feature orchestration and real SQLite; no mocked set acknowledgements. */
 @RunWith(AndroidJUnit4::class)
@@ -211,7 +213,7 @@ class GymNowScreenTest {
         assertEquals(entered, saved.exercises().single().sets().single())
         assertTrue(io { DevelopmentStore(application).gymLinks().isEmpty() })
         assertFalse(io { SqliteUserPreferencesRepository(application).load().isPresent })
-        assertNull(io { GymProgrammeStore(application).current() })
+        assertNull(io { OlderGymBlocks.current(application) })
     }
 
     @Test
@@ -710,7 +712,7 @@ class GymNowScreenTest {
             click("Done")
             await { model.state.value.unfinished.isEmpty() }
         }
-        assertNull(io { GymProgrammeStore(application).current() })
+        assertNull(io { OlderGymBlocks.current(application) })
         assertTrue(io { DevelopmentStore(application).gymLinks().isEmpty() })
     }
 
@@ -770,8 +772,7 @@ class GymNowScreenTest {
 
     @Test
     fun earlyFinishRequiresChoiceAndRetainsTheStartedProgrammeVersion() {
-        val original = programme(1)
-        io { GymProgrammeStore(application).save(original) }
+        val original = io { OlderGymBlocks.upgraded(application, programme()) }
         install()
         click("Start planned workout")
         click("Start this session")
@@ -784,7 +785,19 @@ class GymNowScreenTest {
             execution()!!.prescription()!!.slots().single().target()!!.referenceLoadKg()!!,
             0.0,
         )
-        io { GymProgrammeStore(application).save(programme(2)) }
+        io {
+            val programmes = SqliteStrengthProgrammingRepository(application)
+            val next =
+                StrengthProgrammeEditor.fewerSets(
+                        original,
+                        "bench-session",
+                        LocalDate.now(),
+                        Instant.now(),
+                        emptySet(),
+                    )
+                    .proposed()
+            programmes.activate(next, programmes.currentReference(), "next", emptyList())
+        }
         enter("Actual load · kg", "60")
         enter("Actual repetitions", "6")
         click("Save actual set")
@@ -799,10 +812,13 @@ class GymNowScreenTest {
         await { execution()?.status() == GymExecution.Status.FINISHED }
         assertTrue(execution()!!.partial())
         val link = io { DevelopmentStore(application).gymLinks().getValue(executionId) }
-        assertEquals(GymProgrammeStore.key(original), link.versionKey())
+        assertEquals("${original.id()}:v1", link.versionKey())
         assertEquals("bench-session", link.prescribedSessionId())
-        assertEquals(original, io { GymProgrammeStore(application).versions().last() })
-        assertEquals(2, io { GymProgrammeStore(application).current()!!.version() })
+        assertEquals(
+            original,
+            io { SqliteStrengthProgrammingRepository(application).programme(original.id(), 1) },
+        )
+        assertEquals(2, io { OlderGymBlocks.current(application)!!.revision() })
         assertEquals(
             60.0,
             io {
@@ -1150,11 +1166,11 @@ class GymNowScreenTest {
         assertNull("Real gym operation failed: ${model.state.value.error}", model.state.value.error)
     }
 
-    private fun programme(version: Int): GymProgramme {
+    private fun programme(): GymProgramme {
         val today = LocalDate.now()
         return GymProgramme(
             "screen-programme",
-            version,
+            1,
             Instant.now(),
             "Athlete accepted retained prescription",
             GymProgramme.Settings(
@@ -1186,7 +1202,7 @@ class GymNowScreenTest {
                             8,
                             120,
                             "Choose manageable actual load",
-                            if (version == 1) 80.0 else 82.5,
+                            80.0,
                         )
                     ),
                     "Original prescription is retained when another version is accepted.",

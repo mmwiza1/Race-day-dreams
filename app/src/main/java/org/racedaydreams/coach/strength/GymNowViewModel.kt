@@ -25,7 +25,6 @@ class GymNowViewModel(application: Application, retained: SavedStateHandle) :
             SqliteGymAssociationRepository(application),
             SqliteStrengthProgrammingRepository(application),
             CoachingStore(application),
-            programmes::current,
             programmes::version,
             { limit, offset -> repository.favouriteWorkouts(limit, offset) },
             repository::recentActual,

@@ -230,14 +230,14 @@ class TrainingRecoveryContractTest {
         // demanding run; a progression run finishes at a hard pace and counts in both.
         for (category in WorkoutCategory.entries) {
             assertEquals(
-                GymProgrammeGenerator.demanding(category),
+                RunConflicts.demanding(category),
                 TrainingRecovery.demanding(
                     PlannedWorkout("c", today, category, 5.0, null, emptyList(), null)
                 ),
                 category.name,
             )
         }
-        assertTrue(GymProgrammeGenerator.demanding(WorkoutCategory.PROGRESSION_RUN))
+        assertTrue(RunConflicts.demanding(WorkoutCategory.PROGRESSION_RUN))
     }
 
     @Test

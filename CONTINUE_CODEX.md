@@ -31,7 +31,10 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - `SessionLength036Test` with `SESSION_OUT_DIR` set writes every maker's minutes at every length; compare with the 0.35.1 table in `data/`.
 - Recorded for later, not to be built now: iPhone history filters (0.38) and an Exercise Wiki (proposed 0.41), in the audit's `ROADMAP.md`.
 - `22B-RESEARCH-AND-POLICY.md` decides session length, set limits, the time model and the pass marks. Do not raise a set limit to reach a length.
-- Progress: 22A and 22B done. Next: 22C.
+- `22C-ONE-ARCHITECTURE.md`: one programme type, generator, composer and time estimate. Older blocks are converted when the app opens or restores;
+  their originals stay readable. `OneProgrammeArchitecture036Test` fails if released code can create an older block again. Never add a second route.
+- Tests seed older blocks with `OlderGymBlocks` (shared storage tests and Android tests), and build a current programme with `StrengthFixtures`.
+- Progress: 22A, 22B and 22C done. Next: 22D (exercise choice, pulling, alternatives, goals, length-aware sessions).
 
 ## Previous checkpoint — 0.35.1-test1 / 53 published
 

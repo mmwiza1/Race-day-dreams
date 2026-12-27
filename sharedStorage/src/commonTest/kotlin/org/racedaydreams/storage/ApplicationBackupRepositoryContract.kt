@@ -95,7 +95,7 @@ abstract class ApplicationBackupRepositoryContract {
         storage { db ->
             val finished = actual(db)
             val legacy = LegacyGymArchiveFixtures.programme()
-            SqliteLegacyGymProgrammes(db, { at }, { "decision" }).save(legacy)
+            OlderGymBlocks.save(db, legacy)
             SqliteStrengthChoices(db).save(SqliteStrengthChoices.Choice("bench-press", true, false))
             db.execute(
                 "INSERT INTO strength_exclusions VALUES('bench-press','PREFERENCE',?)",

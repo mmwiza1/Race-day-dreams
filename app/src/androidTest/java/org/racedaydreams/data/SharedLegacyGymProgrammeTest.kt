@@ -30,7 +30,7 @@ class SharedLegacyGymProgrammeTest {
         TestDatabase.reset(context)
         bridge = AndroidSqlTestConnection(ProfileDatabase.get(context).writableDatabase)
         original = GymProgrammeStore(context)
-        shared = SqliteLegacyGymProgrammes(bridge, { at }, { "shared-decision" })
+        shared = SqliteLegacyGymProgrammes(bridge)
     }
 
     @After
@@ -84,8 +84,15 @@ class SharedLegacyGymProgrammeTest {
 
     @Test
     fun archiveMatchesOriginalExportAndRejectsBrokenRevisionGraphsWithoutChangingHistory() {
-        original.save(programme())
-        original.decide(programme(), programme(2), "session", "bench-press", "Reviewed evidence")
+        OlderGymBlocks.save(context, programme())
+        OlderGymBlocks.decide(
+            context,
+            programme(),
+            programme(2),
+            "session",
+            "bench-press",
+            "Reviewed evidence",
+        )
         val db = ProfileDatabase.get(context).writableDatabase
         val before = GymProgrammeStore.exportData(db)
         GymProgrammeStore.validate(before)
@@ -147,7 +154,7 @@ class SharedLegacyGymProgrammeTest {
 
     @Test
     fun archiveLinkGuardsMatchOriginalActualSessionAndDateReferencesWithoutInventingRecordedLoad() {
-        original.save(programme())
+        OlderGymBlocks.save(context, programme())
         val actual =
             StrengthSession(
                 "actual",
@@ -230,7 +237,7 @@ class SharedLegacyGymProgrammeTest {
     }
 
     @Test
-    fun originalAndSharedCodecsAndWritersRetainImmutableVersionsAndDisableOnlyThePointer() {
+    fun originalAndSharedReadersAgreeOnEveryVersionAndAfterTheBlockIsStopped() {
         val first = programme()
         assertEquals(
             first,
@@ -240,14 +247,14 @@ class SharedLegacyGymProgrammeTest {
             first,
             GymProgrammeStore.parse(JSONObject(LegacyGymProgrammePayloadJson.encode(first))),
         )
-        original.save(first)
-        shared.save(programme(2))
-        original.save(programme(3))
+        OlderGymBlocks.save(context, first)
+        OlderGymBlocks.save(context, programme(2))
+        OlderGymBlocks.save(context, programme(3))
         assertEquals(original.current(), shared.current())
         assertEquals(original.versions(), shared.versions())
         assertEquals(first, original.version("programme", 1))
         assertEquals(first, shared.version("programme", 1))
-        shared.disable()
+        OlderGymBlocks.stop(context)
         assertNull(original.current())
         assertEquals(3, original.versions().size)
         assertEquals(original.versions(), shared.versions())
@@ -256,9 +263,23 @@ class SharedLegacyGymProgrammeTest {
 
     @Test
     fun explicitProgressionDecisionsAreReadableInBothDirectionsWithoutInventingActuals() {
-        original.save(programme())
-        original.decide(programme(), null, "session", "bench-press", "Original evidence")
-        shared.decide(programme(), programme(2), "session", "bench-press", "Reviewed evidence")
+        OlderGymBlocks.save(context, programme())
+        OlderGymBlocks.decide(
+            context,
+            programme(),
+            null,
+            "session",
+            "bench-press",
+            "Original evidence",
+        )
+        OlderGymBlocks.decide(
+            context,
+            programme(),
+            programme(2),
+            "session",
+            "bench-press",
+            "Reviewed evidence",
+        )
         assertEquals(original.current(), shared.current())
         val expected =
             original.decisions().map {
@@ -280,24 +301,12 @@ class SharedLegacyGymProgrammeTest {
     }
 
     @Test
-    fun originalAndSharedWritesRespectOneOuterTransactionAndOriginalIdentityRules() {
-        val db = ProfileDatabase.get(context).writableDatabase
-        db.beginTransaction()
-        try {
-            original.save(programme())
-            shared.decide(programme(), programme(2), "session", "bench-press", "Evidence")
-        } finally {
-            db.endTransaction()
-        }
-        assertNull(original.current())
-        assertNull(shared.current())
-        assertTrue(shared.versions().isEmpty())
-        assertTrue(original.decisions().isEmpty())
+    fun identitiesWithUnusualCharactersReadBackEverywhere() {
         for (id in listOf("\u00a0", "kept\u0000🏋️")) {
             val plan = programme(id = id)
-            original.save(plan)
+            OlderGymBlocks.save(context, plan)
             assertEquals(plan, shared.version(id, 1))
-            shared.disable()
+            OlderGymBlocks.stop(context)
             assertEquals(plan, original.version(id, 1))
         }
         assertThrows(IllegalArgumentException::class.java) { original.version("\u2003", 1) }

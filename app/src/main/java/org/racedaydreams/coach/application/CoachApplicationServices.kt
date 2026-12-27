@@ -62,7 +62,6 @@ class CoachApplicationServices(app: Application, scope: CoroutineScope, savedDra
                     )
                 },
                 AndroidSettingsPlatform(app, store.backupRepository(), profiles, reminders),
-                GymProgrammeOperations().shared,
                 { date ->
                     val at = date.atTime(12, 0).atZone(ZoneId.systemDefault())
                     at.toInstant() to at.offset

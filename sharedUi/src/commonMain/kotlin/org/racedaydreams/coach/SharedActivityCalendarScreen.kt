@@ -47,11 +47,7 @@ fun sharedCalendarEntries(
             s.partialStrengthSessions,
             runs,
         )
-    val authored = s.authoredGymProgramme
-    val entries =
-        if (authored == null)
-            CalendarData.withGym(d, today, base, s.gymProgramme, programmeLinks(s))
-        else CalendarData.withAuthoredGym(d, today, base, authored, programmeLinks(s))
+    val entries = CalendarData.withGym(d, today, base, s.gymProgramme, programmeLinks(s))
     return withSeason(s, d, today, entries)
 }
 

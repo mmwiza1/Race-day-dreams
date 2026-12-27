@@ -132,7 +132,7 @@ class SharedCoachSnapshotReader(
                     sources.saveReview(review)
                 sources.reconcileReminders()
                 val programmeReference = programming?.currentReference()
-                val authoredGymProgramme =
+                val gymProgramme =
                     if (
                         programmeReference?.owner() ==
                             org.racedaydreams.domain.strength.StrengthProgrammingRepository.Owner
@@ -143,8 +143,6 @@ class SharedCoachSnapshotReader(
                             programmeReference.revision(),
                         ) ?: error("The current authored programme is missing.")
                     else null
-                val gymProgramme =
-                    if (authoredGymProgramme == null) sources.gymProgramme() else null
                 val gymLinks = sources.gymLinks()
                 val associations = gymLinks.values.toList()
                 val adjustments = sources.adjustments()
@@ -174,35 +172,24 @@ class SharedCoachSnapshotReader(
                     )
                 }
                 val strengthToday =
-                    if (authoredGymProgramme != null)
-                        org.racedaydreams.domain.presentation.StrengthTodaySummary.fromAuthored(
-                            authoredGymProgramme,
-                            strength,
-                            associations,
-                            today,
-                            now,
-                            goalGuides,
-                        )
-                    else
-                        org.racedaydreams.domain.presentation.StrengthTodaySummary.from(
-                            gymProgramme,
-                            strength,
-                            associations,
-                            today,
-                            now,
-                            currentPlan?.plan()?.workouts().orEmpty(),
-                            adjustments
-                                .filter {
-                                    !it.reversed &&
-                                        it.option ==
-                                            org.racedaydreams.domain.wellbeing.AcceptedAdjustment
-                                                .Option
-                                                .REST
-                                }
-                                .map { it.targetId }
-                                .toSet(),
-                            goalGuides,
-                        )
+                    org.racedaydreams.domain.presentation.StrengthTodaySummary.from(
+                        gymProgramme,
+                        strength,
+                        associations,
+                        today,
+                        now,
+                        currentPlan?.plan()?.workouts().orEmpty(),
+                        adjustments
+                            .filter {
+                                !it.reversed &&
+                                    it.option ==
+                                        org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
+                                            .REST
+                            }
+                            .map { it.targetId }
+                            .toSet(),
+                        goalGuides,
+                    )
                 CoachUiState(
                     loading = false,
                     recoverySignals = signals,
@@ -244,9 +231,8 @@ class SharedCoachSnapshotReader(
                     gymLinks = gymLinks,
                     gymProgressionDecisions = sources.gymDecisions(),
                     gymProgramme = gymProgramme,
-                    authoredGymProgramme = authoredGymProgramme,
                     strengthToday = strengthToday,
-                    gymVersions = sources.gymVersions(),
+                    olderGymVersions = sources.gymVersions(),
                     exerciseChoices = sources.exerciseChoices(),
                     exerciseExclusions = sources.exerciseExclusions(),
                     acknowledgedPbs = sources.acknowledgedPbs(),

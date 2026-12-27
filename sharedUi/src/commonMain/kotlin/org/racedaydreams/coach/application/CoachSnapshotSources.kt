@@ -78,8 +78,7 @@ interface CoachSnapshotSources {
 
     fun gymLinks(): Map<String, StrengthTodaySummary.Association>
 
-    fun gymProgramme(): GymProgramme?
-
+    /** Six-week blocks from before 0.36, kept as they were for reading only. */
     fun gymVersions(): List<GymProgramme>
 
     fun gymDecisions(): List<LegacyGymProgrammePayloadJson.Decision>

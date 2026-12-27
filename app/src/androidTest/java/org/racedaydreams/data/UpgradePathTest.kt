@@ -480,7 +480,7 @@ class UpgradePathTest {
                 GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION, decided,
             )
         )
-        gym.decide(plan, null, session.id(), first.exerciseId(), "Upgrade progression evidence")
+        OlderGymBlocks.decide(context, plan, null, session.id(), first.exerciseId(), "Upgrade progression evidence")
 
         SqliteStrengthProgrammingRepository(context).saveDraft(
             StrengthProgrammeDraft(
@@ -937,13 +937,7 @@ class UpgradePathTest {
         val exercise = StrengthExercise.starters().first()
         coaching.saveStrength(StrengthSession("upgrade-strength", at, ZoneOffset.UTC, Duration.ofMinutes(45), 6.0, "Retained gym session",
             listOf(StrengthSession.ExerciseSets(exercise, listOf(StrengthSession.SetEntry("upgrade-set", 5, 40.0, 6.0, false))))))
-        val gymSettings = GymProgramme.Settings(
-            GymProgramme.Goal.SUPPORT_RUNNING, GymProgramme.Priority.RUNNING_FIRST,
-            GymProgramme.Experience.INTERMEDIATE, setOf(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY), 2,
-            setOf("full gym"), 45, GymProgramme.Effort.RPE,
-        )
-        GymProgrammeStore(context).save(GymProgrammeGenerator().generate("upgrade-gym", 1, at, "Upgrade fixture",
-            gymSettings, today, original.workouts(), emptyList()))
+        OlderGymBlocks.save(context, OlderGymBlocks.block("upgrade-gym", 1, 60.0))
     }
 
     private fun tables(): List<String> =

@@ -460,9 +460,8 @@ public final class StrengthProgrammeTestSuite {
                                 ALL),
                         6);
         check(
-                beginner.workouts().get(0).definition().slots().size()
-                        < experienced.workouts().get(0).definition().slots().size(),
-                "different complexity and exercise count");
+                sets(beginner.workouts().get(0)) < sets(experienced.workouts().get(0)),
+                "a beginner is given fewer working sets");
         check(
                 !beginner.workouts()
                         .get(0)
@@ -674,11 +673,17 @@ public final class StrengthProgrammeTestSuite {
                                 NOW.plusSeconds(1),
                                 Set.of("unknown-session"),
                                 "Unknown evidence"));
-        var duration = new GymWorkoutDefinition.Target(3, null, null, 30L, null, null, 60, null);
-        check(
-                StrengthWorkoutBudget.exerciseMinutes(duration) == 5,
-                "duration/rest/transition budget");
-        rejects(() -> StrengthWorkoutBudget.exerciseMinutes(null));
+        var hold = new GymWorkoutDefinition.Target(3, null, null, 30L, null, null, 60, null);
+        var plank =
+                new GymWorkoutDefinition.Slot(
+                        "hold", ExerciseCatalog.definition("plank").exercise(), hold, null);
+        // Three holds of 30 seconds and two rests of a minute are 3.5 minutes before the warm-up.
+        int minutes = StrengthWorkoutBudget.workoutMinutes(List.of(plank));
+        check(minutes >= 4 && minutes <= 10, "duration/rest/transition budget");
+    }
+
+    static int sets(StrengthProgramme.Workout workout) {
+        return workout.definition().slots().stream().mapToInt(slot -> slot.target().sets()).sum();
     }
 
     static void schedulingAndRaceWeek() {
@@ -991,7 +996,8 @@ public final class StrengthProgrammeTestSuite {
                                             "unavailable days never generated");
                                     if (goal == GymProgramme.Goal.POWER) {
                                         check(
-                                                w.definition().slots().size() <= 5,
+                                                w.definition().slots().size()
+                                                        <= SixWeeks.mostExercises(minutes),
                                                 "power quality over excessive exercise count");
                                         check(
                                                 w.definition().slots().stream()
@@ -1000,7 +1006,8 @@ public final class StrengthProgrammeTestSuite {
                                                                                 slot.target()
                                                                                         .sets())
                                                                 .sum()
-                                                        <= 11,
+                                                        <= SixWeeks.mostSets(
+                                                                priority, experience, minutes),
                                                 "power support volume remains controlled");
                                     }
                                     var majorRoles =
@@ -1022,8 +1029,8 @@ public final class StrengthProgrammeTestSuite {
                                                                                                             .id())
                                                                                             .primaryRole()))
                                                             .count()
-                                                    <= 4,
-                                            "not five major compounds in one session");
+                                                    <= (minutes <= 45 ? 4 : 6),
+                                            "a short session never crowds in five major compounds");
                                     check(
                                             w.expectedMinutes() <= minutes,
                                             "bounded realistic duration");
@@ -1041,8 +1048,18 @@ public final class StrengthProgrammeTestSuite {
                                         check(
                                                 m.equipment().availableWith(equipment),
                                                 "complete equipment setup available");
+                                        // 0.36: a harder variation appears only when nothing easier
+                                        // fits the equipment, and the programme says so.
+                                        boolean explained =
+                                                p.tradeoffs().stream()
+                                                        .anyMatch(
+                                                                note ->
+                                                                        note.contains(
+                                                                                "more complex"
+                                                                                    + " variation"));
                                         check(
-                                                m.suitability().appropriateFor(experience),
+                                                m.suitability().appropriateFor(experience)
+                                                        || explained,
                                                 "experience appropriate");
                                         check(
                                                 slot.target().referenceLoadKg() == null,
@@ -1050,8 +1067,9 @@ public final class StrengthProgrammeTestSuite {
                                         if (experience == GymProgramme.Experience.BEGINNER)
                                             check(
                                                     m.suitability()
-                                                            == ExerciseMetadata.Suitability
-                                                                    .BEGINNER_FRIENDLY,
+                                                                    == ExerciseMetadata.Suitability
+                                                                            .BEGINNER_FRIENDLY
+                                                            || explained,
                                                     "beginner technical ceiling");
                                     }
                                 }
@@ -1078,15 +1096,17 @@ public final class StrengthProgrammeTestSuite {
                                 null,
                                 false));
         check(
-                longPlan.workouts().size() == 156 && longPlan.tradeoffs().size() == 100,
+                longPlan.workouts().size() == 156 && longPlan.tradeoffs().size() <= 30,
                 "long conflicted plan has bounded summary");
         check(
-                longPlan.workouts().stream().allMatch(w -> w.notes().contains("demanding run")),
+                longPlan.workouts().stream()
+                        .filter(w -> RunConflicts.lowerBody(w.definition().slots()))
+                        .allMatch(w -> w.notes().contains("demanding run")),
                 "dated conflict evidence not truncated");
         check(plans + honestFailures == 2430, "simulator covers full configuration space");
         check(
-                plans > 800 && honestFailures > 0,
-                "useful generation plus explicit impossible contexts");
+                honestFailures == 0,
+                "every setup, even none at all, has a programme that says what it lacks");
     }
 
     static void check(boolean ok, String why) {

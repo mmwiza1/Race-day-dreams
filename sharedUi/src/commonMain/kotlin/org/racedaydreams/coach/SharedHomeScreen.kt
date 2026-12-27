@@ -142,9 +142,7 @@ private fun RunningTodayScreen(
                 presentation.workoutName,
             )
         }
-    val gymToday = state.gymProgramme?.sessions()?.firstOrNull { it.date() == currentDate }
-    val authoredToday =
-        state.authoredGymProgramme?.workouts()?.firstOrNull { it.date() == currentDate }
+    val gymToday = state.gymProgramme?.workouts()?.firstOrNull { it.date() == currentDate }
 
     val climbed = state.climbingSessions.any { it.date() == currentDate }
     val plannedClimb =
@@ -248,7 +246,6 @@ private fun RunningTodayScreen(
             ) {
                 if (needsRace) quick("races") else plan()
             }
-            gymToday?.let { gym -> GymTodayCompanion(gym, presentation, quick) }
         } else if (intended && !climbing) {
             // UX26-004: chosen for strength, but nothing is set up for it yet.
             HeroTitle("Strength day")
@@ -277,7 +274,6 @@ private fun RunningTodayScreen(
                     )
                 )
             }
-            gymToday?.let { gym -> GymTodayCompanion(gym, presentation, quick) }
         }
 
         if (climbing)
@@ -316,33 +312,8 @@ private fun RunningTodayScreen(
             }
 
         // Hybrid days: today's strength sits inside the day, secondary to the run.
-        if (today != null && hybrid)
-            gymToday?.let { gym ->
-                CompanionSession(
-                    Discipline.STRENGTH,
-                    Glyph.DUMBBELL,
-                    "Today's strength",
-                    gym.title(),
-                    "${gym.exercises().size.let { if (it == 1) "1 exercise" else "$it exercises" }} · about ${gym.estimatedMinutes(state.gymProgramme!!.settings().minutes())} min",
-                ) {
-                    OutlinedButton(
-                        onClick = { quick("strength?date=${gym.date()}") },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) {
-                        Text("Log today's strength workout")
-                    }
-                    TextButton(
-                        onClick = {
-                            quick("gym/session/${presentation.encodeRouteComponent(gym.id())}")
-                        },
-                        modifier = Modifier.heightIn(min = 48.dp),
-                    ) {
-                        Text("View strength session")
-                    }
-                }
-            }
         if (today == null || hybrid)
-            authoredToday?.let { gym ->
+            gymToday?.let { gym ->
                 CompanionSession(
                     Discipline.STRENGTH,
                     Glyph.DUMBBELL,
@@ -558,19 +529,6 @@ internal fun TodayHeader(dateLabel: String) {
         )
     }
 }
-
-/** An older programme's session today, when no run is planned. */
-@Composable
-private fun GymTodayCompanion(
-    gym: org.racedaydreams.domain.strength.GymProgramme.Session,
-    presentation: HomePresentation,
-    quick: (String) -> Unit,
-) =
-    CompanionSession(Discipline.STRENGTH, Glyph.DUMBBELL, "Today's strength", gym.title(), null) {
-        CoachButton("View strength session") {
-            quick("gym/session/${presentation.encodeRouteComponent(gym.id())}")
-        }
-    }
 
 /** The planned run's own name; a first short "long run" is named for what it does (UX-07). */
 internal fun HomePresentation.workoutName(workout: org.racedaydreams.domain.PlannedWorkout) =

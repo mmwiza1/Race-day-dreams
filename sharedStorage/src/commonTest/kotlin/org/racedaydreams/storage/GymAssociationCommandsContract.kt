@@ -215,7 +215,7 @@ abstract class GymAssociationCommandsContract {
             if (authored)
                 SqliteStrengthProgramming(db, { at }, { day })
                     .activate(authored(), null, "activate", emptyList())
-            else SqliteLegacyGymProgrammes(db, { at }, { "unused" }).save(legacy())
+            else OlderGymBlocks.save(db, legacy())
             seed(db, finished())
             return block(db, SqliteGymAssociations(db) { tick(10000).wallTime() })
         } finally {
@@ -248,9 +248,7 @@ abstract class GymAssociationCommandsContract {
                 .map { StrengthEvidenceJson.decodeSession(it.single().sqlText()) }
                 .associateBy { it.id() }
         val plans =
-            SqliteLegacyGymProgrammes(db, { at }, { "unused" }).versions().associateBy {
-                "${it.id()}:v${it.version()}"
-            }
+            SqliteLegacyGymProgrammes(db).versions().associateBy { "${it.id()}:v${it.version()}" }
         val authored = SqliteStrengthProgrammingRecords(db).programme("authored", 1)
         val links =
             links(db).associate { row ->
@@ -515,7 +513,7 @@ abstract class GymAssociationCommandsContract {
         assertEquals(2, db.query("SELECT id FROM strength_association_decisions").size)
         assertFails { r.decide(count) }
         assertEquals(original, SqliteGymExecutionRecords(db).evidence("actual"))
-        assertEquals(legacy(), SqliteLegacyGymProgrammes(db, { at }, { "unused" }).current())
+        assertEquals(legacy(), SqliteLegacyGymProgrammes(db).current())
     }
 
     @Test
@@ -562,8 +560,8 @@ abstract class GymAssociationCommandsContract {
     fun changedCurrentVersionRejectsStaleCountButHistoricalKeepStillWorks(): Unit =
         storage { db, r ->
             val p = proposal(r)
-            val plans = SqliteLegacyGymProgrammes(db, { at }, { "unused" })
-            plans.save(legacy(2))
+            val plans = SqliteLegacyGymProgrammes(db)
+            OlderGymBlocks.save(db, legacy(2))
             assertFails { r.decide(choice("stale", p)) }
             r.decide(choice("keep", p, false))
             assertEquals(1, r.current("actual")!!.proposal().programmeRevision())

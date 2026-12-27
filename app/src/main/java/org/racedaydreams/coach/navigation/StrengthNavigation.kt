@@ -237,7 +237,6 @@ fun NavGraphBuilder.strengthGraph(
     composable("gym") {
         GymProgrammeScreen(
             readState(),
-            model,
             create = { nav.navigate("gym-programme-templates") },
             author = { nav.navigate("gym-programme-builder") },
         ) {
@@ -255,6 +254,7 @@ fun NavGraphBuilder.strengthGraph(
                     open.id,
                     log = { nav.navigate("strength?date=$it") },
                     start = { nav.navigate("gym-now") },
+                    leave = { nav.popBackStack() },
                 )
             is StrengthDestination.Recorded ->
                 StrengthScreen(

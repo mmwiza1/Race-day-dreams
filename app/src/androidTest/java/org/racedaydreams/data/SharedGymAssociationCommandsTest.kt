@@ -150,7 +150,7 @@ class SharedGymAssociationCommandsTest {
         if (authored)
             SqliteStrengthProgrammingRepository(context, Clock.fixed(at, ZoneOffset.UTC))
                 .activate(authored(), null, "activate", emptyList())
-        else GymProgrammeStore(context).save(legacy())
+        else OlderGymBlocks.save(context, legacy())
     }
 
     private fun tick(ms: Long) = GymExecution.Tick("boot", ms, at.plusMillis(ms))
@@ -230,7 +230,7 @@ class SharedGymAssociationCommandsTest {
             original.decide(choice("compete", other))
         }
         shared.decide(choice("keep", p, false))
-        GymProgrammeStore(context).save(legacy(2))
+        OlderGymBlocks.save(context, legacy(2))
         assertThrows(IllegalArgumentException::class.java) { shared.decide(choice("stale", other)) }
         assertThrows(IllegalArgumentException::class.java) {
             original.decide(choice("stale", other))

@@ -25,12 +25,9 @@ class Catalogue025IntegrationTest {
             )
             assertEquals(
                 equipment.any { it in generic || it in qRope },
-                GymProgrammeGenerator.available(genericCompatible, equipment),
+                SixWeeks.available(genericCompatible, equipment),
             )
-            assertEquals(
-                "q-rope" in equipment,
-                GymProgrammeGenerator.available(specialist, equipment),
-            )
+            assertEquals("q-rope" in equipment, SixWeeks.available(specialist, equipment))
             val request =
                 GymNowWorkouts.Request(
                     45,

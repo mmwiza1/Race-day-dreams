@@ -219,7 +219,7 @@ class AuthoredGymNowScreenTest {
         assertTrue(model.state.value.error!!.contains("programme changed"))
         assertFalse(navigated)
         assertNull(execution())
-        assertEquals(2, model.state.value.authoredProgramme!!.revision())
+        assertEquals(2, model.state.value.programme!!.revision())
         assertTrue(io { SqliteGymExecutionRepository(app).unfinished().isEmpty() })
         assertTrue(io { CoachingStore(app).strength().isEmpty() })
         assertEquals(programme(1), io { programmes.programme("authored", 1) })
@@ -323,11 +323,18 @@ class AuthoredGymNowScreenTest {
                 ) {
                     if (page.value == "today")
                         StrengthTodayScreen(
-                            CoachUiState(loading = false, authoredGymProgramme = programme),
+                            CoachUiState(loading = false, gymProgramme = programme),
                             { page.value = it },
                             { started = true },
                         )
-                    else AuthoredProgrammeWorkout(programme, "session") { started = true }
+                    else
+                        SharedAuthoredProgrammeWorkout(
+                            programme,
+                            "session",
+                            { started = true },
+                            ::friendlyDate,
+                            ::gymTargetDescription,
+                        )
                 }
             }
         }

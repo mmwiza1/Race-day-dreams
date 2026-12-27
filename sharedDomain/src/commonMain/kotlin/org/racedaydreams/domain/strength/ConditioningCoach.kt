@@ -1058,15 +1058,16 @@ object ConditioningCoach {
         excluded: Set<String>,
         seconds: Int,
     ): Built? {
-        // The planner has set lengths; the nearest shorter one leaves room to finish on time.
-        val minutes = listOf(75, 60, 45, 30, 20).firstOrNull { it * 60 <= seconds } ?: return null
+        // The workout around it has its own warm-up, so the block may use all of its time.
+        val minutes = (seconds + ProgrammeTime.warmUpSeconds(seconds / 60)) / 60
+        if (minutes < 20) return null
         val suggestion =
             try {
                 GymNowWorkouts.generate(
                     "conditioning-strength",
                     REFERENCE,
                     GymNowWorkouts.Request(
-                        minutes,
+                        minutes.coerceAtMost(90),
                         request.equipment,
                         if (context.spareLegs != null) GymNowWorkouts.Focus.UPPER
                         else GymNowWorkouts.Focus.FULL_BODY,

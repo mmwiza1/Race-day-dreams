@@ -265,7 +265,7 @@ abstract class ProgrammingBackupRestoreRepositoryContract {
     fun missingOldProgrammingArchiveKeepsActualLegacySelectionAndHistory() =
         storage { source, target ->
             val legacy = LegacyGymArchiveFixtures.programme()
-            SqliteLegacyGymProgrammes(source, { at }, { "unused" }).save(legacy)
+            OlderGymBlocks.save(source, legacy)
             val current = SqliteApplicationBackup(source).snapshot()
             val old =
                 UserBackupDataJson.decode(
@@ -282,11 +282,7 @@ abstract class ProgrammingBackupRestoreRepositoryContract {
                 Reference(Owner.LEGACY, legacy.id(), legacy.version()),
                 restorer(target).currentReference(),
             )
-            assertEquals(
-                legacy,
-                SqliteLegacyGymProgrammes(target, { error("No clock") }, { error("No decision") })
-                    .current(),
-            )
+            assertEquals(legacy, SqliteLegacyGymProgrammes(target).current())
         }
 
     @Test

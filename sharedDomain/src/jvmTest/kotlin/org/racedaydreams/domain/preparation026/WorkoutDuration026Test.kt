@@ -97,7 +97,13 @@ class WorkoutDuration026Test {
                         continue
                     }
                 val prescriptions = slots.map(::prescription)
-                val estimate = ProgrammeTime.sessionSeconds(minutes, prescriptions)
+                val estimate =
+                    ProgrammeTime.warmUpSeconds(minutes) +
+                        slots.sumOf {
+                            ProgrammeTime.exerciseSeconds(
+                                Lift(it.exercise(), ProgrammeSlots.Kind.MAIN, it.target()!!)
+                            )
+                        }
                 val reserved = StrengthPreparation.reservedSeconds(slots, minutes)
                 val main = estimate - reserved
                 val rest = prescriptions.map { (it.sets() - 1) * it.restSeconds() }.sum()

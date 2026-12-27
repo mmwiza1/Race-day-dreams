@@ -78,7 +78,6 @@ class Conditioning034ScreenTest {
                 { "c-${ids.incrementAndGet()}" },
                 PortableLegacyStrengthFingerprint,
             ),
-            { null },
             { _, _ -> null },
             gym::favourites,
             gym::recentActual,

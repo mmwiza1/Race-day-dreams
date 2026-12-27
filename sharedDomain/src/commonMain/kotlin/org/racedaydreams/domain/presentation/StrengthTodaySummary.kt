@@ -10,7 +10,7 @@ import org.racedaydreams.domain.time.*
 data class StrengthTodaySummary
 @JvmOverloads
 constructor(
-    private val today: GymProgramme.Session?,
+    private val today: StrengthProgramme.Workout?,
     private val todayCompleted: Boolean,
     private val weekStart: LocalDate?,
     private val plannedThisWeek: Int,
@@ -18,10 +18,9 @@ constructor(
     private val actualWorkoutsThisWeek: Int,
     private val recentPbExercises: Int,
     private val recommendation: Recommendation?,
-    private val authoredToday: StrengthProgramme.Workout? = null,
     private val missed: MissedStrengthSessions.Advice? = null,
 ) {
-    fun today(): GymProgramme.Session? = today
+    fun today(): StrengthProgramme.Workout? = today
 
     fun todayCompleted(): Boolean = todayCompleted
 
@@ -37,13 +36,11 @@ constructor(
 
     fun recommendation(): Recommendation? = recommendation
 
-    fun authoredToday(): StrengthProgramme.Workout? = authoredToday
-
     /** 0.25 Part 8G (F25-13): advice about planned sessions missed earlier this week. */
     fun missed(): MissedStrengthSessions.Advice? = missed
 
     override fun toString(): String =
-        "StrengthTodaySummary[today=$today, todayCompleted=$todayCompleted, weekStart=$weekStart, plannedThisWeek=$plannedThisWeek, completedThisWeek=$completedThisWeek, actualWorkoutsThisWeek=$actualWorkoutsThisWeek, recentPbExercises=$recentPbExercises, recommendation=$recommendation, authoredToday=$authoredToday, missed=$missed]"
+        "StrengthTodaySummary[today=$today, todayCompleted=$todayCompleted, weekStart=$weekStart, plannedThisWeek=$plannedThisWeek, completedThisWeek=$completedThisWeek, actualWorkoutsThisWeek=$actualWorkoutsThisWeek, recentPbExercises=$recentPbExercises, recommendation=$recommendation, missed=$missed]"
 
     /** Explicit actual/prescription association with preserved revision identity. */
     data class Association(
@@ -80,7 +77,7 @@ constructor(
         @JvmStatic
         @JvmOverloads
         fun from(
-            programme: GymProgramme?,
+            programme: StrengthProgramme?,
             history: List<StrengthSession>,
             associations: List<Association>,
             today: LocalDate,
@@ -98,13 +95,17 @@ constructor(
                     associations
                         .filter {
                             it.actualSessionId() in actualIds &&
-                                belongs(it.versionKey(), programme.id(), programme.version())
+                                OlderProgrammes.counts(
+                                    it.versionKey(),
+                                    programme.id(),
+                                    programme.revision(),
+                                )
                         }
                         .map { it.prescribedSessionId() }
                         .toSet()
             val weekStart = coachingMonday(today)
-            val week = programme?.sessions()?.filter { inWeek(it.date(), weekStart) } ?: emptyList()
-            val prescribed = programme?.sessions()?.firstOrNull { it.date() == today }
+            val week = programme?.workouts()?.filter { inWeek(it.date(), weekStart) } ?: emptyList()
+            val prescribed = programme?.workouts()?.firstOrNull { it.date() == today }
             val actualThisWeek =
                 actual.count {
                     inWeek(CalendarDates.atOffset(it.startedAt(), it.offset()), weekStart)
@@ -136,79 +137,15 @@ constructor(
                 actualThisWeek,
                 recentPbs,
                 recommendation(programme, actual, today, asOf, guides),
-                null,
                 programme?.let {
                     MissedStrengthSessions.review(it, completed, actual, runs, today, chosenRest)
                 },
             )
         }
 
-        @JvmStatic
-        @JvmOverloads
-        fun fromAuthored(
-            programme: StrengthProgramme,
-            history: List<StrengthSession>,
-            associations: List<Association>,
-            today: LocalDate,
-            asOf: Instant,
-            guides: (String) -> StrengthGoalCoaching.Guide? = { null },
-        ): StrengthTodaySummary {
-            val actualSummary = from(null, history, emptyList(), today, asOf)
-            val actualIds = history.filter { !it.startedAt().isAfter(asOf) }.map { it.id() }.toSet()
-            val completed =
-                associations
-                    .filter {
-                        it.actualSessionId() in actualIds &&
-                            belongs(it.versionKey(), programme.id(), programme.revision())
-                    }
-                    .map { it.prescribedSessionId() }
-                    .toSet()
-            val week =
-                programme.workouts().filter { inWeek(it.date(), actualSummary.weekStart()!!) }
-            val prescribed = programme.workouts().firstOrNull { it.date() == today }
-            val considered = mutableSetOf<String>()
-            val advice = mutableListOf<Recommendation>()
-            for (w in
-                programme
-                    .workouts()
-                    .filter { it.date().toEpochDay() >= today.toEpochDay() }
-                    .sortedBy { it.date().toEpochDay() }) for (slot in w.definition().slots()) {
-                if (!considered.add(slot.exercise().id())) continue
-                val result =
-                    StrengthTargetProgression.review(
-                        slot,
-                        history,
-                        asOf,
-                        guides(slot.exercise().id()),
-                    )
-                if (actionable(result.action()))
-                    advice.add(
-                        Recommendation(slot.exercise().id(), result.action(), result.reason())
-                    )
-            }
-            return StrengthTodaySummary(
-                null,
-                prescribed != null && prescribed.id() in completed,
-                actualSummary.weekStart(),
-                week.size,
-                week.count { it.id() in completed },
-                actualSummary.actualWorkoutsThisWeek(),
-                actualSummary.recentPbExercises(),
-                prioritise(advice),
-                prescribed,
-            )
-        }
-
         private fun inWeek(date: LocalDate, start: LocalDate): Boolean =
             date.toEpochDay() >= start.toEpochDay() &&
                 date.toEpochDay() < start.plusWeeks(1).toEpochDay()
-
-        private fun belongs(key: String, id: String, revision: Int): Boolean {
-            val prefix = "$id:v"
-            if (!key.startsWith(prefix)) return false
-            val version = key.substring(prefix.length).toIntOrNull() ?: return false
-            return version in 1..revision
-        }
 
         private fun actionable(action: StrengthProgressionAdvisor.Action?): Boolean =
             action == StrengthProgressionAdvisor.Action.CONSIDER_INCREASE ||
@@ -220,31 +157,26 @@ constructor(
             } ?: advice.firstOrNull()
 
         private fun recommendation(
-            programme: GymProgramme?,
+            programme: StrengthProgramme?,
             actual: List<StrengthSession>,
             today: LocalDate,
             asOf: Instant,
             guides: (String) -> StrengthGoalCoaching.Guide?,
         ): Recommendation? {
             if (programme == null) return null
-            val recent =
-                actual.filter {
-                    Durations.between(it.startedAt(), asOf) <= Durations.ofSeconds(28 * 86400L)
-                }
             val considered = mutableSetOf<String>()
             val advice = mutableListOf<Recommendation>()
-            for (session in
+            for (workout in
                 programme
-                    .sessions()
+                    .workouts()
                     .filter { it.date().toEpochDay() >= today.toEpochDay() }
-                    .sortedBy { it.date().toEpochDay() }) for (p in session.exercises()) {
-                if (!considered.add(p.exerciseId())) continue
-                val guide = guides(p.exerciseId())
-                val result =
-                    if (guide == null) StrengthProgressionAdvisor.review(p, recent)
-                    else StrengthProgressionAdvisor.review(p, recent, asOf, guide)
+                    .sortedBy { it.date().toEpochDay() }) for (slot in
+                workout.definition().slots()) {
+                val id = slot.exercise().id()!!
+                if (!considered.add(id)) continue
+                val result = StrengthTargetProgression.review(slot, actual, asOf, guides(id))
                 if (actionable(result.action()))
-                    advice.add(Recommendation(p.exerciseId(), result.action(), result.reason()))
+                    advice.add(Recommendation(id, result.action(), result.reason()))
             }
             return prioritise(advice)
         }

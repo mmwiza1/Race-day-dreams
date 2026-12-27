@@ -68,7 +68,7 @@ fun DiagnosticExport(state: CoachUiState) {
                     "activitySyncResult" to state.activitySync.result?.name,
                     "hasProfile" to (state.profile != null),
                     "hasRunningPlan" to (state.currentPlan != null),
-                    "hasGymProgramme" to (state.gymProgramme != null || state.authoredGymProgramme != null),
+                    "hasGymProgramme" to (state.gymProgramme != null),
                 ),
             healthHistoryFeature = state.healthHistoryAvailable,
         )

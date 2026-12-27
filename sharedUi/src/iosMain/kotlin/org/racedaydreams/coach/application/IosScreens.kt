@@ -232,6 +232,7 @@ internal fun IosRouteScreen(
                 startStrength = openDatedGym,
                 openStrength = { nav.open(IosRoute.Calendar(strengthId = it)) },
                 strengthHistory = { nav.open(IosRoute.StrengthHistory) },
+                logStrength = { nav.open(IosRoute.StrengthLog(plannedDate = it)) },
                 record = { id ->
                     AppleStrengthRecord(
                         state,
@@ -704,7 +705,7 @@ internal fun IosRouteScreen(
                         SharedHistoricalStrengthForm(
                             state = state,
                             editing = editing,
-                            day = AppleCalendarDates.today(),
+                            day = route.plannedDate ?: AppleCalendarDates.today(),
                             newId = { NSUUID().UUIDString },
                             now = { AppleRecordingClock.now() },
                             dateField = { value, change ->
@@ -734,7 +735,8 @@ internal fun IosRouteScreen(
                                 session.services.strength.saveStrength(
                                     workout,
                                     saved,
-                                    editing?.let { state.strengthPlannedDates[it.id()] },
+                                    if (editing == null) route.plannedDate
+                                    else state.strengthPlannedDates[editing.id()],
                                 )
                             },
                             delete =
@@ -808,8 +810,7 @@ private fun IosHome(
             requireNotNull(state.strengthToday),
             today,
             AppleCalendarDates.label(today),
-            state.authoredGymProgramme != null || state.gymProgramme != null,
-            state.gymProgramme?.settings()?.minutes(),
+            state.gymProgramme != null,
             open = { route ->
                 nav.open(
                     when {
@@ -818,6 +819,8 @@ private fun IosHome(
                         route.startsWith("history") -> IosRoute.StrengthHistory
                         route == "strength/recovery" -> IosRoute.TrainingRecovery
                         route == "bouldering" -> IosRoute.Bouldering
+                        route.startsWith("strength?date=") ->
+                            IosRoute.StrengthLog(plannedDate = today)
                         else -> IosRoute.Gym()
                     }
                 )

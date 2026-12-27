@@ -110,16 +110,11 @@ fun SharedExerciseBrowseScreen(
                 .distinct()
         }
     val programmed =
-        remember(state.authoredGymProgramme, state.gymProgramme) {
-            state.authoredGymProgramme
+        remember(state.gymProgramme) {
+            state.gymProgramme
                 ?.workouts()
                 ?.flatMap { it.definition().slots().map { row -> row.exercise().id() } }
-                ?.distinct()
-                ?: state.gymProgramme
-                    ?.sessions()
-                    ?.flatMap { it.exercises().map { row -> row.exerciseId() } }
-                    ?.distinct()
-                ?: emptyList()
+                ?.distinct() ?: emptyList()
         }
     val catalogue =
         remember(state.exercises) {

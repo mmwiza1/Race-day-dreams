@@ -61,8 +61,7 @@ abstract class LegacyGymProgrammeRepositoryContract {
             ApplicationSchema.open(db) {
                 ApplicationSchema.NewInstallation(at.toString(), "test-install")
             }
-            var id = 0
-            return block(db, SqliteLegacyGymProgrammes(db, { at }, { "decision-${++id}" }))
+            return block(db, SqliteLegacyGymProgrammes(db))
         } finally {
             db.close()
         }
@@ -71,8 +70,17 @@ abstract class LegacyGymProgrammeRepositoryContract {
     @Test
     fun archiveSnapshotRetainsHistoryAndDecisionsWithoutChangingCurrentOrActuals() =
         storage { db, plans ->
-            plans.save(programme())
-            plans.decide(programme(), programme(2), "session", "bench-press", "Reviewed evidence")
+            OlderGymBlocks.save(db, programme())
+            OlderGymBlocks.decide(
+                db,
+                "decision-1",
+                programme(),
+                programme(2),
+                "session",
+                "bench-press",
+                "Reviewed evidence",
+                at,
+            )
             val changes = db.query("SELECT total_changes()")
             val snapshot = plans.archiveSnapshot()
             assertEquals(plans.versions().toSet(), snapshot.programmes.values.toSet())
@@ -80,7 +88,7 @@ abstract class LegacyGymProgrammeRepositoryContract {
             assertEquals(plans.decisions(), snapshot.decisions)
             assertEquals(changes, db.query("SELECT total_changes()"))
             assertTrue(db.query("SELECT id FROM strength_sessions").isEmpty())
-            plans.disable()
+            OlderGymBlocks.stop(db)
             val disabled = plans.archiveSnapshot()
             assertNull(disabled.current)
             assertEquals(2, disabled.programmes.size)
@@ -89,7 +97,7 @@ abstract class LegacyGymProgrammeRepositoryContract {
     @Test
     fun archivePreflightRejectsOversizedHistoryBeforeLoadingPayloadsAndPreservesRows() =
         storage { db, plans ->
-            plans.save(programme())
+            OlderGymBlocks.save(db, programme())
             db.execute("UPDATE gym_plan_versions SET payload=CAST(zeroblob(33554433) AS TEXT)")
             val changes = db.query("SELECT total_changes()")
             val guarded =
@@ -106,7 +114,7 @@ abstract class LegacyGymProgrammeRepositoryContract {
                 }
             val error =
                 assertFailsWith<IllegalArgumentException> {
-                    SqliteLegacyGymProgrammes(guarded, { at }, { "unused" }).archiveSnapshot()
+                    SqliteLegacyGymProgrammes(guarded).archiveSnapshot()
                 }
             assertTrue(error.message!!.contains("whole-backup budget"))
             assertEquals(changes, db.query("SELECT total_changes()"))
@@ -122,12 +130,12 @@ abstract class LegacyGymProgrammeRepositoryContract {
         assertTrue(plans.versions().isEmpty())
         val first = programme()
         val second = programme(2).copy(reason = "Explicit future change")
-        plans.save(first)
-        plans.save(second)
+        OlderGymBlocks.save(db, first)
+        OlderGymBlocks.save(db, second)
         assertEquals(listOf(second, first), plans.versions())
         assertEquals(first, plans.version("programme", 1))
         assertEquals(second, plans.current())
-        plans.disable()
+        OlderGymBlocks.stop(db)
         assertNull(plans.current())
         assertEquals(listOf(second, first), plans.versions())
         assertTrue(db.query("SELECT id FROM strength_sessions").isEmpty())
@@ -135,84 +143,37 @@ abstract class LegacyGymProgrammeRepositoryContract {
     }
 
     @Test
-    fun staleSkippedAndDuplicateVersionsCannotChangeTheCurrentPointer(): Unit =
-        storage { _, plans ->
-            plans.save(programme())
-            for (invalid in
-                listOf(programme(), programme(3), programme(2, "other"))) assertFailsWith<
-                IllegalArgumentException
-            > {
-                plans.save(invalid)
-            }
-            assertEquals(listOf(programme()), plans.versions())
-            assertEquals(programme(), plans.current())
-            plans.disable()
-            assertFails { plans.save(programme()) }
-            assertNull(plans.current())
-            assertEquals(listOf(programme()), plans.versions())
-        }
-
-    @Test
     fun explicitKeepAndIncreaseUseRealDecisionHistoryWithoutFabricatingActuals(): Unit =
         storage { db, plans ->
-            plans.save(programme())
-            plans.decide(programme(), null, "session", "bench-press", "Exact recorded evidence")
+            OlderGymBlocks.save(db, programme())
+            OlderGymBlocks.decide(
+                db,
+                "decision-2",
+                programme(),
+                null,
+                "session",
+                "bench-press",
+                "Exact recorded evidence",
+                at,
+            )
             assertEquals(1, plans.versions().size)
             assertEquals("KEEP", plans.decisions().single().choice)
             assertEquals(at, plans.decisions().single().at)
-            plans.decide(programme(), programme(2), "session", "bench-press", "Reviewed increase")
+            OlderGymBlocks.decide(
+                db,
+                "decision-3",
+                programme(),
+                programme(2),
+                "session",
+                "bench-press",
+                "Reviewed increase",
+                at,
+            )
             assertEquals(programme(2), plans.current())
             assertEquals(listOf("KEEP", "INCREASE"), plans.decisions().map { it.choice })
             assertEquals("programme:v2", plans.decisions().last().resultingVersion)
             assertTrue(db.query("SELECT id FROM strength_sessions").isEmpty())
         }
-
-    @Test
-    fun staleOrUnrepresentableChoicesRollBackEveryChange(): Unit = storage { _, plans ->
-        plans.save(programme())
-        assertFailsWith<IllegalArgumentException> {
-            plans.decide(programme(2), programme(3), "session", "bench-press", "stale")
-        }
-        assertFailsWith<IllegalArgumentException> {
-            plans.decide(programme(), programme(2), "session", "bench-press", "")
-        }
-        assertEquals(programme(), plans.current())
-        assertEquals(listOf(programme()), plans.versions())
-        assertTrue(plans.decisions().isEmpty())
-        assertFailsWith<IllegalArgumentException> {
-            plans.save(programme(2).copy(reason = "x".repeat(257)))
-        }
-        assertEquals(listOf(programme()), plans.versions())
-    }
-
-    @Test
-    fun decisionInsertFailureRollsBackItsNewVersionAndPointer(): Unit = storage { db, plans ->
-        plans.save(programme())
-        db.execute(
-            "CREATE TRIGGER reject_legacy_decision BEFORE INSERT ON gym_progression_decisions BEGIN SELECT RAISE(ABORT,'test failure'); END"
-        )
-        assertFails {
-            plans.decide(programme(), programme(2), "session", "bench-press", "Evidence")
-        }
-        assertEquals(programme(), plans.current())
-        assertEquals(listOf(programme()), plans.versions())
-        assertTrue(plans.decisions().isEmpty())
-    }
-
-    @Test
-    fun commandsShareTheExistingOuterTransaction(): Unit = storage { db, plans ->
-        plans.save(programme())
-        assertFails {
-            db.transaction {
-                plans.decide(programme(), programme(2), "session", "bench-press", "Evidence")
-                plans.disable()
-                error("Outer failure")
-            }
-        }
-        assertEquals(programme(), plans.current())
-        assertEquals(listOf(programme()), plans.versions())
-        assertTrue(plans.decisions().isEmpty())
-    }
 
     @Test
     fun exactVersionLookupUsesOriginalWhitespaceAndValidatesIndexedIdentity(): Unit =
@@ -223,11 +184,11 @@ abstract class LegacyGymProgrammeRepositoryContract {
             assertFailsWith<IllegalArgumentException> { plans.version("programme", 0) }
             assertNull(plans.version("missing", 1))
             val unusual = programme(id = "\u00a0")
-            plans.save(unusual)
+            OlderGymBlocks.save(db, unusual)
             assertEquals(unusual, plans.version("\u00a0", 1))
-            plans.disable()
+            OlderGymBlocks.stop(db)
             val first = programme(id = "kept\u0000🏋️")
-            plans.save(first)
+            OlderGymBlocks.save(db, first)
             assertEquals(first, plans.version(first.id(), 1))
             db.execute(
                 "UPDATE gym_plan_versions SET payload=? WHERE version_id=?",
@@ -306,8 +267,8 @@ abstract class LegacyGymProgrammeRepositoryContract {
 
     @Test
     fun duplicateDaysAndOversizeCollectionsRejectWithoutLosingRetainedVersions(): Unit =
-        storage { _, plans ->
-            plans.save(programme())
+        storage { db, plans ->
+            OlderGymBlocks.save(db, programme())
             val root =
                 Json.parseToJsonElement(LegacyGymProgrammePayloadJson.encode(programme(2)))
                     .jsonObject
@@ -330,25 +291,5 @@ abstract class LegacyGymProgrammeRepositoryContract {
             }
             assertEquals(programme(), plans.current())
             assertEquals(listOf(programme()), plans.versions())
-        }
-
-    @Test
-    fun activeAuthoredProgrammePreventsLegacyActivationWithoutDeletingEitherHistory(): Unit =
-        storage { db, plans ->
-            plans.save(programme())
-            plans.disable()
-            db.execute(
-                "INSERT INTO strength_programme_revisions(programme_id,revision,parent_revision,name,start_date,end_date,header) VALUES('modern',1,0,'Modern','2026-11-17','2026-11-23','{}')"
-            )
-            db.execute(
-                "INSERT INTO strength_programme_current(id,programme_id,revision) VALUES(1,'modern',1)"
-            )
-            assertFailsWith<IllegalArgumentException> { plans.save(programme(2)) }
-            assertNull(plans.current())
-            assertEquals(listOf(programme()), plans.versions())
-            assertEquals(
-                listOf(SqlValue.Text("modern")),
-                db.query("SELECT programme_id FROM strength_programme_current").single(),
-            )
         }
 }

@@ -93,7 +93,6 @@ data class WidgetSnapshot(
                 previous.workoutDecisions === next.workoutDecisions &&
                 previous.activities === next.activities &&
                 previous.runResponses === next.runResponses &&
-                previous.authoredGymProgramme === next.authoredGymProgramme &&
                 previous.gymProgramme === next.gymProgramme &&
                 previous.gymLinks === next.gymLinks &&
                 previous.strengthSessions === next.strengthSessions &&
@@ -176,18 +175,7 @@ data class WidgetSnapshot(
         /** Wording and exercise choice stay those of the first widget (0.23). */
         private fun strengthCards(): Map<String, WidgetItem> {
             val cards =
-                state.authoredGymProgramme?.workouts()?.map { TrainingWidget.authoredStrength(it) }
-                    ?: state.gymProgramme
-                        ?.let { programme ->
-                            programme.sessions().map {
-                                TrainingWidget.legacyStrength(
-                                    it,
-                                    programme.settings().minutes(),
-                                    state.exercises,
-                                )
-                            }
-                        }
-                        .orEmpty()
+                state.gymProgramme?.workouts()?.map { TrainingWidget.strength(it) }.orEmpty()
             return cards.associate { card ->
                 val named = card.signature != null
                 card.id to
@@ -409,9 +397,7 @@ data class WidgetSnapshot(
                     state.currentPlan?.plan()?.let {
                         it.startDate().toEpochDay()..it.endDate().toEpochDay()
                     },
-                    state.authoredGymProgramme?.let {
-                        it.start().toEpochDay()..it.end().toEpochDay()
-                    } ?: state.gymProgramme?.let { it.start().toEpochDay()..it.end().toEpochDay() },
+                    state.gymProgramme?.let { it.start().toEpochDay()..it.end().toEpochDay() },
                 )
             return when {
                 next != null && programmes.any { date in it } ->
@@ -558,7 +544,7 @@ data class WidgetSnapshot(
         private val hyroxWorkouts =
             if (season.ahead(now).none { it.isHyrox }) emptyMap()
             else
-                state.authoredGymProgramme
+                state.gymProgramme
                     ?.workouts()
                     .orEmpty()
                     .filter { it.definition().isHyrox }
@@ -567,7 +553,7 @@ data class WidgetSnapshot(
         private fun hyroxPhase(date: Long): String {
             val day = CalendarDates.ofEpochDay(date)
             val race = season.ahead(day).firstOrNull { it.isHyrox } ?: return ""
-            val start = state.authoredGymProgramme?.start() ?: return ""
+            val start = state.gymProgramme?.start() ?: return ""
             return HyroxPhases.plan(start, race.date, race.hyrox!!.beginner, race.priority)
                 .firstOrNull { date in it.start.toEpochDay()..it.end.toEpochDay() }
                 ?.phase

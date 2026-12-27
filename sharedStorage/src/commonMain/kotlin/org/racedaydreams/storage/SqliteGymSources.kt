@@ -80,11 +80,7 @@ internal class SqliteGymSources(
         val authored = programmes.programme(source.id(), source.revision())
         if (authored != null)
             return GymWorkoutSourceValidator.authoredProgramme(definition, source, authored).date()
-        val legacy =
-            SqliteLegacyGymProgrammes(database, { definition.createdAt() }) {
-                    error("Source validation cannot generate programme choices.")
-                }
-                .version(source.id(), source.revision())
+        val legacy = SqliteLegacyGymProgrammes(database).version(source.id(), source.revision())
         return GymWorkoutSourceValidator.programme(definition, source, legacy).date()
     }
 

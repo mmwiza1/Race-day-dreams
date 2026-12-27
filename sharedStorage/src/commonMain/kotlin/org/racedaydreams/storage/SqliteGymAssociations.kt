@@ -12,11 +12,7 @@ class SqliteGymAssociations(private val database: SqlDatabase, private val now: 
     GymAssociationRepository {
     private val executions = SqliteGymExecutionRecords(database)
     private val programmes = SqliteStrengthProgrammingRecords(database)
-    // Reads only. Association commands never generate legacy programme decisions/identities.
-    private val legacy =
-        SqliteLegacyGymProgrammes(database, now) {
-            error("Association cannot create legacy programming.")
-        }
+    private val legacy = SqliteLegacyGymProgrammes(database)
 
     override fun proposals(actualId: String, reviewedAt: Instant): List<Proposal> =
         database.transaction {

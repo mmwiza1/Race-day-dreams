@@ -108,17 +108,6 @@ class SharedCoachApplicationServicesTest {
                     override fun saveReminderPreferences(preferences: ReminderSettings): Unit =
                         error("No reminder edit requested.")
                 }
-            val gym =
-                SharedGymProgrammeOperations(
-                    {
-                        object : GymProgrammeActionClock {
-                            override fun instant() = now
-
-                            override fun today() = this@SharedCoachApplicationServicesTest.today
-                        }
-                    },
-                    next,
-                )
             val platform =
                 CoachPlatformBindings(
                     snapshot,
@@ -126,7 +115,6 @@ class SharedCoachApplicationServicesTest {
                     emptySet(),
                     { error("No body access requested.") },
                     documents,
-                    gym,
                     { date ->
                         val at = date.atTime(12, 0).atZone(ZoneId.of("Europe/London"))
                         at.toInstant() to at.offset

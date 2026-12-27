@@ -65,7 +65,6 @@ class CriticalJourneysTest {
                 SqliteGymAssociations(db, ::now),
                 programmes,
                 coaching,
-                { null },
                 { _, _ -> null },
                 gym::favourites,
                 gym::recentActual,
@@ -280,7 +279,7 @@ class CriticalJourneysTest {
                 CoachUiState(
                     loading = false,
                     races = races.toList(),
-                    authoredGymProgramme =
+                    gymProgramme =
                         app.programmes.currentReference()!!.let {
                             app.programmes.programme(it.id(), it.revision())
                         },

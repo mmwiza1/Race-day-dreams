@@ -74,6 +74,7 @@ class SharedStrengthCoordinatorTest {
         val context: SqliteCoachingContext,
         val choices: SqliteStrengthChoices,
         val exclusions: SqliteExerciseExclusions,
+        val programmes: SqliteStrengthProgramming,
     )
 
     private fun fixture(block: (Fixture) -> Unit) {
@@ -108,30 +109,20 @@ class SharedStrengthCoordinatorTest {
                         }
                     },
                 )
-            val programmes =
-                SharedGymProgrammeOperations(
-                    {
-                        object : GymProgrammeActionClock {
-                            override fun instant() = now
-
-                            override fun today() = this@SharedStrengthCoordinatorTest.today
-                        }
-                    },
-                    next,
-                )
+            val programmes = SqliteStrengthProgramming(db, { now }, { today })
             val service =
                 StrengthCoordinator(
-                    SqliteLegacyGymProgrammes(db, { now }, next),
+                    programmes,
                     choices,
                     exclusions,
                     runner,
                     coaching,
                     context,
-                    programmes,
                     { now },
                     { today },
+                    next,
                 )
-            block(Fixture(db, service, runner, coaching, context, choices, exclusions))
+            block(Fixture(db, service, runner, coaching, context, choices, exclusions, programmes))
         } finally {
             instrumentation.runOnMainSync { scope.cancel() }
             raw.close()
@@ -252,5 +243,75 @@ class SharedStrengthCoordinatorTest {
         assertTrue(f.context.strengthLinks().isEmpty())
         assertNull(execute(f) { f.service.deleteHistorical("unknown") }.error)
         assertEquals(listOf(historical("retained-pb")), f.context.historical())
+    }
+
+    private fun activate(f: Fixture): StrengthProgramme {
+        val programme =
+            strengthProgramme(
+                "plan",
+                today,
+                now,
+                plannedStrength("a", today, "Upper", now, plannedSet("bench-press", 3, 5..8)),
+                plannedStrength(
+                    "b",
+                    today.plusDays(2),
+                    "Lower",
+                    now,
+                    plannedSet("back-squat", 3, 5..8),
+                ),
+            )
+        f.programmes.activate(programme, null, "accepted", emptyList())
+        return programme
+    }
+
+    private fun current(f: Fixture) =
+        f.programmes.currentReference()!!.let { f.programmes.programme(it.id(), it.revision()) }!!
+
+    /** 0.36: each change is a new revision, touches one session and keeps the earlier revision. */
+    @Test
+    fun oneSessionCanMoveShortenAndSkipWithoutChangingTheOthers() = fixture { f ->
+        val original = activate(f)
+        val change = StrengthCoordinator.SessionChange.Move(today.plusDays(3))
+        assertNull(execute(f) { f.service.changeSession("b", change) }.error)
+        assertEquals(today.plusDays(3), current(f).workouts().single { it.id() == "b" }.date())
+        assertNull(
+            execute(f) { f.service.changeSession("b", StrengthCoordinator.SessionChange.FewerSets) }
+                .error
+        )
+        val shorter = current(f).workouts().single { it.id() == "b" }
+        assertEquals(2, shorter.definition().slots().single().target()!!.sets())
+        assertNull(
+            execute(f) { f.service.changeSession("b", StrengthCoordinator.SessionChange.Skip) }
+                .error
+        )
+        assertEquals(4, current(f).revision())
+        assertEquals(listOf(original.workouts().first()), current(f).workouts())
+        assertEquals(original, f.programmes.programme("plan", 1))
+        assertTrue(f.coaching.strength().isEmpty())
+    }
+
+    @Test
+    fun aSessionCannotMoveOntoAnotherOrIntoThePast() = fixture { f ->
+        val original = activate(f)
+        for (day in listOf(today, today.minusDays(1))) {
+            val change = StrengthCoordinator.SessionChange.Move(day)
+            assertNotNull(execute(f) { f.service.changeSession("b", change) }.error)
+        }
+        assertEquals(original, current(f))
+    }
+
+    /** A workout logged by hand on a planned day counts for that session, and only that one. */
+    @Test
+    fun loggingByHandLinksThePlannedSessionAndProtectsItFromChanges() = fixture { f ->
+        val original = activate(f)
+        val actual = session()
+        assertNull(execute(f) { f.service.saveStrength(actual, plannedDate = today) }.error)
+        val link = f.context.gymLinks().getValue(actual.id())
+        assertEquals("plan:v1" to "a", link.versionKey() to link.prescribedSessionId())
+        assertNotNull(
+            execute(f) { f.service.changeSession("a", StrengthCoordinator.SessionChange.Skip) }
+                .error
+        )
+        assertEquals(original, current(f))
     }
 }

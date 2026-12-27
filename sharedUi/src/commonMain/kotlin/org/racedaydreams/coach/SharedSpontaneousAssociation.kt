@@ -47,7 +47,7 @@ else->"Planned programme run"}}"
         version?.plan()?.workouts()?.firstOrNull {
             it.date() == date.plusDays(1) &&
                 it.date().toEpochDay() >= today.toEpochDay() &&
-                org.racedaydreams.domain.strength.GymProgrammeGenerator.demanding(it.category())
+                org.racedaydreams.domain.strength.RunConflicts.demanding(it.category())
         }
     if (
         tomorrow != null &&

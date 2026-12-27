@@ -9,17 +9,12 @@ import org.racedaydreams.domain.settings.PrimaryFocus;
 import org.racedaydreams.domain.settings.PrimaryFocusRepository;
 import org.racedaydreams.domain.settings.SettingsRepository;
 import org.racedaydreams.domain.strength.GymProgramme;
-import org.racedaydreams.domain.strength.GymProgrammeGenerator;
 import org.racedaydreams.portability.BackupManager;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.nio.charset.StandardCharsets;
-import java.time.DayOfWeek;
-import java.time.Instant;
-import java.time.LocalDate;
 import java.util.Collections;
-import java.util.EnumSet;
 
 /** Focus is a typed preference in the existing transactional database and backup format. */
 @SuppressWarnings("deprecation")
@@ -77,7 +72,7 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
         focus.save(PrimaryFocus.STRENGTH);
         GymProgramme programme = programme();
         GymProgrammeStore gym = new GymProgrammeStore(getContext());
-        gym.save(programme);
+        OlderGymBlocks.save(getContext(), programme);
         String draft = "{\"targetTime\":\"1:\",\"unfinished\":true}";
         SqliteUserPreferencesRepository profiles =
                 new SqliteUserPreferencesRepository(getContext());
@@ -95,11 +90,13 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
                         .getString("primary.focus"));
 
         focus.save(PrimaryFocus.RUNNING);
-        gym.disable();
+        OlderGymBlocks.stop(getContext());
         profiles.clearDraft();
         manager.restoreFrom(new ByteArrayInputStream(snapshot));
         assertEquals(PrimaryFocus.STRENGTH, focus.load().get());
-        assertEquals(programme, gym.current());
+        // 0.36: the restored block is the current programme, and its original stays.
+        assertNull(gym.current());
+        assertEquals("converted:" + programme.id(), OlderGymBlocks.current(getContext()).id());
         assertEquals(Collections.singletonList(programme), gym.versions());
         assertEquals(draft, profiles.loadDraft().get());
         assertFalse(profiles.load().isPresent());
@@ -131,14 +128,15 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
                         sessions,
                         base.tradeoffs());
         GymProgrammeStore gym = new GymProgrammeStore(getContext());
-        gym.save(programme);
+        OlderGymBlocks.save(getContext(), programme);
         assertEquals(programme, gym.current());
         BackupManager manager = new BackupManager(getContext(), store);
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         manager.exportTo(output);
-        gym.disable();
+        OlderGymBlocks.stop(getContext());
         manager.restoreFrom(new ByteArrayInputStream(output.toByteArray()));
-        assertEquals(programme, gym.current());
+        assertEquals(programme, gym.version(programme.id(), 1));
+        assertEquals("converted:" + programme.id(), OlderGymBlocks.current(getContext()).id());
     }
 
     public void testBackupWithoutExplicitFocusRestoresLegacyChoiceInsteadOfKeepingNewerFocus()
@@ -185,25 +183,6 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
     }
 
     private static GymProgramme programme() {
-        GymProgramme.Settings preferences =
-                new GymProgramme.Settings(
-                        GymProgramme.Goal.GENERAL,
-                        GymProgramme.Priority.STRENGTH_FIRST,
-                        GymProgramme.Experience.BEGINNER,
-                        EnumSet.of(DayOfWeek.MONDAY, DayOfWeek.THURSDAY),
-                        2,
-                        Collections.singleton("bodyweight"),
-                        45,
-                        GymProgramme.Effort.RPE);
-        return new GymProgrammeGenerator()
-                .generate(
-                        "race-free-focus-fixture",
-                        1,
-                        Instant.parse("2030-04-01T12:00:00Z"),
-                        "Explicit test-only Strength programme",
-                        preferences,
-                        LocalDate.of(2030, 4, 1),
-                        Collections.emptyList(),
-                        Collections.emptyList());
+        return OlderGymBlocks.block("race-free-focus-fixture", 1, null);
     }
 }

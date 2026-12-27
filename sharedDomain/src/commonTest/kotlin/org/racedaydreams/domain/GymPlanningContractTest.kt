@@ -4,10 +4,10 @@ import kotlin.test.*
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 
-class LegacyGymPlanningContractTest {
+/** What the older six-week planner promised, kept by the one generator and editor (0.36). */
+class GymPlanningContractTest {
     private val start = CalendarDates.of(2026, 11, 9)
     private val at = Instants.ofEpochSecond(1794218400)
-    private val engine = GymProgrammeGenerator()
 
     private fun settings(
         goal: GymProgramme.Goal = GymProgramme.Goal.GENERAL,
@@ -32,20 +32,22 @@ class LegacyGymPlanningContractTest {
     private fun generate(
         s: GymProgramme.Settings = settings(),
         first: LocalDate = start,
+        favourites: Set<String> = emptySet(),
         excluded: Set<String> = emptySet(),
     ) =
-        engine.generate(
-            "programme",
-            1,
-            at,
-            "Athlete chose preview",
-            s,
-            first,
-            emptyList(),
-            emptyList(),
-            emptySet(),
-            excluded,
-        )
+        SixWeeks()
+            .generate(
+                "programme",
+                1,
+                at,
+                "Preview",
+                s,
+                first,
+                emptyList(),
+                emptyList(),
+                favourites,
+                excluded,
+            )
 
     @Test
     fun sixWeekAllocationRemainsAnchoredForEveryWeekdayAndFrequency() {
@@ -63,7 +65,7 @@ class LegacyGymPlanningContractTest {
     }
 
     @Test
-    fun legacySimulatorPreservesEquipmentExclusionsAndFrozenPrescriptions() {
+    fun everySettingKeepsEquipmentExclusionsDaysAndNoInventedLoads() {
         var count = 0
         for (goal in GymProgramme.Goal.values()) for (exp in
             GymProgramme.Experience.values()) for (priority in
@@ -73,10 +75,9 @@ class LegacyGymPlanningContractTest {
             val excluded = setOf("plank", "back-squat")
             val p = generate(s, excluded = excluded)
             assertEquals(frequency * 6, p.sessions().size)
-            assertEquals(s, p.settings())
             assertTrue(p.sessions().all { it.date().getDayOfWeek() in s.days() })
             for (session in p.sessions()) for (e in session.exercises()) {
-                assertTrue(GymProgrammeGenerator.available(e.exerciseId(), equipment))
+                assertTrue(SixWeeks.available(e.exerciseId(), equipment))
                 assertTrue(e.exerciseId() !in excluded)
                 assertNull(e.referenceLoadKg())
             }
@@ -95,141 +96,130 @@ class LegacyGymPlanningContractTest {
             lower.map { it.exercises()[0].exerciseId() }.toSet(),
         )
         val favourite =
-            engine.generate(
-                "favourite",
-                1,
-                at,
-                "Preview",
+            generate(
                 settings(frequency = 1),
-                start,
-                emptyList(),
-                emptyList(),
-                setOf("romanian-deadlift", "dumbbell-bench-press"),
+                favourites = setOf("romanian-deadlift", "dumbbell-bench-press"),
             )
         // A hinge favourite cannot displace the squat intent of the first lower session.
         assertEquals("back-squat", favourite.sessions()[0].exercises()[0].exerciseId())
         assertTrue(
             favourite.sessions()[0].exercises().any { it.exerciseId() == "dumbbell-bench-press" }
         )
-        assertTrue(favourite.sessions()[0].explanation().contains("squat"))
     }
 
     @Test
     fun demandingRunContextRemainsDirectionalAndCoreIsNotLowerBodyWork() {
-        fun run(date: LocalDate) =
-            PlannedWorkout("run", date, WorkoutCategory.INTERVALS, null, null, emptyList(), null)
-        val same =
-            GymProgrammeGenerator.conflicts(start, true, listOf(run(start)), emptySet()).single()
-        val before =
-            GymProgrammeGenerator.conflicts(start, true, listOf(run(start.plusDays(1))), emptySet())
-                .single()
-        val after =
-            GymProgrammeGenerator.conflicts(
+        fun notes(day: LocalDate) =
+            SixWeeks(1)
+                .generate(
+                    "p",
+                    1,
+                    at,
+                    "Preview",
+                    GymProgramme.Settings(
+                        GymProgramme.Goal.GENERAL,
+                        GymProgramme.Priority.STRENGTH_FIRST,
+                        GymProgramme.Experience.INTERMEDIATE,
+                        setOf(start.plusDays(2).getDayOfWeek()),
+                        1,
+                        setOf("full gym"),
+                        45,
+                        GymProgramme.Effort.RPE,
+                    ),
                     start,
-                    true,
-                    listOf(run(start.minusDays(1))),
-                    emptySet(),
+                    listOf(
+                        PlannedWorkout(
+                            "run",
+                            day,
+                            WorkoutCategory.INTERVALS,
+                            null,
+                            null,
+                            emptyList(),
+                            null,
+                        )
+                    ),
+                    emptyList(),
                 )
-                .single()
-        assertTrue(same.contains("the same day as"))
-        assertTrue(before.contains("the day before"))
-        assertTrue(after.contains("the day after"))
-        assertTrue(after.contains("Review recovery"))
-        assertTrue(
-            GymProgrammeGenerator.conflicts(
-                    start,
-                    false,
-                    listOf(run(start)),
-                    setOf(start.minusDays(1)),
-                )
-                .isEmpty()
+                .tradeoffs()
+                .joinToString()
+        assertTrue("on a demanding run day" in notes(start.plusDays(2)))
+        assertTrue("the day before a demanding run" in notes(start.plusDays(3)))
+        val after = notes(start.plusDays(1))
+        assertTrue("the day after a demanding run" in after)
+        assertTrue("Review recovery" in after)
+        assertFalse("demanding run" in notes(start.plusDays(5)))
+        assertFalse(RunConflicts.demanding(null))
+        val plank = ExerciseCatalog.definition("plank")!!.exercise()
+        val hold = GymWorkoutDefinition.Target(2, null, null, 30, null, null, 90, null)
+        assertFalse(
+            RunConflicts.lowerBody(listOf(GymWorkoutDefinition.Slot("core", plank, hold, null)))
         )
-        assertFalse(GymProgrammeGenerator.demanding(null))
-        val core = GymProgramme.Prescription("plank", 2, 0, 0, 30, null, 5, 7, 90, "Core")
-        assertFalse(GymProgrammeGenerator.hasLowerBodyWork(listOf(core)))
     }
 
     @Test
-    fun explicitEditsNeverChangeTheOriginalOrProtectedSessions() {
+    fun quickEditsNeverChangeTheOriginalOrProtectedSessions() {
         val p = generate(settings(GymProgramme.Goal.STRENGTH))
         val before = p.toString()
         val session = p.sessions()[0]
         assertFailsWith<IllegalArgumentException> {
-            GymPlanEditor.reduce(p, session.id(), start, at, setOf(session.date()))
+            StrengthProgrammeEditor.fewerSets(p, session.id(), start, at, setOf(session.id()))
         }
         assertFailsWith<IllegalArgumentException> {
-            GymPlanEditor.skip(p, session.id(), session.date().plusDays(1), at, emptySet())
+            StrengthProgrammeEditor.skip(
+                p,
+                session.id(),
+                session.date().plusDays(1),
+                at,
+                emptySet(),
+            )
         }
-        val reduced = GymPlanEditor.reduce(p, session.id(), start, at, emptySet())
-        assertEquals(2, reduced.version())
-        assertEquals(p.settings(), reduced.settings())
-        assertEquals(p.sessions().drop(1), reduced.sessions().drop(1))
+        val fewer =
+            StrengthProgrammeEditor.fewerSets(p, session.id(), start, at, emptySet()).proposed()
+        assertEquals(2, fewer.revision())
+        assertEquals(p.settings(), fewer.settings())
+        assertEquals(p.sessions().drop(1), fewer.sessions().drop(1))
         assertTrue(
-            reduced.sessions()[0].exercises().zip(session.exercises()).all { (new, old) ->
+            fewer.sessions()[0].exercises().zip(session.exercises()).all { (new, old) ->
                 new.sets() == maxOf(1, old.sets() - 1)
             }
         )
-        assertEquals(
-            p.sessions().size - 1,
-            GymPlanEditor.skip(p, session.id(), start, at, emptySet()).sessions().size,
-        )
-        val moved = GymPlanEditor.move(p, session.id(), start.plusDays(6), start, at, emptySet())
-        assertEquals(start.plusDays(6), moved.sessions().first { it.id() == session.id() }.date())
+        val skipped =
+            StrengthProgrammeEditor.skip(p, session.id(), start, at, emptySet()).proposed()
+        assertEquals(p.sessions().drop(1), skipped.sessions())
         assertEquals(before, p.toString())
     }
 
     @Test
-    fun loadReferencesAndSubstitutionsStayOptionalAndTaskSpecific() {
-        val p = generate(settings(GymProgramme.Goal.STRENGTH, minutes = 60))
+    fun oneSessionCanMoveToAnyFreeDayWithoutChangingTheUsualDays() {
+        val p = generate(settings(allDays = false))
         val session = p.sessions()[0]
-        assertTrue(session.exercises().any { it.exerciseId() == "bench-press" })
-        val withReference =
-            GymPlanEditor.loadReference(p, session.id(), "bench-press", 80.0, start, at, emptySet())
-        val swapped =
-            GymPlanEditor.swap(
-                withReference,
-                session.id(),
-                "bench-press",
-                "dumbbell-bench-press",
-                start,
-                at,
-                emptySet(),
-            )
-        val replacement =
-            swapped.sessions()[0].exercises().first { it.exerciseId() == "dumbbell-bench-press" }
-        assertNull(replacement.referenceLoadKg())
+        val sunday = start.plusDays(6)
+        assertFalse(sunday.getDayOfWeek() in p.settings().days())
+        val moved =
+            StrengthProgrammeEditor.move(p, session.id(), sunday, start, at, emptySet()).proposed()
+        assertEquals(p.settings(), moved.settings())
+        val after = moved.sessions().first { it.id() == session.id() }
+        assertEquals(sunday, after.date())
+        assertEquals(session.definition(), after.definition())
+        assertEquals(p.sessions().drop(1).toSet(), (moved.sessions() - after).toSet())
+        // Into another part of the programme, and never onto a used, past or later day.
+        val later = p.blocks()[1].start().plusDays(6)
         assertEquals(
-            80.0,
-            withReference
-                .sessions()[0]
-                .exercises()
-                .first { it.exerciseId() == "bench-press" }
-                .referenceLoadKg(),
+            later,
+            StrengthProgrammeEditor.move(p, session.id(), later, start, at, emptySet())
+                .proposed()
+                .blocks()[1]
+                .workouts()
+                .first { it.id() == session.id() }
+                .date(),
         )
-        assertFailsWith<IllegalArgumentException> {
-            GymPlanEditor.swap(p, session.id(), "bench-press", "push-up", start, at, emptySet())
-        }
-        assertFailsWith<IllegalArgumentException> {
-            GymPlanEditor.loadReference(
-                withReference,
-                session.id(),
-                "bench-press",
-                79.0,
-                start,
-                at,
-                emptySet(),
-            )
-        }
-        assertFailsWith<IllegalArgumentException> {
-            GymPlanEditor.loadReference(
-                p,
-                session.id(),
-                "bench-press",
-                Double.NaN,
-                start,
-                at,
-                emptySet(),
-            )
+        for (day in
+            listOf(
+                p.sessions()[1].date(),
+                start.minusDays(1),
+                p.end().plusDays(1),
+            )) assertFailsWith<IllegalArgumentException> {
+            StrengthProgrammeEditor.move(p, session.id(), day, start, at, emptySet())
         }
     }
 

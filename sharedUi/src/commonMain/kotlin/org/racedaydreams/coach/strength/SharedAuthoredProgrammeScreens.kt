@@ -6,19 +6,24 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.domain.strength.ExerciseCatalog
+import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.StrengthProgramme
 
-/** Frozen authored prescriptions are never converted to the older integer-RPE model. */
+/** The current programme: every block and session, exactly as planned. */
 @Composable
 fun SharedAuthoredProgrammeOverview(
     programme: StrengthProgramme,
     open: (String) -> Unit,
     formatDate: (org.racedaydreams.domain.time.LocalDate) -> String,
     author: (() -> Unit)? = null,
+    /** Six-week blocks from before 0.36, for reading only. */
+    older: List<GymProgramme> = emptyList(),
 ) {
     CoachPage {
         ScreenHeader(Discipline.STRENGTH, Glyph.CALENDAR, "Gym programme", programme.name())
@@ -74,7 +79,88 @@ fun SharedAuthoredProgrammeOverview(
                     }
             }
         }
+        SharedOlderProgrammes(older, formatDate)
     }
+}
+
+/** No programme yet, or one that was stopped. Earlier blocks can still be read. */
+@Composable
+fun SharedNoProgramme(
+    older: List<GymProgramme>,
+    formatDate: (org.racedaydreams.domain.time.LocalDate) -> String,
+    create: () -> Unit,
+    author: (() -> Unit)? = null,
+) = CoachPage {
+    ScreenHeader(
+        Discipline.STRENGTH,
+        Glyph.CALENDAR,
+        "Gym programme",
+        "You don't have a strength programme yet",
+    )
+    Text(
+        "Create one from your days, session length and equipment. Logging workouts and Gym now work without one."
+    )
+    CoachButton("Create a gym programme", create)
+    if (author != null) GymRowAction("Build or review programmes", true, author)
+    SharedOlderProgrammes(older, formatDate)
+}
+
+/**
+ * Blocks from before 0.36, version by version, exactly as they were stored. They cannot be edited
+ * or started; the current programme already holds the latest one.
+ */
+@Composable
+fun SharedOlderProgrammes(
+    older: List<GymProgramme>,
+    formatDate: (org.racedaydreams.domain.time.LocalDate) -> String,
+) {
+    if (older.isEmpty()) return
+    var open by rememberSaveable { mutableStateOf(false) }
+    var shown by rememberSaveable { mutableStateOf<String?>(null) }
+    TextButton(onClick = { open = !open }, modifier = Modifier.heightIn(min = 48.dp)) {
+        Text(if (open) "Hide earlier programmes" else "Earlier programmes")
+    }
+    if (!open) return
+    Text(
+        "Six-week blocks from earlier versions of the app, kept as they were.",
+        style = MaterialTheme.typography.bodyMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
+    older.take(20).forEach { block ->
+        val key = "${block.id()}:v${block.version()}"
+        SemanticCard(Tile.Strength) {
+            Text(
+                "${formatDate(block.start())} – ${formatDate(block.end())}",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            Text("Version ${block.version()} · ${block.sessions().size} sessions")
+            TextButton(
+                onClick = { shown = if (shown == key) null else key },
+                modifier = Modifier.heightIn(min = 48.dp),
+            ) {
+                Text(if (shown == key) "Hide sessions" else "Show sessions")
+            }
+            if (shown == key)
+                block.sessions().forEach { session ->
+                    HorizontalDivider()
+                    Text(
+                        "${formatDate(session.date())} · ${session.title()}",
+                        fontWeight = FontWeight.SemiBold,
+                    )
+                    session.exercises().forEach { row -> Text(olderTarget(row)) }
+                }
+        }
+    }
+}
+
+private fun olderTarget(row: GymProgramme.Prescription): String {
+    val name =
+        ExerciseCatalog.definition(row.exerciseId())?.exercise()?.name() ?: "Your own exercise"
+    val work =
+        row.seconds()?.let { "$it seconds" }
+            ?: row.metres()?.let { "${it.toInt()} metres" }
+            ?: "${row.minimumReps()}–${row.maximumReps()} reps"
+    return "$name · ${row.sets()} × $work"
 }
 
 private fun blockCount(count: Int) = if (count == 1) "1 block" else "$count blocks"
@@ -86,6 +172,8 @@ fun SharedAuthoredProgrammeWorkout(
     start: (() -> Unit)?,
     formatDate: (org.racedaydreams.domain.time.LocalDate) -> String,
     formatTarget: (org.racedaydreams.domain.strength.GymWorkoutDefinition.Slot) -> String,
+    /** Moving, shortening or skipping this session. */
+    changes: @Composable (StrengthProgramme.Workout) -> Unit = {},
 ) {
     val workout = programme.workouts().firstOrNull { it.id() == id }
     CoachPage {
@@ -106,6 +194,7 @@ fun SharedAuthoredProgrammeWorkout(
             }
             workout.notes()?.let { Text(it) }
             if (start != null) CoachButton("Start workout", start)
+            changes(workout)
             Text(
                 "Your entered sets are recorded independently. Starting does not complete the planned session."
             )

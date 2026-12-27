@@ -64,8 +64,7 @@ object WorkoutContext {
         return Briefing(
             if (hardGym || high >= 2)
             // Only a demanding run has intensity to take care with (UX-07).
-            if (GymProgrammeGenerator.demanding(workout.category()))
-                    "Take care with today's intensity"
+            if (RunConflicts.demanding(workout.category())) "Take care with today's intensity"
                 else "Keep today's run easy"
             else if (recent.isEmpty()) "Start with the planned effort"
             else "Keep today's purpose in focus",
@@ -87,30 +86,29 @@ object WorkoutContext {
         proposed: LocalDate?,
         plan: List<PlannedWorkout>,
         strength: List<StrengthSession>,
-        gym: GymProgramme?,
+        gym: StrengthProgramme?,
     ): List<String> {
         val out = mutableListOf<String>()
         if (proposed == null) return Immutable.list("Choose a valid date.")
         if (
             proposed.minusDays(1) in StrengthAnalytics.hardLowerBodyDates(strength) &&
-                GymProgrammeGenerator.demanding(workout.category())
+                RunConflicts.demanding(workout.category())
         )
             out.add(
                 "This places a demanding run immediately after recorded hard lower-body strength."
             )
         for (other in plan) if (
             other.id() != workout.id() &&
-                GymProgrammeGenerator.demanding(other.category()) &&
-                GymProgrammeGenerator.demanding(workout.category()) &&
+                RunConflicts.demanding(other.category()) &&
+                RunConflicts.demanding(workout.category()) &&
                 abs(proposed.toEpochDay() - other.date().toEpochDay()) == 1L
         )
             out.add("A demanding running session is on the neighbouring day.")
-        if (gym != null && GymProgrammeGenerator.demanding(workout.category()))
-            for (session in gym.sessions()) if (
+        if (gym != null && RunConflicts.demanding(workout.category()))
+            for (session in gym.workouts()) if (
                 (session.date() == proposed || session.date() == proposed.minusDays(1)) &&
-                    session.exercises().any {
-                        ExerciseCatalog.definition(it.exerciseId())?.exercise()?.region() ==
-                            StrengthExercise.Region.LOWER
+                    session.definition().slots().any {
+                        it.exercise().region() == StrengthExercise.Region.LOWER
                     }
             )
                 out.add(

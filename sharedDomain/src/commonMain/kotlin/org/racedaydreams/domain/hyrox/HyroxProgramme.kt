@@ -547,8 +547,7 @@ object HyroxProgramme {
                     workouts =
                         block.workouts().map { workout ->
                             changed[workout.id()]
-                                ?: easier(workout, race, start, programme.effectiveFrom(), inputs)
-                                    ?.also { eased++ }
+                                ?: easier(programme, workout, race, start, inputs)?.also { eased++ }
                                 ?: workout
                         }
                 )
@@ -583,10 +582,10 @@ object HyroxProgramme {
      * and weights with at most two sets each. Null when nothing changes.
      */
     private fun easier(
+        programme: StrengthProgramme,
         workout: StrengthProgramme.Workout,
         race: SeasonRace,
         start: LocalDate,
-        from: LocalDate,
         inputs: Inputs,
     ): StrengthProgramme.Workout? {
         val day = workout.date().toEpochDay()
@@ -600,7 +599,7 @@ object HyroxProgramme {
         if (
             workout.id() in inputs.protectedIds ||
                 day < inputs.today.toEpochDay() ||
-                day < from.toEpochDay() ||
+                day < programme.effectiveFrom().toEpochDay() ||
                 workout.definition().structure() != null ||
                 before !in -HyroxRecovery.window(race).easyOnlyDays.toLong()..days
         )
@@ -622,7 +621,7 @@ object HyroxProgramme {
         return StrengthProgramme.Workout(
             workout.id(),
             workout.date(),
-            StrengthWorkoutBudget.workoutMinutes(slots, null),
+            StrengthWorkoutBudget.workoutMinutes(slots, programme.settings().sessionMinutes()),
             GymWorkoutDefinition(
                 workout.definition().id(),
                 workout.definition().revision() + 1,

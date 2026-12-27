@@ -10,8 +10,6 @@ import org.racedaydreams.domain.time.*
 
 /** Date-free one-off intentions. Selection reuses the planner; no programme or actual is saved. */
 object GymNowWorkouts {
-    private val REFERENCE_START = CalendarDates.of(2020, 1, 6)
-
     enum class Focus(private val displayTitle: String) {
         FULL_BODY("Full body workout"),
         UPPER("Upper body workout"),
@@ -67,20 +65,26 @@ object GymNowWorkouts {
             ) {
                 "Choose a focus, goal, experience, priority and effort scale."
             }
+            require(equipment!!.all { it in GymProgramme.SUPPORTED_EQUIPMENT }) {
+                "Choose equipment from the list."
+            }
             equipment = Immutable.copySet(equipment!!)
             muscleGroups = Immutable.copySet(muscleGroups)
             require(variant >= 0)
-            GymProgramme.Settings(
-                goal,
-                priority,
-                experience,
-                Immutable.set(DayOfWeek.MONDAY),
-                1,
-                equipment,
-                minutes,
-                effort,
-            )
+            settings()
         }
+
+        /** The same settings a programme uses, for one session. */
+        fun settings() =
+            StrengthProgramme.Settings(
+                goal(),
+                priority(),
+                experience(),
+                setOf(DayOfWeek.MONDAY),
+                1,
+                minutes,
+                capabilities(equipment()),
+            )
 
         fun muscleGroups(): Set<MuscleGroup> = muscleGroups
 
@@ -139,99 +143,56 @@ object GymNowWorkouts {
     ): Suggestion {
         if (request.muscleGroups().isNotEmpty())
             return focusedWorkout(workoutId, createdAt, request, favourites, excluded, goals)
-        val frequency = if (request.focus() == Focus.FULL_BODY) 1 else 4
-        val days =
-            if (frequency == 1) Immutable.set(DayOfWeek.MONDAY)
-            else
-                Immutable.set(
-                    DayOfWeek.MONDAY,
-                    DayOfWeek.TUESDAY,
-                    DayOfWeek.THURSDAY,
-                    DayOfWeek.FRIDAY,
-                )
-        val settings =
-            GymProgramme.Settings(
-                request.goal(),
-                request.priority(),
-                request.experience(),
-                days,
-                frequency,
-                request.equipment(),
-                request.minutes(),
-                request.effort(),
-            )
-        val reference =
-            GymProgrammeGenerator(capabilities(request.equipment()))
-                .generate(
-                    "one-off-reference",
-                    1,
-                    createdAt,
-                    "Temporary prescription selection, not an athlete programme",
-                    settings,
-                    REFERENCE_START,
-                    emptyList(),
-                    emptyList(),
-                    Immutable.copySet(favourites),
-                    Immutable.copySet(excluded),
-                    goals.forOneSession(),
-                )
-        val prefix =
+        val athlete =
+            SessionComposer.Athlete(request.settings(), favourites, excluded, goals.forOneSession())
+        val template =
             when (request.focus()) {
                 Focus.FULL_BODY -> "Full body"
                 Focus.UPPER -> "Upper"
                 Focus.LOWER -> "Lower"
             }
-        val selected = reference.sessions().firstOrNull { it.title().startsWith("$prefix ") }
-        require(selected != null && selected.exercises().isNotEmpty()) {
-            "No matching workout fits these choices. Review focus, equipment and time."
-        }
-        val lower = GymProgrammeGenerator.hasLowerBodyWork(selected.exercises())
-        var upper = false
-        var pull = false
-        for (prescription in selected.exercises()) {
-            val metadata = ExerciseMetadataCatalog.require(prescription.exerciseId())
-            upper =
-                upper ||
-                    metadata.roles().any {
-                        it == ExerciseMetadata.Role.HORIZONTAL_PUSH ||
-                            it == ExerciseMetadata.Role.VERTICAL_PUSH ||
-                            it == ExerciseMetadata.Role.HORIZONTAL_PULL ||
-                            it == ExerciseMetadata.Role.VERTICAL_PULL
-                    }
-            pull =
-                pull ||
-                    metadata.roles().any {
-                        it == ExerciseMetadata.Role.HORIZONTAL_PULL ||
-                            it == ExerciseMetadata.Role.VERTICAL_PULL
-                    }
-        }
-        require(request.focus() != Focus.FULL_BODY || lower && upper) {
-            "These choices do not leave room for both upper- and lower-body work. Choose more time or a different focus."
-        }
-        val prepared = GymWorkoutAdapter.fromProgramme(reference, selected.id())
-        val slots =
-            prepared.definition().slots().map {
-                GymWorkoutDefinition.Slot(
-                    it.id(),
-                    it.exercise(),
-                    it.target()?.withoutLoadReference(),
-                    it.supersetGroup(),
+        // Asking for another version takes the week's next session of the same kind.
+        val shape = SessionComposer.Shape(template, request.variant, request.variant)
+        val goalNotes = mutableListOf<String>()
+        val placements =
+            athlete.goals
+                .place(
+                    listOf(
+                        StrengthGoalPolicy.Shape(
+                            ProgrammeSlots.template(
+                                    template,
+                                    athlete.settings,
+                                    shape.ordinal,
+                                    shape.lowerOrdinal,
+                                )
+                                .flatMap { it.roles }
+                                .toSet(),
+                            SessionComposer.lower(template),
+                        )
+                    ),
+                    { id ->
+                        id !in excluded &&
+                            ExerciseMetadataCatalog.find(id)
+                                ?.equipment()
+                                ?.availableWith(athlete.settings.equipment()) == true
+                    },
+                    goalNotes,
                 )
-            }
+                .single()
+        val session = SessionComposer.compose(athlete, shape, placements = placements)
+        val slots = session.slots(request.effort())
+        val pull = session.lifts.any { it.pulling }
         val definition =
             GymWorkoutDefinition(workoutId, 1, createdAt, request.focus().title(), slots)
-        val limitations = mutableListOf<String>()
-        if (request.focus() != Focus.LOWER && !pull)
-            limitations.add(
-                "No upper-body pulling exercise fits this selection. Core work is not a replacement for rows or pull-ups; review equipment or allow more time if pulling is wanted today."
-            )
-        GymProgrammeGenerator.shortfallReason(
-                settings,
-                selected.exercises().size,
-                selected.exercises(),
-                estimateSeconds = shownEstimateSeconds(request, slots),
-            )
-            ?.let(limitations::add)
+        val limitations = goalNotes.toMutableList()
+        if (request.focus() != Focus.LOWER)
+            Generation.pullingNote(athlete.settings, session.lifts)?.let(limitations::add)
+                ?: if (!pull)
+                    limitations.add(
+                        "There is no room for a row or pull-up today. More time would add one."
+                    )
+                else Unit
+        session.shortfall?.let(limitations::add)
         if (request.goal() == GymProgramme.Goal.POWER)
             limitations.add(
                 "Power preparation uses the planner's controlled strength movements and movement-speed intent. It does not add Olympic lifts or maximal testing."
@@ -249,35 +210,8 @@ object GymNowWorkouts {
         if (slots.any { it.exercise().id() in favourites })
             explanation +=
                 " Suitable favourite exercises were preferred within the required movement roles."
-        limitations.addAll(equipmentNotes(request, selected.exercises()))
+        limitations.addAll(equipmentNotes(request, session.lifts, session.seconds))
         return Suggestion(definition, explanation, limitations)
-    }
-
-    /**
-     * 0.28 PA26-001/002: the estimate a one-off preview shows by default, with Standard
-     * preparation, so the shortfall explanation uses the same figure as the preview header.
-     */
-    private fun shownEstimateSeconds(
-        request: Request,
-        slots: List<GymWorkoutDefinition.Slot>,
-    ): Int {
-        val preparation =
-            runCatching {
-                    org.racedaydreams.domain.preparation.StrengthPreparation.plan(
-                            org.racedaydreams.domain.preparation.StrengthPreparationContext(
-                                slots = slots,
-                                sessionMinutes = request.minutes(),
-                                experience = request.experience(),
-                                history = emptyList(),
-                                now =
-                                    Instants.ofEpochSecond(REFERENCE_START.toEpochDay() * 86400, 0),
-                            ),
-                            org.racedaydreams.domain.preparation.PreparationLevel.STANDARD,
-                        )
-                        .estimatedSeconds
-                }
-                .getOrNull()
-        return WorkoutDuration.estimatedSeconds(slots, request.minutes(), preparation)
     }
 
     /**
@@ -286,19 +220,13 @@ object GymNowWorkouts {
      * which is not part of the estimate. An unused Q-Rope is explained rather than silently
      * ignored.
      */
-    internal fun equipmentNotes(
-        request: Request,
-        exercises: List<GymProgramme.Prescription>,
-    ): List<String> {
+    internal fun equipmentNotes(request: Request, lifts: List<Lift>, seconds: Int): List<String> {
         val notes = mutableListOf<String>()
         val labels = request.equipment()
         if ("q-rope" in labels) {
             val used =
-                exercises.any { prescription ->
-                    ExerciseMetadataCatalog.find(prescription.exerciseId())
-                        ?.equipment()
-                        ?.alternatives()
-                        ?.all { Equipment.Q_ROPE in it } == true
+                lifts.any { lift ->
+                    lift.metadata.equipment().alternatives().all { Equipment.Q_ROPE in it }
                 }
             if (!used)
                 notes.add(
@@ -309,8 +237,7 @@ object GymNowWorkouts {
                 )
         }
         if ("rowing machine" in labels) {
-            val remaining =
-                request.minutes() - ProgrammeTime.sessionMinutes(request.minutes(), exercises)
+            val remaining = request.minutes() - (seconds + 59) / 60
             notes.add(
                 if (remaining >= 5)
                     "Optional, not included in the estimate: up to ${minOf(remaining, 15)} minutes of easy rowing as a cool-down if you have time. The rowing machine is used for conditioning, not strength sets, and does not count towards running distance."
@@ -441,55 +368,27 @@ object GymNowWorkouts {
                 gained.addAll(selected.filter { it.matches(chosen) })
             }
         }
-        val settings =
-            GymProgramme.Settings(
-                request.goal(),
-                request.priority(),
-                request.experience(),
-                Immutable.set(DayOfWeek.MONDAY),
-                1,
-                request.equipment(),
-                request.minutes(),
-                request.effort(),
-            )
-        val prescriptions =
-            GymProgrammeGenerator.prescriptionsForIds(
-                settings,
-                proposed.toList(),
-                favourites,
-                conservativeTimeBudget = true,
-                goals = goals,
-                placements = placements,
-            )
-        require(prescriptions.isNotEmpty()) {
+        require(proposed.isNotEmpty()) {
             "No exercise fits the selected muscle groups, equipment and experience."
         }
-        val slots =
-            prescriptions.mapIndexed { index, prescription ->
-                val exercise = ExerciseCatalog.definition(prescription.exerciseId())!!.exercise()
-                GymWorkoutAdapter.prescribedSlot(
-                    "slot-$index",
-                    exercise,
-                    prescription,
-                    request.effort(),
-                )
-            }
+        val session =
+            SessionComposer.fromIds(
+                SessionComposer.Athlete(request.settings(), favourites, excluded, goals),
+                proposed.toList(),
+                placements,
+                // Two exercises for each muscle come before their extra sets; more only fill time.
+                placements.size + selected.size * 2,
+            )
+        val slots = session.slots(request.effort())
         val covered = slots.map { ExerciseMetadataCatalog.require(it.exercise().id()) }
         val missing = selected.filter { group -> covered.none(group::matches) }
-        val shortfall =
-            GymProgrammeGenerator.shortfallReason(
-                settings,
-                proposed.size,
-                prescriptions,
-                estimateSeconds = shownEstimateSeconds(request, slots),
-            )
         val limits =
             listOfNotNull(
                 if (missing.isEmpty()) null
                 else
                     "No main exercise for ${missing.joinToString { it.label }} fits this session. Try more time or equipment.",
-                shortfall,
-            ) + equipmentNotes(request, prescriptions)
+                session.shortfall,
+            ) + equipmentNotes(request, session.lifts, session.seconds)
         return Suggestion(
             GymWorkoutDefinition(
                 workoutId,

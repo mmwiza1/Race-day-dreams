@@ -210,7 +210,7 @@ class SqliteStrengthProgramming(
                 val reference = checkNotNull(records.currentReference())
                 val older =
                     checkNotNull(
-                        SqliteLegacyGymProgrammes(database, now) { error("Nothing is created") }
+                        SqliteLegacyGymProgrammes(database)
                             .version(reference.id(), reference.revision())
                     )
                 val custom =

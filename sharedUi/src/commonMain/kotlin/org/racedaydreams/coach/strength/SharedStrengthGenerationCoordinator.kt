@@ -3,7 +3,6 @@ package org.racedaydreams.coach.strength
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.racedaydreams.coach.application.applicationIoDispatcher
-import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.baseline.BaselineEngine
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.PostRaceRecovery
@@ -195,7 +194,9 @@ class SharedStrengthGenerationCoordinator(
             val source = stored.execution().source()
             if (
                 source?.kind() == GymExecution.SourceKind.PROGRAMME &&
-                    source.id() == review.programme().id() &&
+                    // A workout started before 0.36 still names the older block.
+                    (source.id() == review.programme().id() ||
+                        source.id() == OlderProgrammes.olderId(review.programme().id())) &&
                     source.sessionId() in known
             )
                 ids.add(requireNotNull(source.sessionId()))
@@ -260,13 +261,8 @@ class SharedStrengthGenerationCoordinator(
             val running =
                 if (focus == PrimaryFocus.STRENGTH) emptyList()
                 else coaching.current()?.plan()?.workouts().orEmpty()
-            val easy =
-                setOf(
-                    WorkoutCategory.RECOVERY_RUN,
-                    WorkoutCategory.EASY_RUN,
-                    WorkoutCategory.ZONE_2_RUN,
-                )
-            val demanding = running.filter { it.category() !in easy }.map { it.date() }.toSet()
+            val demanding =
+                running.filter { RunConflicts.demanding(it.category()) }.map { it.date() }.toSet()
             // 0.30: every race ahead eases the lifting before it, by its priority.
             val season =
                 if (focus == PrimaryFocus.STRENGTH) RaceSeason(emptyList()) else season.season()
@@ -360,6 +356,7 @@ class SharedStrengthGenerationCoordinator(
                                 otherRaces,
                                 recoveryDays,
                                 goals.policy(),
+                                coaching.strength(),
                             )
                         )
                 }
@@ -441,6 +438,9 @@ class SharedStrengthGenerationCoordinator(
             )
         }
 
+    private fun sessionMinutes(): Int =
+        mutable.value.draft?.programme()?.settings()?.sessionMinutes() ?: 45
+
     private fun withSlots(
         workout: StrengthProgramme.Workout,
         slots: List<GymWorkoutDefinition.Slot>,
@@ -465,7 +465,8 @@ class SharedStrengthGenerationCoordinator(
         return StrengthProgramme.Workout(
             workout.id(),
             workout.date(),
-            if (ready.structure == null) StrengthWorkoutBudget.workoutMinutes(ready.slots)
+            if (ready.structure == null)
+                StrengthWorkoutBudget.workoutMinutes(ready.slots, sessionMinutes())
             else WorkoutDuration.estimatedMinutes(next),
             next,
             workout.notes(),

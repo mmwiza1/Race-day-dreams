@@ -14,10 +14,8 @@ import org.racedaydreams.coach.reminders.AppleCoachReminders
 import org.racedaydreams.domain.reminders.ReminderSettings
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.health.body.BodyReadWindow
-import org.racedaydreams.recording.AppleRecordingClock
 import org.racedaydreams.recording.AppleRunRecorder
 import org.racedaydreams.reminders.KotlinxReminderCalendar
-import platform.Foundation.NSUUID
 
 /** Native snapshot and reminder effects shared by the iOS application's screens. */
 class AppleCoachPlatform<File>(
@@ -84,18 +82,6 @@ class AppleCoachPlatform<File>(
                     reconcileReminders()
                 }
             },
-            SharedGymProgrammeOperations(
-                clockForAction = {
-                    val at = AppleRecordingClock.now()
-                    val local = KotlinxReminderCalendar.at(at, TimeZone.currentSystemDefault().id)
-                    object : GymProgrammeActionClock {
-                        override fun instant() = at
-
-                        override fun today() = local.date
-                    }
-                },
-                newId = { NSUUID().UUIDString },
-            ),
             { date ->
                 val zone = TimeZone.currentSystemDefault()
                 val noon =

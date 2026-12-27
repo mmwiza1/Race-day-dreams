@@ -76,7 +76,6 @@ class StrengthProgrammeGenerationContractTest {
     @Test
     fun nativeAndJvmSimulatorRespectRealMetadataTargetsTimeAndUnknownEvidence() {
         var generated = 0
-        var insufficient = 0
         for (goal in GymProgramme.Goal.entries) for (experience in
             GymProgramme.Experience.entries) for (priority in
             GymProgramme.Priority.entries) for (frequency in listOf(1, 2, 4, 6)) for (minutes in
@@ -91,17 +90,8 @@ class StrengthProgrammeGenerationContractTest {
                     exclusions = excluded,
                     runs = setOf(first, first.plusDays(4)),
                 )
-            val p =
-                try {
-                    engine.generate(r)
-                } catch (e: IllegalArgumentException) {
-                    assertEquals(
-                        "Not enough eligible exercises for a balanced session. Review equipment, exclusions or template.",
-                        e.message,
-                    )
-                    insufficient++
-                    continue
-                }
+            // 0.36: even without equipment there is always a session to offer.
+            val p = engine.generate(r)
             generated++
             assertEquals(frequency, p.workouts().size)
             assertEquals(1, p.revision())
@@ -115,7 +105,12 @@ class StrengthProgrammeGenerationContractTest {
                     val m = ExerciseMetadataCatalog.require(e.id())
                     assertTrue(e.id() !in excluded)
                     assertTrue(m.equipment().availableWith(available))
-                    assertTrue(m.suitability().appropriateFor(experience))
+                    // Above the athlete's level only when nothing else fits, and then it says so.
+                    assertTrue(
+                        m.suitability().appropriateFor(experience) ||
+                            p.tradeoffs().any { "more complex variation" in it },
+                        e.id(),
+                    )
                     val t = assertNotNull(slot.target())
                     assertNull(t.referenceLoadKg())
                     assertEquals(e.measurement().usesReps(), t.minimumReps() != null)
@@ -125,9 +120,7 @@ class StrengthProgrammeGenerationContractTest {
             }
             assertTrue(p.tradeoffs().isNotEmpty())
         }
-        assertEquals(1080, generated + insufficient)
-        assertTrue(generated > 500)
-        assertTrue(insufficient > 0)
+        assertEquals(1080, generated)
     }
 
     @Test
@@ -194,7 +187,7 @@ class StrengthProgrammeGenerationContractTest {
                 request(settings(GymProgramme.Goal.POWER, GymProgramme.Experience.BEGINNER))
             )
         assertTrue(
-            novice.tradeoffs().any { it.contains("no beginner-classified ballistic option") }
+            novice.tradeoffs().any { it.contains("technical Olympic lifts are not planned") }
         )
         assertTrue(
             novice.workouts().all { w ->

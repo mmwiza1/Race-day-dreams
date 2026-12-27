@@ -7,7 +7,6 @@ import org.racedaydreams.domain.recovery.TrainingRecovery
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadata
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
-import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.MuscleRegion
 import org.racedaydreams.domain.strength.ProgrammeAdaptation
 import org.racedaydreams.domain.strength.StrengthAnalyticsEngine
@@ -23,8 +22,8 @@ import org.racedaydreams.domain.time.LocalDate
  *
  * Observations describe **recorded and planned training only**, with the same rules the coaching
  * engines use: [TrainingExposure] for substantial lower-body work, [TrainingRecovery.demanding] for
- * demanding runs, the generator's race-week window and [ProgrammeAdaptation]'s break length. They
- * never state a recovery percentage, a countdown or how recovered a person is.
+ * demanding runs, the generator's race week and [ProgrammeAdaptation]'s break length. They never
+ * state a recovery percentage, a countdown or how recovered a person is.
  */
 object StrengthCoachingNotes {
     data class NextSession(
@@ -81,52 +80,25 @@ object StrengthCoachingNotes {
     /** The next programme session from today, or null without a programme or remaining session. */
     @JvmStatic
     fun nextSession(
-        authored: StrengthProgramme?,
-        legacy: GymProgramme?,
+        programme: StrengthProgramme?,
         completed: Set<String>,
         today: LocalDate,
     ): NextSession? {
-        if (authored != null) {
-            val workout =
-                authored
-                    .workouts()
-                    .filter {
-                        it.date().toEpochDay() >= today.toEpochDay() && it.id() !in completed
-                    }
-                    .minByOrNull { it.date().toEpochDay() } ?: return null
-            val slots = workout.definition().slots()
-            return NextSession(
-                workout.id(),
-                workout.date(),
-                workout.definition().title(),
-                workout.estimatedMinutes(),
-                focusOf(slots.map { it.exercise() }, slots.map { it.target()?.sets() ?: 1 }),
-                slots.map { it.exercise().name() },
-                false,
-            )
-        }
-        if (legacy != null) {
-            val session =
-                legacy
-                    .sessions()
-                    .filter {
-                        it.date().toEpochDay() >= today.toEpochDay() && it.id() !in completed
-                    }
-                    .minByOrNull { it.date().toEpochDay() } ?: return null
-            val exercises =
-                session.exercises().mapNotNull { ExerciseCatalog.definition(it.exerciseId()) }
-            return NextSession(
-                session.id(),
-                session.date(),
-                session.title(),
-                // 0.28 PA26-001: the generated session's estimate, as on Home and the widget.
-                session.estimatedMinutes(legacy.settings().minutes()),
-                focusOf(exercises.map { it.exercise() }, session.exercises().map { it.sets() }),
-                exercises.map { it.exercise().name() },
-                false,
-            )
-        }
-        return null
+        val workout =
+            programme
+                ?.workouts()
+                ?.filter { it.date().toEpochDay() >= today.toEpochDay() && it.id() !in completed }
+                ?.minByOrNull { it.date().toEpochDay() } ?: return null
+        val slots = workout.definition().slots()
+        return NextSession(
+            workout.id(),
+            workout.date(),
+            workout.definition().title(),
+            workout.estimatedMinutes(),
+            focusOf(slots.map { it.exercise() }, slots.map { it.target()?.sets() ?: 1 }),
+            slots.map { it.exercise().name() },
+            false,
+        )
     }
 
     private val patterns =

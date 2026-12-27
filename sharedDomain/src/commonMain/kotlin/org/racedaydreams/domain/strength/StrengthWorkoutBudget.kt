@@ -1,13 +1,22 @@
 package org.racedaydreams.domain.strength
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import kotlin.math.ceil
 import kotlin.math.floor
 
-/** Original transparent planning estimate, not measured exercise speed or actual elapsed time. */
+/**
+ * The time saved with a planned workout. Since 0.36 it is [WorkoutDuration]'s estimate, the one
+ * every screen shows. The earlier formula stays only to recognise workouts saved with it.
+ */
 object StrengthWorkoutBudget {
+    /** Minutes for [slots]; [requested] is the session length asked for, when there is one. */
     @JvmStatic
-    fun exerciseMinutes(target: GymWorkoutDefinition.Target?): Int {
+    @JvmOverloads
+    fun workoutMinutes(slots: List<GymWorkoutDefinition.Slot>, requested: Int? = null): Int =
+        WorkoutDuration.estimatedMinutes(slots, requested)
+
+    private fun exerciseMinutesBefore036(target: GymWorkoutDefinition.Target?): Int {
         require(target != null) { "An open exercise has no calculable time budget." }
         target.calories()?.let { calories ->
             // About ten calories a minute at a steady effort.
@@ -28,9 +37,9 @@ object StrengthWorkoutBudget {
             .toInt()
     }
 
-    @JvmStatic
-    fun workoutMinutes(slots: List<GymWorkoutDefinition.Slot>): Int =
-        4 + slots.sumOf { exerciseMinutes(it.target()) }
+    private fun minutesBefore036(slots: List<GymWorkoutDefinition.Slot>): Int? =
+        if (slots.any { it.target() == null }) null
+        else 4 + slots.sumOf { exerciseMinutesBefore036(it.target()) }
 
     /** 0.34: a workout in blocks is timed by its blocks, never by adding their exercises again. */
     internal fun workoutMinutes(
@@ -41,18 +50,28 @@ object StrengthWorkoutBudget {
         else maxOf(1, (WorkoutDuration.structuredSeconds(slots, structure) + 30) / 60)
 
     /**
-     * Whether a workout still carries its own time estimate. Workouts in blocks saved before 0.35
-     * were rounded in two ways, so those may differ by one minute.
+     * Whether a workout still carries its own time estimate: today's, with the warm-up for its
+     * session length, or the one from before 0.36. Workouts in blocks saved before 0.35 were
+     * rounded in two ways, so those may differ by one minute.
      */
     @JvmStatic
     fun isCurrent(workout: StrengthProgramme.Workout): Boolean {
         val definition = workout.definition()
-        val minutes = workoutMinutes(definition.slots(), definition.structure())
-        val difference = workout.expectedMinutes() - minutes
-        return if (definition.structure() == null) difference == 0 else difference in -1..1
+        val structure = definition.structure()
+        if (structure != null)
+            return workout.expectedMinutes() - workoutMinutes(definition.slots(), structure) in
+                -1..1
+        return isEstimate(workout) ||
+            workout.expectedMinutes() == minutesBefore036(definition.slots())
     }
+
+    /** True when the saved minutes are today's estimate for one of the warm-up lengths. */
+    internal fun isEstimate(workout: StrengthProgramme.Workout): Boolean =
+        listOf(20, 45, 75).any {
+            workout.expectedMinutes() == workoutMinutes(workout.definition().slots(), it)
+        }
 
     @JvmStatic
     fun explanation(): String =
-        "Planning estimate: four minutes to prepare, four seconds per repetition or two seconds per metre, prescribed duration, rest between sets (one minute when unspecified), and one minute per exercise change. Actual time varies."
+        "Planning estimate: a warm-up, about three seconds a repetition, the planned holds and rest, and time to change exercises. Actual time varies."
 }

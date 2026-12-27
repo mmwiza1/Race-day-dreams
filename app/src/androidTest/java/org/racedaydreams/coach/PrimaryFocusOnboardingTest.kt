@@ -42,6 +42,7 @@ import org.racedaydreams.R
 import org.racedaydreams.data.CoachingStore
 import org.racedaydreams.data.FeatureStore
 import org.racedaydreams.data.GymProgrammeStore
+import org.racedaydreams.data.OlderGymBlocks
 import org.racedaydreams.data.SqlitePrimaryFocusRepository
 import org.racedaydreams.data.SqliteUserPreferencesRepository
 import org.racedaydreams.domain.GoalMode
@@ -60,7 +61,7 @@ import org.racedaydreams.domain.coaching.OriginalTrainingPlanGenerator
 import org.racedaydreams.domain.coaching.PlanVersion
 import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.domain.strength.GymProgramme
-import org.racedaydreams.domain.strength.GymProgrammeGenerator
+import org.racedaydreams.domain.strength.StrengthProgramme
 import org.racedaydreams.reminders.EveningReminders
 
 /** Exercises the real entry, settings and navigation paths without creating a race profile. */
@@ -157,8 +158,7 @@ class PrimaryFocusOnboardingTest {
                 generated,
             )
         CoachingStore(context).saveCurrent(running)
-        val gym = programme()
-        GymProgrammeStore(context).save(gym)
+        val gym = OlderGymBlocks.upgraded(context, programme())
         launch()
         await("Today")
         compose.onNodeWithText("Settings").performClick()
@@ -188,8 +188,8 @@ class PrimaryFocusOnboardingTest {
             assertEquals(profile, profiles.load().get())
             assertEquals(draft, profiles.loadDraft().get())
             assertEquals(running, CoachingStore(context).current())
-            assertEquals(gym, GymProgrammeStore(context).current())
-            assertEquals(listOf(gym), GymProgrammeStore(context).versions())
+            assertEquals(gym, OlderGymBlocks.current(context))
+            assertEquals(1, GymProgrammeStore(context).versions().size)
             assertEquals("race", store.getSetting("starting.path"))
         }
 
@@ -233,9 +233,11 @@ class PrimaryFocusOnboardingTest {
         compose.onNodeWithText("Start with Live Coach").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Today's strength").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("View strength session").performScrollTo().performClick()
-        await("Why this session?")
+        await("Change this session")
         compose
-            .onNodeWithText(gym.sessions().first { it.date() == LocalDate.now() }.title())
+            .onNodeWithText(
+                gym.workouts().first { it.date() == LocalDate.now() }.definition().title()
+            )
             .performScrollTo()
             .assertIsDisplayed()
 
@@ -250,9 +252,9 @@ class PrimaryFocusOnboardingTest {
             .performScrollTo()
             .assertIsDisplayed()
         assertEquals(running, CoachingStore(context).current())
-        assertEquals(gym, GymProgrammeStore(context).current())
+        assertEquals(gym, OlderGymBlocks.current(context))
         assertEquals(listOf(running), CoachingStore(context).versions())
-        assertEquals(listOf(gym), GymProgrammeStore(context).versions())
+        assertEquals(1, GymProgrammeStore(context).versions().size)
         assertEquals(
             emptyList<org.racedaydreams.domain.strength.StrengthSession>(),
             CoachingStore(context).strength(),
@@ -266,13 +268,13 @@ class PrimaryFocusOnboardingTest {
         awaitFocus(PrimaryFocus.STRENGTH)
         await("Your strength training")
         compose.onNodeWithText("Plan").performClick()
-        await("Change programme settings")
+        await("Why this revision?")
         compose.onNodeWithText("Gym programme").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("View running programme").performClick()
         await("This week")
         compose.onNodeWithText("This week").assertIsDisplayed()
         androidx.test.espresso.Espresso.pressBack()
-        await("Change programme settings")
+        await("Why this revision?")
         compose.onNodeWithText("Gym programme").performScrollTo().assertIsDisplayed()
 
         // Changing emphasis changes presentation, never either programme or its history.
@@ -286,13 +288,13 @@ class PrimaryFocusOnboardingTest {
         await("This week")
         compose.onNodeWithText("This week").assertIsDisplayed()
         assertEquals(running, CoachingStore(context).current())
-        assertEquals(gym, GymProgrammeStore(context).current())
+        assertEquals(gym, OlderGymBlocks.current(context))
         assertEquals(running.goalSnapshot(), SqliteUserPreferencesRepository(context).load().get())
         assertEquals(listOf(running), CoachingStore(context).versions())
-        assertEquals(listOf(gym), GymProgrammeStore(context).versions())
+        assertEquals(1, GymProgrammeStore(context).versions().size)
     }
 
-    private fun seedBothProgrammes(focus: PrimaryFocus): Pair<PlanVersion, GymProgramme> {
+    private fun seedBothProgrammes(focus: PrimaryFocus): Pair<PlanVersion, StrengthProgramme> {
         val today = LocalDate.now()
         val profile = profile()
         SqliteUserPreferencesRepository(context).save(profile)
@@ -327,28 +329,7 @@ class PrimaryFocusOnboardingTest {
                 plan,
             )
         CoachingStore(context).saveCurrent(running)
-        val gym =
-            GymProgrammeGenerator()
-                .generate(
-                    "both-focus-gym",
-                    1,
-                    Instant.now(),
-                    "Explicit test-only gym programme",
-                    GymProgramme.Settings(
-                        GymProgramme.Goal.GENERAL,
-                        GymProgramme.Priority.STRENGTH_FIRST,
-                        GymProgramme.Experience.BEGINNER,
-                        EnumSet.of(today.dayOfWeek, today.plusDays(3).dayOfWeek),
-                        2,
-                        setOf("bodyweight"),
-                        45,
-                        GymProgramme.Effort.RPE,
-                    ),
-                    today,
-                    emptyList(),
-                    emptyList(),
-                )
-        GymProgrammeStore(context).save(gym)
+        val gym = OlderGymBlocks.upgraded(context, OlderGymBlocks.block("both-focus-gym", 1, null))
         return running to gym
     }
 
@@ -421,7 +402,7 @@ class PrimaryFocusOnboardingTest {
                     .append("Database: primary.focus=${store.getSetting("primary.focus")}, ")
                     .append("starting.path=${store.getSetting("starting.path")}, ")
                     .append("resolvedFocus=${SqlitePrimaryFocusRepository(context).load()}, ")
-                    .append("gym=${GymProgrammeStore(context).current()?.id()}\n")
+                    .append("gym=${OlderGymBlocks.current(context)?.id()}\n")
             }
             .onFailure { observations.append("Database observations unavailable: ${it.message}\n") }
         val semantics =
@@ -479,25 +460,5 @@ class PrimaryFocusOnboardingTest {
             .put("units", "METRIC")
             .toString()
 
-    private fun programme(): GymProgramme =
-        GymProgrammeGenerator()
-            .generate(
-                "focus-gym-fixture",
-                1,
-                Instant.now(),
-                "Explicit test-only gym programme",
-                GymProgramme.Settings(
-                    GymProgramme.Goal.GENERAL,
-                    GymProgramme.Priority.STRENGTH_FIRST,
-                    GymProgramme.Experience.BEGINNER,
-                    EnumSet.of(DayOfWeek.MONDAY, DayOfWeek.THURSDAY),
-                    2,
-                    setOf("bodyweight"),
-                    45,
-                    GymProgramme.Effort.RPE,
-                ),
-                LocalDate.now(),
-                emptyList(),
-                emptyList(),
-            )
+    private fun programme(): GymProgramme = OlderGymBlocks.block("focus-gym-fixture", 1, null)
 }

@@ -12,7 +12,8 @@ import java.time.*;
 import java.util.*;
 
 /**
- * Append-only prescribed blocks; the current pointer may be disabled without deleting any history.
+ * The six-week blocks made before 0.36, exactly as they were saved. Only a restored backup writes
+ * them; the active one then becomes a current programme.
  */
 public final class GymProgrammeStore {
     private final ProfileDatabase helper;
@@ -67,36 +68,6 @@ public final class GymProgrammeStore {
         }
     }
 
-    public void save(GymProgramme plan) {
-        var db = db();
-        db.beginTransaction();
-        try {
-            try (var modern =
-                    db.rawQuery("SELECT 1 FROM strength_programme_current WHERE id=1", null)) {
-                if (modern.moveToFirst())
-                    throw new IllegalArgumentException(
-                            "Review the active authored programme before changing programming.");
-            }
-            var current = current();
-            if (current != null
-                    && (!current.id().equals(plan.id()) || plan.version() != current.version() + 1))
-                throw new IllegalArgumentException(
-                        "Review the current programme before saving this version.");
-            insert(db, plan);
-            ContentValues v = new ContentValues();
-            v.put("id", 1);
-            v.put("version_id", key(plan));
-            db.insertWithOnConflict("gym_current", null, v, SQLiteDatabase.CONFLICT_REPLACE);
-            db.setTransactionSuccessful();
-        } finally {
-            db.endTransaction();
-        }
-    }
-
-    public void disable() {
-        db().delete("gym_current", null, null);
-    }
-
     public record Decision(
             String id,
             String baseVersion,
@@ -118,7 +89,7 @@ public final class GymProgrammeStore {
         return Collections.unmodifiableList(out);
     }
 
-    private static JSONObject json(Decision d) {
+    static JSONObject json(Decision d) {
         return FeatureJson.json(
                 "id",
                 d.id(),
@@ -157,45 +128,11 @@ public final class GymProgrammeStore {
         }
     }
 
-    public void decide(
-            GymProgramme expected,
-            GymProgramme proposed,
-            String session,
-            String exercise,
-            String evidence) {
-        var db = db();
-        db.beginTransaction();
-        try {
-            var current = current();
-            if (current == null || !key(current).equals(key(expected)))
-                throw new IllegalArgumentException(
-                        "The programme changed. Review the current suggestion.");
-            if (proposed != null) save(proposed);
-            var d =
-                    new Decision(
-                            UUID.randomUUID().toString(),
-                            key(expected),
-                            proposed == null ? key(expected) : key(proposed),
-                            session,
-                            exercise,
-                            proposed == null ? "KEEP" : "INCREASE",
-                            evidence,
-                            Instant.now());
-            ContentValues v = new ContentValues();
-            v.put("id", d.id());
-            v.put("payload", json(d).toString());
-            db.insertOrThrow("gym_progression_decisions", null, v);
-            db.setTransactionSuccessful();
-        } finally {
-            db.endTransaction();
-        }
-    }
-
     public static String key(GymProgramme plan) {
         return plan.id() + ":v" + plan.version();
     }
 
-    private static void insert(SQLiteDatabase db, GymProgramme p) {
+    static void insert(SQLiteDatabase db, GymProgramme p) {
         ContentValues v = new ContentValues();
         v.put("version_id", key(p));
         v.put("plan_id", p.id());

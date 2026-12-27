@@ -78,9 +78,7 @@ fun SharedTrainingPlanScreen(
     val version = state.currentPlan
     val today = dates.today()
     CoachPage {
-        val strengthDates =
-            state.authoredGymProgramme?.let { it.start() to it.end() }
-                ?: state.gymProgramme?.let { it.start() to it.end() }
+        val strengthDates = state.gymProgramme?.let { it.start() to it.end() }
         if (version == null) {
             if (strengthDates != null) {
                 StrengthOnlyWeeks(
@@ -238,7 +236,7 @@ fun SharedTrainingPlanScreen(
                 ::opener,
             )
             strengthProgramme
-                ?.takeIf { state.authoredGymProgramme != null || state.gymProgramme != null }
+                ?.takeIf { state.gymProgramme != null }
                 ?.let { StrengthProgrammeLink(it) }
             mobility()
             state.proposals.forEach { proposal ->
@@ -447,7 +445,7 @@ private fun StrengthOnlyWeeks(
         Discipline.STRENGTH,
         Glyph.DUMBBELL,
         "Your programme",
-        state.authoredGymProgramme?.name() ?: "Gym programme",
+        state.gymProgramme?.name() ?: "Gym programme",
     )
     SectionLabel(
         "This week",

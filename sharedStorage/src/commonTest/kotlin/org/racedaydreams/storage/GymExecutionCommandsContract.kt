@@ -193,7 +193,7 @@ abstract class GymExecutionCommandsContract {
             GymWorkoutAdapter.fromAuthoredProgramme(p, "session")
         } else {
             val p = legacy()
-            SqliteLegacyGymProgrammes(db, { at }, { "unused" }).save(p)
+            OlderGymBlocks.save(db, p)
             GymWorkoutAdapter.fromProgramme(p, "session")
         }
 
@@ -507,7 +507,7 @@ abstract class GymExecutionCommandsContract {
             assertEquals(listOf(w), r.favourites(1))
             val p = plan(db, false)
             r.saveWorkout(p.definition(), p.source())
-            SqliteLegacyGymProgrammes(db, { at }, { "unused" }).disable()
+            OlderGymBlocks.stop(db)
             db.execute("DELETE FROM gym_plan_versions")
             val wrapped =
                 GymExecution.SourceReference(

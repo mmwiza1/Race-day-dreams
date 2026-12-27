@@ -101,7 +101,6 @@ class SharedGymNowCoordinatorTest {
                             { "coaching-${ids.incrementAndGet()}" },
                             PortableLegacyStrengthFingerprint,
                         ),
-                        { null },
                         { _, _ -> null },
                         gym::favourites,
                         gym::recentActual,

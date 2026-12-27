@@ -200,7 +200,7 @@ sealed class IosRoute(
      * 0.24 Part 7D: log a past strength workout, or edit one when [activityId] is set (Android
      * parity); no former page.
      */
-    data class StrengthLog(val activityId: String? = null) :
+    data class StrengthLog(val activityId: String? = null, val plannedDate: LocalDate? = null) :
         IosRoute(
             if (activityId == null) "Log workout" else "Edit workout",
             ColourDiscipline.STRENGTH,

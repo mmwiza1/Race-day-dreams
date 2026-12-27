@@ -25,7 +25,7 @@ abstract class OlderBlockConversionContract {
         }
     }
 
-    private fun older(db: SqlDatabase) = SqliteLegacyGymProgrammes(db, { at }, { "decision" })
+    private fun older(db: SqlDatabase) = SqliteLegacyGymProgrammes(db)
 
     private fun current(db: SqlDatabase) = SqliteStrengthProgramming(db, { later }, { start })
 
@@ -57,8 +57,7 @@ abstract class OlderBlockConversionContract {
         copy(minimumReps = 0, maximumReps = 0, metres = 30.0)
 
     private fun saved(db: SqlDatabase, vararg versions: GymProgramme) {
-        val store = older(db)
-        versions.forEach(store::save)
+        versions.forEach { OlderGymBlocks.save(db, it) }
     }
 
     private fun assertSame(before: GymProgramme, after: StrengthProgramme) {
@@ -137,7 +136,7 @@ abstract class OlderBlockConversionContract {
         assertEquals(1, older(db).versions().size)
         val stopped = LegacyGymArchiveFixtures.programme(id = "second")
         saved(db, stopped)
-        older(db).disable()
+        OlderGymBlocks.stop(db)
         assertEquals(OlderBlock.NONE, current(db).convertOlder())
         assertNull(current(db).currentReference())
         assertTrue(stopped in older(db).versions())

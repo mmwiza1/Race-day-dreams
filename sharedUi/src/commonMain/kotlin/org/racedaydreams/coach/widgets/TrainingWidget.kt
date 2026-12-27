@@ -122,9 +122,7 @@ object TrainingWidget {
             when (destination.discipline) {
                 Discipline.RUNNING ->
                     state.currentPlan?.plan()?.workouts()?.any { it.id() == id } == true
-                Discipline.STRENGTH ->
-                    state.authoredGymProgramme?.workouts()?.any { it.id() == id }
-                        ?: (state.gymProgramme?.sessions()?.any { it.id() == id } == true)
+                Discipline.STRENGTH -> state.gymProgramme?.workouts()?.any { it.id() == id } == true
                 else -> false
             }
         return if (exists) destination else Destination(destination.discipline)
@@ -236,7 +234,7 @@ object TrainingWidget {
             roles.none { it in setOf(Role.DYNAMIC_MOBILITY, Role.STATIC_STRETCH, Role.ACTIVATION) }
     }
 
-    internal fun authoredStrength(workout: StrengthProgramme.Workout): Card {
+    internal fun strength(workout: StrengthProgramme.Workout): Card {
         val definition = workout.definition()
         val working =
             definition.slots().map { slot ->
@@ -264,40 +262,6 @@ object TrainingWidget {
                 .takeIf { slots -> slots.isNotEmpty() && slots.all { it.target() != null } }
                 ?.let { WorkoutDuration.estimatedMinutes(definition) }
         return strength(workout.id(), workout.date(), definition.title(), working, minutes)
-    }
-
-    internal fun legacyStrength(
-        workout: GymProgramme.Session,
-        budget: Int,
-        exercises: List<StrengthExercise>,
-    ): Card {
-        val working =
-            workout.exercises().map { target ->
-                val id = target.exerciseId()
-                val name =
-                    ExerciseCatalog.definition(id)?.exercise()?.name()
-                        ?: exercises.firstOrNull { it.id() == id }?.name()
-                        ?: "Exercise"
-                Working(
-                    id,
-                    name,
-                    targetText(
-                        id,
-                        target.sets(),
-                        target.minimumReps(),
-                        target.maximumReps(),
-                        target.seconds()?.toLong(),
-                        target.metres(),
-                    ),
-                )
-            }
-        return strength(
-            workout.id(),
-            workout.date(),
-            workout.title(),
-            working,
-            workout.estimatedMinutes(budget),
-        )
     }
 
     private fun targetText(

@@ -275,8 +275,7 @@ fun SharedGymNowScreen(
             }
             "Planned workouts" -> {
                 val programme = state.programme
-                val authored = state.authoredProgramme
-                if (programme == null && authored == null) {
+                if (programme == null) {
                     Text(
                         "There is no active gym programme. You can create one from Strength, or choose a one-off workout here."
                     )
@@ -285,15 +284,15 @@ fun SharedGymNowScreen(
                     }
                 } else {
                     SectionLabel(
-                        authored?.name() ?: "Your gym programme",
+                        programme.name(),
                         Glyph.CALENDAR,
                         ChartHue.PLUM,
                         caption =
-                            "Version ${authored?.revision() ?: programme!!.version()} · each session starts exactly as planned",
+                            "Version ${programme.revision()} · each session starts exactly as planned",
                     )
                     val sessions =
-                        remember(programme, authored, state.exercises) {
-                            authored?.workouts()?.map { w ->
+                        remember(programme) {
+                            programme.workouts().map { w ->
                                 PlannedSessionDisplay(
                                     w.id(),
                                     w.date(),
@@ -305,20 +304,6 @@ fun SharedGymNowScreen(
                                     w.definition().slots().size,
                                 )
                             }
-                                ?: programme!!.sessions().map { w ->
-                                    PlannedSessionDisplay(
-                                        w.id(),
-                                        w.date(),
-                                        w.title(),
-                                        w.exercises().joinToString(" · ") { p ->
-                                            state.exercises
-                                                .firstOrNull { it.id() == p.exerciseId() }
-                                                ?.name() ?: p.exerciseId()
-                                        },
-                                        null,
-                                        w.exercises().size,
-                                    )
-                                }
                         }
                     val ordered =
                         remember(sessions, today, plannedDate) {
