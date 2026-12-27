@@ -20,14 +20,17 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.36 Unified programme intelligence, in development
+## Current checkpoint — 0.36.0-test1 / 54 published; nothing further authorised
 
-- Owner approved 0.35.1 and authorised 0.36 (22A–22G), including merge and publication as `0.36.0-test1` / 54 once its criteria are met. One branch,
-  `feature/0.36-programme-intelligence`, and one draft PR. **Do not begin 0.37.**
+- 0.36, checkpoints 22A to 22G, is complete. PR #113, release commit `9c591a842`, built from `6262e8af7`. Evidence:
+  `docs/programme-intelligence-0.36/PUBLICATION_EVIDENCE.md`. **Do not begin 0.37 without the owner's approval.**
+- **GitHub Showcase Coordination — Codex PR #114:** `docs/programme-intelligence-0.36/SHOWCASE_COORDINATION.md` lists what 0.36 changes for the
+  showcase, new pictures and what to keep. PR #114 is reviewed by Codex and the owner; nobody else merges, closes or edits it. Keep its
+  presentation structure in later releases, describe only the latest published build as released, and mark planned work as planned.
 - Start with `docs/programme-intelligence-0.36/`. `22A-INVESTIGATION.md` has the consumer map, the baselines and the target: one programme type and
   store, one generator, one session composer, one time estimate, and older blocks converted once with their originals kept.
-- Findings in scope: ARCH-02, COACH-05, UX-05, UX-03, UX-04, UI-05, COACH-06, UX-11. Every one needs a result in `scripts/audit/resolutions.py`.
-- The permanent signed-update data must gain a HYROX race and an older programme (`scripts/upgrade-fixture.json`, `UpgradePathTest`).
+- Findings in scope: ARCH-02, COACH-05, UX-05, UX-03, UX-04, UI-05, COACH-06, UX-11. All are resolved in `scripts/audit/resolutions.py`.
+- The permanent signed-update data now holds a HYROX race and an older programme (`scripts/upgrade-fixture.json`, `UpgradePathTest`).
 - `SessionLength036Test` with `SESSION_OUT_DIR` set writes every maker's minutes at every length; compare with the 0.35.1 table in `data/`.
 - Recorded for later, not to be built now: iPhone history filters (0.38) and an Exercise Wiki (proposed 0.41), in the audit's `ROADMAP.md`.
 - `22B-RESEARCH-AND-POLICY.md` decides session length, set limits, the time model and the pass marks. Do not raise a set limit to reach a length.
@@ -44,7 +47,6 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - Removing a screen that has a picture in `docs/screenshots`: also remove its name from `scripts/verify-dream-screenshots.py`, or Android fails after every test has passed.
 - `CoachingScreenshotTest` runs only in the full checks, not in the focused Android run. After changing a label or the generator, run its strength
   tests on an emulator first. Without hardware acceleration three of them time out (0.35.1 does too): preparation, workout builder, future revision.
-- Progress: 22A to 22F done. 22G: full checks on the final commit, merge, publish `0.36.0-test1` / 54, evidence on `main`.
 
 ## Previous checkpoint — 0.35.1-test1 / 53 published
 
