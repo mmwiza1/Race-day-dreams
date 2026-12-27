@@ -146,7 +146,7 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
     public void testPlannedFinishRetainsOriginalVersionDespiteCurrentProgrammeChange() {
         var original = programme(1, 80);
         var programmes = new GymProgrammeStore(getContext());
-        programmes.save(original);
+        OlderGymBlocks.save(getContext(), original);
         var prepared = GymWorkoutAdapter.fromProgramme(original, "planned-session");
         var engine =
                 GymExecutionEngine.start(
@@ -157,7 +157,7 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
                         ZoneOffset.UTC,
                         tick(0));
         gym.start(engine.snapshot());
-        programmes.save(programme(2, 82.5));
+        OlderGymBlocks.save(getContext(), programme(2, 82.5));
         engine.saveSet("slot-0", set("actual", 6, 65), tick(1000));
         var finished = gym.finish(engine.finish(tick(2000), null, "Actuals", false), 1);
         var link = new DevelopmentStore(getContext()).gymLinks().get("planned");
@@ -185,8 +185,8 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
     public void testExactProgrammeLookupDoesNotHydrateUnrelatedHistoryOrChangeCurrent() {
         var programmes = new GymProgrammeStore(getContext());
         var original = programme(1, 80);
-        programmes.save(original);
-        programmes.save(programme(2, 82.5));
+        OlderGymBlocks.save(getContext(), original);
+        OlderGymBlocks.save(getContext(), programme(2, 82.5));
         assertEquals(original, programmes.version(original.id(), 1));
         assertNull(programmes.version(original.id(), 3));
         assertEquals(2, programmes.current().version());
@@ -210,13 +210,13 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
         } catch (IllegalArgumentException expected) {
             assertNotNull(expected.getMessage());
         }
-        programmes.disable();
+        OlderGymBlocks.stop(getContext());
         assertEquals(original, programmes.version(original.id(), 1));
     }
 
     public void testAssociationFailureRollsBackActualAndExecutionTogether() {
         var original = programme(1, 80);
-        new GymProgrammeStore(getContext()).save(original);
+        OlderGymBlocks.save(getContext(), original);
         var prepared = GymWorkoutAdapter.fromProgramme(original, "planned-session");
         var engine =
                 GymExecutionEngine.start(

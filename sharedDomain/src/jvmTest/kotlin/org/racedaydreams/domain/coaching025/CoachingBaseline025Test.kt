@@ -10,16 +10,15 @@ import kotlin.test.assertEquals
 import org.racedaydreams.domain.PlannedWorkout
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.recovery.TrainingRecovery
+import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseConventions
 import org.racedaydreams.domain.strength.ExerciseMetadata
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
 import org.racedaydreams.domain.strength.GymProgramme
-import org.racedaydreams.domain.strength.GymProgrammeGenerator
 import org.racedaydreams.domain.strength.MuscleRegion
 import org.racedaydreams.domain.strength.MuscleTargetCatalog
-import org.racedaydreams.domain.strength.ProgrammeTime
 import org.racedaydreams.domain.strength.RecoveryDemand
 import org.racedaydreams.domain.strength.StrengthAnalytics
 import org.racedaydreams.domain.strength.StrengthRecords
@@ -140,7 +139,7 @@ class CoachingBaseline025Test {
     /** One line per session for every week: total sets, demanding lower-body sets, effort cap. */
     private fun describeWeeks(
         out: StringBuilder,
-        programme: GymProgramme,
+        programme: StrengthProgramme,
         runs: List<PlannedWorkout>,
     ) {
         for (session in programme.sessions()) {
@@ -177,9 +176,9 @@ class CoachingBaseline025Test {
         runs: List<PlannedWorkout> = emptyList(),
         actual: List<StrengthSession> = emptyList(),
         weeks: Boolean = false,
-    ): GymProgramme {
+    ): StrengthProgramme {
         val programme =
-            GymProgrammeGenerator()
+            SixWeeks()
                 .generate(
                     "p",
                     1,
@@ -213,7 +212,7 @@ class CoachingBaseline025Test {
                         "${p.exerciseId()} ${p.sets()}x$count"
                     } +
                     " | est. ${"%.0f".format(minutes)} min of ${settings.minutes()}" +
-                    " | model ${ProgrammeTime.sessionMinutes(settings.minutes(), session.exercises())} min"
+                    " | model ${session.estimatedMinutes()} min"
             )
         }
         val ids = programme.sessions().flatMap { s -> s.exercises().map { it.exerciseId() } }
@@ -386,7 +385,7 @@ class CoachingBaseline025Test {
                 weeks = true,
             )
         val withoutHistory =
-            GymProgrammeGenerator()
+            SixWeeks()
                 .generate(
                     "p",
                     1,
@@ -609,7 +608,7 @@ class CoachingBaseline025Test {
             "- hardLowerBodyDates for the unlogged-effort heavy session: $hard (empty means the run planner is not warned)"
         )
         out.appendLine(
-            "- demanding-run definitions differ: generator counts PROGRESSION_RUN=${GymProgrammeGenerator.demanding(WorkoutCategory.PROGRESSION_RUN)}, TrainingRecovery counts PROGRESSION_RUN=${TrainingRecovery.demanding(run("x", 0, WorkoutCategory.PROGRESSION_RUN))}"
+            "- demanding-run definitions differ: generator counts PROGRESSION_RUN=${RunConflicts.demanding(WorkoutCategory.PROGRESSION_RUN)}, TrainingRecovery counts PROGRESSION_RUN=${TrainingRecovery.demanding(run("x", 0, WorkoutCategory.PROGRESSION_RUN))}"
         )
         out.appendLine()
     }

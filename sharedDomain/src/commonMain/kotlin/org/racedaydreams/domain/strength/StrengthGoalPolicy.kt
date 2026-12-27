@@ -6,7 +6,7 @@ import org.racedaydreams.domain.strength.ExerciseMetadata.Role
 import org.racedaydreams.domain.time.*
 
 /**
- * 0.33: how active goals shape generated strength work. Both programme builders and Gym Now use
+ * 0.33: how active goals shape generated strength work. The programme generator and Gym Now use
  * this one object, so a goal means the same everywhere. [NONE] changes nothing at all.
  *
  * A goal decides three things only: which sessions practise the target exercise, the count, time,
@@ -238,9 +238,9 @@ private constructor(
         }
 
     /**
-     * Count or time, effort and rest for a target. [phase] is null in the six-week builder, whose
-     * easier weeks are applied afterwards. Effort never passes [maximumRpe], the builder's own
-     * limit, so a goal cannot make training harder than the athlete's experience and running allow.
+     * Count or time, effort and rest for a target. Effort never passes [maximumRpe], the builder's
+     * own limit, so a goal cannot make training harder than the athlete's experience and running
+     * allow.
      */
     fun dose(
         placement: Placement,
@@ -374,7 +374,7 @@ private constructor(
         /** A muscle extra never displaces the lower-body, push and pull that open a session. */
         private const val MAIN_LIFTS = 3
 
-        private val lowerAreas =
+        internal val lowerAreas =
             setOf(
                 BodyArea.QUADS,
                 BodyArea.HAMSTRINGS,

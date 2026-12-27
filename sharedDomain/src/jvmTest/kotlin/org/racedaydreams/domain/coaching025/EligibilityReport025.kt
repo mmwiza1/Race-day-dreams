@@ -3,10 +3,10 @@ package org.racedaydreams.domain.coaching025
 import java.time.DayOfWeek
 import org.racedaydreams.domain.coaching025.Fixtures025.start
 import org.racedaydreams.domain.coaching025.Fixtures025.utc
+import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymProgramme
-import org.racedaydreams.domain.strength.GymProgrammeGenerator
 import org.racedaydreams.domain.strength.ProgrammeSlots
 
 /**
@@ -76,6 +76,17 @@ internal object EligibilityReport025 {
             GymProgramme.Effort.RPE,
         )
 
+    private fun current(s: GymProgramme.Settings) =
+        StrengthProgramme.Settings(
+            s.goal(),
+            s.priority(),
+            s.experience(),
+            s.days(),
+            s.frequency(),
+            s.minutes(),
+            GymNowWorkouts.capabilities(s.equipment()),
+        )
+
     private val templates = listOf("Full body", "Upper", "Lower", "Push", "Pull")
 
     private fun slotIds(template: String, goal: GymProgramme.Goal): Set<String> {
@@ -83,7 +94,7 @@ internal object EligibilityReport025 {
         for (ordinal in 0..1) for (lower in 0..1) for (slot in
             ProgrammeSlots.template(
                 template,
-                settings(goal, GymProgramme.Experience.EXPERIENCED, setOf("full gym")),
+                current(settings(goal, GymProgramme.Experience.EXPERIENCED, setOf("full gym"))),
                 ordinal,
                 lower,
             )) {
@@ -150,8 +161,8 @@ internal object EligibilityReport025 {
         for ((label, equipment) in equipmentProfiles) {
             val s =
                 settings(GymProgramme.Goal.GENERAL, GymProgramme.Experience.EXPERIENCED, equipment)
-            val before = BEFORE.count { GymProgrammeGenerator.available(it, equipment) }
-            val afterCount = after.count { ProgrammeSlots.eligible(it, s, emptySet(), null) }
+            val before = BEFORE.count { SixWeeks.available(it, equipment) }
+            val afterCount = after.count { ProgrammeSlots.eligible(it, current(s), emptySet()) }
             out.appendLine("- $label: $before -> $afterCount")
         }
         out.appendLine()
@@ -164,7 +175,7 @@ internal object EligibilityReport025 {
             GymProgramme.Experience.entries) for (equipment in
             equipmentProfiles.values) for (frequency in 2..5) for (minutes in listOf(20, 45, 75)) {
             val programme =
-                GymProgrammeGenerator()
+                SixWeeks()
                     .generate(
                         "m",
                         1,

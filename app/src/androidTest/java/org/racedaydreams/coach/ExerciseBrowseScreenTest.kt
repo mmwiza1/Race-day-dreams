@@ -110,46 +110,17 @@ class ExerciseBrowseScreenTest {
         val goblet = exercise("goblet-squat")
         val date = LocalDate.of(2026, 10, 26)
         val programme =
-            GymProgramme(
-                "browse-programme",
-                1,
-                Instant.parse("2026-10-25T10:00:00Z"),
-                "Browse fixture",
-                GymProgramme.Settings(
-                    GymProgramme.Goal.GENERAL,
-                    GymProgramme.Priority.STRENGTH_FIRST,
-                    GymProgramme.Experience.BEGINNER,
-                    setOf(DayOfWeek.MONDAY),
-                    1,
-                    setOf("bodyweight"),
-                    30,
-                    GymProgramme.Effort.RPE,
-                ),
+            strengthProgramme(
+                "browse",
                 date,
-                date.plusDays(41),
-                listOf(
-                    GymProgramme.Session(
-                        "preserved-plank",
-                        date,
-                        "Core session",
-                        listOf(
-                            GymProgramme.Prescription(
-                                "plank",
-                                2,
-                                0,
-                                0,
-                                30,
-                                null,
-                                5,
-                                7,
-                                60,
-                                "Controlled trunk work",
-                            )
-                        ),
-                        "Fixture",
-                    )
+                Instant.parse("2026-10-26T10:00:00Z"),
+                plannedStrength(
+                    "preserved-plank",
+                    date,
+                    "Core session",
+                    Instant.parse("2026-10-26T10:00:00Z"),
+                    plannedSet("plank", 2, null, seconds = 30, rest = 60, effort = 5.0..7.0),
                 ),
-                emptyList(),
             )
         val recent =
             StrengthSession(
@@ -281,47 +252,18 @@ class ExerciseBrowseScreenTest {
     fun authoredInventoryTakesPrecedenceAndRefreshesWithoutChangingLegacyHistory() {
         val custom = classifiedCustom()
         val date = LocalDate.of(2026, 10, 26)
-        val legacy =
-            GymProgramme(
-                "legacy-inventory",
-                1,
-                Instant.parse("2026-10-25T10:00:00Z"),
-                "Preserved legacy",
-                GymProgramme.Settings(
-                    GymProgramme.Goal.GENERAL,
-                    GymProgramme.Priority.STRENGTH_FIRST,
-                    GymProgramme.Experience.BEGINNER,
-                    setOf(DayOfWeek.MONDAY),
-                    1,
-                    setOf("bodyweight"),
-                    30,
-                    GymProgramme.Effort.RPE,
-                ),
+        val converted =
+            strengthProgramme(
+                "converted:inventory",
                 date,
-                date.plusDays(6),
-                listOf(
-                    GymProgramme.Session(
-                        "legacy-day",
-                        date,
-                        "Core",
-                        listOf(
-                            GymProgramme.Prescription(
-                                "plank",
-                                2,
-                                0,
-                                0,
-                                30,
-                                null,
-                                5,
-                                7,
-                                60,
-                                "Controlled",
-                            )
-                        ),
-                        "Preserved legacy context",
-                    )
+                Instant.parse("2026-10-26T10:00:00Z"),
+                plannedStrength(
+                    "core-day",
+                    date,
+                    "Core",
+                    Instant.parse("2026-10-26T10:00:00Z"),
+                    plannedSet("plank", 2, null, seconds = 30, rest = 60, effort = 5.0..7.0),
                 ),
-                emptyList(),
             )
         val authored = authoredInventory(custom)
         val shown =
@@ -329,8 +271,7 @@ class ExerciseBrowseScreenTest {
                 CoachUiState(
                     loading = false,
                     exercises = listOf(custom.exercise(), exercise("plank")),
-                    gymProgramme = legacy,
-                    authoredGymProgramme = authored,
+                    gymProgramme = authored,
                 )
             )
         var opened: String? = null
@@ -349,12 +290,11 @@ class ExerciseBrowseScreenTest {
         row(custom.exercise().id()).performClick()
         compose.runOnIdle { assertEquals(custom.exercise().id(), opened) }
         compose.onNodeWithTag("exercise-row-plank").assertDoesNotExist()
-        // A new snapshot with only a legacy current owner must rebuild the inventory too.
-        compose.runOnIdle { shown.value = shown.value.copy(authoredGymProgramme = null) }
+        // A new snapshot with another current programme must rebuild the inventory too.
+        compose.runOnIdle { shown.value = shown.value.copy(gymProgramme = converted) }
         summary("1 matching exercise")
         row("plank").performClick()
         compose.runOnIdle { assertEquals("plank", opened) }
-        assertEquals("plank", legacy.sessions().single().exercises().single().exerciseId())
         assertEquals(
             custom.exercise(),
             authored.workouts().single().definition().slots().single().exercise(),

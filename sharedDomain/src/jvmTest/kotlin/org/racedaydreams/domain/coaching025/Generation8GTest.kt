@@ -2,18 +2,16 @@ package org.racedaydreams.domain.coaching025
 
 import java.time.DayOfWeek
 import kotlin.test.Test
-import kotlin.test.assertEquals
 import kotlin.test.assertFalse
 import kotlin.test.assertTrue
 import org.racedaydreams.domain.coaching025.Fixtures025.start
 import org.racedaydreams.domain.coaching025.Fixtures025.utc
+import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseMetadata.BodyArea
 import org.racedaydreams.domain.strength.ExerciseMetadata.Role
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
 import org.racedaydreams.domain.strength.GymProgramme
-import org.racedaydreams.domain.strength.GymProgrammeGenerator
-import org.racedaydreams.domain.strength.ProgrammeTime
 import org.racedaydreams.domain.time.Instants
 
 /** 0.25 Part 8G.1: generation hardening (F25-27, F25-28, short sessions). */
@@ -38,7 +36,7 @@ class Generation8GTest {
         )
 
     private fun generate(settings: GymProgramme.Settings) =
-        GymProgrammeGenerator()
+        SixWeeks()
             .generate(
                 "p",
                 1,
@@ -50,7 +48,7 @@ class Generation8GTest {
                 emptyList(),
             )
 
-    private fun ids(programme: GymProgramme) =
+    private fun ids(programme: StrengthProgramme) =
         programme.sessions().flatMap { s -> s.exercises().map { it.exerciseId() } }
 
     private fun roles(ids: List<String>) =
@@ -74,8 +72,8 @@ class Generation8GTest {
         assertTrue("prone-y-raise" in selected, selected.toString())
         assertFalse(Role.HORIZONTAL_PULL in roles(selected))
         assertFalse(Role.VERTICAL_PULL in roles(selected))
-        val note = programme.tradeoffs().single { "pulling equipment" in it }
-        assertTrue("not equivalent to rows or pull-ups" in note, note)
+        val note = programme.tradeoffs().single { "No row or pull-up fits" in it }
+        assertTrue("not equivalent to a row" in note, note)
         // Never in a session more than once, and never when a row is possible.
         for (s in programme.sessions()) assertTrue(
             s.exercises().count { it.exerciseId() == "prone-y-raise" } <= 1
@@ -97,10 +95,7 @@ class Generation8GTest {
                     val label = "$equipment $minutes ${session.title()}"
                     assertTrue(Role.HORIZONTAL_PULL in r || Role.VERTICAL_PULL in r, "pull $label")
                     assertTrue(Role.HORIZONTAL_PUSH in r || Role.VERTICAL_PUSH in r, "push $label")
-                    assertTrue(
-                        ProgrammeTime.sessionSeconds(minutes, session.exercises()) <= minutes * 60,
-                        "time $label",
-                    )
+                    assertTrue(session.estimatedMinutes() <= minutes, "time $label")
                 }
                 if (minutes == 30) {
                     val week = roles(ids(programme))
@@ -111,13 +106,10 @@ class Generation8GTest {
         }
     }
 
-    /** Thirty-minute sessions alternate three-set and two-set days, never fewer than two. */
+    /** Thirty-minute sessions keep at least two sets of everything. */
     @Test
-    fun thirtyMinuteSessionsAlternateSetCounts() {
+    fun thirtyMinuteSessionsKeepTwoSetsOfEverything() {
         val programme = generate(settings(setOf("full gym"), 30))
-        val week = programme.sessions().take(3)
-        assertEquals(3, week.first().exercises().first().sets())
-        assertEquals(2, week[1].exercises().first().sets())
         assertTrue(programme.sessions().all { s -> s.exercises().all { it.sets() >= 2 } })
     }
 

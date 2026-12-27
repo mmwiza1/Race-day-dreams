@@ -20,14 +20,38 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.35.1-test1 / 53 published; nothing further authorised
+## Current checkpoint — 0.36 Unified programme intelligence, in development
+
+- Owner approved 0.35.1 and authorised 0.36 (22A–22G), including merge and publication as `0.36.0-test1` / 54 once its criteria are met. One branch,
+  `feature/0.36-programme-intelligence`, and one draft PR. **Do not begin 0.37.**
+- Start with `docs/programme-intelligence-0.36/`. `22A-INVESTIGATION.md` has the consumer map, the baselines and the target: one programme type and
+  store, one generator, one session composer, one time estimate, and older blocks converted once with their originals kept.
+- Findings in scope: ARCH-02, COACH-05, UX-05, UX-03, UX-04, UI-05, COACH-06, UX-11. Every one needs a result in `scripts/audit/resolutions.py`.
+- The permanent signed-update data must gain a HYROX race and an older programme (`scripts/upgrade-fixture.json`, `UpgradePathTest`).
+- `SessionLength036Test` with `SESSION_OUT_DIR` set writes every maker's minutes at every length; compare with the 0.35.1 table in `data/`.
+- Recorded for later, not to be built now: iPhone history filters (0.38) and an Exercise Wiki (proposed 0.41), in the audit's `ROADMAP.md`.
+- `22B-RESEARCH-AND-POLICY.md` decides session length, set limits, the time model and the pass marks. Do not raise a set limit to reach a length.
+- `22C-ONE-ARCHITECTURE.md`: one programme type, generator, composer and time estimate. Older blocks are converted when the app opens or restores;
+  their originals stay readable. `OneProgrammeArchitecture036Test` fails if released code can create an older block again. Never add a second route.
+- Tests seed older blocks with `OlderGymBlocks` (shared storage tests and Android tests), and build a current programme with `StrengthFixtures`.
+- `22D-EXERCISE-SELECTION.md`: beginner pulling, reviewed partial alternatives, goals a plan leaves out, length rules for conditioning and HYROX.
+- `22E-CREATION-AND-GYM-NOW.md`: Gym Now leads with the likeliest choice, forms start from `SuggestedSetup`, and the preview opens with `ProgrammeOverview`.
+  One name for each action. Reuse those names in tests, walks and Swift.
+- Upgrade check: `scripts/upgrade-snapshot.py` proves an older block becomes the same programme, session by session. A HYROX race is seeded too.
+- Assurance: `Assurance036Test` (180 programmes, `ASSURANCE_OUT` writes tables), `Timings036Test`, `AuditSeason035Test` (`AUDIT_GYM_MINUTES`),
+  and walk `r36` in `scripts/audit/walks`.
+- `22F-ASSURANCE.md` has the comparison, the weaker results, the season scenario and speed. `EXAMPLE-WORKOUTS.md` is real generator output.
+- Removing a screen that has a picture in `docs/screenshots`: also remove its name from `scripts/verify-dream-screenshots.py`, or Android fails after every test has passed.
+- `CoachingScreenshotTest` runs only in the full checks, not in the focused Android run. After changing a label or the generator, run its strength
+  tests on an emulator first. Without hardware acceleration three of them time out (0.35.1 does too): preparation, workout builder, future revision.
+- Progress: 22A to 22F done. 22G: full checks on the final commit, merge, publish `0.36.0-test1` / 54, evidence on `main`.
+
+## Previous checkpoint — 0.35.1-test1 / 53 published
 
 - 0.35.1, checkpoints 21A to 21E, is complete. PR #111, release commit `f078096b8`, built from `684f2404d`.
 - Start with `docs/reliability-parity-0.35.1/`: `REMEDIATION.md`, `SCREEN_EVIDENCE.md`, `PARITY.md` and `PUBLICATION_EVIDENCE.md`.
-- `docs/post-0.35-comprehensive-product-audit/FINDINGS.md` is the authoritative backlog: 26 resolved, 37 outstanding, 2 need a phone.
+- `docs/post-0.35-comprehensive-product-audit/FINDINGS.md` is the authoritative backlog: 34 resolved, 29 outstanding, 2 need a phone.
   `ROADMAP.md` gives the approved order. To record a change, add a line to `scripts/audit/resolutions.py` and run `scripts/audit/findings.py`.
-- **Do not begin 0.36 without the owner's approval.** There is no 0.35.2. Before 0.36, add a HYROX race to the signed update data.
-- Open for the owner: whether iPhone should get Android's filtered history or keep the Calendar list (`PARITY.md`).
 - Permanent rules: "Assurance of screens, routes and data" in AGENTS.md. Tests must not depend on the weekday.
 
 ## Earlier checkpoint — 0.35.0-test1 / 52 published
@@ -42,6 +66,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - Pull requests test the signed update between two builds of the *same* source, so a schema change meets the published schema only on
   `main`. Before merging one, run `scripts/verify-signed-upgrade.sh` locally with the published APK and a release build, both re-signed with
   a throwaway key.
+  The check waits until the app has read its data (0.36). Before that it could close a slow app first and never test a migration, so
+  read the result: `added:` must name what the migration makes.
 - A change of database or backup version needs the Android tests in `org.racedaydreams.data` and `portability` run locally first. The shared
   tests do not use Android's `BackupManager`.
 - Mark the PR ready **before** the final push, or only the reduced checks run.

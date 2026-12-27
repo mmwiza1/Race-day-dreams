@@ -14,13 +14,13 @@ import org.racedaydreams.domain.coaching025.Fixtures025.session
 import org.racedaydreams.domain.coaching025.Fixtures025.set
 import org.racedaydreams.domain.coaching025.Fixtures025.start
 import org.racedaydreams.domain.coaching025.Fixtures025.utc
+import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadata.Role
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GenerationReview
 import org.racedaydreams.domain.strength.GymNowWorkouts
 import org.racedaydreams.domain.strength.GymProgramme
-import org.racedaydreams.domain.strength.GymProgrammeGenerator
 import org.racedaydreams.domain.strength.MuscleRegion
 import org.racedaydreams.domain.strength.ProgrammeTime
 import org.racedaydreams.domain.strength.RecoveryDemand
@@ -57,7 +57,7 @@ class Generation025Test {
         runs: List<PlannedWorkout> = emptyList(),
         actual: List<StrengthSession> = emptyList(),
     ) =
-        GymProgrammeGenerator()
+        SixWeeks()
             .generate(
                 "p",
                 1,
@@ -72,7 +72,7 @@ class Generation025Test {
     private fun run(day: LocalDate, category: WorkoutCategory) =
         PlannedWorkout("run-$day", day, category, null, null, emptyList(), null)
 
-    private fun roles(programme: GymProgramme): Set<Role> =
+    private fun roles(programme: StrengthProgramme): Set<Role> =
         programme
             .sessions()
             .flatMap { s ->
@@ -80,7 +80,7 @@ class Generation025Test {
             }
             .toSet()
 
-    private fun week(programme: GymProgramme, index: Int) =
+    private fun week(programme: StrengthProgramme, index: Int) =
         programme.sessions().filter {
             it.date() >= start.plusWeeks(index.toLong()) && it.date() < start.plusWeeks(index + 1L)
         }
@@ -108,7 +108,14 @@ class Generation025Test {
             val covered = roles(programme)
             val label = "$equipment f=$frequency $experience"
             assertTrue(Role.HORIZONTAL_PULL in covered || Role.VERTICAL_PULL in covered, label)
-            assertTrue(Role.VERTICAL_PULL in covered, "vertical pull $label")
+            // 0.36 (COACH-06): full pull-ups are the only vertical pull without a gym, and they are
+            // not planned for beginners. The programme says so instead.
+            if (experience == GymProgramme.Experience.BEGINNER && "full gym" !in equipment)
+                assertTrue(
+                    programme.tradeoffs().any { "full pull-ups are not planned" in it.lowercase() },
+                    "pull-up note $label",
+                )
+            else assertTrue(Role.VERTICAL_PULL in covered, "vertical pull $label")
             assertTrue(Role.HINGE in covered || Role.HIP_EXTENSION in covered, "hinge $label")
             assertTrue(Role.SQUAT in covered || Role.UNILATERAL in covered, "squat $label")
         }
@@ -167,7 +174,7 @@ class Generation025Test {
                 roles.any { it == Role.HORIZONTAL_PULL || it == Role.VERTICAL_PULL },
                 s.title(),
             )
-            assertTrue(ProgrammeTime.sessionMinutes(20, s.exercises()) <= 20, s.title())
+            assertTrue(s.estimatedMinutes() <= 20, s.title())
             assertTrue(s.exercises().all { it.sets() <= 2 })
         }
     }
@@ -179,7 +186,7 @@ class Generation025Test {
             val programme =
                 generate(settings(goal = goal, days = days, frequency = frequency, minutes = 75))
             for (s in week(programme, 0)) {
-                val estimate = ProgrammeTime.sessionMinutes(75, s.exercises())
+                val estimate = s.estimatedMinutes()
                 assertTrue(estimate <= 75, "${s.title()} $goal $estimate")
                 assertTrue(
                     estimate * 10 >= 75 * 7 ||
@@ -188,7 +195,7 @@ class Generation025Test {
                 )
                 assertTrue(
                     s.exercises().sumOf { it.sets() } <=
-                        ProgrammeTime.maxSessionSets(GymProgramme.Experience.EXPERIENCED, false)
+                        ProgrammeTime.maxSessionSets(GymProgramme.Experience.EXPERIENCED, false, 75)
                 )
                 assertEquals(s.exercises().size, s.exercises().map { it.exerciseId() }.toSet().size)
             }
@@ -210,7 +217,8 @@ class Generation025Test {
             if (p.minimumReps() == 0) continue
             if (ProgrammeTime.accessory(p.exerciseId()))
                 assertEquals(8, p.minimumReps(), p.exerciseId())
-            else assertEquals(4, p.minimumReps(), p.exerciseId())
+            // The first lift is the heaviest; the others use a slightly higher range.
+            else assertTrue(p.minimumReps() in 3..5, p.exerciseId())
         }
     }
 
@@ -236,17 +244,23 @@ class Generation025Test {
         val returning = generate(base, actual = history(12, endDaysBefore = 70))
         val week1 = week(returning, 0).flatMap { it.exercises() }
         val week3 = week(returning, 2).flatMap { it.exercises() }
-        assertTrue(
-            week1.zip(week3).all { (a, b) -> a.sets() == b.sets() - 1 && a.maximumRpe() <= 6 }
-        )
+        // Never more sets than the usual week, and clearly fewer over the whole week.
+        val usual = week(returning, 2).flatMap { w -> w.exercises().map { w.title() to it } }
+        for (w in week(returning, 0)) for (e in w.exercises()) {
+            assertTrue(e.maximumRpe() <= 6)
+            val later =
+                usual.firstOrNull { (t, u) -> t == w.title() && u.exerciseId() == e.exerciseId() }
+            if (later != null) assertTrue(e.sets() <= later.second.sets(), e.exerciseId())
+        }
+        assertTrue(week1.sumOf { it.sets() } * 10 <= week3.sumOf { it.sets() } * 7)
         assertTrue(week(returning, 1).flatMap { it.exercises() }.all { it.maximumRpe() <= 7 })
-        assertTrue(returning.tradeoffs().any { it.contains("10 weeks before this block") })
+        assertTrue(returning.tradeoffs().any { it.contains("10 weeks before this programme") })
         assertTrue(
             returning.sessions().all { s -> s.exercises().all { it.referenceLoadKg() == null } }
         )
         // No history means nothing to return from, so no rebuilding week.
         assertEquals(
-            week(none, 0).flatMap { it.exercises() }.map { it.sets() },
+            week(none, 2).flatMap { it.exercises() }.map { it.sets() },
             week3.map { it.sets() },
         )
         // A four-week gap rebuilds week 1 only.
@@ -257,17 +271,15 @@ class Generation025Test {
     @Test
     fun lighterWeeksAreAdaptiveNotUnconditional() {
         val base = settings()
-        // 0.28: base set counts now scale with session length, so a lighter week is one set
-        // fewer than the same exercise in the first week, with the lower effort ceiling.
-        fun lighter(programme: GymProgramme, index: Int): Boolean {
-            if (index == 0) return false
-            val reference =
-                week(programme, 0)
-                    .flatMap { it.exercises() }
-                    .associate { it.exerciseId() to it.sets() }
-            return week(programme, index)
-                .flatMap { it.exercises() }
-                .all { it.sets() == (reference[it.exerciseId()] ?: 0) - 1 && it.maximumRpe() == 7 }
+        // A lighter week is one set fewer than the same exercise in a usual week, with the lower
+        // effort ceiling. The first week is already gentler, so the second is the usual one.
+        fun lighter(programme: StrengthProgramme, index: Int): Boolean {
+            if (index <= 1) return false
+            return week(programme, index).zip(week(programme, 1)).all { (light, usual) ->
+                light.exercises().map { it.exerciseId() to it.sets() } ==
+                    usual.exercises().map { it.exerciseId() to maxOf(1, it.sets() - 1) } &&
+                    light.exercises().all { it.maximumRpe() == 7 }
+            }
         }
         // 0.25 Part 8G (§10): continuity alone is calendar-based and no longer enough; it needs
         // sustained recorded effort (RPE 7.5+) or a demanding block.
@@ -283,7 +295,7 @@ class Generation025Test {
                 settings(goal = GymProgramme.Goal.STRENGTH),
                 actual = history(8, endDaysBefore = 2),
             )
-        assertTrue(demanding.tradeoffs().any { it.contains("block itself is demanding") })
+        assertTrue(demanding.tradeoffs().any { it.contains("programme itself is demanding") })
         val hard = generate(base, actual = history(2, endDaysBefore = 2, rpe = 9.0))
         assertTrue(lighter(hard, 3))
         assertTrue(hard.tradeoffs().any { it.contains("not a measurement of fatigue") })
@@ -307,15 +319,14 @@ class Generation025Test {
                     before in -1L..2L
                 }
             assertTrue(near.isNotEmpty())
-            assertTrue(near.none { GymProgrammeGenerator.lowerConflict(it.exercises()) }, "$race")
+            assertTrue(near.none { it.lowerBody() }, "$race")
             val raceWeek =
                 programme.sessions().filter { race.toEpochDay() - it.date().toEpochDay() in 3L..6L }
-            for (s in raceWeek) for (p in s.exercises()) if (p.intent().startsWith("Race week"))
-                assertTrue(p.maximumRpe() <= 7)
+            for (s in raceWeek) for (p in s.exercises()) assertTrue(p.maximumRpe() <= 7)
         }
         // Normal training resumes between races when there is room (week 4).
-        assertTrue(week(programme, 3).any { GymProgrammeGenerator.lowerConflict(it.exercises()) })
-        assertEquals(1, programme.tradeoffs().count { it.startsWith("Races on") })
+        assertTrue(week(programme, 3).any { it.lowerBody() })
+        assertEquals(1, programme.tradeoffs().count { "before to the day after a race" in it })
     }
 
     @Test
@@ -340,7 +351,7 @@ class Generation025Test {
                     runs,
                 )
             for (w in 0 until 6) assertTrue(
-                week(programme, w).any { GymProgrammeGenerator.lowerConflict(it.exercises()) },
+                week(programme, w).any { it.lowerBody() },
                 "$priority week $w",
             )
             // Upper-emphasis days must not remove a whole lower pattern from the block.
@@ -357,20 +368,26 @@ class Generation025Test {
     @Test
     fun lightAccessoryWorkDoesNotTriggerAConflictButAdductorWorkCounts() {
         fun p(id: String, sets: Int) =
-            GymProgramme.Prescription(id, sets, 8, 12, null, null, 6, 8, 60, "x")
-        assertFalse(
-            GymProgrammeGenerator.lowerConflict(listOf(p("standing-calf-raise", 3), p("plank", 3)))
-        )
-        assertTrue(GymProgrammeGenerator.lowerConflict(listOf(p("back-squat", 2))))
+            GymWorkoutDefinition.Slot(
+                id,
+                ExerciseCatalog.definition(id)!!.exercise(),
+                if (id == "plank")
+                    GymWorkoutDefinition.Target(sets, null, null, 30, null, null, 60, null)
+                else GymWorkoutDefinition.Target(sets, 8, 12, null, null, null, 60, null),
+                null,
+            )
+        fun lowerConflict(slots: List<GymWorkoutDefinition.Slot>) = RunConflicts.lowerBody(slots)
+        assertFalse(lowerConflict(listOf(p("standing-calf-raise", 3), p("plank", 3))))
+        assertTrue(lowerConflict(listOf(p("back-squat", 2))))
         // Light adductor accessory work counts as lower-body exposure but does not warn
         // like a demanding compound; a moderate adductor-led lift does.
         val light = TrainingClassification.find("cable-hip-adduction")!!
         assertTrue(MuscleRegion.ADDUCTORS in light.direct() && light.lowerBody())
-        assertFalse(GymProgrammeGenerator.lowerConflict(listOf(p("cable-hip-adduction", 3))))
+        assertFalse(lowerConflict(listOf(p("cable-hip-adduction", 3))))
         val lateral = TrainingClassification.find("lateral-lunge")!!
         assertTrue(MuscleRegion.ADDUCTORS in lateral.direct())
         assertEquals(RecoveryDemand.MODERATE, lateral.demand())
-        assertTrue(GymProgrammeGenerator.lowerConflict(listOf(p("lateral-lunge", 4))))
+        assertTrue(lowerConflict(listOf(p("lateral-lunge", 4))))
     }
 
     @Test

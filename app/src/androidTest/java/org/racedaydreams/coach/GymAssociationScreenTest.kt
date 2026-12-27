@@ -24,14 +24,13 @@ class GymAssociationScreenTest {
     private val owner = ViewModelStore()
     private val shown = mutableStateOf(false)
     private lateinit var model: GymNowViewModel
-    private lateinit var original: GymProgramme
+    private lateinit var original: StrengthProgramme
 
     @Before
     fun seed() {
         io {
             SqliteUserPreferencesRepository(app).clear()
-            original = programme()
-            GymProgrammeStore(app).save(original)
+            original = OlderGymBlocks.upgraded(app, programme())
         }
     }
 
@@ -81,7 +80,7 @@ class GymAssociationScreenTest {
             io { SqliteGymExecutionRepository(app).load(actualId)!!.execution().origin() },
         )
         Assert.assertEquals(originalActual, io { CoachingStore(app).strength().single() })
-        Assert.assertEquals(original, io { GymProgrammeStore(app).current() })
+        Assert.assertEquals(original, io { OlderGymBlocks.current(app) })
         Assert.assertTrue(io { DevelopmentStore(app).gymLinks().containsKey(actualId) })
         compose.runOnIdle { model.openCompleted(actualId) {} }
         await {
@@ -96,7 +95,7 @@ class GymAssociationScreenTest {
         }
         Assert.assertTrue(io { DevelopmentStore(app).gymLinks().isEmpty() })
         Assert.assertEquals(originalActual, io { CoachingStore(app).strength().single() })
-        Assert.assertEquals(original, io { GymProgrammeStore(app).current() })
+        Assert.assertEquals(original, io { OlderGymBlocks.current(app) })
     }
 
     private fun install() {

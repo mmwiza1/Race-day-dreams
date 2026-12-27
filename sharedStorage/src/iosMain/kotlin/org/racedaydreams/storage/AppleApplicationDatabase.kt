@@ -16,6 +16,7 @@ object AppleApplicationDatabase {
                     NSUUID().UUIDString,
                 )
             }
+            convertOlderBlock(database)
             // Match Android's existing WAL policy. In-memory test databases return "memory".
             database.query("PRAGMA journal_mode=WAL")
             return database

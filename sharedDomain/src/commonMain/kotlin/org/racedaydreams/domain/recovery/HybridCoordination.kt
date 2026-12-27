@@ -150,18 +150,6 @@ object HybridCoordination {
             copy(demands = demands + Demand.LOWER_BODY + Demand.HIGH_INTENSITY)
         else this
 
-    fun strength(session: GymProgramme.Session): Session =
-        strength(
-            session.id(),
-            session.date(),
-            session.title(),
-            session.exercises().mapNotNull { planned ->
-                ExerciseCatalog.definition(planned.exerciseId())?.exercise()?.let {
-                    it to planned.sets()
-                }
-            },
-        )
-
     fun strength(session: StrengthSession): Session {
         val date = CalendarDates.atOffset(session.startedAt(), session.offset())
         val sets =

@@ -1,6 +1,5 @@
 package org.racedaydreams.domain.strength
 
-import org.racedaydreams.domain.strength.ExerciseMetadata.Equipment
 import org.racedaydreams.domain.strength.ExerciseMetadata.Role
 
 /**
@@ -30,6 +29,8 @@ internal object ProgrammeSlots {
         val roles: Set<Role>,
         /** Accessory slots rotate through their first few candidates across sessions. */
         val rotate: Boolean = kind == Kind.ACCESSORY,
+        /** Balances sessions of an hour or more, after the session's own movements. */
+        val extra: Boolean = false,
     )
 
     private val squat =
@@ -153,7 +154,7 @@ internal object ProgrammeSlots {
     /** The ordered slots of one session; exposed for the eligibility report and tests. */
     fun template(
         template: String,
-        settings: GymProgramme.Settings,
+        settings: StrengthProgramme.Settings,
         sessionOrdinal: Int,
         lowerOrdinal: Int,
     ): List<Slot> {
@@ -223,8 +224,8 @@ internal object ProgrammeSlots {
                     )
                 "Push" ->
                     listOf(
-                        pushH,
-                        pushV,
+                        firstPush,
+                        secondPush,
                         slot(
                             "chest accessory",
                             Kind.ACCESSORY,
@@ -237,13 +238,19 @@ internal object ProgrammeSlots {
                             Role.HORIZONTAL_PUSH,
                         ),
                         tricepsSlot,
-                        shoulderSlot,
+                        // Rear shoulders and upper back belong to the week's pulling session.
+                        slot(
+                            "side shoulder",
+                            Kind.ACCESSORY,
+                            listOf("lateral-raise"),
+                            Role.ISOLATION,
+                        ),
                         coreSlot,
                     )
                 "Pull" ->
                     listOf(
-                        pullV,
-                        pullH.copyAs(Kind.SECONDARY),
+                        firstPull,
+                        secondPull.copyAs(Kind.SECONDARY),
                         slot(
                             "rear shoulder",
                             Kind.ACCESSORY,
@@ -271,14 +278,34 @@ internal object ProgrammeSlots {
                         val shortLower =
                             if (singleLegDay(settings, lowerOrdinal, squatEmphasis))
                                 slot("single leg", Kind.MAIN, unilateral, Role.UNILATERAL)
+                            else if (
+                                running &&
+                                    settings.frequency() == 2 &&
+                                    settings.sessionMinutes() > 20 &&
+                                    !squatEmphasis
+                            )
+                            // 0.36: two short runner's sessions have no room for a separate
+                            // single-leg exercise, so the hip hinge is done one leg at a time.
+                            slot(
+                                    "hinge",
+                                    Kind.MAIN,
+                                    listOf("single-leg-rdl") + hinge,
+                                    Role.HINGE,
+                                    Role.HIP_EXTENSION,
+                                )
                             else lowerMain
                         val lowerFollow =
-                            if (shortLower === lowerMain) lowerSecondary else otherPattern
+                            if (shortLower.name == lowerMain.name) lowerSecondary else otherPattern
+                        // 20 minutes may hold only one upper-body lift, after power work or when
+                        // the row is done one arm at a time: pull and push take turns.
+                        val pullFirst =
+                            settings.sessionMinutes() <= 20 &&
+                                sessionOrdinal % 2 == if (powerSlot != null) 0 else 1
                         listOfNotNull(
                             powerSlot,
                             shortLower,
-                            firstPush,
-                            firstPull,
+                            if (pullFirst) firstPull else firstPush,
+                            if (pullFirst) firstPush else firstPull,
                             if (running) lowerFollow else coreSlot,
                             if (running) coreSlot else lowerFollow,
                             secondPull.copyAs(Kind.SECONDARY),
@@ -293,8 +320,11 @@ internal object ProgrammeSlots {
                             lowerSecondary,
                             if (running) calfSlot else secondPull.copyAs(Kind.SECONDARY),
                             coreSlot,
+                            // One session a week has no other day for the missing leg pattern.
+                            if (settings.frequency() == 1) otherPattern else null,
                             if (running) secondPull.copyAs(Kind.SECONDARY) else secondPush,
-                            if (running) hipSlot else otherPattern,
+                            if (running) hipSlot
+                            else if (settings.frequency() == 1) null else otherPattern,
                             if (goal == GymProgramme.Goal.MUSCLE) bicepsSlot else null,
                         )
                     }
@@ -303,11 +333,27 @@ internal object ProgrammeSlots {
             if (goal == GymProgramme.Goal.MUSCLE && template == "Lower")
                 slots + slot("quadriceps", Kind.ACCESSORY, listOf("leg-extension"), Role.ISOLATION)
             else slots
+        // 0.36: single-joint leg work once the glutes, which every bigger leg exercise trains, have
+        // had enough. It is the last thing tried.
+        val hamstrings =
+            slot(
+                "hamstrings",
+                Kind.ACCESSORY,
+                listOf("seated-leg-curl", "lying-leg-curl"),
+                Role.HAMSTRING,
+            )
+        val thighs = slot("quadriceps", Kind.ACCESSORY, listOf("leg-extension"), Role.ISOLATION)
         // 0.28 PA26-002: sessions of 60 minutes or more may add accessory slots that balance the
         // template (upper-back work after pressing, a second row after vertical pulling, the
         // missing hip-extension pattern, arms after a full-body session). They are tried last, so
         // they only appear when time remains; they never add conditioning or repeat a movement.
-        if (settings.minutes() < 60 || running && template == "Lower") return withQuads
+        // Calves have no slot of their own on a full-body day, so they are offered last of all.
+        val calves =
+            if (short(settings) || withQuads.any { it.name == calfSlot.name }) emptyList()
+            else if (template in setOf("Upper", "Push", "Pull")) emptyList()
+            else listOf(Slot(calfSlot.name, calfSlot.kind, calf, calfSlot.roles, extra = true))
+        if (settings.sessionMinutes() < 60 || running && template == "Lower")
+            return withQuads + calves
         val extra =
             when (template) {
                 "Push" ->
@@ -325,7 +371,9 @@ internal object ProgrammeSlots {
                     listOf(
                         if (lowerSecondary.name == "single leg")
                             slot("hip extension", Kind.ACCESSORY, hipExtension, Role.HIP_EXTENSION)
-                        else slot("single leg", Kind.ACCESSORY, unilateral, Role.UNILATERAL)
+                        else slot("single leg", Kind.ACCESSORY, unilateral, Role.UNILATERAL),
+                        hamstrings,
+                        thighs,
                     )
                 "Upper" -> listOf(coreSlot)
                 else ->
@@ -335,21 +383,19 @@ internal object ProgrammeSlots {
                             if (goal == GymProgramme.Goal.MUSCLE) null else bicepsSlot,
                             tricepsSlot,
                             shoulderSlot,
+                            if (running) null else hamstrings,
+                            if (running) null else thighs,
                         )
             }
-        return withQuads + extra.filter { e -> withQuads.none { it.name == e.name } }
+        return withQuads +
+            extra
+                .filter { e -> withQuads.none { it.name == e.name } }
+                .map { Slot(it.name, it.kind, it.preferred, it.roles, it.rotate, true) } +
+            calves
     }
 
     /** Sessions of 30 minutes or less, which fit the main patterns plus at most one or two more. */
-    fun short(settings: GymProgramme.Settings): Boolean = settings.minutes() <= 30
-
-    /**
-     * Alternate 30-minute sessions use two working sets so trunk work fits; 20-minute sessions
-     * already use two sets throughout.
-     */
-    fun compact(settings: GymProgramme.Settings, sessionOrdinal: Int, lowerOrdinal: Int): Boolean =
-        short(settings) &&
-            (sessionOrdinal % 2 == 1 || singleLegDay(settings, lowerOrdinal, lowerOrdinal % 2 == 0))
+    fun short(settings: StrengthProgramme.Settings): Boolean = settings.sessionMinutes() <= 30
 
     /**
      * Every fourth lower day of a 30-minute programme uses a single-leg squat as its lower main. A
@@ -357,10 +403,10 @@ internal object ProgrammeSlots {
      * keeps the bilateral lift (a single-leg hinge can still be chosen as the hinge main).
      */
     private fun singleLegDay(
-        settings: GymProgramme.Settings,
+        settings: StrengthProgramme.Settings,
         lowerOrdinal: Int,
         squatEmphasis: Boolean,
-    ): Boolean = settings.minutes() in 21..30 && squatEmphasis && lowerOrdinal % 4 == 2
+    ): Boolean = settings.sessionMinutes() in 21..30 && squatEmphasis && lowerOrdinal % 4 == 2
 
     private fun Slot.copyAs(kind: Kind) = Slot(name, kind, preferred, roles)
 
@@ -377,27 +423,30 @@ internal object ProgrammeSlots {
         )
 
     /** Selected exercise IDs and any suitability fallback notes for one planned session. */
-    class Selection(val slots: List<Pair<Slot, String>>, val notes: List<String>)
+    class Selection(
+        val slots: List<Pair<Slot, String>>,
+        val notes: List<String>,
+        /** Main movements nothing suitable was found for. */
+        val missing: List<String>,
+    )
 
     fun select(
         template: String,
-        settings: GymProgramme.Settings,
+        settings: StrengthProgramme.Settings,
         sessionOrdinal: Int,
         lowerOrdinal: Int,
         favourites: Set<String>,
         excluded: Set<String>,
-        oneOffEquipment: Set<Equipment>?,
     ): Selection {
         val chosen = mutableListOf<Pair<Slot, String>>()
         val used = mutableSetOf<String>()
         val notes = mutableListOf<String>()
+        val missing = mutableListOf<String>()
         // Only when no row or pull-up of either plane is available; a missing plane alone (no bar
         // for vertical pulls) is covered by the other plane, not by the upper-back fallback.
         val noPulling =
             pullRoles.none { role ->
-                catalogueByRole[role].orEmpty().any {
-                    eligible(it, settings, excluded, oneOffEquipment)
-                }
+                catalogueByRole[role].orEmpty().any { eligible(it, settings, excluded) }
             }
         var upperBackUsed = !noPulling
         val planned = template(template, settings, sessionOrdinal, lowerOrdinal).toMutableList()
@@ -411,7 +460,6 @@ internal object ProgrammeSlots {
                     sessionOrdinal,
                     favourites,
                     excluded,
-                    oneOffEquipment,
                     used,
                     chosen.map { it.second },
                     notes,
@@ -440,20 +488,19 @@ internal object ProgrammeSlots {
                 slot = upperBack
                 id = choose(slot)
             }
-            if (id == null) continue
+            if (id == null) {
+                if (next.kind != Kind.ACCESSORY) missing += next.name
+                continue
+            }
+            if (slot === upperBack) missing += next.name
             used += id
             chosen += slot to id
         }
-        return Selection(chosen, notes)
+        return Selection(chosen, notes, missing.distinct())
     }
 
     /** True when the programme generator may prescribe [id] for these settings. */
-    fun eligible(
-        id: String,
-        settings: GymProgramme.Settings,
-        excluded: Set<String>,
-        oneOffEquipment: Set<Equipment>?,
-    ): Boolean {
+    fun eligible(id: String, settings: StrengthProgramme.Settings, excluded: Set<String>): Boolean {
         val metadata = ExerciseMetadataCatalog.find(id) ?: return false
         return id !in excluded &&
             ExerciseCatalog.definition(id) != null &&
@@ -462,9 +509,7 @@ internal object ProgrammeSlots {
             !(settings.experience() == GymProgramme.Experience.BEGINNER &&
                 id in GenerationReview0311.neverABeginnerFallback) &&
             ExerciseCatalog.countsTowardsStrengthAnalytics(id) &&
-            GymProgrammeGenerator.available(id, settings.equipment()) &&
-            metadata.equipment().availableWith(GymNowWorkouts.capabilities(settings.equipment())) &&
-            (oneOffEquipment == null || metadata.equipment().availableWith(oneOffEquipment))
+            metadata.equipment().availableWith(settings.equipment())
     }
 
     private val catalogueByRole: Map<Role, List<String>> by lazy {
@@ -479,11 +524,10 @@ internal object ProgrammeSlots {
 
     private fun pick(
         slot: Slot,
-        settings: GymProgramme.Settings,
+        settings: StrengthProgramme.Settings,
         sessionOrdinal: Int,
         favourites: Set<String>,
         excluded: Set<String>,
-        oneOffEquipment: Set<Equipment>?,
         used: Set<String>,
         session: List<String>,
         notes: MutableList<String>,
@@ -493,7 +537,7 @@ internal object ProgrammeSlots {
         val eligible =
             ordered.filter {
                 it !in used &&
-                    eligible(it, settings, excluded, oneOffEquipment) &&
+                    eligible(it, settings, excluded) &&
                     // Isolation slots keep to their named muscle: a biceps slot never takes a
                     // leg extension just because both share the isolation role.
                     (Role.ISOLATION !in slot.roles ||
@@ -526,7 +570,7 @@ internal object ProgrammeSlots {
             options
                 .firstOrNull {
                     it !in used &&
-                        eligible(it, settings, excluded, oneOffEquipment) &&
+                        eligible(it, settings, excluded) &&
                         ExerciseMetadataCatalog.require(it)
                             .suitability()
                             .appropriateFor(settings.experience())
@@ -541,7 +585,8 @@ internal object ProgrammeSlots {
             suitable.ifEmpty {
                 if (slot.kind != Kind.ACCESSORY)
                     notes +=
-                        "No ${slot.name} exercise suited to ${settings.experience().name.lowercase()} experience fits this equipment, so a more complex variation is used. Review its technique guide."
+                        "No ${slot.name} exercise suited to ${settings.experience().name.lowercase()} experience fits this equipment, so a more complex variation is used. Review its technique guide." +
+                            supportedRow(slot, settings)
                 eligible
             }
         // A 20-minute session prefers variations without barbell set-up, so it can still hold a
@@ -549,7 +594,7 @@ internal object ProgrammeSlots {
         // 0.25 Part 8G (§9): outside single-leg slots it also prefers bilateral variations, because
         // a one-side-at-a-time row or press doubles the working time and would push the pull out.
         val pool =
-            if (settings.minutes() <= 20)
+            if (settings.sessionMinutes() <= 20)
                 ranked.sortedWith(
                     compareBy<String> { ProgrammeTime.barbell(it) }
                         .thenBy {
@@ -567,6 +612,18 @@ internal object ProgrammeSlots {
         val window = minOf(pool.size, 3)
         return pool[sessionOrdinal % window]
     }
+
+    /** A free-standing row is harder to hold still than one with a hand on a bench or chair. */
+    private fun supportedRow(slot: Slot, settings: StrengthProgramme.Settings): String =
+        if (
+            Role.HORIZONTAL_PULL in slot.roles &&
+                settings.equipment().any {
+                    it == ExerciseMetadata.Equipment.DUMBBELLS ||
+                        it == ExerciseMetadata.Equipment.KETTLEBELLS
+                }
+        )
+            " If you have a bench or a sturdy chair, add it to your equipment for a supported row."
+        else ""
 
     private fun sameIsolationTarget(id: String, preferred: List<String>): Boolean {
         val areas = ExerciseMetadataCatalog.require(id).primaryAreas()

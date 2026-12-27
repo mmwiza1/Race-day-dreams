@@ -18,7 +18,6 @@ import org.racedaydreams.domain.activity.RecordedResult
 import org.racedaydreams.domain.activity.Shoe
 import org.racedaydreams.domain.baseline.ManualBaselineInput
 import org.racedaydreams.domain.coaching.AdjustmentProposal
-import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.HistoricalStrengthRecord
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
@@ -340,13 +339,6 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
             notes,
             onSuccess,
         )
-
-    fun gymProgression(base: String, sessionId: String, exerciseId: String, accept: Boolean) =
-        strength.gymProgression(base, sessionId, exerciseId, accept)
-
-    fun saveGym(plan: GymProgramme) = strength.saveGym(plan)
-
-    fun disableGym() = strength.disableGym()
 
     fun exerciseExclusion(
         id: String,

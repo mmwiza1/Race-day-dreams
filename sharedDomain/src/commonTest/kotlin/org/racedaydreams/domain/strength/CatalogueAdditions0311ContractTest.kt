@@ -185,7 +185,7 @@ class CatalogueAdditions0311ContractTest {
     }
 
     private fun generated(experience: GymProgramme.Experience, equipment: String): Set<String> =
-        GymProgrammeGenerator()
+        SixWeeks()
             .generate(
                 "p",
                 1,

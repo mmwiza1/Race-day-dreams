@@ -95,6 +95,8 @@ object ExerciseSubstitutionEngine {
         private val exercise: StrengthExercise?,
         private val explanation: String?,
         private val measurementChanged: Boolean,
+        /** 0.36: a reviewed partial alternative, which trains only some of the same things. */
+        val partial: Boolean = false,
     ) {
         init {
             if (exercise == null) throw NullPointerException("suggested exercise")
@@ -188,12 +190,52 @@ object ExerciseSubstitutionEngine {
                 .thenBy { it.historyCost }
                 .thenBy { it.exercise.id() }
         )
-        return Immutable.copyList(
-            candidates.take(limit).map {
+        val matched =
+            candidates.map {
                 Suggestion(it.exercise, explanation(context, original, it), it.measurementCost != 0)
             }
-        )
+        return Immutable.copyList((matched + partials(context, original, matched)).take(limit))
     }
+
+    /** Reviewed partial alternatives come last and always say what does not carry over. */
+    private fun partials(
+        context: Context,
+        original: ExerciseMetadata,
+        matched: List<Suggestion>,
+    ): List<Suggestion> =
+        ReviewedAlternatives.partial(context.original().id()).mapNotNull { choice ->
+            val exercise = ExerciseCatalog.definition(choice.id)!!.exercise()
+            val metadata = ExerciseMetadataCatalog.require(choice.id)
+            val complexity = metadata.suitability().ordinal - original.suitability().ordinal
+            if (
+                choice.id in context.excludedIds() ||
+                    matched.any { it.exercise().id() == choice.id } ||
+                    !metadata.suitability().appropriateFor(context.experience()) ||
+                    !metadata.equipment().availableWith(context.availableEquipment()) ||
+                    context.reason() == Reason.EASIER && complexity >= 0 ||
+                    context.reason() == Reason.HARDER && complexity <= 0
+            )
+                return@mapNotNull null
+            val changed = context.original().measurement() != exercise.measurement()
+            Suggestion(
+                exercise,
+                buildString {
+                    append("Partial alternative. ${choice.keeps} ${choice.differs} Uses ")
+                    append(equipmentLabel(bestSetup(metadata, original, context))).append('.')
+                    append(
+                        if (changed) " It is measured differently, so set a new target."
+                        else " Start with a fresh target."
+                    )
+                    append(" Weights and personal bests do not transfer.")
+                    if (context.reason() == Reason.UNCOMFORTABLE)
+                        append(
+                            " An alternative is not medical clearance; avoid movements that reproduce pain."
+                        )
+                },
+                changed,
+                partial = true,
+            )
+        }
 
     @JvmStatic
     fun compatibleTask(

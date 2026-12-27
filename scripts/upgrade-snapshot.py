@@ -95,10 +95,11 @@ def _preferences(path):
 
 
 def _event(line):
-    # A repeated event is merged into the earlier one, which only moves its count and last time.
+    # A repeated event is merged into the earlier one, which keeps its start and takes the newest
+    # occurrence's count, last time, measured duration and operation number (Diagnostics.kt).
     event = json.loads(line)
-    event.pop('repeat', None)
-    event.pop('lastAt', None)
+    for newest in ('repeat', 'lastAt', 'durationMillis', 'operationId'):
+        event.pop(newest, None)
     return json.dumps(event, sort_keys=True, ensure_ascii=False)
 
 
@@ -279,6 +280,74 @@ def _race_moved(old, new):
     return _fields(new['tables']['season_races'], GOAL_FIELDS) == wanted
 
 
+def _records(tables, name):
+    table = tables.get(name, {'columns': [], 'rows': []})
+    return [dict(zip(table['columns'], json.loads(row))) for row in table['rows']]
+
+
+def _repetitions(exercise):
+    """An older timed or measured exercise says 0 repetitions where the current format says none."""
+    counted = exercise['minReps'], exercise['maxReps']
+    measured = exercise['seconds'] is not None or exercise['metres'] is not None
+    return (None, None) if measured and counted == (0, 0) else counted
+
+
+def _older_sessions(payload):
+    """What each session of an older block asked for, in the words both formats share."""
+    return [
+        [s['id'], s['date'], s['title'],
+         [[e['exerciseId'], e['sets'], *_repetitions(e), e['seconds'], e['metres'],
+           e['minRpe'], e['maxRpe'], e['rest'], e['referenceKg']] for e in s['exercises']]]
+        for s in payload['sessions']
+    ]
+
+
+def _current_sessions(rows):
+    sessions = []
+    for payload in rows:
+        definition = payload['definition']
+        slots = []
+        for slot in definition['slots']:
+            t = slot['target']
+            effort = t['effort'] or {'minimum': None, 'maximum': None}
+            slots.append([slot['exercise']['id'], t['sets'], t['minimumReps'], t['maximumReps'], t['seconds'],
+                          t['metres'], effort['minimum'], effort['maximum'], t['restSeconds'], t['referenceLoadKg']])
+        sessions.append([payload['id'], payload['date'], definition['title'], slots])
+    return sessions
+
+
+def _older_block_moved(old, new):
+    """0.36 turns the older kind of block in use into the current programme, session by session.
+
+    Returns the problems, and None when there was no such block. The older versions, decisions and
+    linked workouts are ordinary existing rows, which the caller already requires unchanged.
+    """
+    pointers = _records(old['tables'], 'gym_current')
+    if not pointers or _records(new['tables'], 'gym_current') == pointers and \
+            new['user_version'] == old['user_version'] and new['tables'] == old['tables']:
+        return None
+    version = next(v for v in _records(old['tables'], 'gym_plan_versions')
+                   if v['version_id'] == pointers[0]['version_id'])
+    expected = f'converted:{version["plan_id"]}'
+    current = [(p['programme_id'], p['revision'])
+               for p in _records(new['tables'], 'strength_programme_current')]
+    problems = []
+    if _records(new['tables'], 'gym_current'):
+        problems.append('the older block is still the one in use')
+    if current != [(expected, 1)]:
+        problems.append(f'the programme in use is {current}, not {expected}')
+    rows = [r for r in _records(new['tables'], 'strength_programme_sessions') if r['programme_id'] == expected]
+    now, before = _current_sessions([json.loads(r['payload']) for r in rows]), _older_sessions(json.loads(version['payload']))
+    # A snapshot sorts rows as text, so both sides go by date and identity.
+    if sorted(now, key=lambda s: (s[1], s[0])) != sorted(before, key=lambda s: (s[1], s[0])):
+        problems.append('a session of the older block was lost or changed')
+    decided = [json.loads(d['payload']) for d in _records(new['tables'], 'strength_programme_decisions')]
+    if not any(d['before'] and d['before']['id'] == version['plan_id'] and d['after'] and d['after']['id'] == expected
+               for d in decided):
+        problems.append('nothing records where the older block went')
+    return problems
+
+
 def _invented(old, new):
     """Tables that must start empty: nothing recorded before them says what belongs in them."""
     return [
@@ -303,6 +372,10 @@ def compare(before, after, mode):
         if mode == 'preserved':
             if not _race_moved(old, new):
                 problems.append(f'{name}: the saved race was not carried into season_races')
+            moved = _older_block_moved(old, new)
+            if moved is not None:
+                problems += [f'{name}: {problem}' for problem in moved]
+                added.append(f'{name}: the older block is now the current programme, every session the same')
             for table in _invented(old, new):
                 problems.append(f'{name}.{table} has rows nobody entered')
             for table in sorted(set(new['tables']) - set(old['tables'])):
@@ -312,7 +385,8 @@ def compare(before, after, mode):
             if current is None:
                 problems.append(f'{name}.{table} is missing')
                 continue
-            expected = rows['rows']
+            # Checked above by what it became.
+            expected = [] if mode == 'preserved' and table == 'gym_current' and moved is not None else rows['rows']
             gained = current['columns'][len(rows['columns']):]
             if current['columns'][:len(rows['columns'])] != rows['columns'] or gained and mode == 'identical':
                 problems.append(f'{name}.{table} columns changed')

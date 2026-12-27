@@ -13,8 +13,8 @@ import org.racedaydreams.domain.coaching025.Fixtures025.session
 import org.racedaydreams.domain.coaching025.Fixtures025.sets
 import org.racedaydreams.domain.coaching025.Fixtures025.start
 import org.racedaydreams.domain.coaching025.Fixtures025.utc
+import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.GymProgramme
-import org.racedaydreams.domain.strength.GymProgrammeGenerator
 import org.racedaydreams.domain.strength.MissedStrengthSessions
 import org.racedaydreams.domain.strength.StrengthSession
 
@@ -25,7 +25,7 @@ class Missed8GTest {
         frequency: Int,
         runs: List<PlannedWorkout> = emptyList(),
     ) =
-        GymProgrammeGenerator()
+        SixWeeks()
             .generate(
                 "p",
                 1,
@@ -54,11 +54,11 @@ class Missed8GTest {
     private fun logged(day: LocalDate): StrengthSession =
         session("s-$day", day, null, sets("bench-press", 3, 5, 60.0))
 
-    private fun week0(p: GymProgramme) = p.sessions().filter { it.date() < start.plusDays(7) }
+    private fun week0(p: StrengthProgramme) = p.sessions().filter { it.date() < start.plusDays(7) }
 
     /** The suggested day respects every scheduling rule and the plan is never changed. */
     private fun checkSuggestion(
-        p: GymProgramme,
+        p: StrengthProgramme,
         advice: MissedStrengthSessions.Advice,
         today: LocalDate,
         runs: List<PlannedWorkout>,
@@ -67,9 +67,8 @@ class Missed8GTest {
         assertTrue(day >= today && day < start.plusDays(7), "$day")
         assertTrue(day.dayOfWeek in p.settings().days())
         assertTrue(week0(p).none { it.date() == day }, "no stacking on $day")
-        if (GymProgrammeGenerator.lowerConflict(advice.makeUp!!.exercises())) {
-            val demanding =
-                runs.filter { GymProgrammeGenerator.demanding(it.category()) }.map { it.date() }
+        if (advice.makeUp!!.lowerBody()) {
+            val demanding = runs.filter { RunConflicts.demanding(it.category()) }.map { it.date() }
             assertTrue(day !in demanding && day.plusDays(1) !in demanding, "run clash $day")
         }
     }
@@ -158,7 +157,7 @@ class Missed8GTest {
     fun lowerBodyWorkIsNotMovedOntoOrBeforeADemandingRun() {
         val p = programme(everyDay, 2)
         val first = week0(p).first()
-        assertTrue(GymProgrammeGenerator.lowerConflict(first.exercises()))
+        assertTrue(first.lowerBody())
         val today = first.date().plusDays(1)
         val free = MissedStrengthSessions.review(p, emptySet(), emptyList(), emptyList(), today)!!
         val day = assertNotNull(free.suggestedDate)

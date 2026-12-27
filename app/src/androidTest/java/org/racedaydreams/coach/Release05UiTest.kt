@@ -21,21 +21,26 @@ class Release05UiTest {
     private fun launch(){scenario=ActivityScenario.launch(CoachActivity::class.java);await("How am I doing?")}
     @Test fun exerciseAliasUsesOneCanonicalDefinitionAndFavouritesPersist(){launch();compose.onNodeWithText("Strength").performClick();await("Exercises");compose.onNodeWithText("Exercises").performScrollTo().performClick();compose.waitUntil(20000){compose.onAllNodesWithTag("exercise-search").fetchSemanticsNodes().isNotEmpty()};compose.waitForIdle();compose.onNodeWithTag("exercise-search").performTextReplacement("RDL");compose.onNodeWithText("Romanian Deadlift").performClick();await("Favourite");compose.onNodeWithText("Favourite").performScrollTo().performClick();compose.waitUntil(10000){StrengthUserStore(context).choices().any{it.exerciseId()=="romanian-deadlift"&&it.favourite()}};compose.onNodeWithText("Romanian Deadlift").performScrollTo();compose.onNodeWithText("How to do it").performClick();await("Key cues");compose.onNodeWithText("Key cues").performScrollTo().assertExists()}
     @Test fun progressUsesDashboardAndOneUsefulEmptyPbState(){launch();compose.onNodeWithText("Progress").performClick();await("Running PBs");compose.onNodeWithText("Training trends").assertExists();compose.onNodeWithText("Body weight").assertExists();compose.onNodeWithText("Running PBs").performScrollTo().performClick();compose.waitUntil(20000){compose.onAllNodesWithText("No running PBs yet.",substring=true).fetchSemanticsNodes().isNotEmpty()};compose.onNodeWithText("1K").assertDoesNotExist();compose.onNodeWithText("View all distances").performClick();compose.onNodeWithText("1K").assertExists()}
-    /** FUNC-02: a block from the older generator stays readable and can be stopped; new ones use the current generator. */
-    @Test fun anOlderSixWeekBlockStaysReadableAndCanBeStopped(){
-        val settings=GymProgramme.Settings(GymProgramme.Goal.GENERAL,GymProgramme.Priority.STRENGTH_FIRST,GymProgramme.Experience.BEGINNER,setOf(DayOfWeek.MONDAY,DayOfWeek.THURSDAY),2,setOf("full gym"),45,GymProgramme.Effort.RPE)
-        val exercise=GymProgramme.Prescription("back-squat",3,5,8,null,null,6,7,120,"Controlled working sets")
+    /** 0.36: after the update an older block is the current programme, and its original stays readable. */
+    @Test fun anOlderSixWeekBlockBecomesTheCurrentProgrammeAndStaysReadable(){
+        val converted=OlderGymBlocks.upgraded(context,OlderGymBlocks.block("older",1,80.0))
         val today=LocalDate.now()
-        GymProgrammeStore(context).save(GymProgramme("older",1,Instant.now(),"Accepted before 0.35.1",settings,today,today.plusDays(41),listOf(GymProgramme.Session("older/1",today.plusDays(1),"Lower body strength",listOf(exercise),"Original prescription")),emptyList()))
         launch()
         compose.onNodeWithText("Strength").performClick();await("Gym programme")
-        compose.onNodeWithText("Gym programme").performScrollTo().performClick();await("Change programme settings")
-        compose.onNodeWithText("Lower body strength",substring=true).performScrollTo().performClick();await("Why this session?")
-        androidx.test.espresso.Espresso.pressBack();await("Change programme settings")
-        compose.onNodeWithText("Stop generated programming").performScrollTo().performClick()
-        compose.waitUntil(20000){GymProgrammeStore(context).current()==null}
+        compose.onNodeWithText("Gym programme").performScrollTo().performClick();await("Why this revision?")
+        Assert.assertTrue(compose.onAllNodesWithText("Change programme settings").fetchSemanticsNodes().isEmpty())
+        compose.onNodeWithText("Earlier programmes").performScrollTo().performClick();await("Hide earlier programmes")
+        compose.onNodeWithText("Show sessions").performScrollTo().performClick()
+        await("${friendlyDate(today.plusDays(3))} · Lower body strength")
+        compose.onNodeWithText("Hide earlier programmes").performScrollTo().performClick()
+        compose.onAllNodesWithText("Lower body strength",substring=true).onFirst().performScrollTo().performClick();await("Change this session")
+        compose.onNodeWithText("Do fewer sets").performScrollTo().performClick();await("Use fewer sets")
+        compose.onNodeWithText("Use fewer sets").performClick()
+        compose.waitUntil(20000){OlderGymBlocks.current(context)!!.revision()==2}
+        val changed=OlderGymBlocks.current(context)!!
+        Assert.assertEquals(converted.workouts().first(),changed.workouts().first())
+        Assert.assertEquals(2,changed.workouts().last().definition().slots().single().target()!!.sets())
         Assert.assertEquals(1,GymProgrammeStore(context).versions().size)
-        compose.onNodeWithText("Create a gym programme").performScrollTo().performClick();await("Templates & generation")
     }
     @Test fun editingASourceSetPreservesUnchangedTimeAndDuration(){
         val date=LocalDate.now().minusDays(2)

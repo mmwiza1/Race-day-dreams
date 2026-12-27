@@ -67,8 +67,8 @@ class CoachingInteractionTest {
     @Test fun historicalDraftKeepsMultipleExercisesUntilWorkoutFinishes() {
         launch()
         compose.onNodeWithText("Strength").performClick()
-        compose.onNodeWithText("Log workout").performScrollTo().performClick()
-        compose.onNodeWithText("Log strength workout").performScrollTo().performClick()
+        compose.onNodeWithText("Log a past workout").performScrollTo().performClick()
+        compose.onNodeWithText("Log a past workout").performScrollTo().performClick()
         fun press(text: String) = compose.onNodeWithText(text).performScrollTo().performClick()
         fun choose(action: String, name: String) {
             press(action)
@@ -88,7 +88,7 @@ class CoachingInteractionTest {
         compose.onNodeWithText("Discard this workout draft?").assertIsDisplayed()
         compose.onNodeWithText("Keep editing").performClick()
         press("Hide workout form")
-        press("Log strength workout")
+        press("Log a past workout")
         compose.onNodeWithContentDescription("Actions for Rope Pressdown").performScrollTo().assertIsDisplayed()
         choose("Add another exercise", "Ski Ergometer")
         enter("Duration (seconds or m:ss)", "30")
@@ -180,9 +180,9 @@ class CoachingInteractionTest {
     }
     @OptIn(ExperimentalMaterial3Api::class)
     @Test fun strengthFormPersistsOrderedSetsAndPbEvidence(){
-        launch();compose.onNodeWithText("Strength").performClick();await("Log workout")
-        compose.onNodeWithText("Log workout").performScrollTo().performClick();await("Log strength workout")
-        compose.onNodeWithText("Log strength workout").performClick()
+        launch();compose.onNodeWithText("Strength").performClick();await("Log a past workout")
+        compose.onNodeWithText("Log a past workout").performScrollTo().performClick();await("Log a past workout")
+        compose.onNodeWithText("Log a past workout").performClick()
         val today = LocalDate.now()
         val yesterday = today.minusDays(1)
         compose.onNodeWithText("Session date: ${friendlyDate(today)}").performScrollTo()
@@ -240,10 +240,10 @@ class CoachingInteractionTest {
         CoachingStore(context).saveStrength(original)
         launch()
         compose.onNodeWithText("Strength").performClick()
-        await("Log workout")
-        compose.onNodeWithText("Log workout").performScrollTo().performClick()
-        await("Log strength workout")
-        compose.onNodeWithText("Log strength workout").performClick()
+        await("Log a past workout")
+        compose.onNodeWithText("Log a past workout").performScrollTo().performClick()
+        await("Log a past workout")
+        compose.onNodeWithText("Log a past workout").performClick()
 
         val reuse = compose.onNodeWithText("Copy all sets from last time")
         if (context.resources.configuration.fontScale >= 1.5f) reuse.performScrollTo()

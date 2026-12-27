@@ -111,10 +111,17 @@ internal class StrengthGoalText(
     }
 }
 
+/** True when the programme gives effort as repetitions in reserve, so forms ask for the same. */
+internal fun CoachUiState.plansEffortAsRir(): Boolean =
+    gymProgramme?.workouts()?.any { workout ->
+        workout.definition().slots().any {
+            it.target()?.effort()?.scale() == GymWorkoutDefinition.EffortScale.RIR
+        }
+    } == true
+
 /** Strength days a week: the programme's, or what was really trained in the last four weeks. */
 internal fun CoachUiState.strengthDaysPerWeek(today: LocalDate): Int =
-    authoredGymProgramme?.settings()?.frequency()
-        ?: gymProgramme?.settings()?.frequency()
+    gymProgramme?.settings()?.frequency()
         ?: strengthSessions
             .map { CalendarDates.atOffset(it.startedAt(), it.offset()).toEpochDay() }
             .distinct()
@@ -144,9 +151,8 @@ internal fun CoachUiState.goalAssessment(
             today,
             now,
             sessionsPerWeek ?: strengthDaysPerWeek(today),
-            authoredGymProgramme?.settings()?.equipment(),
-            authoredGymProgramme?.settings()?.experience()
-                ?: gymProgramme?.settings()?.experience(),
+            gymProgramme?.settings()?.equipment(),
+            gymProgramme?.settings()?.experience(),
             if (lower) weeksRacesComeFirst(today, date) else 0,
             goalContext(today, now)
                 .checkIn

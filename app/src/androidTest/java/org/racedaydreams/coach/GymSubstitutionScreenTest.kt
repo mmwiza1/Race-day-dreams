@@ -44,12 +44,14 @@ import org.racedaydreams.coach.strength.GymNowViewModel
 import org.racedaydreams.coach.strength.GymWorkoutScreen
 import org.racedaydreams.data.CoachingStore
 import org.racedaydreams.data.GymProgrammeStore
+import org.racedaydreams.data.OlderGymBlocks
 import org.racedaydreams.data.SqliteGymExecutionRepository
 import org.racedaydreams.data.SqliteUserPreferencesRepository
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadata.Equipment
 import org.racedaydreams.domain.strength.GymExecution
 import org.racedaydreams.domain.strength.GymProgramme
+import org.racedaydreams.domain.strength.StrengthProgramme
 
 /** Accepted substitutions update only execution; old actuals never become replacement actuals. */
 @RunWith(AndroidJUnit4::class)
@@ -59,14 +61,13 @@ class GymSubstitutionScreenTest {
     private val shown = mutableStateOf(false)
     private val store = ViewModelStore()
     private lateinit var model: GymNowViewModel
-    private lateinit var original: GymProgramme
+    private lateinit var original: StrengthProgramme
 
     @Before
     fun seedFixture() {
         io {
             SqliteUserPreferencesRepository(application).clear()
-            original = programme()
-            GymProgrammeStore(application).save(original)
+            original = OlderGymBlocks.upgraded(application, programme())
         }
     }
 
@@ -103,7 +104,7 @@ class GymSubstitutionScreenTest {
         assertEquals("bench-press", execution().slots().single().exercise().id())
         assertEquals("80", model.state.value.form.kilograms)
         assertEquals(frozen, execution().prescription())
-        assertEquals(original, io { GymProgrammeStore(application).current() })
+        assertEquals(original, io { OlderGymBlocks.current(application) })
         val prematureIdle = AtomicInteger()
         // Observe every synchronous state emission, not only a lucky final frame. An idle
         // replacement must never expose the old exercise's unsubmitted load/form identity.
@@ -236,7 +237,7 @@ class GymSubstitutionScreenTest {
                 it.exercise().id() == "dumbbell-bench-press"
             }
         }
-        assertEquals(original, io { GymProgrammeStore(application).current() })
+        assertEquals(original, io { OlderGymBlocks.current(application) })
         assertEquals("bench-press", execution().slots().single().exercise().id())
         assertTrue(execution().actualSets().isEmpty())
     }
@@ -290,8 +291,8 @@ class GymSubstitutionScreenTest {
         }
         assertEquals(execution().actualSets(), saved.actualSets())
         assertTrue(saved.events().any { it.type() == GymExecution.EventType.EXERCISE_REPLACED })
-        assertEquals(original, io { GymProgrammeStore(application).current() })
-        assertEquals(listOf(original), io { GymProgrammeStore(application).versions() })
+        assertEquals(original, io { OlderGymBlocks.current(application) })
+        assertEquals(1, io { GymProgrammeStore(application).versions().size })
         val actual = io { CoachingStore(application).strength().single() }
         assertEquals(2, actual.exercises().size)
         assertEquals("bench-press", actual.exercises().first().exercise().id())

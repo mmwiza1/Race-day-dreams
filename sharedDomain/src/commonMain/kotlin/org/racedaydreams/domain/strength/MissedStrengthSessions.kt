@@ -28,9 +28,9 @@ object MissedStrengthSessions {
 
     data class Advice(
         /** Planned sessions earlier this week with no completed or logged workout. */
-        val missed: List<GymProgramme.Session>,
+        val missed: List<StrengthProgramme.Workout>,
         /** The one missed session worth moving, if any. */
-        val makeUp: GymProgramme.Session?,
+        val makeUp: StrengthProgramme.Workout?,
         /** The suggested day for [makeUp]; null when nothing is suggested. */
         val suggestedDate: LocalDate?,
         val message: String,
@@ -38,7 +38,7 @@ object MissedStrengthSessions {
 
     @JvmStatic
     fun review(
-        programme: GymProgramme,
+        programme: StrengthProgramme,
         completedIds: Set<String>,
         actual: List<StrengthSession>,
         runs: List<PlannedWorkout>,
@@ -50,7 +50,7 @@ object MissedStrengthSessions {
         val weekEnd = weekStart.plusDays(6)
         val loggedDays = actual.map { CalendarDates.atOffset(it.startedAt(), it.offset()) }.toSet()
         val week =
-            programme.sessions().filter {
+            programme.workouts().filter {
                 it.date().toEpochDay() in weekStart.toEpochDay()..weekEnd.toEpochDay()
             }
         val missed =
@@ -92,19 +92,19 @@ object MissedStrengthSessions {
         // The most recent missed session is the one worth moving; earlier ones are further from
         // the rest of the week's plan.
         val candidate = missed.maxBy { it.date().toEpochDay() }
-        val lower = GymProgrammeGenerator.lowerConflict(candidate.exercises())
+        val lower = RunConflicts.lowerBody(candidate.definition().slots())
         val plannedDays = week.filter { it.id() != candidate.id() }.map { it.date() }.toSet()
         val plannedLowerDays =
             week
                 .filter {
                     it.id() != candidate.id() &&
                         it.date().toEpochDay() >= today.toEpochDay() &&
-                        GymProgrammeGenerator.lowerConflict(it.exercises())
+                        RunConflicts.lowerBody(it.definition().slots())
                 }
                 .map { it.date() }
                 .toSet()
         val demandingRunDays =
-            runs.filter { GymProgrammeGenerator.demanding(it.category()) }.map { it.date() }.toSet()
+            runs.filter { RunConflicts.demanding(it.category()) }.map { it.date() }.toSet()
         val available = programme.settings().days()
         var day = today
         while (day.toEpochDay() <= weekEnd.toEpochDay()) {
@@ -122,7 +122,7 @@ object MissedStrengthSessions {
                     missed,
                     candidate,
                     day,
-                    "${candidate.title()} was missed. It fits on ${label(day, today)} without doubling up or clashing with a demanding run. This is optional; the plan is unchanged." +
+                    "${candidate.definition().title()} was missed. It fits on ${label(day, today)} without doubling up or clashing with a demanding run. This is optional; the plan is unchanged." +
                         skippedNote(),
                 )
             day = day.plusDays(1)
@@ -131,7 +131,7 @@ object MissedStrengthSessions {
             missed,
             null,
             null,
-            "${candidate.title()} was missed and no suitable day remains this week without doubling up" +
+            "${candidate.definition().title()} was missed and no suitable day remains this week without doubling up" +
                 (if (lower) " or loading your legs before a demanding run" else "") +
                 ". Skip it and continue with the plan." +
                 skippedNote(),

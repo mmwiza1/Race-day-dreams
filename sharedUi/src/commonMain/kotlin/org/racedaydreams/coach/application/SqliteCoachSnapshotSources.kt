@@ -33,7 +33,7 @@ class SqliteCoachSnapshotSources(
     private val profiles = SqliteAthleteProfile(database)
     private val focus = SqlitePrimaryFocus(SqliteSettings(database))
     private val context = SqliteCoachingContext(database, now, nextId)
-    private val gym = SqliteLegacyGymProgrammes(database, now, nextId)
+    private val gym = SqliteLegacyGymProgrammes(database)
     private val choices = SqliteStrengthChoices(database)
     private val exclusions = SqliteExerciseExclusions(database)
     private val season = org.racedaydreams.storage.SqliteSeason(database)
@@ -92,8 +92,6 @@ class SqliteCoachSnapshotSources(
     override fun partialStrengthSessionIds() = GymPartialFinishes.ids(database)
 
     override fun gymLinks() = context.gymLinks()
-
-    override fun gymProgramme() = gym.current()
 
     override fun gymVersions() = gym.versions()
 

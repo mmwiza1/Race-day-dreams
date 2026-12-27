@@ -96,8 +96,7 @@ fun AppleSettingsScreen(
                             "milestonesEnabled" to state.milestonesEnabled,
                             "hasProfile" to (state.profile != null),
                             "hasRunningPlan" to (state.currentPlan != null),
-                            "hasGymProgramme" to
-                                (state.gymProgramme != null || state.authoredGymProgramme != null),
+                            "hasGymProgramme" to (state.gymProgramme != null),
                         ),
                         run,
                         session.healthSignals::diagnostics,

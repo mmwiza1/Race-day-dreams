@@ -7,7 +7,7 @@ import org.racedaydreams.domain.strength.ExerciseMetadata.Role
  * Session time model for generated gym sessions (0.25 Part 8D, F25-11/F25-12).
  *
  * An estimate, not a timer. It counts what a session actually contains:
- * - a general warm-up: 5 minutes, or 3 minutes in a 20-minute session;
+ * - a general warm-up: 5 minutes, 3 in a 20-minute session, 8 in one longer than an hour;
  * - for each main loaded lift, about 90 seconds of lighter ramp-up sets;
  * - working sets: about 3 seconds per repetition plus 15 seconds to set up each set, the hold time
  *   plus 15 seconds for timed work, or 60 seconds for a carry or distance set. Exercises counted on
@@ -31,38 +31,64 @@ internal object ProgrammeTime {
         }
 
     /**
-     * 0.28 PA26-002: working sets per session are bounded by experience and priority rather than a
-     * single 21-set cap. Heuristic product limits, informed by (not derived from) the ACSM 2009
-     * progression position stand and dose-response meta-analyses (Schoenfeld et al. 2017): newer
-     * lifters progress on modest volume, so a beginner is never filled past 16 sets; running-first
-     * athletes keep strength volume low to protect running quality.
+     * Working sets per session by experience, priority and time (22B section 5). Product limits
+     * inside broad research ranges: newer lifters progress on modest volume, and running first
+     * keeps strength work small enough to protect running.
      */
-    fun maxSessionSets(experience: GymProgramme.Experience, runningFirst: Boolean): Int =
-        when {
-            runningFirst -> 16
-            experience == GymProgramme.Experience.BEGINNER -> 16
-            experience == GymProgramme.Experience.INTERMEDIATE -> 24
-            else -> 28
-        }
+    fun maxSessionSets(
+        experience: GymProgramme.Experience,
+        runningFirst: Boolean,
+        minutes: Int,
+    ): Int {
+        val row =
+            when {
+                runningFirst -> listOf(14, 16, 18)
+                experience == GymProgramme.Experience.BEGINNER -> listOf(16, 20, 20)
+                experience == GymProgramme.Experience.INTERMEDIATE -> listOf(20, 24, 28)
+                else -> listOf(22, 26, 32)
+            }
+        return row[if (minutes <= 45) 0 else if (minutes < 75) 1 else 2]
+    }
 
-    /**
-     * 0.28 PA26-002: the most sets the duration fill may give one exercise. Accessories stay at
-     * three below 60 minutes; main lifts, and accessories in longer sessions, may reach four for
-     * intermediate and experienced lifters.
-     */
+    /** The most sets one exercise may reach. [first] is the session's leading main lift. */
     fun maxSetsPerExercise(
         experience: GymProgramme.Experience,
         runningFirst: Boolean,
         accessory: Boolean,
         minutes: Int = 45,
+        first: Boolean = false,
     ): Int =
         when {
             runningFirst || experience == GymProgramme.Experience.BEGINNER -> 3
             accessory && minutes < 60 -> 3
+            first && experience == GymProgramme.Experience.EXPERIENCED -> 5
             else -> 4
         }
 
-    fun warmUpSeconds(minutes: Int): Int = if (minutes <= 20) 180 else 300
+    /** Direct sets for one muscle in a session. */
+    fun maxMuscleSets(experience: GymProgramme.Experience, runningFirst: Boolean): Int =
+        when {
+            runningFirst || experience == GymProgramme.Experience.BEGINNER -> 6
+            experience == GymProgramme.Experience.INTERMEDIATE -> 8
+            else -> 10
+        }
+
+    /** Direct sets for one muscle in a week. */
+    fun maxWeeklyMuscleSets(experience: GymProgramme.Experience, runningFirst: Boolean): Int =
+        when {
+            runningFirst -> 10
+            experience == GymProgramme.Experience.BEGINNER -> 12
+            experience == GymProgramme.Experience.INTERMEDIATE -> 16
+            else -> 20
+        }
+
+    /** Longer sessions hold more and heavier work, so they start with a longer warm-up. */
+    fun warmUpSeconds(minutes: Int): Int =
+        when {
+            minutes <= 20 -> 180
+            minutes <= 60 -> 300
+            else -> 480
+        }
 
     private val accessoryRoles =
         setOf(
@@ -110,6 +136,17 @@ internal object ProgrammeTime {
             prescription.restSeconds(),
         )
 
+    fun exerciseSeconds(lift: Lift): Int =
+        exerciseSeconds(
+            lift.id,
+            lift.sets,
+            lift.target.minimumReps() ?: 0,
+            lift.target.maximumReps() ?: 0,
+            lift.target.seconds()?.toInt(),
+            lift.target.metres(),
+            lift.target.restSeconds() ?: 90,
+        )
+
     /** The same model for any target, including a saved workout's slot (0.28 PA26-001). */
     fun exerciseSeconds(
         id: String,
@@ -133,11 +170,4 @@ internal object ProgrammeTime {
         val rampUp = if (loaded && !accessory(id)) 90 else 0
         return sets * work + (sets - 1).coerceAtLeast(0) * restSeconds + transition + rampUp
     }
-
-    fun sessionSeconds(minutes: Int, prescriptions: List<GymProgramme.Prescription>): Int =
-        warmUpSeconds(minutes) + prescriptions.sumOf { exerciseSeconds(it) }
-
-    /** Estimated minutes, rounded up, for explanations and tests. */
-    fun sessionMinutes(minutes: Int, prescriptions: List<GymProgramme.Prescription>): Int =
-        (sessionSeconds(minutes, prescriptions) + 59) / 60
 }

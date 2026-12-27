@@ -3,7 +3,8 @@ package org.racedaydreams.domain.strength
 import org.racedaydreams.domain.time.*
 
 /**
- * Block-level adaptations of a generated six-week gym programme (0.25 Part 8D).
+ * How a generated programme bends to breaks, recent effort and races (0.25 Part 8D; every programme
+ * since 0.36).
  *
  * These are planning rules, stated in the trade-off notes. None of them claims to measure fatigue,
  * readiness or recovery, and none of them prescribes a load.
@@ -25,10 +26,8 @@ import org.racedaydreams.domain.time.*
  *   skipped when a race already reduces the same part of the block. Missing effort is not treated
  *   as low effort; it simply does not trigger the effort rule.
  * - **Races (F25-15).** Sessions from two days before to one day after a race drop their demanding
- *   lower-body work (an upper-body variant is used where the template has one). Sessions three to
- *   six days before a race keep their lower-body exercises with one fewer set and an effort ceiling
- *   of RPE 7. Each race is handled separately, so two races close together each get their own
- *   reduction and normal training resumes between them when there is room.
+ *   lower-body work; a full-body day becomes an upper-body one. The rest of the easing time before
+ *   a race, and the easy days after it, use one easy set of each exercise.
  */
 internal object ProgrammeAdaptation {
     const val REBUILD_GAP_DAYS: Long = 21
@@ -39,7 +38,7 @@ internal object ProgrammeAdaptation {
     const val SUSTAINED_EFFORT_RPE: Double = 7.5
 
     /** Four or more sessions a week, or heavy strength or power work beyond beginner level. */
-    fun demandingBlock(settings: GymProgramme.Settings): Boolean =
+    fun demandingBlock(settings: StrengthProgramme.Settings): Boolean =
         settings.frequency() >= 4 ||
             settings.experience() != GymProgramme.Experience.BEGINNER &&
                 (settings.goal() == GymProgramme.Goal.STRENGTH ||
@@ -93,26 +92,16 @@ internal object ProgrammeAdaptation {
 
     class WeekAdjustments(val byWeek: Map<Int, WeekKind>, val notes: List<String>)
 
-    enum class RaceRelation {
-        ADJACENT,
-        RACE_WEEK,
-    }
-
-    fun raceRelation(day: LocalDate, races: List<LocalDate>): RaceRelation? {
-        var result: RaceRelation? = null
-        for (race in races) {
-            val before = race.toEpochDay() - day.toEpochDay()
-            if (before in -1L..2L) return RaceRelation.ADJACENT
-            if (before in 3L..6L) result = RaceRelation.RACE_WEEK
-        }
-        return result
-    }
+    /** Two days before a race to one day after it. */
+    fun besideRace(day: LocalDate, races: Collection<LocalDate>): Boolean =
+        races.any { it.toEpochDay() - day.toEpochDay() in -1L..2L }
 
     fun weekAdjustments(
-        settings: GymProgramme.Settings,
+        settings: StrengthProgramme.Settings,
         history: History,
         races: List<LocalDate>,
         start: LocalDate,
+        weeks: Int,
     ): WeekAdjustments {
         val byWeek = mutableMapOf<Int, WeekKind>()
         val notes = mutableListOf<String>()
@@ -121,17 +110,14 @@ internal object ProgrammeAdaptation {
         if (rebuilding) {
             byWeek[0] = WeekKind.REBUILD
             val weeks = gap!! / 7
-            if (gap >= LONG_BREAK_DAYS) {
+            if (gap >= LONG_BREAK_DAYS && weeks > 1) {
                 byWeek[1] = WeekKind.REBUILD_CEILING
                 notes +=
-                    "Your last logged strength session was $weeks weeks before this block. Week 1 uses one fewer set per exercise and an effort ceiling of RPE 6, and week 2 keeps the ceiling at RPE 7, to rebuild gradually. Earlier loads are not assumed to be current; choose loads that feel manageable."
+                    "Your last logged strength session was $weeks weeks before this programme. Week 1 uses one fewer set per exercise and an effort ceiling of RPE 6, and week 2 keeps the ceiling at RPE 7, to rebuild gradually. Earlier loads are not assumed to be current; choose loads that feel manageable."
             } else
                 notes +=
-                    "Your last logged strength session was $weeks weeks before this block. Week 1 uses one fewer set per exercise and an effort ceiling of RPE 6 to rebuild gradually. Earlier loads are not assumed to be current; choose loads that feel manageable."
+                    "Your last logged strength session was $weeks weeks before this programme. Week 1 uses one fewer set per exercise and an effort ceiling of RPE 6 to rebuild gradually. Earlier loads are not assumed to be current; choose loads that feel manageable."
         }
-        if (races.isNotEmpty())
-            notes +=
-                "Race${if (races.size > 1) "s" else ""} on ${races.joinToString(", ") { formatGymProgrammeDate(it) }}: demanding lower-body work is removed from two days before to the day after each race, and lower-body sets are reduced in the rest of that race week. Upper-body work continues."
         if (!rebuilding) {
             val highEffort =
                 history.recentEffortSets >= HIGH_EFFORT_SETS &&
@@ -153,7 +139,7 @@ internal object ProgrammeAdaptation {
                     continuity -> 5
                     else -> null
                 }
-            if (week != null) {
+            if (week != null && week < weeks) {
                 val weekStart = start.plusWeeks(week.toLong())
                 val raceNearby =
                     races.any {
@@ -166,7 +152,7 @@ internal object ProgrammeAdaptation {
                         if (highEffort)
                             "Week ${week + 1} is lighter (one fewer set and a lower effort ceiling) because your recent logged sets averaged RPE ${formatEffort(history.recentMeanEffort!!)} or harder. This is a planning choice, not a measurement of fatigue."
                         else
-                            "Week ${week + 1} is lighter (one fewer set and a lower effort ceiling) because this block follows ${history.continuousWeeks} consecutive weeks of logged strength training ${if (sustainedEffort) "at a recorded effort averaging RPE ${formatEffort(history.recentMeanEffort!!)}" else "and the block itself is demanding"}. This is a planning choice, not a measurement of fatigue."
+                            "Week ${week + 1} is lighter (one fewer set and a lower effort ceiling) because this programme follows ${history.continuousWeeks} consecutive weeks of logged strength training ${if (sustainedEffort) "at a recorded effort averaging RPE ${formatEffort(history.recentMeanEffort!!)}" else "and the programme itself is demanding"}. This is a planning choice, not a measurement of fatigue."
                 }
             }
         }
@@ -178,59 +164,31 @@ internal object ProgrammeAdaptation {
         return if (tenths % 10 == 0) "${tenths / 10}" else "${tenths / 10}.${tenths % 10}"
     }
 
-    fun applyWeek(
-        exercises: List<GymProgramme.Prescription>,
-        kind: WeekKind?,
-    ): List<GymProgramme.Prescription> =
+    fun applyWeek(lifts: List<Lift>, kind: WeekKind?): List<Lift> =
         when (kind) {
-            null -> exercises
-            WeekKind.REBUILD -> exercises.map { adjust(it, it.sets() - 1, 6, "Rebuilding week.") }
-            WeekKind.REBUILD_CEILING ->
-                exercises.map { adjust(it, it.sets(), 7, "Rebuilding week.") }
+            null -> lifts
+            WeekKind.REBUILD -> lifts.map { ease(it, it.sets - 1, 6.0) }
+            WeekKind.REBUILD_CEILING -> lifts.map { ease(it, it.sets, 7.0) }
             WeekKind.LIGHTER ->
-                exercises.map { adjust(it, it.sets() - 1, it.maximumRpe() - 1, "Lighter week.") }
+                lifts.map { ease(it, it.sets - 1, (it.target.effort()?.maximum() ?: 7.0) - 1) }
         }
 
-    /** Race week: demanding lower-body exercises keep fewer sets and a lower effort ceiling. */
-    fun reduceLower(exercises: List<GymProgramme.Prescription>): List<GymProgramme.Prescription> =
-        exercises.map {
-            if (demandingLower(it.exerciseId())) adjust(it, it.sets() - 1, 7, "Race week.") else it
-        }
+    /** One easy set of each exercise: race weeks, the days after a race and the last easy week. */
+    fun oneEasySet(lifts: List<Lift>): List<Lift> = lifts.map { ease(it, 1, 6.0) }
 
     /** Next to a race: demanding lower-body exercises are removed; at least one exercise stays. */
-    fun withoutDemandingLower(
-        exercises: List<GymProgramme.Prescription>
-    ): List<GymProgramme.Prescription> {
-        val kept = exercises.filterNot { demandingLower(it.exerciseId()) }
-        return kept.ifEmpty {
-            listOf(adjust(exercises.first(), 1, 6, "Race week: one easy set only."))
-        }
-    }
+    fun withoutDemandingLower(lifts: List<Lift>): List<Lift> =
+        lifts
+            .filterNot { demandingLower(it.exercise) }
+            .ifEmpty { listOf(ease(lifts.first(), 1, 6.0)) }
 
-    private fun demandingLower(id: String): Boolean {
-        val exercise = ExerciseCatalog.definition(id)?.exercise() ?: return false
-        return TrainingExposure.lowerBody(exercise) &&
+    fun demandingLower(exercise: StrengthExercise): Boolean =
+        TrainingExposure.lowerBody(exercise) &&
             TrainingExposure.demand(exercise) >= RecoveryDemand.MODERATE
-    }
 
-    private fun adjust(
-        prescription: GymProgramme.Prescription,
-        sets: Int,
-        maxRpe: Int,
-        label: String,
-    ): GymProgramme.Prescription {
-        val ceiling = maxRpe.coerceAtMost(prescription.maximumRpe())
-        return GymProgramme.Prescription(
-            prescription.exerciseId(),
-            sets.coerceAtLeast(1),
-            prescription.minimumReps(),
-            prescription.maximumReps(),
-            prescription.seconds(),
-            prescription.metres(),
-            prescription.minimumRpe().coerceAtMost(ceiling),
-            ceiling,
-            prescription.restSeconds(),
-            "$label ${prescription.intent()}",
-        )
+    private fun ease(lift: Lift, sets: Int, maximumEffort: Double): Lift {
+        val effort = lift.target.effort() ?: return lift.with(sets = sets.coerceAtLeast(1))
+        val ceiling = minOf(maximumEffort, effort.maximum())
+        return lift.with(sets.coerceAtLeast(1), minOf(effort.minimum(), ceiling), ceiling)
     }
 }

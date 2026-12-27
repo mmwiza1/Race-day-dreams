@@ -1,10 +1,10 @@
 == gym-live seed=hybrid audit
 tab:Strength
 tap:Gym now
-stap:Design a workout for me
+stap:Generate a workout
 stap:Review suggested workout
 wait:4
-stap:Start generated workout
+stap:Start this workout
 wait:4
 pages:live:5
 top

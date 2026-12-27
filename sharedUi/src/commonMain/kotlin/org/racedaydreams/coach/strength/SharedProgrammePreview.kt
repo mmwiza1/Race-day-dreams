@@ -19,18 +19,18 @@ fun SharedProgrammePreviewContent(
     Text(
         "${programme.settings().frequency()} sessions/week · ${programme.blocks().sumOf { it.weeks() }} weeks · ${goalLabel(programme.settings().goal().name)}"
     )
-    Text("Not activated. Review targets and trade-offs before choosing to use this programme.")
+    Text("Not started. Review the targets and what it trades off before you choose it.")
     if (programme.tradeoffs().isNotEmpty())
         WhyDetails(programme.tradeoffs().joinToString("\n"), "Programme trade-offs")
     programme.blocks().forEach { block ->
         SectionLabel(
-            block.name(),
+            block.name().replaceFirstChar { it.uppercase() },
             Glyph.FLAG,
             ChartHue.PLUM,
             caption = "${formatDate(block.start())} – ${formatDate(block.end())}",
         )
         Panel {
-            WhyDetails(block.explanation(), "Block emphasis")
+            WhyDetails(block.explanation(), "What these weeks are for")
             // Concrete dated prescriptions are shown as retained, never reconstructed from the
             // first week.
             var limit by remember(block.id()) { mutableIntStateOf(7) }

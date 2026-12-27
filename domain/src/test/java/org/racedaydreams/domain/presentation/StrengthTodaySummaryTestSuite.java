@@ -95,18 +95,13 @@ public final class StrengthTodaySummaryTestSuite {
         var recent = actual("recent", NOW.minusSeconds(3600), 7.0);
         var prior = actual("prior", NOW.minus(Duration.ofDays(6)), 7.0);
         var summary =
-                StrengthTodaySummary.fromAuthored(
-                        programme, List.of(recent, prior), List.of(), TODAY, NOW);
+                StrengthTodaySummary.from(programme, List.of(recent, prior), List.of(), TODAY, NOW);
+        ok(summary.today().equals(workout), "Frozen authored session is projected exactly");
         ok(
-                summary.today() == null,
-                "Authored prescription is not coerced into integer-RPE legacy targets");
-        ok(summary.authoredToday().equals(workout), "Frozen authored session is projected exactly");
-        ok(
-                summary.authoredToday().definition().slots().get(0).target().effort().minimum()
-                        == 1.5,
+                summary.today().definition().slots().get(0).target().effort().minimum() == 1.5,
                 "Fractional RIR survives Today");
         ok(
-                summary.authoredToday().definition().slots().get(0).target().restSeconds() == null,
+                summary.today().definition().slots().get(0).target().restSeconds() == null,
                 "Unspecified rest remains unknown");
         ok(
                 summary.plannedThisWeek() == 1 && !summary.todayCompleted(),
@@ -130,8 +125,7 @@ public final class StrengthTodaySummaryTestSuite {
                                 "Strength routine",
                                 null,
                                 null));
-        var calendar =
-                CalendarData.withAuthoredGym(TODAY, TODAY, base, programme, java.util.Map.of());
+        var calendar = CalendarData.withGym(TODAY, TODAY, base, programme, java.util.Map.of());
         ok(
                 calendar.size() == 1 && calendar.get(0).id().equals("today"),
                 "Authored session replaces generic strength/rest calendar hints");
@@ -139,28 +133,22 @@ public final class StrengthTodaySummaryTestSuite {
                 calendar.get(0).state() == CalendarData.State.PLANNED,
                 "Planned authored session does not imply actual evidence");
         ok(
-                CalendarData.withAuthoredGym(
-                                        TODAY,
-                                        TODAY.plusDays(1),
-                                        base,
-                                        programme,
-                                        java.util.Map.of())
+                CalendarData.withGym(TODAY, TODAY.plusDays(1), base, programme, java.util.Map.of())
                                 .get(0)
                                 .state()
                         == CalendarData.State.NOT_COMPLETED,
                 "Past unlinked authored work retains calendar semantics");
         ok(
-                CalendarData.withAuthoredGym(
+                CalendarData.withGym(
                                 TODAY, TODAY, base, programme, java.util.Map.of("today", "actual"))
                         .isEmpty(),
                 "Explicit linked actual suppresses duplicate planned calendar entry");
         ok(
-                CalendarData.withAuthoredGym(
-                                TODAY.minusDays(1), TODAY, base, programme, java.util.Map.of())
+                CalendarData.withGym(TODAY.minusDays(1), TODAY, base, programme, java.util.Map.of())
                         .equals(base),
                 "Authored calendar does not invent sessions outside programme");
         var linked =
-                StrengthTodaySummary.fromAuthored(
+                StrengthTodaySummary.from(
                         programme,
                         List.of(recent),
                         List.of(link("recent", "authored:v1", "today")),
@@ -177,7 +165,7 @@ public final class StrengthTodaySummaryTestSuite {
                         "other:v1",
                         "authored-extra:v1")) {
             var invalid =
-                    StrengthTodaySummary.fromAuthored(
+                    StrengthTodaySummary.from(
                             programme,
                             List.of(recent),
                             List.of(link("recent", key, "today")),
@@ -186,7 +174,7 @@ public final class StrengthTodaySummaryTestSuite {
             ok(!invalid.todayCompleted(), "Foreign/future/corrupt authored link rejected: " + key);
         }
         ok(
-                !StrengthTodaySummary.fromAuthored(
+                !StrengthTodaySummary.from(
                                 programme,
                                 List.of(),
                                 List.of(link("deleted", "authored:v1", "today")),
@@ -196,7 +184,7 @@ public final class StrengthTodaySummaryTestSuite {
                 "Deleted actual cannot complete authored Today");
         var future = actual("future", NOW.plusSeconds(3600), 7.0);
         var missing =
-                StrengthTodaySummary.fromAuthored(
+                StrengthTodaySummary.from(
                         programme,
                         List.of(recent, future),
                         List.of(link("future", "authored:v1", "today")),
@@ -206,13 +194,13 @@ public final class StrengthTodaySummaryTestSuite {
                 !missing.todayCompleted() && missing.recommendation() == null,
                 "Future evidence cannot complete or progress authored session");
         ok(
-                StrengthTodaySummary.fromAuthored(
+                StrengthTodaySummary.from(
                                         programme,
                                         List.of(recent),
                                         List.of(),
                                         TODAY.plusDays(1),
                                         NOW)
-                                .authoredToday()
+                                .today()
                         == null,
                 "No authored workout tomorrow is not fabricated into a session");
     }
@@ -263,7 +251,7 @@ public final class StrengthTodaySummaryTestSuite {
                 linked.todayCompleted(),
                 "Explicit retained actual/prescription association completes today");
         ok(linked.completedThisWeek() == 1, "Explicit completed prescription contributes once");
-        ok(programme.version() == 1, "Summary never rewrites programme version");
+        ok(programme.revision() == 1, "Summary never rewrites programme version");
         ok(
                 actual.exercises().get(0).sets().get(0).kilograms() == 80,
                 "Actual loads remain untouched");
@@ -399,7 +387,7 @@ public final class StrengthTodaySummaryTestSuite {
     }
 
     private static StrengthTodaySummary summary(
-            GymProgramme programme,
+            StrengthProgramme programme,
             List<StrengthSession> actual,
             List<StrengthTodaySummary.Association> links) {
         return StrengthTodaySummary.from(programme, actual, links, TODAY, NOW);
@@ -410,37 +398,64 @@ public final class StrengthTodaySummaryTestSuite {
         return new StrengthTodaySummary.Association(actual, version, prescribed);
     }
 
-    private static GymProgramme programme(int version) {
-        var settings =
-                new GymProgramme.Settings(
+    /** Revision {@code version} of a two-session programme that began a week ago. */
+    private static StrengthProgramme programme(int version) {
+        var slot =
+                new GymWorkoutDefinition.Slot(
+                        "bench",
+                        ExerciseCatalog.definition("bench-press").exercise(),
+                        new GymWorkoutDefinition.Target(
+                                2,
+                                6,
+                                8,
+                                null,
+                                null,
+                                new GymWorkoutDefinition.EffortRange(
+                                        GymWorkoutDefinition.EffortScale.RPE, 6, 8),
+                                120,
+                                null),
+                        null);
+        var created = NOW.minus(Duration.ofDays(7));
+        var workouts = new java.util.ArrayList<StrengthProgramme.Workout>();
+        for (int day : new int[] {0, 2})
+            workouts.add(
+                    new StrengthProgramme.Workout(
+                            day == 0 ? "today" : "next",
+                            TODAY.plusDays(day),
+                            45,
+                            new GymWorkoutDefinition(
+                                    "definition-" + day, 1, created, "Upper", List.of(slot)),
+                            null));
+        return new StrengthProgramme(
+                "block",
+                version,
+                version - 1,
+                created,
+                "Athlete accepted",
+                StrengthProgramme.Origin.CUSTOM,
+                null,
+                new StrengthProgramme.Settings(
                         GymProgramme.Goal.GENERAL,
                         GymProgramme.Priority.STRENGTH_FIRST,
                         GymProgramme.Experience.INTERMEDIATE,
                         Set.of(DayOfWeek.TUESDAY, DayOfWeek.THURSDAY),
                         2,
-                        Set.of("full gym"),
                         45,
-                        GymProgramme.Effort.RPE);
-        var prescription =
-                new GymProgramme.Prescription(
-                        "bench-press", 2, 6, 8, null, null, 6, 8, 120, "Preserved target");
-        return new GymProgramme(
-                "block",
-                version,
-                NOW.minus(Duration.ofDays(7)),
-                "Athlete accepted",
-                settings,
-                TODAY.minusDays(7),
-                TODAY.plusDays(34),
+                        Set.of(
+                                ExerciseMetadata.Equipment.BARBELL,
+                                ExerciseMetadata.Equipment.BENCH,
+                                ExerciseMetadata.Equipment.SQUAT_RACK)),
                 List.of(
-                        new GymProgramme.Session(
-                                "today", TODAY, "Upper", List.of(prescription), "Preserved"),
-                        new GymProgramme.Session(
-                                "next",
-                                TODAY.plusDays(2),
-                                "Upper",
-                                List.of(prescription),
-                                "Preserved")),
+                        new StrengthProgramme.Block(
+                                "weeks",
+                                StrengthProgramme.Phase.FOUNDATION,
+                                "Foundation",
+                                TODAY.minusDays(7),
+                                6,
+                                workouts,
+                                "Repeat technique")),
+                TODAY.minusDays(7),
+                "Athlete accepted",
                 List.of());
     }
 

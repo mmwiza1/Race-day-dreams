@@ -56,12 +56,13 @@ public final class TechniqueGuidanceTestSuite {
         check(TechniqueIllustrations.forExercise("high-bar-squat").asset().equals(TechniqueIllustrations.forExercise("back-squat").asset()),"Exact high-bar equipment/pose may share art");
         check(TechniqueGuide.forExercise("pause-squat").movement().contains("pause"),"Shared squat pose retains variant-specific timing");
         check(ExerciseCatalog.definition("arnold-press").equipment().equals("dumbbells"),"Arnold press metadata agrees with its actual equipment");
-        check(!GymProgrammeGenerator.available("arnold-press",java.util.Set.of("barbell")),"Barbell alone cannot satisfy a dumbbell movement");
-        check(GymProgrammeGenerator.available("arnold-press",java.util.Set.of("dumbbells")),"Correct dumbbell equipment remains available");
-        check(!GymProgrammeGenerator.available("pallof-press",java.util.Set.of("barbell")),"Barbell is not a substitute for a cable attachment");
-        check(GymProgrammeGenerator.available("pallof-press",java.util.Set.of("cables")),"Pallof press retains cable availability");
-        check(!GymProgrammeGenerator.available("sandbag-carry",java.util.Set.of("dumbbells")),"A sandbag carry requires the actual implement");
-        check(!GymProgrammeGenerator.available("swiss-ball-leg-curl",java.util.Set.of("bodyweight")),"A ball curl requires a ball rather than bodyweight alone");
+        check(!SixWeeks.available("arnold-press",java.util.Set.of("barbell")),"Barbell alone cannot satisfy a dumbbell movement");
+        check(!SixWeeks.available("arnold-press",java.util.Set.of("dumbbells")),"The seated press needs its bench as well");
+        check(SixWeeks.available("standing-dumbbell-arnold-press",java.util.Set.of("dumbbells")),"Correct dumbbell equipment remains available");
+        check(!SixWeeks.available("pallof-press",java.util.Set.of("barbell")),"Barbell is not a substitute for a cable attachment");
+        check(SixWeeks.available("pallof-press",java.util.Set.of("cables")),"Pallof press retains cable availability");
+        check(!SixWeeks.available("sandbag-carry",java.util.Set.of("dumbbells")),"A sandbag carry requires the actual implement");
+        check(!SixWeeks.available("swiss-ball-leg-curl",java.util.Set.of("bodyweight")),"A ball curl requires a ball rather than bodyweight alone");
         System.out.println("TechniqueGuidanceTestSuite: " + checks + " checks passed.");
     }
 }

@@ -24,10 +24,7 @@ sealed interface StrengthDestination {
 fun CoachUiState.strengthDestination(id: String?): StrengthDestination {
     if (id == null) return StrengthDestination.Missing
     if (strengthSessions.any { it.id() == id }) return StrengthDestination.Recorded(id)
-    val date =
-        if (authoredGymProgramme != null)
-            authoredGymProgramme.workouts().firstOrNull { it.id() == id }?.date()
-        else gymProgramme?.sessions()?.firstOrNull { it.id() == id }?.date()
+    val date = gymProgramme?.workouts()?.firstOrNull { it.id() == id }?.date()
     // A session that was done opens what was done, even from a link made before.
     programmeLinks(this)[id]?.let { done ->
         return StrengthDestination.Recorded(done)

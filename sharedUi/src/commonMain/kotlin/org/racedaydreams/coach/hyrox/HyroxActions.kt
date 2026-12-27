@@ -167,7 +167,7 @@ internal fun HyroxPracticeForm(
                                 else null,
                                 details.sessionMinutes,
                                 situation,
-                                state.authoredGymProgramme?.settings()?.equipment()
+                                state.gymProgramme?.settings()?.equipment()
                                     ?: GymNowWorkouts.capabilities(setOf("full gym")),
                                 state.exerciseExclusions.map { it.exerciseId() }.toSet(),
                                 "hyrox-practice",

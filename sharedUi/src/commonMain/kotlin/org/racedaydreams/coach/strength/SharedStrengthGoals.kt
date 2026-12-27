@@ -752,16 +752,13 @@ private fun InYourProgramme(
             )
         }
     val planned =
-        state.authoredGymProgramme?.workouts()?.map { workout ->
+        state.gymProgramme?.workouts()?.map { workout ->
             Triple(
                 workout.date(),
                 workout.definition().title(),
                 workout.definition().slots().map { it.exercise().id() },
             )
         }
-            ?: state.gymProgramme?.sessions()?.map { session ->
-                Triple(session.date(), session.title(), session.exercises().map { it.exerciseId() })
-            }
     ExpressiveSection("In your programme", Glyph.CALENDAR, ChartHue.PLUM) {
         if (planned == null) {
             Text(

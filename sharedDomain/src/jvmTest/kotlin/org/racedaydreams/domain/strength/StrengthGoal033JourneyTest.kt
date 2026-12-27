@@ -228,8 +228,15 @@ class StrengthGoal033JourneyTest {
                         context,
                     )
                 else null
-            val advice = StrengthProgressionAdvisor.review(prescription, sessions, at(day), guide)
-            val plain = StrengthProgressionAdvisor.review(prescription, sessions, at(day))
+            val advice =
+                StrengthProgressionAdvisor.review(
+                    prescription.prescription(),
+                    sessions,
+                    at(day),
+                    guide,
+                )
+            val plain =
+                StrengthProgressionAdvisor.review(prescription.prescription(), sessions, at(day))
             totals.advice.merge(advice.action()!!, 1, Int::plus)
             // Without a goal nothing changes; a hold always wins.
             if (guide == null) assertEquals(plain, advice)
@@ -278,7 +285,7 @@ class StrengthGoal033JourneyTest {
         goal: StrengthGoal,
         sessions: List<StrengthSession>,
         withGoal: Boolean,
-    ): List<GymProgramme.Prescription> {
+    ): List<PlannedExercise> {
         val policy =
             StrengthGoalPolicy.of(
                 StrengthGoals(listOf(goal).filter { withGoal }),
@@ -297,7 +304,7 @@ class StrengthGoal033JourneyTest {
                 45,
                 GymProgramme.Effort.RPE,
             )
-        return GymProgrammeGenerator()
+        return SixWeeks()
             .generate(
                 "p",
                 1,

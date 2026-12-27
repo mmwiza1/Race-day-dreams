@@ -28,38 +28,58 @@ class PresentationProjectionContractTest {
             null,
         )
 
-    private fun programme(): GymProgramme {
-        val p =
-            GymProgramme.Prescription(
-                "bench-press",
+    private fun programme(): StrengthProgramme {
+        val exercise = ExerciseCatalog.definition("bench-press")!!.exercise()
+        val target =
+            GymWorkoutDefinition.Target(
                 2,
                 6,
                 8,
                 null,
                 null,
-                6,
-                8,
+                GymWorkoutDefinition.EffortRange(GymWorkoutDefinition.EffortScale.RPE, 6.0, 8.0),
                 120,
-                "Original target",
+                null,
             )
-        return GymProgramme(
+        val slots = listOf(GymWorkoutDefinition.Slot("bench", exercise, target, null))
+        return StrengthProgramme(
             "p",
             3,
+            2,
             now,
-            "Athlete accepted",
-            GymProgramme.Settings(
+            "Six weeks",
+            StrengthProgramme.Origin.GENERATED,
+            null,
+            StrengthProgramme.Settings(
                 GymProgramme.Goal.GENERAL,
                 GymProgramme.Priority.STRENGTH_FIRST,
                 GymProgramme.Experience.INTERMEDIATE,
                 setOf(DayOfWeek.SUNDAY),
                 1,
-                setOf("full gym"),
                 45,
-                GymProgramme.Effort.RPE,
+                GymNowWorkouts.capabilities(setOf("full gym")),
+            ),
+            listOf(
+                StrengthProgramme.Block(
+                    "block",
+                    StrengthProgramme.Phase.DEVELOPMENT,
+                    "Main weeks",
+                    today.minusDays(7),
+                    6,
+                    listOf(
+                        StrengthProgramme.Workout(
+                            "today",
+                            today,
+                            StrengthWorkoutBudget.workoutMinutes(slots),
+                            GymWorkoutDefinition("today", 1, now, "Upper", slots),
+                            "Original",
+                        )
+                    ),
+                    "Main training",
+                )
             ),
             today.minusDays(7),
-            today.plusDays(34),
-            listOf(GymProgramme.Session("today", today, "Upper", listOf(p), "Original")),
+            "Athlete accepted",
             emptyList(),
         )
     }

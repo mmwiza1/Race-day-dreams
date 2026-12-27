@@ -35,7 +35,6 @@ class CoachPlatformBindings<File>(
     val bodyPermissions: Set<String>,
     val syncBodyMeasurements: suspend () -> String,
     val settings: SettingsPlatform<File>,
-    val gym: SharedGymProgrammeOperations,
     val localNoon: (LocalDate) -> Pair<Instant, ZoneOffset>,
     val runTiming: (LocalDate, String, Duration) -> RunningEvidenceCoordinator.Timing,
     val shortDate: (LocalDate) -> String,
@@ -168,15 +167,15 @@ class SharedCoachApplicationServices<File>(
         )
     val strength =
         StrengthCoordinator(
-            SqliteLegacyGymProgrammes(database, now, newId),
+            repositories.programming,
             SqliteStrengthChoices(database),
             SqliteExerciseExclusions(database),
             operations,
             repositories.coaching,
             context,
-            platform.gym,
             now,
             today,
+            newId,
         )
     val preparation = PreparationSettingsCoordinator(repositories.settings, scope, now)
 

@@ -1,155 +1,89 @@
 package org.racedaydreams.coach.application
 
-import org.racedaydreams.coach.strength.goalGuide
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.CoachingTransaction
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseExclusionRepository
-import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.HistoricalStrengthRecord
 import org.racedaydreams.domain.strength.StrengthExercise
+import org.racedaydreams.domain.strength.StrengthProgrammeEditor
+import org.racedaydreams.domain.strength.StrengthProgrammingRepository
 import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.storage.SqliteCoachingContext
-import org.racedaydreams.storage.SqliteLegacyGymProgrammes
 import org.racedaydreams.storage.SqliteStrengthChoices
 
-/** Strength sessions, programme versions and evidence-backed progression commands. */
+/** Recorded strength workouts, exercise choices and changes to single planned sessions. */
 class StrengthCoordinator(
-    private val gym: SqliteLegacyGymProgrammes,
+    private val programming: StrengthProgrammingRepository,
     private val choices: SqliteStrengthChoices,
     private val exclusions: ExerciseExclusionRepository,
     private val operations: CoachOperationRunner,
     private val coaching: CoachingRepository,
     private val development: SqliteCoachingContext,
-    private val programmes: SharedGymProgrammeOperations,
     private val now: () -> Instant,
     private val today: () -> LocalDate,
+    private val newId: () -> String,
 ) {
-    fun previewGenerated(settings: GymProgramme.Settings): GymProgramme {
-        val snapshot = operations.current
-        val favourites =
-            snapshot.exerciseChoices
-                .filter { it.favourite() && !it.archived() }
-                .map { it.exerciseId() }
-                .toSet()
-        return programmes.generate(
-            snapshot.gymProgramme,
-            settings,
-            snapshot.plannedWorkouts,
-            snapshot.strengthSessions,
-            favourites,
-            snapshot.exerciseExclusions.map { it.exerciseId() }.toSet(),
-            org.racedaydreams.domain.strength.StrengthGoalPolicy.of(
-                snapshot.strengthGoals,
-                snapshot.strengthSessions,
-                now(),
-                today(),
-            ),
-        )
+    /** 0.36: one planned session changes; everything else in the programme stays. */
+    sealed interface SessionChange {
+        data class Move(val to: LocalDate) : SessionChange
+
+        data object FewerSets : SessionChange
+
+        data object Skip : SessionChange
     }
 
-    fun previewMove(plan: GymProgramme, sessionId: String, date: LocalDate) =
-        programmes.move(
-            plan,
-            sessionId,
-            date,
-            operations.current.strengthPlannedDates.values.toSet(),
-        )
-
-    fun previewFewerSets(plan: GymProgramme, sessionId: String) =
-        programmes.reduce(plan, sessionId, operations.current.strengthPlannedDates.values.toSet())
-
-    fun previewSkip(plan: GymProgramme, sessionId: String) =
-        programmes.skip(plan, sessionId, operations.current.strengthPlannedDates.values.toSet())
-
-    fun previewSwap(plan: GymProgramme, sessionId: String, from: String, to: String): GymProgramme {
-        require(operations.current.exerciseExclusions.none { it.exerciseId() == to }) {
-            "Restore this exercise before recommending it in a programme."
-        }
-        return programmes.swap(
-            plan,
-            sessionId,
-            from,
-            to,
-            operations.current.strengthPlannedDates.values.toSet(),
-        )
-    }
-
-    fun alternatives(plan: GymProgramme, from: String, query: String) =
-        programmes.alternatives(plan, from, query, operations.current.exercises).filter { row ->
-            operations.current.exerciseExclusions.none { it.exerciseId() == row.id() }
-        }
-
-    fun conflicts(session: GymProgramme.Session) =
-        programmes.conflicts(
-            session,
-            operations.current.plannedWorkouts,
-            operations.current.strengthSessions,
-        )
-
-    fun gymProgression(base: String, sessionId: String, exerciseId: String, accept: Boolean) =
-        operations.submit("Strength progression choice recorded. Actual workouts are unchanged.") {
-            val repository = gym
-            val p =
-                repository.current() ?: throw IllegalArgumentException("No current gym programme.")
-            require(key(p) == base) { "The programme changed. Review the current suggestion." }
-            val prescription =
-                p.sessions()
-                    .first { it.id() == sessionId }
-                    .exercises()
-                    .first { it.exerciseId() == exerciseId }
-            val actual = coaching.strength()
-            val advice =
-                org.racedaydreams.domain.strength.StrengthProgressionAdvisor.review(
-                    prescription,
-                    actual,
-                    now(),
-                    operations.current.goalGuide(exerciseId, today(), now()),
-                )
-            val evidence =
-                advice.reason() +
-                    "\n" +
-                    actual
-                        .filter { s -> s.exercises().any { it.exercise().id() == exerciseId } }
-                        .sortedByDescending { it.startedAt() }
-                        .take(2)
-                        .joinToString("\n") { s ->
-                            s.id() +
-                                ": " +
-                                s.exercises()
-                                    .filter { it.exercise().id() == exerciseId }
-                                    .joinToString { it.sets().toString() }
-                        }
-            val proposed =
-                if (accept) {
-                    require(
-                        advice.action() ==
-                            org.racedaydreams.domain.strength.StrengthProgressionAdvisor.Action
-                                .CONSIDER_INCREASE && advice.suggestedKilograms() != null
-                    ) {
-                        "Current evidence does not support that increase."
-                    }
-                    org.racedaydreams.domain.strength.GymPlanEditor.loadReference(
-                        p,
-                        sessionId,
-                        exerciseId,
-                        requireNotNull(advice.suggestedKilograms()),
-                        today(),
-                        now(),
-                        development.strengthLinks().values.toSet(),
-                    )
-                } else null
-            repository.decide(p, proposed, sessionId, exerciseId, evidence)
-        }
-
-    fun saveGym(plan: org.racedaydreams.domain.strength.GymProgramme) =
-        operations.submit() { gym.save(plan) }
-
-    fun disableGym() =
-        operations.submit("Generated programming stopped. Your recorded workouts and PBs remain.") {
-            gym.disable()
+    /**
+     * Saves [change] as a new programme revision. The earlier revision stays readable, and a
+     * recorded or started session is refused.
+     */
+    fun changeSession(
+        workoutId: String,
+        change: SessionChange,
+        onSuccess: () -> Unit = {},
+        onFailure: (String) -> Unit = {},
+    ) =
+        operations.submit(
+            when (change) {
+                is SessionChange.Move -> "Session moved. The rest of your programme is unchanged."
+                SessionChange.FewerSets -> "This session now has one set fewer of each exercise."
+                SessionChange.Skip -> "Session skipped. The rest of your programme is unchanged."
+            },
+            onSuccess,
+            onFailure,
+        ) {
+            val reference = programming.currentReference()
+            require(reference?.owner() == StrengthProgrammingRepository.Owner.AUTHORED) {
+                "You have no strength programme to change."
+            }
+            val review = programming.reviewRevision(reference)
+            val programme = review.programme()
+            val done = review.completedWorkoutIds()
+            val proposal =
+                when (change) {
+                    is SessionChange.Move ->
+                        StrengthProgrammeEditor.move(
+                            programme,
+                            workoutId,
+                            change.to,
+                            today(),
+                            now(),
+                            done,
+                        )
+                    SessionChange.FewerSets ->
+                        StrengthProgrammeEditor.fewerSets(
+                            programme,
+                            workoutId,
+                            today(),
+                            now(),
+                            done,
+                        )
+                    SessionChange.Skip ->
+                        StrengthProgrammeEditor.skip(programme, workoutId, today(), now(), done)
+                }
+            programming.activate(proposal.proposed(), reference, newId(), emptyList())
         }
 
     fun exerciseExclusion(
@@ -192,15 +126,21 @@ class StrengthCoordinator(
                     override fun run() {
                         coaching.saveStrength(session)
                         if (plannedDate != null && session.id() !in development.strengthLinks()) {
-                            val plan = gym.current()
-                            val prescription =
-                                plan?.sessions()?.firstOrNull { it.date() == plannedDate }
-                            if (plan != null && prescription != null)
+                            val reference =
+                                programming.currentReference()?.takeIf {
+                                    it.owner() == StrengthProgrammingRepository.Owner.AUTHORED
+                                }
+                            val planned =
+                                reference
+                                    ?.let { programming.programme(it.id(), it.revision()) }
+                                    ?.workouts()
+                                    ?.firstOrNull { it.date() == plannedDate }
+                            if (reference != null && planned != null)
                                 development.linkGym(
                                     session.id(),
                                     plannedDate,
-                                    key(plan),
-                                    prescription.id(),
+                                    reference.key(),
+                                    planned.id(),
                                 )
                             else development.linkStrength(session.id(), plannedDate)
                         }
@@ -249,6 +189,4 @@ class StrengthCoordinator(
         }
 
     fun deleteHistorical(id: String) = operations.submit { development.deleteHistorical(id) }
-
-    private fun key(plan: GymProgramme) = "${plan.id()}:v${plan.version()}"
 }

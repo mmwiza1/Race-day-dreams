@@ -66,32 +66,6 @@ object CalendarData {
         date: LocalDate,
         today: LocalDate,
         original: List<Entry>,
-        gym: GymProgramme?,
-        actualByPrescription: Map<String, String?>,
-    ): List<Entry> {
-        if (gym == null || before(date, gym.start()) || before(gym.end(), date)) return original
-        val out = withoutGenericStrength(original)
-        for (s in gym.sessions()) if (s.date() == date) {
-            out.removeAll { it.category() == Category.REST }
-            if (!actualByPrescription.containsKey(s.id()))
-                out.add(
-                    Entry(
-                        Category.STRENGTH,
-                        if (before(date, today)) State.NOT_COMPLETED else State.PLANNED,
-                        "${s.title()} · programmed strength",
-                        s.id(),
-                        null,
-                    )
-                )
-        }
-        return Immutable.copyList(out)
-    }
-
-    @JvmStatic
-    fun withAuthoredGym(
-        date: LocalDate,
-        today: LocalDate,
-        original: List<Entry>,
         programme: StrengthProgramme?,
         actualByPrescription: Map<String, String?>,
     ): List<Entry> {

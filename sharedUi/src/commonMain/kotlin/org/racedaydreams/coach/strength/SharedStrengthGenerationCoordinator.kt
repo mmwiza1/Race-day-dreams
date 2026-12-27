@@ -3,7 +3,6 @@ package org.racedaydreams.coach.strength
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.racedaydreams.coach.application.applicationIoDispatcher
-import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.baseline.BaselineEngine
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.PostRaceRecovery
@@ -74,7 +73,12 @@ class SharedStrengthGenerationCoordinator(
     private fun refresh(value: StrengthGenerationState): StrengthGenerationState {
         val rows = repository.list(21, value.page * 20)
         val choices = user.choices()
-        val custom = programmes.customExercises().map { it.exercise().id() }.toSet()
+        val customNames =
+            programmes.customExercises().associate { it.exercise().id() to it.exercise().name() }
+        val custom = customNames.keys
+        val turnedOff =
+            exclusions.exclusions().map { it.exerciseId() }.toSet() +
+                choices.filter { it.archived() }.map { it.exerciseId() }
         val preserved =
             value.draft?.programme()?.let { programmes.programme(it.id(), it.revision()) }
         val baseReview =
@@ -86,6 +90,21 @@ class SharedStrengthGenerationCoordinator(
             if (value.historyOpen) programmes.versions(21, value.historyPage * 20) else emptyList()
         val race = hyroxRace(season.season(), today())
         return value.copy(
+            missingGoals =
+                value.draft
+                    ?.programme()
+                    ?.let { programme ->
+                        MissingGoal.of(
+                            goals.goals().active,
+                            programme.workouts().flatMap { workout ->
+                                workout.definition().slots().map { it.exercise().id() }
+                            },
+                            programme.settings().equipment(),
+                            turnedOff,
+                            { customNames[it] },
+                        )
+                    }
+                    .orEmpty(),
             hyroxRace = race,
             hyroxReasons =
                 value.draft
@@ -117,12 +136,38 @@ class SharedStrengthGenerationCoordinator(
                 coaching.exercises().filter {
                     ExerciseCatalog.definition(it.id()) != null || it.id() in custom
                 },
+            overview =
+                value.draft?.programme()?.let { ProgrammeOverview.of(it, goals.goals().active) },
+            suggested = suggested(),
             chosenDays = profiles.load()?.preferences()?.gymDays().orEmpty(),
             favourites =
                 choices.filter { it.favourite() && !it.archived() }.map { it.exerciseId() }.toSet(),
             archived = choices.filter { it.archived() }.map { it.exerciseId() }.toSet(),
             excluded = exclusions.exclusions().map { it.exerciseId() }.toSet(),
         )
+    }
+
+    private var suggestedFrom: Pair<Any, SuggestedSetup>? = null
+
+    /** The current programme's settings, or what recent workouts show. Never saved. */
+    private fun suggested(): SuggestedSetup {
+        val key = programmes.currentReference() to recentActual(1).firstOrNull()?.id()
+        suggestedFrom
+            ?.takeIf { it.first == key }
+            ?.let {
+                return it.second
+            }
+        val current =
+            programmes
+                .currentReference()
+                ?.takeIf { it.owner() == StrengthProgrammingRepository.Owner.AUTHORED }
+                ?.let { programmes.programme(it.id(), it.revision()) }
+        return SuggestedSetup.of(
+                current?.settings(),
+                if (current == null) recentActual(60) else emptyList(),
+                now(),
+            )
+            .also { suggestedFrom = key to it }
     }
 
     private fun command(
@@ -195,7 +240,9 @@ class SharedStrengthGenerationCoordinator(
             val source = stored.execution().source()
             if (
                 source?.kind() == GymExecution.SourceKind.PROGRAMME &&
-                    source.id() == review.programme().id() &&
+                    // A workout started before 0.36 still names the older block.
+                    (source.id() == review.programme().id() ||
+                        source.id() == OlderProgrammes.olderId(review.programme().id())) &&
                     source.sessionId() in known
             )
                 ids.add(requireNotNull(source.sessionId()))
@@ -260,13 +307,8 @@ class SharedStrengthGenerationCoordinator(
             val running =
                 if (focus == PrimaryFocus.STRENGTH) emptyList()
                 else coaching.current()?.plan()?.workouts().orEmpty()
-            val easy =
-                setOf(
-                    WorkoutCategory.RECOVERY_RUN,
-                    WorkoutCategory.EASY_RUN,
-                    WorkoutCategory.ZONE_2_RUN,
-                )
-            val demanding = running.filter { it.category() !in easy }.map { it.date() }.toSet()
+            val demanding =
+                running.filter { RunConflicts.demanding(it.category()) }.map { it.date() }.toSet()
             // 0.30: every race ahead eases the lifting before it, by its priority.
             val season =
                 if (focus == PrimaryFocus.STRENGTH) RaceSeason(emptyList()) else season.season()
@@ -360,6 +402,9 @@ class SharedStrengthGenerationCoordinator(
                                 otherRaces,
                                 recoveryDays,
                                 goals.policy(),
+                                // Only the weeks just before the start shape a programme, so a
+                                // long history is not read in full.
+                                recentActual(RECENT_LIMIT),
                             )
                         )
                 }
@@ -383,7 +428,10 @@ class SharedStrengthGenerationCoordinator(
                     emptyList(),
                 )
             repository.save(draft, 0)
-            before.copy(draft = draft, notice = "Preview saved · activation is your choice.")
+            before.copy(
+                draft = draft,
+                notice = "Preview saved. Nothing starts until you choose Start.",
+            )
         }
 
     private fun edit(
@@ -441,6 +489,9 @@ class SharedStrengthGenerationCoordinator(
             )
         }
 
+    private fun sessionMinutes(): Int =
+        mutable.value.draft?.programme()?.settings()?.sessionMinutes() ?: 45
+
     private fun withSlots(
         workout: StrengthProgramme.Workout,
         slots: List<GymWorkoutDefinition.Slot>,
@@ -465,7 +516,8 @@ class SharedStrengthGenerationCoordinator(
         return StrengthProgramme.Workout(
             workout.id(),
             workout.date(),
-            if (ready.structure == null) StrengthWorkoutBudget.workoutMinutes(ready.slots)
+            if (ready.structure == null)
+                StrengthWorkoutBudget.workoutMinutes(ready.slots, sessionMinutes())
             else WorkoutDuration.estimatedMinutes(next),
             next,
             workout.notes(),
@@ -842,7 +894,7 @@ class SharedStrengthGenerationCoordinator(
             before.copy(
                 draft = next,
                 swapReview = null,
-                notice = "Replacement proposal saved. Review and activate when ready.",
+                notice = "Replacement saved. Review it and start it when you are ready.",
             )
         }
 
@@ -965,8 +1017,7 @@ class SharedStrengthGenerationCoordinator(
             repository.activate(reviewed, decisionId)
             before.copy(
                 draft = null,
-                notice =
-                    "Programme activated. Previous versions and all entered sets remain preserved.",
+                notice = "Programme started. Earlier versions and all your sets are kept.",
             )
         }
 }

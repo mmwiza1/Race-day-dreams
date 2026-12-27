@@ -445,7 +445,11 @@ public final class SqliteStrengthProgrammingRepository extends SqliteStoreAccess
                     var source = executions.load(summary.id()).execution().source();
                     if (source != null
                             && source.kind() == GymExecution.SourceKind.PROGRAMME
-                            && source.id().equals(proposed.id()))
+                            && (source.id().equals(proposed.id())
+                                    || source.id()
+                                            .equals(
+                                                    OlderProgrammes.INSTANCE.olderId(
+                                                            proposed.id()))))
                         throw new IllegalArgumentException(
                                 "Finish or discard the current gym workout before activating"
                                         + " changes to its programme. Its recorded sets and"
@@ -597,17 +601,9 @@ public final class SqliteStrengthProgrammingRepository extends SqliteStoreAccess
     }
 
     private static Set<String> completed(SQLiteDatabase db, String programmeId) {
-        var ids = new HashSet<String>();
-        try (var c =
-                db.rawQuery(
-                        "SELECT DISTINCT t.session_id FROM strength_programme_revisions p JOIN"
-                            + " strength_association_targets t ON t.programme_key=p.programme_id ||"
-                            + " ':v' || p.revision JOIN strength_sessions s ON s.id=t.actual_id"
-                            + " WHERE p.programme_id=?",
-                        new String[] {programmeId})) {
-            while (c.moveToNext()) ids.add(c.getString(0));
-        }
-        return ids;
+        return new HashSet<>(
+                org.racedaydreams.storage.SqliteGymAssociationsKt.completedGymSessions(
+                        new AndroidSqlConnection(() -> db), programmeId, "", true));
     }
 
     static boolean legacyId(SQLiteDatabase db, String id) {

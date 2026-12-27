@@ -65,14 +65,7 @@ fun SharedHistoricalStrengthForm(
     val unit = state.massUnit
     val busy = state.busy
     val create = {
-        HistoricalStrengthForm(
-            editing,
-            day,
-            state.exercises,
-            unit,
-            state.gymProgramme?.settings()?.effort()?.name == "RIR",
-            newId,
-        )
+        HistoricalStrengthForm(editing, day, state.exercises, unit, state.plansEffortAsRir(), newId)
     }
     var restored by rememberSaveable { mutableStateOf(false) }
     val form =
@@ -180,9 +173,7 @@ fun SharedHistoricalStrengthForm(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
-        StrengthWorkoutTitle(
-            if (editing != null) "Edit strength workout" else "Log strength workout"
-        )
+        StrengthWorkoutTitle(if (editing != null) "Edit strength workout" else "Log a past workout")
         if (restored)
             CoachCard {
                 Text(

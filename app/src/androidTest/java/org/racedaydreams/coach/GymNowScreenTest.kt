@@ -52,6 +52,7 @@ import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertNull
+import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Rule
@@ -65,14 +66,16 @@ import org.racedaydreams.coach.theme.DisciplineAppearance
 import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.data.CoachingStore
 import org.racedaydreams.data.DevelopmentStore
-import org.racedaydreams.data.GymProgrammeStore
+import org.racedaydreams.data.OlderGymBlocks
 import org.racedaydreams.data.SqliteGymExecutionRepository
+import org.racedaydreams.data.SqliteStrengthProgrammingRepository
 import org.racedaydreams.data.SqliteUserPreferencesRepository
 import org.racedaydreams.domain.settings.ColourDiscipline
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.GymExecution
 import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
+import org.racedaydreams.domain.strength.StrengthProgrammeEditor
 
 /** Production screens, feature orchestration and real SQLite; no mocked set acknowledgements. */
 @RunWith(AndroidJUnit4::class)
@@ -113,14 +116,12 @@ class GymNowScreenTest {
             .performScrollTo()
             .assertIsDisplayed()
             .assertIsEnabled()
-        listOf("Choose a workout", "Saved and recent").forEach {
+        listOf("Other ways to start", "Saved and recent workouts").forEach {
             compose.onNode(hasText(it) and isHeading()).performScrollTo().assertIsDisplayed()
         }
         listOf(
-                "Start planned workout",
-                "Quick workout",
-                "Build a workout",
-                "Design a workout for me",
+                "Generate a workout",
+                "Build my own workout",
                 "Favourite workouts",
                 "Repeat previous workout",
             )
@@ -131,9 +132,11 @@ class GymNowScreenTest {
                     .assertHeightIsAtLeast(48.dp)
                     .assertIsEnabled()
             }
-        click("Quick workout")
+        // UX-04: without a programme there is no planned workout to offer.
+        compose.onNodeWithText("Start planned workout").assertDoesNotExist()
+        click("Generate a workout")
         compose
-            .onNode(hasText("Quick workout") and isHeading())
+            .onNode(hasText("Generate a workout") and isHeading())
             .performScrollTo()
             .assertIsDisplayed()
         compose.onNodeWithText("Back to Gym Now").performScrollTo().assertIsDisplayed()
@@ -211,13 +214,13 @@ class GymNowScreenTest {
         assertEquals(entered, saved.exercises().single().sets().single())
         assertTrue(io { DevelopmentStore(application).gymLinks().isEmpty() })
         assertFalse(io { SqliteUserPreferencesRepository(application).load().isPresent })
-        assertNull(io { GymProgrammeStore(application).current() })
+        assertNull(io { OlderGymBlocks.current(application) })
     }
 
     @Test
     fun manualRowingAndCariocaSaveOnlyTheEnteredMeasurements() {
         install()
-        click("Design a workout for me")
+        click("Generate a workout")
         click("Rowing machine")
         compose.onNodeWithText("Rowing machine").assertIsSelected()
         compose.reviewRootCapture(application, "026-rower-equipment")
@@ -559,7 +562,7 @@ class GymNowScreenTest {
         val large = arguments.getString("largeText") == "true"
         val dark = arguments.getString("part2Evidence") == "dark" || large
         install(largeDark = large, darkTheme = dark)
-        click("Design a workout for me")
+        click("Generate a workout")
         click("Full gym")
         click("Chest")
         click("Shoulders")
@@ -599,9 +602,9 @@ class GymNowScreenTest {
         }
         assertTrue("At least one compatible preview alternative was exercised", swapped)
         assertNull(execution())
-        compose.onNodeWithText("Start generated workout").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Start this workout").performScrollTo().assertIsDisplayed()
         reviewCapture("gym-generated-start")
-        click("Start generated workout")
+        click("Start this workout")
         await { execution()?.origin() == GymExecution.Origin.GENERATED }
         assertTrue(execution()!!.actualSets().isEmpty())
         assertNull(execution()!!.source())
@@ -616,7 +619,7 @@ class GymNowScreenTest {
             largeDark = large,
             darkTheme = arguments.getString("part2Evidence") == "dark" || large,
         )
-        click("Design a workout for me")
+        click("Generate a workout")
         compose.onNodeWithText("Available time").performScrollTo()
         reviewCapture("gym-builder-choices")
         val advanced = compose.onNodeWithTag("gym-now-advanced-training-preferences")
@@ -678,18 +681,10 @@ class GymNowScreenTest {
     }
 
     @Test
-    fun quickAndGeneratedEntryFlowsReviewIntentionsAndStartWithDistinctOrigins() {
+    fun aGeneratedWorkoutIsReviewedStartedAndCanBeRepeatedAfterDiscarding() {
         install()
-        for ((entry, start, origin) in
-            listOf(
-                Triple("Quick workout", "Start quick workout", GymExecution.Origin.QUICK),
-                Triple(
-                    "Design a workout for me",
-                    "Start generated workout",
-                    GymExecution.Origin.GENERATED,
-                ),
-            )) {
-            click(entry)
+        repeat(2) {
+            click("Generate a workout")
             click("Review suggested workout")
             await { model.state.value.generated != null }
             val suggestion = requireNotNull(model.state.value.generated)
@@ -698,8 +693,8 @@ class GymNowScreenTest {
             assertEquals(setOf(GymWorkoutDefinition.EffortScale.RPE), scales.toSet())
             assertTrue(suggestion.explanation().contains("strength first priority"))
             assertNull(execution()?.completedSession())
-            click(start)
-            await { execution()?.origin() == origin }
+            click("Start this workout")
+            await { execution()?.origin() == GymExecution.Origin.GENERATED }
             assertTrue(execution()!!.slots().isNotEmpty())
             assertTrue(execution()!!.actualSets().isEmpty())
             assertNull(execution()!!.source())
@@ -710,14 +705,14 @@ class GymNowScreenTest {
             click("Done")
             await { model.state.value.unfinished.isEmpty() }
         }
-        assertNull(io { GymProgrammeStore(application).current() })
+        assertNull(io { OlderGymBlocks.current(application) })
         assertTrue(io { DevelopmentStore(application).gymLinks().isEmpty() })
     }
 
     @Test
     fun builtFavouriteAndRepeatPreserveIntentionsWithoutCopyingActualEvidence() {
         install()
-        click("Build a workout")
+        click("Build my own workout")
         enter("Workout name", "Bench practice")
         click("Add exercise")
         enter("Search by name or alias", "bench press")
@@ -770,8 +765,7 @@ class GymNowScreenTest {
 
     @Test
     fun earlyFinishRequiresChoiceAndRetainsTheStartedProgrammeVersion() {
-        val original = programme(1)
-        io { GymProgrammeStore(application).save(original) }
+        val original = io { OlderGymBlocks.upgraded(application, programme(laterSession = true)) }
         install()
         click("Start planned workout")
         click("Start this session")
@@ -784,7 +778,23 @@ class GymNowScreenTest {
             execution()!!.prescription()!!.slots().single().target()!!.referenceLoadKg()!!,
             0.0,
         )
-        io { GymProgrammeStore(application).save(programme(2)) }
+        fun changeProgramme() = io {
+            val programmes = SqliteStrengthProgrammingRepository(application)
+            val next =
+                StrengthProgrammeEditor.fewerSets(
+                        original,
+                        // The finished one can never be rewritten; a later one can.
+                        "later-session",
+                        LocalDate.now(),
+                        Instant.now(),
+                        emptySet(),
+                    )
+                    .proposed()
+            programmes.activate(next, programmes.currentReference(), "next", emptyList())
+        }
+        // An open workout keeps the programme it started from.
+        assertThrows(IllegalArgumentException::class.java) { changeProgramme() }
+        assertEquals(1, io { OlderGymBlocks.current(application)!!.revision() })
         enter("Actual load · kg", "60")
         enter("Actual repetitions", "6")
         click("Save actual set")
@@ -798,11 +808,15 @@ class GymNowScreenTest {
         compose.onNodeWithText("Finish early and save").performClick()
         await { execution()?.status() == GymExecution.Status.FINISHED }
         assertTrue(execution()!!.partial())
+        changeProgramme()
         val link = io { DevelopmentStore(application).gymLinks().getValue(executionId) }
-        assertEquals(GymProgrammeStore.key(original), link.versionKey())
+        assertEquals("${original.id()}:v1", link.versionKey())
         assertEquals("bench-session", link.prescribedSessionId())
-        assertEquals(original, io { GymProgrammeStore(application).versions().last() })
-        assertEquals(2, io { GymProgrammeStore(application).current()!!.version() })
+        assertEquals(
+            original,
+            io { SqliteStrengthProgrammingRepository(application).programme(original.id(), 1) },
+        )
+        assertEquals(2, io { OlderGymBlocks.current(application)!!.revision() })
         assertEquals(
             60.0,
             io {
@@ -1150,11 +1164,11 @@ class GymNowScreenTest {
         assertNull("Real gym operation failed: ${model.state.value.error}", model.state.value.error)
     }
 
-    private fun programme(version: Int): GymProgramme {
+    private fun programme(laterSession: Boolean = false): GymProgramme {
         val today = LocalDate.now()
         return GymProgramme(
             "screen-programme",
-            version,
+            1,
             Instant.now(),
             "Athlete accepted retained prescription",
             GymProgramme.Settings(
@@ -1169,29 +1183,33 @@ class GymNowScreenTest {
             ),
             today,
             today.plusDays(41),
-            listOf(
-                GymProgramme.Session(
-                    "bench-session",
-                    today,
-                    "Upper body",
-                    listOf(
-                        GymProgramme.Prescription(
-                            "bench-press",
-                            3,
-                            5,
-                            8,
-                            null,
-                            null,
-                            6,
-                            8,
-                            120,
-                            "Choose manageable actual load",
-                            if (version == 1) 80.0 else 82.5,
-                        )
-                    ),
-                    "Original prescription is retained when another version is accepted.",
+            listOfNotNull(
+                    "bench-session" to today,
+                    ("later-session" to today.plusDays(7)).takeIf { laterSession },
                 )
-            ),
+                .map { (id, date) ->
+                    GymProgramme.Session(
+                        id,
+                        date,
+                        "Upper body",
+                        listOf(
+                            GymProgramme.Prescription(
+                                "bench-press",
+                                3,
+                                5,
+                                8,
+                                null,
+                                null,
+                                6,
+                                8,
+                                120,
+                                "Choose manageable actual load",
+                                80.0,
+                            )
+                        ),
+                        "Original prescription is retained when another version is accepted.",
+                    )
+                },
             emptyList(),
         )
     }

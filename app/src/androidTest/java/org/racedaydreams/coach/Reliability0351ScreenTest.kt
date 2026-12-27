@@ -6,6 +6,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
+import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.time.*
 import org.junit.Assert.*
@@ -62,6 +63,8 @@ class Reliability0351ScreenTest {
         next()
         compose.onNodeWithTag("goal-problem").assert(hasText("race date", substring = true))
         compose.onNodeWithText("Race date").performScrollTo().performTextReplacement("${day.plusWeeks(12)}")
+        // The keyboard opens after typing and moves the page; close it before tapping.
+        closeSoftKeyboard()
         next()
         compose.onNodeWithText("Step 2 of 4 · Your approach").assertExists()
         next()
@@ -105,35 +108,17 @@ class Reliability0351ScreenTest {
     }
 
     private val gym =
-        GymProgramme(
+        strengthProgramme(
             "gym",
-            1,
-            Instant.now(),
-            "Accepted",
-            GymProgramme.Settings(
-                GymProgramme.Goal.GENERAL,
-                GymProgramme.Priority.STRENGTH_FIRST,
-                GymProgramme.Experience.BEGINNER,
-                setOf(day.dayOfWeek),
-                1,
-                setOf("full gym"),
-                45,
-                GymProgramme.Effort.RPE,
-            ),
             day,
-            day.plusDays(41),
-            listOf(
-                GymProgramme.Session(
-                    "gym/today",
-                    day,
-                    "Lower body strength",
-                    listOf(
-                        GymProgramme.Prescription("back-squat", 3, 5, 8, null, null, 6, 7, 120, "Controlled")
-                    ),
-                    "Original prescription",
-                )
+            Instant.now(),
+            plannedStrength(
+                "gym/today",
+                day,
+                "Lower body strength",
+                Instant.now(),
+                plannedSet("back-squat", 3, 5..8, rest = 120, effort = 6.0..7.0),
             ),
-            emptyList(),
         )
 
     /** NAV-06: a strength programme alone still fills the week, and each day opens its session. */
@@ -191,7 +176,7 @@ class Reliability0351ScreenTest {
                 createStrength = { actions.add("create") },
             )
         }
-        press("Create a strength programme")
+        press("Create gym programme")
         press("Set my goal")
         compose.runOnIdle { assertEquals(listOf("create", "goal"), actions) }
     }

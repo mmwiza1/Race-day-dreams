@@ -27,16 +27,16 @@ public final class GymNowWorkoutsTestSuite {
         reject(
                 () -> request(30, Set.of(), GymNowWorkouts.Focus.FULL_BODY),
                 "Unknown equipment is not silently treated as a full gym");
-        // 0.25 decision 3.2: 20 minutes is supported; 25 is still not a supported choice.
+        // 0.36: any length from 20 minutes to two hours can be asked for.
         ok(
                 request(20, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY).minutes() == 20,
                 "Twenty-minute one-off is supported");
         reject(
-                () -> request(25, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
+                () -> request(15, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
                 "Unsupported duration needs a supported choice");
         reject(
-                () -> request(31, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
-                "Duration is not silently rounded");
+                () -> request(121, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
+                "More than two hours is not a gym session");
         reject(
                 () -> request(45, Set.of("unknown-machine"), GymNowWorkouts.Focus.UPPER),
                 "Unknown equipment must be reviewed");
@@ -139,8 +139,7 @@ public final class GymNowWorkoutsTestSuite {
                                             "No unintended repeated exercise in one-off"
                                                     + " prescription");
                                     ok(
-                                            GymProgrammeGenerator.available(
-                                                    slot.exercise().id(), equipment),
+                                            SixWeeks.available(slot.exercise().id(), equipment),
                                             "No unavailable equipment is prescribed");
                                     equal(
                                             null,
@@ -176,7 +175,15 @@ public final class GymNowWorkoutsTestSuite {
                                                     + " compounds");
                                 boolean warned =
                                         result.limitations().stream()
-                                                .anyMatch(s -> s.contains("No upper-body pulling"));
+                                                .anyMatch(
+                                                        s ->
+                                                                s.contains("row")
+                                                                        && !s.contains(
+                                                                                "so rows do the"
+                                                                                    + " pulling")
+                                                                        && (s.contains("pull-up")
+                                                                                || s.contains(
+                                                                                        "not equivalent")));
                                 equal(
                                         focus != GymNowWorkouts.Focus.LOWER && !pull,
                                         warned,
@@ -262,7 +269,7 @@ public final class GymNowWorkoutsTestSuite {
                         request(30, Set.of("bodyweight"), GymNowWorkouts.Focus.UPPER));
         ok(
                 bodyweight.limitations().stream()
-                        .anyMatch(s -> s.contains("Core work is not a replacement")),
+                        .anyMatch(s -> s.contains("No row or pull-up fits")),
                 "Core-only fallback is never presented as equivalent pulling");
         var gym =
                 GymNowWorkouts.generate(

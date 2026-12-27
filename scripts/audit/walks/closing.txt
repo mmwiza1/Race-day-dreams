@@ -1,19 +1,19 @@
 # Corrections made after the first walks, and the steps those walks could not finish. Copies of journeys in the other files.
 == prog-make seed=hybrid audit
 tab:Strength
-stap:Create programme
+stap:Create gym programme
 pages:prog-home:4
 top
-stap:Generate from my preferences
+stap:Plan it for me
 wait:1
 pages:gen-form:5
-stap:Generate saved preview
+stap:Show programme preview
 wait:12
 pages:prog-preview:8
-stap:Review activation
+stap:Start this programme
 wait:2
 shot:prog-activate
-tap:Activate programme
+tap:Start programme
 wait:4
 shot:prog-active
 host:save active
@@ -32,10 +32,10 @@ pages:nav-cal-gym:4
 == end-live seed=hybrid
 tab:Strength
 tap:Gym now
-stap:Design a workout for me
+stap:Generate a workout
 stap:Review suggested workout
 wait:4
-stap:Start generated workout
+stap:Start this workout
 wait:4
 top
 field:1

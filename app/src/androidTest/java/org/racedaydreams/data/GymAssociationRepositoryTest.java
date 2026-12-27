@@ -29,7 +29,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
         gym = new SqliteGymExecutionRepository(getContext());
         programmes = new GymProgrammeStore(getContext());
         coaching = new CoachingStore(getContext());
-        programmes.save(plan(1));
+        OlderGymBlocks.save(getContext(), plan(1));
         finish("actual");
     }
 
@@ -55,7 +55,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
                 new DevelopmentStore(getContext()).gymLinks().get("actual").versionKey());
         assertEquals(original, gym.load("actual"));
         assertEquals(GymExecution.Origin.FREE, gym.load("actual").execution().origin());
-        programmes.save(plan(2));
+        OlderGymBlocks.save(getContext(), plan(2));
         var reverse = decision("reverse", p, GymWorkoutAssociation.Choice.KEEP_EXTRA);
         associations.decide(reverse);
         assertEquals(reverse, associations.current("actual"));
@@ -82,7 +82,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
         assertEquals(2, coaching.strength().size());
         assertNull(associations.current("other"));
         associations.decide(decision("extra", a, GymWorkoutAssociation.Choice.KEEP_EXTRA));
-        programmes.save(plan(2));
+        OlderGymBlocks.save(getContext(), plan(2));
         reject(
                 () ->
                         associations.decide(

@@ -144,7 +144,7 @@ abstract class GymBackupRestoreRepositoryContract {
                 settings = p.settings().copy(days = setOf(DayOfWeek.MONDAY)),
                 sessions = p.sessions().map { it.copy(date = day) },
             )
-        SqliteLegacyGymProgrammes(db, { at }, { "unused" }).save(plan)
+        OlderGymBlocks.save(db, plan)
         return plan
     }
 

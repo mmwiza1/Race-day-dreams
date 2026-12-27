@@ -16,6 +16,8 @@ The phone checks (REL-01, REL-02) can start now, beside any release.
 
 ## 0.36 Unified programme intelligence
 
+**All 8 findings resolved on 27 December 2026.** What was done and what still limits each: [FINDINGS.md](FINDINGS.md). Evidence: [22F assurance](../programme-intelligence-0.36/22F-ASSURANCE.md).
+
 - **Aim:** One way to make a programme, with workouts of the length asked for.
 - **Findings (8):** ARCH-02, COACH-05, UX-05, UX-03, UX-04, UI-05, COACH-06, UX-11
 - **Needs first:** 0.35.1. **Size:** L. **Risk:** High: existing older programmes must keep working.
@@ -67,6 +69,13 @@ The phone checks (REL-01, REL-02) can start now, beside any release.
 - **Athletes gain:** Depends on the choice.
 - **Checks:** Its own plan.
 - **Done when:** A written decision for each.
+
+## Added by the owner after the audit (27 December 2026)
+
+Recorded only. Neither is started without the owner's instruction.
+
+- **0.38, extra requirement: iPhone history filters.** iPhone's workout history gets the filters Android has, instead of only the Calendar list.
+- **Proposed 0.41, Exercise Wiki and Training Education.** For each exercise: fuller guidance, benefits, main and supporting adaptations, do's and don'ts, and how it helps particular sports.
 
 ## Every finding has a place
 

@@ -21,13 +21,13 @@ class SharedHomeAndStrengthTodayTest {
     private val day=LocalDate.of(2026,11,15)
     private val actions=mutableListOf<String>()
     private fun show(completed:Boolean=false,planned:Boolean=false,dark:Boolean=false,large:Boolean=false) {
-        val session=if(planned)GymProgramme.Session("session/id",day,"Upper",listOf(GymProgramme.Prescription("bench-press",2,6,8,null,null,6,8,120,"Original target")),"Original") else null
+        val session=if(planned)plannedStrength("session/id",day,"Upper",java.time.Instant.parse("2026-11-14T12:00:00Z"),plannedSet("bench-press",2,6..8,rest=120)) else null
         val summary=StrengthTodaySummary(session,completed,day.minusDays(6),if(planned)1 else 0,if(completed)1 else 0,if(completed)1 else 0,0,null)
         compose.setContent {
             val density=LocalDensity.current
             CompositionLocalProvider(LocalDensity provides Density(density.density,if(large)2f else 1f)) {
                 RaceDayTheme(darkTheme=dark,dynamicColour=false) {
-                    SharedStrengthTodayScreen(summary,day,"Sunday, 15 November",planned,if(planned)45 else null,{actions.add(it)},{actions.add("session:$it")},{actions.add("gym-now")})
+                    SharedStrengthTodayScreen(summary,day,"Sunday, 15 November",planned,{actions.add(it)},{actions.add("session:$it")},{actions.add("gym-now")})
                 }
             }
         }
@@ -46,7 +46,7 @@ class SharedHomeAndStrengthTodayTest {
         compose.onNode(hasText("0 / 1") and hasText("Programmed sessions done")).assertExists()
         compose.onNodeWithText("View workout details").performScrollTo().performClick()
         compose.runOnIdle {assertEquals(listOf("session:session/id"),actions)}
-        compose.onNodeWithText("Log today's workout").performScrollTo().performClick()
+        compose.onNodeWithText("Log this workout by hand").performScrollTo().performClick()
         compose.runOnIdle {assertEquals(listOf("session:session/id","strength?date=2026-11-15"),actions)}
     }
     @Test fun completedWorkoutAt200PercentKeepsEvidenceAndHistoryActionsScrollable() {

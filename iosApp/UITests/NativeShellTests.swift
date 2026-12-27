@@ -738,6 +738,8 @@ final class NativeShellTests: XCTestCase {
     func testDeletingAllAppDataStartsTheAppAgain() {
         let app = freshApp()
         tap("Focus on strength", in: app)
+        // 0.36: a strength-only athlete starts on Home and can make a programme, as on Android.
+        XCTAssertTrue(control("Create gym programme", in: app).waitForExistence(timeout: 30))
         selectTab("Progress", in: app)
         tapBarButton("Settings", in: app)
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
@@ -831,7 +833,7 @@ final class NativeShellTests: XCTestCase {
         selectTab("Strength", in: app)
         XCTAssertTrue(control("Gym now", in: app).waitForExistence(timeout: 15))
         tap("Gym now", in: app)
-        tap("Build a workout", in: app)
+        tap("Build my own workout", in: app)
         tap("Add exercise", in: app)
         tap("Bench Press", in: app)
     }

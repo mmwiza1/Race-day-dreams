@@ -9,7 +9,6 @@ public final class ExerciseExclusionTestSuite {
     private static final Instant NOW = Instant.parse("2026-10-28T12:00:00Z");
 
     public static void main(String[] args) {
-        var generator = new GymProgrammeGenerator();
         var excluded = Set.of("bench-press", "back-squat", "romanian-deadlift", "plank");
         for (var goal : GymProgramme.Goal.values())
             for (var experience : GymProgramme.Experience.values())
@@ -27,25 +26,19 @@ public final class ExerciseExclusionTestSuite {
                                         60,
                                         GymProgramme.Effort.RPE);
                         var original =
-                                generator.generate(
+                                SixWeeks.generate(
                                         "retained",
-                                        1,
                                         NOW,
-                                        "Before preference",
                                         settings,
                                         LocalDate.of(2026, 10, 28),
-                                        List.of(),
                                         List.of());
                         var before = original.sessions();
                         var result =
-                                generator.generate(
+                                SixWeeks.generate(
                                         "new",
-                                        1,
                                         NOW,
-                                        "Reviewed exclusions",
                                         settings,
                                         LocalDate.of(2026, 10, 28),
-                                        List.of(),
                                         List.of(),
                                         excluded,
                                         excluded);

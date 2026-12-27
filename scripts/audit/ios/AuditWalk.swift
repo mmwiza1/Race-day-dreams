@@ -217,6 +217,9 @@ final class AuditWalk: XCTestCase {
         continueAfterFailure = true
         let text = try String(contentsOfFile: folder + "/walks.txt", encoding: .utf8)
         var walk = "", bad = false, n = 0, failed: [String] = []
+        // A new simulator can time out on the test driver's first launch. This one is before any data is loaded, so
+        // that a later failure belongs to the app.
+        app.launch(); sleep(5)
         for raw in text.components(separatedBy: "\n") {
             var line = raw.trimmingCharacters(in: .whitespaces)
             if line.isEmpty || line.hasPrefix("#") || line.hasPrefix("a ") { continue }

@@ -24,6 +24,8 @@ import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import java.time.Duration
 import java.time.Instant
+import kotlin.coroutines.CoroutineContext
+import kotlin.coroutines.EmptyCoroutineContext
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
@@ -31,19 +33,17 @@ import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.data.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
 
-/**
- * UX26-006 on a GPS-recorded run with a route, splits, heart rate and one pause, through the real
- * recording store and detail screen. The route is synthetic.
- */
-@RunWith(AndroidJUnit4::class)
-class GpsRunDetailTest {
-    @get:Rule val compose = createComposeRule()
-    private val application = ApplicationProvider.getApplicationContext<Application>()
-    private val instrumentation = InstrumentationRegistry.getInstrumentation()
-    private val models = ViewModelStore()
-    private var scale by mutableFloatStateOf(1f)
-    private var dark by mutableStateOf(false)
-    private var state by mutableStateOf(CoachUiState(loading = false))
+/** A GPS-recorded run with a synthetic route, through the real recording store and detail screen. */
+abstract class GpsRunDetailFixture(effects: CoroutineContext) {
+    @OptIn(ExperimentalTestApi::class)
+    @get:Rule
+    val compose = createComposeRule(effectContext = effects)
+    protected val application = ApplicationProvider.getApplicationContext<Application>()
+    protected val instrumentation = InstrumentationRegistry.getInstrumentation()
+    protected val models = ViewModelStore()
+    protected var scale by mutableFloatStateOf(1f)
+    protected var dark by mutableStateOf(false)
+    protected var state by mutableStateOf(CoachUiState(loading = false))
 
     @Before fun clear() = SqliteUserPreferencesRepository(application).clear()
 
@@ -54,7 +54,7 @@ class GpsRunDetailTest {
     }
 
     /** 3.2 km round a loop at a changing pace, with a two-minute stop after 1.5 km. */
-    private fun record(): String {
+    protected fun record(): String {
         val start = Instant.parse("2026-11-15T09:00:00Z")
         val engine = RunMetricsEngine(0, start)
         var metres = 0.0
@@ -89,7 +89,7 @@ class GpsRunDetailTest {
         return store.finish(store.unfinished()!!, null)
     }
 
-    private fun show(id: String) {
+    protected fun show(id: String) {
         lateinit var model: CoachViewModel
         instrumentation.runOnMainSync {
             model = CoachViewModel(application, SavedStateHandle())
@@ -109,19 +109,19 @@ class GpsRunDetailTest {
         await("Your recorded route")
     }
 
-    private fun await(text: String) =
+    protected fun await(text: String) =
         compose.waitUntil(60_000) {
             compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         }
 
-    private fun top(text: String): Float =
+    protected fun top(text: String): Float =
         compose
             .onAllNodesWithText(text, substring = true)
             .fetchSemanticsNodes()
             .minOfOrNull { it.positionInRoot.y } ?: Float.NaN
 
     /** The page as consecutive screens, and how many screens down each part starts. */
-    private fun capture(name: String) {
+    protected fun capture(name: String) {
         compose.waitForIdle()
         val page = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))
         val screen = page.fetchSemanticsNode().size.height
@@ -157,7 +157,11 @@ class GpsRunDetailTest {
         page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -1_000_000f) }
         compose.waitForIdle()
     }
+}
 
+/** UX26-006 on a GPS-recorded run with a route, splits, heart rate and one pause. */
+@RunWith(AndroidJUnit4::class)
+class GpsRunDetailTest : GpsRunDetailFixture(EmptyCoroutineContext) {
     @Test
     fun representativeRunIsCaptured() {
         show(record())
@@ -202,36 +206,6 @@ class GpsRunDetailTest {
             )
             compose.onNodeWithText(content).performScrollTo().assertIsDisplayed()
         }
-    }
-
-    @Test
-    fun aCorrectedRunShowsItsNewFiguresWithoutTheOldSplits() {
-        val id = record()
-        show(id)
-        compose.onAllNodesWithText("Tap a split", substring = true).assertCountEquals(1)
-        FeatureStore(application)
-            .activityRepository()
-            .correctRun(id, 4000.0, Duration.ofSeconds(1100))
-        val corrected = FeatureStore(application).activities()
-        compose.runOnIdle { state = state.copy(activities = corrected) }
-        compose.waitUntil(60_000) {
-            compose
-                .onAllNodesWithTag("route-distance-corrected")
-                .fetchSemanticsNodes()
-                .isNotEmpty()
-        }
-        compose.onAllNodesWithText("Tap a split", substring = true).assertCountEquals(0)
-        compose.onAllNodesWithText("Fastest complete km", substring = true).assertCountEquals(0)
-        val words =
-            compose
-                .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text), true)
-                .fetchSemanticsNodes()
-                .flatMap { it.config[SemanticsProperties.Text] }
-                .map { it.text }
-        assertTrue(words.toString(), words.any { Regex("4\\.0( ?km)?").matches(it) })
-        assertTrue(words.toString(), words.any { "18:20" in it })
-        // The measured distance may not appear as this run's distance anywhere.
-        assertTrue(words.toString(), words.none { Regex("(^|\\D)3\\.1( ?km|$)").containsMatchIn(it) })
     }
 
     @Test

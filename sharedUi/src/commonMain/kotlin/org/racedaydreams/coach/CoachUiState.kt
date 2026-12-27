@@ -80,10 +80,10 @@ data class CoachUiState(
     val gymProgressionDecisions:
         List<org.racedaydreams.storage.LegacyGymProgrammePayloadJson.Decision> =
         emptyList(),
-    val gymProgramme: org.racedaydreams.domain.strength.GymProgramme? = null,
-    val authoredGymProgramme: org.racedaydreams.domain.strength.StrengthProgramme? = null,
+    val gymProgramme: org.racedaydreams.domain.strength.StrengthProgramme? = null,
     val strengthToday: org.racedaydreams.domain.presentation.StrengthTodaySummary? = null,
-    val gymVersions: List<org.racedaydreams.domain.strength.GymProgramme> = emptyList(),
+    /** Six-week blocks from before 0.36, for reading only. */
+    val olderGymVersions: List<org.racedaydreams.domain.strength.GymProgramme> = emptyList(),
     val exerciseExclusions:
         List<org.racedaydreams.domain.strength.ExerciseExclusionRepository.Exclusion> =
         emptyList(),

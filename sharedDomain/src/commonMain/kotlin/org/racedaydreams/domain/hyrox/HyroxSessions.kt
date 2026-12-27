@@ -269,7 +269,7 @@ object HyroxSessions {
 
     /** One change at a time: more rounds, then longer runs. */
     val runLevels: List<Pair<Int, Int>> =
-        listOf(2 to 400, 3 to 400, 3 to 600, 3 to 800, 4 to 800, 4 to 1000)
+        listOf(2 to 400, 3 to 400, 3 to 600, 3 to 800, 4 to 800, 4 to 1000, 5 to 1000)
 
     /** The same work with other equipment. It builds similar strength and is never the station. */
     private val substitutes: Map<HyroxStation, List<String>> =
@@ -343,6 +343,12 @@ object HyroxSessions {
             HyroxStation.ROW,
             HyroxStation.FARMERS_CARRY,
         )
+
+    /** How much work one session may hold; exercise choice stays with [level]. */
+    private fun limitLevel(request: Request) =
+        if (request.race.experience == HyroxExperience.EXPERIENCED)
+            GymProgramme.Experience.EXPERIENCED
+        else level(request)
 
     private fun level(request: Request) =
         if (request.race.beginner) GymProgramme.Experience.BEGINNER
@@ -576,6 +582,7 @@ object HyroxSessions {
                 ),
                 ((seconds + 59) / 60).coerceIn(1, 180),
                 (listOf(intro(request, slots)) +
+                        listOfNotNull(shorter(request, seconds)) +
                         why.map { (reason, names) ->
                             "${reason.text}: ${names.joinToString(", ")}."
                         } +
@@ -611,33 +618,40 @@ object HyroxSessions {
                         request.kind == Kind.EASY ||
                             request.ease ||
                             request.phase == HyroxPhase.TAPER -> 2
-                        request.race.beginner -> 3
-                        else -> 4
+                        else -> (if (request.race.beginner) 3 else 4) + grown(request)
                     }
                 for (count in most downTo 1) for (round in rounds downTo 2) {
                     val works = works(choose(request, count), round, false)
                     if (works.isEmpty()) continue
-                    assemble(
-                            block(
-                                request,
-                                WorkoutBlock.Kind.ROUNDS,
-                                works.indices.map { "hyrox-$it" },
-                                round,
-                                90,
-                                45,
-                            ),
-                            works.mapIndexed { index, (_, work) -> slot(index, work) },
+                    val slots = works.mapIndexed { index, (_, work) -> slot(index, work) }
+                    val block =
+                        block(
+                            request,
+                            WorkoutBlock.Kind.ROUNDS,
+                            works.indices.map { "hyrox-$it" },
+                            round,
+                            90,
+                            45,
                         )
-                        ?.let {
-                            return it
-                        }
+                    // Added rounds stay inside the work limit every conditioning session has.
+                    if (
+                        round > (if (request.race.beginner) 3 else 4) &&
+                            ConditioningCoach.workSeconds(block, slots) >
+                                ConditioningCoach.workLimit(limitLevel(request))
+                    )
+                        continue
+                    assemble(block, slots)?.let {
+                        return it
+                    }
                 }
                 return null
             }
             Kind.MIXED -> {
                 val start = request.runLevel ?: if (request.race.beginner) 0 else 1
                 val most =
-                    if (request.phase == HyroxPhase.SPECIFIC) runLevels.lastIndex
+                    if (request.phase == HyroxPhase.SPECIFIC)
+                        runLevels.lastIndex -
+                            if (request.minutes >= 75 && !request.race.beginner) 0 else 1
                     else if (request.race.beginner) 2 else 4
                 val level =
                     (start + request.planned / 2 - if (request.ease) 1 else 0).coerceIn(
@@ -749,6 +763,35 @@ object HyroxSessions {
             restSeconds = rest,
             stationRestSeconds = between,
         )
+
+    /**
+     * 0.36: a longer session adds one round after three steady weeks and a second after six, for
+     * athletes with the time. A first race, taper, lighter week or strength day never gets more.
+     */
+    private fun grown(request: Request): Int =
+        when {
+            request.strength.isNotEmpty() || request.minutes < 60 -> 0
+            request.planned >= 6 && request.minutes >= 75 && !request.race.beginner -> 2
+            request.planned >= 3 -> 1
+            else -> 0
+        }
+
+    /** Why a session uses clearly less than the time chosen, or null when it does not. */
+    private fun shorter(request: Request, seconds: Int): String? {
+        if (request.setup != null || request.kind == Kind.FULL || request.kind == Kind.EASY)
+            return null
+        if (seconds * 100 >= request.minutes * 60 * SessionPlan.TARGET_PERCENT) return null
+        return "This is about ${(seconds + 59) / 60} of your ${request.minutes} minutes: " +
+            when {
+                request.phase == HyroxPhase.TAPER -> "it stays short so you arrive fresh."
+                request.ease -> "it stays short on a lighter week."
+                request.race.beginner ->
+                    "enough of this work while it is new to you. It grows as the weeks go on."
+                request.planned < 6 -> "rounds and distances grow as you complete steady weeks."
+                else -> "more hard work in one session would mostly add tiredness."
+            } +
+            " Finish early, or use the time for easy movement or stretching."
+    }
 
     private fun intro(request: Request, slots: List<Slot>): String {
         val metres =

@@ -464,7 +464,7 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
                                         "Preserved")),
                         Collections.emptyList());
         var oldStore = new GymProgrammeStore(getContext());
-        oldStore.save(legacy);
+        OlderGymBlocks.save(getContext(), legacy);
         var oldReference = new Reference(Owner.LEGACY, "legacy", 1);
         assertEquals(oldReference, repository.currentReference());
         var p = programme();
@@ -490,7 +490,6 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
         repository.activate(p, oldReference, "accept", Collections.emptyList());
         assertNull(oldStore.current());
         assertEquals(legacy, oldStore.version("legacy", 1));
-        rejects(() -> oldStore.save(legacy));
         var backups = new SqliteBackupRepository(getContext());
         var data = backups.exportUserData();
         backups.restoreUserData(data, false);

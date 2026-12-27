@@ -29,6 +29,7 @@ import org.racedaydreams.domain.presentation.DashboardAnalytics
 import org.racedaydreams.domain.presentation.DashboardAnalytics.Period
 import org.racedaydreams.domain.presentation.StrengthCoachingNotes
 import org.racedaydreams.domain.presentation.StrengthReport
+import org.racedaydreams.domain.strength.OlderProgrammes
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
@@ -49,10 +50,10 @@ enum class ProgressLink(val title: String, val summary: String) {
 /** Existing Strength destinations; each platform shows the ones it supports. */
 enum class StrengthLink(val title: String, val summary: String) {
     GYM_NOW("Gym now", "Start a planned or spontaneous workout"),
-    LOG("Log workout", "Record what you actually did"),
+    LOG("Log a past workout", "Record what you actually did"),
     PROGRAMME("Gym programme", "Your strength programme"),
     /** Only offered while there is no programme. */
-    CREATE("Create programme", "Goal, days, time and equipment"),
+    CREATE("Create gym programme", "Goal, days, time and equipment"),
     ANALYTICS("Strength trends", "Working sets and exercise frequency"),
     PBS("PBs & progression", "Recorded bests and history"),
     MILESTONES("Recorded milestones", "Recognition from genuine training"),
@@ -836,10 +837,7 @@ private fun SummaryColumn(
 
 /** Scheduled programme sessions and those completed, using the calendar's gym link rules. */
 internal fun programmeSchedule(s: CoachUiState): Pair<List<Pair<String, LocalDate>>, Set<String>>? {
-    val sessions =
-        s.authoredGymProgramme?.workouts()?.map { it.id() to it.date() }
-            ?: s.gymProgramme?.sessions()?.map { it.id() to it.date() }
-            ?: return null
+    val sessions = s.gymProgramme?.workouts()?.map { it.id() to it.date() } ?: return null
     return sessions to programmeLinks(s).keys
 }
 
@@ -848,20 +846,12 @@ internal fun programmeSchedule(s: CoachUiState): Pair<List<Pair<String, LocalDat
  * another programme, a later version or a deleted workout does not count, as on Home.
  */
 internal fun programmeLinks(s: CoachUiState): Map<String, String> {
-    val authored = s.authoredGymProgramme
-    val (id, version) =
-        if (authored != null) authored.id() to authored.revision()
-        else s.gymProgramme?.let { it.id() to it.version() } ?: return emptyMap()
+    val programme = s.gymProgramme ?: return emptyMap()
     val recorded = s.strengthSessions.map { it.id() }.toSet()
     return s.gymLinks.values
         .filter { link ->
-            val linked =
-                link
-                    .versionKey()
-                    .takeIf { it.startsWith("$id:v") }
-                    ?.removePrefix("$id:v")
-                    ?.toIntOrNull()
-            link.actualSessionId() in recorded && linked != null && linked in 1..version
+            link.actualSessionId() in recorded &&
+                OlderProgrammes.counts(link.versionKey(), programme.id(), programme.revision())
         }
         .associate { it.prescribedSessionId() to it.actualSessionId() }
 }
@@ -883,13 +873,7 @@ internal fun rememberProgrammeCompletion(
     report: StrengthReport.Report,
     today: LocalDate,
 ): DashboardAnalytics.PlanCompletion? =
-    remember(
-        state.authoredGymProgramme,
-        state.gymProgramme,
-        state.gymLinks,
-        state.strengthSessions,
-        report,
-    ) {
+    remember(state.gymProgramme, state.gymLinks, state.strengthSessions, report) {
         programmeSchedule(state)?.let { (scheduled, completed) ->
             DashboardAnalytics.programmeCompletion(
                 scheduled,
@@ -943,22 +927,12 @@ fun SharedStrengthDashboard(
     val report = snapshot?.let { rememberStrengthReport(it, today, range) }
     val format = StrengthFormat(state.massUnit, shortDate, friendlyDate, decimal)
     val schedule =
-        remember(
-            state.authoredGymProgramme,
-            state.gymProgramme,
-            state.gymLinks,
-            state.strengthSessions,
-        ) {
+        remember(state.gymProgramme, state.gymLinks, state.strengthSessions) {
             programmeSchedule(state)
         }
     val next =
         remember(schedule, today) {
-            StrengthCoachingNotes.nextSession(
-                state.authoredGymProgramme,
-                state.gymProgramme,
-                schedule?.second.orEmpty(),
-                today,
-            )
+            StrengthCoachingNotes.nextSession(state.gymProgramme, schedule?.second.orEmpty(), today)
         }
     val hybrid = state.currentPlan != null || state.plannedWorkouts.isNotEmpty()
     val notes =

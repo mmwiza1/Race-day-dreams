@@ -18,7 +18,6 @@ import org.racedaydreams.domain.*
 import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.presentation.StrengthTodaySummary
 import org.racedaydreams.domain.settings.PrimaryFocus
-import org.racedaydreams.domain.strength.GymProgramme
 
 /** Full existing Home UI, original Android formatters/routes, fixed test clock and real targets. */
 @RunWith(AndroidJUnit4::class)
@@ -143,7 +142,6 @@ class SharedHomeScreenTest {
                                 day,
                                 "Tuesday, 17 November",
                                 false,
-                                null,
                                 { actions.add(it) },
                                 { actions.add("session:$it") },
                                 { actions.add("gym-now") },
@@ -330,46 +328,17 @@ class SharedHomeScreenTest {
     /** A hybrid athlete's day with a planned run and a gym programme session on the same date. */
     private fun hybridSameDay(): CoachUiState {
         val gym =
-            GymProgramme(
+            strengthProgramme(
                 "gym/one",
-                1,
-                Instant.parse("2026-11-16T12:00:00Z"),
-                "Athlete accepted programme",
-                GymProgramme.Settings(
-                    GymProgramme.Goal.SUPPORT_RUNNING,
-                    GymProgramme.Priority.RUNNING_FIRST,
-                    GymProgramme.Experience.INTERMEDIATE,
-                    setOf(day.dayOfWeek),
-                    1,
-                    setOf("full gym"),
-                    45,
-                    GymProgramme.Effort.RPE,
-                ),
                 day,
-                day.plusDays(41),
-                listOf(
-                    GymProgramme.Session(
-                        "gym/today",
-                        day,
-                        "Lower body strength",
-                        listOf(
-                            GymProgramme.Prescription(
-                                "back-squat",
-                                3,
-                                5,
-                                8,
-                                null,
-                                null,
-                                6,
-                                7,
-                                120,
-                                "Controlled working sets",
-                            )
-                        ),
-                        "Original prescription",
-                    )
+                Instant.parse("2026-11-16T12:00:00Z"),
+                plannedStrength(
+                    "gym/today",
+                    day,
+                    "Lower body strength",
+                    Instant.parse("2026-11-16T12:00:00Z"),
+                    plannedSet("back-squat", 3, 5..8, rest = 120, effort = 6.0..7.0),
                 ),
-                emptyList(),
             )
         return state().copy(primaryFocus = PrimaryFocus.HYBRID, gymProgramme = gym)
     }
@@ -386,10 +355,10 @@ class SharedHomeScreenTest {
         compose.onNode(hasText("Start with Live Coach") and inHero).performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf("execute/version%2Fone/today%2Fone"), actions) }
         compose
-            .onNode(hasText("Log today's strength workout") and inCompanion and inHero)
+            .onNode(hasText("Start strength workout") and inCompanion and inHero)
             .performScrollTo()
             .performClick()
-        compose.runOnIdle { assertEquals("strength?date=$day", actions.last()) }
+        compose.runOnIdle { assertEquals("gym-now", actions.last()) }
         compose
             .onNode(hasText("View strength session") and inCompanion and inHero)
             .performScrollTo()
@@ -399,7 +368,7 @@ class SharedHomeScreenTest {
             assertEquals(3, actions.size)
             // Presentation only: neither prescription is changed by opening it.
             assertEquals(5.0, original.currentPlan!!.plan().workouts().first().distanceKm()!!, 0.0)
-            assertEquals(day, original.gymProgramme!!.sessions().single().date())
+            assertEquals(day, original.gymProgramme!!.workouts().single().date())
             assertTrue(original.strengthSessions.isEmpty())
         }
     }

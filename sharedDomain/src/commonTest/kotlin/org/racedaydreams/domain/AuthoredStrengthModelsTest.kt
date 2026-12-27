@@ -284,23 +284,29 @@ class AuthoredStrengthModelsTest {
         assertFailsWith<IllegalArgumentException> { StrengthProgramme.text("", 120, true, "notes") }
     }
 
+    /** Minutes saved by 0.35.1 and earlier are still recognised as this app's own estimate. */
     @Test
-    fun budgetKeepsOriginalOptionalRestAndDistanceRounding() {
-        assertEquals(4, StrengthWorkoutBudget.workoutMinutes(emptyList()))
-        assertEquals(
-            1,
-            StrengthWorkoutBudget.exerciseMinutes(
-                Target(1, null, null, null, 0.24999999999999997, null, 0, null)
-            ),
-        )
-        assertEquals(
-            2,
-            StrengthWorkoutBudget.exerciseMinutes(Target(1, null, null, null, 0.25, null, 0, null)),
-        )
-        assertTrue(
-            StrengthWorkoutBudget.exerciseMinutes(target.copy(sets = 3, restSeconds = null)) >
-                StrengthWorkoutBudget.exerciseMinutes(target.copy(sets = 3, restSeconds = 0))
-        )
-        assertFailsWith<IllegalArgumentException> { StrengthWorkoutBudget.exerciseMinutes(null) }
+    fun savedMinutesFromEarlierVersionsAreStillRecognised() {
+        val slots =
+            listOf(
+                GymWorkoutDefinition.Slot(
+                    "s",
+                    ExerciseCatalog.definition("back-squat")!!.exercise(),
+                    target,
+                    null,
+                )
+            )
+        val now = StrengthWorkoutBudget.workoutMinutes(slots)
+        fun workout(minutes: Int) =
+            StrengthProgramme.Workout(
+                "w",
+                CalendarDates.of(2026, 12, 28),
+                minutes,
+                GymWorkoutDefinition("w", 1, Instants.ofEpochSecond(0), "Squat", slots),
+                null,
+            )
+        assertTrue(StrengthWorkoutBudget.isEstimate(workout(now)))
+        assertEquals(now, workout(now).estimatedMinutes())
+        assertFalse(StrengthWorkoutBudget.isEstimate(workout(170)))
     }
 }

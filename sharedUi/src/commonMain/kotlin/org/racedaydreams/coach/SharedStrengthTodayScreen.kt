@@ -23,7 +23,6 @@ fun SharedStrengthTodayScreen(
     today: LocalDate,
     dateLabel: String,
     hasProgramme: Boolean,
-    legacyMinutes: Int?,
     open: (String) -> Unit,
     openSession: (String) -> Unit,
     gymNow: (() -> Unit)? = null,
@@ -48,24 +47,27 @@ fun SharedStrengthTodayScreen(
             Modifier.testTag("today-hero"),
         ) {
             val session = summary.today()
-            val authored = summary.authoredToday()
-            if (authored != null) {
-                HeroTitle(authored.definition().title())
+            if (session != null) {
+                HeroTitle(session.definition().title())
                 StatRow(
                     listOf(
-                        Stat("Exercises", "${authored.definition().slots().size}"),
-                        Stat("About", "${authored.estimatedMinutes()}", "min"),
+                        Stat("Exercises", "${session.definition().slots().size}"),
+                        Stat("About", "${session.estimatedMinutes()}", "min"),
                     )
                 )
-                ExercisePreview(authored.definition().slots().map { it.exercise().name() })
+                ExercisePreview(session.definition().slots().map { it.exercise().name() })
                 if (summary.todayCompleted())
                     Text("Actual workout recorded and explicitly linked to this session.")
                 else if (gymNow != null)
                     HeroPrimaryAction(Discipline.STRENGTH, "Start planned workout", gymNow)
                 HeroSecondaryActions(
-                    listOf("View workout details" to { openSession(authored.id()) })
+                    buildList {
+                        if (!summary.todayCompleted())
+                            add("Log this workout by hand" to { open("strength?date=$today") })
+                        add("View workout details" to { openSession(session.id()) })
+                    }
                 )
-            } else if (session == null) {
+            } else {
                 HeroTitle("Your day, your choice")
                 Text(
                     if (!hasProgramme)
@@ -73,41 +75,10 @@ fun SharedStrengthTodayScreen(
                     else "No gym session is planned today. Rest or train independently."
                 )
                 if (!hasProgramme)
-                    HeroPrimaryAction(Discipline.STRENGTH, "Create a gym programme") {
+                    HeroPrimaryAction(Discipline.STRENGTH, "Create gym programme") {
                         open("gym-programme-templates")
                     }
                 else HeroSecondaryActions(listOf("View gym programme" to { open("gym") }))
-            } else {
-                HeroTitle(session.title())
-                StatRow(
-                    listOf(
-                        Stat("Exercises", "${session.exercises().size}"),
-                        Stat(
-                            "About",
-                            "${session.estimatedMinutes(requireNotNull(legacyMinutes))}",
-                            "min",
-                        ),
-                    )
-                )
-                ExercisePreview(
-                    session.exercises().map {
-                        ExerciseCatalog.definition(it.exerciseId())?.exercise()?.name()
-                            ?: "Retained exercise"
-                    }
-                )
-                if (summary.todayCompleted()) {
-                    Text("Actual workout recorded and explicitly linked to this session.")
-                } else {
-                    if (gymNow != null)
-                        HeroPrimaryAction(Discipline.STRENGTH, "Start planned workout", gymNow)
-                }
-                HeroSecondaryActions(
-                    buildList {
-                        if (!summary.todayCompleted())
-                            add("Log today's workout" to { open("strength?date=$today") })
-                        add("View workout details" to { openSession(session.id()) })
-                    }
-                )
             }
         }
 
@@ -137,7 +108,7 @@ fun SharedStrengthTodayScreen(
                         gymNow,
                     )
                 else
-                    QuickStart("Log a spontaneous workout", Glyph.LIST, Discipline.STRENGTH) {
+                    QuickStart("Log a past workout", Glyph.LIST, Discipline.STRENGTH) {
                         open("strength/log")
                     },
                 // PA26-009: climbers reach a session, history and progress from Home in one tap.

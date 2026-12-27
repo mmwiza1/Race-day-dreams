@@ -140,7 +140,7 @@ class UserExperience029LayoutTest {
                     "Strength",
                     "Start a workout or log one you've done.",
                     "Gym now" to {},
-                    listOf("Log workout" to {}, "Gym programme" to {}, "Exercises" to {}),
+                    listOf("Log a past workout" to {}, "Gym programme" to {}, "Exercises" to {}),
                 )
                 StatRow(
                     listOf(Stat("Workouts recorded", "12"), Stat("Exercises with a PB, 28 days", "3"))
@@ -159,7 +159,7 @@ class UserExperience029LayoutTest {
         }
         look(1.3f)
         capture("07-strength-hero-130-text")
-        for (label in listOf("Log workout", "Gym programme", "Exercises", "Bouldering"))
+        for (label in listOf("Log a past workout", "Gym programme", "Exercises", "Bouldering"))
             assertTouchable(compose.onNodeWithText(label))
     }
 

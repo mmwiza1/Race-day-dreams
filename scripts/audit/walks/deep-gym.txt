@@ -33,7 +33,7 @@ stap:Close
 == deep-block seed=hybrid audit
 tab:Strength
 tap:Gym now
-stap:Build a workout
+stap:Build my own workout
 stap:Plan by time or blocks
 pages:blocks:3
 stap:Add block
@@ -44,7 +44,7 @@ pages:block-saved:3
 == deep-newdraft seed=hybrid
 tab:Strength
 tap:Gym now
-stap:Build a workout
+stap:Build my own workout
 stap:Workout name
 type:Audit legs
 hide
@@ -64,7 +64,7 @@ wait:3
 pages:builder-live:3
 == deep-log seed=hybrid audit
 tab:Strength
-tap:Log workout
+tap:Log a past workout
 stap:Find an exercise
 type:Back Squat
 hide
@@ -75,7 +75,7 @@ back
 pages:log-guard:1
 == deep-block-log seed=hybrid
 tab:Strength
-tap:Log workout
+tap:Log a past workout
 stap:Add a block
 pages:log-block:3
 stap:Save block

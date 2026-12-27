@@ -277,46 +277,17 @@ class SharedTrainingPlanScreenTest {
                 plan,
             )
         val gym =
-            org.racedaydreams.domain.strength.GymProgramme(
+            strengthProgramme(
                 "gym/one",
-                1,
-                Instant.parse("2026-11-16T12:00:00Z"),
-                "Athlete accepted programme",
-                org.racedaydreams.domain.strength.GymProgramme.Settings(
-                    org.racedaydreams.domain.strength.GymProgramme.Goal.SUPPORT_RUNNING,
-                    org.racedaydreams.domain.strength.GymProgramme.Priority.RUNNING_FIRST,
-                    org.racedaydreams.domain.strength.GymProgramme.Experience.INTERMEDIATE,
-                    setOf(day.plusDays(1).dayOfWeek),
-                    1,
-                    setOf("full gym"),
-                    45,
-                    org.racedaydreams.domain.strength.GymProgramme.Effort.RPE,
-                ),
                 day,
-                day.plusDays(41),
-                listOf(
-                    org.racedaydreams.domain.strength.GymProgramme.Session(
-                        "gym/wednesday",
-                        day.plusDays(1),
-                        "Lower body strength",
-                        listOf(
-                            org.racedaydreams.domain.strength.GymProgramme.Prescription(
-                                "back-squat",
-                                3,
-                                5,
-                                8,
-                                null,
-                                null,
-                                6,
-                                7,
-                                120,
-                                "Controlled working sets",
-                            )
-                        ),
-                        "Original prescription",
-                    )
+                Instant.parse("2026-11-16T12:00:00Z"),
+                plannedStrength(
+                    "gym/wednesday",
+                    day.plusDays(1),
+                    "Lower body strength",
+                    Instant.parse("2026-11-16T12:00:00Z"),
+                    plannedSet("back-squat", 3, 5..8, rest = 120, effort = 6.0..7.0),
                 ),
-                emptyList(),
             )
         return base.copy(currentPlan = version, planVersions = listOf(version), gymProgramme = gym)
     }
@@ -360,7 +331,7 @@ class SharedTrainingPlanScreenTest {
             .assertExists()
         compose.runOnIdle {
             assertEquals(3, original.currentPlan!!.plan().workouts().size)
-            assertEquals(day.plusDays(1), original.gymProgramme!!.sessions().single().date())
+            assertEquals(day.plusDays(1), original.gymProgramme!!.workouts().single().date())
             assertFalse(actions.contains("generate"))
         }
     }

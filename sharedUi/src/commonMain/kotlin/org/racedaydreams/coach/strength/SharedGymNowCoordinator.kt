@@ -94,8 +94,7 @@ data class GymNowState(
     val busy: Boolean = false,
     val error: String? = null,
     val notice: String? = null,
-    val programme: GymProgramme? = null,
-    val authoredProgramme: StrengthProgramme? = null,
+    val programme: StrengthProgramme? = null,
     val unfinished: List<GymExecutionRepository.Summary> = emptyList(),
     val favourites: List<GymWorkoutDefinition> = emptyList(),
     val favouritePage: Int = 0,
@@ -110,6 +109,10 @@ data class GymNowState(
     val builder: GymBuilderDraft,
     val generated: GymNowWorkouts.Suggestion? = null,
     val generatedSwap: GeneratedWorkoutSwap? = null,
+    /** 0.36: goal exercises this suggestion cannot train with the chosen equipment. */
+    val generatedMissingGoals: List<MissingGoal> = emptyList(),
+    /** 0.36 (UX-11): what a new suggestion can start from, and where that came from. */
+    val suggested: SuggestedSetup = SuggestedSetup(),
     val finishEarlyRequired: Boolean = false,
     val substitution: GymSwapState? = null,
     val association: GymAssociationCoordinator.View? = null,
@@ -220,8 +223,8 @@ class SharedGymNowCoordinator(
     associationRepository: GymAssociationRepository,
     private val programming: StrengthProgrammingRepository,
     private val coaching: CoachingRepository,
-    private val currentProgramme: () -> GymProgramme?,
-    private val programmeVersion: (String, Int) -> GymProgramme?,
+    /** Workouts started before 0.36 still name the older block they came from. */
+    private val olderProgramme: (String, Int) -> GymProgramme?,
     private val favouriteWorkouts: (Int, Int) -> List<GymWorkoutDefinition>,
     private val recentActual: (Int) -> List<StrengthSession>,
     private val finishedActualIds: (List<String>) -> Set<String>,
@@ -442,22 +445,18 @@ class SharedGymNowCoordinator(
     }
 
     private fun experience(state: GymNowState): GymProgramme.Experience =
-        state.authoredProgramme?.settings()?.experience()
-            ?: state.programme?.settings()?.experience()
-            ?: GymProgramme.Experience.BEGINNER
+        state.programme?.settings()?.experience() ?: GymProgramme.Experience.BEGINNER
 
     private fun programmeRower(state: GymNowState, execution: GymExecution): Boolean {
         val source =
             execution.source()?.takeIf { it.kind() == GymExecution.SourceKind.PROGRAMME }
                 ?: return false
-        val authored =
-            state.authoredProgramme?.takeIf {
-                it.id() == source.id() && it.revision() == source.revision()
+        val programme =
+            state.programme?.takeIf {
+                it.id() == source.id() && it.revision() == source.revision() ||
+                    it.id() == OlderProgrammes.convertedId(source.id())
             }
-        val legacy =
-            state.programme?.takeIf { it.id() == source.id() && it.version() == source.revision() }
-        return Equipment.ROWER in authored?.settings()?.equipment().orEmpty() ||
-            "rowing machine" in legacy?.settings()?.equipment().orEmpty()
+        return Equipment.ROWER in programme?.settings()?.equipment().orEmpty()
     }
 
     private fun preparationEquipment(
@@ -741,8 +740,7 @@ class SharedGymNowCoordinator(
     private data class Panel(
         val restPreferences: GymRestTimer.Preferences,
         val restTimer: GymRestTimer?,
-        val programme: GymProgramme?,
-        val authoredProgramme: StrengthProgramme?,
+        val programme: StrengthProgramme?,
         val unfinished: List<GymExecutionRepository.Summary>,
         val favourites: List<GymWorkoutDefinition>,
         val hasMore: Boolean,
@@ -758,7 +756,27 @@ class SharedGymNowCoordinator(
         val plates: PlateSetups,
         val structures: List<StructureTemplate>,
         val cues: BlockCues,
+        val suggested: SuggestedSetup,
     )
+
+    private var suggestedFrom: Pair<Any, SuggestedSetup>? = null
+
+    /** Read again only when the programme or the newest workout changes, not after every set. */
+    private fun suggested(
+        programme: StrengthProgramme?,
+        recent: List<StrengthSession>,
+    ): SuggestedSetup {
+        val key = Triple(programme?.id(), programme?.revision(), recent.firstOrNull()?.id())
+        suggestedFrom
+            ?.takeIf { it.first == key }
+            ?.let {
+                return it.second
+            }
+        val history = if (programme == null && recent.isNotEmpty()) recentActual(60) else recent
+        return SuggestedSetup.of(programme?.settings(), history, now()).also {
+            suggestedFrom = key to it
+        }
+    }
 
     private fun panel(page: Int): Panel {
         val saved = favouriteWorkouts(21, page * 20)
@@ -791,7 +809,6 @@ class SharedGymNowCoordinator(
         return Panel(
             tools.preferences(),
             rest,
-            if (authored == null) currentProgramme() else null,
             authored,
             unfinished,
             saved.take(20),
@@ -809,6 +826,7 @@ class SharedGymNowCoordinator(
             PlateSettings.read(settings),
             structures.all(),
             BlockCues.read(settings),
+            suggested(authored, recent),
         )
     }
 
@@ -934,9 +952,6 @@ class SharedGymNowCoordinator(
                             error = failure,
                             programme =
                                 if (fresh != null) fresh!!.programme else previous.programme,
-                            authoredProgramme =
-                                if (fresh != null) fresh!!.authoredProgramme
-                                else previous.authoredProgramme,
                             unfinished = fresh?.unfinished ?: previous.unfinished,
                             favourites = fresh?.favourites ?: previous.favourites,
                             hasMoreFavourites = fresh?.hasMore ?: previous.hasMoreFavourites,
@@ -960,6 +975,7 @@ class SharedGymNowCoordinator(
                             plates = fresh?.plates ?: previous.plates,
                             structures = fresh?.structures ?: previous.structures,
                             cues = fresh?.cues ?: previous.cues,
+                            suggested = fresh?.suggested ?: previous.suggested,
                         )
                         .let { next ->
                             // 0.28 UX26-014: a finished generated workout must not leave its
@@ -968,12 +984,13 @@ class SharedGymNowCoordinator(
                             val finished = snapshot?.accepted()?.execution()
                             if (
                                 finished?.status() == GymExecution.Status.FINISHED &&
-                                    (finished.origin() == GymExecution.Origin.GENERATED ||
-                                        finished.origin() == GymExecution.Origin.QUICK) &&
+                                    finished.prescription()?.id() ==
+                                        next.generated?.definition()?.id() &&
                                     next.generated != null
                             )
                                 next.copy(
                                     generated = null,
+                                    generatedMissingGoals = emptyList(),
                                     generatedSwap = null,
                                     generatedPreparation = null,
                                     generatedEstimateMinutes = null,
@@ -996,39 +1013,21 @@ class SharedGymNowCoordinator(
         }
 
     fun startPlanned(sessionId: String, onReady: () -> Unit) {
-        val selectedProgramme = mutable.value.programme
-        val selectedAuthored = mutable.value.authoredProgramme
+        val selected = mutable.value.programme
         start(onReady) {
             val reference = programming.currentReference()
-            val prepared =
-                if (selectedAuthored != null) {
-                    require(
-                        reference?.owner() == StrengthProgrammingRepository.Owner.AUTHORED &&
-                            reference.id() == selectedAuthored.id() &&
-                            reference.revision() == selectedAuthored.revision()
-                    ) {
-                        "The programme changed. Review the refreshed session before starting."
-                    }
-                    val programme =
-                        programming.programme(reference.id(), reference.revision())
-                            ?: error("The preserved authored programme is missing.")
-                    GymWorkoutAdapter.fromAuthoredProgramme(programme, sessionId)
-                } else {
-                    val programme = currentProgramme() ?: error("There is no active gym programme.")
-                    require(
-                        selectedProgramme != null &&
-                            selectedProgramme.id() == programme.id() &&
-                            selectedProgramme.version() == programme.version() &&
-                            reference?.owner() == StrengthProgrammingRepository.Owner.LEGACY
-                    ) {
-                        "The programme changed. Review the refreshed session before starting."
-                    }
-                    GymWorkoutAdapter.fromProgramme(
-                        programme,
-                        sessionId,
-                        coaching.exercises().associateBy { it.id() },
-                    )
-                }
+            require(
+                selected != null &&
+                    reference?.owner() == StrengthProgrammingRepository.Owner.AUTHORED &&
+                    reference.id() == selected.id() &&
+                    reference.revision() == selected.revision()
+            ) {
+                "The programme changed. Review the refreshed session before starting."
+            }
+            val programme =
+                programming.programme(reference.id(), reference.revision())
+                    ?: error("The preserved programme is missing.")
+            val prepared = GymWorkoutAdapter.fromAuthoredProgramme(programme, sessionId)
             require(sessionId !in completedGymSessions(database, prepared.source().id())) {
                 "This programmed session is already completed."
             }
@@ -1161,7 +1160,7 @@ class SharedGymNowCoordinator(
             else null
         val preserved =
             if (source?.kind() == GymExecution.SourceKind.PROGRAMME && authored == null)
-                programmeVersion(source.id(), source.revision())?.settings()
+                olderProgramme(source.id(), source.revision())?.settings()
             else null
         val available =
             authored?.equipment() ?: initialSwapEquipment(preserved?.equipment() ?: emptySet())
@@ -2014,11 +2013,7 @@ class SharedGymNowCoordinator(
         val planned =
             authored?.workouts()?.map { workout ->
                 workout.date() to workout.definition().slots().map { it.exercise().id() }
-            }
-                ?: currentProgramme()?.sessions()?.map { session ->
-                    session.date() to session.exercises().map { it.exerciseId() }
-                }
-                ?: emptyList()
+            } ?: emptyList()
         return goalInputs.today(
             planned.groupBy({ it.first }, { it.second }).mapValues { it.value.flatten().toSet() },
             nearbySessions(),
@@ -2043,7 +2038,9 @@ class SharedGymNowCoordinator(
     /** 0.34: one conditioning or mixed workout for today. A programme is never changed. */
     fun generateConditioning(request: ConditioningCoach.Request, caution: Boolean = false) =
         command {
-            mutable.update { it.copy(generated = null, generatedSwap = null) }
+            mutable.update {
+                it.copy(generated = null, generatedSwap = null, generatedMissingGoals = emptyList())
+            }
             val context = goalInputs.conditioning(nearbySessions()).copy(caution = caution)
             val excluded =
                 mutable.value.archivedExerciseIds + exclusions.exclusions().map { it.exerciseId() }
@@ -2097,6 +2094,7 @@ class SharedGymNowCoordinator(
             mutable.update {
                 it.copy(
                     generated = suggestion,
+                    generatedMissingGoals = emptyList(),
                     generatedPreparation = null,
                     generatedEstimateMinutes =
                         WorkoutDuration.estimatedMinutes(suggestion.definition()),
@@ -2167,7 +2165,9 @@ class SharedGymNowCoordinator(
     fun generate(request: GymNowWorkouts.Request) = command {
         generatedConditioning = null
         generatedRequest = request
-        mutable.update { it.copy(generated = null, generatedSwap = null) }
+        mutable.update {
+            it.copy(generated = null, generatedSwap = null, generatedMissingGoals = emptyList())
+        }
         val excluded =
             mutable.value.archivedExerciseIds + exclusions.exclusions().map { it.exerciseId() }
         val goals = goalsForToday()
@@ -2215,6 +2215,7 @@ class SharedGymNowCoordinator(
         mutable.update {
             it.copy(
                 generated = suggestion,
+                generatedMissingGoals = missingGoals(suggestion, request, goals.policy, excluded),
                 generatedPreparation = preparationEstimate(suggestion, request),
                 generatedEstimateMinutes =
                     WorkoutDuration.estimatedMinutes(
@@ -2225,6 +2226,24 @@ class SharedGymNowCoordinator(
             )
         }
     }
+
+    /**
+     * Only a goal the chosen equipment rules out: a one-off upper-body workout is right to leave
+     * out a squat, and an exercise turned off or without room is explained with the limits below.
+     */
+    private fun missingGoals(
+        suggestion: GymNowWorkouts.Suggestion,
+        request: GymNowWorkouts.Request,
+        policy: StrengthGoalPolicy,
+        excluded: Set<String>,
+    ): List<MissingGoal> =
+        MissingGoal.of(
+                policy.goals,
+                suggestion.definition().slots().map { it.exercise().id() },
+                GymNowWorkouts.capabilities(request.equipment()),
+                excluded,
+            )
+            .filter { it.reason == MissingGoal.Reason.EQUIPMENT }
 
     /**
      * The preview's preparation line: the default level's time and whether it fits the time the
@@ -2376,14 +2395,14 @@ class SharedGymNowCoordinator(
         }
     }
 
-    fun startGenerated(quick: Boolean, onReady: () -> Unit) =
+    fun startGenerated(onReady: () -> Unit) =
         start(onReady) {
             val definition =
                 mutable.value.generated?.definition()
                     ?: error("Generate and review a workout first.")
             coordinator.start(
                 newId(),
-                if (quick) GymExecution.Origin.QUICK else GymExecution.Origin.GENERATED,
+                GymExecution.Origin.GENERATED,
                 definition,
                 null,
                 offsetAt(now()),

@@ -29,11 +29,7 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
             val noClock: () -> Instant = {
                 error("Backup capture cannot create training timestamps.")
             }
-            val legacy =
-                SqliteLegacyGymProgrammes(database, noClock) {
-                        error("Backup capture cannot create programme identities.")
-                    }
-                    .archiveSnapshot()
+            val legacy = SqliteLegacyGymProgrammes(database).archiveSnapshot()
             section(
                 "coaching",
                 CoachingArchiveJson.element(SqliteCoachingArchive(database).snapshot()),

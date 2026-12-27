@@ -97,10 +97,12 @@ data class StrengthProgramme(
             require(stations.size <= 12 && definition.slots().size <= 20) {
                 "A programme workout supports up to 12 exercises."
             }
+            // 0.36: an older block could hold an exercise twice after a swap; it is kept as it was.
             val ids = mutableSetOf<String>()
-            for (slot in stations) require(ids.add(slot.exercise().id())) {
-                "Combine repeated exercise sets in one slot."
-            }
+            if (!definition.id().startsWith(OlderProgrammes.PREFIX))
+                for (slot in stations) require(ids.add(slot.exercise().id())) {
+                    "Combine repeated exercise sets in one slot."
+                }
         }
 
         fun id(): String = id!!
@@ -116,7 +118,11 @@ data class StrengthProgramme(
          * 0.28 PA26-001: the estimated execution time shown everywhere, from the one estimator
          * ([WorkoutDuration]). Open exercises without targets use its defaults.
          */
-        fun estimatedMinutes(): Int = WorkoutDuration.estimatedMinutes(definition())
+        fun estimatedMinutes(): Int =
+            // The saved minutes know the session length, so they include its warm-up.
+            if (definition().structure() == null && StrengthWorkoutBudget.isEstimate(this))
+                expectedMinutes()
+            else WorkoutDuration.estimatedMinutes(definition())
 
         fun definition(): GymWorkoutDefinition = definition!!
 
@@ -144,7 +150,7 @@ data class StrengthProgramme(
             workouts = Immutable.copyList(workouts ?: throw NullPointerException())
             explanation = text(explanation, 2000, false, "block explanation")
             require(workouts!!.isNotEmpty() && workouts!!.size <= weeks * 6) {
-                "A block needs 1–6 workouts per programme week."
+                "A block needs workouts, at most 6 in a programme week."
             }
             val dates = mutableSetOf<LocalDate>()
             val ids = mutableSetOf<String>()
@@ -159,7 +165,8 @@ data class StrengthProgramme(
                     "Workouts need unique dates/IDs within the block."
                 }
             }
-            // Keep the actual start-day anchor and original checked date arithmetic.
+            // Keep the actual start-day anchor and original checked date arithmetic. A week may be
+            // empty: every session in it can be skipped (0.36).
             for (week in 0 until weeks) {
                 val first = start.plusWeeks(week.toLong())
                 val count =
@@ -167,7 +174,7 @@ data class StrengthProgramme(
                         it.date().toEpochDay() >= first.toEpochDay() &&
                             it.date().toEpochDay() < first.plusWeeks(1).toEpochDay()
                     }
-                require(count in 1..6) { "Every block week needs 1–6 sessions." }
+                require(count <= 6) { "A block week holds at most 6 sessions." }
             }
         }
 

@@ -47,6 +47,8 @@ fun SharedStrengthGenerationScreen(
     var deletion by remember {
         mutableStateOf<ConcreteStrengthProgrammeDraftRepository.Summary?>(null)
     }
+    // The goal that sent the athlete back to the form, so the form can point at what it needs.
+    var reconsider by remember { mutableStateOf<MissingGoal?>(null) }
     val enabled = !state.busy && !state.loading
     fun back() {
         if (!enabled) return
@@ -79,12 +81,15 @@ fun SharedStrengthGenerationScreen(
                 TextButton(onClick = ::back, enabled = enabled) {
                     Text(if (workoutId != null) "Programme preview" else "Back")
                 }
-            CoachHeading(
+            ScreenHeader(
+                Discipline.STRENGTH,
+                if (section == "configure") Glyph.TUNE else Glyph.CALENDAR,
+                "Gym programme",
                 when (section) {
-                    "configure" -> "Shape your programme"
-                    "preview" -> if (workoutId == null) "Review every block" else "Dated workout"
-                    else -> "Templates & generation"
-                }
+                    "configure" -> "Your programme choices"
+                    "preview" -> if (workoutId == null) "Programme preview" else "Planned workout"
+                    else -> "Create gym programme"
+                },
             )
             if (state.busy || state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
             state.error?.let {
@@ -99,18 +104,12 @@ fun SharedStrengthGenerationScreen(
             }
             if (section == "library") {
                 Text(
-                    "Choose a template or generate from your preferences. Review before activation."
+                    "The app can plan it from your choices, or you can build it yourself. Nothing starts until you have reviewed it and chosen Start."
                 )
-                Button(
-                    onClick = {
-                        if (state.draft != null) model.close()
-                        templateId = null
-                        section = "configure"
-                    },
-                    enabled = enabled,
-                    modifier = Modifier.fillMaxWidth(),
-                ) {
-                    Text("Generate from my preferences")
+                StrengthPrimaryButton("Plan it for me", enabled) {
+                    if (state.draft != null) model.close()
+                    templateId = null
+                    section = "configure"
                 }
                 if (buildOwn != null)
                     OutlinedButton(
@@ -118,16 +117,16 @@ fun SharedStrengthGenerationScreen(
                         enabled = enabled,
                         modifier = Modifier.fillMaxWidth(),
                     ) {
-                        Text("Build my own or open a draft")
+                        Text("Build my own programme")
                     }
                 OutlinedButton(onClick = model::openHistory, enabled = enabled) {
-                    Text("Programme revision history")
+                    Text("Earlier versions")
                 }
                 if (state.current?.owner() == StrengthProgrammingRepository.Owner.AUTHORED)
                     SemanticCard(Tile.Strength) {
                         Text("Current programme", style = MaterialTheme.typography.titleLarge)
                         Text(
-                            "Prepare edits or regenerate future workouts. Nothing changes until a new revision is reviewed and activated."
+                            "Change workouts that are still to come. Nothing changes until you have reviewed it and chosen Start."
                         )
                         Button(
                             onClick = {
@@ -138,10 +137,10 @@ fun SharedStrengthGenerationScreen(
                             },
                             enabled = enabled,
                         ) {
-                            Text("Review future programme changes")
+                            Text("Change future workouts")
                         }
                     }
-                Text("Editable starting points", style = MaterialTheme.typography.titleLarge)
+                Text("Templates", style = MaterialTheme.typography.titleLarge)
                 StrengthProgrammeTemplates.all().forEach { template ->
                     SemanticCard(Tile.Strength) {
                         Text(
@@ -154,7 +153,7 @@ fun SharedStrengthGenerationScreen(
                         Text(requireNotNull(template.intendedUser()))
                         WhyDetails(
                             "${template.emphasis()}\n${template.tradeoff()}",
-                            "Emphasis & trade-offs",
+                            "What it is good for",
                         )
                         OutlinedButton(
                             onClick = {
@@ -164,14 +163,14 @@ fun SharedStrengthGenerationScreen(
                             },
                             enabled = enabled,
                         ) {
-                            Text("Configure ${template.name()}")
+                            Text("Use ${template.name()}")
                         }
                     }
                 }
-                Text("Saved concrete previews", style = MaterialTheme.typography.titleLarge)
+                Text("Saved previews", style = MaterialTheme.typography.titleLarge)
                 if (state.saved.isEmpty())
                     Text(
-                        "Generated previews save locally here. Your manual drafts remain in the programme builder."
+                        "Previews you make are saved here. Programmes you build yourself are under Build my own programme."
                     )
                 state.saved.forEach { row ->
                     SemanticCard(Tile.Neutral) {
@@ -180,10 +179,7 @@ fun SharedStrengthGenerationScreen(
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Text(
-                            "Programme revision ${row.programmeRevision()} · draft edit ${row.revision()}"
-                        )
-                        Text(
-                            "${presentation.formatDate(requireNotNull(row.start()))} – ${presentation.formatDate(requireNotNull(row.end()))}${if (row.revisionExists()) " · revision preserved" else " · not active"}"
+                            "${presentation.formatDate(requireNotNull(row.start()))} – ${presentation.formatDate(requireNotNull(row.end()))}${if (row.revisionExists()) " · already started" else " · not started"}"
                         )
                         TextButton(
                             onClick = {
@@ -226,6 +222,8 @@ fun SharedStrengthGenerationScreen(
                     state.draft?.programme(),
                     state.error,
                     state.chosenDays,
+                    reconsider?.takeIf { state.draft != null },
+                    state.suggested,
                 ) { name, start, weeks, settings, recovery ->
                     val compatibleTemplate =
                         templateId?.takeIf {
@@ -249,38 +247,53 @@ fun SharedStrengthGenerationScreen(
                         Text(
                             "${presentation.formatDate(programme.start())} – ${presentation.formatDate(programme.end())}"
                         )
+                        state.overview?.let { ProgrammeOverviewPanel(it) }
                         if (programme.parentRevision() > 0)
                             Text(
-                                "${if (state.accepted) "Accepted" else if (state.superseded) "Unaccepted" else "Proposed"} revision ${programme.revision()} · changes from ${presentation.formatDate(programme.effectiveFrom())}. Earlier and completed workouts remain read only."
+                                "${if (state.accepted) "In use" else if (state.superseded) "Not used" else "Proposed"} · changes workouts from ${presentation.formatDate(programme.effectiveFrom())}. Earlier and completed workouts stay as they are."
                             )
                         if (state.superseded)
                             Text(
-                                "Another proposal was accepted for this revision. This unaccepted preview remains read only. Prepare new changes from the current programme."
+                                "You started a different version, so this preview can only be read. Make new changes from your current programme."
                             )
                         else if (state.accepted)
                             Text(
-                                "Accepted prescription · read only. Removing this preview does not remove history."
+                                "You have already started this version, so it can only be read. Deleting the preview does not delete your history."
                             )
                         else {
-                            Text("Edit dated workouts below. Activation is your choice.")
-                            Button(
-                                onClick = { confirmation = draft to newId() },
-                                enabled = enabled,
-                                modifier = Modifier.fillMaxWidth(),
-                            ) {
-                                Text("Review activation")
+                            state.missingGoals.forEach { goal ->
+                                MissingGoalNotice(
+                                    goal,
+                                    "programme",
+                                    enabled,
+                                    if (
+                                        goal.reason == MissingGoal.Reason.EQUIPMENT ||
+                                            goal.reason == MissingGoal.Reason.NO_ROOM
+                                    )
+                                        ({
+                                            templateId = programme.templateId()
+                                            reconsider = goal
+                                            section = "configure"
+                                        })
+                                    else null,
+                                )
+                            }
+                            Text("Open any workout below to change it before you start.")
+                            StrengthPrimaryButton("Start this programme", enabled) {
+                                confirmation = draft to newId()
                             }
                             TextButton(
                                 onClick = {
                                     templateId = programme.templateId()
+                                    reconsider = null
                                     section = "configure"
                                 },
                                 enabled = enabled,
                             ) {
                                 Text(
                                     if (programme.parentRevision() > 0)
-                                        "Regenerate future programme"
-                                    else "Generate another preview"
+                                        "Change choices and plan future workouts again"
+                                    else "Change choices and plan again"
                                 )
                             }
                             state.hyroxRace?.let { race ->
@@ -307,7 +320,7 @@ fun SharedStrengthGenerationScreen(
                             Panel(
                                 contentPadding = PaddingValues(horizontal = 20.dp, vertical = 16.dp)
                             ) {
-                                WhyDetails(block.explanation(), "Block emphasis")
+                                WhyDetails(block.explanation(), "What these weeks are for")
                                 var limit by remember(block.id()) { mutableIntStateOf(6) }
                                 block
                                     .workouts()
@@ -324,7 +337,7 @@ fun SharedStrengthGenerationScreen(
                                     }
                                 if (limit < block.workouts().size)
                                     TextButton(onClick = { limit += 6 }) {
-                                        Text("Show more dated workouts")
+                                        Text("Show more workouts")
                                     }
                             }
                         }
@@ -345,7 +358,7 @@ fun SharedStrengthGenerationScreen(
                                         workout.id() !in state.protectedWorkoutIds))
                         if (!editable)
                             Text(
-                                "Preserved earlier, completed, active or accepted prescription · read only"
+                                "This workout is earlier, completed or already in use, so it can only be read."
                             )
                         workout.notes()?.let { WhyDetails(it, "Workout guidance") }
                         val structure = workout.definition().structure()
@@ -474,10 +487,10 @@ fun SharedStrengthGenerationScreen(
                                 onClick = { slotEdit = workout.id() to null },
                                 enabled = enabled,
                             ) {
-                                Text("Add exercise to dated workout")
+                                Text("Add exercise to this workout")
                             }
                         Text(
-                            "Only this dated workout changes. Other weeks, active programming and actual sets remain separate."
+                            "Only this workout changes. Other weeks, your current programme and your recorded sets stay as they are."
                         )
                     }
                 }
@@ -523,15 +536,22 @@ fun SharedStrengthGenerationScreen(
     confirmation?.let { (reviewed, decisionId) ->
         AlertDialog(
             onDismissRequest = { if (enabled) confirmation = null },
-            title = { Text("Activate this programme?") },
+            title = { Text("Start this programme?") },
             text = {
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     Text(
                         if (reviewed.programme().parentRevision() > 0)
-                            "${reviewed.programme().name()}: revision ${reviewed.programme().revision()} changes future programming from ${presentation.formatDate(reviewed.programme().effectiveFrom())}. Earlier and completed prescriptions, actual sets and PB evidence remain. Nothing is completed automatically."
+                            "${reviewed.programme().name()} changes your workouts from ${presentation.formatDate(reviewed.programme().effectiveFrom())}. Earlier and completed workouts, your recorded sets and your PBs stay. Nothing is marked as done for you."
                         else
-                            "${reviewed.programme().name()} starts ${presentation.formatDate(reviewed.programme().start())}. Activation replaces current programming immediately, even if the start date is in the future. Historical versions, entered sets and PBs remain. Nothing is completed automatically."
+                            "${reviewed.programme().name()} starts ${presentation.formatDate(reviewed.programme().start())}. It replaces your current gym programme straight away, even if that date is later. Earlier versions, your recorded sets and your PBs stay. Nothing is marked as done for you."
                     )
+                    state.missingGoals.forEach {
+                        Text(
+                            it.title("programme") + ".",
+                            Modifier.padding(top = CoachSpace.Related),
+                            fontWeight = FontWeight.Bold,
+                        )
+                    }
                     state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                 }
             },
@@ -545,7 +565,7 @@ fun SharedStrengthGenerationScreen(
                     },
                     enabled = enabled,
                 ) {
-                    Text("Activate programme")
+                    Text("Start programme")
                 }
             },
             dismissButton = {
@@ -557,7 +577,7 @@ fun SharedStrengthGenerationScreen(
     }
     deletion?.let { row ->
         val message =
-            "${row.name()} will be removed from saved previews. Accepted programming, history and actual sets remain."
+            "${row.name()} will be removed from saved previews. Your current programme, history and recorded sets stay."
         DestructiveConfirmation(
             "Delete this preview?",
             message,
@@ -602,6 +622,8 @@ private fun ColumnScope.GenerationConfiguration(
     initial: StrengthProgramme?,
     externalError: String?,
     chosenDays: Set<org.racedaydreams.domain.time.DayOfWeek>,
+    reconsider: MissingGoal?,
+    suggested: SuggestedSetup,
     generate: (String, LocalDate, Int, StrengthProgramme.Settings, Boolean) -> Unit,
 ) =
     SharedGenerationConfiguration(
@@ -616,5 +638,7 @@ private fun ColumnScope.GenerationConfiguration(
         weekdayLabel = { presentation.weekdayLabel(it, true) },
         formatLabel = ::programmeLabel,
         chosenDays = chosenDays,
+        reconsider = reconsider,
+        suggested = suggested,
         generate = generate,
     )

@@ -12,51 +12,27 @@ import org.racedaydreams.domain.time.*
 class Reliability0351Test {
     private val today = CalendarDates.of(2027, 3, 1)
 
+    private val at = Instants.ofEpochSecond(1_803_891_600)
+
     private fun session(id: String, day: LocalDate) =
-        GymProgramme.Session(
+        plannedStrength(
             id,
             day,
             "Full body",
-            listOf(
-                GymProgramme.Prescription(
-                    "back-squat",
-                    3,
-                    5,
-                    8,
-                    null,
-                    null,
-                    6,
-                    7,
-                    120,
-                    "Controlled working sets",
-                )
-            ),
-            "Original prescription",
+            at,
+            plannedSet("back-squat", 3, 5..8, rest = 120, effort = 6.0..7.0),
         )
 
     private val state =
         CoachUiState(
             loading = false,
             gymProgramme =
-                GymProgramme(
+                strengthProgramme(
                     "gym",
-                    1,
-                    Instants.ofEpochSecond(1_803_891_600),
-                    "Accepted",
-                    GymProgramme.Settings(
-                        GymProgramme.Goal.GENERAL,
-                        GymProgramme.Priority.STRENGTH_FIRST,
-                        GymProgramme.Experience.BEGINNER,
-                        setOf(DayOfWeek.MONDAY),
-                        1,
-                        setOf("full gym"),
-                        45,
-                        GymProgramme.Effort.RPE,
-                    ),
                     today,
-                    today.plusDays(41),
-                    listOf(session("done", today), session("next", today.plusDays(7))),
-                    emptyList(),
+                    at,
+                    session("done", today),
+                    session("next", today.plusDays(7)),
                 ),
             strengthSessions =
                 listOf(

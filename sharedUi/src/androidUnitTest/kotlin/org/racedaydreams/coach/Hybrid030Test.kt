@@ -42,7 +42,7 @@ class Hybrid030Test {
                 loading = false,
                 currentPlan = coaching.current(),
                 planVersions = coaching.versions(),
-                authoredGymProgramme =
+                gymProgramme =
                     programming.currentReference()?.let {
                         programming.programme(it.id(), it.revision())
                     },
@@ -299,7 +299,7 @@ class Hybrid030Test {
         ok { checkIns.checkIn(Feeling.SIGNIFICANT, emptySet()) }
         ok { checkIns.accept("w1", Option.FEWER_SETS) }
         fun sets() =
-            state.authoredGymProgramme!!.workouts().map {
+            state.gymProgramme!!.workouts().map {
                 it.definition().slots().single().target()!!.sets()
             }
         assertEquals(listOf(3, 4), sets())
@@ -325,7 +325,7 @@ class Hybrid030Test {
         ok { checkIns.accept("w1", Option.FEWER_SETS) }
         ok { checkIns.accept(state.plannedClimbs.single().id, Option.REST) }
         fun sets() =
-            state.authoredGymProgramme!!.workouts().map {
+            state.gymProgramme!!.workouts().map {
                 it.definition().slots().single().target()!!.sets()
             }
         fun choice() = state.adjustments.single { it.target == AcceptedAdjustment.Target.STRENGTH }

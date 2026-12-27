@@ -36,7 +36,7 @@ Several races? Mark the ones that matter most, and the plan eases before them an
 
 ### Strength
 
-Follow a programme built for your goal, equipment and time, or press **Gym now** for a workout today.
+Follow a programme built for your goal, equipment and time, or press **Gym now** for a workout today. Workouts fit the time you ask for.
 Log sets, rest, drop sets and effort. The app suggests the next weight only when your own results support it.
 
 <a href="docs/screenshots/strength-home.png"><img src="docs/screenshots/strength-home.png" alt="Strength Today with the planned full-body workout and its exercises" width="280"></a> <a href="docs/screenshots/gym-workout.png"><img src="docs/screenshots/gym-workout.png" alt="Logging bench press sets with weight, repetitions, effort and plate calculator" width="280"></a>

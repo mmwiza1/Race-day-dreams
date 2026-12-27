@@ -7,7 +7,6 @@ import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.SourceIdentity
 import org.racedaydreams.domain.coaching.PlanVersion
 import org.racedaydreams.domain.presentation.StrengthTodaySummary
-import org.racedaydreams.domain.strength.GymProgramme
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.*
@@ -80,46 +79,17 @@ class WeekAtAGlanceTest {
         PlannedWorkout(id, date, WorkoutCategory.EASY_RUN, 8.0, null, emptyList(), "")
 
     private fun gym(sessionDate: LocalDate) =
-        GymProgramme(
+        strengthProgramme(
             "g",
-            1,
-            now,
-            "Athlete accepted",
-            GymProgramme.Settings(
-                GymProgramme.Goal.GENERAL,
-                GymProgramme.Priority.STRENGTH_FIRST,
-                GymProgramme.Experience.INTERMEDIATE,
-                setOf(sessionDate.getDayOfWeek()),
-                1,
-                setOf("full gym"),
-                45,
-                GymProgramme.Effort.RPE,
-            ),
             today.minusDays(7),
-            today.plusDays(34),
-            listOf(
-                GymProgramme.Session(
-                    "scheduled",
-                    sessionDate,
-                    "Upper",
-                    listOf(
-                        GymProgramme.Prescription(
-                            "bench-press",
-                            2,
-                            6,
-                            8,
-                            null,
-                            null,
-                            6,
-                            8,
-                            120,
-                            "Original target",
-                        )
-                    ),
-                    "Original",
-                )
+            now,
+            plannedStrength(
+                "scheduled",
+                sessionDate,
+                "Upper",
+                now,
+                plannedSet("bench-press", 2, 6..8, rest = 120),
             ),
-            emptyList(),
         )
 
     private fun strength(id: String, date: LocalDate) =

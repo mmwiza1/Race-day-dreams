@@ -130,12 +130,12 @@ wait:1
 shot:r-library-back
 == r-own-programme seed=hybrid
 tab:Strength
-stap:Create programme
+stap:Create gym programme
 wait:1
 stap:Build my own
 wait:1
 pages:r-own:2
-stap:Build a programme from scratch
+stap:Start a blank programme
 wait:2
 shot:r-own-draft
 == r-settings-keep seed=hybrid

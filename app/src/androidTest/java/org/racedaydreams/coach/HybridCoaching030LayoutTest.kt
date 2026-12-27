@@ -245,7 +245,7 @@ class HybridCoaching030LayoutTest {
         look(1f)
         compose.onNodeWithText("Climbing today").assertExists()
         compose
-            .onNodeWithText("Create a strength programme")
+            .onNodeWithText("Create gym programme")
             .assertHeightIsAtLeast(48.dp)
             .performClick()
         assertEquals(listOf("gym-programme-templates"), opened)

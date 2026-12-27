@@ -408,7 +408,7 @@ class Analytics8FTest {
         val missing = notes.observations.first { it.id == "missing-pattern" }
         assertTrue(missing.title.contains("hinge"))
         assertTrue(notes.observations.any { it.id == "repeated" })
-        val next = StrengthCoachingNotes.nextSession(null, null, emptySet(), today)
+        val next = StrengthCoachingNotes.nextSession(null, emptySet(), today)
         assertNull(next)
     }
 

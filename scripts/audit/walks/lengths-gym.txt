@@ -2,7 +2,7 @@
 tab:Strength
 top
 stap:Gym now
-stap:Design a workout for me
+stap:Generate a workout
 stap:45 min
 stapx:Dumbbells
 stapx:Barbell
@@ -17,7 +17,7 @@ pages:gymlength-45:3
 tab:Strength
 top
 stap:Gym now
-stap:Design a workout for me
+stap:Generate a workout
 stap:60 min
 stapx:Dumbbells
 stapx:Barbell
@@ -32,7 +32,7 @@ pages:gymlength-60:3
 tab:Strength
 top
 stap:Gym now
-stap:Design a workout for me
+stap:Generate a workout
 stap:75 min
 stapx:Dumbbells
 stapx:Barbell

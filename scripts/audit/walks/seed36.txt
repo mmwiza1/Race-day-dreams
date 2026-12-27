@@ -1,0 +1,19 @@
+# 0.36: a backup made by 0.35.1 that holds an older gym block in use.
+== seed-older seed=empty android
+host:push older-block.zip /sdcard/Download/older-block.zip
+stap:Record my runs
+relaunch
+nav:Settings
+stap:Data and storage
+stap:Choose backup to restore
+wait:4
+tap:older-block
+wait:4
+shot:q-older-restore
+stap:Validate and replace
+wait:15
+maybe:OK
+relaunch
+tab:Home
+shot:q-older-home
+host:save older-block

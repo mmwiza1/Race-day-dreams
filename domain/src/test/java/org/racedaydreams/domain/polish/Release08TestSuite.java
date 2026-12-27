@@ -33,7 +33,7 @@ public final class Release08TestSuite {
         check(TrainingInsights.from(Collections.emptyList(),now).isEmpty());
         var openEngine=new WorkoutExecutionEngine(Arrays.asList(open,work));openEngine.update(new WorkoutExecutionEngine.Input(100,30000,30000,null,false,false));openEngine.completeOpen();check(openEngine.state().index()==1);check(openEngine.events().stream().anyMatch(x->x.type().equals("STEP_COMPLETED")));check(openEngine.events().stream().noneMatch(x->x.type().equals("STEP_SKIPPED")));
         var settings=new GymProgramme.Settings(GymProgramme.Goal.GENERAL,GymProgramme.Priority.BALANCED,GymProgramme.Experience.INTERMEDIATE,EnumSet.of(DayOfWeek.MONDAY,DayOfWeek.THURSDAY),2,new HashSet<>(Arrays.asList("full gym")),45,GymProgramme.Effort.RPE);
-        var favPlan=new GymProgrammeGenerator().generate("fav",1,now,"Chosen",settings,day,Collections.emptyList(),Collections.emptyList(),new HashSet<>(Arrays.asList("dumbbell-bench-press","barbell-curl")));
+        var favPlan=SixWeeks.generate("fav",now,settings,day,Collections.emptyList(),new HashSet<>(Arrays.asList("dumbbell-bench-press","barbell-curl")),Collections.emptySet());
         check(favPlan.sessions().stream().anyMatch(x->x.exercises().stream().anyMatch(y->y.exerciseId().equals("dumbbell-bench-press"))));check(favPlan.sessions().stream().noneMatch(x->x.exercises().stream().anyMatch(y->y.exerciseId().equals("barbell-curl"))));
         var tiny=new org.racedaydreams.domain.activity.ActivityRecord("tiny",new org.racedaydreams.domain.activity.SourceIdentity("manual","tiny",null),now.minusSeconds(60),now,null,null,200.0,null,null,null,null,null,null,"",Collections.emptyList(),Collections.emptyList(),null,null);
         check(!TrainingInsights.extraRunDemand(tiny));

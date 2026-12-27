@@ -660,6 +660,8 @@ public final class SqliteBackupRepository extends SqliteStoreAccess implements B
             SupportStore.restore(db, snapshot.support());
             Release08Store.restore(db, data.optJSONObject("release08"));
             RecordingStore.restoreRetainedSamples(db);
+            org.racedaydreams.storage.SqliteStrengthProgrammingKt.convertOlderBlock(
+                    new AndroidSqlConnection(() -> db));
             db.setTransactionSuccessful();
         } catch (JSONException e) {
             throw FeatureJson.invalid(e);

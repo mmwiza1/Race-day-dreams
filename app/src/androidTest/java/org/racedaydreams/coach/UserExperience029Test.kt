@@ -191,7 +191,7 @@ class UserExperience029Test {
         click("Gym now")
         await("Exercise library")
         // UX26-029: every Gym Now choice is a full-size, named control.
-        for (choice in listOf("Quick workout", "Exercise library"))
+        for (choice in listOf("Generate a workout", "Exercise library"))
             compose
                 .onNodeWithText(choice)
                 .performScrollTo()

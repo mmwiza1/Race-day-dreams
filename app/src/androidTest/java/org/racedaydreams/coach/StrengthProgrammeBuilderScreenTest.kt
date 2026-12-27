@@ -52,12 +52,12 @@ class StrengthProgrammeBuilderScreenTest {
     @Test
     fun phoneDraftPreviewNeedsExplicitConfirmationAndDoesNotCreateActuals() {
         install()
-        click("Build a programme from scratch")
+        click("Start a blank programme")
         await { model.state.value.draft != null }
         completeOneDayDraft()
-        click("Preview programme")
+        click("Show programme preview")
         await { model.state.value.preview != null }
-        compose.onNodeWithText("Review programme").assertIsDisplayed()
+        compose.onNodeWithText("Programme preview").assertIsDisplayed()
         val candidate = model.state.value.preview!!.programme
         assertEquals(4, candidate.workouts().size)
         candidate.workouts().forEach {
@@ -69,11 +69,11 @@ class StrengthProgrammeBuilderScreenTest {
             assertNull(target.referenceLoadKg())
         }
         assertNull(io { repository.currentReference() })
-        click("Review activation")
+        click("Start this programme")
         compose.onNodeWithText("Keep current").performClick()
         assertNull(io { repository.currentReference() })
-        click("Review activation")
-        compose.onNodeWithText("Activate programme").performClick()
+        click("Start this programme")
+        compose.onNodeWithText("Start programme").performClick()
         await { activations == 1 }
         assertEquals(candidate, io { repository.programme(candidate.id(), candidate.revision()) })
         assertEquals(candidate.id(), io { repository.currentReference()!!.id() })
@@ -99,7 +99,7 @@ class StrengthProgrammeBuilderScreenTest {
     @Test
     fun groupedProgrammeDraftSurvivesPreviewActivationAndBackupWithoutActualSets() {
         install()
-        click("Build a programme from scratch")
+        click("Start a blank programme")
         await { model.state.value.draft != null }
         completeOneDayDraft()
         val block = model.state.value.draft!!.blocks().single()
@@ -121,15 +121,15 @@ class StrengthProgrammeBuilderScreenTest {
                 it.supersetGroup() != null
             }
         }
-        click("Preview programme")
+        click("Show programme preview")
         await { model.state.value.preview != null }
         val programme = model.state.value.preview!!.programme
         programme.workouts().forEach { workout ->
             assertEquals(1, workout.definition().slots().map { it.supersetGroup() }.distinct().size)
             assertNotNull(workout.definition().slots().first().supersetGroup())
         }
-        click("Review activation")
-        compose.onNodeWithText("Activate programme").performClick()
+        click("Start this programme")
+        compose.onNodeWithText("Start programme").performClick()
         await { activations == 1 }
         io {
             val backup =
@@ -247,7 +247,7 @@ class StrengthProgrammeBuilderScreenTest {
     @Test
     fun darkLargeTextSettingsAndPreviewRemainScrollable() {
         install(largeDark = true)
-        click("Build a programme from scratch")
+        click("Start a blank programme")
         await { model.state.value.draft != null }
         completeOneDayDraft()
         click("Programme settings")
@@ -259,20 +259,20 @@ class StrengthProgrammeBuilderScreenTest {
         await { model.state.value.draft!!.name() == "Large text programme" }
         click("Add training block")
         compose.onNodeWithText("Cancel").performClick()
-        click("Preview programme")
+        click("Show programme preview")
         await { model.state.value.preview != null }
-        compose.onNodeWithText("Review programme").assertIsDisplayed()
-        compose.onNodeWithText("Review activation").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Programme preview").assertIsDisplayed()
+        compose.onNodeWithText("Start this programme").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Keep editing draft").performScrollTo().performClick()
         await { model.state.value.preview == null }
-        compose.onNodeWithText("Preview programme").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Show programme preview").performScrollTo().assertIsDisplayed()
         assertNull(io { repository.currentReference() })
     }
 
     @Test
     fun datedPreviewOrdersWeekdaysChronologicallyWithoutRewritingStoredPrescriptions() {
         install()
-        click("Build a programme from scratch")
+        click("Start a blank programme")
         await { model.state.value.draft != null }
         val draft = model.state.value.draft!!
         val block = draft.blocks().single()
@@ -300,7 +300,7 @@ class StrengthProgrammeBuilderScreenTest {
             )
         }
         await { model.state.value.draft!!.blocks().single().days()[1].slots().size == 1 }
-        click("Preview programme")
+        click("Show programme preview")
         await { model.state.value.preview != null }
         val preserved = model.state.value.preview!!.programme
         val dates = preserved.workouts()

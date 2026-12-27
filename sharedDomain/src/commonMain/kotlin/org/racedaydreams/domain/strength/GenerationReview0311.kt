@@ -33,7 +33,15 @@ internal object GenerationReview0311 {
      * A slot with nothing suited to a beginner may use a more complex variation. These are never
      * that variation: a missing movement is better than one that is too hard to control.
      */
-    val neverABeginnerFallback: Set<String> = setOf("pike-push-up")
+    val neverABeginnerFallback: Set<String> =
+        setOf(
+            "pike-push-up",
+            // 0.36 (COACH-06): many beginners cannot yet repeat a full pull-up with control. A
+            // pull-up goal still plans one, and the athlete can always add it.
+            "pull-up",
+            "chin-up",
+            "neutral-grip-pull-up",
+        )
 
     val retained: Map<String, String> =
         LinkedHashMap<String, String>().apply {

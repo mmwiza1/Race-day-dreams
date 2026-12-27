@@ -34,10 +34,10 @@ pages:planned-gym:4
 == close-extra seed=active
 tab:Strength
 tap:Gym now
-stap:Design a workout for me
+stap:Generate a workout
 stap:Review suggested workout
 wait:4
-stap:Start generated workout
+stap:Start this workout
 wait:4
 top
 field:1
@@ -62,7 +62,7 @@ pages:favourites:2
 == close-cond seed=hybrid
 tab:Strength
 tap:Gym now
-stap:Build a workout
+stap:Build my own workout
 i stap:Plan by time or blocks
 wait:1
 pages:blocks-entry:3

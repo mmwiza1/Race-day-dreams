@@ -290,7 +290,7 @@ fun SharedProgrammeProgressionContent(
             }
             item {
                 Text(
-                    "Saving this suggestion won't change your active programme. You can review and activate it separately."
+                    "Saving this suggestion won't change your current programme. You can review it and start it separately."
                 )
                 error?.let {
                     Text(

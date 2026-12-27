@@ -95,7 +95,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
     public void testLiveCorrectedWorkoutRoundTripsThroughBackupWithoutDuplicates()
             throws Exception {
         var programme = programme();
-        new GymProgrammeStore(getContext()).save(programme);
+        OlderGymBlocks.save(getContext(), programme);
         var prepared = GymWorkoutAdapter.fromProgramme(programme, "retained-session");
         var engine =
                 GymExecutionEngine.start(
@@ -646,7 +646,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
 
     private GymExecutionRepository.Stored finishPlanned() {
         var programme = programme();
-        new GymProgrammeStore(getContext()).save(programme);
+        OlderGymBlocks.save(getContext(), programme);
         var prepared = GymWorkoutAdapter.fromProgramme(programme, "retained-session");
         var engine =
                 GymExecutionEngine.start(

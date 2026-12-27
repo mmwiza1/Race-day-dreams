@@ -39,6 +39,14 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         db.setForeignKeyConstraintsEnabled(true);
     }
 
+    /** Runs after any upgrade has committed. An older block that can't be carried over stays. */
+    @Override
+    public void onOpen(SQLiteDatabase db) {
+        if (!db.isReadOnly())
+            org.racedaydreams.storage.SqliteStrengthProgrammingKt.convertOlderBlock(
+                    new AndroidSqlConnection(() -> db));
+    }
+
     @Override
     public void onCreate(SQLiteDatabase db) {
         createVersionOne(db);

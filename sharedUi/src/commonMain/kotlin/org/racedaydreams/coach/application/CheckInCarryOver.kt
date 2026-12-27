@@ -261,11 +261,8 @@ class CheckInCarryOver(
     private class Planned(val id: String, val date: LocalDate)
 
     private fun strength(choice: AcceptedAdjustment, state: CoachUiState): Int {
-        val programme = state.authoredGymProgramme
-        val sessions =
-            programme?.workouts()?.map { Planned(it.id(), it.date()) }
-                ?: state.gymProgramme?.sessions()?.map { Planned(it.id(), it.date()) }
-                ?: emptyList()
+        val programme = state.gymProgramme
+        val sessions = programme?.workouts()?.map { Planned(it.id(), it.date()) } ?: emptyList()
         val planned =
             sessions.firstOrNull {
                 it.id == choice.targetId && it.date.toEpochDay() >= today().toEpochDay()

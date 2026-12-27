@@ -164,6 +164,48 @@ class UpgradeSnapshotTest(unittest.TestCase):
         undated = tables(race_goal=[[1, 'HALF_MARATHON', '', None, 'FINISH', None]])
         self.assertTrue(snapshot._race_moved(undated, tables(season_races=[])))
 
+    def test_an_older_block_must_become_the_same_programme(self):
+        exercise = {'exerciseId': 'back-squat', 'sets': 3, 'minReps': 4, 'maxReps': 6, 'seconds': None,
+                    'metres': None, 'minRpe': 6, 'maxRpe': 8, 'rest': 150, 'referenceKg': 80.0}
+        block = {'sessions': [{'id': f's{i}', 'date': f'2027-01-0{i}', 'title': 'Full body',
+                               'exercises': [exercise]} for i in (4, 7)]}
+
+        def session(i, sets=3, kilograms=80.0):
+            return ['converted:block', 1, json.dumps({
+                'id': f's{i}', 'date': f'2027-01-0{i}',
+                'definition': {'title': 'Full body', 'slots': [{'exercise': {'id': 'back-squat'}, 'target': {
+                    'sets': sets, 'minimumReps': 4, 'maximumReps': 6, 'seconds': None, 'metres': None,
+                    'effort': {'minimum': 6.0, 'maximum': 8.0}, 'restSeconds': 150,
+                    'referenceLoadKg': kilograms}}]}})]
+
+        def saved(version, pointer=(), current=(), sessions=(), decisions=()):
+            def table(columns, rows):
+                return {'columns': columns, 'rows': [json.dumps(row) for row in rows]}
+            return {'user_version': version, 'tables': {
+                'gym_plan_versions': table(['version_id', 'plan_id', 'version', 'payload'],
+                                           [['block:v2', 'block', 2, json.dumps(block)]]),
+                'gym_current': table(['id', 'version_id'], pointer),
+                'strength_programme_current': table(['id', 'programme_id', 'revision'], current),
+                'strength_programme_sessions': table(['programme_id', 'revision', 'payload'], sessions),
+                'strength_programme_decisions': table(['id', 'position', 'payload'], decisions)}}
+
+        old = saved(27, pointer=[[1, 'block:v2']])
+        decision = [['d', 1, json.dumps({'before': {'id': 'block'}, 'after': {'id': 'converted:block'}})]]
+        good = dict(current=[[1, 'converted:block', 1]], sessions=[session(4), session(7)], decisions=decision)
+        moved = lambda **changes: snapshot._older_block_moved(old, saved(28, **{**good, **changes}))
+        self.assertEqual([], moved())
+        self.assertIsNone(snapshot._older_block_moved(old, old))
+        self.assertIsNone(snapshot._older_block_moved(saved(27), saved(28)))
+        for changes in (dict(pointer=[[1, 'block:v2']]), dict(current=[]), dict(current=[[1, 'other', 1]]),
+                        dict(sessions=[session(4)]), dict(sessions=[session(4), session(7, sets=4)]),
+                        dict(sessions=[session(4), session(7, kilograms=None)]), dict(decisions=[])):
+            self.assertEqual(1, len(moved(**changes)), changes)
+
+    def test_an_older_timed_exercise_has_no_repetitions(self):
+        self.assertEqual((None, None), snapshot._repetitions({'minReps': 0, 'maxReps': 0, 'seconds': 30, 'metres': None}))
+        self.assertEqual((0, 0), snapshot._repetitions({'minReps': 0, 'maxReps': 0, 'seconds': None, 'metres': None}))
+        self.assertEqual((4, 6), snapshot._repetitions({'minReps': 4, 'maxReps': 6, 'seconds': None, 'metres': None}))
+
     def test_an_upgrade_invents_no_projects_or_check_ins(self):
         old = {'tables': {'climbing_sessions': {'columns': ['id'], 'rows': ['["a"]']}}}
         new = {'tables': {'climbing_projects': {'columns': ['id'], 'rows': []}}}
@@ -204,8 +246,9 @@ class UpgradeSnapshotTest(unittest.TestCase):
                 snapshot.compare(before, after, 'preserved')
 
     def test_diagnostic_events_are_kept_while_repeats_and_new_events_are_allowed(self):
-        kept = '{"at": "2026-12-01T09:00:00Z", "operation": "run_check"}'
-        repeated = kept[:-1] + ', "repeat": 2, "lastAt": "2026-12-02T09:00:00Z"}'
+        kept = '{"at": "2026-12-01T09:00:00Z", "operation": "run_check", "durationMillis": 5, "operationId": "a"}'
+        repeated = ('{"at": "2026-12-01T09:00:00Z", "operation": "run_check", "durationMillis": 9, "operationId": "b", '
+                    '"repeat": 2, "lastAt": "2026-12-02T09:00:00Z"}')
         started = '{"at": "2026-12-02T09:00:00Z", "operation": "process_start"}'
         before = self.device('before', [], events=[kept])
         after = self.device('after', [], events=[repeated, started], widget='{"day": 2}')

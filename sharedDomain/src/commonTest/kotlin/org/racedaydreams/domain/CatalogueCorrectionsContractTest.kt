@@ -513,7 +513,7 @@ class CatalogueCorrectionsContractTest {
 
     @Test
     fun generatorsAndSubstitutionsNeverChooseHiddenDuplicates() {
-        val gym = GymProgrammeGenerator()
+        val gym = SixWeeks()
         for (goal in GymProgramme.Goal.entries) for (experience in
             GymProgramme.Experience.entries) for (frequency in 1..4) for (minutes in
             listOf(30, 45, 60, 75)) {

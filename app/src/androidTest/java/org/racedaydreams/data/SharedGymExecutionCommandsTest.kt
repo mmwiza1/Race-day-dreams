@@ -204,7 +204,7 @@ class SharedGymExecutionCommandsTest {
             GymWorkoutAdapter.fromAuthoredProgramme(p, "session")
         } else {
             val p = legacy()
-            GymProgrammeStore(context).save(p)
+            OlderGymBlocks.save(context, p)
             GymWorkoutAdapter.fromProgramme(p, "session")
         }
 

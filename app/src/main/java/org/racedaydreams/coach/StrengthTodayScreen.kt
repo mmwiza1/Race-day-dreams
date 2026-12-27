@@ -25,7 +25,6 @@ internal fun StrengthTodayScreen(
         state.strengthToday
             ?: remember(
                 state.gymProgramme,
-                state.authoredGymProgramme,
                 state.strengthSessions,
                 state.gymLinks,
                 state.currentPlan,
@@ -39,30 +38,20 @@ internal fun StrengthTodayScreen(
                             it.prescribedSessionId(),
                         )
                     }
-                state.authoredGymProgramme?.let {
-                    StrengthTodaySummary.fromAuthored(
-                        it,
-                        state.strengthSessions,
-                        links,
-                        today,
-                        Instant.now(),
-                    )
-                }
-                    ?: StrengthTodaySummary.from(
-                        state.gymProgramme,
-                        state.strengthSessions,
-                        links,
-                        today,
-                        Instant.now(),
-                        state.currentPlan?.plan()?.workouts().orEmpty(),
-                    )
+                StrengthTodaySummary.from(
+                    state.gymProgramme,
+                    state.strengthSessions,
+                    links,
+                    today,
+                    Instant.now(),
+                    state.currentPlan?.plan()?.workouts().orEmpty(),
+                )
             }
     SharedStrengthTodayScreen(
         summary,
         today,
         today.format(DateTimeFormatter.ofPattern("EEEE, d MMMM", Locale.UK)),
-        state.gymProgramme != null || state.authoredGymProgramme != null,
-        state.gymProgramme?.settings()?.minutes(),
+        state.gymProgramme != null,
         open,
         { open("gym/session/${Uri.encode(it)}") },
         gymNow,

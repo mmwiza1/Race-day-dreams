@@ -2,6 +2,9 @@ package org.racedaydreams.coach.widgets
 
 import kotlin.test.*
 import org.racedaydreams.coach.CoachUiState
+import org.racedaydreams.coach.plannedSet
+import org.racedaydreams.coach.plannedStrength
+import org.racedaydreams.coach.strengthProgramme
 import org.racedaydreams.coach.widgets.TrainingWidget.Destination
 import org.racedaydreams.coach.widgets.TrainingWidget.Discipline
 import org.racedaydreams.domain.*
@@ -191,7 +194,7 @@ class TrainingWidgetTest {
                 GymWorkoutDefinition("def", 1, now, "Core", listOf(drill, timed, open)),
                 "Keep this note inside the app.",
             )
-        val card = TrainingWidget.authoredStrength(workout)
+        val card = TrainingWidget.strength(workout)
         assertEquals(exercise("plank").name(), card.signature)
         assertEquals("3 × 35 s", card.principal)
         assertEquals("2 exercises", card.detail)
@@ -325,46 +328,19 @@ class TrainingWidgetTest {
     private fun exercise(id: String) = requireNotNull(ExerciseCatalog.definition(id)).exercise()
 
     private fun prescription(id: String, seconds: Int? = null) =
-        GymProgramme.Prescription(
-            id,
-            3,
-            if (seconds == null) 6 else 0,
-            if (seconds == null) 8 else 0,
-            seconds,
-            null,
-            6,
-            8,
-            90,
-            "Working target",
-        )
+        plannedSet(id, 3, if (seconds == null) 6..8 else null, seconds)
 
-    private fun gym(on: LocalDate, vararg targets: GymProgramme.Prescription) =
-        GymProgramme(
+    private fun gym(on: LocalDate, vararg targets: GymWorkoutDefinition.Slot) =
+        strengthProgramme(
             "gym",
-            1,
-            now,
-            "Accepted programme",
-            GymProgramme.Settings(
-                GymProgramme.Goal.GENERAL,
-                GymProgramme.Priority.BALANCED,
-                GymProgramme.Experience.INTERMEDIATE,
-                setOf(on.getDayOfWeek()),
-                1,
-                setOf("full gym"),
-                45,
-                GymProgramme.Effort.RPE,
-            ),
             date.minusDays(7),
-            date.plusDays(14),
-            listOf(
-                GymProgramme.Session(
-                    "lift",
-                    on,
-                    "Upper body",
-                    targets.toList().ifEmpty { listOf(prescription("bench-press")) },
-                    "",
-                )
+            now,
+            plannedStrength(
+                "lift",
+                on,
+                "Upper body",
+                now,
+                *targets.ifEmpty { arrayOf(prescription("bench-press")) },
             ),
-            emptyList(),
         )
 }

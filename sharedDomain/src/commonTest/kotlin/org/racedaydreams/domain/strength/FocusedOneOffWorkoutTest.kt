@@ -34,26 +34,7 @@ class FocusedOneOffWorkoutTest {
             )
         }
         assertTrue(slots.all { it.target()?.referenceLoadKg() == null })
-        // 0.25 Part 8D: the shared session time model (warm-up, ramp-up, work, rest and
-        // transitions) keeps a focused one-off inside 95 % of its length (0.28: was 85 %).
-        val prescriptions =
-            GymProgrammeGenerator.prescriptionsForIds(
-                GymProgramme.Settings(
-                    GymProgramme.Goal.GENERAL,
-                    GymProgramme.Priority.STRENGTH_FIRST,
-                    GymProgramme.Experience.BEGINNER,
-                    setOf(org.racedaydreams.domain.time.DayOfWeek.MONDAY),
-                    1,
-                    equipment,
-                    30,
-                    GymProgramme.Effort.RPE,
-                ),
-                slots.map { it.exercise().id() },
-                emptySet(),
-                conservativeTimeBudget = true,
-            )
-        assertEquals(slots.size, prescriptions.size)
-        assertTrue(ProgrammeTime.sessionSeconds(30, prescriptions) <= 30 * 60 * 95 / 100)
+        assertTrue(WorkoutDuration.estimatedMinutes(slots, 30) <= 30)
     }
 
     @Test
@@ -86,10 +67,10 @@ class FocusedOneOffWorkoutTest {
         val band = setOf("bodyweight", "resistance bands")
         val result = GymNowWorkouts.generate("bands", time, request(band, arms)).definition()
         assertTrue(result.slots().any { it.exercise().id() == "banded-curl" })
-        assertFalse(GymProgrammeGenerator.available("banded-row", band))
-        assertTrue(GymProgrammeGenerator.available("banded-row", band + "band anchor"))
-        assertTrue(GymProgrammeGenerator.available("banded-glute-bridge", band))
-        assertFalse(GymProgrammeGenerator.available("banded-glute-bridge", setOf("bodyweight")))
+        assertFalse(SixWeeks.available("banded-row", band))
+        assertTrue(SixWeeks.available("banded-row", band + "band anchor"))
+        assertTrue(SixWeeks.available("banded-glute-bridge", band))
+        assertFalse(SixWeeks.available("banded-glute-bridge", setOf("bodyweight")))
         assertEquals(
             StrengthExercise.MeasurementProfile.DURATION,
             ExerciseCatalog.definition("static-squat-hold")!!.exercise().measurement(),

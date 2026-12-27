@@ -504,26 +504,29 @@ public final class ExerciseSubstitutionEngineTestSuite {
                             ok(
                                     !excluded.contains(candidate.exercise().id()),
                                     "Exclusions remain a hard gate");
-                            equal(
-                                    original.primaryRole(),
-                                    metadata.primaryRole(),
-                                    "Training role is not replaced by broad region matching");
-                            ok(
-                                    !Collections.disjoint(
-                                            original.primaryAreas(), metadata.primaryAreas()),
-                                    "Same generic role also preserves meaningful primary"
-                                            + " involvement");
+                            if (!candidate.getPartial()) {
+                                equal(
+                                        original.primaryRole(),
+                                        metadata.primaryRole(),
+                                        "Training role is not replaced by broad region matching");
+                                ok(
+                                        !Collections.disjoint(
+                                                original.primaryAreas(), metadata.primaryAreas()),
+                                        "Same generic role also preserves meaningful primary"
+                                                + " involvement");
+                            }
                             ok(
                                     metadata.equipment().availableWith(equipment),
                                     "Every complete AND setup fits the selected capabilities");
                             ok(
                                     metadata.suitability().appropriateFor(experience),
                                     "Reason/goal/favourite cannot bypass experience");
-                            ok(
-                                    ExerciseSubstitutionEngine.compatibleTask(
-                                            exercise.measurement(),
-                                            candidate.exercise().measurement()),
-                                    "Actual measurement task remains compatible");
+                            if (!candidate.getPartial())
+                                ok(
+                                        ExerciseSubstitutionEngine.compatibleTask(
+                                                exercise.measurement(),
+                                                candidate.exercise().measurement()),
+                                        "Actual measurement task remains compatible");
                             equal(
                                     exercise.measurement() != candidate.exercise().measurement(),
                                     candidate.measurementChanged(),

@@ -17,7 +17,6 @@ public final class GymProgrammeTestSuite {
     static final Instant NOW = Instant.parse("2026-10-22T12:00:00Z");
 
     public static void main(String[] args) {
-        var generator = new GymProgrammeGenerator();
         for (int frequency = 1; frequency <= 6; frequency++)
             for (var goal : GymProgramme.Goal.values())
                 for (var priority : GymProgramme.Priority.values()) {
@@ -54,27 +53,9 @@ public final class GymProgrammeTestSuite {
                                             null,
                                             List.of(),
                                             "Long"));
-                    var plan =
-                            generator.generate(
-                                    "p",
-                                    1,
-                                    NOW,
-                                    "Runner created a block",
-                                    settings,
-                                    START,
-                                    runs,
-                                    List.of());
+                    var plan = SixWeeks.generate("p", NOW, settings, START, runs);
                     ok(
-                            plan.equals(
-                                    generator.generate(
-                                            "p",
-                                            1,
-                                            NOW,
-                                            "Runner created a block",
-                                            settings,
-                                            START,
-                                            runs,
-                                            List.of())),
+                            plan.equals(SixWeeks.generate("p", NOW, settings, START, runs)),
                             "Deterministic complete programme");
                     ok(plan.sessions().size() == frequency * 6, "Exact requested frequency");
                     var dates = new HashSet<LocalDate>();
@@ -89,28 +70,23 @@ public final class GymProgrammeTestSuite {
                                     ExerciseCatalog.definition(p.exerciseId()) != null,
                                     "Canonical exercise exists");
                             ok(
-                                    GymProgrammeGenerator.available(p.exerciseId(), equipment),
+                                    SixWeeks.available(p.exerciseId(), equipment),
                                     "No missing equipment");
                             sets += p.sets();
                             ok(p.minimumRpe() <= p.maximumRpe(), "Valid effort range");
                         }
-                        // 0.28 PA26-002: long sessions are filled within an experience-based
-                        // limit (16 beginner or running-first, 24 intermediate, 28 experienced).
+                        // 0.36: the most sets for a session of this length and experience.
                         ok(
                                 sets
-                                        <= (settings.experience()
-                                                        == GymProgramme.Experience.EXPERIENCED
-                                                ? 28
-                                                : settings.experience()
-                                                                == GymProgramme.Experience
-                                                                        .INTERMEDIATE
-                                                        ? 24
-                                                        : 16),
+                                        <= SixWeeks.mostSets(
+                                                settings.priority(),
+                                                settings.experience(),
+                                                minutes),
                                 "Reasonable session volume");
                         // 0.25 Part 8D: the shared time model bounds every session length.
                         ok(
-                                ProgrammeTime.INSTANCE.sessionMinutes(minutes, session.exercises())
-                                                <= minutes
+                                plan.programme().workouts().stream()
+                                                .allMatch(w -> w.expectedMinutes() <= minutes)
                                         || session.exercises().size() == 1,
                                 "Session fits its time budget");
                     }
@@ -125,16 +101,7 @@ public final class GymProgrammeTestSuite {
                         Set.of("bodyweight"),
                         30,
                         GymProgramme.Effort.RIR);
-        var plan =
-                generator.generate(
-                        "support",
-                        1,
-                        NOW,
-                        "Runner chose running support",
-                        settings,
-                        START,
-                        List.of(),
-                        List.of());
+        var plan = SixWeeks.generate("support", NOW, settings, START, List.of());
         ok(
                 plan.sessions().stream()
                         .allMatch(
@@ -175,24 +142,22 @@ public final class GymProgrammeTestSuite {
                         == StrengthProgressionAdvisor.Action.HOLD,
                 "Stale evidence cannot drive a load increase");
         progressionRequiresRecentSessions(p);
-        ok(!GymProgrammeGenerator.available("back-squat", Set.of("barbell")), "Squat needs rack");
+        ok(!SixWeeks.available("back-squat", Set.of("barbell")), "Squat needs rack");
         ok(
-                !GymProgrammeGenerator.available("bench-press", Set.of("barbell", "squat rack")),
+                !SixWeeks.available("bench-press", Set.of("barbell", "squat rack")),
                 "Bench needs bench");
         ok(
-                !GymProgrammeGenerator.available("goblet-squat", Set.of("barbell")),
+                !SixWeeks.available("goblet-squat", Set.of("barbell")),
                 "A barbell is not a goblet weight");
         ok(
-                !GymProgrammeGenerator.available("split-squat", Set.of("barbell")),
+                !SixWeeks.available("split-squat", Set.of("barbell")),
                 "Rear-foot elevated split squat needs support");
+        ok(!SixWeeks.available("hip-thrust", Set.of("barbell")), "Hip thrust needs a bench");
         ok(
-                !GymProgrammeGenerator.available("hip-thrust", Set.of("barbell")),
-                "Hip thrust needs a bench");
-        ok(
-                !GymProgrammeGenerator.available("weighted-pull-up", Set.of("barbell")),
+                !SixWeeks.available("weighted-pull-up", Set.of("barbell")),
                 "Weighted pull-up also needs a pull-up bar");
         ok(
-                GymProgrammeGenerator.available("goblet-squat", Set.of("kettlebells")),
+                SixWeeks.available("goblet-squat", Set.of("kettlebells")),
                 "Goblet kettlebell alternative");
         for (var equipment :
                 List.of(Set.of("barbell"), Set.of("dumbbells", "bench"), Set.of("kettlebells"))) {
@@ -206,20 +171,11 @@ public final class GymProgrammeTestSuite {
                             equipment,
                             45,
                             GymProgramme.Effort.RPE);
-            var programme =
-                    generator.generate(
-                            "restricted",
-                            1,
-                            NOW,
-                            "Equipment audit",
-                            restricted,
-                            START,
-                            List.of(),
-                            List.of());
+            var programme = SixWeeks.generate("restricted", NOW, restricted, START, List.of());
             for (var session : programme.sessions())
                 for (var prescribed : session.exercises()) {
                     ok(
-                            GymProgrammeGenerator.available(prescribed.exerciseId(), equipment),
+                            SixWeeks.available(prescribed.exerciseId(), equipment),
                             "Restricted equipment respected");
                     if (prescribed.exerciseId().equals("goblet-squat"))
                         ok(

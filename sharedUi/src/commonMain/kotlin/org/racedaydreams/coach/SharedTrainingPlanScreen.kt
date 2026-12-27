@@ -78,9 +78,7 @@ fun SharedTrainingPlanScreen(
     val version = state.currentPlan
     val today = dates.today()
     CoachPage {
-        val strengthDates =
-            state.authoredGymProgramme?.let { it.start() to it.end() }
-                ?: state.gymProgramme?.let { it.start() to it.end() }
+        val strengthDates = state.gymProgramme?.let { it.start() to it.end() }
         if (version == null) {
             if (strengthDates != null) {
                 StrengthOnlyWeeks(
@@ -121,7 +119,7 @@ fun SharedTrainingPlanScreen(
                     Text(
                         "No strength programme yet. Create one to see your week here, or train from Strength whenever you like."
                     )
-                    CoachButton("Create a strength programme", createStrength)
+                    CoachButton("Create gym programme", createStrength)
                 }
             races?.let { open -> SeasonRow(state, today, open) }
             Panel {
@@ -238,7 +236,7 @@ fun SharedTrainingPlanScreen(
                 ::opener,
             )
             strengthProgramme
-                ?.takeIf { state.authoredGymProgramme != null || state.gymProgramme != null }
+                ?.takeIf { state.gymProgramme != null }
                 ?.let { StrengthProgrammeLink(it) }
             mobility()
             state.proposals.forEach { proposal ->
@@ -387,7 +385,7 @@ private fun PlanWeek(
                                 )
                             }
                         entry.label() == INTENDED_STRENGTH ->
-                            StrengthSession(entry, "Create a programme", onClick = createStrength)
+                            StrengthSession(entry, "Create gym programme", onClick = createStrength)
                         entry.category() == CalendarData.Category.STRENGTH ->
                             StrengthSession(entry) { entry.id()?.let(strength) }
                         opener(entry) != null -> OpenSession(entry) { opener(entry)?.invoke() }
@@ -447,7 +445,7 @@ private fun StrengthOnlyWeeks(
         Discipline.STRENGTH,
         Glyph.DUMBBELL,
         "Your programme",
-        state.authoredGymProgramme?.name() ?: "Gym programme",
+        state.gymProgramme?.name() ?: "Gym programme",
     )
     SectionLabel(
         "This week",

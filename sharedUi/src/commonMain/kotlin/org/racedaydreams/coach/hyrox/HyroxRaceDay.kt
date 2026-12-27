@@ -56,7 +56,7 @@ private fun CoachUiState.hyroxView(race: SeasonRace, today: LocalDate): HyroxVie
         HyroxProgress.overview(
             race,
             strengthSessions,
-            authoredGymProgramme,
+            gymProgramme,
             programmeLinks(this).keys,
             today,
             baseline.weeklyDistanceKm(),
@@ -148,7 +148,7 @@ internal fun ColumnScope.HyroxRaceDay(
             null,
             race,
             state.strengthSessions,
-            state.authoredGymProgramme,
+            state.gymProgramme,
             state.gymLinks,
             state.races,
             state.checkIns,
@@ -558,9 +558,8 @@ private fun RaceDayPage(
     val days = race.date.toEpochDay() - today.toEpochDay()
     ExpressiveSection("Before the race", Glyph.CALENDAR, ChartHue.BLUE) {
         val weeks =
-            state.authoredGymProgramme?.let {
-                (race.date.toEpochDay() - it.start().toEpochDay()) / 7
-            } ?: (days / 7)
+            state.gymProgramme?.let { (race.date.toEpochDay() - it.start().toEpochDay()) / 7 }
+                ?: (days / 7)
         Points(
             HyroxTaper.advice(
                 race,

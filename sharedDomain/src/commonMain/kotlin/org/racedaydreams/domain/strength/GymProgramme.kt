@@ -70,6 +70,8 @@ data class GymProgramme(
                 "weight plate",
                 "rowing machine",
                 "stable chair",
+                "adjustable bench",
+                "low bar",
             )
     }
 
@@ -258,7 +260,9 @@ data class GymProgramme(
          * Estimate from the actual prescription and the existing generated-session timing model.
          */
         fun estimatedMinutes(requestedMinutes: Int): Int =
-            ProgrammeTime.sessionMinutes(requestedMinutes, exercises())
+            (ProgrammeTime.warmUpSeconds(requestedMinutes) +
+                exercises().sumOf { ProgrammeTime.exerciseSeconds(it) } +
+                59) / 60
 
         override fun toString(): String =
             "Session[id=$id, date=$date, title=$title, exercises=$exercises, explanation=$explanation]"

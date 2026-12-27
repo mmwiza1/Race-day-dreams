@@ -320,7 +320,7 @@ object TrainingRecovery {
     /** One definition of a demanding run, shared with the programme generator (F25-08). */
     @JvmStatic
     fun demanding(run: PlannedWorkout): Boolean =
-        org.racedaydreams.domain.strength.GymProgrammeGenerator.demanding(run.category())
+        org.racedaydreams.domain.strength.RunConflicts.demanding(run.category())
 
     private fun before(now: Instant, seconds: Long): Instant =
         Instants.ofEpochSecond(checkedAdd(now.getEpochSecond(), -seconds), now.getNano().toLong())

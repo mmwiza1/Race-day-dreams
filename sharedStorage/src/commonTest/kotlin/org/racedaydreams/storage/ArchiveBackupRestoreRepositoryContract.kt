@@ -43,8 +43,7 @@ abstract class ArchiveBackupRestoreRepositoryContract {
                 SqlValue.Text(StrengthEvidenceJson.encodeSession(actual)),
             ),
         )
-        SqliteLegacyGymProgrammes(db, { at }, { "not-a-new-decision" })
-            .save(LegacyGymArchiveFixtures.programme())
+        OlderGymBlocks.save(db, LegacyGymArchiveFixtures.programme())
         SqliteStrengthChoices(db).save(SqliteStrengthChoices.Choice("bench-press", true, true))
         SqliteExerciseExclusions(db).exclude(Exclusion("bench-press", Reason.PREFERENCE, at))
         db.execute("INSERT INTO pb_acknowledgements VALUES('actual-bench-pb')")

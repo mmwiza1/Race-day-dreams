@@ -1,6 +1,6 @@
 id,now,date,release,state,done,limits
-ARCH-02,"Outstanding, planned for 0.36",,,,,
-COACH-05,"Outstanding, planned for 0.36",,,,,
+ARCH-02,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"One programme type, one generator, one session length rule and one time estimate. A block made by the older generator becomes the current programme once, with nothing changed; the original stays readable. A test fails if released code can create one again.",Code that reads older blocks stays for history and backups. Gym Now still chooses exercises for a single workout itself.
+COACH-05,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"The time asked for is a limit and a target. In 180 simulated programmes no session ran over (1,795 before) and none was clearly short without a reason (3,371 before). 75 and 90 minutes can be chosen.","Beginners, runners and bodyweight-only athletes who ask for 75 or 90 minutes get about 60, and are told why."
 FUNC-02,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Every create button opens the current generator. Older blocks stay readable and movable.,The older generator's code is removed in 0.36 (ARCH-02).
 FUNC-04,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"The practice opens on the first press on both platforms: saved workouts are read first, and a refusal says why.",
 FUNC-05,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Both iPhone widget pages are ordinary scrolling pages. The preview's square white corners were removed too.,Widgets on a real home screen: REL-02.
@@ -17,7 +17,7 @@ ARCH-04,"Outstanding, planned for 0.39",,,,,
 COACH-01,"Outstanding, planned for 0.37",,,,,
 COACH-02,"Outstanding, planned for 0.37",,,,,
 COACH-03,"Outstanding, planned for 0.37",,,,,
-COACH-06,"Outstanding, planned for 0.36",,,,,
+COACH-06,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Beginners get a pull with every kind of equipment that allows one, and a plain statement when none does. Full pull-ups are no longer a beginner fallback. Exercises without an alternative: 22 before, 1 now.",Body weight alone offers no real pull. Cable internal rotation has no honest alternative.
 DOC-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Both platforms show the same safety advice.,
 FUNC-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"HYROX can be the first goal; the race form follows, then the programme.",
 FUNC-07,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"iPhone has the same planned-run page: move, skip, link, log by hand. Both platforms now say on the page what a move or skip did.","A move to a different date was checked by automated tests, not on a screen."
@@ -32,9 +32,9 @@ UI-01,"Outstanding, planned for 0.38",,,,,
 UI-07,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"One Back, no fixed links, tabs wrap, and each exercise shows its muscle and equipment once.",Pages inside Gym now and the custom exercise form still have a written Back beside the arrow (0.38 forms work).
 UX-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"Home offers to create the plan, or to add the HYROX race.",
 UX-02,"Outstanding, planned for 0.37",,,,,
-UX-03,"Outstanding, planned for 0.36",,,,,
-UX-05,"Outstanding, planned for 0.36",,,,,
-UX-11,"Outstanding, planned for 0.36",,,,,
+UX-03,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,One name for each action on both platforms.,
+UX-05,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"A goal lift the plan cannot train is shown beside the start button and again before starting, with its reason and a button to review equipment. It is never folded away. Equipment is suggested from recorded workouts.",Equipment is suggested only when a recorded exercise leaves no doubt.
+UX-11,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Forms start from the current programme, or from at least three recorded workouts, and say so. Saved preferences are never changed.",Experienced is never suggested.
 ACC-01,"Outstanding, planned for 0.38",,,,,
 ACC-03,"Outstanding, planned for 0.38",,,,,
 ACC-04,"Outstanding, planned for 0.38",,,,,
@@ -52,12 +52,12 @@ SEC-01,"Outstanding, planned for 0.39",,,,,
 UI-02,"Outstanding, planned for 0.38",,,,,
 UI-03,"Outstanding, planned for 0.38",,,,,
 UI-04,"Outstanding, planned for 0.38",,,,,
-UI-05,"Outstanding, planned for 0.36",,,,,
+UI-05,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Strength programme and Gym Now pages share one header, button order and Back.",Application-wide forms are 0.38 work.
 UI-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,The Android form uses the shared form and its messages.,
 UI-08,"Outstanding, planned for 0.38",,,,,
 UI-09,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"One movement-support card in Plan, as on Android.",
 UI-10,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"One style each for dates, times, pace and distance on iPhone. The rulebook note on the HYROX race day page is in words on both platforms.",
-UX-04,"Outstanding, planned for 0.36",,,,,
+UX-04,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Gym Now leads with today's planned workout or a generated one, and offers a planned workout only when there is a programme.",
 UX-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Home leads with the main race and names a nearer one below it.,
 UX-07,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,One name for each kind of run; no hard-effort warning on easy runs; strides are counted.,
 UX-09,"Outstanding, planned for 0.38",,,,,

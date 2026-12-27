@@ -3,14 +3,13 @@ package org.racedaydreams.storage
 import kotlinx.serialization.json.*
 import org.racedaydreams.domain.isJavaBlank
 import org.racedaydreams.domain.strength.GymProgramme
-import org.racedaydreams.domain.time.Instant
 
-/** Original append-only legacy gym history; disabling its pointer never deletes training. */
-class SqliteLegacyGymProgrammes(
-    private val database: SqlDatabase,
-    private val now: () -> Instant,
-    private val nextId: () -> String,
-) {
+/**
+ * The six-week blocks made before 0.36, exactly as they were saved. Read only: the app no longer
+ * creates or changes one. [SqliteStrengthProgramming.convertOlder] turns the active one into a
+ * current programme, and a restored backup puts its own rows back before that runs.
+ */
+class SqliteLegacyGymProgrammes(private val database: SqlDatabase) {
     /** Bounded read of the original tables; no current pointer or decision is applied. */
     fun archiveSnapshot(): LegacyGymProgrammeArchiveJson.Snapshot =
         database.transaction {
@@ -121,84 +120,9 @@ class SqliteLegacyGymProgrammes(
         return result
     }
 
-    fun save(programme: GymProgramme) =
-        database.transaction {
-            require(
-                database.query("SELECT 1 FROM strength_programme_current WHERE id=1").isEmpty()
-            ) {
-                "Review the active authored programme before changing programming."
-            }
-            val current = current()
-            require(
-                current == null ||
-                    current.id() == programme.id() && programme.version() == current.version() + 1
-            ) {
-                "Review the current programme before saving this version."
-            }
-            val payload = LegacyGymProgrammePayloadJson.encode(programme)
-            LegacyGymProgrammePayloadJson.decode(
-                payload
-            ) // Never insert a version our retained reader cannot open.
-            database.execute(
-                "INSERT INTO gym_plan_versions(version_id,plan_id,version,payload) VALUES(?,?,?,?)",
-                listOf(
-                    SqlValue.Text(key(programme)),
-                    SqlValue.Text(programme.id()),
-                    SqlValue.Integer(programme.version().toLong()),
-                    SqlValue.Text(payload),
-                ),
-            )
-            if (database.query("SELECT id FROM gym_current WHERE id=1").isEmpty())
-                database.execute(
-                    "INSERT INTO gym_current(id,version_id) VALUES(1,?)",
-                    listOf(SqlValue.Text(key(programme))),
-                )
-            else
-                database.execute(
-                    "UPDATE gym_current SET version_id=? WHERE id=1",
-                    listOf(SqlValue.Text(key(programme))),
-                )
-        }
-
-    fun disable() {
-        database.execute("DELETE FROM gym_current WHERE id=1")
-    }
-
     fun decisions(): List<LegacyGymProgrammePayloadJson.Decision> =
         database.query("SELECT payload FROM gym_progression_decisions ORDER BY rowid").map {
             LegacyGymProgrammePayloadJson.decodeDecision(it.single().sqlText())
-        }
-
-    fun decide(
-        expected: GymProgramme,
-        proposed: GymProgramme?,
-        session: String,
-        exercise: String,
-        evidence: String,
-    ) =
-        database.transaction {
-            val current = current()
-            require(current != null && key(current) == key(expected)) {
-                "The programme changed. Review the current suggestion."
-            }
-            if (proposed != null) save(proposed)
-            val decision =
-                LegacyGymProgrammePayloadJson.Decision(
-                    nextId(),
-                    key(expected),
-                    key(proposed ?: expected),
-                    session,
-                    exercise,
-                    if (proposed == null) "KEEP" else "INCREASE",
-                    evidence,
-                    now(),
-                )
-            val payload = LegacyGymProgrammePayloadJson.encodeDecision(decision)
-            LegacyGymProgrammePayloadJson.decodeDecision(payload)
-            database.execute(
-                "INSERT INTO gym_progression_decisions(id,payload) VALUES(?,?)",
-                listOf(SqlValue.Text(decision.id), SqlValue.Text(payload)),
-            )
         }
 
     private fun readVersion(row: List<SqlValue>): GymProgramme {

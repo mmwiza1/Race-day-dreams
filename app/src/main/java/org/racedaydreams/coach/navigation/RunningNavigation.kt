@@ -152,7 +152,6 @@ fun NavGraphBuilder.runningGraph(
                 Box(Modifier.weight(1f)) {
                     GymProgrammeScreen(
                         state,
-                        model,
                         create = { nav.navigate("gym-programme-templates") },
                         author = { nav.navigate("gym-programme-builder") },
                     ) {

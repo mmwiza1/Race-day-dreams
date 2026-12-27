@@ -53,7 +53,7 @@ fun SharedProgrammeHistoryContent(
                     Text("Back to programme library")
                 }
                 Text(
-                    "Programme revision history",
+                    "Earlier versions",
                     style = MaterialTheme.typography.headlineMedium,
                     modifier = Modifier.semantics { heading() },
                 )
@@ -143,8 +143,11 @@ fun SharedProgrammeHistoryContent(
                 } else {
                     programme.blocks().forEach { block ->
                         item(key = "block:${block.id()}") {
-                            Text(block.name(), style = MaterialTheme.typography.titleLarge)
-                            WhyDetails(block.explanation(), "Block emphasis")
+                            Text(
+                                block.name().replaceFirstChar { it.uppercase() },
+                                style = MaterialTheme.typography.titleLarge,
+                            )
+                            WhyDetails(block.explanation(), "What these weeks are for")
                         }
                         items(
                             block.workouts().sortedBy { it.date().toEpochDay() },

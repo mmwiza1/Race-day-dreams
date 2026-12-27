@@ -30,10 +30,7 @@ internal fun CoachUiState.trainingSessions(today: LocalDate): List<Session> {
                 add(HybridCoordination.run(it, date))
         }
         val doneStrength = programmeSchedule(this@trainingSessions)?.second.orEmpty() + rested
-        authoredGymProgramme?.workouts()?.forEach {
-            if (ahead(it.date()) && it.id() !in doneStrength) add(HybridCoordination.strength(it))
-        }
-        gymProgramme?.sessions()?.forEach {
+        gymProgramme?.workouts()?.forEach {
             if (ahead(it.date()) && it.id() !in doneStrength) add(HybridCoordination.strength(it))
         }
         strengthSessions.forEach {
@@ -73,25 +70,7 @@ internal fun CoachUiState.checkInGuidance(today: LocalDate): CheckInGuidance.Gui
             today,
             recoverySignals?.askHowTheyFeel == true,
         )
-    return guidance.copy(
-        proposals =
-            guidance.proposals
-                .filter { it.session.id !in changed }
-                .map { proposal ->
-                    proposal.copy(
-                        options =
-                            proposal.options.map {
-                                // Programmes made before 0.24 keep their sets; this is a reminder.
-                                if (
-                                    it == AcceptedAdjustment.Option.FEWER_SETS &&
-                                        authoredGymProgramme == null
-                                )
-                                    AcceptedAdjustment.Option.LIGHTER
-                                else it
-                            }
-                    )
-                }
-    )
+    return guidance.copy(proposals = guidance.proposals.filter { it.session.id !in changed })
 }
 
 /**
@@ -131,10 +110,8 @@ fun CoachUiState.recentCheckInNote(today: LocalDate): String? =
  */
 fun CoachUiState.intendedStrengthDay(date: LocalDate, today: LocalDate): Boolean {
     if (date.toEpochDay() < today.toEpochDay()) return false
-    val end =
-        authoredGymProgramme?.let { it.start() to it.end() }
-            ?: gymProgramme?.let { it.start() to it.end() }
-    if (end != null && date.toEpochDay() <= end.second.toEpochDay()) return false
+    val end = gymProgramme?.end()
+    if (end != null && date.toEpochDay() <= end.toEpochDay()) return false
     if (date.getDayOfWeek() !in strengthDays()) return false
     return strengthPlannedDates.values.none { it == date } &&
         strengthSessions.none { HybridCoordination.strength(it).date == date }

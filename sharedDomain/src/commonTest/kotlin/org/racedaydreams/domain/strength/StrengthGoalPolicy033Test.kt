@@ -54,7 +54,7 @@ class StrengthGoalPolicy033Test {
         settings: GymProgramme.Settings = settings(),
         excluded: Set<String> = emptySet(),
     ) =
-        GymProgrammeGenerator()
+        SixWeeks()
             .generate(
                 "p",
                 1,
@@ -69,15 +69,15 @@ class StrengthGoalPolicy033Test {
                 goals,
             )
 
-    private fun GymProgramme.week(n: Int) = sessions().take(n).map { it.exercises() }
+    private fun StrengthProgramme.week(n: Int) = sessions().take(n).map { it.exercises() }
 
-    private fun exposures(week: List<List<GymProgramme.Prescription>>, id: String) =
+    private fun exposures(week: List<List<PlannedExercise>>, id: String) =
         week.count { session -> session.any { it.exerciseId() == id } }
 
     @Test
     fun noGoalAndAnEmptyPolicyGiveTheSameProgramme() {
         for (frequency in 1..5) assertEquals(
-            GymProgrammeGenerator()
+            SixWeeks()
                 .generate(
                     "p",
                     1,
@@ -170,8 +170,8 @@ class StrengthGoalPolicy033Test {
             val programme = dated(policy(squat), 8, frequency)
             val weeks = programme.blocks().flatMap { it.workouts() }.chunked(frequency)
             for (week in weeks) assertEquals(
-                // Push, pull, legs over five days has one leg day.
-                if (frequency == 1 || frequency == 5) 1 else 2,
+                // 0.36: five days have two leg days too.
+                if (frequency == 1) 1 else 2,
                 week.count { w ->
                     w.definition().slots().any { it.exercise().id() == "back-squat" }
                 },

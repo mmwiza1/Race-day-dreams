@@ -86,11 +86,6 @@ class CoachSnapshotReaderTest {
 
         override fun gymLinks() = links
 
-        override fun gymProgramme(): GymProgramme? {
-            legacyReads++
-            return null
-        }
-
         override fun gymVersions() = emptyList<GymProgramme>()
 
         override fun gymDecisions() = emptyList<LegacyGymProgrammePayloadJson.Decision>()

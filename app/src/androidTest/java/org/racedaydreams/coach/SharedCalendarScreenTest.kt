@@ -105,46 +105,17 @@ class SharedCalendarScreenTest {
                 "Retained instruction",
             )
         val gym =
-            org.racedaydreams.domain.strength.GymProgramme(
+            strengthProgramme(
                 "gym/one",
-                1,
-                java.time.Instant.parse("2026-11-16T12:00:00Z"),
-                "Athlete accepted programme",
-                org.racedaydreams.domain.strength.GymProgramme.Settings(
-                    org.racedaydreams.domain.strength.GymProgramme.Goal.SUPPORT_RUNNING,
-                    org.racedaydreams.domain.strength.GymProgramme.Priority.RUNNING_FIRST,
-                    org.racedaydreams.domain.strength.GymProgramme.Experience.INTERMEDIATE,
-                    setOf(today.dayOfWeek),
-                    1,
-                    setOf("full gym"),
-                    45,
-                    org.racedaydreams.domain.strength.GymProgramme.Effort.RPE,
-                ),
                 today,
-                today.plusDays(41),
-                listOf(
-                    org.racedaydreams.domain.strength.GymProgramme.Session(
-                        "gym/today",
-                        today,
-                        "Lower body strength",
-                        listOf(
-                            org.racedaydreams.domain.strength.GymProgramme.Prescription(
-                                "back-squat",
-                                3,
-                                5,
-                                8,
-                                null,
-                                null,
-                                6,
-                                7,
-                                120,
-                                "Controlled working sets",
-                            )
-                        ),
-                        "Original prescription",
-                    )
+                java.time.Instant.parse("2026-11-16T12:00:00Z"),
+                plannedStrength(
+                    "gym/today",
+                    today,
+                    "Lower body strength",
+                    java.time.Instant.parse("2026-11-16T12:00:00Z"),
+                    plannedSet("back-squat", 3, 5..8, rest = 120, effort = 6.0..7.0),
                 ),
-                emptyList(),
             )
         val state =
             mutableStateOf(
@@ -199,7 +170,7 @@ class SharedCalendarScreenTest {
             .performClick()
         compose.onNodeWithText("Zone 2 run · 5.0 km · Planned").assertExists()
         compose
-            .onNodeWithText("Lower body strength · programmed strength · Planned · Log workout")
+            .onNodeWithText("Lower body strength · programmed strength · Planned · View workout")
             .performScrollTo()
             .performClick()
         compose.runOnIdle { assertEquals("gym/today", strength.get()) }

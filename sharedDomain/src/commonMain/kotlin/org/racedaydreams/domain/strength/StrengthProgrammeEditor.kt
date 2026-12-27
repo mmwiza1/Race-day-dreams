@@ -181,6 +181,9 @@ object StrengthProgrammeEditor {
                 require(
                     before(workout.date(), proposed.effectiveFrom()) ||
                         workout.id() in completedWorkoutIds!! ||
+                        // The athlete may put one session on another day, and it may stay there.
+                        workout.definition() == before[workout.id()]?.definition() &&
+                            proposed.settings().days() == previous.settings().days() ||
                         workout.date().getDayOfWeek() in proposed.settings().days()
                 ) {
                     "Future programming must respect available days."
@@ -305,6 +308,141 @@ object StrengthProgrammeEditor {
             next,
             completed,
             Immutable.list(Change(workoutId, slotId, from.exercise().id(), replacementId, reason)),
+        )
+    }
+
+    /** Puts one session on another day of the programme. The usual days stay as they are. */
+    fun move(
+        programme: StrengthProgramme,
+        workoutId: String,
+        to: LocalDate,
+        today: LocalDate,
+        at: Instant,
+        completed: Set<String>,
+    ): Proposal {
+        require(
+            !before(to, today) && !before(to, programme.start()) && !before(programme.end(), to)
+        ) {
+            "Choose a day from today to the end of this programme."
+        }
+        require(programme.workouts().none { it.id() != workoutId && it.date() == to }) {
+            "Another strength session already uses this date."
+        }
+        return edit(programme, workoutId, today, at, completed, "Athlete moved one session.") {
+            StrengthProgramme.Workout(
+                it.id(),
+                to,
+                it.expectedMinutes(),
+                it.definition(),
+                it.notes(),
+            )
+        }
+    }
+
+    /** Leaves one session out. Nothing is added elsewhere to make up for it. */
+    fun skip(
+        programme: StrengthProgramme,
+        workoutId: String,
+        today: LocalDate,
+        at: Instant,
+        completed: Set<String>,
+    ): Proposal =
+        edit(programme, workoutId, today, at, completed, "Athlete skipped one session.") { null }
+
+    /** One set fewer for every exercise of one session, never below one. */
+    fun fewerSets(
+        programme: StrengthProgramme,
+        workoutId: String,
+        today: LocalDate,
+        at: Instant,
+        completed: Set<String>,
+    ): Proposal =
+        edit(programme, workoutId, today, at, completed, "Athlete chose fewer sets once.") { old ->
+            val d = old.definition()
+            require(d.structure() == null && d.slots().any { (it.target()?.sets() ?: 1) > 1 }) {
+                "This session has no sets to take away."
+            }
+            val slots =
+                d.slots().map { slot ->
+                    val target = slot.target()
+                    if (target == null || target.sets() == 1) slot
+                    else
+                        GymWorkoutDefinition.Slot(
+                            slot.id(),
+                            slot.exercise(),
+                            target.oneSetFewer(),
+                            slot.supersetGroup(),
+                        )
+                }
+            StrengthProgramme.Workout(
+                old.id(),
+                old.date(),
+                StrengthWorkoutBudget.workoutMinutes(slots, programme.settings().sessionMinutes()),
+                GymWorkoutDefinition(d.id(), d.revision() + 1, at, d.title(), slots),
+                old.notes(),
+            )
+        }
+
+    private fun edit(
+        programme: StrengthProgramme,
+        workoutId: String,
+        today: LocalDate,
+        at: Instant,
+        completed: Set<String>,
+        reason: String,
+        change: (StrengthProgramme.Workout) -> StrengthProgramme.Workout?,
+    ): Proposal {
+        val old =
+            requireNotNull(programme.workouts().firstOrNull { it.id() == workoutId }) {
+                "Session not found."
+            }
+        require(!before(old.date(), today) && workoutId !in completed) {
+            "Completed or historical prescriptions cannot be rewritten."
+        }
+        val new = change(old)
+        val blocks =
+            programme.blocks().map { block ->
+                val kept = block.workouts().filter { it.id() != workoutId }
+                val here =
+                    new?.takeIf {
+                        !before(it.date(), block.start()) && !before(block.end(), it.date())
+                    }
+                val workouts = (kept + listOfNotNull(here)).sortedBy { it.date().toEpochDay() }
+                require(workouts.isNotEmpty()) {
+                    "This is the only session in this part of the programme, so it stays there."
+                }
+                if (workouts == block.workouts()) block
+                else
+                    StrengthProgramme.Block(
+                        block.id(),
+                        block.phase(),
+                        block.name(),
+                        block.start(),
+                        block.weeks(),
+                        workouts,
+                        block.explanation(),
+                    )
+            }
+        val from =
+            if (before(today, programme.effectiveFrom())) programme.effectiveFrom() else today
+        return Proposal(
+            programme,
+            StrengthProgramme(
+                programme.id(),
+                programme.revision() + 1,
+                programme.revision(),
+                at,
+                programme.name(),
+                programme.origin(),
+                programme.templateId(),
+                programme.settings(),
+                blocks,
+                from,
+                reason,
+                programme.tradeoffs(),
+            ),
+            completed,
+            emptyList(),
         )
     }
 

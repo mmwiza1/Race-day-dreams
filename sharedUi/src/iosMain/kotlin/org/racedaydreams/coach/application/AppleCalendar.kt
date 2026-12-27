@@ -2,7 +2,6 @@ package org.racedaydreams.coach.application
 
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.*
@@ -81,39 +80,29 @@ private fun AppleStrengthSession(
     state: CoachUiState,
     planned: StrengthDestination.Planned,
     start: () -> Unit,
+    log: (LocalDate) -> Unit,
+    skipped: () -> Unit,
 ) {
     // The day's sessions are chosen in Gym now, which records actual sets separately.
-    val authored = state.authoredGymProgramme
-    if (authored != null) {
-        org.racedaydreams.coach.strength.SharedAuthoredProgrammeWorkout(
-            authored,
-            planned.id,
-            start,
+    val programme = state.gymProgramme ?: return
+    org.racedaydreams.coach.strength.SharedAuthoredProgrammeWorkout(
+        programme,
+        planned.id,
+        start,
+        AppleCalendarDates::label,
+        { appleGymTarget(it, state.massUnit) },
+    ) { workout ->
+        org.racedaydreams.coach.strength.SharedSessionChanges(
+            state,
+            session.services.strength,
+            workout,
+            AppleCalendarDates.today(),
             AppleCalendarDates::label,
-        ) {
-            appleGymTarget(it, state.massUnit)
-        }
-        return
-    }
-    val workout = state.gymProgramme?.sessions()?.firstOrNull { it.id() == planned.id } ?: return
-    CoachPage {
-        CoachHeading(workout.title())
-        Text(AppleCalendarDates.label(workout.date()))
-        workout.exercises().forEach { exercise ->
-            CoachCard {
-                Text(
-                    state.exercises.firstOrNull { it.id() == exercise.exerciseId() }?.name()
-                        ?: "Exercise unavailable",
-                    style = MaterialTheme.typography.titleMedium,
-                )
-                Text(
-                    exercise.seconds()?.let { "${exercise.sets()} sets of $it seconds" }
-                        ?: exercise.metres()?.let { "${exercise.sets()} sets of $it metres" }
-                        ?: "${exercise.sets()} sets of ${exercise.minimumReps()}–${exercise.maximumReps()} repetitions"
-                )
-            }
-        }
-        CoachButton("Start workout", start)
+            AppleCalendarDates::parse,
+            { label, value, change -> AppleDateField(label, "$label (YYYY-MM-DD)", value, change) },
+            log = log,
+            skipped = skipped,
+        )
     }
 }
 
@@ -134,6 +123,7 @@ internal fun AppleCalendar(
     openStrengthRecord: (String) -> Unit = openStrength,
     climb: (String?) -> Unit = {},
     createStrength: () -> Unit = {},
+    logStrength: (LocalDate) -> Unit = {},
     openRaces: () -> Unit = {},
 ) {
     val state by session.services.operations.state.collectAsState()
@@ -193,7 +183,14 @@ internal fun AppleCalendar(
             when (val open = state.strengthDestination(strengthId)) {
                 is StrengthDestination.Recorded -> record(open.id)
                 is StrengthDestination.Planned ->
-                    AppleStrengthSession(session, state, open) { startStrength(open.date) }
+                    AppleStrengthSession(
+                        session,
+                        state,
+                        open,
+                        start = { startStrength(open.date) },
+                        log = logStrength,
+                        skipped = createStrength,
+                    )
                 StrengthDestination.Missing ->
                     if (!state.loading) StrengthSessionMissing(createStrength, strengthHistory)
             }
@@ -206,7 +203,6 @@ internal fun AppleCalendar(
                 activity = activity,
                 dates = AppleCalendarDates,
                 distanceLabel = { distanceLabel(it, imperial) },
-                strengthAction = "View workout",
                 climb = climb,
                 createStrength = createStrength,
                 openRaces = openRaces,

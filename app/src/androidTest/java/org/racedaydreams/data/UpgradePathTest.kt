@@ -21,6 +21,7 @@ import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.health.*
 import org.racedaydreams.storage.SqliteHealthSignals
+import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.storage.DetailRetention
@@ -97,7 +98,7 @@ class UpgradePathTest {
         assertRecordingAndChoices()
         assertStructuredWorkouts()
         assertDecisionsAndDrafts()
-        assertNotNull(GymProgrammeStore(context).current())
+        assertOlderBlockMoved()
         assertTrue(SupportStore.exportData(ProfileDatabase.get(context).readableDatabase).toString().contains("upgrade-running"))
         assertNotNull(SqliteUserPreferencesRepository(context).load())
         assertEquals(
@@ -105,6 +106,25 @@ class UpgradePathTest {
             InstalledApp.read(context).versionCode,
         )
         args.getString("nextApk")?.let { verifyRealArtifacts(it, args.getString("foreignApk")!!) }
+    }
+
+    private fun olderBlockSeeded() =
+        ProfileDatabase.get(context).readableDatabase
+            .rawQuery("SELECT 1 FROM gym_plan_versions WHERE plan_id='upgrade-gym'", null)
+            .use { it.moveToFirst() }
+
+    private fun assertOlderBlockMoved() {
+        assertNull(GymProgrammeStore(context).current())
+        val older = GymProgrammeStore(context).versions().single { it.id() == "upgrade-gym" }
+        val current = OlderGymBlocks.current(context)!!
+        assertEquals("converted:upgrade-gym" to 1, current.id() to current.revision())
+        assertEquals(12, older.sessions().size)
+        assertEquals(
+            older.sessions().map { s -> listOf(s.id(), s.date(), s.title(), s.exercises().map { it.exerciseId() to it.sets() }) },
+            current.workouts().map { w ->
+                listOf(w.id(), w.date(), w.definition().title(), w.definition().slots().map { it.exercise().id() to it.target()!!.sets() })
+            },
+        )
     }
 
     /** Second, smaller seed: a structured programme that is current, which the main seed cannot also hold. */
@@ -358,6 +378,17 @@ class UpgradePathTest {
         AndroidDiagnostics.drain()
     }
 
+    /** 0.36: a HYROX race with the athlete's own answers, which no other seeded row holds. */
+    private fun hyroxRace(today: LocalDate) =
+        SeasonRace(
+            "upgrade-hyrox",
+            RaceGoal(RaceDistance.HYROX, "upgrade-hyrox", today.plusWeeks(20), GoalMode.FINISH, null),
+            RacePriority.B,
+            hyrox =
+                HyroxRace.starting(HyroxDivision.WOMEN)
+                    .copy(experience = HyroxExperience.FIRST, gymDays = 2, fullSimulation = false),
+        )
+
     /** 0.30 races, climbing project, planned climb, check-in and accepted change. */
     private fun seedSeason(today: LocalDate) {
         val season = SqliteSeason(AndroidSqlConnection.forApplication(context))
@@ -370,6 +401,7 @@ class UpgradePathTest {
         // The saved goal is already the season's main race.
         assertEquals("Upgrade Half", season.season().races.single().title)
         season.saveRace(race("upgrade-tune-up", 6, RacePriority.C), today)
+        season.saveRace(hyroxRace(today), today)
         season.saveProject(
             ClimbingProject(
                 "upgrade-project", "North wall slab", null, "North wall", "",
@@ -480,7 +512,7 @@ class UpgradePathTest {
                 GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION, decided,
             )
         )
-        gym.decide(plan, null, session.id(), first.exerciseId(), "Upgrade progression evidence")
+        OlderGymBlocks.decide(context, plan, null, session.id(), first.exerciseId(), "Upgrade progression evidence")
 
         SqliteStrengthProgrammingRepository(context).saveDraft(
             StrengthProgrammeDraft(
@@ -641,7 +673,7 @@ class UpgradePathTest {
         assertFalse(SqliteAchievementsRepository(context).celebrations())
         val programmes = SqliteStrengthProgrammingRepository(context)
         assertEquals("Upgrade programme", programmes.programme("upgrade-accepted", 1)!!.name())
-        assertEquals(setOf("upgrade-accept", "upgrade-stop"), programmes.decisions().map { it.id() }.toSet())
+        assertEquals(setOf("upgrade-accept", "upgrade-stop", "converted:upgrade-gym:v1"), programmes.decisions().map { it.id() }.toSet())
     }
 
     /**
@@ -838,9 +870,15 @@ class UpgradePathTest {
     private fun assertSeason() {
         val season = SqliteSeason(AndroidSqlConnection.forApplication(context))
         assertEquals(
-            setOf("Upgrade Half" to RacePriority.A, "upgrade-tune-up" to RacePriority.C),
+            setOf(
+                "Upgrade Half" to RacePriority.A,
+                "upgrade-tune-up" to RacePriority.C,
+                "upgrade-hyrox" to RacePriority.B,
+            ),
             season.season().races.map { it.title to it.priority }.toSet(),
         )
+        val expected = hyroxRace(LocalDate.of(2026, 11, 18))
+        assertEquals(expected, season.season().races.single { it.id == expected.id })
         assertEquals(
             listOf(ClimbingProblemRef("upgrade-climb", "p3")),
             season.projects().single().problems,
@@ -937,13 +975,7 @@ class UpgradePathTest {
         val exercise = StrengthExercise.starters().first()
         coaching.saveStrength(StrengthSession("upgrade-strength", at, ZoneOffset.UTC, Duration.ofMinutes(45), 6.0, "Retained gym session",
             listOf(StrengthSession.ExerciseSets(exercise, listOf(StrengthSession.SetEntry("upgrade-set", 5, 40.0, 6.0, false))))))
-        val gymSettings = GymProgramme.Settings(
-            GymProgramme.Goal.SUPPORT_RUNNING, GymProgramme.Priority.RUNNING_FIRST,
-            GymProgramme.Experience.INTERMEDIATE, setOf(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY), 2,
-            setOf("full gym"), 45, GymProgramme.Effort.RPE,
-        )
-        GymProgrammeStore(context).save(GymProgrammeGenerator().generate("upgrade-gym", 1, at, "Upgrade fixture",
-            gymSettings, today, original.workouts(), emptyList()))
+        OlderGymBlocks.save(context, OlderGymBlocks.sixWeeks("upgrade-gym", today))
     }
 
     private fun tables(): List<String> =
@@ -954,11 +986,15 @@ class UpgradePathTest {
             .use { c -> generateSequence { if (c.moveToNext()) c.getString(0) else null }.toList() }
 
     /** Every row of every table, the schema version and the appearance preference. */
+    /**
+     * Every row as stored. The one change an update may make is left out here and checked by
+     * [assertOlderBlockMoved]: opening the database turns the active older block into the programme.
+     */
     private fun fingerprint(): String {
         val db = ProfileDatabase.get(context).readableDatabase
         val digest = MessageDigest.getInstance("SHA-256")
         digest.update("user_version=${db.version}\n".toByteArray())
-        for (table in tables()) {
+        for (table in tables() - setOf("gym_current", "strength_programme_current").filter { olderBlockSeeded() }.toSet()) {
             val rows = mutableListOf<String>()
             db.rawQuery("SELECT * FROM \"$table\"", null).use { c ->
                 while (c.moveToNext())
@@ -971,6 +1007,7 @@ class UpgradePathTest {
                             }
                         }
             }
+            rows.removeAll { "converted:upgrade-gym" in it }
             digest.update("$table:${rows.size}\n".toByteArray())
             rows.sorted().forEach { digest.update((it + "\n").toByteArray()) }
         }
