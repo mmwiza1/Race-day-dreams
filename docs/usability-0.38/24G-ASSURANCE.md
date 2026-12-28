@@ -61,8 +61,10 @@ Real app screens: 0.37.0 as published on the left, 0.38 on the right.
 
 Walk runs: 0.37 [52276622470](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52276622470) and
 [52284231063](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52284231063); 0.38
-[52280000014](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52280000014) (iPhone, before the last fixes) and
-[52293015087](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52293015087). Settings is a walk picture; the nine categories are checked by `Parity0351Test`.
+[52280000014](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52280000014) (iPhone, before the last fixes),
+[52293015087](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52293015087) (Android) and
+[52322213802](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52322213802) (iPhone, the release files). Every step of that last walk
+passed, but its pictures could not be downloaded here, so the iPhone pictures above come from the earlier one. Settings is a walk picture; the nine categories are checked by `Parity0351Test`.
 
 ## Forms
 
@@ -114,7 +116,10 @@ Responsiveness is not scored, because no phone was used.
 - **Same on both:** forms, errors, dates, unusual-value questions, page names, history filters and coaching notes.
 - **Different on purpose:** iPhone's own date sheet and title bar. Android reads history in pages.
 - **Known gaps:** after an edited goal, Android rebuilds the plan and iPhone offers it in Plan. Pages inside Gym now all share that title on iPhone,
-  and still have a written "Back" under the arrow on both. Older gaps are in `docs/PLATFORM_PARITY.md`.
+  and still have a written "Back" under the arrow on both.
+- **Large text, both:** at 200% the picture caption "Floor-supported staggered stance" (Smith Split Squat) breaks inside a word. 0.37 did the
+  same. It was found in the last picture review and is left for 0.39.
+- Older gaps are in `docs/PLATFORM_PARITY.md`.
 
 So this is not full parity.
 
