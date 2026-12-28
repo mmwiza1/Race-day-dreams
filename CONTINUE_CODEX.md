@@ -19,16 +19,18 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — testing strategy review, awaiting the owner
+## Current checkpoint — CI rationalisation, Stage 1 complete
 
-- **Investigation only.** Branch `claude/ci-testing-strategy-179848716718460`, one draft pull request. Start at `docs/testing-strategy/README.md`. **Do not implement it, merge it or begin 0.39
-  without the owner's approval.** The rules in that folder are proposals: until approved, `AGENTS.md` and the current workflows apply unchanged.
-- Result: the tests are mostly right, but full tries are repeated. Recommended: option C in stages (`12-OPTIONS.md`, `13-IMPLEMENTATION-PLAN.md`). Nine owner decisions are in the README.
-- Runner minutes in earlier evidence files are too high, because re-run attempts list finished jobs again. Count each job once. 0.38 used 1,307 minutes, not 1,610.
-- `main` has no branch protection and no required checks. Our workflows and policy are the only gate.
-- Four published app versions since the last comprehensive audit (0.35.0). The next assessment is due when 0.39 is published.
-- iPhone tests of `sharedDomain` compile on Linux in about a minute: add `-Pkotlin.native.home=<dir> -Pkotlin.native.enableKlibsCrossCompilation=true` to
-  `:sharedDomain:compileTestKotlinIosSimulatorArm64`. Do this before every push that changes shared tests.
+- PR #121 (28 December 2026) applies option C, Stage 1. Rules: `docs/TESTING_AND_ASSURANCE.md`. Proof and limits: `docs/testing-strategy/15-STAGE_1_VALIDATION.md`. **Do not begin 0.39 without the
+  owner's approval.** No app code or version changed; 0.38.0-test1 / 56 stays the published build.
+- One plan (`validation-plan.py`), one `Release gate`, results kept per job (`test-evidence.py`). A new script or folder must be classified there, or everything runs.
+- Documents start no app tests. A tool change starts only the checks that use it; tell the owner why before using emulators or Macs.
+- **During 0.39:** save the Stage 2 table of every ready run (observation only; it must not skip anything), correct the unreliable `HistoricalStrengthForm031Test`, and update
+  `docs/assurance/INVENTORY.md`.
+- **At the 0.39 publication:** use `docs/assurance/RELEASE_REPORT_TEMPLATE.md`; check that the simulator app is absent and both iPhone files are present; confirm that file promotion worked. It is the
+  fifth version since the 0.35.0 audit, so recommend the assessment (`docs/assurance/WHEN_TO_RECOMMEND.md`).
+- `main` has no branch protection. The owner's steps are in `docs/assurance/GITHUB_SETTINGS.md`.
+- Runner minutes: use `scripts/ci-report.py`, which counts each job once.
 
 ## Previous checkpoint — 0.38.0-test1 / 56 published
 

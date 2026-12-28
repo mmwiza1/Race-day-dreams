@@ -1,0 +1,54 @@
+# 15. Stage 1: what changed and how it was proved
+
+28 December 2026, pull request #121. No app code, app version or release changed. The rules are in [TESTING_AND_ASSURANCE.md](../TESTING_AND_ASSURANCE.md).
+
+## What changed
+
+| Before | Now |
+| --- | --- |
+| Two workflows decided separately what to run | One plan (`validation-plan.py`) and one [`Release gate`](../../scripts/release-gate.py) |
+| A failure made the next push repeat everything | Results are kept one job at a time ([`test-evidence.py`](../../scripts/test-evidence.py)) |
+| Mistakes in shared iPhone code were found on a Mac | The Linux compile check finds them first |
+| Guard tests and the picture tour ran on several Android versions | Guards run once; the picture tour runs on Android 15. System-specific parts stay on every version |
+| A universal iPhone simulator app was published | It is no longer published. The internal build and its tests stay |
+| Any infrastructure change could start the whole app suite | Only the checks that use the changed tool |
+
+## Proof on GitHub
+
+| Case | Run | Result |
+| --- | --- | --- |
+| A mandatory test fails, another is cancelled | [52378661188](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52378661188) | The gate **refused**, naming Android 15 and the iPhone tests. Nothing was published |
+| Next push after a failure | [52391767015](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52391767015) | Five results reused, two jobs started: the two that had not passed. Result: still running. |
+
+- **Android 15:** one of 1,011 optimised tests failed (`HistoricalStrengthForm031Test`). The same source passed it three times elsewhere in that run. It is listed as an unreliable test to correct in 0.39
+  ([failure history](04-FAILURE-HISTORY.md)).
+- **iPhone tests:** GitHub had no Mac free for 15 minutes and cancelled the job before it began.
+
+## Proof with made-up cases
+
+The script tests run in every plan. They cover: a failed, cancelled, skipped, missing or unreadable job; evidence that is too old, from a fork, from another job or with a skipped test step; changed source,
+dependencies, job definitions and unclassified files; documents only; each group of tools; an app file mixed into a tool change; and a base that cannot be read. In every doubtful case the check runs
+or the gate refuses.
+
+The Linux iPhone check was tried with planted mistakes: `String.format`, `java.io.File`, illegal test names, an `expect` without an `actual`, and a wrong type in a screen test. It found all of them.
+
+## Runner time
+
+Totals: to be added when the second run ends.
+
+Device test steps, same source kind: Android 9 took 26 minutes (36 before) and Android 16 took 23 (37 before). One run is not an average.
+
+## Limits
+
+- **Linux cannot check** Swift, the SQLite binding, linking, packaging or behaviour on an iPhone. The Mac jobs stay mandatory for app changes.
+- **Not yet used for real:** publishing without the simulator app, and promoting files under the new per-job rule. Their scripts are tested; the first proof is the 0.39 publication. Verify the published files then.
+- **The Android 15 pictures and the upgrade rehearsal** share one job with the tests, so one failed test repeats all of it.
+- **GitHub can run out of Macs.** The gate refuses, correctly. Repeat only that job.
+- **The grouping of tools** was traced by hand. A new or unlisted script starts everything until someone classifies it.
+- `main` is not protected until the owner follows [GITHUB_SETTINGS.md](../assurance/GITHUB_SETTINGS.md).
+- The 0.38 release still offers its simulator app. Pull request #114 links to it in three files.
+
+## Undo
+
+Revert the merge commit of #121 on `main`. The old workflows and scripts return together, and no app data, release or signing setting is involved. To keep the new system but stop all reuse, set the
+repository variable `RDD_FULL_VALIDATION` to `true`.
