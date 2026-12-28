@@ -31,7 +31,10 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
   `advice` instead of `checkInId`: database 26, backup 19. A new install runs `onCreate`, so every migration must be added there too.
 - 23D is done: `23D-SEASON-AND-HYROX.md`; its rules are checks in `SeasonAssurance037Test`.
 - 23E is done: `23E-ADHERENCE-AND-EXPLANATIONS.md`. Every "planned or done" figure goes through `PlanSchedule`; never compare runs with the current plan alone.
-- 23F is in progress: `scripts/audit/season_charts.py` draws the charts, walk `r37` in `scripts/audit/walks`, a whole season on real storage in `CarryOver030Test`.
+- 23F is done: `23F-ASSURANCE.md` has the comparison, weaker results, journeys, speed, walks and the seven-finding matrix. Walk `r37` in
+  `scripts/audit/walks`, `scripts/audit/season_charts.py` for the charts, a whole season on real storage in `CarryOver030Test`.
+- 23G is next: version 0.37.0 / 55 is set. Rehearse the signed update, run the full checks once on PR #116, rehearse promotion, merge with a clean
+  message, publish, verify the downloads, then add `PUBLICATION_EVIDENCE.md` by a documents-only PR.
 - PR #114 (Codex's showcase) stays separate.
 
 ## Previous checkpoint — 0.36.0-test1 / 54 published

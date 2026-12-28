@@ -74,8 +74,9 @@ Log attempts, flashes and sends in V-grades, Font grades or your gym's own colou
 
 ### One plan for everything
 
-Running, lifting and climbing share one calendar, so hard days don't pile up by accident. Tired or sore?
-Check in, see easier options and choose. Nothing changes without you.
+Running, lifting, HYROX and climbing are planned together, even for a season with several races. Hard leg days
+stay away from hard runs unless you put strength first. If weeks go by without a day off, the app offers one.
+Tired or sore? Check in, see easier options and choose. Nothing changes without you.
 
 <a href="docs/hybrid-coaching-0.30/screenshots/15-calendar-three-sports.png"><img src="docs/hybrid-coaching-0.30/screenshots/15-calendar-three-sports.png" alt="Calendar week combining runs, a strength day and planned bouldering" width="280"></a> <a href="docs/hybrid-coaching-0.30/screenshots/04-check-in-suggestions.png"><img src="docs/hybrid-coaching-0.30/screenshots/04-check-in-suggestions.png" alt="Easier options offered after the athlete says they are very tired" width="280"></a>
 
