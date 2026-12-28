@@ -20,6 +20,17 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
+## Current checkpoint — testing strategy review, awaiting the owner
+
+- **Investigation only.** Branch `claude/ci-testing-strategy-179848716718460`, one draft pull request. Start at `docs/testing-strategy/README.md`. **Do not implement it, merge it or begin 0.39
+  without the owner's approval.** The rules in that folder are proposals: until approved, `AGENTS.md` and the current workflows apply unchanged.
+- Result: the tests are mostly right, but full tries are repeated. Recommended: option C in stages (`12-OPTIONS.md`, `13-IMPLEMENTATION-PLAN.md`). Nine owner decisions are in the README.
+- Runner minutes in earlier evidence files are too high, because re-run attempts list finished jobs again. Count each job once. 0.38 used 1,307 minutes, not 1,610.
+- `main` has no branch protection and no required checks. Our workflows and policy are the only gate.
+- Four published app versions since the last comprehensive audit (0.35.0). The next assessment is due when 0.39 is published.
+- iPhone tests of `sharedDomain` compile on Linux in about a minute: add `-Pkotlin.native.home=<dir> -Pkotlin.native.enableKlibsCrossCompilation=true` to
+  `:sharedDomain:compileTestKotlinIosSimulatorArm64`. Do this before every push that changes shared tests.
+
 ## Previous checkpoint — 0.38.0-test1 / 56 published
 
 - 0.38, checkpoints 24A to 24H, is complete. PR #118, release commit `00788c617`, built from `521ddf33f`. Evidence:

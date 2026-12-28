@@ -1,0 +1,679 @@
+release,workflow,event,commit,run,attempt,job,runner,result,minutes,started_utc
+0.29,android.yml,pull_request,1ee8debee,50964603925,1,formatting,linux,success,1.3,2026-12-22T03:36:42Z
+0.29,multiplatform.yml,pull_request,1ee8debee,50964603842,1,android-shared,linux,cancelled,1.6,2026-12-22T03:36:42Z
+0.29,android.yml,pull_request,1ee8debee,50964812788,1,formatting,linux,success,1.2,2026-12-22T03:38:06Z
+0.29,android.yml,pull_request,1ee8debee,50964812788,1,guidance-completeness,linux,success,2.6,2026-12-22T03:38:06Z
+0.29,android.yml,pull_request,1ee8debee,50964812788,1,build (28),linux,failure,51.1,2026-12-22T03:38:07Z
+0.29,android.yml,pull_request,1ee8debee,50964812788,1,build (36),linux,failure,39.9,2026-12-22T03:38:14Z
+0.29,multiplatform.yml,pull_request,1ee8debee,50964812626,1,apple-shared,mac,failure,69.5,2026-12-22T03:38:19Z
+0.29,android.yml,pull_request,1ee8debee,50964812788,1,build (35),linux,failure,38.8,2026-12-22T03:38:21Z
+0.29,multiplatform.yml,pull_request,1ee8debee,50964812626,1,apple-device,mac,success,43.0,2026-12-22T03:38:22Z
+0.29,multiplatform.yml,pull_request,ff4e50d49,50975939015,1,apple-shared,mac,failure,73.0,2026-12-22T04:53:15Z
+0.29,multiplatform.yml,pull_request,ff4e50d49,50975939015,1,apple-device,mac,success,31.7,2026-12-22T04:53:16Z
+0.29,android.yml,pull_request,ff4e50d49,50975939008,1,build (35),linux,failure,40.3,2026-12-22T04:53:18Z
+0.29,android.yml,pull_request,ff4e50d49,50975939008,1,build (36),linux,success,42.3,2026-12-22T04:53:18Z
+0.29,android.yml,pull_request,ff4e50d49,50975939008,1,formatting,linux,success,0.9,2026-12-22T04:53:18Z
+0.29,android.yml,pull_request,ff4e50d49,50975939008,1,build (28),linux,failure,2.5,2026-12-22T04:53:22Z
+0.29,android.yml,pull_request,ff4e50d49,50975939008,1,guidance-completeness,linux,success,2.1,2026-12-22T04:53:25Z
+0.29,multiplatform.yml,pull_request,491d3c2df,50987241203,1,apple-shared,mac,success,70.3,2026-12-22T06:07:46Z
+0.29,android.yml,pull_request,491d3c2df,50987241289,1,build (28),linux,success,44.0,2026-12-22T06:07:49Z
+0.29,android.yml,pull_request,491d3c2df,50987241289,1,build (35),linux,success,58.9,2026-12-22T06:07:49Z
+0.29,multiplatform.yml,pull_request,491d3c2df,50987241203,1,apple-device,mac,success,39.8,2026-12-22T06:07:49Z
+0.29,android.yml,pull_request,491d3c2df,50987241289,1,guidance-completeness,linux,success,2.5,2026-12-22T06:07:50Z
+0.29,android.yml,pull_request,491d3c2df,50987241289,1,formatting,linux,success,1.2,2026-12-22T06:07:50Z
+0.29,android.yml,pull_request,491d3c2df,50987241289,1,build (36),linux,success,53.2,2026-12-22T06:07:50Z
+0.29,android.yml,pull_request,491d3c2df,50987241289,1,canonical-screenshots,linux,success,2.2,2026-12-22T07:06:54Z
+main,android.yml,push,54ca736b9,50999568459,1,apple / apple-device,mac,success,41.9,2026-12-22T07:23:06Z
+main,android.yml,push,54ca736b9,50999568459,1,formatting,linux,success,1.1,2026-12-22T07:23:09Z
+main,android.yml,push,54ca736b9,50999568459,1,build (36),linux,success,36.3,2026-12-22T07:23:09Z
+main,android.yml,push,54ca736b9,50999568459,1,guidance-completeness,linux,success,3.1,2026-12-22T07:23:10Z
+main,android.yml,push,54ca736b9,50999568459,1,build (28),linux,success,52.3,2026-12-22T07:23:10Z
+main,android.yml,push,54ca736b9,50999568459,1,build (35),linux,success,59.8,2026-12-22T07:23:10Z
+main,android.yml,push,54ca736b9,50999568459,3,apple / apple-shared,mac,success,74.6,2026-12-22T08:43:47Z
+main,android.yml,push,54ca736b9,50999568459,3,publish-test-release,linux,failure,4.0,2026-12-22T09:58:44Z
+main,android.yml,push,54ca736b9,50999568459,4,publish-test-release,linux,success,5.5,2026-12-22T10:04:02Z
+0.30,android.yml,pull_request,98735325d,51108865268,1,guidance-completeness,linux,success,2.9,2026-12-22T16:24:42Z
+0.30,android.yml,pull_request,98735325d,51108865268,1,formatting,linux,success,1.3,2026-12-22T16:24:42Z
+0.30,android.yml,pull_request,98735325d,51108865268,1,build (35),linux,cancelled,39.5,2026-12-22T16:24:42Z
+0.30,android.yml,pull_request,98735325d,51108865268,1,build (28),linux,cancelled,39.5,2026-12-22T16:24:43Z
+0.30,multiplatform.yml,pull_request,98735325d,51108865158,1,apple-device,mac,success,23.8,2026-12-22T16:24:44Z
+0.30,android.yml,pull_request,98735325d,51108865268,1,build (36),linux,cancelled,39.2,2026-12-22T16:24:56Z
+0.30,multiplatform.yml,pull_request,98735325d,51108865158,2,apple-shared,mac,failure,2.8,2026-12-22T16:58:53Z
+0.30,multiplatform.yml,pull_request,309c004bf,51117769174,1,apple-device,mac,success,42.8,2026-12-22T17:04:10Z
+0.30,android.yml,pull_request,309c004bf,51117769154,1,build (36),linux,failure,37.9,2026-12-22T17:04:17Z
+0.30,android.yml,pull_request,309c004bf,51117769154,1,formatting,linux,success,1.1,2026-12-22T17:04:18Z
+0.30,android.yml,pull_request,309c004bf,51117769154,1,build (28),linux,failure,46.3,2026-12-22T17:04:18Z
+0.30,android.yml,pull_request,309c004bf,51117769154,1,guidance-completeness,linux,success,2.8,2026-12-22T17:04:19Z
+0.30,android.yml,pull_request,309c004bf,51117769154,1,build (35),linux,failure,49.5,2026-12-22T17:04:20Z
+0.30,multiplatform.yml,pull_request,309c004bf,51117769174,2,apple-shared,mac,cancelled,18.6,2026-12-22T17:47:09Z
+0.30,android.yml,pull_request,c7a97b1f8,51131273855,1,build (35),linux,success,64.4,2026-12-22T18:05:28Z
+0.30,android.yml,pull_request,c7a97b1f8,51131273855,1,formatting,linux,success,1.3,2026-12-22T18:05:29Z
+0.30,android.yml,pull_request,c7a97b1f8,51131273855,1,build (36),linux,success,56.1,2026-12-22T18:05:29Z
+0.30,android.yml,pull_request,c7a97b1f8,51131273855,1,guidance-completeness,linux,success,2.1,2026-12-22T18:05:36Z
+0.30,android.yml,pull_request,c7a97b1f8,51131273855,1,build (28),linux,success,40.9,2026-12-22T18:05:45Z
+0.30,multiplatform.yml,pull_request,c7a97b1f8,51131273877,1,apple-shared,mac,success,77.5,2026-12-22T18:05:48Z
+0.30,multiplatform.yml,pull_request,c7a97b1f8,51131273877,1,apple-device,mac,success,45.1,2026-12-22T18:05:50Z
+0.30,android.yml,pull_request,c7a97b1f8,51131273855,1,canonical-screenshots,linux,success,2.2,2026-12-22T19:09:58Z
+main,android.yml,push,25adabc31,51148399142,1,formatting,linux,success,0.8,2026-12-22T19:24:35Z
+main,android.yml,push,25adabc31,51148399142,1,build (35),linux,failure,63.1,2026-12-22T19:24:36Z
+main,android.yml,push,25adabc31,51148399142,1,guidance-completeness,linux,success,2.6,2026-12-22T19:24:36Z
+main,android.yml,push,25adabc31,51148399142,1,build (36),linux,success,53.1,2026-12-22T19:24:37Z
+main,android.yml,push,25adabc31,51148399142,1,build (28),linux,success,53.1,2026-12-22T19:24:38Z
+main,android.yml,push,25adabc31,51148399142,1,apple / apple-device,mac,success,45.1,2026-12-22T19:26:11Z
+main,android.yml,push,25adabc31,51148399142,2,build (35),linux,success,58.9,2026-12-22T20:29:30Z
+main,android.yml,push,25adabc31,51148399142,3,apple / apple-shared,mac,success,78.1,2026-12-22T21:28:44Z
+main,android.yml,push,25adabc31,51148399142,3,publish-test-release,linux,failure,4.0,2026-12-22T22:46:58Z
+main,android.yml,push,07faa8469,51191177861,1,apple / apple-device,mac,success,36.4,2026-12-22T22:52:40Z
+main,android.yml,push,07faa8469,51191177861,1,build (28),linux,success,41.9,2026-12-22T22:52:42Z
+main,android.yml,push,07faa8469,51191177861,1,build (36),linux,success,38.2,2026-12-22T22:52:42Z
+main,android.yml,push,07faa8469,51191177861,1,guidance-completeness,linux,success,2.3,2026-12-22T22:52:43Z
+main,android.yml,push,07faa8469,51191177861,1,build (35),linux,success,75.7,2026-12-22T22:52:44Z
+main,android.yml,push,07faa8469,51191177861,1,formatting,linux,success,1.0,2026-12-22T22:52:59Z
+main,android.yml,push,07faa8469,51191177861,2,apple / apple-shared,mac,success,80.1,2026-12-23T00:08:38Z
+main,android.yml,push,07faa8469,51191177861,2,publish-test-release,linux,failure,0.5,2026-12-23T01:28:50Z
+main,android.yml,push,07faa8469,51191177861,3,publish-test-release,linux,success,4.4,2026-12-23T01:30:03Z
+0.31,android.yml,pull_request,6ae24a523,51323415210,1,formatting,linux,success,1.0,2026-12-23T11:41:30Z
+0.31,android.yml,pull_request,6ae24a523,51323415210,1,release-ready,linux,success,0.5,2026-12-23T11:41:31Z
+0.31,multiplatform.yml,pull_request,6ae24a523,51323415217,1,apple-device,mac,success,42.9,2026-12-23T11:41:34Z
+0.31,android.yml,pull_request,6ae24a523,51323415210,1,guidance-completeness,linux,success,1.9,2026-12-23T11:42:06Z
+0.31,android.yml,pull_request,6ae24a523,51323415210,1,build (28),linux,failure,42.0,2026-12-23T11:42:06Z
+0.31,android.yml,pull_request,6ae24a523,51323415210,1,build (36),linux,failure,21.7,2026-12-23T11:42:07Z
+0.31,android.yml,pull_request,6ae24a523,51323415210,1,build (35),linux,failure,41.2,2026-12-23T11:42:22Z
+0.31,multiplatform.yml,pull_request,6ae24a523,51323415217,1,apple-shared,mac,failure,3.2,2026-12-23T11:51:27Z
+0.31,multiplatform.yml,workflow_dispatch,cb15da1dc,51326346273,1,android-shared,linux,cancelled,15.4,2026-12-23T11:57:24Z
+0.31,multiplatform.yml,workflow_dispatch,20524b4f5,51329243686,1,android-shared,linux,cancelled,16.7,2026-12-23T12:12:55Z
+0.31,android.yml,pull_request,da3ad9752,51332489549,1,release-ready,linux,success,0.5,2026-12-23T12:29:44Z
+0.31,android.yml,pull_request,da3ad9752,51332489549,1,formatting,linux,success,1.3,2026-12-23T12:29:44Z
+0.31,multiplatform.yml,pull_request,da3ad9752,51332489471,1,apple-device,mac,success,47.2,2026-12-23T12:29:58Z
+0.31,android.yml,pull_request,da3ad9752,51332489549,1,build (35),linux,success,51.1,2026-12-23T12:30:20Z
+0.31,android.yml,pull_request,da3ad9752,51332489549,1,build (36),linux,success,37.6,2026-12-23T12:30:21Z
+0.31,android.yml,pull_request,da3ad9752,51332489549,1,guidance-completeness,linux,success,2.5,2026-12-23T12:30:22Z
+0.31,android.yml,pull_request,da3ad9752,51332489549,1,build (28),linux,success,41.1,2026-12-23T12:30:34Z
+0.31,multiplatform.yml,pull_request,da3ad9752,51332489471,1,apple-shared,mac,failure,78.3,2026-12-23T12:34:40Z
+0.31,android.yml,pull_request,da3ad9752,51332489549,1,canonical-screenshots,linux,success,1.7,2026-12-23T13:21:31Z
+0.31,multiplatform.yml,pull_request,c2dc39ead,51349805557,1,apple-shared,mac,success,71.3,2026-12-23T13:57:56Z
+0.31,android.yml,pull_request,c2dc39ead,51349805553,1,release-ready,linux,success,0.6,2026-12-23T13:58:00Z
+0.31,multiplatform.yml,pull_request,c2dc39ead,51349805557,1,apple-device,mac,success,45.2,2026-12-23T13:58:00Z
+0.31,android.yml,pull_request,c2dc39ead,51349805553,1,formatting,linux,success,1.0,2026-12-23T13:58:04Z
+0.31,android.yml,pull_request,c2dc39ead,51349805553,1,guidance-completeness,linux,success,2.1,2026-12-23T13:58:40Z
+0.31,android.yml,pull_request,c2dc39ead,51349805553,1,build (35),linux,success,58.1,2026-12-23T13:58:40Z
+0.31,android.yml,pull_request,c2dc39ead,51349805553,1,build (28),linux,success,44.4,2026-12-23T13:58:40Z
+0.31,android.yml,pull_request,c2dc39ead,51349805553,1,build (36),linux,success,52.0,2026-12-23T13:58:42Z
+0.31,android.yml,pull_request,c2dc39ead,51349805553,1,canonical-screenshots,linux,success,2.0,2026-12-23T14:56:54Z
+main,android.yml,push,4e55bf27d,51365104480,1,formatting,linux,success,1.2,2026-12-23T15:10:36Z
+main,android.yml,push,4e55bf27d,51365104480,1,release-ready,linux,success,0.5,2026-12-23T15:10:37Z
+main,android.yml,push,4e55bf27d,51365104480,1,apple / apple-device,mac,success,64.7,2026-12-23T15:11:13Z
+main,android.yml,push,4e55bf27d,51365104480,1,build (35),linux,success,65.7,2026-12-23T15:11:14Z
+main,android.yml,push,4e55bf27d,51365104480,1,guidance-completeness,linux,success,2.7,2026-12-23T15:11:15Z
+main,android.yml,push,4e55bf27d,51365104480,1,build (36),linux,success,60.2,2026-12-23T15:11:15Z
+main,android.yml,push,4e55bf27d,51365104480,1,build (28),linux,success,54.1,2026-12-23T15:11:15Z
+main,android.yml,push,1608f3f6b,51389030750,1,release-ready,linux,success,0.5,2026-12-23T17:02:14Z
+main,android.yml,push,1608f3f6b,51389030750,1,formatting,linux,success,1.0,2026-12-23T17:02:21Z
+main,android.yml,push,1608f3f6b,51389030750,1,guidance-completeness,linux,success,2.1,2026-12-23T17:02:49Z
+main,android.yml,push,1608f3f6b,51389030750,1,build (36),linux,success,51.6,2026-12-23T17:02:51Z
+main,android.yml,push,1608f3f6b,51389030750,1,build (28),linux,success,53.1,2026-12-23T17:02:51Z
+main,android.yml,push,1608f3f6b,51389030750,1,apple / ios-evidence,linux,success,0.5,2026-12-23T17:02:59Z
+main,android.yml,push,1608f3f6b,51389030750,1,build (35),linux,success,57.1,2026-12-23T17:03:05Z
+main,android.yml,push,1608f3f6b,51389030750,1,apple / apple-device,mac,success,42.3,2026-12-23T17:03:37Z
+main,android.yml,push,1608f3f6b,51389030750,1,publish-test-release,linux,success,5.3,2026-12-23T18:00:20Z
+0.31.1,android.yml,pull_request,830bf263b,51441905176,1,formatting,linux,success,1.2,2026-12-23T21:26:31Z
+0.31.1,android.yml,pull_request,830bf263b,51441905176,1,release-ready,linux,success,0.8,2026-12-23T21:26:46Z
+0.31.1,android.yml,pull_request,830bf263b,51441905176,1,build (35),linux,failure,2.1,2026-12-23T21:27:37Z
+0.31.1,android.yml,pull_request,830bf263b,51441905176,1,build (28),linux,success,35.3,2026-12-23T21:27:37Z
+0.31.1,android.yml,pull_request,830bf263b,51441905176,1,build (36),linux,success,44.4,2026-12-23T21:27:38Z
+0.31.1,android.yml,pull_request,830bf263b,51441905176,1,guidance-completeness,linux,failure,1.9,2026-12-23T21:27:38Z
+0.31.1,multiplatform.yml,pull_request,830bf263b,51441905116,1,apple-shared,mac,failure,3.0,2026-12-23T21:31:27Z
+0.31.1,multiplatform.yml,pull_request,cf435ef4f,51450432508,1,apple-shared,mac,failure,79.7,2026-12-23T22:12:25Z
+0.31.1,android.yml,pull_request,cf435ef4f,51450432393,1,formatting,linux,success,1.2,2026-12-23T22:12:28Z
+0.31.1,android.yml,pull_request,cf435ef4f,51450432393,1,release-ready,linux,success,0.7,2026-12-23T22:12:29Z
+0.31.1,android.yml,pull_request,cf435ef4f,51450432393,1,build (35),linux,failure,56.4,2026-12-23T22:13:18Z
+0.31.1,android.yml,pull_request,cf435ef4f,51450432393,1,build (36),linux,failure,41.6,2026-12-23T22:13:18Z
+0.31.1,android.yml,pull_request,cf435ef4f,51450432393,1,build (28),linux,failure,34.1,2026-12-23T22:13:29Z
+0.31.1,android.yml,pull_request,cf435ef4f,51450432393,1,guidance-completeness,linux,success,2.3,2026-12-23T22:13:33Z
+0.31.1,multiplatform.yml,pull_request,3279ea289,51467688120,1,apple-shared,mac,success,73.9,2026-12-23T23:53:17Z
+0.31.1,android.yml,pull_request,3279ea289,51467688216,1,formatting,linux,success,1.0,2026-12-23T23:53:20Z
+0.31.1,android.yml,pull_request,3279ea289,51467688216,1,release-ready,linux,success,0.4,2026-12-23T23:53:20Z
+0.31.1,multiplatform.yml,pull_request,3279ea289,51467688120,1,apple-device,mac,success,61.1,2026-12-23T23:53:22Z
+0.31.1,android.yml,pull_request,3279ea289,51467688216,1,build (36),linux,success,33.2,2026-12-23T23:53:49Z
+0.31.1,android.yml,pull_request,3279ea289,51467688216,1,build (28),linux,success,36.2,2026-12-23T23:53:49Z
+0.31.1,android.yml,pull_request,3279ea289,51467688216,1,guidance-completeness,linux,success,2.3,2026-12-23T23:53:50Z
+0.31.1,android.yml,pull_request,3279ea289,51467688216,1,build (35),linux,success,77.8,2026-12-23T23:53:55Z
+0.31.1,android.yml,pull_request,3279ea289,51467688216,1,canonical-screenshots,linux,success,1.2,2026-12-24T01:11:45Z
+main,android.yml,push,91bb10a61,51480573256,1,release-ready,linux,success,0.5,2026-12-24T01:14:57Z
+main,android.yml,push,91bb10a61,51480573256,1,formatting,linux,success,1.1,2026-12-24T01:14:58Z
+main,android.yml,push,91bb10a61,51480573256,1,guidance-completeness,linux,success,1.9,2026-12-24T01:15:32Z
+main,android.yml,push,91bb10a61,51480573256,1,apple / apple-device,mac,failure,52.7,2026-12-24T01:15:32Z
+main,android.yml,push,91bb10a61,51480573256,1,build (35),linux,success,16.1,2026-12-24T01:15:33Z
+main,android.yml,push,91bb10a61,51480573256,1,apple / ios-evidence,linux,success,0.3,2026-12-24T01:15:33Z
+main,android.yml,push,91bb10a61,51480573256,2,apple / apple-device,mac,success,43.9,2026-12-24T02:09:27Z
+main,android.yml,push,91bb10a61,51480573256,2,publish-test-release,linux,success,2.9,2026-12-24T02:53:29Z
+0.32,multiplatform.yml,pull_request,9723aa79e,51538165055,1,android-shared,linux,cancelled,1.1,2026-12-24T07:41:22Z
+0.32,multiplatform.yml,pull_request,9723aa79e,51538165055,1,apple-shared,mac,cancelled,0.9,2026-12-24T07:41:22Z
+0.32,android.yml,pull_request,9723aa79e,51538165018,1,release-ready,linux,failure,0.5,2026-12-24T07:41:24Z
+0.32,android.yml,pull_request,9723aa79e,51538165018,1,formatting,linux,cancelled,1.1,2026-12-24T07:41:24Z
+0.32,multiplatform.yml,pull_request,b2a243c2c,51538306277,1,apple-shared,mac,cancelled,1.8,2026-12-24T07:42:30Z
+0.32,multiplatform.yml,pull_request,b2a243c2c,51538306277,1,apple-device,mac,cancelled,1.6,2026-12-24T07:42:32Z
+0.32,android.yml,pull_request,b2a243c2c,51538306391,1,formatting,linux,success,1.1,2026-12-24T07:42:33Z
+0.32,android.yml,pull_request,b2a243c2c,51538306391,1,release-ready,linux,failure,0.8,2026-12-24T07:42:35Z
+0.32,android.yml,pull_request,600d1d85c,51538589684,1,formatting,linux,success,1.4,2026-12-24T07:44:08Z
+0.32,android.yml,pull_request,600d1d85c,51538589684,1,release-ready,linux,success,0.5,2026-12-24T07:44:08Z
+0.32,multiplatform.yml,pull_request,600d1d85c,51538589628,1,apple-shared,mac,failure,18.7,2026-12-24T07:44:22Z
+0.32,multiplatform.yml,pull_request,600d1d85c,51538589628,1,apple-device,mac,success,43.2,2026-12-24T07:44:27Z
+0.32,android.yml,pull_request,600d1d85c,51538589684,1,build (28),linux,failure,7.7,2026-12-24T07:44:45Z
+0.32,android.yml,pull_request,600d1d85c,51538589684,1,build (35),linux,failure,23.0,2026-12-24T07:44:47Z
+0.32,android.yml,pull_request,600d1d85c,51538589684,1,guidance-completeness,linux,success,2.6,2026-12-24T07:44:47Z
+0.32,android.yml,pull_request,600d1d85c,51538589684,1,build (36),linux,failure,10.1,2026-12-24T07:44:47Z
+0.32,android.yml,pull_request,0d34ed85a,51545985637,1,release-ready,linux,success,0.5,2026-12-24T08:30:24Z
+0.32,multiplatform.yml,pull_request,0d34ed85a,51545985761,1,apple-device,mac,success,46.1,2026-12-24T08:30:24Z
+0.32,android.yml,pull_request,0d34ed85a,51545985637,1,formatting,linux,success,1.4,2026-12-24T08:30:25Z
+0.32,android.yml,pull_request,0d34ed85a,51545985637,1,guidance-completeness,linux,success,2.3,2026-12-24T08:30:59Z
+0.32,android.yml,pull_request,0d34ed85a,51545985637,1,build (36),linux,success,34.1,2026-12-24T08:30:59Z
+0.32,android.yml,pull_request,0d34ed85a,51545985637,1,build (28),linux,success,38.0,2026-12-24T08:31:00Z
+0.32,android.yml,pull_request,0d34ed85a,51545985637,1,build (35),linux,success,62.1,2026-12-24T08:31:00Z
+0.32,multiplatform.yml,pull_request,0d34ed85a,51545985761,2,apple-shared,mac,success,82.3,2026-12-24T09:22:29Z
+0.32,android.yml,pull_request,0d34ed85a,51545985637,1,canonical-screenshots,linux,success,2.0,2026-12-24T09:33:11Z
+main,android.yml,push,7be957244,51568509322,1,release-ready,linux,success,0.6,2026-12-24T10:45:36Z
+main,android.yml,push,7be957244,51568509322,1,formatting,linux,success,1.4,2026-12-24T10:45:38Z
+main,android.yml,push,7be957244,51568509322,1,guidance-completeness,linux,success,2.3,2026-12-24T10:46:14Z
+main,android.yml,push,7be957244,51568509322,1,apple / ios-evidence,linux,success,0.3,2026-12-24T10:46:15Z
+main,android.yml,push,7be957244,51568509322,1,build (35),linux,success,16.5,2026-12-24T10:46:16Z
+main,android.yml,push,7be957244,51568509322,1,apple / apple-device,mac,cancelled,27.5,2026-12-24T10:46:19Z
+main,android.yml,push,7be957244,51568509322,2,apple / apple-device,mac,success,42.5,2026-12-24T11:14:11Z
+main,android.yml,push,7be957244,51568509322,2,publish-test-release,linux,success,2.8,2026-12-24T11:56:50Z
+infra,multiplatform.yml,pull_request,af7d0b9f3,51583109899,1,apple-shared,mac,success,77.6,2026-12-24T12:16:31Z
+infra,android.yml,pull_request,af7d0b9f3,51583109903,1,release-ready,linux,success,0.5,2026-12-24T12:16:33Z
+infra,android.yml,pull_request,af7d0b9f3,51583109903,1,formatting,linux,success,1.2,2026-12-24T12:16:35Z
+infra,multiplatform.yml,pull_request,af7d0b9f3,51583109899,1,apple-device,mac,success,52.3,2026-12-24T12:16:42Z
+infra,android.yml,pull_request,af7d0b9f3,51583109903,1,build (35),linux,success,68.2,2026-12-24T12:17:09Z
+infra,android.yml,pull_request,af7d0b9f3,51583109903,1,build (36),linux,success,35.5,2026-12-24T12:17:09Z
+infra,android.yml,pull_request,af7d0b9f3,51583109903,1,guidance-completeness,linux,success,2.6,2026-12-24T12:17:10Z
+infra,android.yml,pull_request,af7d0b9f3,51583109903,1,build (28),linux,success,41.9,2026-12-24T12:17:10Z
+infra,android.yml,pull_request,af7d0b9f3,51583109903,1,canonical-screenshots,linux,success,1.8,2026-12-24T13:25:24Z
+infra,multiplatform.yml,workflow_dispatch,ea8f03de2,51595861794,1,promotion-rehearsal,linux,success,0.8,2026-12-24T13:34:57Z
+0.33,multiplatform.yml,pull_request,13f069221,51625418570,1,apple-device,mac,success,50.5,2026-12-24T16:31:44Z
+0.33,android.yml,pull_request,13f069221,51625418578,1,release-ready,linux,success,0.7,2026-12-24T16:31:46Z
+0.33,android.yml,pull_request,13f069221,51625418578,1,formatting,linux,success,1.2,2026-12-24T16:31:46Z
+0.33,android.yml,pull_request,13f069221,51625418578,1,build (28),linux,failure,41.9,2026-12-24T16:32:33Z
+0.33,android.yml,pull_request,13f069221,51625418578,1,build (36),linux,failure,45.4,2026-12-24T16:32:33Z
+0.33,android.yml,pull_request,13f069221,51625418578,1,build (35),linux,failure,44.4,2026-12-24T16:32:41Z
+0.33,android.yml,pull_request,13f069221,51625418578,1,guidance-completeness,linux,success,2.4,2026-12-24T16:32:45Z
+0.33,multiplatform.yml,pull_request,13f069221,51625418570,1,apple-shared,mac,cancelled,52.3,2026-12-24T16:36:44Z
+0.33,android.yml,pull_request,6a08598be,51634550447,1,formatting,linux,success,1.0,2026-12-24T17:28:31Z
+0.33,android.yml,pull_request,6a08598be,51634550447,1,release-ready,linux,success,0.5,2026-12-24T17:28:31Z
+0.33,android.yml,pull_request,6a08598be,51634550447,1,build (36),linux,success,41.5,2026-12-24T17:29:07Z
+0.33,android.yml,pull_request,6a08598be,51634550447,1,build (28),linux,success,38.1,2026-12-24T17:29:07Z
+0.33,android.yml,pull_request,6a08598be,51634550447,1,build (35),linux,success,81.0,2026-12-24T17:29:08Z
+0.33,multiplatform.yml,pull_request,6a08598be,51634550448,1,apple-device,mac,success,38.8,2026-12-24T17:29:08Z
+0.33,android.yml,pull_request,6a08598be,51634550447,1,guidance-completeness,linux,success,2.4,2026-12-24T17:29:18Z
+0.33,multiplatform.yml,pull_request,6a08598be,51634550448,1,apple-shared,mac,failure,82.2,2026-12-24T17:34:06Z
+0.33,android.yml,pull_request,6a08598be,51634550447,1,canonical-screenshots,linux,success,1.3,2026-12-24T18:50:12Z
+0.33,multiplatform.yml,pull_request,6a08598be,51634550448,4,apple-shared,mac,success,79.3,2026-12-24T19:38:55Z
+0.33,multiplatform.yml,workflow_dispatch,0fa528145,51665889727,1,promotion-rehearsal,linux,success,0.7,2026-12-24T20:58:46Z
+main,android.yml,push,f0396f210,51666056039,1,release-ready,linux,success,1.4,2026-12-24T21:00:03Z
+main,android.yml,push,f0396f210,51666056039,1,formatting,linux,success,1.4,2026-12-24T21:00:03Z
+main,android.yml,push,f0396f210,51666056039,1,guidance-completeness,linux,success,2.0,2026-12-24T21:01:34Z
+main,android.yml,push,f0396f210,51666056039,1,apple / ios-evidence,linux,success,0.5,2026-12-24T21:01:36Z
+main,android.yml,push,f0396f210,51666056039,1,publish-test-release,linux,success,3.3,2026-12-24T21:03:42Z
+0.34,multiplatform.yml,pull_request,66102fdb0,51698905219,1,apple-device,mac,success,61.2,2026-12-25T01:05:37Z
+0.34,android.yml,pull_request,66102fdb0,51698905392,1,release-ready,linux,success,0.5,2026-12-25T01:05:39Z
+0.34,android.yml,pull_request,66102fdb0,51698905392,1,formatting,linux,success,1.1,2026-12-25T01:05:40Z
+0.34,android.yml,pull_request,66102fdb0,51698905392,1,guidance-completeness,linux,success,1.9,2026-12-25T01:06:12Z
+0.34,android.yml,pull_request,66102fdb0,51698905392,1,build (36),linux,failure,36.9,2026-12-25T01:06:13Z
+0.34,android.yml,pull_request,66102fdb0,51698905392,1,build (35),linux,failure,42.6,2026-12-25T01:06:17Z
+0.34,android.yml,pull_request,66102fdb0,51698905392,1,build (28),linux,failure,39.1,2026-12-25T01:06:20Z
+0.34,multiplatform.yml,pull_request,66102fdb0,51698905219,1,apple-shared,mac,success,71.9,2026-12-25T01:15:36Z
+0.34,multiplatform.yml,pull_request,75ad43bb1,51709496318,1,apple-shared,mac,success,72.4,2026-12-25T02:28:16Z
+0.34,multiplatform.yml,pull_request,75ad43bb1,51709496318,1,apple-device,mac,failure,54.0,2026-12-25T02:28:17Z
+0.34,android.yml,pull_request,75ad43bb1,51709496361,1,release-ready,linux,success,0.5,2026-12-25T02:28:20Z
+0.34,android.yml,pull_request,75ad43bb1,51709496361,1,formatting,linux,success,1.3,2026-12-25T02:28:22Z
+0.34,android.yml,pull_request,75ad43bb1,51709496361,1,build (28),linux,success,35.3,2026-12-25T02:28:57Z
+0.34,android.yml,pull_request,75ad43bb1,51709496361,1,build (36),linux,success,37.4,2026-12-25T02:28:57Z
+0.34,android.yml,pull_request,75ad43bb1,51709496361,1,build (35),linux,success,79.9,2026-12-25T02:28:58Z
+0.34,android.yml,pull_request,75ad43bb1,51709496361,1,guidance-completeness,linux,success,2.8,2026-12-25T02:28:58Z
+0.34,multiplatform.yml,pull_request,75ad43bb1,51709496318,2,apple-device,mac,success,47.0,2026-12-25T03:41:55Z
+0.34,android.yml,pull_request,75ad43bb1,51709496361,1,canonical-screenshots,linux,success,2.3,2026-12-25T03:49:01Z
+0.34,multiplatform.yml,workflow_dispatch,6434218ca,51724698023,1,promotion-rehearsal,linux,success,0.8,2026-12-25T04:29:28Z
+main,android.yml,push,999fa5628,51724942142,1,release-ready,linux,success,1.1,2026-12-25T04:31:17Z
+main,android.yml,push,999fa5628,51724942142,1,formatting,linux,success,1.3,2026-12-25T04:31:18Z
+main,android.yml,push,999fa5628,51724942142,1,apple / ios-evidence,linux,success,0.3,2026-12-25T04:32:32Z
+main,android.yml,push,999fa5628,51724942142,1,guidance-completeness,linux,success,3.3,2026-12-25T04:32:33Z
+main,android.yml,push,999fa5628,51724942142,1,publish-test-release,linux,success,3.2,2026-12-25T04:35:59Z
+0.34.1,multiplatform.yml,pull_request,c17c8aa6f,51772000586,1,android-shared,linux,cancelled,16.0,2026-12-25T10:40:19Z
+0.34.1,android.yml,pull_request,c17c8aa6f,51772000637,1,formatting,linux,success,1.3,2026-12-25T10:40:20Z
+0.34.1,android.yml,pull_request,c17c8aa6f,51772000637,1,release-ready,linux,success,0.5,2026-12-25T10:40:34Z
+0.34.1,multiplatform.yml,pull_request,c17c8aa6f,51772000586,1,apple-shared,mac,cancelled,11.2,2026-12-25T10:45:16Z
+0.34.1,android.yml,pull_request,c17c8aa6f,51773832135,1,formatting,linux,success,1.1,2026-12-25T10:55:38Z
+0.34.1,android.yml,pull_request,c17c8aa6f,51773832135,1,release-ready,linux,success,0.7,2026-12-25T10:55:46Z
+0.34.1,multiplatform.yml,pull_request,c17c8aa6f,51773832026,1,apple-shared,mac,success,71.8,2026-12-25T10:56:31Z
+0.34.1,android.yml,pull_request,c17c8aa6f,51773832135,1,build (35),linux,success,69.7,2026-12-25T10:56:32Z
+0.34.1,android.yml,pull_request,c17c8aa6f,51773832135,1,build (36),linux,success,34.5,2026-12-25T10:56:32Z
+0.34.1,multiplatform.yml,pull_request,c17c8aa6f,51773832026,1,apple-device,mac,success,67.0,2026-12-25T10:56:32Z
+0.34.1,android.yml,pull_request,c17c8aa6f,51773832135,1,guidance-completeness,linux,success,3.0,2026-12-25T10:56:33Z
+0.34.1,android.yml,pull_request,c17c8aa6f,51773832135,1,build (28),linux,success,44.3,2026-12-25T10:56:33Z
+0.34.1,android.yml,pull_request,c17c8aa6f,51773832135,1,canonical-screenshots,linux,success,2.2,2026-12-25T12:06:21Z
+0.34.1,multiplatform.yml,workflow_dispatch,9c2f6ea14,51782737659,1,promotion-rehearsal,linux,success,0.7,2026-12-25T12:09:17Z
+main,android.yml,push,230cc2bac,51783016482,1,release-ready,linux,success,1.2,2026-12-25T12:11:34Z
+main,android.yml,push,230cc2bac,51783016482,1,formatting,linux,success,1.1,2026-12-25T12:11:50Z
+main,android.yml,push,230cc2bac,51783016482,1,guidance-completeness,linux,success,2.8,2026-12-25T12:12:51Z
+main,android.yml,push,230cc2bac,51783016482,1,apple / ios-evidence,linux,success,0.3,2026-12-25T12:12:51Z
+main,android.yml,push,230cc2bac,51783016482,1,publish-test-release,linux,success,3.3,2026-12-25T12:15:46Z
+0.35,multiplatform.yml,pull_request,5862c0c57,51814389513,1,apple-device,mac,success,56.0,2026-12-25T16:26:50Z
+0.35,android.yml,pull_request,5862c0c57,51814389491,1,formatting,linux,success,1.2,2026-12-25T16:26:52Z
+0.35,android.yml,pull_request,5862c0c57,51814389491,1,release-ready,linux,success,0.5,2026-12-25T16:26:52Z
+0.35,android.yml,pull_request,5862c0c57,51814389491,1,build (36),linux,failure,30.5,2026-12-25T16:27:28Z
+0.35,android.yml,pull_request,5862c0c57,51814389491,1,build (28),linux,failure,39.3,2026-12-25T16:27:29Z
+0.35,android.yml,pull_request,5862c0c57,51814389491,1,guidance-completeness,linux,success,2.9,2026-12-25T16:27:30Z
+0.35,android.yml,pull_request,5862c0c57,51814389491,1,build (35),linux,failure,56.1,2026-12-25T16:27:30Z
+0.35,multiplatform.yml,pull_request,0dc6c67aa,51821951646,1,apple-device,mac,cancelled,14.1,2026-12-25T17:28:27Z
+0.35,android.yml,pull_request,0dc6c67aa,51821951639,1,release-ready,linux,success,0.6,2026-12-25T17:28:30Z
+0.35,android.yml,pull_request,0dc6c67aa,51821951639,1,formatting,linux,success,1.4,2026-12-25T17:28:31Z
+0.35,android.yml,pull_request,0dc6c67aa,51821951639,1,guidance-completeness,linux,success,2.3,2026-12-25T17:29:11Z
+0.35,android.yml,pull_request,0dc6c67aa,51821951639,1,build (35),linux,cancelled,13.0,2026-12-25T17:29:11Z
+0.35,android.yml,pull_request,0dc6c67aa,51821951639,1,build (36),linux,cancelled,12.9,2026-12-25T17:29:11Z
+0.35,android.yml,pull_request,0dc6c67aa,51821951639,1,build (28),linux,cancelled,12.8,2026-12-25T17:29:15Z
+0.35,multiplatform.yml,pull_request,0dc6c67aa,51821951646,1,apple-shared,mac,failure,3.3,2026-12-25T17:33:26Z
+0.35,android.yml,pull_request,388b735b1,51823608156,1,formatting,linux,success,0.9,2026-12-25T17:42:19Z
+0.35,android.yml,pull_request,388b735b1,51823608156,1,release-ready,linux,success,0.5,2026-12-25T17:42:19Z
+0.35,multiplatform.yml,pull_request,388b735b1,51823608168,1,apple-shared,mac,failure,81.9,2026-12-25T17:42:35Z
+0.35,multiplatform.yml,pull_request,388b735b1,51823608168,1,apple-device,mac,success,65.5,2026-12-25T17:42:38Z
+0.35,android.yml,pull_request,388b735b1,51823608156,1,build (36),linux,success,34.1,2026-12-25T17:42:53Z
+0.35,android.yml,pull_request,388b735b1,51823608156,1,build (28),linux,success,40.3,2026-12-25T17:42:54Z
+0.35,android.yml,pull_request,388b735b1,51823608156,1,guidance-completeness,linux,success,3.1,2026-12-25T17:42:55Z
+0.35,android.yml,pull_request,388b735b1,51823608156,1,build (35),linux,success,79.7,2026-12-25T17:42:56Z
+0.35,android.yml,pull_request,388b735b1,51823608156,1,canonical-screenshots,linux,success,1.3,2026-12-25T19:02:45Z
+0.35,multiplatform.yml,pull_request,388b735b1,51823608168,2,apple-shared,mac,success,78.1,2026-12-25T19:05:45Z
+0.35,multiplatform.yml,workflow_dispatch,943c37335,51843093447,1,promotion-rehearsal,linux,success,0.5,2026-12-25T20:24:17Z
+main,android.yml,push,8d7c1f8d0,51843265916,1,formatting,linux,success,0.9,2026-12-25T20:25:43Z
+main,android.yml,push,8d7c1f8d0,51843265916,1,release-ready,linux,success,1.8,2026-12-25T20:25:44Z
+main,android.yml,push,8d7c1f8d0,51843265916,1,guidance-completeness,linux,success,3.0,2026-12-25T20:27:35Z
+main,android.yml,push,8d7c1f8d0,51843265916,1,apple / ios-evidence,linux,success,0.5,2026-12-25T20:27:37Z
+main,android.yml,push,8d7c1f8d0,51843265916,1,publish-test-release,linux,failure,1.8,2026-12-25T20:30:39Z
+0.35,multiplatform.yml,pull_request,a080a7e6a,51845454330,1,apple-device,mac,success,50.7,2026-12-25T20:44:25Z
+0.35,multiplatform.yml,pull_request,a080a7e6a,51845454330,1,apple-shared,mac,success,73.3,2026-12-25T20:44:25Z
+0.35,android.yml,pull_request,a080a7e6a,51845454344,1,formatting,linux,success,1.1,2026-12-25T20:44:28Z
+0.35,android.yml,pull_request,a080a7e6a,51845454344,1,release-ready,linux,success,0.5,2026-12-25T20:44:29Z
+0.35,android.yml,pull_request,a080a7e6a,51845454344,1,guidance-completeness,linux,success,2.5,2026-12-25T20:45:06Z
+0.35,android.yml,pull_request,a080a7e6a,51845454344,1,build (35),linux,failure,48.9,2026-12-25T20:45:06Z
+0.35,android.yml,pull_request,a080a7e6a,51845454344,1,build (28),linux,success,44.8,2026-12-25T20:45:07Z
+0.35,android.yml,pull_request,a080a7e6a,51845454344,1,build (36),linux,success,46.5,2026-12-25T20:45:07Z
+0.35,android.yml,pull_request,a080a7e6a,51845454344,2,build (35),linux,success,70.0,2026-12-25T21:35:03Z
+0.35,android.yml,pull_request,a080a7e6a,51845454344,2,canonical-screenshots,linux,success,1.3,2026-12-25T22:45:11Z
+0.35,multiplatform.yml,workflow_dispatch,a080a7e6a,51859536782,1,promotion-rehearsal,linux,success,0.8,2026-12-25T22:46:20Z
+0.35,multiplatform.yml,workflow_dispatch,a080a7e6a,51859831699,1,promotion-rehearsal,linux,success,0.9,2026-12-25T22:49:10Z
+main,android.yml,push,b52f5b550,51860018931,1,release-ready,linux,success,0.9,2026-12-25T22:50:42Z
+main,android.yml,push,b52f5b550,51860018931,1,formatting,linux,success,1.2,2026-12-25T22:50:43Z
+main,android.yml,push,b52f5b550,51860018931,1,guidance-completeness,linux,success,3.0,2026-12-25T22:51:44Z
+main,android.yml,push,b52f5b550,51860018931,1,apple / ios-evidence,linux,success,0.3,2026-12-25T22:51:56Z
+main,android.yml,push,b52f5b550,51860018931,1,publish-test-release,linux,success,3.0,2026-12-25T22:54:47Z
+audit,multiplatform.yml,pull_request,3df4c751f,51935643876,1,apple-shared,mac,cancelled,0.5,2026-12-26T10:36:51Z
+audit,audit-walks.yml,push,3df4c751f,51935639748,1,plan,linux,success,0.3,2026-12-26T10:36:53Z
+audit,android.yml,pull_request,3df4c751f,51935643894,1,release-ready,linux,cancelled,0.4,2026-12-26T10:36:55Z
+audit,android.yml,pull_request,3df4c751f,51935643894,1,formatting,linux,cancelled,0.6,2026-12-26T10:36:56Z
+audit,multiplatform.yml,pull_request,3df4c751f,51935643876,1,android-shared,linux,cancelled,0.3,2026-12-26T10:37:05Z
+audit,audit-walks.yml,push,3df4c751f,51935639748,1,"android (a, 35, seed start)",linux,success,26.8,2026-12-26T10:37:21Z
+audit,audit-walks.yml,push,3df4c751f,51935639748,1,"ios (a, iPhone-17, start other)",mac,failure,0.7,2026-12-26T10:47:16Z
+audit,audit-walks.yml,push,3df4c751f,51935639748,1,"ios (b, iPhone-17, run)",mac,failure,0.5,2026-12-26T10:47:17Z
+audit,audit-walks.yml,push,3df4c751f,51935639748,1,"ios (c, iPhone-17, gym programme)",mac,failure,0.6,2026-12-26T10:47:17Z
+audit,audit-walks.yml,workflow_dispatch,569ca47dd,51936890193,1,plan,linux,success,0.3,2026-12-26T10:48:42Z
+audit,audit-walks.yml,workflow_dispatch,569ca47dd,51936890193,1,"ios (a, iPhone-17, start other)",mac,success,40.4,2026-12-26T10:54:04Z
+audit,audit-walks.yml,workflow_dispatch,569ca47dd,51936890193,1,"ios (c, iPhone-17, gym programme)",mac,success,27.6,2026-12-26T10:59:04Z
+audit,audit-walks.yml,workflow_dispatch,569ca47dd,51936890193,1,"ios (b, iPhone-17, run)",mac,success,31.8,2026-12-26T10:59:04Z
+audit,audit-walks.yml,workflow_dispatch,75cba1a79,51938696652,1,plan,linux,success,0.3,2026-12-26T11:05:33Z
+audit,audit-walks.yml,workflow_dispatch,75cba1a79,51938696652,1,"android (start, 35, seed start)",linux,success,10.2,2026-12-26T11:05:56Z
+audit,audit-walks.yml,workflow_dispatch,75cba1a79,51938696652,1,"android (run, 35, seed run)",linux,success,4.9,2026-12-26T11:05:56Z
+audit,audit-walks.yml,workflow_dispatch,75cba1a79,51938696652,1,"android (other, 35, seed other)",linux,success,4.9,2026-12-26T11:05:56Z
+audit,audit-walks.yml,workflow_dispatch,75cba1a79,51938696652,1,"android (gym, 35, seed gym programme)",linux,success,6.0,2026-12-26T11:05:57Z
+audit,audit-walks.yml,workflow_dispatch,a1cc1fb9b,51939367843,1,plan,linux,success,0.3,2026-12-26T11:11:35Z
+audit,audit-walks.yml,workflow_dispatch,a1cc1fb9b,51939367843,1,"android (other, 35, seed other)",linux,success,5.0,2026-12-26T11:11:58Z
+audit,audit-walks.yml,workflow_dispatch,a1cc1fb9b,51939367843,1,"android (gym, 35, seed gym programme)",linux,success,5.2,2026-12-26T11:11:59Z
+audit,audit-walks.yml,workflow_dispatch,a1cc1fb9b,51939367843,1,"android (run, 35, seed run)",linux,success,4.9,2026-12-26T11:11:59Z
+audit,audit-walks.yml,workflow_dispatch,de92f975e,51940010307,1,plan,linux,success,0.3,2026-12-26T11:17:36Z
+audit,audit-walks.yml,workflow_dispatch,de92f975e,51940010307,1,"android (start, 35, seed start)",linux,success,14.8,2026-12-26T11:17:58Z
+audit,audit-walks.yml,workflow_dispatch,de92f975e,51940010307,1,"android (run, 35, seed run)",linux,success,36.4,2026-12-26T11:17:59Z
+audit,audit-walks.yml,workflow_dispatch,de92f975e,51940010307,1,"android (gym, 35, seed gym)",linux,success,34.2,2026-12-26T11:18:00Z
+audit,audit-walks.yml,workflow_dispatch,de92f975e,51940010307,1,"android (other, 35, seed other)",linux,success,37.0,2026-12-26T11:18:00Z
+audit,audit-walks.yml,workflow_dispatch,de92f975e,51940010307,1,"android (programme, 35, seed programme)",linux,success,5.2,2026-12-26T11:18:00Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,plan,linux,success,0.3,2026-12-26T11:38:43Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,"ios (d, iPhone-17, programme deep-prog lengths)",mac,success,30.1,2026-12-26T11:39:03Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,"ios (a, iPhone-17, start other)",mac,success,40.3,2026-12-26T11:39:04Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,"android (lengths, 35, seed lengths)",linux,success,10.3,2026-12-26T11:39:06Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,"android (programme, 35, seed programme deep-prog)",linux,success,19.6,2026-12-26T11:39:06Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,"android (gym2, 35, seed live gym deep-gym)",linux,success,43.8,2026-12-26T11:39:07Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,"android (deep, 35, seed seed-years planned deep-other)",linux,success,27.9,2026-12-26T11:39:18Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,"ios (c, iPhone-17, live gym deep-gym)",mac,success,37.5,2026-12-26T11:44:03Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,"ios (b, iPhone-17, planned run)",mac,success,31.3,2026-12-26T11:49:04Z
+audit,audit-walks.yml,workflow_dispatch,c8a64883d,51944172522,1,plan,linux,success,0.3,2026-12-26T11:56:20Z
+audit,audit-walks.yml,workflow_dispatch,c8a64883d,51944172522,1,"android (extra3, 35, seed extra)",linux,success,3.6,2026-12-26T11:56:42Z
+audit,audit-walks.yml,workflow_dispatch,c8a64883d,51944172522,1,"android (live3, 35, seed live deep-gym lengths-gym)",linux,success,25.2,2026-12-26T11:56:43Z
+audit,audit-walks.yml,workflow_dispatch,c8a64883d,51944172522,1,"android (run3, 35, seed planned run)",linux,success,43.0,2026-12-26T11:56:44Z
+audit,audit-walks.yml,workflow_dispatch,b10570365,51945096031,1,plan,linux,success,0.3,2026-12-26T12:04:50Z
+audit,audit-walks.yml,workflow_dispatch,b10570365,51945096031,1,"android (prog4, 35, seed programme deep-prog)",linux,success,19.6,2026-12-26T12:05:15Z
+audit,audit-walks.yml,workflow_dispatch,b10570365,51945096031,1,"android (extra4, 35, seed extra)",linux,success,29.4,2026-12-26T12:05:16Z
+audit,audit-walks.yml,workflow_dispatch,b31ef5ef3,51945668528,1,plan,linux,success,0.3,2026-12-26T12:10:02Z
+audit,audit-walks.yml,workflow_dispatch,f5bf19ab5,51942294257,1,"ios (e, iPhone-17, planned deep-other)",mac,success,28.7,2026-12-26T12:10:13Z
+audit,audit-walks.yml,workflow_dispatch,b31ef5ef3,51945668528,1,"android (fix5, 35, seed planned fixes)",linux,success,17.6,2026-12-26T12:10:26Z
+audit,audit-walks.yml,workflow_dispatch,b10570365,51945096031,1,"ios (f, iPhone-17, extra)",mac,success,17.7,2026-12-26T12:14:10Z
+audit,audit-walks.yml,workflow_dispatch,b31ef5ef3,51945668528,1,"ios (j, iPhone-17, planned run deep-other)",mac,success,52.0,2026-12-26T12:19:26Z
+audit,audit-walks.yml,workflow_dispatch,b31ef5ef3,51945668528,1,"ios (h, iPhone-17, live gym lengths lengths-gym)",mac,success,9.8,2026-12-26T12:20:24Z
+audit,audit-walks.yml,workflow_dispatch,b31ef5ef3,51945668528,1,"ios (k, iPhone-17, programme deep-prog deep-gym)",mac,success,28.4,2026-12-26T12:21:38Z
+audit,audit-walks.yml,workflow_dispatch,b31ef5ef3,51945668528,1,"ios (i, iPhone-17, extra fixes)",mac,success,21.5,2026-12-26T12:30:16Z
+audit,audit-walks.yml,workflow_dispatch,7cc672b87,51948764204,1,plan,linux,success,0.3,2026-12-26T12:37:36Z
+audit,audit-walks.yml,workflow_dispatch,7cc672b87,51948764204,1,"android (last6, 35, seed planned last)",linux,success,31.3,2026-12-26T12:38:01Z
+audit,audit-walks.yml,workflow_dispatch,7cc672b87,51948764204,1,"ios (n, iPhone-SE-3rd-generation, start)",mac,success,16.3,2026-12-26T12:38:56Z
+audit,audit-walks.yml,workflow_dispatch,a11eda350,51949722423,1,plan,linux,success,0.3,2026-12-26T12:46:22Z
+audit,audit-walks.yml,workflow_dispatch,a11eda350,51949722423,1,"android (run7, 35, seed planned androidrun)",linux,success,14.2,2026-12-26T12:46:45Z
+audit,audit-walks.yml,workflow_dispatch,7cc672b87,51948764204,1,"ios (m, iPhone-17, planned last)",mac,success,31.9,2026-12-26T12:46:55Z
+audit,audit-walks.yml,workflow_dispatch,d3998a22b,51951203450,1,plan,linux,success,0.3,2026-12-26T13:00:13Z
+audit,audit-walks.yml,workflow_dispatch,d3998a22b,51951203450,1,"ios (p, iPhone-17, live lengths lengths-gym)",mac,success,17.8,2026-12-26T13:00:35Z
+audit,audit-walks.yml,workflow_dispatch,d3998a22b,51951203450,1,"ios (o, iPhone-17, planned last)",mac,success,27.8,2026-12-26T13:00:36Z
+audit,audit-walks.yml,workflow_dispatch,ea4374356,51951362213,1,plan,linux,success,0.3,2026-12-26T13:01:23Z
+audit,audit-walks.yml,workflow_dispatch,ea4374356,51951362213,1,"android (close8, 35, seed planned programme close)",linux,success,26.0,2026-12-26T13:01:51Z
+audit,audit-walks.yml,workflow_dispatch,ea4374356,51951362213,1,"ios (q, iPhone-17, planned programme close)",mac,success,23.4,2026-12-26T13:06:47Z
+audit,audit-walks.yml,workflow_dispatch,177117042,51952472837,1,plan,linux,success,0.3,2026-12-26T13:11:08Z
+audit,audit-walks.yml,workflow_dispatch,177117042,51952472837,1,"android (end9, 35, seed end)",linux,success,14.4,2026-12-26T13:11:35Z
+audit,audit-walks.yml,workflow_dispatch,c4ed25b5f,51954605061,1,plan,linux,success,0.3,2026-12-26T13:30:15Z
+audit,audit-walks.yml,workflow_dispatch,c4ed25b5f,51954605061,1,"android (end10, 35, seed end)",linux,success,2.9,2026-12-26T13:30:38Z
+audit,audit-walks.yml,workflow_dispatch,daa1066bd,51955154773,1,plan,linux,success,0.3,2026-12-26T13:34:55Z
+audit,audit-walks.yml,workflow_dispatch,daa1066bd,51955154773,1,"android (end11, 35, seed end)",linux,success,16.2,2026-12-26T13:35:21Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,plan,linux,success,0.3,2026-12-26T14:50:37Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,android-app,linux,success,6.2,2026-12-26T14:51:01Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,"android (new, 35, start seed planned r351)",linux,success,36.0,2026-12-26T14:57:20Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,"android (gym, 35, seed programme gym)",linux,success,35.0,2026-12-26T14:57:20Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,"android (rest, 35, seed planned fixes last other)",linux,success,82.7,2026-12-26T14:57:20Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,"android (plan, 35, seed planned run)",linux,success,37.1,2026-12-26T14:57:34Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,"ios (rest, iPhone-17, fixes last other)",mac,failure,0.6,2026-12-26T15:05:58Z
+0.35.1,audit-walks.yml,workflow_dispatch,dc51d9e82,51965789670,1,plan,linux,success,0.3,2026-12-26T15:08:00Z
+0.35.1,audit-walks.yml,workflow_dispatch,dc51d9e82,51965789670,1,ios-app,mac,success,27.0,2026-12-26T15:08:23Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,"ios (new, iPhone-17, start planned r351)",mac,failure,0.4,2026-12-26T15:10:59Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,"ios (plan, iPhone-17, planned run)",mac,failure,0.5,2026-12-26T15:15:58Z
+0.35.1,audit-walks.yml,workflow_dispatch,c963a5a39,51963741181,1,"ios (gym, iPhone-17, programme gym)",mac,failure,0.5,2026-12-26T15:15:59Z
+0.35.1,audit-walks.yml,workflow_dispatch,98b78d551,51969253090,1,plan,linux,success,0.3,2026-12-26T15:37:14Z
+0.35.1,audit-walks.yml,workflow_dispatch,98b78d551,51969253090,1,android-app,linux,success,7.5,2026-12-26T15:37:40Z
+0.35.1,audit-walks.yml,workflow_dispatch,dc51d9e82,51965789670,1,"ios (rest, iPhone-17, fixes last other)",mac,success,54.8,2026-12-26T15:40:24Z
+0.35.1,audit-walks.yml,workflow_dispatch,98b78d551,51969253090,1,"android (small, 35, seed fixes extra)",linux,success,41.5,2026-12-26T15:45:15Z
+0.35.1,audit-walks.yml,workflow_dispatch,98b78d551,51969253090,1,"android (new, 35, seed planned r351 androidrun)",linux,success,31.2,2026-12-26T15:45:16Z
+0.35.1,audit-walks.yml,workflow_dispatch,98b78d551,51969253090,1,"android (live, 35, seed end last)",linux,success,41.2,2026-12-26T15:45:16Z
+0.35.1,audit-walks.yml,workflow_dispatch,98b78d551,51969253090,1,"android (gym, 35, seed programme close)",linux,success,21.6,2026-12-26T15:45:17Z
+0.35.1,audit-walks.yml,workflow_dispatch,dc51d9e82,51965789670,1,"ios (new, iPhone-17, start planned r351)",mac,success,32.7,2026-12-26T15:45:26Z
+0.35.1,audit-walks.yml,workflow_dispatch,ba81899a9,51972296022,1,plan,linux,success,0.3,2026-12-26T16:03:07Z
+0.35.1,audit-walks.yml,workflow_dispatch,ba81899a9,51972296022,1,ios-app,mac,success,24.3,2026-12-26T16:03:33Z
+0.35.1,audit-walks.yml,workflow_dispatch,ba81899a9,51972296022,1,"ios (gym, iPhone-17, programme gym close)",mac,success,36.7,2026-12-26T16:27:55Z
+0.35.1,multiplatform.yml,pull_request,2fbb23d75,51977421777,1,apple-device,mac,cancelled,2.4,2026-12-26T16:45:19Z
+0.35.1,android.yml,pull_request,2fbb23d75,51977421841,1,release-ready,linux,failure,0.7,2026-12-26T16:45:21Z
+0.35.1,android.yml,pull_request,2fbb23d75,51977421841,1,formatting,linux,success,1.6,2026-12-26T16:45:23Z
+0.35.1,android.yml,pull_request,3f6fd2be9,51977683995,1,release-ready,linux,success,0.5,2026-12-26T16:47:30Z
+0.35.1,android.yml,pull_request,3f6fd2be9,51977683995,1,formatting,linux,success,1.4,2026-12-26T16:47:31Z
+0.35.1,multiplatform.yml,pull_request,3f6fd2be9,51977684012,1,apple-shared,mac,failure,22.9,2026-12-26T16:47:46Z
+0.35.1,multiplatform.yml,pull_request,3f6fd2be9,51977684012,1,apple-device,mac,cancelled,33.7,2026-12-26T16:47:50Z
+0.35.1,android.yml,pull_request,3f6fd2be9,51977683995,1,build (28),linux,failure,9.9,2026-12-26T16:48:08Z
+0.35.1,android.yml,pull_request,3f6fd2be9,51977683995,1,guidance-completeness,linux,success,2.3,2026-12-26T16:48:08Z
+0.35.1,android.yml,pull_request,3f6fd2be9,51977683995,1,build (36),linux,failure,8.8,2026-12-26T16:48:08Z
+0.35.1,android.yml,pull_request,3f6fd2be9,51977683995,1,build (35),linux,failure,17.3,2026-12-26T16:48:23Z
+0.35.1,audit-walks.yml,workflow_dispatch,ba81899a9,51972296022,1,"ios (live, iPhone-17, r351 live end)",mac,success,33.9,2026-12-26T16:52:56Z
+0.35.1,android.yml,pull_request,faa751864,51981751091,1,formatting,linux,success,1.1,2026-12-26T17:21:05Z
+0.35.1,android.yml,pull_request,faa751864,51981751091,1,release-ready,linux,success,0.5,2026-12-26T17:21:09Z
+0.35.1,multiplatform.yml,pull_request,faa751864,51981751099,1,apple-device,mac,cancelled,39.9,2026-12-26T17:21:38Z
+0.35.1,android.yml,pull_request,faa751864,51981751091,1,guidance-completeness,linux,success,2.5,2026-12-26T17:21:44Z
+0.35.1,android.yml,pull_request,faa751864,51981751091,1,build (35),linux,cancelled,39.4,2026-12-26T17:21:46Z
+0.35.1,android.yml,pull_request,faa751864,51981751091,1,build (36),linux,failure,35.4,2026-12-26T17:21:52Z
+0.35.1,android.yml,pull_request,faa751864,51981751091,1,build (28),linux,failure,34.8,2026-12-26T17:21:56Z
+0.35.1,android.yml,pull_request,f6211fd10,51986556296,1,formatting,linux,success,1.2,2026-12-26T18:01:19Z
+0.35.1,android.yml,pull_request,f6211fd10,51986556296,1,release-ready,linux,success,1.1,2026-12-26T18:01:20Z
+0.35.1,multiplatform.yml,pull_request,f6211fd10,51986556285,1,apple-device,mac,success,69.6,2026-12-26T18:01:36Z
+0.35.1,android.yml,pull_request,f6211fd10,51986556296,1,build (36),linux,success,38.5,2026-12-26T18:02:31Z
+0.35.1,android.yml,pull_request,f6211fd10,51986556296,1,guidance-completeness,linux,success,2.4,2026-12-26T18:02:31Z
+0.35.1,android.yml,pull_request,f6211fd10,51986556296,1,build (35),linux,success,79.0,2026-12-26T18:02:31Z
+0.35.1,android.yml,pull_request,f6211fd10,51986556296,1,build (28),linux,success,45.6,2026-12-26T18:02:32Z
+0.35.1,multiplatform.yml,pull_request,f6211fd10,51986556285,1,apple-shared,mac,failure,81.0,2026-12-26T18:06:35Z
+0.35.1,audit-walks.yml,workflow_dispatch,f6211fd10,51996237739,1,plan,linux,success,0.3,2026-12-26T19:20:59Z
+0.35.1,android.yml,pull_request,f6211fd10,51986556296,1,canonical-screenshots,linux,success,1.8,2026-12-26T19:21:36Z
+0.35.1,audit-walks.yml,workflow_dispatch,881efeb1c,51996783421,1,plan,linux,success,0.3,2026-12-26T19:25:32Z
+0.35.1,audit-walks.yml,workflow_dispatch,881efeb1c,51996783421,1,"android (new, 35, seed planned r351 androidrun)",linux,success,29.6,2026-12-26T19:25:55Z
+0.35.1,audit-walks.yml,workflow_dispatch,881efeb1c,51996783421,1,"android (live, 35, seed end last)",linux,success,37.0,2026-12-26T19:25:55Z
+0.35.1,audit-walks.yml,workflow_dispatch,881efeb1c,51996783421,1,"android (gym, 35, seed programme close small)",linux,success,26.4,2026-12-26T19:25:56Z
+0.35.1,audit-walks.yml,workflow_dispatch,881efeb1c,51996783421,1,"android (setup, 35, start)",linux,success,14.3,2026-12-26T19:25:56Z
+0.35.1,audit-walks.yml,workflow_dispatch,881efeb1c,51996783421,1,"android (small, 35, seed planned fixes extra)",linux,success,44.0,2026-12-26T19:25:57Z
+0.35.1,audit-walks.yml,workflow_dispatch,881efeb1c,51996783421,1,"android (settings, 35, seed other)",linux,success,35.7,2026-12-26T19:26:11Z
+0.35.1,audit-walks.yml,workflow_dispatch,76f4a0ec8,51997413266,1,plan,linux,success,0.3,2026-12-26T19:30:52Z
+0.35.1,audit-walks.yml,workflow_dispatch,76f4a0ec8,51997413266,1,"ios (again, iPhone-17, again)",mac,success,8.3,2026-12-26T19:31:13Z
+0.35.1,audit-walks.yml,workflow_dispatch,d41bb19d0,51998648504,1,plan,linux,success,0.4,2026-12-26T19:41:12Z
+0.35.1,android.yml,pull_request,d41bb19d0,51998655863,1,formatting,linux,success,1.1,2026-12-26T19:41:14Z
+0.35.1,multiplatform.yml,pull_request,d41bb19d0,51998655924,1,apple-device,mac,failure,61.1,2026-12-26T19:41:14Z
+0.35.1,android.yml,pull_request,d41bb19d0,51998655863,1,release-ready,linux,success,0.6,2026-12-26T19:41:15Z
+0.35.1,android.yml,pull_request,d41bb19d0,51998655863,1,build (36),linux,cancelled,3.4,2026-12-26T19:41:58Z
+0.35.1,android.yml,pull_request,d41bb19d0,51998655863,1,guidance-completeness,linux,success,2.9,2026-12-26T19:41:59Z
+0.35.1,android.yml,pull_request,d41bb19d0,51998655863,1,build (28),linux,cancelled,3.4,2026-12-26T19:41:59Z
+0.35.1,android.yml,pull_request,d41bb19d0,51998655863,1,build (35),linux,cancelled,3.4,2026-12-26T19:41:59Z
+0.35.1,multiplatform.yml,pull_request,d41bb19d0,51998655924,1,apple-shared,mac,success,73.8,2026-12-26T19:46:11Z
+0.35.1,audit-walks.yml,workflow_dispatch,d41bb19d0,51998648504,1,"ios (plan, iPhone-17, planned r351 run)",mac,success,39.2,2026-12-26T19:56:42Z
+0.35.1,audit-walks.yml,workflow_dispatch,38730a9e6,52001241050,1,plan,linux,success,0.4,2026-12-26T20:03:37Z
+0.35.1,audit-walks.yml,workflow_dispatch,38730a9e6,52001241050,1,"android (retry-run, 35, seed planned r351)",linux,success,20.9,2026-12-26T20:04:04Z
+0.35.1,audit-walks.yml,workflow_dispatch,38730a9e6,52001241050,1,"android (retry-gym, 35, seed programme planned close)",linux,success,24.8,2026-12-26T20:04:05Z
+0.35.1,audit-walks.yml,workflow_dispatch,e1fb054b1,52002439238,1,plan,linux,success,0.3,2026-12-26T20:13:25Z
+0.35.1,audit-walks.yml,workflow_dispatch,e1fb054b1,52002439238,1,"android (finish, 35, seed end finish)",linux,success,23.2,2026-12-26T20:13:49Z
+0.35.1,audit-walks.yml,workflow_dispatch,d41bb19d0,51998648504,1,"ios (settings, iPhone-17, other)",mac,success,38.0,2026-12-26T20:35:55Z
+0.35.1,multiplatform.yml,pull_request,d41bb19d0,51998655924,2,apple-device,mac,success,56.4,2026-12-26T21:02:51Z
+0.35.1,audit-walks.yml,workflow_dispatch,d41bb19d0,51998648504,1,"ios (gym, iPhone-17, programme gym close)",mac,success,10.0,2026-12-26T21:18:55Z
+0.35.1,audit-walks.yml,workflow_dispatch,6f8dc1b4c,52012264465,1,plan,linux,success,0.3,2026-12-26T21:37:12Z
+0.35.1,audit-walks.yml,workflow_dispatch,d41bb19d0,51998648504,1,"ios (setup, iPhone-17, start)",mac,success,16.2,2026-12-26T21:39:00Z
+0.35.1,audit-walks.yml,workflow_dispatch,d41bb19d0,51998648504,1,"ios (small, iPhone-SE-3rd-generation, small)",mac,success,11.4,2026-12-26T21:55:16Z
+0.35.1,audit-walks.yml,workflow_dispatch,6f8dc1b4c,52012264465,1,"ios (gym, iPhone-17, programme gym close)",mac,success,36.7,2026-12-26T21:57:36Z
+0.35.1,audit-walks.yml,workflow_dispatch,f0bce2c21,52015783083,1,plan,linux,success,0.3,2026-12-26T22:07:50Z
+0.35.1,audit-walks.yml,workflow_dispatch,c3d8277ae,52016986922,1,plan,linux,success,0.3,2026-12-26T22:18:11Z
+0.35.1,audit-walks.yml,workflow_dispatch,c3d8277ae,52016986922,1,"android (proof, 35, seed proof)",linux,success,7.8,2026-12-26T22:18:36Z
+0.35.1,audit-walks.yml,workflow_dispatch,73a6b7ef7,52017169856,1,plan,linux,success,0.4,2026-12-26T22:19:45Z
+0.35.1,audit-walks.yml,workflow_dispatch,73a6b7ef7,52017169856,1,"android (race, 35, race)",linux,success,7.0,2026-12-26T22:20:16Z
+0.35.1,audit-walks.yml,workflow_dispatch,4be447e48,52018023405,1,plan,linux,success,0.5,2026-12-26T22:27:09Z
+0.35.1,audit-walks.yml,workflow_dispatch,4be447e48,52018023405,1,"ios (race, iPhone-17, race proof)",mac,success,15.6,2026-12-26T22:27:39Z
+0.35.1,audit-walks.yml,workflow_dispatch,4be447e48,52018023405,1,"ios (live, iPhone-17, fixes live end finish again)",mac,success,31.6,2026-12-26T22:53:16Z
+0.35.1,multiplatform.yml,pull_request,17102fdee,52025488335,1,apple-device,mac,success,59.2,2026-12-26T23:33:04Z
+0.35.1,android.yml,pull_request,17102fdee,52025488341,1,formatting,linux,success,1.1,2026-12-26T23:33:07Z
+0.35.1,android.yml,pull_request,17102fdee,52025488341,1,release-ready,linux,success,0.7,2026-12-26T23:33:08Z
+0.35.1,android.yml,pull_request,17102fdee,52025488341,1,build (36),linux,failure,40.5,2026-12-26T23:33:54Z
+0.35.1,android.yml,pull_request,17102fdee,52025488341,1,build (28),linux,failure,45.9,2026-12-26T23:33:55Z
+0.35.1,android.yml,pull_request,17102fdee,52025488341,1,guidance-completeness,linux,success,2.7,2026-12-26T23:33:55Z
+0.35.1,android.yml,pull_request,17102fdee,52025488341,1,build (35),linux,cancelled,58.9,2026-12-26T23:33:55Z
+0.35.1,multiplatform.yml,pull_request,684f2404d,52032044087,1,apple-device,mac,success,36.1,2026-12-27T00:32:50Z
+0.35.1,multiplatform.yml,pull_request,684f2404d,52032044087,1,apple-shared,mac,success,81.9,2026-12-27T00:32:50Z
+0.35.1,audit-walks.yml,workflow_dispatch,684f2404d,52032037306,1,plan,linux,success,0.3,2026-12-27T00:32:52Z
+0.35.1,android.yml,pull_request,684f2404d,52032044080,1,release-ready,linux,success,0.6,2026-12-27T00:32:58Z
+0.35.1,android.yml,pull_request,684f2404d,52032044080,1,formatting,linux,success,1.1,2026-12-27T00:32:58Z
+0.35.1,android.yml,pull_request,684f2404d,52032044080,1,build (35),linux,success,68.9,2026-12-27T00:33:40Z
+0.35.1,android.yml,pull_request,684f2404d,52032044080,1,build (28),linux,success,40.1,2026-12-27T00:33:40Z
+0.35.1,android.yml,pull_request,684f2404d,52032044080,1,build (36),linux,success,43.4,2026-12-27T00:33:41Z
+0.35.1,android.yml,pull_request,684f2404d,52032044080,1,guidance-completeness,linux,success,3.1,2026-12-27T00:33:42Z
+0.35.1,audit-walks.yml,workflow_dispatch,684f2404d,52032037306,1,"ios (closing, iPhone-17, closing)",mac,success,24.2,2026-12-27T00:38:13Z
+0.35.1,android.yml,pull_request,684f2404d,52032044080,1,canonical-screenshots,linux,failure,0.5,2026-12-27T01:42:44Z
+0.35.1,audit-walks.yml,workflow_dispatch,b348c0034,52039659316,1,plan,linux,success,0.3,2026-12-27T01:43:04Z
+0.35.1,audit-walks.yml,workflow_dispatch,b348c0034,52039661207,1,plan,linux,success,0.4,2026-12-27T01:43:05Z
+0.35.1,audit-walks.yml,workflow_dispatch,b348c0034,52039661207,1,"ios (closing, iPhone-17, closing)",mac,success,26.9,2026-12-27T01:43:34Z
+0.35.1,audit-walks.yml,workflow_dispatch,b348c0034,52039659316,1,"android (closing, 35, seed closing)",linux,success,26.8,2026-12-27T01:43:40Z
+0.35.1,android.yml,pull_request,684f2404d,52032044080,2,canonical-screenshots,linux,success,1.5,2026-12-27T01:44:00Z
+0.35.1,audit-walks.yml,workflow_dispatch,1c0ab08e4,52042689802,1,plan,linux,success,0.3,2026-12-27T02:11:52Z
+0.35.1,audit-walks.yml,workflow_dispatch,1c0ab08e4,52042687643,1,plan,linux,success,0.3,2026-12-27T02:11:54Z
+0.35.1,multiplatform.yml,workflow_dispatch,1c0ab08e4,52042713291,1,promotion-rehearsal,linux,success,0.5,2026-12-27T02:12:06Z
+0.35.1,audit-walks.yml,workflow_dispatch,1c0ab08e4,52042689802,1,"ios (rest, iPhone-17, rest)",mac,success,12.6,2026-12-27T02:12:13Z
+0.35.1,audit-walks.yml,workflow_dispatch,1c0ab08e4,52042687643,1,"android (rest, 35, seed rest)",linux,success,9.4,2026-12-27T02:12:19Z
+main,android.yml,push,f078096b8,52044230122,1,formatting,linux,success,1.5,2026-12-27T02:26:17Z
+main,android.yml,push,f078096b8,52044230122,1,release-ready,linux,success,1.4,2026-12-27T02:26:17Z
+main,android.yml,push,f078096b8,52044230122,1,apple / ios-evidence,linux,success,0.4,2026-12-27T02:27:48Z
+main,android.yml,push,f078096b8,52044230122,1,guidance-completeness,linux,success,2.8,2026-12-27T02:28:01Z
+main,android.yml,push,f078096b8,52044230122,1,publish-test-release,linux,success,3.2,2026-12-27T02:30:54Z
+0.36,audit-walks.yml,workflow_dispatch,355e8c928,52109875513,1,plan,linux,success,0.3,2026-12-27T12:39:50Z
+0.36,audit-walks.yml,workflow_dispatch,355e8c928,52109875513,1,ios-app,mac,success,32.6,2026-12-27T12:40:16Z
+0.36,audit-walks.yml,workflow_dispatch,355e8c928,52109875513,1,android-app,linux,success,9.7,2026-12-27T12:40:19Z
+0.36,audit-walks.yml,workflow_dispatch,355e8c928,52109875513,1,"android (r36, 35, seed seed36 r36)",linux,success,25.0,2026-12-27T12:50:09Z
+0.36,multiplatform.yml,workflow_dispatch,dccfc27bf,52113181698,1,android-shared,linux,failure,4.5,2026-12-27T13:08:09Z
+0.36,multiplatform.yml,workflow_dispatch,00221222c,52114663951,1,android-shared,linux,failure,37.6,2026-12-27T13:20:25Z
+0.36,audit-walks.yml,workflow_dispatch,355e8c928,52109875513,2,"ios (r36, iPhone-17, r36)",mac,failure,10.1,2026-12-27T13:29:23Z
+0.36,audit-walks.yml,workflow_dispatch,ad9d06c53,52117461824,1,plan,linux,success,0.3,2026-12-27T13:43:54Z
+0.36,audit-walks.yml,workflow_dispatch,ad9d06c53,52117461824,1,android-app,linux,success,5.5,2026-12-27T13:44:20Z
+0.36,audit-walks.yml,workflow_dispatch,ad9d06c53,52117461824,1,ios-app,mac,success,22.1,2026-12-27T13:44:36Z
+0.36,audit-walks.yml,workflow_dispatch,ad9d06c53,52117461824,1,"android (r36, 35, seed seed36 r36)",linux,success,27.4,2026-12-27T13:49:55Z
+0.36,audit-walks.yml,workflow_dispatch,ad9d06c53,52117461824,2,"ios (r36, iPhone-17, r36)",mac,success,20.1,2026-12-27T14:23:48Z
+0.36,android.yml,pull_request,62aa4b2a7,52141359824,1,formatting,linux,success,0.9,2026-12-27T16:58:23Z
+0.36,multiplatform.yml,pull_request,62aa4b2a7,52141359812,1,apple-device,mac,success,53.3,2026-12-27T16:58:24Z
+0.36,android.yml,pull_request,62aa4b2a7,52141359824,1,release-ready,linux,success,0.6,2026-12-27T16:58:25Z
+0.36,android.yml,pull_request,62aa4b2a7,52141359824,1,guidance-completeness,linux,success,1.9,2026-12-27T16:59:05Z
+0.36,android.yml,pull_request,62aa4b2a7,52141359824,1,build (35),linux,failure,43.4,2026-12-27T16:59:05Z
+0.36,android.yml,pull_request,62aa4b2a7,52141359824,1,build (36),linux,failure,37.8,2026-12-27T16:59:06Z
+0.36,android.yml,pull_request,62aa4b2a7,52141359824,1,build (28),linux,failure,36.5,2026-12-27T16:59:06Z
+0.36,multiplatform.yml,pull_request,62aa4b2a7,52141359812,1,apple-shared,mac,failure,79.8,2026-12-27T17:03:22Z
+0.36,android.yml,pull_request,3794d5a42,52151987054,1,formatting,linux,success,1.2,2026-12-27T18:24:20Z
+0.36,multiplatform.yml,pull_request,3794d5a42,52151987092,1,apple-device,mac,success,68.3,2026-12-27T18:24:26Z
+0.36,android.yml,pull_request,3794d5a42,52151987054,1,release-ready,linux,success,0.6,2026-12-27T18:24:35Z
+0.36,android.yml,pull_request,3794d5a42,52151987054,1,build (28),linux,failure,9.4,2026-12-27T18:25:19Z
+0.36,android.yml,pull_request,3794d5a42,52151987054,1,build (35),linux,failure,57.6,2026-12-27T18:25:19Z
+0.36,android.yml,pull_request,3794d5a42,52151987054,1,build (36),linux,failure,43.6,2026-12-27T18:25:19Z
+0.36,android.yml,pull_request,3794d5a42,52151987054,1,guidance-completeness,linux,success,2.4,2026-12-27T18:25:26Z
+0.36,multiplatform.yml,pull_request,3794d5a42,52151987092,1,apple-shared,mac,success,78.8,2026-12-27T18:29:16Z
+0.36,multiplatform.yml,pull_request,6f3340eed,52165038286,1,apple-shared,mac,cancelled,4.0,2026-12-27T20:12:22Z
+0.36,android.yml,pull_request,6f3340eed,52165038276,1,release-ready,linux,failure,0.5,2026-12-27T20:12:24Z
+0.36,multiplatform.yml,pull_request,6f3340eed,52165038286,1,apple-device,mac,cancelled,4.0,2026-12-27T20:12:25Z
+0.36,android.yml,pull_request,6f3340eed,52165038276,1,formatting,linux,success,1.1,2026-12-27T20:12:33Z
+0.36,android.yml,pull_request,e7715d585,52165481132,1,formatting,linux,success,1.3,2026-12-27T20:16:06Z
+0.36,android.yml,pull_request,e7715d585,52165481132,1,release-ready,linux,cancelled,15.0,2026-12-27T20:16:06Z
+0.36,multiplatform.yml,pull_request,e7715d585,52165481125,1,apple-device,mac,failure,47.0,2026-12-27T20:16:34Z
+0.36,multiplatform.yml,pull_request,e7715d585,52165481125,1,apple-shared,mac,cancelled,70.4,2026-12-27T20:21:29Z
+0.36,android.yml,pull_request,e7715d585,52165481132,2,release-ready,linux,success,0.6,2026-12-27T20:31:55Z
+0.36,android.yml,pull_request,e7715d585,52165481132,2,build (35),linux,failure,55.5,2026-12-27T20:32:38Z
+0.36,android.yml,pull_request,e7715d585,52165481132,2,guidance-completeness,linux,success,2.0,2026-12-27T20:32:39Z
+0.36,android.yml,pull_request,e7715d585,52165481132,2,build (36),linux,success,37.7,2026-12-27T20:32:39Z
+0.36,android.yml,pull_request,e7715d585,52165481132,2,build (28),linux,success,44.8,2026-12-27T20:32:40Z
+0.36,android.yml,pull_request,6262e8af7,52174387578,1,formatting,linux,success,1.8,2026-12-27T21:30:31Z
+0.36,android.yml,pull_request,6262e8af7,52174387578,1,release-ready,linux,success,0.6,2026-12-27T21:30:31Z
+0.36,android.yml,pull_request,6262e8af7,52174387578,1,guidance-completeness,linux,success,2.4,2026-12-27T21:31:12Z
+0.36,android.yml,pull_request,6262e8af7,52174387578,1,build (35),linux,success,59.5,2026-12-27T21:31:12Z
+0.36,android.yml,pull_request,6262e8af7,52174387578,1,build (28),linux,success,41.3,2026-12-27T21:31:13Z
+0.36,android.yml,pull_request,6262e8af7,52174387578,1,build (36),linux,success,43.6,2026-12-27T21:31:14Z
+0.36,multiplatform.yml,pull_request,6262e8af7,52174387592,1,apple-device,mac,success,56.3,2026-12-27T21:31:57Z
+0.36,multiplatform.yml,pull_request,6262e8af7,52174387592,1,apple-shared,mac,success,76.0,2026-12-27T21:41:58Z
+0.36,android.yml,pull_request,6262e8af7,52174387578,1,canonical-screenshots,linux,success,1.6,2026-12-27T22:30:45Z
+0.36,multiplatform.yml,workflow_dispatch,2368d9352,52184671405,1,promotion-rehearsal,linux,success,0.6,2026-12-27T22:58:24Z
+main,android.yml,push,9c591a842,52184802531,1,formatting,linux,success,1.2,2026-12-27T22:59:37Z
+main,android.yml,push,9c591a842,52184802531,1,release-ready,linux,success,1.1,2026-12-27T22:59:51Z
+main,android.yml,push,9c591a842,52184802531,1,apple / ios-evidence,linux,success,0.3,2026-12-27T23:01:01Z
+main,android.yml,push,9c591a842,52184802531,1,guidance-completeness,linux,success,2.4,2026-12-27T23:01:08Z
+main,android.yml,push,9c591a842,52184802531,1,publish-test-release,linux,success,3.6,2026-12-27T23:03:36Z
+0.37,audit-walks.yml,workflow_dispatch,aaf06a53a,52198717419,1,plan,linux,success,0.3,2026-12-28T00:58:21Z
+0.37,audit-walks.yml,workflow_dispatch,aaf06a53a,52198717419,1,ios-app,mac,success,24.9,2026-12-28T00:58:41Z
+0.37,audit-walks.yml,workflow_dispatch,aaf06a53a,52198717419,1,android-app,linux,success,6.0,2026-12-28T00:58:44Z
+0.37,audit-walks.yml,workflow_dispatch,aaf06a53a,52198717419,1,"android (r37, 35, seed r37)",linux,success,20.7,2026-12-28T01:04:49Z
+0.37,audit-walks.yml,workflow_dispatch,580d1ee8c,52212697811,1,plan,linux,success,0.4,2026-12-28T02:53:00Z
+0.37,audit-walks.yml,workflow_dispatch,580d1ee8c,52212697811,1,ios-app,mac,failure,27.9,2026-12-28T02:53:30Z
+0.37,audit-walks.yml,workflow_dispatch,580d1ee8c,52212697811,1,android-app,linux,success,6.3,2026-12-28T02:53:32Z
+0.37,audit-walks.yml,workflow_dispatch,580d1ee8c,52212697811,1,"android (r37, 35, seed r37)",linux,success,24.7,2026-12-28T02:59:58Z
+0.37,audit-walks.yml,workflow_dispatch,595c775ab,52217289099,1,plan,linux,success,0.4,2026-12-28T03:30:11Z
+0.37,audit-walks.yml,workflow_dispatch,595c775ab,52217289099,1,ios-app,mac,failure,47.0,2026-12-28T03:30:41Z
+0.37,audit-walks.yml,workflow_dispatch,595c775ab,52217289099,1,android-app,linux,success,8.1,2026-12-28T03:30:43Z
+0.37,audit-walks.yml,workflow_dispatch,595c775ab,52217289099,1,"android (r37, 35, seed r37)",linux,success,25.4,2026-12-28T03:39:07Z
+0.37,audit-walks.yml,workflow_dispatch,10b95828a,52223848369,1,plan,linux,success,0.3,2026-12-28T04:24:06Z
+0.37,audit-walks.yml,workflow_dispatch,10b95828a,52223848369,1,ios-app,mac,success,22.6,2026-12-28T04:24:29Z
+0.37,audit-walks.yml,workflow_dispatch,10b95828a,52223848369,1,android-app,linux,success,5.9,2026-12-28T04:24:46Z
+0.37,audit-walks.yml,workflow_dispatch,10b95828a,52223848369,1,"android (r37, 35, seed r37)",linux,success,25.9,2026-12-28T04:30:49Z
+0.37,audit-walks.yml,workflow_dispatch,10b95828a,52223848369,1,"ios (r37, iPhone-17, r37)",mac,success,19.9,2026-12-28T04:47:06Z
+0.37,multiplatform.yml,pull_request,d96797fbb,52234352090,1,apple-device,mac,cancelled,18.2,2026-12-28T05:47:57Z
+0.37,android.yml,pull_request,d96797fbb,52234352030,1,formatting,linux,success,1.3,2026-12-28T05:47:59Z
+0.37,android.yml,pull_request,d96797fbb,52234352030,1,release-ready,linux,success,0.7,2026-12-28T05:47:59Z
+0.37,android.yml,pull_request,d96797fbb,52234352030,1,build (28),linux,cancelled,17.1,2026-12-28T05:48:44Z
+0.37,android.yml,pull_request,d96797fbb,52234352030,1,build (35),linux,cancelled,17.2,2026-12-28T05:48:45Z
+0.37,android.yml,pull_request,d96797fbb,52234352030,1,build (36),linux,cancelled,17.0,2026-12-28T05:48:45Z
+0.37,android.yml,pull_request,d96797fbb,52234352030,1,guidance-completeness,linux,success,2.4,2026-12-28T05:48:48Z
+0.37,multiplatform.yml,pull_request,d96797fbb,52234352090,1,apple-shared,mac,cancelled,13.2,2026-12-28T05:52:55Z
+0.37,android.yml,pull_request,2fd361a70,52236613568,1,release-ready,linux,success,0.6,2026-12-28T06:06:06Z
+0.37,android.yml,pull_request,2fd361a70,52236613568,1,formatting,linux,success,1.3,2026-12-28T06:06:07Z
+0.37,multiplatform.yml,pull_request,2fd361a70,52236613569,1,apple-device,mac,cancelled,24.0,2026-12-28T06:06:14Z
+0.37,multiplatform.yml,pull_request,2fd361a70,52236613569,1,apple-shared,mac,failure,22.5,2026-12-28T06:06:14Z
+0.37,android.yml,pull_request,2fd361a70,52236613568,1,build (36),linux,cancelled,23.1,2026-12-28T06:06:47Z
+0.37,android.yml,pull_request,2fd361a70,52236613568,1,build (28),linux,cancelled,23.1,2026-12-28T06:06:48Z
+0.37,android.yml,pull_request,2fd361a70,52236613568,1,build (35),linux,cancelled,23.0,2026-12-28T06:06:49Z
+0.37,android.yml,pull_request,2fd361a70,52236613568,1,guidance-completeness,linux,success,2.5,2026-12-28T06:07:03Z
+0.37,android.yml,pull_request,00fbe6920,52239823781,1,formatting,linux,success,1.2,2026-12-28T06:29:58Z
+0.37,android.yml,pull_request,00fbe6920,52239823781,1,release-ready,linux,success,0.6,2026-12-28T06:29:58Z
+0.37,multiplatform.yml,pull_request,00fbe6920,52239823780,1,apple-device,mac,success,23.9,2026-12-28T06:30:20Z
+0.37,android.yml,pull_request,00fbe6920,52239823781,1,build (28),linux,success,36.8,2026-12-28T06:30:39Z
+0.37,android.yml,pull_request,00fbe6920,52239823781,1,build (36),linux,success,39.0,2026-12-28T06:30:39Z
+0.37,android.yml,pull_request,00fbe6920,52239823781,1,guidance-completeness,linux,success,2.5,2026-12-28T06:30:40Z
+0.37,android.yml,pull_request,00fbe6920,52239823781,1,build (35),linux,success,80.5,2026-12-28T06:30:41Z
+0.37,multiplatform.yml,pull_request,00fbe6920,52239823780,1,apple-shared,mac,success,78.8,2026-12-28T06:35:20Z
+0.37,android.yml,pull_request,00fbe6920,52239823781,1,canonical-screenshots,linux,success,1.9,2026-12-28T07:51:16Z
+0.37,multiplatform.yml,workflow_dispatch,22daebea6,52252535595,1,promotion-rehearsal,linux,success,0.7,2026-12-28T08:00:08Z
+main,android.yml,push,4e59b4723,52252735985,1,formatting,linux,success,0.9,2026-12-28T08:01:19Z
+main,android.yml,push,4e59b4723,52252735985,1,release-ready,linux,success,1.4,2026-12-28T08:01:20Z
+main,android.yml,push,4e59b4723,52252735985,1,apple / ios-evidence,linux,success,0.4,2026-12-28T08:02:59Z
+main,android.yml,push,4e59b4723,52252735985,1,guidance-completeness,linux,success,2.7,2026-12-28T08:03:02Z
+main,android.yml,push,4e59b4723,52252735985,1,publish-test-release,linux,success,3.6,2026-12-28T08:05:48Z
+0.38,audit-walks.yml,workflow_dispatch,4d1f8064c,52268739994,1,plan,linux,success,0.3,2026-12-28T09:43:45Z
+0.38,audit-walks.yml,workflow_dispatch,4d1f8064c,52268739994,1,"android (u38, 35, seed u38)",linux,success,14.5,2026-12-28T09:44:13Z
+0.38,audit-walks.yml,workflow_dispatch,c3bf021be,52276622470,1,plan,linux,success,0.3,2026-12-28T10:32:48Z
+0.38,audit-walks.yml,workflow_dispatch,c3bf021be,52276622470,1,"ios (u38, iPhone-17, u38)",mac,success,24.8,2026-12-28T10:33:10Z
+0.38,audit-walks.yml,workflow_dispatch,c3bf021be,52276622470,1,"android (u38, 35, seed u38)",linux,success,35.1,2026-12-28T10:33:14Z
+0.38,audit-walks.yml,workflow_dispatch,2b68e63d1,52280000014,1,plan,linux,success,0.3,2026-12-28T10:54:28Z
+0.38,audit-walks.yml,workflow_dispatch,2b68e63d1,52280000014,1,ios-app,mac,success,27.7,2026-12-28T10:54:55Z
+0.38,audit-walks.yml,workflow_dispatch,2b68e63d1,52280000014,1,android-app,linux,success,8.4,2026-12-28T10:54:55Z
+0.38,audit-walks.yml,workflow_dispatch,2b68e63d1,52280000014,1,"android (u38b, 35, u38b)",linux,success,2.9,2026-12-28T11:03:29Z
+0.38,audit-walks.yml,workflow_dispatch,2b68e63d1,52280000014,1,"android (u38, 35, seed u38)",linux,success,10.2,2026-12-28T11:03:29Z
+0.38,audit-walks.yml,workflow_dispatch,37722ed84,52282392496,1,plan,linux,success,0.5,2026-12-28T11:09:34Z
+0.38,audit-walks.yml,workflow_dispatch,37722ed84,52282396200,1,plan,linux,success,0.3,2026-12-28T11:09:35Z
+0.38,audit-walks.yml,workflow_dispatch,37722ed84,52282392496,1,"android (u38b, 35, seed u38b)",linux,cancelled,10.1,2026-12-28T11:10:08Z
+0.38,audit-walks.yml,workflow_dispatch,37722ed84,52282396200,1,android-app,linux,success,6.0,2026-12-28T11:10:14Z
+0.38,audit-walks.yml,workflow_dispatch,37722ed84,52282396200,1,"android (u38b, 35, seed u38b)",linux,cancelled,3.9,2026-12-28T11:16:19Z
+0.38,audit-walks.yml,workflow_dispatch,ae210a7d9,52284212132,1,plan,linux,success,0.3,2026-12-28T11:20:31Z
+0.38,audit-walks.yml,workflow_dispatch,ae210a7d9,52284231063,1,plan,linux,success,0.3,2026-12-28T11:20:39Z
+0.38,audit-walks.yml,workflow_dispatch,ae210a7d9,52284231063,1,"android (u38, 35, seed u38)",linux,success,32.7,2026-12-28T11:21:06Z
+0.38,audit-walks.yml,workflow_dispatch,ae210a7d9,52284231063,1,"android (u38b, 35, seed u38b)",linux,success,27.5,2026-12-28T11:21:07Z
+0.38,audit-walks.yml,workflow_dispatch,ae210a7d9,52284212132,1,android-app,linux,success,7.0,2026-12-28T11:21:11Z
+0.38,audit-walks.yml,workflow_dispatch,2b68e63d1,52280000014,1,"ios (u38, iPhone-17, u38)",mac,success,20.1,2026-12-28T11:22:42Z
+0.38,audit-walks.yml,workflow_dispatch,ae210a7d9,52284212132,1,"android (u38, 35, seed u38)",linux,success,35.2,2026-12-28T11:28:21Z
+0.38,audit-walks.yml,workflow_dispatch,ae210a7d9,52284212132,1,"android (u38b, 35, seed u38b)",linux,success,26.9,2026-12-28T11:28:22Z
+0.38,audit-walks.yml,workflow_dispatch,2b68e63d1,52280000014,1,"ios (u38b, iPhone-17, u38b)",mac,success,23.3,2026-12-28T11:47:52Z
+0.38,audit-walks.yml,workflow_dispatch,90cde4cfa,52293015087,1,plan,linux,success,0.3,2026-12-28T12:16:27Z
+0.38,audit-walks.yml,workflow_dispatch,90cde4cfa,52293015087,1,ios-app,mac,success,25.5,2026-12-28T12:16:55Z
+0.38,audit-walks.yml,workflow_dispatch,90cde4cfa,52293015087,1,android-app,linux,success,6.4,2026-12-28T12:16:58Z
+0.38,audit-walks.yml,workflow_dispatch,90cde4cfa,52293015087,1,"android (u38b, 35, seed u38b)",linux,success,27.1,2026-12-28T12:23:30Z
+0.38,audit-walks.yml,workflow_dispatch,90cde4cfa,52293015087,1,"android (u38, 35, seed u38)",linux,success,33.9,2026-12-28T12:23:30Z
+0.38,multiplatform.yml,pull_request,9db747b6b,52299964397,1,apple-shared,mac,cancelled,2.0,2026-12-28T12:59:12Z
+0.38,multiplatform.yml,pull_request,9db747b6b,52299964397,1,apple-device,mac,cancelled,1.8,2026-12-28T12:59:14Z
+0.38,android.yml,pull_request,9db747b6b,52299964418,1,formatting,linux,success,0.9,2026-12-28T12:59:15Z
+0.38,android.yml,pull_request,9db747b6b,52299964418,1,release-ready,linux,failure,0.5,2026-12-28T12:59:15Z
+0.38,multiplatform.yml,pull_request,fe103a7c7,52300389367,1,apple-device,mac,cancelled,12.6,2026-12-28T13:01:45Z
+0.38,android.yml,pull_request,fe103a7c7,52300389529,1,release-ready,linux,success,0.6,2026-12-28T13:01:46Z
+0.38,android.yml,pull_request,fe103a7c7,52300389529,1,formatting,linux,success,1.1,2026-12-28T13:01:54Z
+0.38,android.yml,pull_request,fe103a7c7,52300389529,1,build (35),linux,cancelled,11.6,2026-12-28T13:02:27Z
+0.38,android.yml,pull_request,fe103a7c7,52300389529,1,build (28),linux,failure,11.2,2026-12-28T13:02:28Z
+0.38,android.yml,pull_request,fe103a7c7,52300389529,1,guidance-completeness,linux,success,2.4,2026-12-28T13:02:28Z
+0.38,android.yml,pull_request,fe103a7c7,52300389529,1,build (36),linux,failure,9.1,2026-12-28T13:02:37Z
+0.38,android.yml,pull_request,a741eaa2b,52302479716,1,formatting,linux,success,1.1,2026-12-28T13:14:07Z
+0.38,android.yml,pull_request,a741eaa2b,52302479716,1,release-ready,linux,success,0.6,2026-12-28T13:14:09Z
+0.38,multiplatform.yml,pull_request,a741eaa2b,52302479750,1,apple-device,mac,cancelled,47.3,2026-12-28T13:14:25Z
+0.38,android.yml,pull_request,a741eaa2b,52302479716,1,guidance-completeness,linux,success,2.4,2026-12-28T13:14:53Z
+0.38,android.yml,pull_request,a741eaa2b,52302479716,1,build (28),linux,failure,43.0,2026-12-28T13:14:54Z
+0.38,android.yml,pull_request,a741eaa2b,52302479716,1,build (35),linux,cancelled,46.5,2026-12-28T13:14:55Z
+0.38,android.yml,pull_request,a741eaa2b,52302479716,1,build (36),linux,failure,44.1,2026-12-28T13:14:57Z
+0.38,android.yml,pull_request,404eaa295,52310489490,1,release-ready,linux,success,0.6,2026-12-28T14:01:32Z
+0.38,android.yml,pull_request,404eaa295,52310489490,1,formatting,linux,success,1.4,2026-12-28T14:01:32Z
+0.38,multiplatform.yml,pull_request,404eaa295,52310489512,1,apple-device,mac,success,63.4,2026-12-28T14:01:46Z
+0.38,android.yml,pull_request,404eaa295,52310489490,1,build (35),linux,success,69.5,2026-12-28T14:02:15Z
+0.38,android.yml,pull_request,404eaa295,52310489490,1,guidance-completeness,linux,success,2.9,2026-12-28T14:02:16Z
+0.38,android.yml,pull_request,404eaa295,52310489490,1,build (36),linux,success,46.7,2026-12-28T14:02:16Z
+0.38,android.yml,pull_request,404eaa295,52310489490,1,build (28),linux,failure,49.6,2026-12-28T14:02:16Z
+0.38,multiplatform.yml,pull_request,404eaa295,52310489512,1,apple-shared,mac,failure,79.5,2026-12-28T14:06:45Z
+0.38,audit-walks.yml,workflow_dispatch,404eaa295,52322213802,1,plan,linux,success,0.6,2026-12-28T15:07:16Z
+0.38,audit-walks.yml,workflow_dispatch,404eaa295,52322213802,1,"ios (u38, iPhone-17, u38)",mac,success,24.1,2026-12-28T15:07:53Z
+0.38,android.yml,pull_request,404eaa295,52310489490,2,build (28),linux,cancelled,15.8,2026-12-28T15:12:25Z
+0.38,android.yml,pull_request,521ddf33f,52326082174,1,formatting,linux,success,1.4,2026-12-28T15:28:19Z
+0.38,android.yml,pull_request,521ddf33f,52326082174,1,release-ready,linux,success,0.6,2026-12-28T15:28:19Z
+0.38,multiplatform.yml,pull_request,521ddf33f,52326082098,1,apple-device,mac,success,41.7,2026-12-28T15:28:22Z
+0.38,android.yml,pull_request,521ddf33f,52326082174,1,guidance-completeness,linux,success,2.4,2026-12-28T15:29:00Z
+0.38,android.yml,pull_request,521ddf33f,52326082174,1,build (35),linux,success,68.7,2026-12-28T15:29:01Z
+0.38,android.yml,pull_request,521ddf33f,52326082174,1,build (36),linux,success,47.0,2026-12-28T15:29:01Z
+0.38,android.yml,pull_request,521ddf33f,52326082174,1,build (28),linux,success,35.8,2026-12-28T15:29:13Z
+0.38,audit-walks.yml,workflow_dispatch,404eaa295,52322213802,1,"ios (u38b, iPhone-17, u38b)",mac,success,25.1,2026-12-28T15:42:04Z
+0.38,android.yml,pull_request,521ddf33f,52326082174,1,canonical-screenshots,linux,success,1.4,2026-12-28T16:37:48Z
+0.38,multiplatform.yml,pull_request,521ddf33f,52326082098,5,apple-shared,mac,success,78.0,2026-12-28T17:03:33Z
+0.38,multiplatform.yml,workflow_dispatch,51ce34e2a,52357223772,1,promotion-rehearsal,linux,success,0.8,2026-12-28T18:22:48Z
+main,android.yml,push,00788c617,52357482937,1,formatting,linux,success,1.0,2026-12-28T18:24:14Z
+main,android.yml,push,00788c617,52357482937,1,release-ready,linux,success,1.2,2026-12-28T18:24:15Z
+main,android.yml,push,00788c617,52357482937,1,guidance-completeness,linux,success,2.7,2026-12-28T18:25:32Z
+main,android.yml,push,00788c617,52357482937,1,apple / ios-evidence,linux,success,0.4,2026-12-28T18:25:32Z
+main,android.yml,push,00788c617,52357482937,1,publish-test-release,linux,success,3.9,2026-12-28T18:28:18Z
