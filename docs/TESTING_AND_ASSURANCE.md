@@ -36,6 +36,22 @@ A ready pull request runs in this order:
 
 A failure in one job never stops or repeats another.
 
+### Proportion: documents and infrastructure
+
+Decided by the owner on 28 December 2026.
+
+| The pull request changes | What runs |
+| --- | --- |
+| Only documents or pictures of the app | **No app test at all.** Script tests, formatting and the gate: a few minutes |
+| Only tools: scripts, workflows, formatting rules | Script tests, formatting, the gate, and **only the checks that use the changed tool or whose own workflow job changed** |
+| Anything in the app, or a file nobody has classified | The full plan above, with reuse |
+
+Examples: the release gate needs no app test; `run-android-gate.sh` needs the three Android versions and no Mac; `check-ios-kotlin.sh` needs the compile check and the iPhone jobs; a new script that nobody
+has classified needs everything. The groups are in `test-evidence.py`, and the gate works the answer out again.
+
+**Before starting an emulator or Mac for an infrastructure change, tell the owner what is affected and why smaller tests are not enough.** Prove new decision logic with made-up cases first. Merge such a
+change without another run on `main`.
+
 **Android versions.** Every app release is tested on Android 9, 15 and 16. The picture tour (`CoachingScreenshotTest`) runs on Android 15 only. Android 9 and 16 keep the seven parts of it that depend
 on the version: phone colours, window sizes, permission and installer pages, very large text, and one walk through the real app. `scripts/run-android-gate.sh` lists them. A new test
 that depends on the Android version goes in that list. Leaving out Android 9 or 16 by risk is still being studied and **needs the owner's approval**.
@@ -68,7 +84,7 @@ run on `main`.
 | --- | --- |
 | Passed | Yes |
 | Valid evidence reused | Yes |
-| Not needed: only documents changed (pull requests only) | Yes |
+| Not needed: only documents or tools changed, and none that this check uses (pull requests only) | Yes |
 | Failed · cancelled · missing · expired · incompatible · untrusted origin · skipped · unclassified | **No** |
 
 **A skipped job is never a passed test.** A failure in the current run is never covered by older evidence. If the gate cannot ask GitHub, it refuses. On a draft it has another name, so that a draft

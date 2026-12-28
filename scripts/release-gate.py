@@ -38,7 +38,7 @@ def plain_job(jobs, name):
     return evidence.job_state(suite, job)
 
 
-def assess(event, plan, jobs, changed, repository, now, fetch, git=evidence.git):
+def assess(event, plan, jobs, changed, repository, now, fetch, git=evidence.git, base=''):
     """[(title, answer, reason)] for every required check. fetch(run, job) returns both records from GitHub."""
     results = []
     for title, name in ALWAYS.items():
@@ -55,12 +55,13 @@ def assess(event, plan, jobs, changed, repository, now, fetch, git=evidence.git)
         elif entry['answer'] == 'run':
             answer = here
         elif entry['answer'] == 'not_needed':
-            if event == 'pull_request' and planning.documents_only(changed):
-                answer = 'not_needed', f'only documents changed ({len(changed)} files)'
+            reason = planning.unneeded(key, changed, base, git) if event == 'pull_request' else ''
+            if reason:
+                answer = 'not_needed', reason
             else:
                 strange = evidence.unclassified(changed or [])
                 answer = ('unclassified', f'nobody has classified {strange[0]}') if strange else \
-                    ('skipped', 'left out, but more than documents changed')
+                    ('skipped', 'left out, but something it depends on changed')
         elif entry['answer'] == 'reused':
             try:
                 run, job = fetch(entry['run'], entry['job'])
@@ -103,7 +104,8 @@ def main():
         changed = evidence.changed_since(arguments.base) if arguments.base else None
         results = assess(arguments.event, plan, jobs, changed, arguments.repository,
                          datetime.datetime.now(datetime.timezone.utc),
-                         lambda run, job: (evidence.api(f'{actions}/runs/{run}'), evidence.api(f'{actions}/jobs/{job}')))
+                         lambda run, job: (evidence.api(f'{actions}/runs/{run}'), evidence.api(f'{actions}/jobs/{job}')),
+                         base=arguments.base)
     except Exception as error:
         results = [('Release gate', 'missing', f'the gate could not finish: {error!r}')]
     refused = [title for title, answer, _ in results if answer not in ACCEPTED]

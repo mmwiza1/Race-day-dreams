@@ -100,6 +100,62 @@ class PlanTest(unittest.TestCase):
         self.assertEqual('true', lines['ios'])
 
 
+class ToolsTest(unittest.TestCase):
+    """A change to how the app is tested needs the checks that use it, and nothing else."""
+    BASE = 'f' * 40
+
+    def needed(self, *changed, edit=None):
+        def git(command, name):
+            commit, path = name.split(':')
+            text = WORKFLOWS[path]
+            return text.replace(*edit) if edit and commit == 'HEAD' else text
+        if edit:
+            self.assertTrue(any(edit[0] in text for text in WORKFLOWS.values()), edit[0])
+        plan = planning.decide('pull_request', 'x', False, list(changed), {}, base=self.BASE, git=git)
+        return {key for key, entry in plan.items() if entry['answer'] == 'run'}
+
+    def test_tools_that_no_app_check_reads_need_none(self):
+        self.assertEqual(set(), self.needed('docs/a.md', 'scripts/release-gate.py', 'scripts/test-android-gate.py', 'scripts/development-assets.py',
+                                            'scripts/ci-report.py', 'scripts/audit/coverage.py', '.github/workflows/audit-walks.yml',
+                                            'scripts/sign-distribution-apk.sh', '.github/workflows/signing-identity.yml'))
+
+    def test_a_tool_needs_the_checks_that_use_it(self):
+        devices = {'android-28', 'android-35', 'android-36'}
+        for tool, needed in (('scripts/run-android-gate.sh', devices), ('scripts/upgrade-snapshot.py', {'android-35'}),
+                             ('scripts/check-ios-kotlin.sh', {'compile', 'ios', 'ios-files'}), ('scripts/test-domain.sh', {'host'}),
+                             ('scripts/retry.sh', set(planning.required('pull_request'))),
+                             ('scripts/something-new.sh', set(planning.required('pull_request')))):
+            self.assertEqual(needed, self.needed('docs/a.md', tool), tool)
+
+    def test_a_workflow_needs_the_jobs_whose_own_part_changed(self):
+        android, iphone = evidence.ANDROID, evidence.MULTIPLATFORM
+        self.assertEqual(set(), self.needed(android, edit=('python3 scripts/test-showcase.py', 'true')))
+        self.assertEqual({'host'}, self.needed(android, edit=(':sharedDomain:jvmTest', ':sharedDomain:help')))
+        self.assertEqual({'android-28', 'android-35', 'android-36'}, self.needed(android, edit=('emulator-build: 16740729', 'emulator-build: 1')))
+        # Android 15 takes its list of optimised tests from the iPhone workflow's file.
+        self.assertEqual({'ios', 'android-35'}, self.needed(iphone, edit=(':sharedUi:iosSimulatorArm64Test', ':sharedUi:help')))
+        self.assertEqual({'ios-files', 'android-35'}, self.needed(iphone, edit=('runs-on: macos-26-intel', 'runs-on: x')))
+
+    def test_one_app_file_or_an_unknown_base_needs_everything(self):
+        everything = set(planning.required('pull_request'))
+        for app in ('app/src/main/java/A.kt', 'iosApp/Info.plist', 'app/build.gradle', 'config/android-signing-certificate.sha256', 'new/file'):
+            self.assertEqual(everything, self.needed('scripts/release-gate.py', app), app)
+        plan = planning.decide('pull_request', 'x', False, ['scripts/release-gate.py'], {})
+        self.assertEqual({'run'}, {entry['answer'] for entry in plan.values()})
+
+    def test_the_gate_works_the_answer_out_again(self):
+        plan = {key: {'answer': 'not_needed', 'reason': ''} for key in planning.required('pull_request')}
+        jobs = finished(**{key.replace('-', '_'): 'skipped' for key in plan})
+
+        def refused(*changed):
+            results = gate.assess('pull_request', plan, jobs, list(changed), REPOSITORY, NOW, None,
+                                  lambda command, name: WORKFLOWS[name.split(':')[1]], self.BASE)
+            return {title: answer for title, answer, _ in results if answer not in gate.ACCEPTED}
+        self.assertEqual({}, refused('scripts/release-gate.py', 'docs/a.md'))
+        self.assertEqual({SUITES[key].title: 'skipped' for key in ('android-28', 'android-35', 'android-36')}, refused('scripts/run-android-gate.sh'))
+        self.assertEqual(len(plan), len(refused('scripts/release-gate.py', 'app/src/main/java/A.kt')))
+
+
 class GateTest(unittest.TestCase):
     def results(self, jobs, event='pull_request', plan=None, changed=('app/src/main/java/A.kt',), since=(), run=None, job=None,
                 broken=False):

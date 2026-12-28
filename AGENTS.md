@@ -37,6 +37,7 @@ every release. It replaces the policy of 23 December and keeps its principles: *
 
 - Every app release has every suite, on Android 9, 15 and 16 and on iPhone, **run or proved** by an earlier job that nothing relevant has changed since. Reuse is decided by the scripts, one job at a time.
 - iPhone simulator tests run when a change can affect the iPhone app. Otherwise the last iPhone result is reused, never simply omitted.
+- **Keep validation in proportion.** Documents never start app tests. A change to scripts or workflows runs only the checks that use them. Before using emulators or Macs for such a change, tell the owner why.
 - `Release gate` must pass. **A skipped job is never a passed test.** Never merge around it, and never use `[skip ci]` to avoid a check that the change needs.
 - Before pushing shared code or tests: `bash scripts/check-ios-kotlin.sh`. It finds iPhone compile errors on Linux. It runs no test and replaces none.
 - Signing, the signed upgrade, checksums and the download check always run on `main`. Physical-device acceptance stays separate.

@@ -4,12 +4,12 @@
 Each check in test-evidence.py's SUITES gets exactly one answer:
   run         start it now (always the answer when in doubt)
   reused      an earlier job of this repository passed on the same source; the record names it
-  not_needed  the pull request changes only documents
+  not_needed  the pull request changes only documents and tools, and none that this check depends on
 The plan starts jobs. It does not decide whether a merge or publication is allowed: release-gate.py checks every answer again.
 
 Set the repository variable RDD_FULL_VALIDATION to "true" to run everything, whatever the evidence says.
 """
-import argparse, datetime, importlib.util, json, os
+import argparse, datetime, importlib.util, json, os, re
 from pathlib import Path
 
 spec = importlib.util.spec_from_file_location('evidence', Path(__file__).resolve().parent / 'test-evidence.py')
@@ -29,16 +29,41 @@ def documents_only(changed):
     return bool(changed) and all(any(p.fullmatch(path) for p in evidence.PAPERS) for path in changed)
 
 
-def decide(event, ref, draft, changed, found, promoted=(), everything=False):
+# How the app is tested, built and published, never the app itself.
+TOOLS = tuple(re.compile(pattern) for pattern in (r'(scripts|tools|\.github)/.+', r'config/formatting\.json'))
+
+
+def unneeded(key, changed, base, git=evidence.git):
+    """Why a pull request that changes no app file does not need this check, or '' if it does.
+
+    Changing a tool or a workflow job needs the checks that use it, and no others. As soon as one app file changes, this
+    answers '' for everything: leaving checks out by risk for app changes is Stage 2, which only observes.
+    """
+    if documents_only(changed):
+        return f'only documents changed ({len(changed)} files)'
+    if not changed or not base or not all(any(p.fullmatch(path) for p in evidence.DOCUMENTS + TOOLS) for path in changed):
+        return ''
+    suite = evidence.SUITES[key]
+    try:
+        if evidence.differences(suite, changed, git('show', f'{base}:{suite.workflow}'), git('show', f'HEAD:{suite.workflow}')):
+            return ''
+    except Exception as error:
+        print(f'{key}: the base could not be compared: {error!r}')
+        return ''
+    return 'no app file changed, and no tool or workflow job that this check uses'
+
+
+def decide(event, ref, draft, changed, found, promoted=(), everything=False, base='', git=evidence.git):
     """{check: {'answer', 'reason', ...record}}. changed: files that differ from the base of a pull request, or None."""
     plan = {}
     for key in required(event):
+        spared = unneeded(key, changed, base, git) if event == 'pull_request' and not everything else ''
         if draft and key not in ('host', 'compile'):
             plan[key] = {'answer': 'later', 'reason': 'a draft is not checked in full'}
         elif everything:
             plan[key] = {'answer': 'run', 'reason': 'RDD_FULL_VALIDATION is on'}
-        elif event == 'pull_request' and documents_only(changed):
-            plan[key] = {'answer': 'not_needed', 'reason': f'only documents changed ({len(changed)} files)'}
+        elif spared:
+            plan[key] = {'answer': 'not_needed', 'reason': spared}
         elif event == 'push' and ref != 'refs/heads/main':
             plan[key] = {'answer': 'run', 'reason': 'a version tag runs everything'}
         elif key in promoted:
@@ -98,14 +123,14 @@ def main():
             entry = record[key]
             promoted[key + '-files'] = {'commit': entry['build_commit'], 'run': int(entry['run_url'].rsplit('/', 1)[1]),
                                         'job': entry['job'], 'url': f"{entry['run_url']}/job/{entry['job']}"}
-    first = decide(arguments.event, arguments.ref, draft, changed, {}, promoted, everything)
+    first = decide(arguments.event, arguments.ref, draft, changed, {}, promoted, everything, arguments.base)
     wanted = [key for key, entry in first.items() if entry['reason'] == 'no matching evidence']
     if wanted:
         try:
             found = evidence.search(wanted, arguments.repository, datetime.datetime.now(datetime.timezone.utc))
         except Exception as error:  # never let a lookup problem count as evidence
             print(f'Evidence could not be checked: {error!r}')
-    plan = decide(arguments.event, arguments.ref, draft, changed, found, promoted, everything)
+    plan = decide(arguments.event, arguments.ref, draft, changed, found, promoted, everything, arguments.base)
     print(table(plan))
     result = [f'{name}={value if isinstance(value, str) else json.dumps(value)}'
               for name, value in outputs(plan, arguments.run).items()]

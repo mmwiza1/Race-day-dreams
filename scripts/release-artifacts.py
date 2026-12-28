@@ -66,7 +66,8 @@ PLATFORMS = {
 def differences(platform, changed):
     """Changed files that could affect the built files. Both workflows must be identical, not just the job."""
     return [path for path in changed
-            if path in (evidence.ANDROID, evidence.MULTIPLATFORM) or platform.suite.affected_by(path)]
+            if path in (evidence.ANDROID, evidence.MULTIPLATFORM) or platform.suite.affected_by(path)
+            or any(re.fullmatch(tool, path) for tool in evidence.RELEASE_TOOLS)]  # these prepare, sign and check the files
 
 
 def trusted(run, repository, now):

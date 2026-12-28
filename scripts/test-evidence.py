@@ -45,9 +45,22 @@ KNOWN = DOCUMENTS + tuple(re.compile(p) for p in (
 ANDROID, MULTIPLATFORM = '.github/workflows/android.yml', '.github/workflows/multiplatform.yml'
 
 IPHONE_SOURCES = (r'iosApp/(?!Info\.plist$).+', r'shared(Domain|Health|Storage|Ui)/src/ios(Main|Test)/.+')
-IPHONE_CHECK = (r'scripts/(check-ios-kotlin\.sh|ios-linux-libraries\.gradle|check-ios-startup\.swift|ios-ui-scope\.sh|test-ios-ui-scope\.py)',)
+IPHONE_CHECK = (r'scripts/(capture-ios-startup-stack\.py|check-ios-kotlin\.sh|ios-linux-libraries\.gradle|check-ios-startup\.swift|ios-ui-scope\.sh|test-ios-ui-scope\.py)',)
 ANDROID_CODE = (r'app/src/(main/java|test|androidTest)/.+',)
 HOST_TEST_SOURCES = (r'shared(Domain|Health|Storage|Ui)/src/(jvmTest|androidUnitTest)/.+', r'(domain|app)/src/test/.+')
+# Tools, by the jobs that read them. Traced job by job in December 2026; a script that is not listed affects everything.
+# Release tools: no build or app test reads them. Their own tests run in every plan. release-artifacts.py is stricter.
+RELEASE_TOOLS = (r'scripts/(test-)?(app-version|development-assets|format-code)\.py', r'scripts/sign-distribution-apk\.sh',
+                 r'scripts/test-(android-gate|release-tools|screenshot-source|showcase|upgrade-snapshot|ios-ui-scope)\.py',
+                 r'config/formatting\.json', r'\.github/(release\.yml|workflows/signing-identity\.yml)',
+                 r'scripts/exercise_art(3d|_assets)?/.+', r'tools/widget-preview/.+')
+# Read by the emulator jobs only, the second group by Android 15 only.
+DEVICE_SCRIPTS = (r'scripts/(run-android-gate|optimised-android-gate|assert-not-debuggable)\.sh',)
+UPGRADE_SCRIPTS = (r'scripts/(verify-android-upgrade|verify-signed-upgrade)\.sh', r'scripts/upgrade-(snapshot\.py|fixture\.json)')
+# Read by host-tests only.
+HOST_SCRIPTS = (r'scripts/(ExerciseGuidanceAudit\.java|test-domain\.sh|test-schema\.py|shared-schema\.py|verify-guidance-assets\.py)',
+                r'scripts/(dream-map-source|dream-projection|dream_kotlin|(test|verify)-dream-artwork|test-dream-(map-source|screenshots))\.py',
+                r'scripts/generate-[a-z-]+-geometry\.py', r'scripts/(generate|prepare)-dream-(basemaps|context)\.py')
 SHARED_TESTS = (r'shared(Domain|Health|Storage|Ui)/src/commonTest/.+',)
 
 
@@ -56,7 +69,7 @@ class Suite:
         # job: its key in the workflow file. name: what GitHub calls it in a run. steps: must all have passed.
         self.title, self.workflow, self.job, self.name, self.steps = title, workflow, job, name, tuple(steps)
         # inputs win over unrelated.
-        self.unrelated = DOCUMENTS + tuple(re.compile(pattern) for pattern in unrelated)
+        self.unrelated = DOCUMENTS + tuple(re.compile(pattern) for pattern in RELEASE_TOOLS + tuple(unrelated))
         self.inputs = tuple(inputs)
 
     def affected_by(self, path):
@@ -68,9 +81,10 @@ OPTIMISED_TESTS = ('Run the focused classes against the optimised release code',
 
 
 def android(level, extra=()):
-    # multiplatform.yml is NOT unrelated: the optimised tests read their class list from it.
+    # Android 15 alone rehearses the upgrade, and its optimised tests read their class list from multiplatform.yml.
     return Suite(f'Android {level} tests', ANDROID, 'build', f'build ({level})', DEVICE_TESTS + tuple(extra),
-                 IPHONE_SOURCES + IPHONE_CHECK + HOST_TEST_SOURCES + SHARED_TESTS)
+                 IPHONE_SOURCES + IPHONE_CHECK + HOST_TEST_SOURCES + SHARED_TESTS + HOST_SCRIPTS
+                 + (() if level == 35 else UPGRADE_SCRIPTS + (re.escape(MULTIPLATFORM),)))
 
 
 SUITES = {
@@ -78,11 +92,11 @@ SUITES = {
         'Offline-compatible domain tests',
         'Shared Kotlin, coaching simulation, database and backup tests',
         'Require every canonical exercise and routine illustration',
-    ), IPHONE_SOURCES + IPHONE_CHECK, (DATA_IN_DOCS,)),
+    ), IPHONE_SOURCES + IPHONE_CHECK + DEVICE_SCRIPTS + UPGRADE_SCRIPTS + (re.escape(MULTIPLATFORM),), (DATA_IN_DOCS,)),
     'compile': Suite('Lint and test compilation', ANDROID, 'code-check', 'code-check', (
         'Compile the Android app and every Android test',
         'Type-check the shared code and tests for iPhone',
-    ), (r'iosApp/(?!Info\.plist$).+',) + HOST_TEST_SOURCES),
+    ), (r'iosApp/(?!Info\.plist$).+', re.escape(MULTIPLATFORM)) + HOST_TEST_SOURCES + HOST_SCRIPTS + DEVICE_SCRIPTS + UPGRADE_SCRIPTS),
     'android-28': android(28),
     'android-35': android(35, OPTIMISED_TESTS),
     'android-36': android(36),
@@ -92,14 +106,14 @@ SUITES = {
         'Build the iOS simulator application',
         'Launch the iOS app and verify local database startup',
         'Exercise workout persistence through the iOS app',
-    ), (re.escape(ANDROID),) + ANDROID_CODE + HOST_TEST_SOURCES),
+    ), (re.escape(ANDROID),) + ANDROID_CODE + HOST_TEST_SOURCES + HOST_SCRIPTS + DEVICE_SCRIPTS + UPGRADE_SCRIPTS),
     'ios-files': Suite('iPhone release files', MULTIPLATFORM, 'apple-device', 'apple / apple-device', (
         'Verify the pinned Xcode',
         'Build for a physical iPhone without signing',
         'Verify the optional WidgetKit extension and standard app-only packaging',
     # The iPhone project uses app/src/main/assets and res, so only Android code and tests are listed.
     ), (re.escape(ANDROID), r'iosApp/(UITests|Tests)/.+', r'shared(Domain|Health|Storage|Ui)/src/iosTest/.+')
-        + ANDROID_CODE + HOST_TEST_SOURCES + SHARED_TESTS),
+        + ANDROID_CODE + HOST_TEST_SOURCES + SHARED_TESTS + HOST_SCRIPTS + DEVICE_SCRIPTS + UPGRADE_SCRIPTS),
     # On main only: the published APK is built by the Android 15 job.
     'android-files': Suite('Android release files', ANDROID, 'build', 'build (35)', (
         'Build the distribution APK and the test APKs',
