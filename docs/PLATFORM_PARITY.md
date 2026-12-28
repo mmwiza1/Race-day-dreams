@@ -36,6 +36,9 @@ listed several finished iPhone features as missing.
 | Making a programme, its preview, suggested set-up and Gym Now start (0.36) | Same | One shared screen each |
 | Older gym blocks: moved to the current programme, original readable (0.36) | Same | – |
 | Week notes with changes to accept, undo or keep; season planning; adherence; Calendar opening on this week (0.37) | Same | – |
+| Activity history filters by type, exercise, dates and kind of run (0.38) | Same | Android reads history in pages; iPhone filters summaries already loaded |
+| Forms, field errors, date choice, unusual-value questions, page names (0.38) | Same | iPhone uses its own date sheet |
+| Coaching notes: shown once, "Not now", "Ask me again" (0.38) | Same | – |
 | Strength goals: overview, detail, form, history, programme and Gym Now (0.33) | Same | – |
 | Workout blocks: builder, templates, circuits, EMOM, AMRAP, live timers, history (0.34) | Same | – |
 | Conditioning in Gym Now, programmes and Progress (0.34) | Same | – |
@@ -52,7 +55,7 @@ listed several finished iPhone features as missing.
 | Health and recovery trends | Same | Since 0.32. Exercise minutes on iPhone only |
 | Adding workouts to the health app | Same | Since 0.32; not yet checked on a real iPhone |
 | Home, Plan, Calendar, Progress, milestones, body measurements, shoes | Same | – |
-| Setup | Partial | Different screens, same choices |
+| Setup | Same | One goal form since 0.38. After an edit, Android rebuilds the plan and iPhone offers to in Plan |
 | Backup and restore, storage settings, reminders | Same | – |
 | Diagnostic report and event history | Same | Each lists only what its system can report |
 | Home Screen widget | Partial | Not in the published iPhone file, which is unsigned |

@@ -77,7 +77,7 @@
     "training_milestones": "A reached milestone",
     "training_preferences": "Training preferences",
     "user_profile": "User profile",
-    "wellbeing_adjustments": "An accepted fatigue change and one that was undone; a declined note is in settings",
+    "wellbeing_adjustments": "An accepted fatigue change, one that was undone and one accepted from a weekly note; a declined note is in settings",
     "wellbeing_check_ins": "A check-in",
     "workout_structures": "A saved session structure"
   },

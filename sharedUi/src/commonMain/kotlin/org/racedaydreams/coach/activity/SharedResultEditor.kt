@@ -1,10 +1,13 @@
 package org.racedaydreams.coach.activity
 
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.FormMessage
@@ -37,9 +40,18 @@ fun SharedResultEditor(
         CoachCard {
             Text("Record a result", style = MaterialTheme.typography.titleLarge)
             PerformanceDistance.CORE.forEach { distance ->
-                Row(Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
-                    RadioButton(code == distance.code(), { code = distance.code() })
-                    TextButton(onClick = { code = distance.code() }) { Text(distance.label()) }
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(
+                        code == distance.code(),
+                        role = Role.RadioButton,
+                    ) {
+                        code = distance.code()
+                    },
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    RadioButton(code == distance.code(), null)
+                    Text(distance.label())
                 }
             }
             CoachTextInput(FINISH, time, { time = it })

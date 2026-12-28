@@ -8,10 +8,10 @@ NAV-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"One rule finds a str
 REL-01,Awaiting physical-device check,,,,,
 REL-02,Awaiting physical-device check,,,,,
 UX-08,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,iPhone uses the shared four steps and carries the first choice into them. Answers wait after leaving or restarting.,
-ACC-02,"Outstanding, planned for 0.38",,,,,
+ACC-02,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"One shared field and form. The wrong field turns red, comes into view and is read with its message, including cells in the set table.",Not yet heard with TalkBack or VoiceOver on a phone.
 ACC-05,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Weight and repetitions keep their names while empty.,Not yet heard with TalkBack on a phone.
 ACC-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Rows are one named control on iPhone.,Not yet heard with VoiceOver on a phone.
-ARCH-01,"Outstanding, planned for 0.38",,,,,
+ARCH-01,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Android and iPhone use one goal form. The Java form and its page are removed, and an unfinished form carries on.",Saving an edited goal also rebuilds the plan on Android; iPhone offers that in Plan.
 ARCH-03,"Outstanding, planned for 0.39",,,,,
 ARCH-04,"Outstanding, planned for 0.39",,,,,
 COACH-01,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Training on 14 days in a row with demanding days ahead raises one note that offers a rest day; the athlete can take, undo or decline it. Notes and explanations now say that easy running is not rest.",Seven chosen training days are still filled: the example season has 9 full rest days in 26 weeks unless the athlete takes the offer.
@@ -28,39 +28,39 @@ NAV-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"Plan shows the stren
 NAV-07,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,One Recorded workouts list by date; every row opens.,Filters by kind and date remain Android only (PARITY.md).
 PRIV-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"iPhone has the same confirmed deletion, finished at the next start if it is interrupted.",
 REL-03,"Outstanding, planned for 0.39",,,,,
-UI-01,"Outstanding, planned for 0.38",,,,,
+UI-01,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,The marks were painted out of all six pictures.,
 UI-07,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"One Back, no fixed links, tabs wrap, and each exercise shows its muscle and equipment once.",Pages inside Gym now and the custom exercise form still have a written Back beside the arrow (0.38 forms work).
 UX-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"Home offers to create the plan, or to add the HYROX race.",
 UX-02,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"A week without planned runs says so and shows what was recorded. Without a running plan, Home and the weekly review describe last week.",
 UX-03,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,One name for each action on both platforms.,
 UX-05,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"A goal lift the plan cannot train is shown beside the start button and again before starting, with its reason and a button to review equipment. It is never folded away. Equipment is suggested from recorded workouts.",Equipment is suggested only when a recorded exercise leaves no doubt.
 UX-11,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Forms start from the current programme, or from at least three recorded workouts, and say so. Saved preferences are never changed.",Experienced is never suggested.
-ACC-01,"Outstanding, planned for 0.38",,,,,
-ACC-03,"Outstanding, planned for 0.38",,,,,
-ACC-04,"Outstanding, planned for 0.38",,,,,
+ACC-01,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"The old goal form with 46 dp rows is gone. Its replacement, the shared form, uses rows of at least 48 dp.",
+ACC-03,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Restoring says ""Restoring your backup. Keep the app open."" and announces it. Other long waits also say what is happening.",
+ACC-04,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Calendar's view buttons, the Progress tabs and the exercise page's tabs stack when their words do not fit. Text scaling is not limited.",
 ARCH-05,"Outstanding, planned for 0.39",,,,,
 COACH-04,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Running inside HYROX workouts starts in week 7 instead of 15 and grows to 1,800 m instead of 1,200. If no part simulation fits, the plan says so and how to add one. Weeks without stations beside a race are explained.",It restarts at 800 m after the last half marathon. No study tests how much is best.
 DATA-01,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Each day counts against the plan in force on that day. Runs before a plan, accepted rest, skipped, moved and duplicate runs are each counted once and correctly.",A run before the plan counts only if the athlete links it.
 DATA-02,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"Goal pages read effort as Progress does, including reps in reserve.",
-DATA-03,"Outstanding, planned for 0.38",,,,,
+DATA-03,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"A weight outside 30 to 300 kg, or more than 20% from the last one, is saved only after a question. Deleting asks first. Stored values are never changed.",
 FUNC-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,The iPhone programme page shows the programme's weeks and sessions.,"Moving a gym day was checked by automated tests, not on a screen: the test data led to no suggestion."
-NAV-02,"Outstanding, planned for 0.38",,,,,
+NAV-02,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Every page below Android's tabs shows its own name, with the iPhone's word for it.",
 NAV-03,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Calendar opens on this week, today first, with a button to next week. Recorded training is behind View activity history on both platforms.",A view chosen earlier is kept.
 NAV-08,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,The Strength tab shows the same unfinished-workout card as Home.,
 PRIV-02,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"The message names what goes and what stays, offers a backup and says when it is done.",
 SEC-01,"Outstanding, planned for 0.39",,,,,
-UI-02,"Outstanding, planned for 0.38",,,,,
-UI-03,"Outstanding, planned for 0.38",,,,,
-UI-04,"Outstanding, planned for 0.38",,,,,
+UI-02,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,The brackets were removed.,
+UI-03,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"High Knees shows both legs, Pop Squat shows the jump, and Landmine Press shows the bar and pivot in both positions.",
+UI-04,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,One date field with a calendar everywhere. No date is typed.,
 UI-05,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Strength programme and Gym Now pages share one header, button order and Back.",Application-wide forms are 0.38 work.
 UI-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,The Android form uses the shared form and its messages.,
-UI-08,"Outstanding, planned for 0.38",,,,,
+UI-08,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Wrapped rows have space between their lines, radio circles have space before their labels, and boxes are wide enough for whole words.",
 UI-09,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"One movement-support card in Plan, as on Android.",
 UI-10,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"One style each for dates, times, pace and distance on iPhone. The rulebook note on the HYROX race day page is in words on both platforms.",
 UX-04,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Gym Now leads with today's planned workout or a generated one, and offers a planned workout only when there is a programme.",
 UX-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Home leads with the main race and names a nearer one below it.,
 UX-07,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,One name for each kind of run; no hard-effort warning on easy runs; strides are counted.,
-UX-09,"Outstanding, planned for 0.38",,,,,
-UX-10,"Outstanding, planned for 0.38",,,,,
-UX-12,"Outstanding, planned for 0.38",,,,,
+UX-09,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,Each listed message now appears only when it applies.,
+UX-10,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,About 200 messages were rewritten in plain words. A test keeps the listed words out.,
+UX-12,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Sessions planned within two days of the run come first. Others are behind ""Show sessions from other days"".",
 FUNC-03,"Outstanding, planned for Later",,,,,

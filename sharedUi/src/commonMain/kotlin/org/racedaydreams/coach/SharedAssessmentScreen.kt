@@ -63,6 +63,7 @@ fun SharedAssessmentScreen(
                             onClick = { distance = value },
                         ),
                     verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
                     RadioButton(selected = distance == value, onClick = null)
                     Text("${value}K", style = MaterialTheme.typography.bodyLarge)

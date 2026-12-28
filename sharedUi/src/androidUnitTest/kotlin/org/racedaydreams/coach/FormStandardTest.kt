@@ -70,6 +70,26 @@ class FormStandardTest {
         assertEquals(emptyList(), touching)
     }
 
+    /** UI-08: a radio circle never touches its label. */
+    @Test
+    fun radioRowsKeepSpaceBeforeTheirLabel() {
+        val touching =
+            screens.flatMap { file ->
+                val lines = file.readLines()
+                lines.indices
+                    .filter { lines[it].trimStart().startsWith("RadioButton(") }
+                    .filter { i ->
+                        val row = lines.subList(maxOf(0, i - 20), i)
+                        val opened =
+                            row.subList(row.indexOfLast { "Row(" in it }.coerceAtLeast(0), row.size)
+                        opened.none { "spacedBy(" in it } &&
+                            lines.getOrNull(i + 1)?.contains("padding(start") != true
+                    }
+                    .map { "${file.name}:${it + 1}" }
+            }
+        assertEquals(emptyList(), touching)
+    }
+
     private fun arguments(source: String, open: Int): String {
         var depth = 0
         for (i in open until source.length) {

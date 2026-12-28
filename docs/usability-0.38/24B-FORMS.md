@@ -7,7 +7,7 @@ Enforced by `FormStandardTest`; behaviour checked by `CoachFormTest`.
 |---|---|
 | DATA-03 | A body weight outside 30 to 300 kg, or more than 20% away from the last one, is saved only after "Check this value". Zero, negative and over 1,000 kg are refused with the reason on the field. Unusual heights are asked about too. Deleting a weight asks first. Records already stored, imported or restored are untouched. |
 | ARCH-01, ACC-01 | Android's own Java goal form (1,421 lines, with its unused Activity) is gone. Both platforms use `SharedGoalSetup`, with every explanation Android had: finish and performance goals, strategy comparison, why Performance is unavailable, the kept Performance preference, the name and distance check, and the pace over its distance. Drafts keep the same format, so a form left unfinished in 0.37 continues. |
-| UI-02, UI-03 | One text field and one form state. A wrong value marks its own field, brings it into view, takes focus and is read with it. |
+| ACC-02 | One text field and one form state. A wrong value marks its own field, brings it into view, takes focus and is read with it. |
 | UI-04 | One date field with a calendar. No screen asks for a typed date. |
 | UI-08 | Every wrapped row of chips or buttons has space between its lines. |
 

@@ -4,14 +4,16 @@
 
 | Finding | Change |
 | --- | --- |
-| ACC-01 | Selectors stack instead of cutting words off when the text is large: the calendar's view selector, the Progress tabs and the exercise chips. No text scaling is limited. |
-| ACC-02 | A picture that opens a guide says it is a button and what it opens. |
-| ACC-03 | A form error is announced and marks its own field. In a set table, the cell that is wrong has an error outline and the message "Enter a number." |
-| ACC-04 | Every wait says what is happening ("Restoring your backup. Keep the app open.") instead of showing a bare progress bar. |
+| ACC-04 | Selectors stack instead of cutting words off when the text is large: the calendar's view selector, the Progress tabs and the exercise chips. No text scaling is limited. |
+| Extra | A picture that opens a guide says it is a button and what it opens. |
+| ACC-02 | A form error is announced and marks its own field. In a set table, the cell that is wrong has an error outline and the message "Enter a number." |
+| ACC-03 | Every wait says what is happening ("Restoring your backup. Keep the app open.") instead of showing a bare progress bar. |
 
 Charts, muscle maps and exercise pictures were reviewed. They already had written descriptions, next and
 previous point actions, per-week values and text summaries, so they were not changed. Text contrast was already
 measured by `MaterialThemeTest`, `Part4AppearanceTest` and `ChartTokensTest`.
+
+ACC-01 (rows under 48 dp in Android's goal form) was resolved by removing that form: see `24B-FORMS.md`.
 
 ## What each kind of check proves
 

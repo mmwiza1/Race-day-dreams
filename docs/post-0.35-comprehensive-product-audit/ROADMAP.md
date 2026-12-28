@@ -38,6 +38,8 @@ The phone checks (REL-01, REL-02) can start now, beside any release.
 
 ## 0.38 Application-wide usability and accessibility
 
+**All 15 findings resolved on 28 December 2026.** What was done and what still limits each: [FINDINGS.md](FINDINGS.md). Evidence: [24G assurance](../usability-0.38/24G-ASSURANCE.md).
+
 - **Aim:** Same fields everywhere, with errors a screen reader can find.
 - **Findings (15):** ACC-02, ARCH-01, ACC-01, ACC-04, UI-04, NAV-02, ACC-03, UI-01, UI-02, UI-03, UI-08, UX-09, UX-10, UX-12, DATA-03
 - **Needs first:** None. **Size:** M. **Risk:** Medium: onboarding changes.

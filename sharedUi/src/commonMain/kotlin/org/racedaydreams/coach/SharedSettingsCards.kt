@@ -38,6 +38,7 @@ fun SharedPrimaryFocusSettings(state: CoachUiState, save: (PrimaryFocus) -> Unit
                     )
                     .testTag("primary-focus-choice-${focus.storageValue()}"),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 RadioButton(
                     selected = selected == focus.storageValue(),
@@ -132,6 +133,7 @@ fun SharedPreparationSettings(
                     )
                     .testTag("preparation-preference-${option.name.lowercase()}"),
                 verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(12.dp),
             ) {
                 RadioButton(selected = current == option, onClick = null, enabled = enabled)
                 Column {

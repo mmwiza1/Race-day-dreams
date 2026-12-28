@@ -15,6 +15,7 @@ import org.racedaydreams.domain.achievements.TrainingMilestones
 import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.baseline.*
 import org.racedaydreams.domain.body.BodyHeight
+import org.racedaydreams.domain.body.BodyWeight
 import org.racedaydreams.domain.body.BodyMeasurementsRepository
 import org.racedaydreams.domain.body.HeightUnit
 import org.racedaydreams.domain.climbing.*
@@ -23,6 +24,7 @@ import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.health.*
 import org.racedaydreams.storage.SqliteHealthSignals
 import org.racedaydreams.domain.hyrox.*
+import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.storage.DetailRetention
@@ -426,6 +428,14 @@ class UpgradePathTest {
                 "upgrade-planned-climb", today.plusDays(3), AcceptedAdjustment.Option.REST, null, reversed = true,
             )
         )
+        // 0.38: a change taken from a weekly note rather than a check-in, which 0.37 introduced.
+        season.saveAdjustment(
+            AcceptedAdjustment(
+                "upgrade-from-note", null, at.plusSeconds(120), AcceptedAdjustment.Target.STRENGTH,
+                "upgrade-note-session", today.minusDays(3), AcceptedAdjustment.Option.REST, null,
+                advice = HybridCoordination.Kind.NO_REST_DAY,
+            )
+        )
         FeatureStore(context).putSetting(CheckInCoordinator.KEPT_NOTES, KEPT_NOTE)
     }
 
@@ -653,6 +663,8 @@ class UpgradePathTest {
         choices.acknowledge("upgrade-pb")
         val body = SqliteBodyMeasurementsRepository(context)
         body.saveHeight(BodyHeight("upgrade-height", 1.72, start, ZoneOffset.UTC, "manual", "upgrade-height", null, null))
+        // Saved before 0.38 asked about unusual values. It stays as it is.
+        body.saveWeight(BodyWeight("upgrade-weight-unusual", 412.5, start, ZoneOffset.UTC, "manual", "upgrade-weight-unusual", null))
         body.preferences(BodyMeasurementsRepository.Preferences(true, HeightUnit.CENTIMETRES, null))
         SqliteAchievementsRepository(context).celebrations(false)
     }
@@ -678,6 +690,7 @@ class UpgradePathTest {
         assertEquals(setOf("upgrade-pb"), choices.acknowledged())
         val body = SqliteBodyMeasurementsRepository(context)
         assertEquals(1.72, body.heights(10, 0).single().metres(), 0.0)
+        assertEquals(412.5, body.weights().single { it.id() == "upgrade-weight-unusual" }.kilograms(), 0.0)
         assertTrue(body.preferences().proteinEnabled())
         assertFalse(SqliteAchievementsRepository(context).celebrations())
         val programmes = SqliteStrengthProgrammingRepository(context)
@@ -898,10 +911,12 @@ class UpgradePathTest {
         assertEquals("upgrade-race-run", FeatureStore(context).results().single { it.id() == "upgrade-race-result" }.activityId())
         assertEquals("upgrade-planned-climb", season.climbs().single().id)
         assertEquals(
-            mapOf("upgrade-adjustment" to false, "upgrade-undone" to true),
+            mapOf("upgrade-adjustment" to false, "upgrade-undone" to true, "upgrade-from-note" to false),
             season.adjustments().associate { it.id to it.reversed },
         )
-        assertTrue(season.adjustments().all { it.checkInId == "upgrade-check-in" && it.advice == null })
+        val (fromNote, fromCheckIn) = season.adjustments().partition { it.id == "upgrade-from-note" }
+        assertTrue(fromCheckIn.all { it.checkInId == "upgrade-check-in" && it.advice == null })
+        assertEquals(null to HybridCoordination.Kind.NO_REST_DAY, fromNote.single().let { it.checkInId to it.advice })
         assertEquals(KEPT_NOTE, FeatureStore(context).getSetting(CheckInCoordinator.KEPT_NOTES))
         assertEquals(Feeling.MILD, season.checkIns().single().feeling)
     }
