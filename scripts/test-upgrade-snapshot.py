@@ -118,6 +118,37 @@ class UpgradeSnapshotTest(unittest.TestCase):
             with self.assertRaises(sqlite3.IntegrityError):
                 db.execute("INSERT INTO season_races VALUES ('c', '2027-02-10')")
 
+    CHANGE = ('CREATE TABLE changes (id TEXT PRIMARY KEY NOT NULL, check_in_id TEXT NOT NULL REFERENCES '
+              'race_goal(user_id) ON DELETE CASCADE, payload TEXT NOT NULL CHECK(length(payload) <= 9))')
+
+    def relaxed_seed(self, name, *rows, change=lambda sql: sql):
+        looser = change(self.CHANGE.replace('check_in_id TEXT NOT NULL', 'check_in_id TEXT'))
+        return self.database(
+            name, self.GOAL, "INSERT INTO race_goal VALUES (1, 'd')",
+            looser.replace('TABLE changes', 'TABLE changes_next'),
+            *[f'INSERT INTO changes_next VALUES {row}' for row in rows],
+            'ALTER TABLE changes_next RENAME TO changes', version=21,
+        )
+
+    def test_a_column_that_may_now_be_empty_is_required_again(self):
+        published = self.database('published', self.GOAL, self.CHANGE)
+        seed = self.relaxed_seed('seed', "('a', '1', 'x')", "('b', NULL, 'y')")
+        snapshot.match_schema(seed, published)
+        with sqlite3.connect(seed / 'databases' / 'coach.db') as db:
+            self.assertEqual([('a', '1', 'x')], db.execute('SELECT * FROM changes').fetchall())
+            self.assertIn((self.CHANGE,), db.execute('SELECT sql FROM sqlite_master').fetchall())
+
+    def test_a_looser_table_is_refused_when_anything_else_changed_or_no_row_fits(self):
+        published = self.database('published', self.GOAL, self.CHANGE)
+        seeds = {
+            'nothing-fits': self.relaxed_seed('nothing-fits', "('b', NULL, 'y')"),
+            'check': self.relaxed_seed('check', "('a', '1', 'x')", change=lambda sql: sql.replace('<= 9', '<= 99')),
+            'reference': self.relaxed_seed('reference', "('a', '1', 'x')", change=lambda sql: sql.replace(' ON DELETE CASCADE', '')),
+        }
+        for name, seed in seeds.items():
+            with self.subTest(name), self.assertRaises(SystemExit):
+                snapshot.match_schema(seed, published)
+
     def test_a_gained_column_must_be_empty_in_every_existing_row(self):
         def saved(name, columns, *rows):
             tables = {'season_races': {'columns': columns, 'rows': [json.dumps(row) for row in rows]}}

@@ -185,6 +185,8 @@ generate workouts.
 - Every "planned or done" figure goes through `PlanSchedule`: a day counts against the plan in force that day.
 - After a change to generation, run `SeasonAssurance037Test` with `SEASON_CHECK=1`, compare it with `docs/hybrid-coaching-0.37/data/after`, and
   report results that got worse as clearly as those that improved.
+- When a migration changes an existing table, rehearse the signed update from the published version before starting the full checks.
+  `scripts/upgrade-snapshot.py match-schema` refuses kinds of change it does not know, and publication would stop there.
 
 ## Progress updates — standing owner preference
 
