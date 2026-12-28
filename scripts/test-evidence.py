@@ -202,8 +202,12 @@ def git(*arguments):
 
 
 def changed_since(commit, git=git, head='HEAD'):
-    git('fetch', '--quiet', '--no-tags', '--depth=1', 'origin', commit)
+    # Names only, not contents: with them, looking at 30 runs took over three minutes instead of seconds.
+    git('fetch', '--quiet', '--no-tags', '--depth=1', '--filter=blob:none', 'origin', commit)
     return git('diff', '--name-only', '--no-renames', '-z', commit, head).split('\0')[:-1]
+
+
+COMPARED = {}  # HEAD does not move while a script runs
 
 
 def judge(suite, run, job, repository, now, git=git):
@@ -217,7 +221,10 @@ def judge(suite, run, job, repository, now, git=git):
         return 'untrusted', 'the job does not belong to the run it was recorded with'
     if not recent(job['completed_at'], now):
         return 'expired', f"finished {job['completed_at']}, more than {MAX_AGE_DAYS} days ago or in the future"
-    changed = changed_since(run['head_sha'], git)
+    key = git, run['head_sha']
+    if key not in COMPARED:
+        COMPARED[key] = changed_since(run['head_sha'], git)
+    changed = COMPARED[key]
     before = git('show', f"{run['head_sha']}:{suite.workflow}")
     blocking = differences(suite, changed, before, git('show', f'HEAD:{suite.workflow}'))
     if blocking:

@@ -183,7 +183,7 @@ def promote(key, repository, now, directory, version, api=evidence.api, git=evid
             state, reason = evidence.job_state(platform.suite, job)
             if state != 'passed':
                 raise ValueError(f'the build or its checks did not run in full: {reason}')
-            git('fetch', '--quiet', '--no-tags', '--depth=1', 'origin', commit)
+            git('fetch', '--quiet', '--no-tags', '--depth=1', '--filter=blob:none', 'origin', commit)
             changed = git('diff', '--name-only', '--no-renames', '-z', commit, 'HEAD').split('\0')[:-1]
             blocking = differences(platform, changed)
             if blocking:

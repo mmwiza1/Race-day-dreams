@@ -1,6 +1,7 @@
 # Testing strategy review
 
-Investigation after 0.38.0-test1 / 56, December 2026. **These are proposals. No workflow, setting, test or app code was changed.** The owner decides.
+Investigation after 0.38.0-test1 / 56, December 2026. **This is the history and the evidence, not the rules.** The owner approved option C on 28 December 2026: Stage 1 is in force, Stage 2 only observes.
+The rules are in [TESTING_AND_ASSURANCE.md](../TESTING_AND_ASSURANCE.md); how Stage 1 was proved is in [section 15](15-STAGE_1_VALIDATION.md).
 
 ## In short
 
@@ -33,6 +34,7 @@ Investigation after 0.38.0-test1 / 56, December 2026. **These are proposals. No 
 | 12 | [Three options](12-OPTIONS.md) |
 | 13 | [Proposed plan](13-IMPLEMENTATION-PLAN.md) |
 | 14 | [Risks and limits](14-RISKS-AND-LIMITATIONS.md) |
+| 15 | [Stage 1: what changed and how it was proved](15-STAGE_1_VALIDATION.md) |
 | Data | [jobs](data/jobs.csv), [replay](data/replay.csv), [repeated jobs](data/repeated-jobs.csv), [coverage](../assurance/coverage.csv) |
 
 ## The 20 questions

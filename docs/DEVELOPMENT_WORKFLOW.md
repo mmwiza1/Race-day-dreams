@@ -2,17 +2,9 @@
 
 This is the repository's standing **cost-aware development policy**. Read it once with `AGENTS.md`, then use the specific user request to set scope. This is a working agreement, not permission to change CI or start a release independently.
 
-## Risk-based validation and evidence reuse — permanent owner policy (23 December 2026)
+## Testing, evidence and assurance
 
-**Test the code, not the branch.** Applies to all platforms, shared modules, coaching simulations, database, accessibility and screenshot checks, and all future work. This supersedes earlier blanket full-matrix and repeated post-merge testing instructions.
-
-- Assess affected functionality and dependencies before choosing tests; document required, reused and not-applicable checks with reasons. Run native iOS simulator tests only when iOS functionality changes, including shared behaviour or relevant native/build/resource changes. Android-only, documentation and artwork-only changes do not require iOS simulator tests if impact assessment establishes no iOS behavioural change. Catalogue changes using unchanged supported functionality need relevant catalogue/rendering checks, not an automatic simulator suite.
-- Run applicable final regression gates once before merge. Reuse successful evidence across commits and merges only after verifying equivalence of relevant source, resources, dependencies/lockfiles, build and test configuration, test inputs and relevant environment assumptions. Record tested SHA, run/job links, scope, outcomes and equivalence comparison against the release SHA. A different SHA alone is not a reason to repeat tests. Missing, incomplete, stale or incompatible evidence requires affected checks to run.
-- Retry only failed or infrastructure-cancelled jobs where possible; preserve unaffected successful evidence. Investigate genuine failures and retest fixes; never hide failures, weaken assertions, mislabel skipped checks as passed or bypass branch protection.
-- Keep release-specific checks: actual merged source identity, version and artifact provenance, required platform builds, production signing/non-debuggable checks, applicable signed upgrade/migration/backup checks, checksums, release notes and published asset/alias verification. Reuse the release files a pull request built when `scripts/release-artifacts.py` proves they are equivalent. Physical-device acceptance remains distinct.
-- Maintain an evidence ledger in release handovers: check, applicability, tested SHA/run, result, reuse justification, remaining checks and limitations. Use Linux for suitable platform-independent checks. Do not trigger redundant full CI solely because a merge occurred.
-- Existing workflow gates remain enforced until a separately validated workflow change implements this policy safely. Do not disable required checks or claim automation has changed merely because documentation has changed.
-
+The rules are in **[TESTING_AND_ASSURANCE.md](TESTING_AND_ASSURANCE.md)**, and only there. This page covers how to work and how release files are reused.
 
 ## Scope tiers
 
@@ -52,64 +44,24 @@ How to meet the standard "Assurance of screens, routes and data" in AGENTS.md at
 
 Record in the handover which kind of evidence each check is. The walkers start with `audit-walks.yml` and are not a release gate.
 
-## CI architecture (existing automation; broader risk-based migration pending)
+## Which workflow does what
 
-Implemented in PR #23 after the shared Android/iOS migration (PR #24) merged:
+What runs, when an earlier result counts, and how the gate decides: [TESTING_AND_ASSURANCE.md](TESTING_AND_ASSURANCE.md#what-runs-and-when).
 
-- **Draft PR:** formatting, the focused shared gate in `multiplatform.yml` (shared JVM/domain
-  suites, schema/backup checks, Android compile/lint, focused API 35 emulator classes) and iOS
-  compilation (shared Native tests, framework link, simulator app build). The iOS launch and
-  XCUITest suite runs on a draft only when it changes native iOS code (`iosApp/`, `*/src/ios*`,
-  `*/src/apple*`, `*/src/native*`, the startup verifier or this workflow) or carries the
-  `ios-ui-tests` label. Changes to native iOS behaviour should run those simulator tests during
-  development; a shared label or spacing tweak does not need the whole iOS UI suite. No full
-  emulator matrix and no canonical screenshot commit. A green draft is never merge approval.
-- **Ready PR (every new commit):** the unfiltered API 28/35/36 matrix with source-bound
-  screenshots, exercise-guidance completeness, formatting, the Apple simulator job, the unsigned
-  iosArm64 device build and, for same-repository PRs, the canonical screenshot commit.
-- **Merged `main` and `v*` tags:** `android.yml` runs, or on `main` reuses, the full Android matrix and
-  calls `multiplatform.yml` in the SAME run for the Apple simulator/UI suite, the unsigned iPhone build
-  and a universal unsigned simulator app. Release files are built there too, unless `main` can reuse the
-  pull request's (see [Reusing release files](#reusing-release-files)). Only when every needed job
-  passes does the gated publisher release the APK,
-  `Race-Day-Dreams-<version>-ios-simulator.zip`, `-iphoneos-unsigned.zip`, `-unsigned.ipa`, their `latest-*`
-  aliases, `.sha256` files and a build-info file. Each file must carry the commit
-  recorded for it, and its version and build number. Versioned files upload first and `latest-*` aliases last; superseded or
-  failed runs never publish. iOS builds are unsigned developer/test artifacts; `v*` tag releases
-  stay Android-only and no signed, TestFlight or App Store distribution exists.
-- **Fail closed:** skipped draft jobs are not approval; exact-head checks, artifact identity and
-  publication safeguards are unchanged. A head commit containing `[skip ci]` suppresses even the
-  `ready_for_review` run, so never leave one as the head before a ready transition or final gate.
+| File | Role |
+| --- | --- |
+| `android.yml` | The one run for ready pull requests, `main` and tags: plan, quick checks, Android, iPhone, gate, publication |
+| `multiplatform.yml` | The iPhone jobs, called by `android.yml`. By itself: draft checks and manual starts |
+| `audit-walks.yml` | Walks through the running app, started by hand |
+| `signing-identity.yml` | The owner's check of the signing key |
 
-## Reusing test evidence
-
-Permanent owner policy from 0.31: **a merge alone does not invalidate a passed test.**
-
-A result still counts when all of these are true:
-
-1. The test ran in full and passed on a known commit of this repository.
-2. Application code, dependencies, build and test configuration and relevant resources are the same.
-3. It covers what the release needs. Anything new or untested is tested.
-
-If something relevant differs, name it and run the tests that cover it.
-
-**Automatic on `main` (0.31, 0.31.1).** `scripts/test-evidence.py` looks at pull request runs in this repository from the
-last 14 days. It reuses a suite only if every required job and test step passed, and every file that differs from `main`
-is on a short list that cannot affect that suite. A new kind of file counts as a difference. Any doubt runs the suite.
-
-| Suite | Covers | Files that may differ |
-| --- | --- | --- |
-| `ios` | iPhone Native tests, simulator start and on-screen tests | Documents, `android.yml` |
-| `android` | Android 9, 15 and 16, optimised release, shared Kotlin, coaching simulations, database, backup and screenshots | Documents, iPhone-only source |
-
-- `scripts/release-notes.py` counts as a document: it writes the release page only, and its own test runs every time.
-- `THIRD_PARTY.md` is shown in the app, so it counts as source. Workflow files are compared job by job.
-- **14 days:** GitHub updates its runner and emulator images under the same name. Two weeks is longer than any release
-  has waited to merge and short enough to notice such a change. After that, everything runs again.
-- Version tags, ready pull requests and manual runs never reuse evidence.
-
-**Never reused:** signing, the non-debuggable check, the signed upgrade from the published app, checksums and reading back
-the downloads.
+- `test-evidence.py` holds the list of jobs, their required steps and the files that cannot affect them. `validation-plan.py` decides, `release-gate.py` judges, `release-artifacts.py` promotes
+  files, `ci-report.py` counts. Each has a test script that runs in every plan.
+- **Changing a step's name or job** means changing its entry in `test-evidence.py`. A test fails otherwise.
+- **A new top-level folder** must be classified there. Until then everything runs, and nothing is reused across it.
+- On a draft, the label `ios-ui-tests` adds the iPhone on-screen tests.
+- A head commit with `[skip ci]` also suppresses the `ready_for_review` run. Never leave one as the head before a final check.
+- Version tags publish Android only. iPhone files are unsigned; there is no TestFlight or App Store distribution.
 
 ## Reusing release files
 
@@ -120,17 +72,17 @@ On `main`, `scripts/release-artifacts.py` decides for each platform separately. 
 
 | Check | What must be true |
 | --- | --- |
-| Trusted origin | A ready pull request run of this repository's own workflow file, on a branch here, never a fork, 14 days old at most |
-| Same rules | That workflow file is identical on `main`, so no other job could have replaced a file |
-| Passed | The whole run succeeded, and every listed build and test step really ran |
+| Trusted origin | A finished pull request run of `android.yml`, on a branch here, never a fork, 14 days old at most |
+| Same rules | Both workflow files are identical on `main`, so no other job could have replaced a file |
+| Passed | The job that built the files passed, and each of its listed steps really ran. The gate separately requires every test |
 | Equivalent | No source, resource, dependency, build file, version or signing file differs. Unknown files count as a difference |
 | Intact | Each file is present once, not expired, and its bytes match the digest GitHub recorded |
 | Honest | The commit and version inside each file are the ones that run built |
 
 | Platform | Reused together | Files that may differ |
 | --- | --- | --- |
-| Android | APK, its R8 mapping and the upgrade test data | Documents, iPhone-only source |
-| iPhone | Standard IPA, widget IPA, iPhone ZIP and Simulator app | Documents, Android-only code and tests, `android.yml` |
+| Android | APK, its R8 mapping and the upgrade test data | Documents, iPhone-only source, tests |
+| iPhone | Standard IPA, widget IPA and iPhone ZIP | Documents, Android-only code, tests |
 
 If any check fails, only that platform is built again. Any lookup or download problem also means "build again".
 
@@ -157,9 +109,6 @@ After a failure in `main`, re-run only the failed jobs. The promoted files stay 
 
 **Time saved.** In the 0.32 release, `main` spent 42 minutes on a Mac and 16 on Linux building files the pull request had already
 built. See [the measurements](release-engineering/BUILD_ONCE.md).
-
-**What drafts run** is decided by risk, as described under CI architecture: the on-screen iOS suite runs when native iOS
-code changes or the `ios-ui-tests` label is set. A ready release candidate always runs it in full.
 
 ## Prompts
 

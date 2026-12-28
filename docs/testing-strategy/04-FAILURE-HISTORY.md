@@ -65,7 +65,7 @@ a second discovery.
 ## Tests that do not compile for iPhone
 
 0.30, 0.31, 0.31.1 and 0.35: a shared test used something that exists only on the JVM. Each cost one try. **All four were in `sharedDomain`.** I checked that this module's
-iPhone tests can be compiled on Linux: it took **59 seconds** here with the public Kotlin/Native package.
+iPhone tests can be compiled on Linux: it took **59 seconds** here with the public Kotlin/Native package. *Since Stage 1, `scripts/check-ios-kotlin.sh` checks all four shared modules.*
 
 ## Unreliable tests
 

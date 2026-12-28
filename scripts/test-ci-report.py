@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Each job is counted once, and the Stage 2 observation reports its own mistakes."""
-import importlib.util, unittest
+import importlib.util, subprocess, sys, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -71,6 +71,16 @@ class ReportTest(unittest.TestCase):
         text = report.observe(RUN, jobs, changed)
         self.assertIn('| iPhone simulator tests | passed | 50 | held back |', text)
         self.assertIn('Mistakes: none seen', text)
+
+
+class InventoryTest(unittest.TestCase):
+    def test_the_coverage_inventory_is_consistent_and_its_page_shows_the_same_figures(self):
+        done = subprocess.run([sys.executable, str(ROOT / 'scripts/audit/coverage.py')], capture_output=True, text=True)
+        self.assertEqual('', done.stderr)
+        page = (ROOT / 'docs/assurance/INVENTORY.md').read_text().split('## Pages never walked', 1)[0]
+        shown = [line.split('|')[2].strip() for line in page.splitlines() if line.startswith('| ') and line.split('|')[2].strip().isdigit()]
+        counted = [word.strip(',:') for line in done.stdout.splitlines() for word in line.split() if word.strip(',:').isdigit()]
+        self.assertEqual(counted, shown)
 
 
 if __name__ == '__main__':

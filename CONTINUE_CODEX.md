@@ -6,10 +6,9 @@
 
 This file is a durable recovery procedure, not a frozen task list. Live repository state, the owner's latest explicit instructions, and `AGENTS.md` take precedence over historical notes. Do not assume a prior session's plan is still unfinished.
 
-## Permanent validation reminder (23 December 2026)
+## Permanent validation reminder
 
-Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs/DEVELOPMENT_WORKFLOW.md. Historical checkpoint instructions requiring repeat full CI are not standing policy. Record applicable tests, successful source-bound evidence, equivalence after merge, outstanding release checks and limitations; do not repeat successful equivalent tests, rebuild equivalent release files or run native iOS simulator tests without iOS functional impact. Existing enforced gates remain until safely migrated.
-
+Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older checkpoints below that ask for full CI, another gate or a public simulator app describe their time, not the rules.
 
 ## Mandatory first steps — every resumed session
 
@@ -209,13 +208,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 
 ### Checking iPhone code without a Mac
 
-`:sharedUi:compileIosMainKotlinMetadata` is **skipped** on Linux, whatever older notes say. Instead unpack
-`org.jetbrains.kotlin:kotlin-native-prebuilt:2.1.21` (Maven Central, `linux-x86_64.tar.gz`) and run Gradle with
-`-Pkotlin.native.home=<dir> -Pkotlin.native.enableKlibsCrossCompilation=true` on `compileKotlinIosSimulatorArm64`. This works for
-`sharedDomain` and `sharedHealth`; `sharedStorage` needs its SQLite C binding, so compile it and `sharedUi` with
-`kotlinc-native -p library` and a stand-in for `AppleSqliteDatabase`.
-Compile `commonTest` and `iosTest` the same way (add `-friend-modules` and the `kotlinx-coroutines-test` klib):
-in 14E a shared test used a JVM-only call and only CI found it.
+`bash scripts/check-ios-kotlin.sh`. It checks all four shared modules and their tests in two to three minutes; the first time it also downloads the compiler. Limits:
+[docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md#what-the-linux-check-can-and-cannot-find). `:sharedUi:compileIosMainKotlinMetadata` is **skipped** on Linux, whatever older notes say.
 
 ### Still true from 14B
 

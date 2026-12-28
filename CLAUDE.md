@@ -8,7 +8,8 @@ permanent owner rules" is mandatory for every Claude session:
 - stop after each approved piece and wait for explicit approval;
 - never merge without the owner's explicit approval.
 
-Apply the permanent risk-based validation and evidence-reuse policy in AGENTS.md and docs/DEVELOPMENT_WORKFLOW.md to every task. A merge alone does not invalidate successful equivalent test evidence; native iOS simulator tests are required only for changes affecting iOS functionality. Build once, verify and promote: `main` reuses equivalent release files from the pull request and rebuilds only what it cannot prove. Preserve enforced gates until safely updated.
+Testing, evidence reuse, the release gate, release reports and whole-product assurance follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md), the only authority. Test intelligently, not
+repetitively. A skipped job is never a passed test. Preserve enforced gates.
 
 Current training-programme work and its handoff: [docs/TRAINING_PROGRAMME_PLAN.md](docs/TRAINING_PROGRAMME_PLAN.md).
 
