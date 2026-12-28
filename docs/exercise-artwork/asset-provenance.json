@@ -213,9 +213,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_banded_glute_bridge.webp",
-      "bytes": 20010,
-      "sha256": "51d3b5cdcb0b3bb772e93fc30d8fcbe8bc59bf3adc1b8e6dd5eed729413a96e1",
-      "creation": "Original project image generation, 25 November 2026; reviewed band position, equipment anchoring and movement phases before bundling",
+      "bytes": 20756,
+      "sha256": "be44a04de9b390eebc072394c6edbc7c8b037619046d17695fc8f4b38fdf920c",
+      "creation": "Original project image generation, 25 November 2026; reviewed band position, equipment anchoring and movement phases before bundling Corrected for 0.38: shoe marks painted out.",
       "licence": "MIT project contribution"
     },
     {
@@ -234,9 +234,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_banded_row.webp",
-      "bytes": 14164,
-      "sha256": "fc08f319fedeb0dc8b3e13a8e0c5b0a5875ced59c88af7a7c9a5ffeb3b26dde3",
-      "creation": "Original project image generation, 25 November 2026; reviewed band position, equipment anchoring and movement phases before bundling",
+      "bytes": 14780,
+      "sha256": "e58b3f5da5b957fc52c270ae09fb3feb52fc78b26c1c069fd133e57a5c54c3aa",
+      "creation": "Original project image generation, 25 November 2026; reviewed band position, equipment anchoring and movement phases before bundling Corrected for 0.38: shoe marks painted out.",
       "licence": "MIT project contribution"
     },
     {
@@ -871,9 +871,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_decline_bench_press.webp",
-      "bytes": 73210,
-      "sha256": "6b5ac829c5a78027c639dfaf89ec8a0d44ee38a03bb4dbd3afae7fed09380a40",
-      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "bytes": 72208,
+      "sha256": "4299c051d251b520e251c2597933eb7dc080debfd0962f764d80b69f14fb48da",
+      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling Corrected for 0.38: shoe marks painted out.",
       "licence": "MIT project contribution"
     },
     {
@@ -1382,9 +1382,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_high_knees.webp",
-      "bytes": 13930,
-      "sha256": "4f6caa03719041a77d18931c22ab67e6e6f4260f0f33def78ce42f3ea8a49c09",
-      "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "bytes": 14058,
+      "sha256": "ccd67ab0fd4c603311829b09a0091ae7767eb8021a233b3ed7bef69c90f0c0f5",
+      "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling Corrected for 0.38: second figure mirrored to show the other leg.",
       "licence": "MIT project contribution"
     },
     {
@@ -1683,9 +1683,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_landmine_press.webp",
-      "bytes": 36408,
-      "sha256": "e8c01a8918e7f6de722f373f292d9b7b7708eafd74f2b1cdb6863b1ef6093982",
-      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling",
+      "bytes": 35612,
+      "sha256": "d3e3033325fd6fe16a224a7efd73fc1d2f5935f60ca53e9cabb83fedc6904cbd",
+      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment and corrected drafts before bundling Corrected for 0.38: bar and floor pivot restored in the second position.",
       "licence": "MIT project contribution"
     },
     {
@@ -1879,9 +1879,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_lying_windshield_wipers.webp",
-      "bytes": 68046,
-      "sha256": "8836cd5b5e06db10b3d8852e2a24066c1dfbd42c65cc681233297df1946b7856",
-      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_lying_windshield_wipers.webp",
+      "bytes": 69596,
+      "sha256": "e9a7852efacf7efb32b10c9d11ddcd08c921258f41da2ed35042caf9d52453e8",
+      "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/mobility/guide_lying_windshield_wipers.webp Corrected for 0.38: stray editing brackets removed.",
       "licence": "MIT project contribution"
     },
     {
@@ -1893,16 +1893,16 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_machine_chest_press.webp",
-      "bytes": 93734,
-      "sha256": "909cc9a5fa7522f9de3e5d96da730207ac46c7ec45eab71a78296d0c052248b1",
-      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "bytes": 98140,
+      "sha256": "e08561c9470173212d7f2ead0ed631a11cb7f5387aa5ba280462283ff463c271",
+      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling Corrected for 0.38: shoe stripes painted out.",
       "licence": "MIT project contribution"
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_machine_row.webp",
-      "bytes": 84884,
-      "sha256": "1194ad70d2afc49c9f8c68230ed8b7710049e94627131e1906152e2de4708928",
-      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling",
+      "bytes": 88682,
+      "sha256": "bc9e317f25ab2044cafe10ba4eb1b68aa383b0f4a92907612d92bc3f925b5412",
+      "creation": "Original project image generation, 23 October 2026; reviewed movement, equipment, full framing and corrected drafts before bundling Corrected for 0.38: shoe marks painted out.",
       "licence": "MIT project contribution"
     },
     {
@@ -2271,9 +2271,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_pop_squat.webp",
-      "bytes": 12154,
-      "sha256": "eb52150d9d126ab701a50b9bf5e1e5b52f3af1b35f9af8d0d8e3b58b2557cf64",
-      "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "bytes": 12672,
+      "sha256": "65f4ec4268294811eaaf1a19ea1a72cbe9b77de83c7a5d1a397734af52a11745",
+      "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling Corrected for 0.38: jump added between the two positions, from guide_squat_jump.",
       "licence": "MIT project contribution"
     },
     {
@@ -3153,9 +3153,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_split_jerk.webp",
-      "bytes": 58938,
-      "sha256": "d0e72e3a5a85220cb7bc63a4ffd6e4248c24fa81cac6a827b601df740c3106e3",
-      "creation": "Original project image generation, 23 October 2026; individually reviewed movement, receiving positions and equipment before bundling",
+      "bytes": 60366,
+      "sha256": "fba446ad0827237c063e79305bf98a089f6c85c88e1f1252ca7ac519180492c5",
+      "creation": "Original project image generation, 23 October 2026; individually reviewed movement, receiving positions and equipment before bundling Corrected for 0.38: shoe letter shape painted out.",
       "licence": "MIT project contribution"
     },
     {

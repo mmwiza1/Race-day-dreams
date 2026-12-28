@@ -261,7 +261,11 @@ internal object FocusedCatalogueAdditions {
                 "Avoid slamming into a deep squat or rushing the landing.",
                 listOf("Bodyweight Squat", "Squat Jump"),
                 "guide_pop_squat",
-                listOf("Start upright with feet close", "Land with feet wider in a shallow squat"),
+                listOf(
+                    "Start upright with feet close",
+                    "Hop your feet out",
+                    "Land wide in a shallow squat",
+                ),
                 suitability = Suitability.INTERMEDIATE,
             ),
             Entry(
@@ -420,7 +424,7 @@ internal object FocusedCatalogueAdditions {
                 "guide_high_knees",
                 listOf(
                     "Lift one knee and swing the opposite arm",
-                    "Alternate legs with light landings",
+                    "Change legs, landing lightly (seen from the other side)",
                 ),
             ),
             Entry(
