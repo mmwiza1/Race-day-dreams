@@ -67,8 +67,9 @@ a stap:Record a measurement
 i stap:Measurement history & manual entry
 wait:1
 pages:u-body:3
-maybe:Weight (
-maybe:Body weight (
+a maybe:Weight (
+i top
+i stap:Body weight (kg)
 clear
 type:900
 hide
@@ -142,7 +143,7 @@ stap:Not feeling 100%
 wait:1
 pages:u-checkin:3
 == u-climb seed=season
-tab:Home
+tab:Strength
 stap:Bouldering
 wait:1
 pages:u-climb:3
