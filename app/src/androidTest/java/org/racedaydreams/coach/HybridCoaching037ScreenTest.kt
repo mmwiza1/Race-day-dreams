@@ -25,7 +25,7 @@ import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.SourceIdentity
 import org.racedaydreams.domain.coaching.*
-import org.racedaydreams.domain.recovery.HybridCoordination
+import org.racedaydreams.domain.recovery.NoteLifecycle
 import org.racedaydreams.domain.wellbeing.AcceptedAdjustment
 
 /**
@@ -161,11 +161,11 @@ class HybridCoaching037ScreenTest {
         compose.waitForIdle()
     }
 
-    private fun home(state: CoachUiState, keep: (String) -> Unit, choose: (HybridCoordination.Choice) -> Unit) =
+    private fun home(state: () -> CoachUiState, keep: (String) -> Unit, choose: (String) -> Unit, later: (String) -> Unit = {}) =
         show {
             SharedHomeScreen(
-                state = state,
-                presentation = presentation(state),
+                state = state(),
+                presentation = presentation(state()),
                 strengthContent = {},
                 weekly = {},
                 baseline = {},
@@ -176,8 +176,19 @@ class HybridCoaching037ScreenTest {
                 record = {},
                 quick = {},
                 race = {},
-                keepNote = keep,
-                chooseNote = choose,
+                noteActions =
+                    object : NoteActions {
+                        override fun keepAsPlanned(key: String) = keep(key)
+
+                        override fun acceptAdvice(
+                            sessionId: String,
+                            option: org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option,
+                        ) = choose(sessionId)
+
+                        override fun notNow(key: String) = later(key)
+
+                        override fun notesSeen() = Unit
+                    },
             )
         }
 
@@ -192,7 +203,7 @@ class HybridCoaching037ScreenTest {
                 plannedSet("back-squat", 5, 5..8),
                 plannedSet("romanian-deadlift", 4, 6..10),
             )
-        val state =
+        var state by mutableStateOf(
             CoachUiState(
                 loading = false,
                 profile = profile,
@@ -203,9 +214,11 @@ class HybridCoaching037ScreenTest {
                     ),
                 gymProgramme = strengthProgramme("gym", monday, at(monday), legs),
             )
-        val chosen = mutableListOf<HybridCoordination.Choice>()
+        )
+        val later = mutableListOf<String>()
+        val chosen = mutableListOf<String>()
         val kept = mutableListOf<String>()
-        home(state, { kept += it }, { chosen += it })
+        home({ state }, { kept += it }, { chosen += it }, { later += it })
         everyLook("note") { compose.onNodeWithText("Keep it every week") }
         compose
             .onNodeWithText("Only the session you choose changes", substring = true)
@@ -215,9 +228,22 @@ class HybridCoaching037ScreenTest {
             .onNode(hasText("fewer sets", substring = true, ignoreCase = true) and hasClickAction())
             .performScrollTo()
             .performClick()
-        compose.runOnIdle { assertEquals("gym-legs", chosen.single().session.id) }
+        compose.runOnIdle { assertEquals("gym-legs", chosen.single()) }
         compose.onNodeWithText("Keep it every week").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, kept.size) }
+        // "Not now": one quiet line, and the whole note one tap behind it.
+        compose.onNodeWithText("Not now").performScrollTo().performClick()
+        compose.runOnIdle {
+            state =
+                state.copy(
+                    seenNotes = NoteLifecycle.later(later.single(), emptyList(), emptySet(), today)
+                )
+        }
+        compose.onNodeWithText("Keep it every week").assertDoesNotExist()
+        everyLook("note-quiet") { compose.onNodeWithTag("open-suggestions") }
+        compose.onNodeWithTag("open-suggestions").performScrollTo().performClick()
+        compose.onNodeWithText("Keep it every week").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Not now").assertDoesNotExist()
     }
 
     /** Home must not lead with a workout the athlete has just decided to leave out. */

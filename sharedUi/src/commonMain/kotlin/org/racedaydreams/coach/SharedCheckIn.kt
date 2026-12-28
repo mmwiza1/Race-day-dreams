@@ -10,10 +10,13 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.application.CheckInCoordinator
+import org.racedaydreams.coach.strength.DisclosureLabel
 import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.recovery.HybridCoordination.Sport
+import org.racedaydreams.domain.recovery.NoteLifecycle
 import org.racedaydreams.domain.recovery.RecoverySignals
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.domain.wellbeing.*
@@ -193,6 +196,7 @@ fun SharedCheckIn(
                 "This answer counts for ${CheckIn.VALID_DAYS} days. After that the app asks nothing and assumes nothing."
             )
         }
+        KeptNotes(state, today, actions::askAgain)
         TextButton(weekly, Modifier.heightIn(min = 48.dp)) { Text("Weekly coaching review") }
     }
 }
@@ -342,8 +346,7 @@ fun StrengthHomeNotes(
     state: CoachUiState,
     today: LocalDate,
     quick: (String) -> Unit,
-    keepNote: ((String) -> Unit)?,
-    choose: ((HybridCoordination.Choice) -> Unit)? = null,
+    noteActions: NoteActions?,
 ) {
     if (state.intendedStrengthDay(today, today))
         SemanticCard(Tile.Planned) {
@@ -365,17 +368,8 @@ fun StrengthHomeNotes(
         ActionGroup(null) {
             ActionRow("Climbing today", "Planned bouldering session") { quick("bouldering") }
         }
-    HomeCheckInCard(state, today, keepNote) { quick("check-in") }
-    val advice = remember(state, today) { state.hybridAdvice(today).firstOrNull() }
-    advice?.let { note ->
-        HybridAdviceCard(
-            note,
-            today,
-            { quick("calendar") },
-            keepNote?.let { keep -> { keep(note.key) } },
-            choose,
-        )
-    }
+    HomeCheckInCard(state, today, noteActions?.let { it::keepAsPlanned }) { quick("check-in") }
+    HomeNotes(state, today, { quick("calendar") }, noteActions)
     ActionGroup(null) {
         ActionRow("Not feeling 100%?", "Check in and make the next day or two easier") {
             quick("check-in")
@@ -394,22 +388,102 @@ private fun HybridCoordination.Choice.title(today: LocalDate): String {
     return "${option.label}: ${session.title}, $day"
 }
 
+/** What the athlete can do about a coaching note, from Home or the check-in page. */
+interface NoteActions {
+    fun keepAsPlanned(key: String)
+
+    fun acceptAdvice(sessionId: String, option: AcceptedAdjustment.Option)
+
+    /** Quiet from now on, without an answer. */
+    fun notNow(key: String)
+
+    /** Home showed its notes. */
+    fun notesSeen()
+}
+
+/**
+ * Home's notes: at most one in full. Those already read, with nothing new about them, share one
+ * quiet line that opens in place, so they stay in reach without asking again each morning.
+ */
+@Composable
+internal fun HomeNotes(
+    state: CoachUiState,
+    today: LocalDate,
+    openCalendar: (() -> Unit)?,
+    actions: NoteActions?,
+) {
+    val notes = remember(state, today) { state.coachingNotes(today) }
+    if (actions != null) LaunchedEffect(notes) { if (!state.loading) actions.notesSeen() }
+    val lead = notes.firstOrNull { it.standing.full }
+    lead?.let { HybridAdviceCard(it.advice, today, openCalendar, actions, it.standing) }
+    val waiting = notes.filter { it != lead && it.standing != NoteLifecycle.Standing.KEPT }
+    if (waiting.isEmpty()) return
+    var open by rememberSaveable { mutableStateOf(false) }
+    TextButton(
+        { open = !open },
+        Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("open-suggestions").semantics {
+            stateDescription = if (open) "Expanded" else "Collapsed"
+        },
+    ) {
+        DisclosureLabel(
+            if (waiting.size == 1) "Open suggestion: ${waiting.single().advice.headline}"
+            else "${waiting.size} open suggestions about your week",
+            open,
+        )
+    }
+    if (open) waiting.forEach { HybridAdviceCard(it.advice, today, openCalendar, actions) }
+}
+
+/** Notes answered with "Keep as planned", each of which can be asked again. */
+@Composable
+internal fun KeptNotes(state: CoachUiState, today: LocalDate, askAgain: (String) -> Unit) {
+    val kept =
+        remember(state, today) {
+            state.keptNotes.mapNotNull { key ->
+                NoteLifecycle.describe(key, today)?.let { key to it }
+            }
+        }
+    if (kept.isNotEmpty()) {
+        SectionLabel("Kept as planned", Glyph.LIST, ChartHue.TEAL)
+        Panel {
+            Text(
+                "You are not asked about these again unless you are tired or your main race is near.",
+                style = MaterialTheme.typography.bodyMedium,
+            )
+            kept.forEach { (key, words) ->
+                Text(words, style = MaterialTheme.typography.titleMedium)
+                TextButton(
+                    { askAgain(key) },
+                    Modifier.heightIn(min = 48.dp).semantics {
+                        contentDescription = "Ask me again: $words"
+                    },
+                    enabled = !state.busy,
+                ) {
+                    Text("Ask me again")
+                }
+            }
+        }
+    }
+}
+
 /** One coordination note at a time; keeping the plan is always the quickest answer. */
 @Composable
 internal fun HybridAdviceCard(
     advice: HybridCoordination.Advice,
     today: LocalDate,
     openCalendar: (() -> Unit)?,
-    keep: (() -> Unit)?,
-    choose: ((HybridCoordination.Choice) -> Unit)? = null,
+    actions: NoteActions?,
+    standing: NoteLifecycle.Standing? = null,
 ) =
     SemanticCard(Tile.Insight) {
         Text(
-            when (advice.date.toEpochDay() - today.toEpochDay()) {
-                0L -> "Today"
-                1L -> "Tomorrow"
-                else -> WeekAtAGlance.dayLabel(advice.date)
-            },
+            "Suggestion · " +
+                when (advice.date.toEpochDay() - today.toEpochDay()) {
+                    0L -> "Today"
+                    1L -> "Tomorrow"
+                    else -> WeekAtAGlance.dayLabel(advice.date)
+                } +
+                standing?.label?.let { " · $it" }.orEmpty(),
             style = MaterialTheme.typography.labelLarge,
         )
         Text(
@@ -418,14 +492,17 @@ internal fun HybridAdviceCard(
             modifier = Modifier.semantics { heading() },
         )
         Text(advice.why)
-        if (choose != null)
+        if (actions != null)
             advice.choices.forEach { choice ->
-                OutlinedButton({ choose(choice) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                OutlinedButton(
+                    { actions.acceptAdvice(choice.session.id, choice.option) },
+                    Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                ) {
                     Text(choice.title(today))
                 }
                 Text(effect(choice.option), style = MaterialTheme.typography.bodySmall)
             }
-        if (choose != null && advice.choices.isNotEmpty())
+        if (actions != null && advice.choices.isNotEmpty())
             Text(
                 "Only the session you choose changes, and you can undo it until its day is over.",
                 style = MaterialTheme.typography.bodySmall,
@@ -433,16 +510,23 @@ internal fun HybridAdviceCard(
         val others = advice.options.filterNot { it.startsWith("Keep it as planned") }
         if (others.isNotEmpty())
             Text(
-                "${if (choose != null && advice.choices.isNotEmpty()) "Or" else "You could"}: " +
+                "${if (actions != null && advice.choices.isNotEmpty()) "Or" else "You could"}: " +
                     others.joinToString("; ") { it.replaceFirstChar { c -> c.lowercase() } } +
                     ".",
                 style = MaterialTheme.typography.bodyMedium,
             )
         FlowActions(
             listOfNotNull(
-                keep?.let {
-                    (if (advice.weekly) "Keep it every week" else "Keep as planned") to it
+                actions?.let {
+                    (if (advice.weekly) "Keep it every week" else "Keep as planned") to
+                        {
+                            it.keepAsPlanned(advice.key)
+                        }
                 },
+                // Only where the card interrupts; the list of open suggestions is quiet already.
+                actions
+                    ?.takeIf { standing != null }
+                    ?.let { "Not now" to { it.notNow(advice.key) } },
                 openCalendar?.let { "Open Calendar" to it },
             )
         )

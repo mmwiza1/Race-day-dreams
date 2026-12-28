@@ -4,6 +4,7 @@ import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.climbing.PlannedClimb
 import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.recovery.HybridCoordination.Session
+import org.racedaydreams.domain.recovery.NoteLifecycle
 import org.racedaydreams.domain.recovery.RecoveryProgrammeProposal
 import org.racedaydreams.domain.time.DayOfWeek
 import org.racedaydreams.domain.time.LocalDate
@@ -47,8 +48,18 @@ internal fun CoachUiState.trainingSessions(today: LocalDate): List<Session> {
     }
 }
 
-/** Notes about sessions that sit badly together, without those already kept as planned. */
-internal fun CoachUiState.hybridAdvice(today: LocalDate): List<HybridCoordination.Advice> {
+/** Notes about sessions that sit badly together, without those kept as planned. */
+internal fun CoachUiState.hybridAdvice(today: LocalDate): List<HybridCoordination.Advice> =
+    coachingNotes(today).filter { it.standing != NoteLifecycle.Standing.KEPT }.map { it.advice }
+
+/** The same notes with how each is to be presented today: in full, quietly or kept. */
+internal fun CoachUiState.coachingNotes(today: LocalDate): List<NoteLifecycle.Shown> =
+    NoteLifecycle.standings(notesNow(today), seenNotes, keptNotes, notesBasis(today), today)
+
+internal fun CoachUiState.notesBasis(today: LocalDate): Set<String> =
+    NoteLifecycle.basis(season, checkIns, today)
+
+private fun CoachUiState.notesNow(today: LocalDate): List<HybridCoordination.Advice> {
     // An answered clash is settled, and one rest day accepted is enough for its week.
     val eased = activeAdjustments(today).map { it.targetId }.toSet()
     val restChosen =
@@ -67,8 +78,7 @@ internal fun CoachUiState.hybridAdvice(today: LocalDate): List<HybridCoordinatio
             .toSet()
     return HybridCoordination.review(trainingSessions(today), season, today)
         .filter { note ->
-            note.key !in keptNotes &&
-                note.sessions.none { it.id in eased } &&
+            note.sessions.none { it.id in eased } &&
                 !(restChosen && note.kind == HybridCoordination.Kind.NO_REST_DAY) &&
                 (note.date.toEpochDay() - today.toEpochDay() < HybridCoordination.HOME_DAYS ||
                     note.kind == HybridCoordination.Kind.NO_REST_DAY)

@@ -24,6 +24,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.racedaydreams.coach.strength.StrengthEntryCell
 import org.racedaydreams.coach.theme.RaceDayTheme
+import org.racedaydreams.domain.activity.WorkoutHistoryQuery
 
 /** 0.38: forms, tabs and waits at the narrowest supported width and the largest text. */
 @RunWith(AndroidJUnit4::class)
@@ -161,5 +162,40 @@ class Usability038ScreenTest {
         }
         compose.onNodeWithText("Restoring your backup. Keep the app open.").assertIsDisplayed()
         compose.onNodeWithContentDescription("Updating your training").assertExists()
+    }
+
+    /** The iPhone shows this shared page; Android has its own list with the same filters. */
+    @Test
+    fun theSharedHistoryPageFiltersAndSaysWhenNothingMatches() {
+        show(scale = 2f) {
+            SharedActivityHistoryScreen(
+                state = CoachUiState(loading = false),
+                open = {},
+                openStrength = {},
+                openClimb = {},
+                loadSummaryPage = { _, _, _ -> emptyList() },
+                activityDate = { "" },
+                strengthDate = { _, _ -> "" },
+                distance = { "$it km" },
+                elapsedPace = { _, _ -> null },
+                emptyMessage = "Nothing yet",
+                filterFrom = WorkoutHistoryQuery.Kind.ALL,
+            )
+        }
+        for (kind in listOf("All", "Running", "Strength")) compose
+            .onNode(hasText(kind) and hasClickAction())
+            .performScrollTo()
+            .assertIsDisplayed()
+            .assertHeightIsAtLeast(48.dp)
+        compose.onNode(hasText("Strength") and hasClickAction()).performClick().assertIsSelected()
+        compose
+            .onNode(hasText("Search and date filters", substring = true) and hasClickAction())
+            .performScrollTo()
+            .performClick()
+        compose
+            .onNode(hasSetTextAction() and hasText("Strength exercise or alias"))
+            .performScrollTo()
+            .performTextInput("bench")
+        compose.onNodeWithText("Clear", substring = true).performScrollTo().assertIsDisplayed()
     }
 }

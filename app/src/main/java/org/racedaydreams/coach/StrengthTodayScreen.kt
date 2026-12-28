@@ -16,8 +16,7 @@ internal fun StrengthTodayScreen(
     open: (String) -> Unit,
     gymNow: (() -> Unit)? = null,
     unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
-    keepNote: ((String) -> Unit)? = null,
-    chooseNote: ((org.racedaydreams.domain.recovery.HybridCoordination.Choice) -> Unit)? = null,
+    noteActions: NoteActions? = null,
 ) {
     val today = LocalDate.now()
     // Production snapshots prepare this projection on IO, including PB/history analysis.
@@ -68,6 +67,6 @@ internal fun StrengthTodayScreen(
         unfinished,
         { shortDate(it.atZone(java.time.ZoneId.systemDefault()).toLocalDate()) },
         { open(unfinishedRoute(it)) },
-        { StrengthHomeNotes(state, today, open, keepNote, chooseNote) },
+        { StrengthHomeNotes(state, today, open, noteActions) },
     )
 }

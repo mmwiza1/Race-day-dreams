@@ -817,8 +817,7 @@ private fun IosHome(
                     state,
                     today,
                     { route -> iosQuickRoute(state, route)?.let(nav::open) },
-                    { session.services.checkIns.keepAsPlanned(it) },
-                    { session.services.checkIns.acceptAdvice(it.session.id, it.option) },
+                    session.services.checkIns,
                 )
             },
             partlyDoneThisWeek =
@@ -848,8 +847,7 @@ private fun IosHome(
             unfinished = unfinished,
             openUnfinished = openUnfinished,
             acknowledgeFeasibility = { session.services.settings.acknowledgeFeasibility(it) },
-            keepNote = { session.services.checkIns.keepAsPlanned(it) },
-            chooseNote = { session.services.checkIns.acceptAdvice(it.session.id, it.option) },
+            noteActions = session.services.checkIns,
         )
     }
 }

@@ -69,6 +69,20 @@ class CoachOperationRunner(
         }
     }
 
+    /** Saves something the page already shows. Failing only means it is asked again another day. */
+    internal fun saveQuietly(transform: (CoachUiState) -> CoachUiState, save: () -> Unit) {
+        update(transform)
+        scope.launch {
+            try {
+                serialiseDraftWrite(save)
+                // A refresh that was already reading may have put the old value back.
+                update(transform)
+            } catch (failure: Exception) {
+                if (failure is CancellationException) throw failure
+            }
+        }
+    }
+
     /** True while a mergeable refresh is queued and has not started reading. Main thread only. */
     private var mergeableRefreshWaiting = false
 

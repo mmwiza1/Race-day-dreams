@@ -57,6 +57,8 @@ data class CoachUiState(
         org.racedaydreams.coach.widgets.WidgetSetups(),
     /** Coordination notes the runner chose to keep as planned. */
     val keptNotes: Set<String> = emptySet(),
+    /** What the athlete has read of the coaching notes, so an unchanged one does not repeat. */
+    val seenNotes: List<org.racedaydreams.domain.recovery.NoteLifecycle.Record> = emptyList(),
     val activities: List<ActivityRecord> = emptyList(),
     val results: List<RecordedResult> = emptyList(),
     val shoes: List<Shoe> = emptyList(),
