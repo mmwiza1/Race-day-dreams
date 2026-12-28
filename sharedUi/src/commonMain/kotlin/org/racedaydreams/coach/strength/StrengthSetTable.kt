@@ -29,6 +29,7 @@ import org.racedaydreams.coach.GlyphIcon
 import org.racedaydreams.coach.LocalHostProvidesNavigation
 import org.racedaydreams.coach.activityNumberStyle
 import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.presentation.EntryNumbers
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.presentation.StrengthPrescriptionText
 import org.racedaydreams.domain.strength.SetDetailsPolicy
@@ -49,7 +50,17 @@ class StrengthEntryCell(
     val value: String,
     val onValue: (String) -> Unit,
     val keyboard: KeyboardType,
-)
+) {
+    /** Marks this cell, and is read with it, while its text is not a number or a time like 1:30. */
+    val problem: String?
+        get() =
+            "Enter a number."
+                .takeIf {
+                    value.isNotBlank() &&
+                        EntryNumbers.decimal(value) == null &&
+                        !Regex("""\d+(:[0-5]\d){1,2}""").matches(value.trim())
+                }
+}
 
 /**
  * The set being entered, shown as a row of the same table. [replaces] is the index of the row being
@@ -487,6 +498,7 @@ private fun CellField(cell: StrengthEntryCell, enabled: Boolean, modifier: Modif
                 .heightIn(min = CoachSpace.Touch)
                 .onFocusChanged { focused = it.isFocused }
                 .semantics {
+                    cell.problem?.let { error(it) }
                     // iPhone names a field only from its description; without one VoiceOver reads
                     // the typed value alone, and nothing at all while the field is empty. On
                     // Android the field's own empty value hides a name given as text (ACC-05).
@@ -507,8 +519,12 @@ private fun CellField(cell: StrengthEntryCell, enabled: Boolean, modifier: Modif
                 color = colours.surfaceContainerHighest,
                 border =
                     BorderStroke(
-                        if (focused) 2.dp else 1.dp,
-                        if (focused) colours.primary else colours.outlineVariant,
+                        if (focused || cell.problem != null) 2.dp else 1.dp,
+                        when {
+                            cell.problem != null -> colours.error
+                            focused -> colours.primary
+                            else -> colours.outlineVariant
+                        },
                     ),
             ) {
                 Box(

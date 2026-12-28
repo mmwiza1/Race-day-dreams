@@ -199,7 +199,7 @@ internal constructor(
                             metrics,
                         )
                 check(snapshot.completeness == ReadCompleteness.AUTHORIZED_WINDOW) {
-                    "Incomplete health read; retained measurements are unchanged."
+                    "Not everything could be read. Your saved measurements are unchanged."
                 }
                 val heights =
                     if (BodyMetric.HEIGHT_METRES in metrics)
@@ -555,13 +555,13 @@ internal constructor(
             )
         if (!hasDistance)
             parts.add(
-                "Distance permission is missing; unavailable distances remain blank. Previously imported distance is retained."
+                "Distance permission is missing; unavailable distances remain blank. Distances imported earlier are kept."
             )
         if (RunMetric.HEART_RATE !in metrics)
             parts.add("Heart rate is optional and was not refreshed.")
         if (olderUnavailable)
             parts.add(
-                "Some associated metrics could not be refreshed with the current permissions and were retained."
+                "Some associated metrics could not be refreshed with the current permissions, so the earlier values are kept."
             )
         if (retry.isNotEmpty())
             parts.add(
@@ -569,7 +569,7 @@ internal constructor(
             )
         if (delta.deleted.isNotEmpty())
             parts.add(
-                "Health Connect removed or changed ${delta.deleted.size} previously imported running sessions. Other recordings are retained."
+                "Health Connect removed or changed ${delta.deleted.size} previously imported running sessions. Other recordings are kept."
             )
         parts.add(
             "Session totals do not provide continuous samples for kilometre splits or rolling personal bests."

@@ -30,7 +30,7 @@ fun SharedAuthoredProgrammeOverview(
         if (author != null) GymRowAction("Build my own programme", true, author)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(
-                "Programme revision ${programme.revision()}",
+                "Programme version ${programme.revision()}",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.SemiBold,
             )
@@ -40,7 +40,7 @@ fun SharedAuthoredProgrammeOverview(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        WhyDetails(programme.reason(), "Why this revision?")
+        WhyDetails(programme.reason(), "Why this version?")
         if (programme.tradeoffs().isNotEmpty())
             WhyDetails(programme.tradeoffs().joinToString("\n"), "Programme trade-offs")
         programme.blocks().forEach { block ->
@@ -179,12 +179,10 @@ fun SharedAuthoredProgrammeWorkout(
     CoachPage {
         if (workout == null) {
             CoachHeading("Session unavailable")
-            Text(
-                "This session is not part of the current programme revision. Its recorded history remains preserved."
-            )
+            Text("This session is not part of your current programme. What you recorded is safe.")
         } else {
             CoachHeading(workout.definition().title())
-            Text("${formatDate(workout.date())} · revision ${programme.revision()}")
+            Text("${formatDate(workout.date())} · version ${programme.revision()}")
             Text("About ${workout.estimatedMinutes()} min · planned, not recorded")
             workout.definition().slots().forEach { slot ->
                 SemanticCard(Tile.Strength) {

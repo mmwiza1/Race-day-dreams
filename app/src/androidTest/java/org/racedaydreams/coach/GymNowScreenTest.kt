@@ -970,7 +970,7 @@ class GymNowScreenTest {
         // 0.26 Part 9E: the open warm-up card always states the analytics exclusion.
         compose
             .onNodeWithText(
-                "Warm-up sets do not count as working sets, PBs, volume or progression evidence. Suggested loads are practice ideas, not completed lifts."
+                "Warm-up sets do not count towards working sets, PBs, volume or progression. Suggested loads are practice ideas, not completed lifts."
             )
             .performScrollTo()
             .assertIsDisplayed()
@@ -1027,7 +1027,7 @@ class GymNowScreenTest {
             .performClick()
         await { !model.state.value.restPreferences.suggestAfterSet() }
         compose
-            .onNodeWithText("Default rest when no target is prescribed")
+            .onNodeWithText("Default rest when the workout sets none")
             .performScrollTo()
             .assertIsDisplayed()
         assertEquals(actuals, execution()!!.actualSets())

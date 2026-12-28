@@ -222,7 +222,7 @@ private fun RunningTodayScreen(
             )
             if (completed)
                 Text(
-                    "Completed training is retained. No catch-up mileage.",
+                    "Your completed training stays. No catch-up mileage.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             if (!completed && hasRoute("execute"))
@@ -462,7 +462,12 @@ private fun RunningTodayScreen(
         org.racedaydreams.domain.strength.StrengthAnalytics.hardLowerBodyDates(
                 state.strengthSessions
             )
-            .contains(currentDate.minusDays(1))
+            .contains(currentDate.minusDays(1)) &&
+            // Only on a day that has a demanding run to feel harder (UX-09).
+            state.plannedWorkouts.any {
+                it.date() == currentDate &&
+                    org.racedaydreams.domain.strength.RunConflicts.demanding(it.category())
+            }
     if (hard || state.proposals.isNotEmpty())
         SemanticCard(Tile.Insight) {
             Text("Anything I should know?", style = MaterialTheme.typography.titleMedium)
@@ -479,7 +484,7 @@ private fun RunningTodayScreen(
     )
         SemanticCard(Tile.Warning) {
             Text(
-                "Current evidence does not support extra performance-focused workload. Your saved goal and routine have not been changed."
+                "Your recent running does not support extra performance work yet. Your saved goal and routine are unchanged."
             )
         }
 

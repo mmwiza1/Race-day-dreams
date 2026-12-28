@@ -311,7 +311,7 @@ class CoachOnboardingTest {
         assertTrue(FeatureStore(context).activities().isEmpty())
         compose
             .onNodeWithText(
-                "Current evidence does not support extra performance-focused workload. Your saved goal and routine have not been changed."
+                "Your recent running does not support extra performance work yet. Your saved goal and routine are unchanged."
             )
             .performScrollTo()
             .assertIsDisplayed()
@@ -321,7 +321,7 @@ class CoachOnboardingTest {
         compose.onNodeWithText("Edit race goal and availability").performScrollTo().performClick()
         waitForText("Update your goals and routine")
         continueTo(2)
-        val kept = "Your current evidence does not support extra performance-focused workload"
+        val kept = "Your recent running does not support extra performance work yet"
         compose.onNodeWithText(kept, substring = true).performScrollTo().assertIsDisplayed()
         continueTo(3)
         continueTo(4)

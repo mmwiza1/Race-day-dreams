@@ -18,7 +18,7 @@ class ProfileOperations(
                 eligible ||
                 retainingPerformance
         ) {
-            "Current evidence does not support a new Performance selection. Review your baseline or choose another strategy; your saved goal is unchanged."
+            "Your recent running does not support choosing Performance yet. Review your baseline or choose another strategy. Your saved goal is unchanged."
         }
         profiles.save(UserProfile(profile.raceGoal(), profile.preferences(), eligible))
         settings.putSetting("baseline.reviewed", "true")

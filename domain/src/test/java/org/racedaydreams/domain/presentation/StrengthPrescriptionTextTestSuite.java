@@ -123,7 +123,7 @@ public final class StrengthPrescriptionTextTestSuite {
         check(
                 StrengthPrescriptionText.instructions(open)
                         .get(0)
-                        .contains("No set or effort target is prescribed"));
+                        .contains("It has no set or effort target"));
         var fixed =
                 new GymWorkoutDefinition.Slot(
                         "fixed",
@@ -137,7 +137,7 @@ public final class StrengthPrescriptionTextTestSuite {
         check(
                 StrengthPrescriptionText.instructions(fixed)
                         .get(1)
-                        .equals("No rest is prescribed between sets."));
+                        .equals("No rest is set between sets."));
         var missing =
                 new GymWorkoutDefinition.Slot(
                         "missing",

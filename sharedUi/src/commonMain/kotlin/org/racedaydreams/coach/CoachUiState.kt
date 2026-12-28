@@ -35,6 +35,10 @@ data class CoachUiState(
     val primaryFocus: PrimaryFocus? = null,
     val shoeDiscomfort: Set<String> = emptySet(),
     val busy: Boolean = false,
+    /**
+     * What a long operation is doing, in words, such as "Restoring your backup"; null when quick.
+     */
+    val busyLabel: String? = null,
     val profile: UserProfile? = null,
     /** 0.30: every race the runner has saved, oldest first; see [season]. */
     val races: List<org.racedaydreams.domain.race.SeasonRace> = emptyList(),

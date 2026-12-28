@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -50,6 +49,7 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.ChartHue
+import org.racedaydreams.coach.CoachBusy
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
@@ -136,8 +136,7 @@ fun SharedGymNowScreen(
             else -> ScreenHeader(Discipline.STRENGTH, sectionGlyph(section), "Gym Now", section)
         }
         if (state.loading) CoachLoading("Loading workout…")
-        if (state.busy && !state.loading)
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        if (state.busy && !state.loading) CoachBusy("Saving your workout")
         state.error?.let { message ->
             SemanticCard(Tile.Warning) {
                 Text(message)
@@ -172,7 +171,7 @@ fun SharedGymNowScreen(
                     if (attached)
                         "Your workout remains on this device. Open it to continue or finish."
                     else
-                        "Recorded evidence is safe. Review this unfinished workout; any interruption is kept as a gap."
+                        "Your sets are safe. Review this unfinished workout; any interruption is kept as a gap."
                 )
                 Button(
                     onClick = { if (attached) onWorkout() else model.recover(savedId, onWorkout) },
@@ -564,7 +563,7 @@ fun SharedGymNowScreen(
     }
     discardId?.let { id ->
         val message =
-            "It will remain marked as discarded and will not count as completed training or PB evidence."
+            "It will remain marked as discarded and will not count as completed training or towards PBs."
         DestructiveConfirmation(
             "Discard this unfinished workout?",
             message,
@@ -601,7 +600,7 @@ fun SharedGymNowScreen(
     if (confirmReload)
         AlertDialog(
             onDismissRequest = { confirmReload = false },
-            title = { Text("Reload saved evidence?") },
+            title = { Text("Reload your saved sets?") },
             text = {
                 Text(
                     "This stops waiting for confirmation and loads what is actually stored. Your form values remain available to review. A saved interrupted workout requires explicit recovery."
@@ -615,7 +614,7 @@ fun SharedGymNowScreen(
                     },
                     enabled = !state.busy,
                 ) {
-                    Text("Reload saved evidence")
+                    Text("Reload saved sets")
                 }
             },
             dismissButton = {

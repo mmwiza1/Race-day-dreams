@@ -16,9 +16,11 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import kotlin.math.abs
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.PaceCalculator
+import org.racedaydreams.domain.PlannedWorkout
 import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.baseline.AssessmentAnalyzer
 import org.racedaydreams.domain.coaching.*
@@ -58,12 +60,10 @@ fun SharedRunSplits(
             imperial,
             onCheckedChange = onImperial,
         )
-    if (splitAnalysis == null) Text("Analysing retained samples…")
+    if (splitAnalysis == null) Text("Working out your splits…")
     else {
         if (splitAnalysis.splits().isEmpty())
-            Text(
-                "Reliable distance/time samples are unavailable. Splits have not been invented from average pace."
-            )
+            Text("This run has no detailed distance and time, so splits cannot be shown.")
         splitAnalysis.reasons().forEach {
             Text(
                 it,
@@ -150,9 +150,7 @@ fun SharedPlannedAndActual(
         SectionLabel("Planned and actual", Glyph.FLAG, ChartHue.BLUE)
     if (planned == null) {
         if (activity.plannedWorkoutId() != null)
-            Text(
-                "The linked planned workout is not currently available. The actual result remains retained."
-            )
+            Text("The planned workout linked to this run is not available. Your result is safe.")
     } else
         Panel {
             Text(
@@ -169,7 +167,7 @@ fun SharedPlannedAndActual(
                 }
             }
             Text(
-                "The planned prescription is retained separately from this completion.",
+                "The planned workout is kept separately from what you did.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -193,7 +191,7 @@ fun SharedLinkedResults(state: CoachUiState, activity: ActivityRecord) {
                 )
             }
             Text(
-                "Personal-best progression is compared with your other retained results in Progress.",
+                "Compare it with your other results in Progress.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -268,11 +266,11 @@ fun SharedRunPlanFeedback(
     if (planned != null) {
         if (state.proposals.isEmpty())
             Text(
-                "No programme adjustment is currently proposed. This run remains useful evidence for future reviews."
+                "No change to your programme is suggested. This run still counts in later reviews."
             )
         else {
             Text(
-                "Review the rest of your week. These proposals use the underlying run and strength evidence, not your rounded Run Score."
+                "Review the rest of your week. These suggestions use your recorded running and strength, not your Run Score."
             )
             state.proposals.forEach { proposal ->
                 AdjustmentCard(proposal, state.busy) { decide(proposal, it) }
@@ -282,7 +280,7 @@ fun SharedRunPlanFeedback(
     if (planned != null) {
         Panel {
             Text(
-                "Preserved planned workout · version ${version.version()}",
+                "Planned workout · version ${version.version()}",
                 style = MaterialTheme.typography.titleMedium,
             )
             Text("${date(planned.date())} · ${CalendarData.label(planned)}")
@@ -290,7 +288,7 @@ fun SharedRunPlanFeedback(
             planned.duration()?.let { Text("Planned duration: ${it.getSeconds() / 60} min") }
             Text(planned.note() ?: "No recorded explanation.")
             Text(
-                "Actual results and your response remain separate from this prescription. Fitness improvement requires more evidence than completing one session."
+                "What you did and how you felt are kept separately. One session cannot show that your fitness has improved."
             )
         }
     } else {
@@ -304,29 +302,40 @@ fun SharedRunPlanFeedback(
                     showLink = !showLink
                 }
             }
-            if (showLink)
-                currentPlan
-                    .plan()
-                    .workouts()
-                    .filter {
-                        it.date().toEpochDay() <= today.toEpochDay() &&
-                            state.activities.none { a -> a.plannedWorkoutId() == it.id() }
+            if (showLink) {
+                var others by rememberSaveable { mutableStateOf(false) }
+                val choices =
+                    linkChoices(
+                        currentPlan.plan().workouts().filter { workout ->
+                            workout.date().toEpochDay() <= today.toEpochDay() &&
+                                state.activities.none { it.plannedWorkoutId() == workout.id() }
+                        },
+                        org.racedaydreams.domain.activity.ActivityDates.localDate(activity),
+                    )
+                if (choices.near.isEmpty())
+                    Text("No unlinked session was planned within two days of this run.")
+                (choices.near + if (others) choices.others else emptyList()).forEach { w ->
+                    OutlinedButton(
+                        onClick = {
+                            link(activity.id(), currentPlan.id(), w.id())
+                            showLink = false
+                        },
+                        enabled = !state.busy,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    ) {
+                        Text(
+                            "${date(w.date())} · ${CalendarData.label(w)} · ${w.distanceKm()?.let { distance(it * 1000) } ?: "timed"}"
+                        )
                     }
-                    .takeLast(14)
-                    .forEach { w ->
-                        OutlinedButton(
-                            onClick = {
-                                link(activity.id(), currentPlan.id(), w.id())
-                                showLink = false
-                            },
-                            enabled = !state.busy,
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) {
-                            Text(
-                                "${date(w.date())} · ${CalendarData.label(w)} · ${w.distanceKm()?.let { distance(it * 1000) } ?: "timed"}"
-                            )
-                        }
+                }
+                if (choices.others.isNotEmpty() && !others)
+                    TextButton(
+                        onClick = { others = true },
+                        modifier = Modifier.heightIn(min = 48.dp),
+                    ) {
+                        Text("Show sessions from other days")
                     }
+            }
         }
     }
 }
@@ -421,4 +430,16 @@ private fun SplitRow(
                 }
         }
     }
+}
+
+/** UX-12: the sessions a run most likely was come first; any other day must be asked for. */
+internal class LinkChoices(val near: List<PlannedWorkout>, val others: List<PlannedWorkout>)
+
+internal fun linkChoices(workouts: List<PlannedWorkout>, run: LocalDate): LinkChoices {
+    fun away(workout: PlannedWorkout) = abs(workout.date().toEpochDay() - run.toEpochDay())
+    val (near, others) =
+        workouts.sortedWith(compareBy(::away, { it.date().toEpochDay() })).partition {
+            away(it) <= 2
+        }
+    return LinkChoices(near, others.take(14))
 }

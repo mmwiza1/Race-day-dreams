@@ -135,7 +135,7 @@ fun SharedActiveRunPanel(
                 "live-workout-details",
             ) {
                 Text(
-                    "Current pace reflects recent reliable GPS movement. Average pace summarises the run using the timing shown. Weak GPS can make current pace unavailable; no missing movement is invented."
+                    "Current pace reflects recent reliable GPS movement. Average pace summarises the run using the timing shown. Weak GPS can make current pace unavailable. Missing movement is never guessed."
                 )
                 w?.current()?.rpe()?.let {
                     Text(

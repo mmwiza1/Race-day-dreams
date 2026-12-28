@@ -48,7 +48,7 @@ fun SharedStrengthRecordsScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         val points = history
-        if (points == null) CircularProgressIndicator()
+        if (points == null) CoachLoading("Reading your personal bests…")
         else if (points.isEmpty())
             Panel {
                 Text(
@@ -224,7 +224,7 @@ fun SharedStrengthRecordsScreen(
         }
         if (historicalCount > 0)
             Text(
-                "$historicalCount self-reported historical entries are available in full PB history. They are separate from recorded workout evidence."
+                "$historicalCount self-reported historical entries are available in full PB history. They are separate from your recorded workouts."
             )
     }
 }

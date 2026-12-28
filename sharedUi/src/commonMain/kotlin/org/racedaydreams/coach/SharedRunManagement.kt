@@ -71,7 +71,7 @@ fun SharedRunManagement(
                 }
             else
                 Text(
-                    "This recording's GPS evidence was incomplete, so its distance stays uncounted and can't be corrected.",
+                    "This recording's GPS was incomplete, so its distance is not counted and cannot be corrected.",
                     style = MaterialTheme.typography.bodySmall,
                 )
             CoachForm(form) { CoachTextInput(MOVING_TIME, time, { time = it }) }

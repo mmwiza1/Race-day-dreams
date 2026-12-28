@@ -145,7 +145,7 @@ fun SharedTrainingPlanScreen(
                     }
             }
             WhyDetails(
-                "Missing or stale workload evidence starts with short conversational run/walk sessions. A short race horizon never triggers a catch-up build."
+                "With little or no recent running, the plan starts with short conversational run/walk sessions. A race that is close never means catching up."
             )
             if (state.profile != null) CoachButton("Edit goal and routine", editGoal)
         } else {
@@ -255,15 +255,15 @@ fun SharedTrainingPlanScreen(
                         style = MaterialTheme.typography.titleSmall,
                     )
                     Text(
-                        "Saved plan version ${version.version()} · ${state.planVersions.size} preserved versions",
+                        "Saved plan version ${version.version()} · ${state.planVersions.size} saved versions",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                     WhyDetails(version.reason(), "Why this plan version?")
-                    WhyDetails(version.evidenceSnapshot(), "Evidence used for this plan")
+                    WhyDetails(version.evidenceSnapshot(), "What this plan is based on")
                     if (state.profile != version.goalSnapshot())
                         Text(
-                            "Your saved goal or availability has changed. This programme retains its original snapshot until you explicitly rebuild."
+                            "Your goal or available days have changed. This programme stays as it is until you rebuild it."
                         )
                 }
                 if (plan.phases().isNotEmpty()) {
@@ -301,7 +301,7 @@ fun SharedTrainingPlanScreen(
             title = { Text("Rebuild your remaining programme?") },
             text = {
                 Text(
-                    "Use your current goal, availability and evidence from today onward. Future sessions may change. Previous prescriptions remain in history. No catch-up mileage is added."
+                    "Uses your current goal, days and recent training from today onward. Future sessions may change. Earlier workouts stay in your history. No catch-up mileage is added."
                 )
             },
             confirmButton = {

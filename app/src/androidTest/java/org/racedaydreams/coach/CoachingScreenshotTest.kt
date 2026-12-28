@@ -57,7 +57,7 @@ class CoachingScreenshotTest {
 
     private companion object {
         const val WARM_UP_EVIDENCE =
-            "Warm-up sets do not count as working sets, PBs, volume or progression evidence. Suggested loads are practice ideas, not completed lifts."
+            "Warm-up sets do not count towards working sets, PBs, volume or progression. Suggested loads are practice ideas, not completed lifts."
         // A failed barrier must also prevent the following fixture from deleting a live DB.
         val pendingHostShutdown = mutableListOf<ClosingHost>()
     }
@@ -976,7 +976,7 @@ class CoachingScreenshotTest {
         await("Discard this workout draft?")
         click("Discard draft")
         compose.onNodeWithText("Gym programme").performScrollTo().performClick()
-        await("Why this revision?")
+        await("Why this version?")
         capture("gym-running-support")
         val next =
             OlderGymBlocks.current(context)!!.workouts().first { it.date() > LocalDate.now() }
@@ -1504,11 +1504,8 @@ class CoachingScreenshotTest {
                 await("First recorded strength workout")
                 alignHeading("Recorded milestones")
                 capture("training-milestones$suffix")
-                compose
-                    .onAllNodesWithText("View milestone evidence")[0]
-                    .performScrollTo()
-                    .performClick()
-                alignHeading("Hide milestone evidence")
+                compose.onAllNodesWithText("See what earned it")[0].performScrollTo().performClick()
+                alignHeading("Hide what earned it")
                 capture("training-milestones-evidence$suffix")
                 Assert.assertEquals(before, CoachingStore(context).strength().toSet())
                 if (scale == "2.0")
@@ -2108,7 +2105,7 @@ class CoachingScreenshotTest {
                 await("An optional lighter week is available for review")
                 alignHeading("Recovery & training balance")
                 capture("training-recovery$suffix")
-                compose.onNodeWithText("Supporting evidence").performScrollTo().performClick()
+                compose.onNodeWithText("What this is based on").performScrollTo().performClick()
                 alignHeading("Why this guidance?")
                 capture("training-recovery-evidence$suffix")
                 compose.onNodeWithText("Keep my current programme").performScrollTo().performClick()
@@ -2201,7 +2198,7 @@ class CoachingScreenshotTest {
                 alignHeading("Optional rest timer")
                 capture("gym-rest-timer$suffix")
                 compose.onNodeWithText("Timer settings ▾").performScrollTo().performClick()
-                alignHeading("Default rest when no target is prescribed")
+                alignHeading("Default rest when the workout sets none")
                 capture("gym-rest-settings$suffix")
                 compose.onNodeWithText("Timer settings ▴").performScrollTo().performClick()
                 compose.onNodeWithText("Optional warm-up ▾").performScrollTo().performClick()
@@ -3296,7 +3293,10 @@ class CoachingScreenshotTest {
                         .assertIsDisplayed()
                     compose
                         .onNode(
-                            hasText("Only recent exact-exercise working sets", substring = true)
+                            hasText(
+                                "Only recent working sets of the same exercise",
+                                substring = true,
+                            )
                         )
                         .assertIsDisplayed()
                     capture("strength-programme-progression-safeguards$suffix")

@@ -8,7 +8,10 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.text.SpanStyle
@@ -23,6 +26,7 @@ import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.activity.ActivityRecord
+import org.racedaydreams.domain.activity.WorkoutHistoryQuery
 import org.racedaydreams.domain.climbing.ClimbingSession
 import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.Instant
@@ -44,7 +48,29 @@ fun SharedActivityHistoryScreen(
     syncStatus: (@Composable () -> Unit)? = null,
     /** Pace over moving time for a paused run, else null (UX26-007). */
     movingPace: (ActivityRecord, Boolean) -> String? = { _, _ -> null },
+    /** The history page starts with its filters on this kind; null is the calendar's plain list. */
+    filterFrom: WorkoutHistoryQuery.Kind? = null,
 ) {
+    var filter by
+        rememberSaveable(stateSaver = WorkoutHistoryFilter.Saver) {
+            mutableStateOf(WorkoutHistoryFilter(filterFrom ?: WorkoutHistoryQuery.Kind.ALL))
+        }
+    var shown by rememberSaveable { mutableIntStateOf(FILTERED_PAGE) }
+    val matches =
+        remember(
+            filter,
+            state.activities,
+            state.strengthSessions,
+            state.climbingSessions,
+            state.planVersions,
+            state.runResponses,
+        ) {
+            if (!filter.active) null
+            else
+                filter.apply(state).let { (found, strength, climbs) ->
+                    RecordedWorkout.merge(found, strength, climbs)
+                }
+        }
     var page by remember { mutableIntStateOf(0) }
     var visible by remember { mutableStateOf<List<ActivityRecord>>(emptyList()) }
     var hasMore by remember { mutableStateOf(false) }
@@ -77,14 +103,14 @@ fun SharedActivityHistoryScreen(
     val workoutPbs = org.racedaydreams.coach.strength.rememberWorkoutPbs(state.strengthSessions)
     // A parent refresh can replace the source before LaunchedEffect starts its new
     // query. Do not advertise the old page as ready during that transition.
-    val historyPending = loading || state.busy || (!error && loadedSource != state.activities)
+    val runsPending = loading || state.busy || (!error && loadedSource != state.activities)
     // Runs arrive in pages, newest first. Other workouts join them only as far back as the runs
     // reach, so the list stays in date order and nothing appears above a run still to load.
-    val groups =
+    val recent =
         remember(
             visible,
             hasMore,
-            historyPending,
+            runsPending,
             error,
             state.strengthSessions,
             state.climbingSessions,
@@ -95,9 +121,14 @@ fun SharedActivityHistoryScreen(
                 state.strengthSessions,
                 state.climbingSessions,
                 since = reached.takeIf { hasMore },
-                waiting = reached == null && historyPending && !error,
+                waiting = reached == null && runsPending && !error,
             )
         }
+    val groups = remember(matches, shown, recent) { matches?.let { firstOf(it, shown) } ?: recent }
+    // Filters look through the summaries already in memory, so nothing is still to come.
+    val historyPending = runsPending && matches == null
+    val failed = error && matches == null
+    val total = matches?.values?.sumOf { it.size }
     val listState = rememberLazyListState()
     HostScrollToTop(listState)
     Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
@@ -107,38 +138,70 @@ fun SharedActivityHistoryScreen(
                 Modifier.fillMaxHeight().widthIn(max = 840.dp).fillMaxWidth().semantics {
                     stateDescription =
                         if (historyPending) "Loading recorded history"
-                        else if (error) "History unavailable" else "Recorded history ready"
+                        else if (failed) "History unavailable" else "Recorded history ready"
                 },
             contentPadding = PaddingValues(20.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
         ) {
             item {
                 // The same header as the Week and Month views, so the three calendar views match.
-                ScreenHeader(
-                    Discipline.RUNNING,
-                    Glyph.LIST,
-                    "Recorded workouts · list view",
-                    "Activity calendar",
-                )
+                val strengthOnly = filter.kind == WorkoutHistoryQuery.Kind.STRENGTH
+                if (filterFrom != null)
+                    ScreenHeader(
+                        if (strengthOnly) Discipline.STRENGTH else Discipline.RUNNING,
+                        if (strengthOnly) Glyph.DUMBBELL else Glyph.LIST,
+                        "Your recorded training",
+                        "Workout history",
+                    )
+                else
+                    ScreenHeader(
+                        Discipline.RUNNING,
+                        Glyph.LIST,
+                        "Recorded workouts · list view",
+                        "Activity calendar",
+                    )
                 Text(
-                    "Your week can change. Recorded activities are retained independently of planned workouts.",
+                    "Your week can change. Recorded activities stay, whatever happens to the plan.",
                     style = MaterialTheme.typography.bodyMedium,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.padding(top = 8.dp),
                 )
             }
+            if (filterFrom != null)
+                item(key = "filters") {
+                    WorkoutHistoryFilters(filter) {
+                        filter = it
+                        shown = FILTERED_PAGE
+                    }
+                }
+            if (total != null)
+                item(key = "matches") {
+                    Text(
+                        "$total ${if (total == 1) "workout" else "workouts"}",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                    )
+                }
             if (syncStatus != null) item { syncStatus() }
-            if (error)
+            if (failed)
                 item {
-                    Text("History could not be loaded. Your records are retained.")
+                    Text("History could not be loaded. Your records are safe.")
                     TextButton(onClick = { page++ }, modifier = Modifier.heightIn(min = 48.dp)) {
                         Text("Try again")
                     }
                 }
-            if (groups.isEmpty() && !historyPending && !error)
+            if (groups.isEmpty() && !historyPending && !failed)
                 item {
                     RecordedWorkoutSummaryRow(Discipline.RUNNING, Glyph.RUN) {
-                        RowDetail(emptyMessage, MaterialTheme.colorScheme.onSurface)
+                        RowDetail(
+                            if (filter.narrowed)
+                                "No workouts match. Try a wider range or clear the filters."
+                            else if (filter.kind == WorkoutHistoryQuery.Kind.STRENGTH)
+                                "No strength workouts yet. Finish one in Gym now or log one you've done."
+                            else emptyMessage,
+                            MaterialTheme.colorScheme.onSurface,
+                        )
                     }
                 }
             if (groups.isNotEmpty())
@@ -246,11 +309,11 @@ fun SharedActivityHistoryScreen(
                     }
                 }
             }
-            if (historyPending) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-            else if (hasMore)
+            if (historyPending) item { CoachLoading("Loading more activities…") }
+            else if (if (total != null) total > shown else hasMore)
                 item {
                     TextButton(
-                        onClick = { page++ },
+                        onClick = { if (total != null) shown += FILTERED_PAGE else page++ },
                         modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
                     ) {
                         Text("Load more workouts")
@@ -259,6 +322,12 @@ fun SharedActivityHistoryScreen(
         }
     }
 }
+
+private const val FILTERED_PAGE = 30
+
+/** The newest [count] workouts, still in their days. */
+private fun firstOf(days: Map<LocalDate, List<RecordedWorkout>>, count: Int) =
+    days.values.flatten().take(count).groupBy { it.date }
 
 /** Any finished workout, so one list can hold them all in date order (NAV-07). */
 internal sealed class RecordedWorkout(val key: String, val at: Instant, val date: LocalDate) {
@@ -362,57 +431,6 @@ private fun RecordedClimbRow(session: ClimbingSession, open: () -> Unit) =
         if (session.location.isNotBlank()) RowDetail(session.location)
         RowDetail("Completed")
     }
-
-/** Every finished strength workout, newest first; each opens. */
-@Composable
-fun SharedStrengthHistory(
-    state: CoachUiState,
-    date: (Instant, ZoneOffset) -> String,
-    open: (String) -> Unit,
-) {
-    val pbs = org.racedaydreams.coach.strength.rememberWorkoutPbs(state.strengthSessions)
-    val sessions =
-        remember(state.strengthSessions) {
-            state.strengthSessions.sortedByDescending { it.startedAt() }
-        }
-    val listState = rememberLazyListState()
-    HostScrollToTop(listState)
-    Box(Modifier.fillMaxSize(), contentAlignment = androidx.compose.ui.Alignment.TopCenter) {
-        LazyColumn(
-            state = listState,
-            modifier = Modifier.fillMaxHeight().widthIn(max = 840.dp).fillMaxWidth(),
-            contentPadding = PaddingValues(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item {
-                ScreenHeader(
-                    Discipline.STRENGTH,
-                    Glyph.DUMBBELL,
-                    "Recorded workouts",
-                    "Strength history",
-                )
-            }
-            if (sessions.isEmpty())
-                item {
-                    RecordedWorkoutSummaryRow(Discipline.STRENGTH, Glyph.DUMBBELL) {
-                        RowDetail(
-                            "No strength workouts yet. Finish one in Gym now or log one you've done.",
-                            MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
-            items(sessions, key = { it.id() }) { session ->
-                RecordedStrengthRow(
-                    session,
-                    pbs[session.id()],
-                    date(session.startedAt(), session.offset()),
-                ) {
-                    open(session.id())
-                }
-            }
-        }
-    }
-}
 
 /** A history figure: the value in bold with its plain-word measure after it, read as one phrase. */
 @Composable

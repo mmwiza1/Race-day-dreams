@@ -65,7 +65,7 @@ class MaterialThemeTest {
                 CoachPage {
                     WhyDetails(
                         "Evidence stays separate from the prescription.",
-                        "Supporting evidence",
+                        "What this is based on",
                     )
                 }
             }
@@ -74,7 +74,7 @@ class MaterialThemeTest {
             .onNodeWithText("Evidence stays separate from the prescription.")
             .assertDoesNotExist()
         compose
-            .onNode(hasText("Supporting evidence") and hasClickAction())
+            .onNode(hasText("What this is based on") and hasClickAction())
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Collapsed"))
             .performClick()
         compose.onNodeWithText("Evidence stays separate from the prescription.").assertIsDisplayed()

@@ -901,7 +901,7 @@ class SharedGymNowCoordinator(
                         } catch (error: Exception) {
                             failure =
                                 error.message
-                                    ?: "The workout could not be saved. Your entered values are retained."
+                                    ?: "The workout could not be saved. What you entered is still here."
                         }
                         view =
                             coordinator.view().let { current ->
@@ -1175,9 +1175,9 @@ class SharedGymNowCoordinator(
                     ?: GymProgramme.Experience.BEGINNER,
                 available,
                 if (authored != null || preserved != null)
-                    "Based on this workout's preserved programme settings. Check which equipment is available for this swap."
+                    "Based on your programme's settings. Check which equipment is available for this swap."
                 else
-                    "No preserved programme preferences are available. General-fitness and beginner-compatible alternatives are shown; choose the equipment available for this swap.",
+                    "This workout has no programme settings. General-fitness and beginner-compatible alternatives are shown; choose the equipment available for this swap.",
                 reason,
                 emptyList(),
             )
@@ -1228,7 +1228,7 @@ class SharedGymNowCoordinator(
                 it.copy(
                     form = clean,
                     notice =
-                        "Changed to ${replacement.name()} for today only. Previous sets and the original prescription are preserved. Choose a fresh load or task.",
+                        "Changed to ${replacement.name()} for today only. Earlier sets and the planned workout are kept. Choose a fresh load or task.",
                 )
             }
         }
@@ -1325,7 +1325,7 @@ class SharedGymNowCoordinator(
     fun openCompleted(id: String, onReady: () -> Unit) =
         command(onSuccess = onReady) {
             require(repository.unfinished().isEmpty()) {
-                "Finish or discard the active workout before opening completed evidence."
+                "Finish or discard the active workout before opening a completed one."
             }
             val stored = repository.load(id) ?: error("Recorded workout is no longer available.")
             require(stored.execution().status() == GymExecution.Status.FINISHED) {
@@ -2608,7 +2608,7 @@ class SharedGymNowCoordinator(
                 mutable.update {
                     it.copy(
                         notice =
-                            "Favourite workout saved. Previous revisions and actual workouts are unchanged."
+                            "Favourite workout saved. Earlier versions and recorded workouts are unchanged."
                     )
                 }
             }

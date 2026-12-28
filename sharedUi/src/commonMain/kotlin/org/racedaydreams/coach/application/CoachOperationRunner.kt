@@ -116,10 +116,12 @@ class CoachOperationRunner(
         /** Receives the same message shown to the runner, after state is left unchanged. */
         onFailure: (String) -> Unit = {},
         invalidatesExternalReads: Boolean = false,
+        /** Shown and announced while this runs, for work long enough to look stuck. */
+        progress: String? = null,
         operation: suspend () -> Unit,
     ) {
         scope.launch {
-            update { it.copy(busy = true, error = null, message = null) }
+            update { it.copy(busy = true, busyLabel = progress, error = null, message = null) }
             try {
                 mutex.withLock {
                     withContext(ioDispatcher) { operation() }
@@ -152,7 +154,7 @@ class CoachOperationRunner(
                 )
                 val message = failureMessage(failure)
                 onFailure(message)
-                update { it.copy(loading = false, busy = false, error = message) }
+                update { it.copy(loading = false, busy = false, busyLabel = null, error = message) }
             }
         }
     }
@@ -238,7 +240,7 @@ class CoachOperationRunner(
             recoveryAction = "existing-data-left-in-place",
         )
         val message = failureMessage(failure)
-        update { it.copy(loading = false, busy = false, error = message) }
+        update { it.copy(loading = false, busy = false, busyLabel = null, error = message) }
     }
 
     // Preserve retained observations and input; corruption is never replaced by defaults.

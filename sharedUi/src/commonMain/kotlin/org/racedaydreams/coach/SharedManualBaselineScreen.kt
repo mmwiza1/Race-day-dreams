@@ -144,7 +144,7 @@ fun SharedManualBaselineScreen(
                     keyboard = KeyboardType.Number,
                 )
             Text(
-                "Every field is optional. Blank fields leave recorded evidence in place; use Reset manual corrections to remove previous manual entries."
+                "Every field is optional. A blank field keeps what your runs show. Use Reset manual corrections to remove earlier entries."
             )
             FormMessage(form)
             Button(

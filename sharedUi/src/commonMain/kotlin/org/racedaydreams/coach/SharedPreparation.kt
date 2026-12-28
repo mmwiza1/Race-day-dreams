@@ -140,6 +140,8 @@ private fun ColumnScope.PreparationDetails(
         val gentle = options.sameForEveryLevel()
         // UX26-016: levels that would do the same thing are one choice.
         for ((level, stands) in options.choices()) {
+            // A warm-up with nothing in it is not a choice (UX-09: "Short warm-up, 0 min").
+            if (options.plan(level).items.isEmpty()) continue
             CoachFilterChip(
                 selected = !skipped && plan.level in stands,
                 onClick = { onProgress(progress.choose(level).resume()) },

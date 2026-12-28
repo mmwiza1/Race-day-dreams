@@ -509,7 +509,7 @@ private fun DistanceConflict(answers: GoalFormDraft) {
 @Composable
 private fun PerformanceKept() =
     QuietNote(
-        "Your current evidence does not support extra performance-focused workload. Performance is your saved preference: you can keep it or choose another strategy. Keeping it does not confirm training readiness, and nothing changes until you save."
+        "Your recent running does not support extra performance work yet. Performance is your saved preference: you can keep it or choose another strategy. Keeping it does not confirm training readiness, and nothing changes until you save."
     )
 
 /** A button that shows its explanation in place. */

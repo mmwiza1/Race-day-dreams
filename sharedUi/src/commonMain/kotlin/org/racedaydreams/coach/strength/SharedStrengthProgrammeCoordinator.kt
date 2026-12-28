@@ -104,7 +104,7 @@ class SharedStrengthProgrammeCoordinator(
                         busy = false,
                         error =
                             failure.message
-                                ?: "The programme could not be saved. Your preserved history is unchanged.",
+                                ?: "The programme could not be saved. Your history is unchanged.",
                     )
             }
         }
@@ -405,7 +405,7 @@ class SharedStrengthProgrammeCoordinator(
                 "Choose today or a future start date before activating a new programme."
             }
             require(repository.programme(draft.programmeId(), draft.baseRevision() + 1) == null) {
-                "This draft was already started. Duplicate it for a new programme; preserved revisions cannot be overwritten."
+                "This draft was already started. Duplicate it for a new programme."
             }
             val custom = repository.customExercises().associateBy { it.exercise().id() }
             val excluded =
@@ -434,7 +434,7 @@ class SharedStrengthProgrammeCoordinator(
     fun activate(reviewed: ProgrammePreview? = state.value.preview, done: () -> Unit = {}) =
         command(done) { current ->
             require(current.preview == reviewed) {
-                "The preview changed. Review it again before activation."
+                "The preview changed. Review it again before starting."
             }
             val review =
                 current.preview ?: error("Review a complete programme before activating it.")
@@ -515,8 +515,6 @@ class SharedStrengthProgrammeCoordinator(
                 "The active programme changed. Review it again before stopping."
             }
             repository.stop(reviewed, id())
-            current.copy(
-                notice = "Programming stopped. Historical prescriptions and actual workouts remain."
-            )
+            current.copy(notice = "Programme stopped. Your recorded workouts remain.")
         }
 }

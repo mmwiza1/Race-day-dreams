@@ -94,7 +94,8 @@ fun SharedStrengthProgrammeBuilderScreen(
                 "Gym programme",
                 if (section == "preview") "Programme preview" else "Build my own programme",
             )
-            if (state.loading || state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (state.loading) CoachLoading("Loading your programme…")
+            else if (state.busy) CoachBusy("Saving your programme")
             state.error?.let {
                 Text(
                     it,
@@ -140,7 +141,7 @@ fun SharedStrengthProgrammeBuilderScreen(
                             style = MaterialTheme.typography.titleLarge,
                         )
                         Text("Your current programming remains active while you prepare a draft.")
-                        WhyDetails(state.current!!.key(), "Preserved programme identity")
+                        WhyDetails(state.current!!.key(), "Programme name and dates")
                         TextButton(onClick = { confirmStop = state.current }, enabled = enabled) {
                             Text("Stop programming")
                         }
@@ -565,7 +566,7 @@ fun SharedStrengthProgrammeBuilderScreen(
     delete?.let { row ->
         ProgrammeConfirmation(
             "Delete this draft?",
-            "${requireNotNull(row.name()).ifBlank { "Untitled programme" }} will be removed. Active programming, historical prescriptions and actual sets remain.",
+            "${requireNotNull(row.name()).ifBlank { "Untitled programme" }} will be removed. Your current programme and recorded workouts remain.",
             state,
             "Delete draft",
             { delete = null },
@@ -577,7 +578,7 @@ fun SharedStrengthProgrammeBuilderScreen(
     confirmStop?.let { reference ->
         ProgrammeConfirmation(
             "Stop current programming?",
-            "Previous programme versions, actual sets and PB evidence remain. No workouts are deleted.",
+            "Earlier programmes, your sets and your PBs remain. No workouts are deleted.",
             state,
             "Stop programming",
             { confirmStop = null },
@@ -750,9 +751,7 @@ private fun ProgrammeBlockDialog(
         Text("Block emphasis")
         ProgrammeChips(StrengthProgramme.Phase.values().map { it.name }, phase) { phase = it }
         ProgrammeField(weeks, { weeks = it }, "Block duration · weeks", KeyboardType.Number)
-        Text(
-            "Block labels do not change your targets automatically. Review each workout prescription."
-        )
+        Text("Block labels do not change your targets automatically. Review each workout.")
     }
 }
 

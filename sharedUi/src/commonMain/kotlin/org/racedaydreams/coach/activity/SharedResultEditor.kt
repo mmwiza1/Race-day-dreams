@@ -97,7 +97,7 @@ fun SharedResultEditor(
                     Text(
                         "Only the most recent 100 matches are shown. Enter a date to find older activities. Linking an activity is optional."
                     )
-                if (matches.isEmpty()) Text("No retained activities match that date.")
+                if (matches.isEmpty()) Text("No activities on that date.")
             }
             CoachTextInput("Result notes (optional)", note, { note = it }, lines = 2)
             FormMessage(form)

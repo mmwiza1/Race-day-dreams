@@ -92,7 +92,7 @@ fun SharedStrengthGenerationScreen(
                     else -> "Create gym programme"
                 },
             )
-            if (state.busy || state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (state.busy || state.loading) CoachLoading("Working on your programme…")
             state.error?.let {
                 Text(
                     it,

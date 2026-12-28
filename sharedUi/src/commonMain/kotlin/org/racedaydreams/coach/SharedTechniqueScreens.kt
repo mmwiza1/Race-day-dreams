@@ -97,7 +97,7 @@ fun SharedTechniqueContent(
         )
     }
     WhyDetails(
-        "General technique guidance. Start conservatively and seek qualified in-person coaching if you are unsure about a movement. Illustrations are general guidance, not individual form assessment or an exact joint-angle prescription.",
+        "General technique guidance. Start conservatively and seek qualified in-person coaching if you are unsure about a movement. Pictures are general guidance, not an assessment of your form or exact joint angles.",
         "About this guidance",
     )
 }
@@ -201,7 +201,7 @@ private fun StructuredTechniqueContent(
         ?.takeIf { it.isNotEmpty() }
         ?.let { WhyDetails(it.joinToString(), "Alternatives") }
     WhyDetails(
-        "General technique guidance. Start conservatively and seek qualified in-person coaching if you are unsure about a movement. Illustrations are general guidance, not individual form assessment or an exact joint-angle prescription.",
+        "General technique guidance. Start conservatively and seek qualified in-person coaching if you are unsure about a movement. Pictures are general guidance, not an assessment of your form or exact joint angles.",
         "About this guidance",
     )
 }

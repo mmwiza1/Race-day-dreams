@@ -104,7 +104,7 @@ class StrengthAnalyticsScreenTest {
         compose.onNodeWithText("How are sets attributed?").performScrollTo().performClick()
         compose.onNodeWithText(StrengthVolume.attribution()).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Secondary involvement").performScrollTo().assertIsDisplayed()
-        compose.onNodeWithText("View exercise evidence").performScrollTo().performClick()
+        compose.onNodeWithText("View exercise details").performScrollTo().performClick()
         compose.onNodeWithText("6 recorded repetitions").performScrollTo().assertIsDisplayed()
         compose
             .onNodeWithText(
@@ -112,7 +112,7 @@ class StrengthAnalyticsScreenTest {
             )
             .performScrollTo()
             .assertIsDisplayed()
-        compose.onNodeWithText("Hide exercise evidence").performScrollTo().performClick()
+        compose.onNodeWithText("Hide exercise details").performScrollTo().performClick()
         compose.onNodeWithText("6 recorded repetitions").assertDoesNotExist()
         Assert.assertEquals(2, source.exercises().single().sets().size)
     }

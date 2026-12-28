@@ -165,7 +165,7 @@ class BackupRestoreFeedbackTest {
         awaitText("Choose backup to restore")
         compose.onNodeWithText("Choose backup to restore").performScrollTo().performClick()
         awaitText("Replace local app data from this backup?")
-        compose.onNode(hasText("Validate and replace") and hasClickAction() and hasAnyAncestor(isDialog()))
+        compose.onNode(hasText("Check and replace") and hasClickAction() and hasAnyAncestor(isDialog()))
             .performClick()
     }
 

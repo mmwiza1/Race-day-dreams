@@ -96,7 +96,7 @@ class PlainEnglishUiTest {
         compose.onNodeWithText("repetitions", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Exact training targets").performScrollTo().performClick()
         compose
-            .onNodeWithText("No external weight is prescribed", substring = true)
+            .onNodeWithText("This exercise uses no added weight", substring = true)
             .performScrollTo()
             .assertIsDisplayed()
     }

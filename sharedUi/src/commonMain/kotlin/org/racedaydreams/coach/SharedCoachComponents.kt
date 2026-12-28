@@ -7,6 +7,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
@@ -78,4 +79,10 @@ fun CoachLoading(label: String) {
         Text(label, style = MaterialTheme.typography.bodyMedium)
         LinearProgressIndicator(Modifier.fillMaxWidth())
     }
+}
+
+/** A brief wait: a bar without visible words, so nothing jumps, that screen readers can name. */
+@Composable
+fun CoachBusy(label: String) {
+    LinearProgressIndicator(Modifier.fillMaxWidth().semantics { contentDescription = label })
 }

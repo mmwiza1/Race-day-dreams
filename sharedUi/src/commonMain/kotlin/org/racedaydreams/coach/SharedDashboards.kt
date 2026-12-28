@@ -39,8 +39,8 @@ enum class ProgressLink(val title: String, val summary: String) {
     HISTORY("Run history", "Every recorded run, newest first"),
     TRENDS("Training trends", "Distance, pace and time by week"),
     PBS("Running PBs", "Ranked results and recorded pace"),
-    WEEKLY_REVIEW("Weekly coaching review", "Evidence and your decisions"),
-    MILESTONES("Recorded milestones", "Running and strength evidence"),
+    WEEKLY_REVIEW("Weekly coaching review", "What it is based on, and your decisions"),
+    MILESTONES("Recorded milestones", "What your running and strength show"),
     HEALTH("Health and recovery", "Sleep, heart, fitness and daily activity"),
     BODY_WEIGHT("Body weight", "Recorded measurements"),
     BODY_GUIDANCE("Body & protein guidance", "Optional, source-labelled"),
@@ -646,6 +646,18 @@ private fun ProgressTabs(
     selected: ProgressTab,
     choose: (ProgressTab) -> Unit,
 ) {
+    // Large words wrap onto more lines rather than run off the edge (ACC-04).
+    if (LocalDensity.current.fontScale >= 1.3f) {
+        CoachSectionTabs(
+            tabs.map { it.label },
+            selected.label,
+            spoken = { if (it == ProgressTab.STRENGTH.label) "Strength training" else it },
+            tag = { label -> "progress-tab-${tabs.first { it.label == label }.name}" },
+        ) { label ->
+            choose(tabs.first { it.label == label })
+        }
+        return
+    }
     val scrolling = tabs.size > 3
     val content: @Composable () -> Unit = {
         tabs.forEach { tab ->

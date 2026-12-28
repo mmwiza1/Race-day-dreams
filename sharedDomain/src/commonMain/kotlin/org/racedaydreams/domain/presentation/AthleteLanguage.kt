@@ -63,7 +63,7 @@ object AthleteLanguage {
             WorkoutCategory.RACE_PACE_RUN ->
                 "Practise the planned race effort for the sections shown. Only use a pace target when one is provided."
             WorkoutCategory.TIME_TRIAL ->
-                "This is a timed effort to review your current performance. Follow the prescribed effort; a maximal effort is not assumed."
+                "This is a timed effort to review your current performance. Follow the effort shown; it need not be your maximum."
             WorkoutCategory.RACE ->
                 "Choose how to approach your race. Any targets are guidance, not a guaranteed result."
             WorkoutCategory.CUSTOM_RUN ->

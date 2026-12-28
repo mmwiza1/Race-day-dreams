@@ -61,7 +61,7 @@ fun SharedBodyMeasurementsContent(
         QuietNote(
             "Optional measurements and general adult nutrition guidance. Your programme works without them."
         )
-        if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (state.busy) CoachBusy("Updating your measurements")
         FormMessage(state.error)
         state.notice?.let {
             Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })

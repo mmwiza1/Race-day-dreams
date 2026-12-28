@@ -227,7 +227,7 @@ class BodyMeasurementsScreenTest {
         compose.onNodeWithText("A general daily range", substring = true).assertDoesNotExist()
         compose.onNodeWithText("Choose or record a weight").performScrollTo().performClick()
         compose
-            .onNodeWithText("Retained import; permission is not currently granted.")
+            .onNodeWithText("Imported earlier; permission is off now.")
             .performScrollTo()
             .assertIsDisplayed()
         compose.onNodeWithText("Use this weight for guidance").performScrollTo().assertIsDisplayed()

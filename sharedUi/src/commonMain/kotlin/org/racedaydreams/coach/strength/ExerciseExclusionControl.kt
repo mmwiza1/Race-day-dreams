@@ -53,7 +53,7 @@ fun ExerciseExclusionControl(
                     verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     Text(
-                        "This changes future selection only. Existing prescriptions and recorded evidence stay intact. You can restore the exercise at any time."
+                        "This changes future choices only. Planned and recorded workouts stay as they are. You can bring the exercise back at any time."
                     )
                     Reason.values().forEach { value ->
                         CoachFilterChip(

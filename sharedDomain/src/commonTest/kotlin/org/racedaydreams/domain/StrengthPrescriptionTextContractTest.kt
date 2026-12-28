@@ -166,11 +166,8 @@ class StrengthPrescriptionTextContractTest {
             "Complete 1 set of 1 minute and 1 second.",
             Text.instructions(timedSlot).first(),
         )
-        assertTrue(Text.instructions(timedSlot).contains("No rest is prescribed between sets."))
-        assertEquals(
-            listOf("No external weight is prescribed for this exercise."),
-            Text.weight(timedSlot, null),
-        )
+        assertTrue(Text.instructions(timedSlot).contains("No rest is set between sets."))
+        assertEquals(listOf("This exercise uses no added weight."), Text.weight(timedSlot, null))
         val carry = ExerciseCatalog.definition("farmers-carry")!!.exercise()
         val distance =
             GymWorkoutDefinition.Slot(
@@ -183,7 +180,7 @@ class StrengthPrescriptionTextContractTest {
         assertTrue(
             Text.instructions(timedSlot.copy(target = null))
                 .single()
-                .contains("No set or effort target is prescribed")
+                .contains("It has no set or effort target")
         )
     }
 

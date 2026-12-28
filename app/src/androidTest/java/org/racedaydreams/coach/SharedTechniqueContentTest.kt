@@ -36,7 +36,7 @@ class SharedTechniqueContentTest {
         compose.onNodeWithText("Common mistakes").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("About this guidance").performScrollTo().assertIsDisplayed()
         val explanation =
-            "General technique guidance. Start conservatively and seek qualified in-person coaching if you are unsure about a movement. Illustrations are general guidance, not individual form assessment or an exact joint-angle prescription."
+            "General technique guidance. Start conservatively and seek qualified in-person coaching if you are unsure about a movement. Pictures are general guidance, not an assessment of your form or exact joint angles."
         compose.onNodeWithText(explanation).assertDoesNotExist()
         compose.onNodeWithText("About this guidance").performClick()
         compose.onNodeWithText(explanation).performScrollTo().assertIsDisplayed()

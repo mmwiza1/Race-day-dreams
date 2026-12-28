@@ -56,7 +56,7 @@ fun SharedLiveRecordedRoute(projection: PreparedLiveRoute?, unavailable: Boolean
                     Text(
                         "Route preview is temporarily unavailable. Recording controls are still available."
                     )
-                prepared == null -> Text("Loading saved GPS evidence…")
+                prepared == null -> Text("Loading your route…")
                 prepared.xy.size < 2 ->
                     Text(
                         "Your route will appear after two usable GPS observations have been saved."
@@ -72,7 +72,7 @@ fun SharedLiveRecordedRoute(projection: PreparedLiveRoute?, unavailable: Boolean
                 }
             }
             Text(
-                "Offline route outline · no street map. Shows accepted GPS evidence saved so far; updates while this view is visible.",
+                "Route outline without a street map. Shows the GPS points saved so far and updates while it is open.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

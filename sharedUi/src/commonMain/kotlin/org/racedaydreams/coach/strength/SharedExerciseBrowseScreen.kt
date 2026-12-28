@@ -826,7 +826,7 @@ private fun CustomExerciseDialog(
                     }
                 }
                 Text(
-                    "Custom exercises retain their own logging, history and valid PB categories. Equipment and movement classification is not inferred from the name.",
+                    "Your own exercises keep their own history and PBs. The app does not guess equipment or movement from the name.",
                     style = MaterialTheme.typography.bodySmall,
                 )
                 FormMessage(error)

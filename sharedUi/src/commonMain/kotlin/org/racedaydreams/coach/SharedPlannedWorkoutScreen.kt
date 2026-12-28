@@ -39,7 +39,7 @@ fun SharedWorkoutCard(
         Text(
             workout.distanceKm()?.let { presentation.distance(it * 1000) }
                 ?: workout.duration()?.let { "${it.getSeconds() / 60} min" }
-                ?: "Prescription in detail"
+                ?: "Workout in detail"
         )
         TextButton(onClick = open, modifier = Modifier.heightIn(min = 48.dp)) {
             Text("View workout and purpose")
@@ -81,7 +81,7 @@ fun SharedPlannedWorkoutScreen(
         } else if (workout == null) {
             CoachHeading("Workout unavailable")
             Text(
-                "The current programme no longer contains this workout. Completed prescriptions remain linked to their preserved version."
+                "This workout is no longer in your programme. Workouts you completed keep the version you followed."
             )
         } else {
             val goal = version.goalFor(workout, state.races)
@@ -314,7 +314,7 @@ fun SharedPlannedWorkoutScreen(
             WhyDetails(workout.note() ?: "No explanation was recorded.", "Why this workout?")
             Text("Goal: ${goal.distance().label()} · ${goal.mode().label()}")
             Text(
-                "You can run a different workout, take it easy or rest. Record what actually happened; your original prescription is retained. No session is blocked by a recommendation."
+                "You can run a different workout, take it easy or rest. Record what actually happened; the original workout is kept. A recommendation never blocks a session."
             )
             val counted = PhysicalRunSessions.reviewedEvidence(state.activities)
             val actual = counted.firstOrNull { it.plannedWorkoutId() == workout.id() }

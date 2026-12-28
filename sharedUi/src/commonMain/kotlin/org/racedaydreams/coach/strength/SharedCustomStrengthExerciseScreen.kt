@@ -40,7 +40,7 @@ fun SharedCustomStrengthExerciseScreen(
         Text(
             "Define the movement you want to log or add to your own programme. Existing exercises and history are unchanged."
         )
-        if (state.loading || state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (state.loading || state.busy) CoachBusy("Saving your exercise")
         (error ?: state.error)?.let {
             Text(
                 it,
@@ -109,7 +109,7 @@ fun SharedCustomStrengthExerciseScreen(
         SemanticCard(Tile.Insight) {
             Text("Your definition", style = MaterialTheme.typography.titleMedium)
             Text(
-                "Logging, history and valid recorded PBs are supported. There is no app-authored technique guide, estimated 1RM or automatic progression for a custom movement. Generated programmes continue to use the canonical catalogue."
+                "Logging, history and valid recorded PBs are supported. Your own exercise has no technique guide, estimated 1RM or automatic progression. Programmes planned for you use the app's own exercises."
             )
         }
         Button(

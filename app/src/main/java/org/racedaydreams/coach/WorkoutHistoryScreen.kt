@@ -4,6 +4,7 @@ package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -17,7 +18,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.racedaydreams.data.WorkoutHistoryStore
-import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.activity.WorkoutHistoryQuery
 
 @Composable
@@ -27,12 +27,14 @@ fun WorkoutHistoryScreen(
     openStrength: (String) -> Unit,
     initialKind: String = "ALL",
 ) {
-    var kind by rememberSaveable { mutableStateOf(initialKind) }
-    var query by rememberSaveable { mutableStateOf("") }
-    var type by rememberSaveable { mutableStateOf("") }
-    var from by rememberSaveable { mutableStateOf("") }
-    var through by rememberSaveable { mutableStateOf("") }
-    var more by rememberSaveable { mutableIntStateOf(20) }
+    var filter by
+        rememberSaveable(stateSaver = WorkoutHistoryFilter.Saver) {
+            mutableStateOf(WorkoutHistoryFilter(WorkoutHistoryQuery.Kind.valueOf(initialKind)))
+        }
+    var more by rememberSaveable { mutableIntStateOf(0) }
+    // How much was on screen, so coming back from a workout returns to the same place.
+    var seen by rememberSaveable { mutableIntStateOf(0) }
+    val listState = rememberLazyListState()
     val prescriptions =
         remember(state.planVersions) {
             state.planVersions.flatMap { it.plan().workouts() }.distinctBy { it.id() }
@@ -43,17 +45,7 @@ fun WorkoutHistoryScreen(
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var loadedKey by remember { mutableStateOf<List<Any?>?>(null) }
-    val queryKey =
-        listOf(
-            kind,
-            query,
-            type,
-            from,
-            through,
-            state.activities,
-            state.strengthSessions,
-            state.planVersions,
-        )
+    val queryKey = listOf(filter, state.activities, state.strengthSessions, state.planVersions)
     LaunchedEffect(queryKey, more) {
         val append = loadedKey == queryKey
         if (!append) {
@@ -68,23 +60,25 @@ fun WorkoutHistoryScreen(
                 withContext(Dispatchers.IO) {
                     WorkoutHistoryStore(context)
                         .page(
-                            WorkoutHistoryQuery.Kind.valueOf(kind),
-                            type.takeIf { it.isNotBlank() }?.let(WorkoutCategory::valueOf),
-                            query,
-                            from.takeIf { it.isNotBlank() }?.let(LocalDate::parse),
-                            through.takeIf { it.isNotBlank() }?.let(LocalDate::parse),
+                            filter.kind,
+                            filter.type,
+                            filter.query,
+                            filter.from.takeIf { it.isNotBlank() }?.let(LocalDate::parse),
+                            filter.through.takeIf { it.isNotBlank() }?.let(LocalDate::parse),
                             prescriptions,
                             if (append) next else null,
+                            limit = if (append) 30 else seen.coerceIn(30, 100),
                             versions = state.planVersions,
                         )
                 }
             rows = if (append) rows + result.rows else result.rows
             next = result.next
+            seen = rows.size
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
             error =
-                "History could not be loaded. Check the date range and try again; your records are retained."
+                "History could not be loaded. Check the dates and try again. Your records are safe."
         } finally {
             loading = false
         }
@@ -92,167 +86,88 @@ fun WorkoutHistoryScreen(
     Box(Modifier.fillMaxSize(), contentAlignment = Alignment.TopCenter) {
         // Filters share the list's scroll viewport, so expanded controls do not hide history at
         // 200%.
-        LazyColumn(
-            Modifier.fillMaxHeight().widthIn(max = 840.dp).fillMaxWidth().imePadding(),
-            contentPadding = PaddingValues(20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-        ) {
-            item {
-                // The header takes the colour of the selected kind, as Progress does for its tab.
-                val strengthOnly = kind == WorkoutHistoryQuery.Kind.STRENGTH.name
-                ScreenHeader(
-                    if (strengthOnly) Discipline.STRENGTH else Discipline.RUNNING,
-                    if (strengthOnly) Glyph.DUMBBELL else Glyph.LIST,
-                    "Your recorded training",
-                    "Workout history",
-                )
-            }
-            item {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                ) {
-                    WorkoutHistoryQuery.Kind.values().forEach { k ->
-                        CoachFilterChip(
-                            selected = kind == k.name,
-                            onClick = {
-                                kind = k.name
-                                more = 20
-                            },
-                            label = { Text(k.name.lowercase().replaceFirstChar { it.uppercase() }) },
-                        )
+        // Nothing is drawn before the first rows, or the list would forget its place.
+        if (loadedKey == null || (loading && rows.isEmpty() && listState.firstVisibleItemIndex > 0))
+            Column(Modifier.fillMaxWidth().padding(20.dp)) { CoachLoading("Loading your history…") }
+        else
+            LazyColumn(
+                state = listState,
+                modifier =
+                    Modifier.fillMaxHeight().widthIn(max = 840.dp).fillMaxWidth().imePadding(),
+                contentPadding = PaddingValues(20.dp),
+                verticalArrangement = Arrangement.spacedBy(12.dp),
+            ) {
+                item {
+                    // The header takes the colour of the selected kind, as Progress does for its
+                    // tab.
+                    val strengthOnly = filter.kind == WorkoutHistoryQuery.Kind.STRENGTH
+                    ScreenHeader(
+                        if (strengthOnly) Discipline.STRENGTH else Discipline.RUNNING,
+                        if (strengthOnly) Glyph.DUMBBELL else Glyph.LIST,
+                        "Your recorded training",
+                        "Workout history",
+                    )
+                }
+                item(key = "filters") {
+                    WorkoutHistoryFilters(filter) {
+                        filter = it
+                        seen = 0
                     }
                 }
-            }
-            item {
-                var filters by rememberSaveable { mutableStateOf(false) }
-                TextButton(
-                    onClick = { filters = !filters },
-                    modifier = Modifier.heightIn(min = 48.dp),
-                ) {
-                    Text("Search and date filters")
+                error?.let { message ->
+                    item {
+                        Text(message)
+                        TextButton(onClick = { more++ }) { Text("Try again") }
+                    }
                 }
-                if (filters) {
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        CoachTextInput(
-                            "Strength exercise or alias",
-                            query,
-                            {
-                                query = it
-                                more = 20
-                            },
-                        )
-                        CoachDateField(
-                            "From (optional)",
-                            from,
-                            {
-                                from = it
-                                more = 20
-                            },
-                        )
-                        CoachDateField(
-                            "Through (optional)",
-                            through,
-                            {
-                                through = it
-                                more = 20
-                            },
-                        )
-                        var types by remember { mutableStateOf(false) }
-                        Box {
-                            OutlinedButton(onClick = { types = true }) {
-                                Text(
-                                    type
-                                        .takeIf { it.isNotBlank() }
-                                        ?.let { workoutName(WorkoutCategory.valueOf(it)) }
-                                        ?: "All run types"
-                                )
-                            }
-                            DropdownMenu(expanded = types, onDismissRequest = { types = false }) {
-                                DropdownMenuItem(
-                                    text = { Text("All run types") },
-                                    onClick = {
-                                        type = ""
-                                        types = false
-                                    },
-                                )
-                                WorkoutCategory.values().forEach { t ->
-                                    DropdownMenuItem(
-                                        text = { Text(workoutName(t)) },
-                                        onClick = {
-                                            type = t.name
-                                            types = false
-                                            more = 20
-                                        },
+                item {
+                    Text(
+                        "${rows.size} workouts loaded",
+                        style = MaterialTheme.typography.labelLarge,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                if (rows.isEmpty() && !loading && error == null)
+                    item {
+                        RecordedWorkoutSummaryRow(Discipline.RUNNING, Glyph.LIST) {
+                            RowDetail(
+                                "No workouts match. Try a wider range or clear the filters.",
+                                MaterialTheme.colorScheme.onSurface,
+                            )
+                        }
+                    }
+                // Rows arrive newest first; group them under month labels. Each row keeps its own
+                // date,
+                // so a row is still found and announced by its day.
+                rows
+                    .groupBy { java.time.YearMonth.from(it.date) }
+                    .forEach { (month, entries) ->
+                        item(key = "month:$month") {
+                            HistoryDateLabel(
+                                month.format(
+                                    java.time.format.DateTimeFormatter.ofPattern(
+                                        "MMMM uuuu",
+                                        java.util.Locale.UK,
                                     )
-                                }
-                            }
-                        }
-                        TextButton(
-                            onClick = {
-                                query = ""
-                                type = ""
-                                from = ""
-                                through = ""
-                            }
-                        ) {
-                            Text("Clear filters")
-                        }
-                    }
-                }
-            }
-            error?.let { message ->
-                item {
-                    Text(message)
-                    TextButton(onClick = { more++ }) { Text("Try again") }
-                }
-            }
-            item {
-                Text(
-                    "${rows.size} workouts loaded",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            if (rows.isEmpty() && !loading && error == null)
-                item {
-                    RecordedWorkoutSummaryRow(Discipline.RUNNING, Glyph.LIST) {
-                        RowDetail(
-                            "No workouts match. Try a wider range, or record a workout.",
-                            MaterialTheme.colorScheme.onSurface,
-                        )
-                    }
-                }
-            // Rows arrive newest first; group them under month labels. Each row keeps its own date,
-            // so a row is still found and announced by its day.
-            rows
-                .groupBy { java.time.YearMonth.from(it.date) }
-                .forEach { (month, entries) ->
-                    item(key = "month:$month") {
-                        HistoryDateLabel(
-                            month.format(
-                                java.time.format.DateTimeFormatter.ofPattern(
-                                    "MMMM uuuu",
-                                    java.util.Locale.UK,
                                 )
                             )
-                        )
+                        }
+                        items(entries.size, key = { entries[it].kind.name + entries[it].id }) {
+                            index ->
+                            WorkoutHistoryRow(entries[index], state, openRun, openStrength)
+                        }
                     }
-                    items(entries.size, key = { entries[it].kind.name + entries[it].id }) { index ->
-                        WorkoutHistoryRow(entries[index], state, openRun, openStrength)
+                if (loading) item { CoachLoading("Loading more activities…") }
+                else if (next != null)
+                    item {
+                        TextButton(
+                            onClick = { more++ },
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        ) {
+                            Text("Load more")
+                        }
                     }
-                }
-            if (loading) item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-            else if (next != null)
-                item {
-                    TextButton(
-                        onClick = { more++ },
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) {
-                        Text("Load more")
-                    }
-                }
-        }
+            }
     }
 }
 

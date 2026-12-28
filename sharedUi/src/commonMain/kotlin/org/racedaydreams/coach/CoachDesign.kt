@@ -7,8 +7,12 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.text
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.unit.dp
 
 /** Shared 4/8dp rhythm. Keep text and control heights intrinsic at large font sizes. */
@@ -48,7 +52,13 @@ fun CoachFilterChip(
 
 /** Section tabs whose full labels always show, at any width and text size. */
 @Composable
-fun CoachSectionTabs(options: List<String>, selected: String, choose: (String) -> Unit) {
+fun CoachSectionTabs(
+    options: List<String>,
+    selected: String,
+    spoken: (String) -> String = { it },
+    tag: (String) -> String? = { null },
+    choose: (String) -> Unit,
+) {
     // Tabs wrap to another line instead of running off a narrow screen or large text (UI-07).
     androidx.compose.foundation.layout.FlowRow(
         Modifier.fillMaxWidth().selectableGroup(),
@@ -60,12 +70,15 @@ fun CoachSectionTabs(options: List<String>, selected: String, choose: (String) -
             Column(
                 Modifier.width(IntrinsicSize.Max)
                     .heightIn(min = CoachSpace.Touch)
+                    .then(tag(option)?.let { Modifier.testTag(it) } ?: Modifier)
                     .selectable(chosen, role = Role.Tab, onClick = { choose(option) }),
                 verticalArrangement = Arrangement.Center,
             ) {
                 Text(
                     option,
-                    Modifier.padding(horizontal = 10.dp, vertical = 10.dp),
+                    Modifier.padding(horizontal = 10.dp, vertical = 10.dp).semantics {
+                        text = AnnotatedString(spoken(option))
+                    },
                     style = MaterialTheme.typography.titleSmall,
                     color =
                         if (chosen) MaterialTheme.colorScheme.primary

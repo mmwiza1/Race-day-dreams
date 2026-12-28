@@ -84,7 +84,7 @@ data class GoalSetup(
 
     private fun requireStrategy() =
         require(answers.strategy != TrainingStrategy.PERFORMANCE || canSelectPerformance) {
-            "Current training evidence does not support selecting Performance. Choose another strategy or review your running baseline; your race goal is unchanged."
+            "Your recent running does not support Performance yet. Choose another strategy or review your running baseline. Your race goal is unchanged."
         }
 
     /** Throws a readable message while the answers are incomplete. */

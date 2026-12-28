@@ -15,7 +15,7 @@ object StrengthPrescriptionText {
         val target =
             slot.target()
                 ?: return Immutable.list(
-                    "Choose your own task for this exercise. No set or effort target is prescribed."
+                    "Choose your own task for this exercise. It has no set or effort target."
                 )
         val lines = mutableListOf<String>()
         val task =
@@ -31,7 +31,7 @@ object StrengthPrescriptionText {
         )
         target.restSeconds()?.let {
             lines.add(
-                if (it == 0) "No rest is prescribed between sets."
+                if (it == 0) "No rest is set between sets."
                 else "Rest for ${duration(it.toLong())} between sets."
             )
         }
@@ -52,7 +52,7 @@ object StrengthPrescriptionText {
             slot.exercise().mode() == StrengthExercise.Mode.BODYWEIGHT &&
                 slot.exercise().id() != "rowing-machine"
         )
-            lines.add("Use your body weight; no added weight is prescribed.")
+            lines.add("Use your body weight, without added weight.")
         return Immutable.copyList(lines)
     }
 
@@ -120,7 +120,7 @@ object StrengthPrescriptionText {
             !slot.exercise().measurement().usesLoad() ||
                 slot.exercise().mode() == StrengthExercise.Mode.BODYWEIGHT
         )
-            return Immutable.list("No external weight is prescribed for this exercise.")
+            return Immutable.list("This exercise uses no added weight.")
         val lines = mutableListOf<String>()
         val current = slot.target()?.referenceLoadKg()
         val next = proposed?.referenceLoadKg()

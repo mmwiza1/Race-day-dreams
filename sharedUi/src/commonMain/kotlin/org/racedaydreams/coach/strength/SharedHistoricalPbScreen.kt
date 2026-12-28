@@ -35,7 +35,7 @@ fun SharedHistoricalPbScreen(
     CoachPage {
         CoachHeading("Historical PBs")
         Text(
-            "Self-reported results from before you used the app. They count as personal bests but stay separate from recorded workout evidence.",
+            "Self-reported results from before you used the app. They count as personal bests but stay separate from your recorded workouts.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

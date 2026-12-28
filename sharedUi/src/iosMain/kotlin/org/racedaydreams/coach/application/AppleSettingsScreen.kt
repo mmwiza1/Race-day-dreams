@@ -525,7 +525,7 @@ private fun AppleRecordingStorage(documents: AppleBackupDocuments) {
             current == null -> Text("Checking recording storage…")
             else -> {
                 AppleRetentionPreferences(documents) { usage = it }
-                Text("${current.activityRows} activity summaries retained")
+                Text("${current.activityRows} activity summaries saved")
                 Text(
                     "${current.pointRows} recorded points and ${current.eventRows} recording events"
                 )

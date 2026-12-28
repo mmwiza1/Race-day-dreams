@@ -46,7 +46,7 @@ data class StructuredStepReview(
                     when (end?.type) {
                         "STEP_COMPLETED" -> "Completed"
                         "STEP_SKIPPED" -> "Skipped by runner"
-                        else -> "Not completed in retained evidence"
+                        else -> "Not completed"
                     },
                     observed,
                     pace,
@@ -84,7 +84,7 @@ fun SharedStructuredRunSection(
             style = MaterialTheme.typography.titleLarge,
         )
         WhyDetails(
-            "Compared with the exact preserved prescription; later plan edits do not change this record. Recovery averages are never compared with work targets.",
+            "Compared with the workout as it was planned. Later plan changes do not alter this. Recoveries are not compared with work targets.",
             "About this analysis",
         )
         val work =
@@ -126,8 +126,7 @@ fun SharedStructuredRunSection(
                 Text(
                     "${PaceCalculator.formatTime(Durations.ofMillis(millis))} active · ${RunDetailText.decimal(metres)} m"
                 )
-                if (row.pace == null)
-                    Text("Step pace needs uninterrupted detailed distance evidence.")
+                if (row.pace == null) Text("Step pace needs a recording without gaps.")
                 else Text("Step average ${RunDetailText.pace(row.pace)}/km")
                 row.comparison?.let { Text(it) }
             }
@@ -147,7 +146,7 @@ private fun RaceResult(
     saveResult: (RecordedResult) -> Unit,
 ) {
     val target = run.targetSeconds
-    target?.let { Text("Preserved goal: ${time(it)}") }
+    target?.let { Text("Goal at the time: ${time(it)}") }
     val low = run.predictionLow
     val high = run.predictionHigh
     if (low != null && high != null) Text("Pre-race estimate: ${time(low)}–${time(high)}")
@@ -164,7 +163,7 @@ private fun RaceResult(
             Text(
                 if (seconds <= target) "You achieved your goal by ${time(target-seconds)}."
                 else
-                    "Official result was ${time(seconds-target)} beyond the selected target. Your GPS evidence is unchanged."
+                    "Official result was ${time(seconds-target)} beyond the selected target. Your GPS recording is unchanged."
             )
         }
         return
@@ -195,7 +194,7 @@ private fun RaceResult(
                         run.raceName.orEmpty(),
                         ResultSource.OFFICIAL_CHIP,
                         activity.id(),
-                        "Official result entered separately from GPS evidence.",
+                        "Official result entered separately from your GPS recording.",
                     )
                 )
                 error = null

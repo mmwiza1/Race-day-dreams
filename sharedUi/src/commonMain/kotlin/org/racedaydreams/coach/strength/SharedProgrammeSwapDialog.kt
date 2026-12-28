@@ -52,8 +52,10 @@ fun SharedProgrammeSwapDialog(
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(review.original.name(), style = MaterialTheme.typography.titleLarge)
-                    Text("Save a future proposal. Your programme changes only after activation.")
-                    if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    Text(
+                        "Save a change for later workouts. Your programme changes only when you start it."
+                    )
+                    if (state.busy) CoachBusy("Saving your proposal")
                     state.error?.let {
                         Text(
                             it,
@@ -110,7 +112,7 @@ fun SharedProgrammeSwapDialog(
                                     ?: if (supported)
                                         "No comparable alternative matches this context. Review equipment, exclusions or the programme before changing it."
                                     else
-                                        "No automatic match is inferred for this custom or retained task. Add a replacement with fresh targets to the dated workout, then remove this slot. History remains preserved."
+                                        "The app cannot match your own exercise. Add a replacement with new targets to the workout, then remove this one. Your history is kept."
                             )
                         }
                     }
@@ -175,9 +177,9 @@ fun SharedProgrammeSwapDialog(
                                 }
                                 Text(
                                     if (allFuture)
-                                        "Earlier and completed workouts are excluded. Each phase retains its own rep, effort and rest targets."
+                                        "Earlier and completed workouts are excluded. Each phase keeps its own rep, effort and rest targets."
                                     else
-                                        "Only this dated workout changes. Other future workouts remain as prescribed."
+                                        "Only this dated workout changes. Other future workouts stay as planned."
                                 )
                                 Text(
                                     "Load references are cleared. Choose and record your actual load when training."

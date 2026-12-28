@@ -78,7 +78,7 @@ fun SharedBaselineSummaryCard(
             "Baseline confidence: ${baseline.confidence().name.lowercase().replaceFirstChar { it.uppercase() }}"
         )
         WhyDetails(
-            "Confidence describes the amount, recency and quality of evidence. It is not a probability of race success.",
+            "Confidence describes how much recent, reliable training this is based on. It is not your chance of race success.",
             "About confidence",
         )
     }

@@ -172,7 +172,7 @@ class SharedAppleHealthGateway(
                 HealthSyncResult(
                     HealthSyncStatus.UNAVAILABLE,
                     message =
-                        "Apple Health is unavailable. Manual details and retained training remain available.",
+                        "Apple Health is unavailable. You can still enter details yourself, and your training is safe.",
                 )
             )
         val wantWorkouts = !bodyOnly && selectedWorkouts()
@@ -215,7 +215,7 @@ class SharedAppleHealthGateway(
         if (!inScope)
             throw HealthReadFailure(
                 HealthSyncFailure.PROVIDER_ERROR,
-                "Apple Health returned evidence outside the selected read scope. History is unchanged.",
+                "Apple Health returned data that was not asked for. Your history is unchanged.",
             )
         stage("save")
         val importedAt = now()

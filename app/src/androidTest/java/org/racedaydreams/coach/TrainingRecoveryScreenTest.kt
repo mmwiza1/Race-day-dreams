@@ -69,7 +69,7 @@ class TrainingRecoveryScreenTest {
         // C-R05: the ▾/▴ glyph is visual only; the state description carries its meaning.
         compose.onAllNodesWithText("▾", substring = true).assertCountEquals(0)
         compose
-            .onNodeWithText("Supporting evidence")
+            .onNodeWithText("What this is based on")
             .performScrollTo()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Collapsed"))
             .performClick()
@@ -78,7 +78,7 @@ class TrainingRecoveryScreenTest {
             .performScrollTo()
             .assertIsDisplayed()
         compose
-            .onNodeWithText("Supporting evidence")
+            .onNodeWithText("What this is based on")
             .performScrollTo()
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Expanded"))
             .performClick()

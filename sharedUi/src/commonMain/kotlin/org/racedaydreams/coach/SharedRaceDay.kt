@@ -188,14 +188,14 @@ fun SharedRaceDay(
         )
     }
     ExpressiveSection(
-        "Estimated capability",
+        "Estimated finish time",
         Glyph.TREND,
         ChartHue.TEAL,
         caption = "From your comparable recorded runs and results",
     ) {
         prediction?.let { p ->
             Text(
-                if (p.lowSeconds() == null) "Not enough comparable evidence yet"
+                if (p.lowSeconds() == null) "Not enough comparable running yet"
                 else
                     "${PaceCalculator.formatTime(Durations.ofSeconds(requireNotNull(p.lowSeconds())))}–${PaceCalculator.formatTime(Durations.ofSeconds(requireNotNull(p.highSeconds())))}",
                 style =

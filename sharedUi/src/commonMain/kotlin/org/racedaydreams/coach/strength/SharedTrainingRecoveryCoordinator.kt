@@ -121,7 +121,7 @@ class SharedTrainingRecoveryCoordinator(
                         it.copy(
                             busy = false,
                             error =
-                                "Could not review the local evidence. Your programme is unchanged.",
+                                "Your recovery options could not be worked out. Your programme is unchanged.",
                         )
                     }
                 }
@@ -154,7 +154,7 @@ class SharedTrainingRecoveryCoordinator(
                                     fresh.state.conflicts == seen.conflicts &&
                                     fresh.state.alternatives == seen.alternatives
                             ) {
-                                "Evidence or programming changed. Refresh and review the new guidance first."
+                                "Your training or programme changed. Refresh and review the new guidance first."
                             }
                             val previous =
                                 fresh.state.programme

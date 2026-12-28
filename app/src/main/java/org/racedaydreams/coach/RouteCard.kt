@@ -82,7 +82,7 @@ fun RecordedRouteCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            LinearProgressIndicator(Modifier.fillMaxWidth())
+            CoachBusy("Loading the route")
         }
         return
     }
@@ -94,7 +94,7 @@ fun RecordedRouteCard(
             SectionLabel("Detailed recording removed", Glyph.FLAG, ChartHue.BLUE)
             Panel {
                 Text(
-                    "You removed this run's raw GPS and sensor detail through storage cleanup. Your original distance, timing, summary and PB evidence are retained. No map or sample-based splits have been recreated."
+                    "You removed this run's raw GPS and sensor detail through storage cleanup. The distance, times, summary and PBs are kept. The map and detailed splits are gone."
                 )
                 Text("Only a compatible backup containing the original detail can restore it.")
             }
@@ -300,7 +300,7 @@ fun RecordedRouteCard(
     SectionLabel("Route story", Glyph.SPARK, ChartHue.BLUE)
     Panel {
         if (story.isEmpty())
-            Text("Not enough uninterrupted distance evidence for pacing observations.")
+            Text("Not enough of this run was recorded without gaps to describe its pacing.")
         else story.take(2).forEach { Text(it) }
         pauses.take(2).forEach {
             Text("Explicit pause near ${decimal(it.metres/1000)} km · ${it.duration/1000} sec")

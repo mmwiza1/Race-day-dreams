@@ -110,7 +110,7 @@ fun SharedAssessmentScreen(
                 Text("Save completed assessment")
             }
             Text(
-                "No splits, HR, cadence or elevation are invented. When reliable imported samples exist, they can provide additional analysis."
+                "Splits, heart rate, cadence and elevation are never guessed. A detailed imported recording can add them."
             )
             Text(
                 "If you experience chest pain, fainting, severe difficulty breathing or serious injury symptoms, stop exercise and seek appropriate medical advice."

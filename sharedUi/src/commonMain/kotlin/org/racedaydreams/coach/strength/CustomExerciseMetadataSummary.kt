@@ -8,7 +8,5 @@ import org.racedaydreams.domain.strength.CustomStrengthExercise
 fun CustomExerciseMetadataSummary(metadata: CustomStrengthExercise) {
     Text("${metadata.bodyArea().label()} · ${metadata.role().label()}")
     metadata.notes()?.let { Text(it) }
-    Text(
-        "User-defined movement. No app-authored technique, estimated 1RM or automatic progression is inferred."
-    )
+    Text("Your own movement. It has no technique guide, estimated 1RM or automatic progression.")
 }

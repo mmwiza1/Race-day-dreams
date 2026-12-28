@@ -35,7 +35,7 @@ fun SharedTrainingRecoveryContent(
             TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) { Text("Back") }
         ScreenHeader(Discipline.RECOVERY, Glyph.BODY, "Recovery", "Recovery & training balance")
         QuietNote("Useful options from your recorded training. You decide what feels appropriate.")
-        if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (state.busy) CoachBusy("Updating your recovery options")
         state.error?.let {
             Text(
                 it,
@@ -78,13 +78,15 @@ fun SharedTrainingRecoveryContent(
                     ) {
                         Text("Preview a lighter week")
                     }
-                OutlinedButton(
-                    onClick = onKeep,
-                    enabled = !state.busy,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
-                ) {
-                    Text("Keep my current programme")
-                }
+                // An answer is offered only when there is a question about a programme (UX-09).
+                if (state.canReviewLighterWeek || state.programme != null && review.reviewToday())
+                    OutlinedButton(
+                        onClick = onKeep,
+                        enabled = !state.busy,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 52.dp),
+                    ) {
+                        Text("Keep my current programme")
+                    }
             }
             ExpressiveSection("Why this guidance?", Glyph.TREND, ChartHue.TEAL) {
                 Text(
@@ -102,11 +104,11 @@ fun SharedTrainingRecoveryContent(
                             stateDescription = if (evidence) "Expanded" else "Collapsed"
                         },
                 ) {
-                    DisclosureLabel("Supporting evidence", evidence)
+                    DisclosureLabel("What this is based on", evidence)
                 }
                 if (evidence) {
                     if (review.evidence().isEmpty())
-                        Text("No qualifying demanding-training evidence is available.")
+                        Text("No recent demanding training is recorded.")
                     review.evidence().forEach { row ->
                         Text(instantLabel(requireNotNull(row.at())) + " · " + row.explanation())
                     }
@@ -167,7 +169,7 @@ fun SharedTrainingRecoveryContent(
             enabled = !state.busy,
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("Refresh local evidence")
+            Text("Refresh")
         }
     }
 }
@@ -177,7 +179,7 @@ fun SharedTrainingRecoveryContent(
  * button's "Expanded"/"Collapsed" state already says what the glyph shows.
  */
 @Composable
-private fun DisclosureLabel(label: String, expanded: Boolean) {
+internal fun DisclosureLabel(label: String, expanded: Boolean) {
     Text(label)
     Text(if (expanded) " ▴" else " ▾", modifier = Modifier.clearAndSetSemantics {})
 }

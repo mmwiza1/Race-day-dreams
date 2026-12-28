@@ -225,7 +225,7 @@ fun AppleRecordingScreen(
         } else if (recovery != null) {
             CoachCard {
                 Text("Interrupted recording")
-                Text("Retained elapsed time: ${recordingTime(recovery.elapsedMillis)}")
+                Text("Time recorded: ${recordingTime(recovery.elapsedMillis)}")
                 Text("Active time: ${recordingTime(recovery.activeMillis)}")
                 Text(
                     "${recovery.pointCount} saved GPS observations. Time after the last save is unavailable."
@@ -235,10 +235,10 @@ fun AppleRecordingScreen(
                 val timeOnly = recovery.pointCount < 2
                 if (timeOnly)
                     Text(
-                        "No usable GPS route was retained. Saving keeps the time only; distance and pace stay unavailable."
+                        "No usable GPS route was recorded. Saving keeps the time only; distance and pace stay unavailable."
                     )
                 if (!working) {
-                    CoachButton(if (timeOnly) "Save as time-only run" else "Save retained run") {
+                    CoachButton(if (timeOnly) "Save as time-only run" else "Save run so far") {
                         command { saved(recorder.saveInterrupted(recovery.session)) }
                     }
                 }

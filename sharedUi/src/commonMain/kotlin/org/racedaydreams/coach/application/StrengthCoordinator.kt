@@ -118,7 +118,7 @@ class StrengthCoordinator(
         plannedDate: LocalDate? = null,
     ) =
         operations.submit(
-            "Strength workout saved. PB history is derived from retained sets.",
+            "Strength workout saved. Your PBs come from your saved sets.",
             onSuccess,
         ) {
             coaching.transaction(
@@ -165,9 +165,7 @@ class StrengthCoordinator(
         }
 
     fun saveExercise(exercise: StrengthExercise) =
-        operations.submit(
-            "Exercise saved. Recorded sessions retain their original exercise definition."
-        ) {
+        operations.submit("Exercise saved. Workouts you already recorded are unchanged.") {
             coaching.saveExercise(exercise)
         }
 

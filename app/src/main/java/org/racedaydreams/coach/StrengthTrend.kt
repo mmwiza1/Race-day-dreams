@@ -58,9 +58,8 @@ fun StrengthTrend(points: List<StrengthProgression.Point>, state: CoachUiState) 
             .semantics {
                 // A24-05: long histories are summarised; each point is reachable with actions.
                 val spoken =
-                    if (dated.size <= 8) "Recorded evidence points: $summary."
-                    else
-                        "${dated.size} recorded evidence points from ${decimal(lo)} to ${decimal(hi)}."
+                    if (dated.size <= 8) "Recorded results: $summary."
+                    else "${dated.size} recorded results from ${decimal(lo)} to ${decimal(hi)}."
                 contentDescription =
                     "Strength PB progression. $spoken Lines only connect recorded points; unknown dates are not plotted."
                 val index = dated.indexOfFirst { it.id() == selected }
@@ -115,7 +114,7 @@ fun StrengthTrend(points: List<StrengthProgression.Point>, state: CoachUiState) 
         )
     }
     Text(
-        "Recorded PB evidence · ${decimal(lo)}–${decimal(hi)} ${if(points.firstOrNull()?.category()?.startsWith("Duration")==true)"seconds"else if(points.firstOrNull()?.category()?.startsWith("Distance")==true)"metres"else if(usesMass)state.massUnit.name.lowercase()else "reps"}",
+        "Recorded PBs · ${decimal(lo)}–${decimal(hi)} ${if(points.firstOrNull()?.category()?.startsWith("Duration")==true)"seconds"else if(points.firstOrNull()?.category()?.startsWith("Distance")==true)"metres"else if(usesMass)state.massUnit.name.lowercase()else "reps"}",
         style = MaterialTheme.typography.labelSmall,
     )
     dated

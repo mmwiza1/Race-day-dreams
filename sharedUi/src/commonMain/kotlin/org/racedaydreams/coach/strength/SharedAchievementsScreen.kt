@@ -130,12 +130,12 @@ fun SharedAchievementsScreen(
                             stateDescription = if (proof) "Expanded" else "Collapsed"
                         },
                 ) {
-                    Text(if (proof) "Hide milestone evidence" else "View milestone evidence")
+                    Text(if (proof) "Hide what earned it" else "See what earned it")
                 }
                 if (proof) {
                     Text(award.kind().explanation())
                     Text(
-                        "Retained recognition from ${award.evidence().size} recorded sources. Later imports do not award it again or silently redate it."
+                        "Earned from ${award.evidence().size} recorded activities. Later imports do not award it again or change its date."
                     )
                     award.evidence().forEach { evidence ->
                         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
@@ -153,13 +153,10 @@ fun SharedAchievementsScreen(
                                     else "Open recorded workout"
                                 )
                             }
-                        if (!known)
-                            Text(
-                                "Retained source reference; this source is not currently available on this device."
-                            )
+                        if (!known) Text("This activity is not on this device now.")
                     }
                     QuietNote(
-                        "Deleting source records may leave a retained recognition reference. This is evidence from recognition time, not a claim that deleted details can be restored."
+                        "If you delete an activity, the milestone it earned stays. The deleted details cannot be brought back."
                     )
                 }
             }
@@ -183,9 +180,7 @@ fun SharedAchievementsScreen(
             QuietNote(
                 "Optional and off by default. No system notifications or missed-training reminders. Your records remain available either way."
             )
-            TextButton(onClick = { onRefresh(null) }, enabled = !loading) {
-                Text("Refresh recorded evidence")
-            }
+            TextButton(onClick = { onRefresh(null) }, enabled = !loading) { Text("Refresh") }
         }
     }
 }

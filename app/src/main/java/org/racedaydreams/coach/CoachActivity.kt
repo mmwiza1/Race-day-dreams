@@ -319,9 +319,12 @@ private fun CoachApp(
         // Same as the system Back (C-03): screens step out of their sub-sections first.
         onBack = { appBarBack(backDispatcher, nav) },
         onSettings = { nav.navigate("settings") },
+        measure = entry?.arguments?.getString("measure"),
     ) { padding ->
         Column(Modifier.fillMaxSize().padding(padding).consumeWindowInsets(padding)) {
-            if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (state.busy)
+                state.busyLabel?.let { Column(Modifier.padding(16.dp)) { CoachLoading(it) } }
+                    ?: CoachBusy("Updating your training")
             if (state.error != null && state.profile == null && state.activities.isEmpty()) {
                 Text(state.error!!, Modifier.padding(16.dp))
                 Row(Modifier.padding(horizontal = 16.dp)) {
@@ -457,7 +460,7 @@ private fun CoachApp(
                         if (uri != null) model.restoreBackup(android.net.Uri.parse(uri))
                     }
                 ) {
-                    Text("Validate and replace")
+                    Text("Check and replace")
                 }
             },
             dismissButton = { TextButton(onClick = { restoreUri = null }) { Text("Cancel") } },

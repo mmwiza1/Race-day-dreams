@@ -27,7 +27,7 @@ class Release05UiTest {
         val today=LocalDate.now()
         launch()
         compose.onNodeWithText("Strength").performClick();await("Gym programme")
-        compose.onNodeWithText("Gym programme").performScrollTo().performClick();await("Why this revision?")
+        compose.onNodeWithText("Gym programme").performScrollTo().performClick();await("Why this version?")
         Assert.assertTrue(compose.onAllNodesWithText("Change programme settings").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithText("Earlier programmes").performScrollTo().performClick();await("Hide earlier programmes")
         compose.onNodeWithText("Show sessions").performScrollTo().performClick()

@@ -1,5 +1,24 @@
 # 0.38: forms, errors, dates, page names, large text, history and measurements. Run on 0.37 first, then on 0.38, so
 # each picture has a match.
+== u-season seed=hybrid
+tab:Home
+stap:Create my running plan
+wait:2
+stap:Generate my programme
+wait:12
+tab:Strength
+stap:Create gym programme
+top
+stap:Plan it for me
+wait:1
+stap:Show programme preview
+wait:12
+stap:Start this programme
+wait:2
+tap:Start programme
+wait:4
+shot:u-season
+host:save season
 == u-goal seed=empty
 stap:Train for a race
 a stap:Looks right
@@ -41,16 +60,21 @@ pages:u-goal-dark:2
 == u-weight seed=hybrid
 tab:Progress
 pages:u-progress:3
-stap:Body measurements
+tab:Home
+stap:Add weight
 wait:1
-pages:u-body:4
-top
-a stap:Add weight
-stap:Body weight (
+a stap:Record a measurement
+i stap:Measurement history & manual entry
+wait:1
+pages:u-body:3
+maybe:Weight (
+maybe:Body weight (
+clear
 type:900
 hide
 pages:u-body-900:2
-stap:Save
+a stapx:Add weight
+i stap:Save body-weight measurement
 wait:1
 pages:u-body-900-saved:3
 == u-race seed=season

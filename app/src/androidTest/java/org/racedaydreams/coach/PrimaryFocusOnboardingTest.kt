@@ -107,7 +107,7 @@ class PrimaryFocusOnboardingTest {
         assertNull(GymProgrammeStore(context).current())
         compose.onNodeWithText("Start this programme").performScrollTo().performClick()
         compose.onNodeWithText("Start programme").performClick()
-        await("Why this revision?")
+        await("Why this version?")
         // The older generator is never used for a new programme.
         assertNull(GymProgrammeStore(context).current())
         assertFalse(SqliteUserPreferencesRepository(context).load().isPresent)
@@ -118,7 +118,7 @@ class PrimaryFocusOnboardingTest {
         launch()
         await("Your strength training")
         compose.onNodeWithText("Plan").performClick()
-        await("Why this revision?")
+        await("Why this version?")
         assertFalse(SqliteUserPreferencesRepository(context).load().isPresent)
         assertNull(CoachingStore(context).current())
     }
@@ -259,13 +259,13 @@ class PrimaryFocusOnboardingTest {
         awaitFocus(PrimaryFocus.STRENGTH)
         await("Your strength training")
         compose.onNodeWithText("Plan").performClick()
-        await("Why this revision?")
+        await("Why this version?")
         compose.onNodeWithText("Gym programme").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("View running programme").performClick()
         await("This week")
         compose.onNodeWithText("This week").assertIsDisplayed()
         androidx.test.espresso.Espresso.pressBack()
-        await("Why this revision?")
+        await("Why this version?")
         compose.onNodeWithText("Gym programme").performScrollTo().assertIsDisplayed()
 
         // Changing emphasis changes presentation, never either programme or its history.
