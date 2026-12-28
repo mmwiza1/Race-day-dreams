@@ -20,22 +20,21 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current work — 0.38 Usability, accessibility and design consistency
+## Previous checkpoint — 0.38.0-test1 / 56 published
 
-- The owner approved 0.37 and authorised 0.38, checkpoints 24A to 24H, through publication of 0.38.0-test1 / 56. Do not begin 0.39.
-- Branch `feature/0.38-usability`, one draft PR. Push checkpoints with `[skip ci]`.
-- Start with `docs/usability-0.38/24A-INVESTIGATION.md`: the 15 findings, the components, and the pass marks.
-- Done: 24B to 24G. `24G-ASSURANCE.md` has the 15-finding matrix, before-and-after pictures, form checks and known gaps. Next: 24H, the full release
-  checks, merge, publication and `PUBLICATION_EVIDENCE.md`.
+- 0.38, checkpoints 24A to 24H, is complete. PR #118, release commit `00788c617`, built from `521ddf33f`. Evidence:
+  `docs/usability-0.38/PUBLICATION_EVIDENCE.md`. **Do not begin 0.39 without the owner's approval.**
+- `docs/usability-0.38/24G-ASSURANCE.md` has the 15-finding matrix, before-and-after pictures, form checks and known gaps.
+- Forms: use the shared fields and the rules in `docs/UI_DESIGN_STANDARDS.md`. `FormStandardTest`, `PlainWordsTest` and `PageTitleTest` enforce them.
 - `scripts/audit/walks/u38.txt` and `u38b.txt` take the same pictures of 0.37 and 0.38. Run the workflow "Product audit walks".
-- 24H: seed accepted, declined and unanswered coaching notes in `UpgradePathTest`, and rehearse the signed update 55 to 56 before
-  the merge.
-- PR #114 (Codex's showcase) stays separate.
+- For the next release: put the 0.38 checksums in `scripts/audit/published.sha256`; seed a remembered coaching note in `UpgradePathTest`; before the
+  first full run, search the Android and iPhone tests for any wording, class or page that changed.
+- PR #114 (Codex's showcase) stays separate. `docs/usability-0.38/SHOWCASE_COORDINATION.md` lists what 0.38 changes for it.
 
-## Previous checkpoint — 0.37.0-test1 / 55 published
+## Earlier checkpoint — 0.37.0-test1 / 55 published
 
 - 0.37, checkpoints 23A to 23G, is complete. PR #116, release commit `4e59b4723`, built from `00fbe6920`. Evidence:
-  `docs/hybrid-coaching-0.37/PUBLICATION_EVIDENCE.md`. **Do not begin 0.38 without the owner's approval.**
+  `docs/hybrid-coaching-0.37/PUBLICATION_EVIDENCE.md`.
 - `docs/hybrid-coaching-0.37/23A-INVESTIGATION.md` maps the planners and reproduces COACH-01 to 04, DATA-01, UX-02 and NAV-03.
 - `docs/hybrid-coaching-0.37/23B-RESEARCH-AND-POLICY.md` decides the rules and the pass marks. Extend the existing planners and `HybridCoordination`;
   never add a second generator, a score or a combined workload number.
