@@ -20,8 +20,7 @@ internal fun CoachUiState.trainingSessions(today: LocalDate): List<Session> {
         (activities.mapNotNull { it.plannedWorkoutId() } +
                 runResponses.mapNotNull { it.plannedWorkoutId() })
             .toSet()
-    val resting = activeAdjustments(today).filter { it.option == AcceptedAdjustment.Option.REST }
-    val rested = resting.map { it.targetId }.toSet()
+    val rested = restedSessions(today)
     fun ahead(date: LocalDate) = near(date) && date.toEpochDay() >= today.toEpochDay()
     return buildList {
         currentPlan?.plan()?.workouts().orEmpty().forEach {
@@ -87,6 +86,13 @@ internal fun CoachUiState.hybridAdvice(today: LocalDate): List<HybridCoordinatio
 
 internal fun CoachUiState.activeAdjustments(today: LocalDate): List<AcceptedAdjustment> =
     adjustments.filter { it.isActive(today) }
+
+/** The sessions the athlete chose to leave out and rest from. */
+internal fun CoachUiState.restedSessions(today: LocalDate): Set<String> =
+    activeAdjustments(today)
+        .filter { it.option == AcceptedAdjustment.Option.REST }
+        .map { it.targetId }
+        .toSet()
 
 /** Accepted changes to show, including those the programme no longer needs, with the reason. */
 internal fun CoachUiState.currentAdjustments(today: LocalDate): List<AcceptedAdjustment> =

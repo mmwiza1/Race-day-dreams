@@ -26,6 +26,7 @@ import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.SourceIdentity
 import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.recovery.HybridCoordination
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment
 
 /**
  * 0.37 23C and 23E: the coordination note with its choices, what counts against the plan, weeks
@@ -217,6 +218,60 @@ class HybridCoaching037ScreenTest {
         compose.runOnIdle { assertEquals("gym-legs", chosen.single().session.id) }
         compose.onNodeWithText("Keep it every week").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(1, kept.size) }
+    }
+
+    /** Home must not lead with a workout the athlete has just decided to leave out. */
+    @Test
+    fun aGymSessionLeftOutForRestIsNotOfferedAgain() {
+        val state =
+            CoachUiState(
+                loading = false,
+                gymProgramme =
+                    strengthProgramme(
+                        "gym",
+                        monday,
+                        at(monday),
+                        plannedStrength(
+                            "gym-legs",
+                            today,
+                            "Lower body strength",
+                            at(monday),
+                            plannedSet("back-squat", 5, 5..8),
+                        ),
+                    ),
+            )
+        val rest =
+            AcceptedAdjustment(
+                "rest",
+                "check",
+                at(today),
+                AcceptedAdjustment.Target.STRENGTH,
+                "gym-legs",
+                today,
+                AcceptedAdjustment.Option.REST,
+            )
+        val shown = mutableStateOf(state)
+        show {
+            SharedHomeScreen(
+                state = shown.value,
+                presentation = presentation(shown.value),
+                strengthContent = {},
+                weekly = {},
+                baseline = {},
+                assessment = {},
+                history = {},
+                plan = {},
+                workout = {},
+                record = {},
+                quick = {},
+                race = {},
+            )
+        }
+        compose.onNodeWithText("Start strength workout").assertExists()
+        compose.runOnIdle { shown.value = state.copy(adjustments = listOf(rest)) }
+        compose.onNodeWithText("Start strength workout").assertDoesNotExist()
+        compose.onNodeWithText("Resting instead").assertExists()
+        compose.onNodeWithText("View strength session").assertExists()
     }
 
     @Test

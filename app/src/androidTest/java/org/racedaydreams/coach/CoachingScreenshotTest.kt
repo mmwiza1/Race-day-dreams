@@ -838,6 +838,9 @@ class CoachingScreenshotTest {
         click("Strength")
         await("Log a past workout")
         capture("strength")
+        // On a Monday the recorded workout belongs to last week, so look further back.
+        compose.onNodeWithText("4 weeks").performScrollTo().performClick()
+        compose.waitForIdle()
         compose.onNodeWithTag("strength-muscle-map").performScrollTo()
         compose.waitForIdle()
         capture("strength-dashboard-analytics")

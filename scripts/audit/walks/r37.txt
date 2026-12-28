@@ -29,7 +29,9 @@ pages:s-plan:5
 == s-calendar seed=season
 tab:Calendar
 pages:s-calendar:3
-top
+up
+up
+up
 tap:Next week
 wait:1
 pages:s-calendar-next:3

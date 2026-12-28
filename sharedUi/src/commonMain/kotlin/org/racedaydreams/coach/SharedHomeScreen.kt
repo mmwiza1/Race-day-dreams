@@ -147,6 +147,9 @@ private fun RunningTodayScreen(
             )
         }
     val gymToday = state.gymProgramme?.workouts()?.firstOrNull { it.date() == currentDate }
+    // A gym session the athlete chose to rest from is not offered as the day's next step. A run
+    // they rest from has already left the plan.
+    val restingGym = gymToday != null && gymToday.id() in state.restedSessions(currentDate)
 
     val climbed = state.climbingSessions.any { it.date() == currentDate }
     val plannedClimb =
@@ -321,11 +324,14 @@ private fun RunningTodayScreen(
                 CompanionSession(
                     Discipline.STRENGTH,
                     Glyph.DUMBBELL,
-                    "Today's strength",
+                    if (restingGym) "Resting instead" else "Today's strength",
                     gym.definition().title(),
                     "${gym.definition().slots().size.let { if (it == 1) "1 exercise" else "$it exercises" }} · about ${gym.estimatedMinutes()} min",
                 ) {
-                    if (today == null) CoachButton("Start strength workout") { quick("gym-now") }
+                    if (restingGym) {
+                        // The change and its undo are in the check-in card below.
+                    } else if (today == null)
+                        CoachButton("Start strength workout") { quick("gym-now") }
                     else
                         OutlinedButton(
                             onClick = { quick("gym-now") },
