@@ -225,7 +225,7 @@ fun AppleRecordingScreen(
         } else if (recovery != null) {
             CoachCard {
                 Text("Interrupted recording")
-                Text("Retained elapsed time: ${recordingTime(recovery.elapsedMillis)}")
+                Text("Time recorded: ${recordingTime(recovery.elapsedMillis)}")
                 Text("Active time: ${recordingTime(recovery.activeMillis)}")
                 Text(
                     "${recovery.pointCount} saved GPS observations. Time after the last save is unavailable."
@@ -235,10 +235,10 @@ fun AppleRecordingScreen(
                 val timeOnly = recovery.pointCount < 2
                 if (timeOnly)
                     Text(
-                        "No usable GPS route was retained. Saving keeps the time only; distance and pace stay unavailable."
+                        "No usable GPS route was recorded. Saving keeps the time only; distance and pace stay unavailable."
                     )
                 if (!working) {
-                    CoachButton(if (timeOnly) "Save as time-only run" else "Save retained run") {
+                    CoachButton(if (timeOnly) "Save as time-only run" else "Save run so far") {
                         command { saved(recorder.saveInterrupted(recovery.session)) }
                     }
                 }
@@ -306,12 +306,7 @@ fun AppleRecordingScreen(
                     plannedVersion,
                     plannedId,
                     openSaved,
-                ) { label, value, change, decimal ->
-                    // The shared entry's one date-only field gets the native date picker.
-                    if (label.contains("YYYY-MM-DD"))
-                        AppleDateField(label.replace(" (YYYY-MM-DD)", ""), label, value, change)
-                    else CoachTextInput(label, value, change, decimal)
-                }
+                )
             }
 
             if (!authorized) {
@@ -472,7 +467,10 @@ fun AppleRecordingScreen(
                         Text(if (showQuickTargets) "Hide quick targets" else "Quick run targets")
                     }
                     if (showQuickTargets) {
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                        ) {
                             listOf(3, 5, 10).forEach { kilometres ->
                                 TextButton(onClick = { quickDistance = kilometres.toString() }) {
                                     Text("$kilometres km")
@@ -503,7 +501,10 @@ fun AppleRecordingScreen(
                         ) {
                             Text("Start distance target")
                         }
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                        ) {
                             listOf(20, 30, 45, 60).forEach { minutes ->
                                 TextButton(onClick = { quickMinutes = minutes.toString() }) {
                                     Text("$minutes min")

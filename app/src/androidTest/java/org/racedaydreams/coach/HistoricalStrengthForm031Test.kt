@@ -41,7 +41,6 @@ class HistoricalStrengthForm031Test {
                             LocalDate.parse("2026-12-18"),
                             { "id-${ids++}" },
                             { now },
-                            dateField = { _, _ -> },
                             exercisePicker = { _, _, _, _ -> },
                             setUnit = {},
                             save = { saved = it },

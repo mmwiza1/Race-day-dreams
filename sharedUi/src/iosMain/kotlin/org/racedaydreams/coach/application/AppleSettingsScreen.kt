@@ -525,7 +525,7 @@ private fun AppleRecordingStorage(documents: AppleBackupDocuments) {
             current == null -> Text("Checking recording storage…")
             else -> {
                 AppleRetentionPreferences(documents) { usage = it }
-                Text("${current.activityRows} activity summaries retained")
+                Text("${current.activityRows} activity summaries saved")
                 Text(
                     "${current.pointRows} recorded points and ${current.eventRows} recording events"
                 )
@@ -588,7 +588,10 @@ private fun AppleRetentionPreferences(
         Text(
             "A shorter choice can make old map routes and detailed sensor readings eligible for future cleanup. Workout summaries and training history stay."
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             DetailRetention.Policy.entries.forEach { policy ->
                 FilterChip(
                     selected = selected == policy,

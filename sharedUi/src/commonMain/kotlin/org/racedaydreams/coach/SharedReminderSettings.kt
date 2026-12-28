@@ -34,6 +34,10 @@ internal fun reminderChoice(
     }
 }
 
+private const val EVENING = "Evening time"
+private const val QUIET_START = "Quiet hours begin"
+private const val QUIET_END = "Quiet hours end"
+
 /**
  * Evening-before reminders on both platforms. [save] asks for permission to notify where the phone
  * needs it; [notice] is what the platform has to say about that.
@@ -59,73 +63,86 @@ fun SharedReminderSettings(
         rememberSaveable(saved) {
             mutableStateOf(saved.quietHours?.let { text(it.end) } ?: "07:00")
         }
-    var error by rememberSaveable { mutableStateOf<String?>(null) }
-    CoachCard {
-        Text("Evening-before preparation", style = MaterialTheme.typography.titleLarge)
-        Text(
-            "Optional reminders the evening before a planned run. Moving, replacing or skipping the run updates its reminder. Your phone may deliver one a little late."
-        )
-        listOf(
-                ReminderSettings.Mode.DISABLED to "Disabled",
-                ReminderSettings.Mode.ALL to "Every planned run",
-                ReminderSettings.Mode.LONG_HARD_ONLY to "Long or hard workouts only",
+    val form = rememberFormState()
+    CoachForm(form) {
+        CoachCard {
+            Text("Evening-before preparation", style = MaterialTheme.typography.titleLarge)
+            Text(
+                "Optional reminders the evening before a planned run. Moving, replacing or skipping the run updates its reminder. Your phone may deliver one a little late."
             )
-            .forEach { (value, label) ->
-                Row(
-                    Modifier.fillMaxWidth()
-                        .heightIn(min = 48.dp)
-                        .selectable(mode == value.name, role = Role.RadioButton) {
-                            mode = value.name
-                        }
-                        .testTag("reminder-${value.name.lowercase()}"),
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    RadioButton(mode == value.name, null)
-                    Text(label, Modifier.padding(start = 12.dp))
+            listOf(
+                    ReminderSettings.Mode.DISABLED to "Disabled",
+                    ReminderSettings.Mode.ALL to "Every planned run",
+                    ReminderSettings.Mode.LONG_HARD_ONLY to "Long or hard workouts only",
+                )
+                .forEach { (value, label) ->
+                    Row(
+                        Modifier.fillMaxWidth()
+                            .heightIn(min = 48.dp)
+                            .selectable(mode == value.name, role = Role.RadioButton) {
+                                mode = value.name
+                            }
+                            .testTag("reminder-${value.name.lowercase()}"),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        RadioButton(mode == value.name, null)
+                        Text(label, Modifier.padding(start = 12.dp))
+                    }
                 }
+            CoachTextInput(
+                EVENING,
+                time,
+                { time = it },
+                supporting = "24-hour time on this phone, for example 19:30",
+            )
+            CheckRow("Respect quiet hours", quiet) { quiet = it }
+            if (quiet) {
+                CoachTextInput(
+                    QUIET_START,
+                    start,
+                    { start = it },
+                    supporting = "For example, 22:00",
+                )
+                CoachTextInput(QUIET_END, end, { end = it }, supporting = "For example, 07:00")
             }
-        CoachTextInput("Evening time (HH:MM, your phone's time)", time, { time = it })
-        CheckRow("Respect quiet hours", quiet) { quiet = it }
-        if (quiet) {
-            CoachTextInput("Quiet hours begin (HH:MM)", start, { start = it })
-            CoachTextInput("Quiet hours end (HH:MM)", end, { end = it })
-        }
-        if (state.plannedWorkouts.isEmpty())
+            if (state.plannedWorkouts.isEmpty())
+                Text(
+                    "There are no scheduled runs yet. These settings will apply when there are; turning reminders on does not create a training plan."
+                )
             Text(
-                "There are no scheduled runs yet. These settings will apply when there are; turning reminders on does not create a training plan."
+                "Preparation messages use general advice about normal food, hydration, sleep and kit. They do not prescribe fluid volumes, supplements or universal carb-loading rules."
             )
-        Text(
-            "Preparation messages use general advice about normal food, hydration, sleep and kit. They do not prescribe fluid volumes, supplements or universal carb-loading rules."
-        )
-        (error ?: notice)?.let {
-            Text(
-                it,
-                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                color = MaterialTheme.colorScheme.error,
-            )
-        }
-        Button(
-            onClick = {
-                val chosen =
-                    reminderChoice(
-                        ReminderSettings.Mode.valueOf(mode),
-                        time,
-                        if (quiet) start to end else null,
-                        zoneId,
-                    )
-                error =
-                    if (chosen == null)
-                        "Enter valid times in HH:MM format. Quiet hours must start and end at different times."
-                    else null
-                chosen?.let(save)
-            },
-            enabled = !state.busy,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text("Save reminder choices")
-        }
-        TextButton(openNotificationSettings, Modifier.heightIn(min = 48.dp)) {
-            Text("Open notification settings")
+            FormMessage(form.message ?: notice)
+            Button(
+                onClick = {
+                    form.submit("Check the times.") {
+                        clockIn(EVENING, time)
+                        if (quiet) {
+                            clockIn(QUIET_START, start)
+                            clockIn(QUIET_END, end)
+                        }
+                        save(
+                            reminderChoice(
+                                ReminderSettings.Mode.valueOf(mode),
+                                time,
+                                if (quiet) start to end else null,
+                                zoneId,
+                            )
+                                ?: throw FieldProblem(
+                                    QUIET_END,
+                                    "Quiet hours must start and end at different times.",
+                                )
+                        )
+                    }
+                },
+                enabled = !state.busy,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text("Save reminder choices")
+            }
+            TextButton(openNotificationSettings, Modifier.heightIn(min = 48.dp)) {
+                Text("Open notification settings")
+            }
         }
     }
 }

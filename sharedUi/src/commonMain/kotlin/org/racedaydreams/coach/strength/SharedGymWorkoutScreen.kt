@@ -32,9 +32,12 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import org.racedaydreams.coach.CoachBusy
 import org.racedaydreams.coach.CoachFilterChip
+import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachSpace
+import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
@@ -111,11 +114,12 @@ fun SharedGymWorkoutScreen(
     CoachPage {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(
-                if (terminal) "Back to Strength" else "Back to Gym Now",
+                if (terminal) "Back to Strength" else "Back to Gym now",
                 style = MaterialTheme.typography.labelLarge,
             )
         }
-        if (state.loading || state.busy) CircularProgressIndicator()
+        if (state.loading) CoachLoading("Loading your workout…")
+        else if (state.busy) CoachBusy("Saving")
         state.error?.let { SemanticCard(Tile.Warning) { Text(it) } }
         state.notice?.let { SemanticCard(Tile.Insight) { Text(it) } }
         if (pending) SharedGymPendingWriteCard(model, enabled = !state.busy)
@@ -123,7 +127,7 @@ fun SharedGymWorkoutScreen(
         if (execution == null) {
             if (!pending) {
                 SemanticCard(Tile.Insight) {
-                    Text("Choose a workout or recover saved evidence in Gym Now.")
+                    Text("Choose a workout, or continue an unfinished one, in Gym now.")
                     Text(
                         "After an interruption, review the saved workout before restarting its timer."
                     )
@@ -258,7 +262,7 @@ fun SharedGymWorkoutScreen(
                                 // out.
                                 enabled = enabled && active,
                                 onClick = { if (!current) model.select(exerciseSlot.id()) },
-                                label = { Text(exerciseSlot.exercise().name(), maxLines = 1) },
+                                label = { Text(exerciseSlot.exercise().name()) },
                             )
                         }
                     if (active)
@@ -315,7 +319,11 @@ fun SharedGymWorkoutScreen(
                     else ""
                 exerciseThumbnail?.let { thumbnail ->
                     Box(
-                        Modifier.clickable(enabled = onGuide != null) {
+                        Modifier.clickable(
+                                enabled = onGuide != null,
+                                role = androidx.compose.ui.semantics.Role.Button,
+                                onClickLabel = "Open the exercise guide",
+                            ) {
                                 onGuide?.invoke(slot.exercise().id())
                             }
                             .semantics {
@@ -396,7 +404,10 @@ fun SharedGymWorkoutScreen(
                                 "Log this movement's set below, then continue to the next.",
                                 style = MaterialTheme.typography.bodySmall,
                             )
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                            verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                        ) {
                             TextButton(onClick = model::skipMovement, enabled = enabled) {
                                 Text("Skip this movement today")
                             }
@@ -555,7 +566,9 @@ fun SharedGymWorkoutScreen(
                             onCommit = model::saveSet,
                             enabled = canEdit,
                             canCommit = canEdit && entryProblem == null,
-                            problem = entryProblem,
+                            // Also a refused save: its reason belongs with the set, not only at
+                            // the top of the page (ACC-02).
+                            problem = entryProblem ?: state.error,
                         ),
                 )
                 if (measuresLead(slot.exercise()))
@@ -801,6 +814,7 @@ fun SharedGymWorkoutScreen(
                                     },
                                 ),
                             verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             Checkbox(
                                 checked = state.form.warmUp,
@@ -981,7 +995,7 @@ fun SharedGymWorkoutScreen(
             title = { Text("Finish this workout early?") },
             text = {
                 Text(
-                    "Some prescribed working sets are not recorded. Save only what you performed, with the workout marked as partially completed. Your original prescription is retained."
+                    "Some planned sets are not recorded. Save only what you did; the workout is marked partly completed. The planned workout is kept."
                 )
             },
             confirmButton = {
@@ -996,7 +1010,7 @@ fun SharedGymWorkoutScreen(
     }
     if (discardConfirmation) {
         val message =
-            "It will not count as completed training or PB evidence. Your other workouts and programme remain unchanged."
+            "It will not count as completed training or towards PBs. Your other workouts and programme remain unchanged."
         DestructiveConfirmation(
             "Discard this unfinished workout?",
             message,
@@ -1048,7 +1062,7 @@ fun SharedGymPendingWriteCard(model: SharedGymNowCoordinator, enabled: Boolean) 
     SemanticCard(Tile.Warning) {
         Text("Saving not yet confirmed", style = MaterialTheme.typography.titleMedium)
         Text(
-            "Your entered values are retained. Retry the same save before another action; it may already be safely stored."
+            "What you entered is still here. Retry the same save before another action; it may already be safely stored."
         )
         Button(
             onClick = model::retry,
@@ -1062,7 +1076,7 @@ fun SharedGymPendingWriteCard(model: SharedGymNowCoordinator, enabled: Boolean) 
             enabled = enabled,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
-            Text("Reload saved evidence")
+            Text("Reload saved sets")
         }
     }
     if (confirmReload)
@@ -1082,7 +1096,7 @@ fun SharedGymPendingWriteCard(model: SharedGymNowCoordinator, enabled: Boolean) 
                     },
                     enabled = enabled,
                 ) {
-                    Text("Reload evidence")
+                    Text("Reload saved sets")
                 }
             },
             dismissButton = {
@@ -1133,12 +1147,7 @@ private fun GymExercisePicker(
                 Modifier.verticalScroll(rememberScrollState()).hostDialogKeyboard(keyboard),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedTextField(
-                    query,
-                    { query = it },
-                    label = { Text("Exercise name or alias") },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                CoachTextInput("Exercise name or alias", query, { query = it })
                 Text(
                     "Recent and favourite exercises appear first. Search to explore all.",
                     style = MaterialTheme.typography.bodySmall,

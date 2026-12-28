@@ -73,7 +73,7 @@ fun ProteinGuidanceCard(
                 }
             }
         }
-        QuietNote("General guidance, not a medical prescription. Individual needs can differ.")
+        QuietNote("General guidance, not medical advice. Individual needs can differ.")
     }
 }
 

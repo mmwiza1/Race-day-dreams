@@ -70,12 +70,7 @@ class StructuredStepReviewTest {
     fun eachStepIsComparedOnlyWithWhatWasObserved() {
         val rows = StructuredStepReview.of(recorded, activity())
         assertEquals(
-            listOf(
-                "Completed",
-                "Skipped by runner",
-                "Not completed in retained evidence",
-                "Not completed in retained evidence",
-            ),
+            listOf("Completed", "Skipped by runner", "Not completed", "Not completed"),
             rows.map { it.outcome },
         )
         assertEquals("Within intended pace range", rows[0].comparison)

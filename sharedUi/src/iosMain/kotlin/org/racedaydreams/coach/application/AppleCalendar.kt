@@ -99,7 +99,6 @@ private fun AppleStrengthSession(
             AppleCalendarDates.today(),
             AppleCalendarDates::label,
             AppleCalendarDates::parse,
-            { label, value, change -> AppleDateField(label, "$label (YYYY-MM-DD)", value, change) },
             log = log,
             skipped = skipped,
         )
@@ -157,21 +156,8 @@ internal fun AppleCalendar(
                         openActivity = activity,
                         startRun = { _, workout -> startPlanned(workout) },
                         routine = { id, _ -> routine(id) },
-                        dateInput = { label, value, change ->
-                            AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
-                        },
                         warmup = { _, _, open ->
                             TextButton(onClick = open) { Text("View warm-up") }
-                        },
-                        input = { label, value, change, decimal ->
-                            if (label.contains("YYYY-MM-DD"))
-                                AppleDateField(
-                                    label.replace(" (YYYY-MM-DD)", ""),
-                                    label,
-                                    value,
-                                    change,
-                                )
-                            else CoachTextInput(label, value, change, decimal)
                         },
                         preparation = session.services.preparation,
                         openExercise = openExercise,

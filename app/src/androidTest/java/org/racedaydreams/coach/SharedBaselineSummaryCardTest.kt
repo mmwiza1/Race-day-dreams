@@ -53,9 +53,9 @@ class SharedBaselineSummaryCardTest {
         compose.onNodeWithText("Average recorded weekly distance: 30.0 km · manual").assertExists()
         compose.onNodeWithText("Recent 5K result: 0:25:00 · manual").assertExists()
         compose.onNodeWithText("Baseline confidence: Low").assertExists()
-        compose.onNodeWithText("not a probability of race success", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("not your chance of race success", substring = true).assertDoesNotExist()
         compose.onNodeWithText("About confidence").performScrollTo().performClick()
-        compose.onNodeWithText("not a probability of race success", substring = true).assertExists()
+        compose.onNodeWithText("not your chance of race success", substring = true).assertExists()
     }
 
     @Test fun largeTextKeepsUnitLabelsAndConfidenceDisclosureScrollable() {
@@ -63,12 +63,12 @@ class SharedBaselineSummaryCardTest {
         compose.onNodeWithText("Average recorded weekly distance: 18.6 mi · manual").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Longest recent run: 6.2 mi · manual").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("About confidence").performScrollTo().performClick()
-        compose.onNodeWithText("not a probability of race success", substring = true).performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("not your chance of race success", substring = true).performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Hide details")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Expanded"))
             .performScrollTo().performClick()
         compose.onNodeWithText("About confidence")
             .assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Collapsed"))
-        compose.onNodeWithText("not a probability of race success", substring = true).assertDoesNotExist()
+        compose.onNodeWithText("not your chance of race success", substring = true).assertDoesNotExist()
     }
 }

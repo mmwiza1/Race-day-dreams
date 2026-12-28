@@ -41,7 +41,7 @@ import org.racedaydreams.domain.support.DreamRoutes
     }, shape = RoundedCornerShape(24.dp), color = card, tonalElevation = 0.dp, shadowElevation = 2.dp) {
         Column {
             if (!artwork.loading && !artwork.ready) {
-                Text("City illustrations are unavailable. Your route and progress are preserved.", Modifier.padding(16.dp))
+                Text("City illustrations are unavailable. Your route and progress are safe.", Modifier.padding(16.dp))
             }
             val titles: @Composable ColumnScope.() -> Unit = {
                 Text("Dream Route · ${route.name()}", color = Color(0xff153657), style = MaterialTheme.typography.labelLarge, modifier = Modifier.semantics { heading() })

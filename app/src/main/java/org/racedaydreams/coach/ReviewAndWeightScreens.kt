@@ -31,14 +31,14 @@ import org.racedaydreams.domain.body.MassUnit
     var report by rememberSaveable{mutableStateOf(false)}
     TextButton(onClick={report=!report}){Text("Report a training break")}
     if(report){var from by rememberSaveable{mutableStateOf(LocalDate.now().minusWeeks(2).toString())};var returned by rememberSaveable{mutableStateOf(LocalDate.now().toString())};var reason by rememberSaveable{mutableStateOf("Life / travel")}
-        DateInput("Break began",from,{from=it});DateInput("Returning",returned,{returned=it});CoachInput("Reason",reason,{reason=it});Text("This is return-to-training guidance, not medical clearance. If you have symptoms or injury concerns, seek appropriate advice.")
+        CoachDateField("Break began",from,{from=it});CoachDateField("Returning",returned,{returned=it});CoachTextInput("Reason",reason,{reason=it});Text("This is return-to-training guidance, not medical clearance. If you have symptoms or injury concerns, seek appropriate advice.")
         CoachButton("Review my return",{model.runningPlan.reportInterruption(LocalDate.parse(from),LocalDate.parse(returned),reason);report=false})
     }
 }
 
 @OptIn(ExperimentalLayoutApi::class)
 @Composable fun WeightSection(s:CoachUiState,model:CoachViewModel){
-    var range by rememberSaveable{mutableStateOf("Month")};var value by rememberSaveable{mutableStateOf("")};var date by rememberSaveable{mutableStateOf(LocalDate.now().toString())};var editId by rememberSaveable{mutableStateOf<String?>(null)};var error by rememberSaveable{mutableStateOf<String?>(null)}
+    var range by rememberSaveable{mutableStateOf("Month")};var value by rememberSaveable{mutableStateOf("")};var date by rememberSaveable{mutableStateOf(LocalDate.now().toString())};var editId by rememberSaveable{mutableStateOf<String?>(null)};val form=rememberFormState();var question by rememberSaveable{mutableStateOf<String?>(null)};var deleting by rememberSaveable{mutableStateOf<String?>(null)}
     CoachHeading("Body weight")
     Row(horizontalArrangement=Arrangement.spacedBy(8.dp)){MassUnit.entries.forEach{u->CoachFilterChip(selected=s.massUnit==u,onClick={model.settings.setting("mass.unit",u.name)},label={Text(u.name.lowercase())})}}
     FlowRow(Modifier.fillMaxWidth(),horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip), verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip)){listOf("Week","Month","3 Months","Year","All").forEach{r->CoachFilterChip(selected=range==r,onClick={range=r},modifier=Modifier.heightIn(min=48.dp),label={Text(r)})}}
@@ -79,13 +79,26 @@ import org.racedaydreams.domain.body.MassUnit
     Text("Weight is a neutral personal trend. It does not determine your coaching recommendations.")
     var adding by rememberSaveable{mutableStateOf(false)}
     TextButton(onClick={adding=!adding}){Text(if(adding)"Hide weight form" else "Record a measurement")}
-    if(adding){ DateInput("Measurement date",date,{date=it});CoachInput("Weight (${s.massUnit.name.lowercase()})",value,{value=it},true)
-    error?.let{Text(it)}
-    CoachButton(if(editId==null)"Add weight" else "Save measurement",{try{require(value.toDouble()>0);model.progress.saveWeight(value.toDouble(),LocalDate.parse(date),editId);value="";editId=null;error=null}catch(e:Exception){error="Enter a positive weight."}})
+    if(adding){
+        val weightLabel="Weight (${s.massUnit.name.lowercase()})"
+        val keep={model.progress.saveWeight(requireNotNull(org.racedaydreams.domain.presentation.EntryNumbers.decimal(value)),LocalDate.parse(date),editId);value="";editId=null;question=null}
+        CoachForm(form){
+            CoachDateField("Measurement date",date,{date=it},latest=LocalDate.now())
+            CoachTextInput(weightLabel,value,{value=it},true)
+        }
+        FormMessage(form)
+        CoachButton(if(editId==null)"Add weight" else "Save measurement",{form.submit("Check the weight."){
+            val kilograms=org.racedaydreams.coach.body.bodyWeightIn(weightLabel,value,s.massUnit)
+            question=org.racedaydreams.domain.body.MeasurementPlausibility.weightQuestion(kilograms,s.weights.filter{it.id()!=editId}.maxByOrNull{it.at()}?.kilograms(),s.massUnit)
+            if(question==null)keep()
+        }})
+        question?.let{ConfirmValueDialog(it,save=keep,change={question=null})}
     }
     points.takeLast(3).reversed().forEach{w->CoachCard{Text("${friendlyDate(w.at().atOffset(w.offset()).toLocalDate())} · ${decimal(s.massUnit.fromKilograms(w.kilograms()))} ${s.massUnit.name.lowercase()}");Text(org.racedaydreams.domain.activity.ActivitySources.friendly(org.racedaydreams.domain.activity.SourceIdentity(w.provider(),w.sourceId(),w.origin())))
-        if(w.provider()=="manual")Row{TextButton(onClick={adding=true;editId=w.id();value=decimal(s.massUnit.fromKilograms(w.kilograms()));date=w.at().atOffset(w.offset()).toLocalDate().toString()}){Text("Edit")};TextButton(onClick={model.progress.deleteWeight(w.id())}){Text("Delete")}}
+        if(w.provider()=="manual")Row{TextButton(onClick={adding=true;editId=w.id();value=decimal(s.massUnit.fromKilograms(w.kilograms()));date=w.at().atOffset(w.offset()).toLocalDate().toString()}){Text("Edit")};TextButton(onClick={deleting=w.id()}){Text("Delete")}}
     }}
+    deleting?.let{id->AlertDialog(onDismissRequest={deleting=null},title={Text("Delete this measurement?")},text={Text("It is removed from your weight history. This cannot be undone.")},
+        confirmButton={TextButton(onClick={model.progress.deleteWeight(id);if(editId==id){editId=null;value=""};deleting=null}){Text("Delete")}},dismissButton={TextButton(onClick={deleting=null}){Text("Keep")}})}
 }
 
 private fun workoutSummary(w:org.racedaydreams.domain.PlannedWorkout,s:CoachUiState):String {

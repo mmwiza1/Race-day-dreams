@@ -17,16 +17,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -48,7 +45,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.racedaydreams.coach.ChartHue
+import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
+import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Discipline
 import org.racedaydreams.coach.ExpressiveSection
@@ -83,7 +82,7 @@ fun SharedGymWorkoutBuilderScreen(
     formatTarget: (GymWorkoutDefinition.Slot) -> String,
     formatNumber: (Double) -> String,
 ) {
-    // Practice opens this page directly, so it cannot rely on Gym Now having read saved workouts.
+    // Practice opens this page directly, so it cannot rely on Gym now having read saved workouts.
     LaunchedEffect(model) { if (model.state.value.loading) model.refresh() }
     val draft = state.builder
     var editorOpen by rememberSaveable { mutableStateOf(false) }
@@ -196,7 +195,7 @@ fun SharedGymWorkoutBuilderScreen(
 
     CoachPage {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Back to Gym Now")
+            Text("Back to Gym now")
         }
         // Compact strength header; the screen's one filled action stays "Start this workout".
         ScreenHeader(
@@ -209,17 +208,10 @@ fun SharedGymWorkoutBuilderScreen(
             "Choose the exercises and targets you want. Actual sets are entered when you train.",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        if (state.loading) CircularProgressIndicator()
+        if (state.loading) CoachLoading("Loading your workout…")
         state.error?.let { error -> SemanticCard(Tile.Warning) { Text(error) } }
         state.notice?.let { notice -> SemanticCard(Tile.Insight) { Text(notice) } }
-        OutlinedTextField(
-            value = draft.title,
-            onValueChange = model::builderTitle,
-            label = { Text("Workout name") },
-            enabled = enabled,
-            singleLine = false,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        CoachTextInput("Workout name", draft.title, model::builderTitle, enabled = enabled)
         SessionTimeSection(model, state, enabled)
         if (draft.structure != null) Unit
         else if (draft.slots.isEmpty()) {
@@ -234,7 +226,7 @@ fun SharedGymWorkoutBuilderScreen(
             val openCount = draft.slots.count { it.target() == null }
             SectionLabel(
                 title =
-                    "${draft.slots.size} exercises · $prescribedSets prescribed sets" +
+                    "${draft.slots.size} exercises · $prescribedSets planned sets" +
                         if (openCount > 0) " · $openCount open" else "",
                 glyph = Glyph.LIST,
                 hue = ChartHue.PLUM,
@@ -287,7 +279,7 @@ fun SharedGymWorkoutBuilderScreen(
             Text("Save as a favourite")
         }
         Text(
-            "Saving an edit preserves previous workout revisions and training history.",
+            "Saving keeps earlier versions of this workout and your training history.",
             style = MaterialTheme.typography.bodySmall,
         )
         TextButton(
@@ -334,7 +326,7 @@ fun SharedGymWorkoutBuilderScreen(
     if (confirmReset) {
         DestructiveConfirmation(
             "Start a new workout draft?",
-            "This clears the current editor. Saved favourites, previous revisions and actual workouts remain.",
+            "This clears the current editor. Your favourites and recorded workouts remain.",
             "New draft",
             "Keep editing",
             {
@@ -348,7 +340,7 @@ fun SharedGymWorkoutBuilderScreen(
                 title = { Text("Start a new workout draft?") },
                 text = {
                     Text(
-                        "This clears the current editor. Saved favourites, previous revisions and actual workouts remain."
+                        "This clears the current editor. Your favourites and recorded workouts remain."
                     )
                 },
                 confirmButton = {
@@ -497,12 +489,7 @@ fun SharedGymSlotEditor(
                     )
                     if (allowExerciseChange || slot == null) {
                         Text("Choose an exercise", style = MaterialTheme.typography.titleMedium)
-                        OutlinedTextField(
-                            value = query,
-                            onValueChange = { query = it },
-                            label = { Text("Search by name or alias") },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        CoachTextInput("Search by name or alias", query, { query = it })
                     }
                     selected?.let {
                         SemanticCard(Tile.Strength) {
@@ -569,7 +556,7 @@ fun SharedGymSlotEditor(
                         }
                         if (query.isBlank())
                             Text(
-                                "Relevant recent and favourite exercises appear first. Search to explore the catalogue.",
+                                "Relevant recent and favourite exercises appear first. Search to see them all.",
                                 style = MaterialTheme.typography.bodySmall,
                             )
                     }
@@ -582,8 +569,7 @@ fun SharedGymSlotEditor(
                                     onCheckedChange = { open = it },
                                     modifier =
                                         Modifier.semantics {
-                                            contentDescription =
-                                                "Open exercise without prescribed targets"
+                                            contentDescription = "Open exercise without targets"
                                         },
                                 )
                                 Column(Modifier.weight(1f).padding(top = 12.dp)) {
@@ -783,12 +769,5 @@ private fun GymBuilderField(
     label: String,
     keyboard: KeyboardType,
 ) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = change,
-        label = { Text(label) },
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
-    )
+    CoachTextInput(label, value, change, keyboard = keyboard)
 }

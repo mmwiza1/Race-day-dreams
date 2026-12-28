@@ -133,7 +133,11 @@ class SeasonAssurance037Test {
             // Each morning's advice, as the app would read the week.
             val shown = mutableListOf<HybridCoordination.Advice>()
             for (today in all.map { it.date }) shown +=
-                HybridCoordination.review(sessions(all, today), RaceSeason(athlete.races), today)
+                HybridCoordination.review(
+                        seasonSessions(all, today),
+                        RaceSeason(athlete.races),
+                        today,
+                    )
                     .filter {
                         it.date.toEpochDay() - today.toEpochDay() < HybridCoordination.HOME_DAYS
                     }
@@ -265,7 +269,7 @@ class SeasonAssurance037Test {
                     .map { it.date }
                     .flatMap { today ->
                         HybridCoordination.review(
-                            sessions(season.days, today),
+                            seasonSessions(season.days, today),
                             RaceSeason(athlete.races),
                             today,
                         )
@@ -351,39 +355,34 @@ class SeasonAssurance037Test {
             "${athlete.name}: gym on ${race.title}",
         )
     }
+}
 
-    /**
-     * What the app would know that morning: the last week recorded without effort, then the plan.
-     */
-    private fun sessions(all: List<Season037.Day>, today: LocalDate) = buildList {
-        for (d in all) {
-            val away = d.date.toEpochDay() - today.toEpochDay()
-            if (away !in -7..13) continue
-            val done = away < 0
-            val runs = listOfNotNull(d.run?.let { HybridCoordination.run(it) })
-            for (run in runs) add(
-                if (done) run.copy(demands = setOf(HybridCoordination.Demand.GENERAL), done = true)
-                else run
+/** What the app would know that morning: the last week recorded without effort, then the plan. */
+internal fun seasonSessions(all: List<Season037.Day>, today: LocalDate) = buildList {
+    for (d in all) {
+        val away = d.date.toEpochDay() - today.toEpochDay()
+        if (away !in -7..13) continue
+        val done = away < 0
+        val runs = listOfNotNull(d.run?.let { HybridCoordination.run(it) })
+        for (run in runs) add(
+            if (done) run.copy(demands = setOf(HybridCoordination.Demand.GENERAL), done = true)
+            else run
+        )
+        if (d.race != null && d.race.hyrox == null)
+            add(
+                HybridCoordination.Session(
+                    HybridCoordination.Sport.RUN,
+                    d.race.id,
+                    d.date,
+                    "Race",
+                    setOf(HybridCoordination.Demand.LOWER_BODY),
+                    done,
+                    true,
+                )
             )
-            if (d.race != null && d.race.hyrox == null)
-                add(
-                    HybridCoordination.Session(
-                        HybridCoordination.Sport.RUN,
-                        d.race.id,
-                        d.date,
-                        "Race",
-                        setOf(HybridCoordination.Demand.LOWER_BODY),
-                        done,
-                        true,
-                    )
-                )
-            d.session?.let { add(it.copy(done = done)) }
-            if (d.climb)
-                add(
-                    HybridCoordination.climb(PlannedClimb("climb-${d.date}", d.date))
-                        .copy(done = done)
-                )
-        }
+        d.session?.let { add(it.copy(done = done)) }
+        if (d.climb)
+            add(HybridCoordination.climb(PlannedClimb("climb-${d.date}", d.date)).copy(done = done))
     }
 }
 

@@ -123,7 +123,7 @@ fun SharedWeeklyReviewContent(
                 "The review compares runs with your plan, so it starts with the first week that has planned runs."
             else if (review.completed() < 2)
                 "More recorded training will help us understand your response."
-            else "No meaningful warning signals in this week's recorded evidence."
+            else "Nothing in this week's training needs a warning."
         )
         WhyDetails(
             (positives.map { "✓ $it" } + attention.map { "△ $it" }).joinToString("\n\n").ifBlank {
@@ -139,7 +139,7 @@ fun SharedWeeklyReviewContent(
         review.channels().joinToString("\n\n") {
             "${it.name()}: ${it.state()?.name?.lowercase()?.replace('_', ' ')}\n${it.reason()}"
         },
-        "Evidence channels",
+        "What this is based on",
     )
     ExpressiveSection("Recommendation", Glyph.SPARK, ChartHue.TEAL) {
         Text(
@@ -153,13 +153,13 @@ fun SharedWeeklyReviewContent(
                 if (review.completed() >= 2)
                     "Your recent training supports continuing the current plan."
                 else if (review.planned() == 0) "Continue with the runs in your plan."
-                else "Continue the current plan while more training evidence becomes available."
+                else "Continue the current plan while you record more training."
             } else recommendation
         )
     }
     var previewId by rememberSaveable(review.id()) { mutableStateOf<String?>(null) }
     val preview = review.choices().firstOrNull { it.id() == previewId }
-    if (decision != null) Text("Your decision: $decision. Your choice is retained.")
+    if (decision != null) Text("Your decision: $decision. Your choice is saved.")
     else
         review.choices().forEach { choice ->
             OutlinedButton(

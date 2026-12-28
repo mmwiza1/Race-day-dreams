@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.DestructiveConfirmation
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.domain.hyrox.isHyrox
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
@@ -91,7 +92,7 @@ fun SharedStrengthGenerationScreen(
                     else -> "Create gym programme"
                 },
             )
-            if (state.busy || state.loading) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (state.busy || state.loading) CoachLoading("Working on your programme…")
             state.error?.let {
                 Text(
                     it,
@@ -552,7 +553,7 @@ fun SharedStrengthGenerationScreen(
                             fontWeight = FontWeight.Bold,
                         )
                     }
-                    state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                    FormMessage(state.error)
                 }
             },
             confirmButton = {
@@ -632,8 +633,6 @@ private fun ColumnScope.GenerationConfiguration(
         initial = initial,
         externalError = externalError,
         today = today,
-        formatDate = presentation.formatInputDate,
-        parseDate = presentation.parseInputDate,
         weekday = presentation.weekday,
         weekdayLabel = { presentation.weekdayLabel(it, true) },
         formatLabel = ::programmeLabel,

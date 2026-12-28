@@ -9,7 +9,8 @@ wait:4
 tap:hybrid-5-years
 wait:4
 shot:restore-ask-five
-stap:Validate and replace
+maybe:Validate and replace
+maybe:Check and replace
 wait:40
 shot:restore-done-five
 maybe:OK

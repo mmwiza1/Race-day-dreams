@@ -25,9 +25,6 @@ internal fun AppleAssessmentScreen(
         state,
         defaultStart.date.toString(),
         defaultStart.time.toString().take(5),
-        dateField = { value, change ->
-            AppleDateField("Completed run date", "Completed run date (YYYY-MM-DD)", value, change)
-        },
         save = { input ->
             val time = LocalDateTime(LocalDate.parse(input.date), LocalTime.parse(input.time))
             val start = time.toInstant(zone)

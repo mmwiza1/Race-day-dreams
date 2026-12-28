@@ -27,7 +27,7 @@ class Release05UiTest {
         val today=LocalDate.now()
         launch()
         compose.onNodeWithText("Strength").performClick();await("Gym programme")
-        compose.onNodeWithText("Gym programme").performScrollTo().performClick();await("Why this revision?")
+        compose.onNodeWithText("Gym programme").performScrollTo().performClick();await("Why this version?")
         Assert.assertTrue(compose.onAllNodesWithText("Change programme settings").fetchSemanticsNodes().isEmpty())
         compose.onNodeWithText("Earlier programmes").performScrollTo().performClick();await("Hide earlier programmes")
         compose.onNodeWithText("Show sessions").performScrollTo().performClick()
@@ -50,7 +50,7 @@ class Release05UiTest {
         CoachingStore(context).saveStrength(StrengthSession("precise",at,ZoneOffset.UTC,duration,7.0,"Keep this note",listOf(StrengthSession.ExerciseSets(e,listOf(StrengthSession.SetEntry("kept-set-id",5,80.0,7.0,false))))))
         fun openSavedWorkout() {
             compose.onNodeWithText("View activity history").performScrollTo().performClick()
-            await("Workout history")
+            await("Activity history")
             val history = compose.onNode(hasScrollToIndexAction())
             history.performScrollToNode(hasText("workouts loaded", substring = true))
             await("1 workouts loaded")

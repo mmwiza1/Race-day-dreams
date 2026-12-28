@@ -7,9 +7,9 @@ import org.racedaydreams.domain.time.DayOfWeek
 /**
  * The goal form's answers exactly as entered, including ones that would not save yet.
  *
- * This is the version 1 document Android's `OnboardingDraft` already keeps in `onboarding_draft`,
- * so a draft restored from either platform opens on the other. The `*Text` fields hold input that
- * the typed fields cannot; Android ignores them.
+ * This is the version 1 document both platforms keep in `onboarding_draft`, so a draft from an
+ * earlier version or a restored backup still opens. The `*Text` fields hold input that the typed
+ * fields cannot; Android's forms before 0.38 did not write them.
  */
 data class GoalFormDraft(
     val distance: RaceDistance,

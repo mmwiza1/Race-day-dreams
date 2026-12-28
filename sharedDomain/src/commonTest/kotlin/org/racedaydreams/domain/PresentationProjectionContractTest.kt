@@ -123,7 +123,7 @@ class PresentationProjectionContractTest {
     fun noHistoryDoesNotBecomeZeroReadinessOrACompletedProgramme() {
         val home = HomeCoachingSummary.from(null)
         assertEquals("Still learning your training", home.title())
-        assertEquals("Continue gathering evidence", home.recommendation())
+        assertEquals("Keep recording your training", home.recommendation())
         val strength = summary(emptyList())
         assertFalse(strength.todayCompleted())
         assertEquals(0, strength.completedThisWeek())

@@ -253,7 +253,7 @@ class SharedStrengthGenerationCoordinator(
     /** A copy for review only. No accepted prescription changes until activate. */
     fun prepareFuture(done: () -> Unit) =
         command(done) { before ->
-            val expected = before.current ?: error("Choose an active authored programme first.")
+            val expected = before.current ?: error("Start a programme first.")
             val review = programmes.reviewRevision(expected)
             require(programmes.currentReference() == expected) {
                 "Current programming changed. Reload before reviewing."
@@ -261,11 +261,11 @@ class SharedStrengthGenerationCoordinator(
             val old = review.programme()
             val effective = latestDate(today(), old.effectiveFrom(), old.start())
             require(effective.toEpochDay() <= old.end().toEpochDay()) {
-                "This programme has ended. Generate a new programme; its history remains preserved."
+                "This programme has ended. Create a new programme; its history is kept."
             }
             val now = now()
             require(!now.isBefore(old.createdAt())) {
-                "Review the device clock before creating a programme revision."
+                "Check your device's date and time before changing the programme."
             }
             val proposed =
                 StrengthProgramme(
@@ -290,7 +290,10 @@ class SharedStrengthGenerationCoordinator(
             )
             val draft = ConcreteStrengthProgrammeDraft(id(), 1, expected, proposed, emptyList())
             repository.save(draft, 0)
-            before.copy(draft = draft, notice = "Future revision saved for review.")
+            before.copy(
+                draft = draft,
+                notice = "Changes to future workouts saved for you to review.",
+            )
         }
 
     fun generate(
@@ -359,13 +362,13 @@ class SharedStrengthGenerationCoordinator(
                         val reference =
                             it.before() ?: error("The preserved programme base is missing.")
                         require(programmes.currentReference() == reference) {
-                            "Programming changed. Prepare a new revision from the current programme."
+                            "Your programme changed. Start the changes again from the current one."
                         }
                         programmes.reviewRevision(reference)
                     }
             if (base != null)
                 require(start == base.programme().start()) {
-                    "Regeneration retains the original programme start."
+                    "The programme keeps its original start date."
                 }
             val candidate =
                 org.racedaydreams.domain.diagnostics.Diagnostics.measure(
@@ -442,7 +445,7 @@ class SharedStrengthGenerationCoordinator(
     ) =
         command(done) { before ->
             check(!before.accepted && !before.superseded) {
-                "Accepted programming is immutable. Prepare a future revision instead."
+                "A programme you started cannot be edited directly. Change future workouts instead."
             }
             val old = before.draft ?: error("Open a preview first.")
             val workout = old.programme().workouts().first { it.id() == workoutId }
@@ -452,7 +455,7 @@ class SharedStrengthGenerationCoordinator(
                     workout.date().toEpochDay() >= old.programme().effectiveFrom().toEpochDay() &&
                         workout.id() !in programmeProtectedIds(review)
                 ) {
-                    "Earlier, completed and active prescriptions are read only. Choose another future workout."
+                    "Earlier, completed and active workouts cannot be changed. Choose a future one."
                 }
             }
             val edited = ConcreteStrengthProgrammeEditor.replaceWorkout(old, change(workout))
@@ -599,7 +602,7 @@ class SharedStrengthGenerationCoordinator(
     /** 0.34: makes one workout a week of the open preview conditioning, when asked. */
     fun addConditioning(objective: ConditioningCoach.Objective) = command { before ->
         check(!before.accepted && !before.superseded) {
-            "Accepted programming is immutable. Prepare a future revision instead."
+            "A programme you started cannot be edited directly. Change future workouts instead."
         }
         val old = before.draft ?: error("Open a preview first.")
         val programme = old.programme()
@@ -728,7 +731,7 @@ class SharedStrengthGenerationCoordinator(
     /** 0.35: gives chosen gym days of the open preview station work, or fits them to new facts. */
     fun addHyrox() = command { before ->
         check(!before.accepted && !before.superseded) {
-            "Accepted programming is immutable. Prepare a future revision instead."
+            "A programme you started cannot be edited directly. Change future workouts instead."
         }
         val old = before.draft ?: error("Open a preview first.")
         val programme = old.programme()
@@ -776,7 +779,7 @@ class SharedStrengthGenerationCoordinator(
         current: StrengthGenerationState,
         review: ProgrammeSwapReview,
     ): ExerciseSubstitutionEngine.Context {
-        val draft = current.draft ?: error("Open a saved future revision first.")
+        val draft = current.draft ?: error("Open your saved changes first.")
         require(
             !current.accepted &&
                 !current.superseded &&
@@ -786,7 +789,7 @@ class SharedStrengthGenerationCoordinator(
             "This preview changed. Reopen its replacement choices."
         }
         require(programmes.currentReference() == draft.before()) {
-            "Current programming changed. Prepare a fresh revision."
+            "Your programme changed. Start the changes again."
         }
         val settings = draft.programme().settings()
         val choices = user.choices()
@@ -808,7 +811,7 @@ class SharedStrengthGenerationCoordinator(
     }
 
     fun openProgrammeSwap(workoutId: String, slotId: String) = command { before ->
-        val draft = before.draft ?: error("Open a future programme revision first.")
+        val draft = before.draft ?: error("Open your saved changes first.")
         require(draft.programme().parentRevision() > 0) {
             "Edit unaccepted template exercises in the target editor."
         }
@@ -907,14 +910,14 @@ class SharedStrengthGenerationCoordinator(
         )
 
     fun reviewProgression(workoutId: String, slotId: String) = command { before ->
-        require(!before.accepted && !before.superseded) { "Prepare a future revision first." }
+        require(!before.accepted && !before.superseded) { "Start changing future workouts first." }
         val draft = before.draft ?: error("Open a saved preview first.")
         val workout = draft.programme().workouts().first { it.id() == workoutId }
         require(
             workout.date().toEpochDay() >= draft.programme().effectiveFrom().toEpochDay() &&
                 workoutId !in before.protectedWorkoutIds
         ) {
-            "Earlier, completed and active prescriptions are read only."
+            "Earlier, completed and active workouts cannot be changed."
         }
         val slot = workout.definition().slots().first { it.id() == slotId }
         val history = recentActual(20)
@@ -966,7 +969,7 @@ class SharedStrengthGenerationCoordinator(
             require(slot == reviewed.slot) { "The target changed. Review progression again." }
             val fresh = progressionAdvice(slot)
             require(fresh == reviewed.advice && fresh.proposedTarget() != null) {
-                "Supporting evidence changed or is insufficient. Review progression again."
+                "Your recent sets changed or are too few. Review progression again."
             }
             withSlots(
                 workout,
@@ -995,8 +998,7 @@ class SharedStrengthGenerationCoordinator(
     fun reviewHistorical(id: String, revision: Int) = command {
         it.copy(
             historicalProgramme =
-                programmes.programme(id, revision)
-                    ?: error("This preserved revision is unavailable.")
+                programmes.programme(id, revision) ?: error("This earlier version is unavailable.")
         )
     }
 

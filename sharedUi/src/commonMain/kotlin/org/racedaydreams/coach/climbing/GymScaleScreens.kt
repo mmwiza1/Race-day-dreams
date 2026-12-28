@@ -133,7 +133,10 @@ internal fun GymScales.label(grade: ClimbingGrade?, gym: GymGradeRef?): String? 
 @Composable
 internal fun GradePicker(pick: GradePick, scales: List<GymScale>, choose: (GradePick) -> Unit) {
     Text("Grade", style = MaterialTheme.typography.labelLarge)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         (GradeSystem.entries.map { it.name to it.label } +
                 scales.map { GradePick.gymSource(it.id) to it.name })
             .forEach { (source, label) ->
@@ -185,7 +188,10 @@ internal fun GradeScalesSection(model: SharedBoulderingCoordinator, state: Bould
     var editing by rememberSaveable { mutableStateOf<String?>(null) }
     val scales = state.scales
     Text("Show charts and start new climbs in", style = MaterialTheme.typography.labelLarge)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         for (system in GradeSystem.entries) CoachFilterChip(
             selected = scales.preferredId == null && system == state.gradeSystem,
             onClick = { model.setGradeSystem(system) },
@@ -300,15 +306,14 @@ internal fun GymScaleEditor(
                 Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedTextField(
+                CoachTextInput(
+                    "Gym or scale name",
                     name,
                     {
                         if (it.length <= GymScale.MAX_NAME) name = it
                         error = null
                     },
-                    label = { Text("Gym or scale name") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("gym-scale-name"),
+                    modifier = Modifier.testTag("gym-scale-name"),
                 )
                 Text("Grades, easiest first", style = MaterialTheme.typography.labelLarge)
                 if (rows.isEmpty()) Text("Add this gym's colours or circuits in order.")
@@ -418,15 +423,17 @@ private fun GradeRowEditor(
                 Box(contentAlignment = Alignment.CenterStart) { GymGradeLabel(shown, row.colour) }
             }
             if (!expanded) return@Column
-            OutlinedTextField(
+            CoachTextInput(
+                "Name",
                 row.name,
                 { text -> if (text.length <= GymGrade.MAX_NAME) change { it.copy(name = text) } },
-                label = { Text("Name") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth().testTag("gym-grade-name"),
+                modifier = Modifier.testTag("gym-grade-name"),
             )
             Text("Colour (optional)", style = MaterialTheme.typography.labelLarge)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                verticalArrangement = Arrangement.spacedBy(6.dp),
+            ) {
                 CoachFilterChip(
                     row.colour == null,
                     { change { it.copy(colour = null) } },
@@ -445,7 +452,10 @@ private fun GradeRowEditor(
                     Modifier.testTag("gym-colour-${colour.name}"),
                 )
             }
-            FlowRow {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            ) {
                 TextButton(
                     { move(-1) },
                     Modifier.heightIn(min = 48.dp).semantics {

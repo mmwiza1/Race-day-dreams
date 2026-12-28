@@ -11,6 +11,7 @@ import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.race.RaceEffort
 import org.racedaydreams.domain.race.RaceState
@@ -97,7 +98,10 @@ internal fun HyroxPracticeForm(
         ChartHue.PLUM,
         caption = "You review the workout before anything starts",
     ) {
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             fits.forEach {
                 CoachFilterChip(
                     type == it.type,
@@ -112,7 +116,10 @@ internal fun HyroxPracticeForm(
         Text(type.explanation)
         if (type == HyroxSimulations.Type.PART) {
             Text("Stations, up to four", style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 HyroxStation.entries.forEach { station ->
                     val on = station.name in stations
                     CoachFilterChip(
@@ -126,13 +133,19 @@ internal fun HyroxPracticeForm(
         }
         if (type == HyroxSimulations.Type.PART || type == HyroxSimulations.Type.REDUCED) {
             Text("Each run", style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 listOf(400, 600, 800, 1000).forEach {
                     CoachFilterChip(run == it, { run = it }, { Text("$it m") })
                 }
             }
             Text("Station work", style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 listOf(25 to "A quarter", 50 to "Half", 75 to "Three quarters", 100 to "All")
                     .forEach { (value, label) ->
                         CoachFilterChip(share == value, { share = value }, { Text(label) })
@@ -147,7 +160,7 @@ internal fun HyroxPracticeForm(
                     Text("You decide.")
                 }
             }
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        FormMessage(error)
         Button(
             onClick = {
                 error = null
@@ -229,7 +242,7 @@ internal fun HyroxResultForm(
             mutableStateOf(HyroxResults.Entry.of(details.result))
         }
     var effort by rememberSaveable(race.id) { mutableStateOf(race.effort) }
-    var error by remember { mutableStateOf<String?>(null) }
+    val form = rememberFormState()
     ExpressiveSection(
         if (details.result == null) "Add your result" else "Correct your result",
         Glyph.FLAG,
@@ -247,7 +260,10 @@ internal fun HyroxResultForm(
                 { entry = entry.copy(finish = it) },
             )
         Text("How hard was it?", style = MaterialTheme.typography.titleMedium)
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             RaceEffort.entries.forEach {
                 CoachFilterChip(effort == it, { effort = it }, { Text(it.label) })
             }
@@ -289,11 +305,10 @@ internal fun HyroxResultForm(
             entry.notes,
             { entry = entry.copy(notes = it.take(2000)) },
         )
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        FormMessage(form)
         Button(
             onClick = {
-                error = null
-                try {
+                form.submit("Check the result.") {
                     save(
                         race.copy(
                             state = RaceState.COMPLETED,
@@ -301,10 +316,8 @@ internal fun HyroxResultForm(
                             hyrox = details.copy(result = entry.result()),
                         ),
                         { close?.invoke() },
-                        { error = it },
+                        { form.show(it) },
                     )
-                } catch (invalid: IllegalArgumentException) {
-                    error = invalid.message ?: "Check the result."
                 }
             },
             enabled = !busy,

@@ -96,7 +96,6 @@ fun AssessmentScreen(state: CoachUiState, model: CoachViewModel, onDone: () -> U
         state,
         defaultStart.toLocalDate().toString(),
         defaultStart.toLocalTime().withSecond(0).withNano(0).toString(),
-        dateField = { value, change -> CoachField("Completed run date (YYYY-MM-DD)", value, change) },
         save = { input ->
             model.baseline.saveAssessment(
                 input.distance, input.duration, LocalDate.parse(input.date), LocalTime.parse(input.time),
@@ -108,12 +107,6 @@ fun AssessmentScreen(state: CoachUiState, model: CoachViewModel, onDone: () -> U
     )
 }
 
-@Composable
-fun CoachField(label: String, value: String, update: (String) -> Unit, supporting: String? = null, singleLine: Boolean = true) {
-    if(label.contains("YYYY-MM-DD") && !label.startsWith("Find")){DateInput(label.substringBefore(" ("),value,update,optional=label.contains("optional"));return}
-    OutlinedTextField(value, update, label = { Text(label) }, modifier = Modifier.fillMaxWidth(),
-        supportingText = if (supporting == null) null else ({ Text(supporting) }), singleLine = singleLine)
-}
 
 @Composable
 fun CheckRow(label: String, checked: Boolean, changed: (Boolean) -> Unit) {

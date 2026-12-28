@@ -82,7 +82,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         tap("Bench Press", in: app)
 
         tap("Timer settings ▾", in: app)
-        XCTAssertTrue(reveal("Default rest when no target is prescribed", in: app))
+        XCTAssertTrue(reveal("Default rest when the workout sets none", in: app))
         // UX26-001 restored preparation, so the heading may also name the suggestion count
         // ("Optional warm-up · 3 suggested ▾").
         tap("Optional warm-up", in: app, prefix: true)

@@ -126,7 +126,11 @@ internal fun HyroxFeasibilityCard(assessment: HyroxFeasibility.Assessment) =
 internal fun HyroxDetailsForm(value: HyroxRace, chosen: Boolean, change: (HyroxRace) -> Unit) {
     @Composable
     fun chips(content: @Composable FlowRowScope.() -> Unit) =
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp), content = content)
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+            content = content,
+        )
     SectionLabel("Your category", Glyph.FLAG, ChartHue.VIOLET)
     Panel {
         chips {

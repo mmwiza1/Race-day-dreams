@@ -3,13 +3,11 @@
 package org.racedaydreams.coach.strength
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.strength.*
 
@@ -42,7 +40,7 @@ fun SharedCustomStrengthExerciseScreen(
         Text(
             "Define the movement you want to log or add to your own programme. Existing exercises and history are unchanged."
         )
-        if (state.loading || state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (state.loading || state.busy) CoachBusy("Saving your exercise")
         (error ?: state.error)?.let {
             Text(
                 it,
@@ -50,14 +48,7 @@ fun SharedCustomStrengthExerciseScreen(
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
-        OutlinedTextField(
-            name,
-            { name = it.take(120) },
-            label = { Text("Exercise name") },
-            enabled = enabled,
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-        )
+        CoachTextInput("Exercise name", name, { name = it.take(120) }, enabled = enabled)
         CustomMetadataChoice(
             "Body area",
             ExerciseMetadata.BodyArea.values().map { it.name to it.label() },
@@ -108,17 +99,17 @@ fun SharedCustomStrengthExerciseScreen(
                 }
             }
         }
-        OutlinedTextField(
+        CoachTextInput(
+            "Notes · optional",
             notes,
             { notes = it.take(2000) },
-            label = { Text("Notes · optional") },
+            lines = 2,
             enabled = enabled,
-            modifier = Modifier.fillMaxWidth(),
         )
         SemanticCard(Tile.Insight) {
             Text("Your definition", style = MaterialTheme.typography.titleMedium)
             Text(
-                "Logging, history and valid recorded PBs are supported. There is no app-authored technique guide, estimated 1RM or automatic progression for a custom movement. Generated programmes continue to use the canonical catalogue."
+                "Logging, history and valid recorded PBs are supported. Your own exercise has no technique guide, estimated 1RM or automatic progression. Programmes planned for you use the app's own exercises."
             )
         }
         Button(

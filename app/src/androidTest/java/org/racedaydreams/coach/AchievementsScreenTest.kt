@@ -92,10 +92,10 @@ class AchievementsScreenTest {
             .onNodeWithText("Five recorded strength workouts")
             .performScrollTo()
             .assertIsDisplayed()
-        compose.onAllNodesWithText("View milestone evidence")[0].performScrollTo().performClick()
+        compose.onAllNodesWithText("See what earned it")[0].performScrollTo().performClick()
         compose
             .onNodeWithText(
-                "Retained recognition from 5 recorded sources. Later imports do not award it again or silently redate it."
+                "Earned from 5 recorded activities. Later imports do not award it again or change its date."
             )
             .performScrollTo()
             .assertIsDisplayed()
@@ -106,7 +106,7 @@ class AchievementsScreenTest {
             .performScrollTo()
             .performClick()
         compose.waitUntil(20_000) { !model.state.value.loading && model.state.value.celebrations }
-        compose.onNodeWithText("Refresh recorded evidence").performScrollTo().performClick()
+        compose.onNodeWithText("Refresh").performScrollTo().performClick()
         compose.waitUntil(20_000) { !model.state.value.loading }
         Assert.assertEquals(2, model.state.value.awards.size)
         Assert.assertNull(model.state.value.notice)

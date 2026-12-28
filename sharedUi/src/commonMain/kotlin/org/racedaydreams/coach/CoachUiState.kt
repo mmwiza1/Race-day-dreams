@@ -35,6 +35,10 @@ data class CoachUiState(
     val primaryFocus: PrimaryFocus? = null,
     val shoeDiscomfort: Set<String> = emptySet(),
     val busy: Boolean = false,
+    /**
+     * What a long operation is doing, in words, such as "Restoring your backup"; null when quick.
+     */
+    val busyLabel: String? = null,
     val profile: UserProfile? = null,
     /** 0.30: every race the runner has saved, oldest first; see [season]. */
     val races: List<org.racedaydreams.domain.race.SeasonRace> = emptyList(),
@@ -53,6 +57,8 @@ data class CoachUiState(
         org.racedaydreams.coach.widgets.WidgetSetups(),
     /** Coordination notes the runner chose to keep as planned. */
     val keptNotes: Set<String> = emptySet(),
+    /** What the athlete has read of the coaching notes, so an unchanged one does not repeat. */
+    val seenNotes: List<org.racedaydreams.domain.recovery.NoteLifecycle.Record> = emptyList(),
     val activities: List<ActivityRecord> = emptyList(),
     val results: List<RecordedResult> = emptyList(),
     val shoes: List<Shoe> = emptyList(),

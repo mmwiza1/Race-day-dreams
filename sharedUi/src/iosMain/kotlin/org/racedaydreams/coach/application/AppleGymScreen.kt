@@ -68,7 +68,7 @@ internal fun AppleGymScreen(
                 },
                 { slot -> appleGymTarget(slot, state.massUnit) },
                 // Native navigation (iOS 0.23) supplies Back from the overview; sub-sections keep
-                // their in-content "Back to Gym Now".
+                // their in-content "Back to Gym now".
                 plannedDate = plannedDate,
                 appBarBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current,
                 backHandler = { _, _ -> },

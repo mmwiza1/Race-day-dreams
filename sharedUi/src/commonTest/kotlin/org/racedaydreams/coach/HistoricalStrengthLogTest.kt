@@ -7,7 +7,6 @@ import kotlin.test.assertNull
 import org.racedaydreams.coach.strength.GymSetDraft
 import org.racedaydreams.coach.strength.SharedGymNowCoordinator
 import org.racedaydreams.coach.strength.historicalSetText
-import org.racedaydreams.coach.strength.parseIsoDate
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseConventions
@@ -91,8 +90,8 @@ class HistoricalStrengthLogTest {
 
     @Test
     fun isoDatesParseStrictly() {
-        assertEquals("2026-12-05", parseIsoDate("2026-12-05").toString())
-        assertNull(parseIsoDate("2026-13-05"))
-        assertNull(parseIsoDate("5 Dec"))
+        assertEquals("2026-12-05", isoDateOrNull("2026-12-05").toString())
+        assertNull(isoDateOrNull("2026-13-05"))
+        assertNull(isoDateOrNull("5 Dec"))
     }
 }

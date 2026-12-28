@@ -46,6 +46,4 @@ fun RaceSeasonScreen(
         androidx.compose.runtime.remember(model) { RaceSeasonActions(model.runningPlan) },
         openRaceDay,
         setUpGoal,
-    ) { label, value, change ->
-        DateInput(label, value, change)
-    }
+    )

@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Surface
@@ -33,6 +32,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import org.racedaydreams.coach.CoachBusy
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.coach.SemanticCard
@@ -197,7 +197,7 @@ fun SharedGymSubstitutionSheet(
                     }
                 }
                 item {
-                    if (busy) CircularProgressIndicator()
+                    if (busy) CoachBusy("Finding alternatives")
                     error?.let { error -> SemanticCard(Tile.Warning) { Text(error) } }
                     Text("Comparable alternatives", style = MaterialTheme.typography.titleLarge)
                     Text(
@@ -286,7 +286,7 @@ fun SharedGymSubstitutionSheet(
             text = {
                 Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
                     Text(
-                        "Your original prescription and all saved sets are preserved. Your programme and favourites will not change."
+                        "The planned workout and your saved sets are kept. Your programme and favourites will not change."
                     )
                     Text(
                         "Any unsaved current-set inputs will clear after this change is saved. Choose a fresh load or task; previous loading does not transfer."

@@ -1,0 +1,162 @@
+# 0.38: the journeys that changed shared parts: coaching notes, logging, building, filters, guides, goals and deletion.
+# Run on 0.37 and 0.38, so each picture has a match. "maybe" steps exist in only one of them.
+== v-season seed=hybrid
+tab:Home
+stap:Create my running plan
+wait:2
+stap:Generate my programme
+wait:12
+tab:Strength
+stap:Create gym programme
+top
+stap:Plan it for me
+wait:1
+stap:Show programme preview
+wait:12
+stap:Start this programme
+wait:2
+tap:Start programme
+wait:4
+host:save vseason
+== v-note seed=vseason
+tab:Home
+pages:v-note-first:4
+relaunch
+tab:Home
+pages:v-note-again:4
+top
+down
+maybe:Not now
+down
+maybe:Not now
+wait:1
+top
+pages:v-note-quiet:3
+top
+down
+maybe:suggestion
+wait:1
+pages:v-note-opened:4
+top
+stap:Keep it every week
+wait:2
+relaunch
+tab:Home
+stap:Not feeling 100%
+wait:1
+pages:v-note-kept:4
+maybe:Ask me again
+wait:2
+back
+tab:Home
+pages:v-note-asked:4
+== v-log seed=hybrid audit
+tab:Strength
+tap:Log a past workout
+wait:2
+maybe:Log a past workout
+wait:2
+pages:v-log:4
+maybe:Save set
+maybe:Add set
+maybe:Save workout
+wait:1
+pages:v-log-invalid:3
+== v-gym seed=hybrid audit
+tab:Strength
+tap:Gym now
+wait:1
+pages:v-gym-now:4
+top
+stap:Generate a workout
+wait:1
+pages:v-gym-choices:4
+stap:Review suggested workout
+wait:4
+stap:Start this workout
+wait:4
+pages:v-live:4
+top
+stap:Save actual set
+wait:1
+pages:v-live-empty:2
+== v-build seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+wait:1
+pages:v-build:3
+top
+stap:Plan by time or blocks
+wait:1
+pages:v-blocks:3
+top
+stap:Add block
+wait:1
+pages:v-block:3
+stap:Save block
+wait:1
+pages:v-block-invalid:2
+== v-filter seed=vseason
+tab:Home
+stap:View activity history
+wait:1
+stapx:Strength
+wait:2
+pages:v-filter-strength:2
+top
+maybe:Search and date filters
+maybe:Search and filters
+wait:1
+field:1
+type:squat
+hide
+wait:2
+pages:v-filter-squat:3
+== v-guide seed=hybrid
+tab:Strength
+stap:Exercises
+wait:1
+field:1
+type:High Kne
+hide
+wait:1
+stap:High Knees
+wait:2
+pages:v-guide:5
+== v-guide-huge seed=hybrid text=huge
+tab:Strength
+stap:Exercises
+wait:1
+field:1
+type:Machine Ro
+hide
+wait:1
+stap:Machine Row
+wait:2
+pages:v-guide-huge:6
+== v-goal seed=hybrid
+tab:Strength
+maybe:Set a goal
+stap:All goals
+wait:1
+stap:Add a goal
+wait:1
+pages:v-goal:4
+== v-charts seed=vseason theme=dark
+tab:Progress
+stapx:Running
+wait:1
+pages:v-charts-run:4
+tab:Progress
+stapx:Strength
+wait:1
+pages:v-charts-gym:4
+== v-delete seed=hybrid
+nav:Settings
+stap:Data and storage
+stap:Delete
+wait:1
+shot:v-delete-ask
+tap:Cancel
+shot:v-delete-kept

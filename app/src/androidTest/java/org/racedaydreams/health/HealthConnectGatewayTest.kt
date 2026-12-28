@@ -378,7 +378,7 @@ class HealthConnectGatewayTest : AndroidTestCase() {
         assertEquals(HealthSyncStatus.SUCCESS, result.status)
         assertEquals(setOf("kept"), store.rows.keys)
         assertEquals(1, store.deleteCount)
-        assertTrue(result.message.contains("Other recordings are retained"))
+        assertTrue(result.message.contains("Other recordings are kept"))
     }
 
     fun testNewerCheckpointCannotBeOverwrittenByStagedFeed() = runBlocking {

@@ -175,7 +175,7 @@ class SharedTrainingPlanScreenTest {
         compose.onNodeWithText("Week beginning 2026-11-16").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Programme details").performScrollTo().performClick()
         compose
-            .onNodeWithText("Saved plan version 1 · 1 preserved versions")
+            .onNodeWithText("Saved plan version 1 · 1 saved versions")
             .performScrollTo()
             .assertIsDisplayed()
         compose.onNodeWithText("Rebuild remaining programme…").performScrollTo().performClick()

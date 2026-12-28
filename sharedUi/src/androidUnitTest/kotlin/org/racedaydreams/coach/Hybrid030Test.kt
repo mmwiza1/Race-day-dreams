@@ -18,6 +18,7 @@ import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.health.*
 import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.recovery.HybridCoordination
+import org.racedaydreams.domain.recovery.NoteLifecycle
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.wellbeing.*
 import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
@@ -66,6 +67,7 @@ class Hybrid030Test {
                         ?.split('\n')
                         ?.toSet()
                         .orEmpty(),
+                seenNotes = NoteLifecycle.decode(settings.getSetting(CheckInCoordinator.SEEN_NOTES)),
             )
 
         val carry = CheckInCarryOver(season, coaching, programming, context, ::tick, { day }, ::id)
@@ -548,6 +550,37 @@ class Hybrid030Test {
         val note = state.hybridAdvice(today).single()
         ok { checkIns.keepAsPlanned(note.key) }
         assertEquals(emptyList(), state.hybridAdvice(today))
+        assertEquals(before, coaching.current())
+    }
+
+    /** 0.38: reading a note, answering it and taking the answer back all outlive a restart. */
+    @Test
+    fun aNoteIsFullOnceAndItsAnswersSurviveARestartAndABackup() = world {
+        plan(run("long", 2, WorkoutCategory.LONG_RUN, 16.0))
+        programming.activate(programme(listOf(workout("legs", 1))), null, id(), emptyList())
+        runner.refresh()
+        fun standing() = state.coachingNotes(today).single().standing
+        val note = state.hybridAdvice(today).single()
+        val before = coaching.current()
+        assertEquals(NoteLifecycle.Standing.NEW, standing())
+        checkIns.notesSeen()
+        // The same for the rest of the day, and nothing else is touched.
+        assertEquals(NoteLifecycle.Standing.NEW, standing())
+        runner.refresh()
+        assertEquals(1, state.seenNotes.size)
+        checkIns.notNow(note.key)
+        assertEquals(NoteLifecycle.Standing.OPEN, standing())
+        runner.refresh()
+        assertEquals(NoteLifecycle.Standing.OPEN, standing())
+        ok { checkIns.keepAsPlanned(note.key) }
+        assertEquals(NoteLifecycle.Standing.KEPT, standing())
+        val bytes = SqliteApplicationBackup(db).encode(now)
+        SqliteDataLifecycle(db, System.getProperty("java.io.tmpdir"), { "epoch" }, ::id)
+            .restoreApplication(bytes)
+        runner.refresh()
+        assertEquals(NoteLifecycle.Standing.KEPT, standing())
+        ok { checkIns.askAgain(note.key) }
+        assertEquals(NoteLifecycle.Standing.NEW, standing())
         assertEquals(before, coaching.current())
     }
 

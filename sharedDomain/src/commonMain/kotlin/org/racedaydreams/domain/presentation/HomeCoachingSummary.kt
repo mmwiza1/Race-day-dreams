@@ -37,7 +37,7 @@ data class HomeCoachingSummary(
                 return HomeCoachingSummary(
                     "Still learning your training",
                     Immutable.list("Record training and review your running baseline."),
-                    "Continue gathering evidence",
+                    "Keep recording your training",
                 )
             val attention =
                 review.channels().any { it.state() == WeeklyCoaching.State.NEEDS_ATTENTION }

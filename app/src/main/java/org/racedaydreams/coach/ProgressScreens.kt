@@ -74,7 +74,7 @@ fun ProgressScreen(
                     )
                 }
                 WhyDetails(
-                    "These are summaries of retained records, not a claim that unrecorded training did not happen. No readiness score or race prediction is generated.",
+                    "These summaries cover recorded training only. They do not score your readiness or predict a race.",
                     "About these trends",
                 )
             }
@@ -105,7 +105,7 @@ fun ProgressScreen(
         if (section == "pbs") {
             CoachHeading("Running PBs")
             WhyDetails(
-                "Results retain their date and source. Official chip times are entered by you, not independently verified. Rolling efforts require reliable continuous samples.",
+                "Results keep their date and source. You enter official chip times yourself. Best efforts within a run need a recording without gaps.",
                 "How PBs are calculated",
             )
             Button(
@@ -119,7 +119,7 @@ fun ProgressScreen(
             var showAllDistances by rememberSaveable { mutableStateOf(false) }
             if (current.isEmpty())
                 Text(
-                    "No running PBs yet. Add a race or manual result, or continue training; supported PBs appear when sufficient evidence exists."
+                    "No running PBs yet. Add a race or manual result, or continue training; PBs appear when there is enough detail."
                 )
             TextButton(onClick = { showAllDistances = !showAllDistances }) {
                 Text(if (showAllDistances) "Show recorded distances" else "View all distances")
@@ -136,7 +136,7 @@ fun ProgressScreen(
                                 model,
                                 "running:" + best.result().id(),
                                 best.improvement()?.let {
-                                    "${PaceCalculator.formatTime(it)} faster than the previous retained PB"
+                                    "${PaceCalculator.formatTime(it)} faster than your previous PB"
                                 },
                             )
                             ResultEvidence(best, state, onActivity)
@@ -182,7 +182,7 @@ fun ProgressScreen(
             val manualResults = state.results.filter { it.source() != ResultSource.ROLLING }
             if (manualResults.isNotEmpty()) {
                 CoachHeading("Your entered results")
-                Text("Every result is retained, including efforts that were not a personal best.")
+                Text("Every result is here, including those that were not a personal best.")
                 val entered = manualResults.sortedByDescending { it.date() }
                 (if (showAllEntered) entered else entered.take(20)).forEach { result ->
                     CoachCard {
@@ -223,8 +223,7 @@ fun ProgressScreen(
                     "No streaks or milestone notifications. A first recorded distance refers to this app’s history, not your lifetime running."
                 )
                 if (state.milestonesEnabled) {
-                    if (milestones.isEmpty())
-                        Text("No qualifying milestones in the retained evidence yet.")
+                    if (milestones.isEmpty()) Text("No milestones yet.")
                     milestones.forEach { milestone ->
                         Text(
                             "${milestone.label()} · ${milestone.date()?.let(::friendlyDate) ?: "Date unavailable"}"
@@ -309,10 +308,6 @@ private fun ResultEditor(state: CoachUiState, model: CoachViewModel, onDone: () 
     org.racedaydreams.coach.activity.SharedResultEditor(
         state = state,
         today = LocalDate.now(),
-        parseDate = LocalDate::parse,
-        resultDateField = { value, change ->
-            CoachField("Result date (YYYY-MM-DD)", value, change)
-        },
         describeActivity = ::displayActivityDate,
         formatDistance = { formatDistance(it, state) },
         newId = { UUID.randomUUID().toString() },
@@ -327,13 +322,9 @@ fun ShoesScreen(state: CoachUiState, model: CoachViewModel) {
         today = LocalDate.now(),
         now = java.time.Instant::now,
         newId = { UUID.randomUUID().toString() },
-        parseDate = LocalDate::parse,
         formatDecimal = ::decimal,
         formatDistance = { formatDistance(it, state) },
         firstRunDate = { friendlyDate(it.atZone(ZoneId.systemDefault()).toLocalDate()) },
-        purchaseDateField = { value, change ->
-            CoachField("Purchase date (YYYY-MM-DD, optional)", value, change)
-        },
         saveShoe = model.runningEvidence::saveShoe,
     )
 }

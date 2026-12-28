@@ -140,6 +140,8 @@ private fun ColumnScope.PreparationDetails(
         val gentle = options.sameForEveryLevel()
         // UX26-016: levels that would do the same thing are one choice.
         for ((level, stands) in options.choices()) {
+            // A warm-up with nothing in it is not a choice (UX-09: "Short warm-up, 0 min").
+            if (options.plan(level).items.isEmpty()) continue
             CoachFilterChip(
                 selected = !skipped && plan.level in stands,
                 onClick = { onProgress(progress.choose(level).resume()) },
@@ -243,6 +245,7 @@ private fun ChecklistItem(
                 contentDescription = PreparationText.itemDescription(item, progress, emptySet())
             },
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Checkbox(checked = done, onCheckedChange = null, enabled = enabled)
         Column(Modifier.weight(1f)) {
@@ -261,7 +264,10 @@ private fun ChecklistItem(
             }
         }
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Tiny)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+        verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+    ) {
         if (PreparationText.adjustable(item.dose)) {
             val value = PreparationText.doseValue(item.dose, adjusted) ?: 0
             val step = PreparationText.adjustStep(item.dose)

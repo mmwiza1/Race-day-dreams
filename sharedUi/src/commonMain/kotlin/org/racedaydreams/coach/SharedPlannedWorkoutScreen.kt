@@ -2,7 +2,6 @@ package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -13,7 +12,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.activity.PhysicalRunSessions
@@ -41,7 +39,7 @@ fun SharedWorkoutCard(
         Text(
             workout.distanceKm()?.let { presentation.distance(it * 1000) }
                 ?: workout.duration()?.let { "${it.getSeconds() / 60} min" }
-                ?: "Prescription in detail"
+                ?: "Workout in detail"
         )
         TextButton(onClick = open, modifier = Modifier.heightIn(min = 48.dp)) {
             Text("View workout and purpose")
@@ -60,9 +58,7 @@ fun SharedPlannedWorkoutScreen(
     openActivity: (String) -> Unit,
     startRun: (String, String) -> Unit,
     routine: (String, String?) -> Unit,
-    dateInput: @Composable (String, String, (String) -> Unit) -> Unit,
     warmup: @Composable (String, String, () -> Unit) -> Unit,
-    input: @Composable (String, String, (String) -> Unit, Boolean) -> Unit,
     preparation: org.racedaydreams.coach.application.PreparationSettingsCoordinator? = null,
     openExercise: ((String) -> Unit)? = null,
 ) {
@@ -85,7 +81,7 @@ fun SharedPlannedWorkoutScreen(
         } else if (workout == null) {
             CoachHeading("Workout unavailable")
             Text(
-                "The current programme no longer contains this workout. Completed prescriptions remain linked to their preserved version."
+                "This workout is no longer in your programme. Workouts you completed keep the version you followed."
             )
         } else {
             val goal = version.goalFor(workout, state.races)
@@ -252,7 +248,7 @@ fun SharedPlannedWorkoutScreen(
                         TextButton(onClick = { moveDate = dates.today().toString() }) {
                             Text("Use today's date")
                         }
-                    dateInput("Move to", moveDate, { moveDate = it })
+                    CoachDateField("Move to", moveDate, { moveDate = it }, earliest = dates.today())
                     val proposed = runCatching { dates.parse(moveDate) }.getOrNull()
                     org.racedaydreams.domain.coaching.WorkoutContext.moveWarnings(
                             workout,
@@ -318,7 +314,7 @@ fun SharedPlannedWorkoutScreen(
             WhyDetails(workout.note() ?: "No explanation was recorded.", "Why this workout?")
             Text("Goal: ${goal.distance().label()} · ${goal.mode().label()}")
             Text(
-                "You can run a different workout, take it easy or rest. Record what actually happened; your original prescription is retained. No session is blocked by a recommendation."
+                "You can run a different workout, take it easy or rest. Record what actually happened; the original workout is kept. A recommendation never blocks a session."
             )
             val counted = PhysicalRunSessions.reviewedEvidence(state.activities)
             val actual = counted.firstOrNull { it.plannedWorkoutId() == workout.id() }
@@ -334,7 +330,6 @@ fun SharedPlannedWorkoutScreen(
                         runningEvidence,
                         dates,
                         canonicalTime,
-                        input,
                         version.id(),
                         workout.id(),
                         openActivity,
@@ -410,7 +405,6 @@ fun SharedTreadmillEntry(
     workoutId: String?,
     done: (String) -> Unit,
     startOpen: Boolean = false,
-    input: @Composable (String, String, (String) -> Unit, Boolean) -> Unit,
 ) {
     var open by rememberSaveable(versionId, workoutId) { mutableStateOf(startOpen) }
     // An indoor run is the alternative to GPS recording: an outlined pill with the timer glyph,
@@ -434,7 +428,6 @@ fun SharedTreadmillEntry(
             runningEvidence,
             dates,
             canonicalTime,
-            input,
             versionId,
             workoutId,
             done,
@@ -442,13 +435,16 @@ fun SharedTreadmillEntry(
         )
 }
 
+private const val START_TIME = "Start time (24-hour, HH:MM)"
+private const val EFFORT = "Effort 0–10 (optional)"
+private const val EFFORT_RANGE = "Enter effort as a number from 0 to 10, or leave it empty."
+
 @Composable
 private fun SharedCompletionForm(
     state: CoachUiState,
     runningEvidence: org.racedaydreams.coach.application.RunningEvidenceCoordinator,
     dates: CoachCalendarDates,
     canonicalTime: (String) -> String,
-    input: @Composable (String, String, (String) -> Unit, Boolean) -> Unit,
     versionId: String?,
     workoutId: String?,
     done: (String) -> Unit,
@@ -462,127 +458,137 @@ private fun SharedCompletionForm(
     var date by rememberSaveable { mutableStateOf(dates.today().toString()) }
     var time by rememberSaveable { mutableStateOf("08:00") }
     var notes by rememberSaveable { mutableStateOf("") }
-    var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val form = rememberFormState()
+    val distanceLabel =
+        if (state.profile?.preferences()?.units() == UnitSystem.IMPERIAL) "Distance (miles)"
+        else "Distance (km)"
+    val durationLabel = "Duration"
     var completionAttempt by
         rememberSaveable(versionId, workoutId) { mutableStateOf<String?>(null) }
     var submitting by remember(versionId, workoutId) { mutableStateOf(false) }
-    Panel(contentPadding = PaddingValues(CoachSpace.Inset)) {
-        Text(
-            if (treadmill) "Indoor treadmill run" else "Actual workout — manually entered",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.semantics { heading() },
-        )
-        if (!treadmillOnly)
-            FilterChip(
-                selected = treadmill,
-                onClick = { treadmill = !treadmill },
-                label = { Text("Indoor treadmill run") },
-            )
-        if (treadmill) {
+    CoachForm(form) {
+        Panel(contentPadding = PaddingValues(CoachSpace.Inset)) {
             Text(
-                "Use your treadmill’s distance and duration. No GPS route is recorded.",
-                style = MaterialTheme.typography.bodyMedium,
+                if (treadmill) "Indoor treadmill run" else "Actual workout — manually entered",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.semantics { heading() },
             )
-        }
-        if (treadmillOnly && workoutId != null)
-            Text("Saving will complete the selected planned workout.")
-        input(
-            if (state.profile?.preferences()?.units() == UnitSystem.IMPERIAL)
-                "Actual distance (miles)"
-            else "Actual distance (km)",
-            km,
-            { km = it },
-            true,
-        )
-        if (treadmill) {
-            OutlinedTextField(
-                value = duration,
-                onValueChange = { duration = it },
-                modifier = Modifier.fillMaxWidth(),
-                label = { Text("Duration") },
-                supportingText = { Text("For example, 33:30 or 1:05:00") },
-                singleLine = true,
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            )
-        } else input("Actual duration (mm:ss or h:mm:ss)", duration, { duration = it }, false)
-        if (treadmillOnly) {
-            Text(
-                if (details) "Enter the start time to match an earlier recording."
-                else "The run will be logged as finishing now.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            TextButton(
-                onClick = { details = !details },
-                modifier = Modifier.heightIn(min = CoachSpace.Touch),
-            ) {
-                Text(if (details) "Use the current finish time" else "Set start time or add notes")
+            if (!treadmillOnly)
+                FilterChip(
+                    selected = treadmill,
+                    onClick = { treadmill = !treadmill },
+                    label = { Text("Indoor treadmill run") },
+                )
+            if (treadmill) {
+                Text(
+                    "Use your treadmill’s distance and duration. No GPS route is recorded.",
+                    style = MaterialTheme.typography.bodyMedium,
+                )
             }
-        }
-        if (details) {
-            input("Start date (YYYY-MM-DD)", date, { date = it }, false)
-            input("Start time (HH:mm, local)", time, { time = it }, false)
-            input("RPE 0–10 (optional)", rpe, { rpe = it }, true)
-            input("Notes (optional)", notes, { notes = it }, false)
-        }
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        PrimaryAction(
-            Discipline.RUNNING,
-            if (treadmill) "Save treadmill run" else "Save actual run",
-            Glyph.CHECK,
-            enabled = !state.busy && !submitting,
-            onClick = {
-                if (!submitting) {
-                    try {
-                        val distance =
-                            requireNotNull(km.trim().replace(',', '.').toDoubleOrNull()) {
-                                "Enter the distance you ran, for example 5.2."
-                            } *
-                                (if (state.profile?.preferences()?.units() == UnitSystem.IMPERIAL)
-                                    1.609344
-                                else 1.0)
-                        val elapsed = PaceCalculator.parseTime(duration)
-                        val startDate = if (details) dates.parse(date) else null
-                        val startTime = if (details) canonicalTime(time) else null
-                        val effort =
-                            rpe.takeIf { it.isNotBlank() }
-                                ?.let {
-                                    requireNotNull(it.trim().toDoubleOrNull()) {
-                                        "Enter effort as a number from 0 to 10."
-                                    }
-                                }
-                        val attempt =
-                            completionAttempt
-                                ?: runningEvidence.newCompletionAttempt().also {
-                                    completionAttempt = it
-                                }
-                        error = null
-                        submitting = true
-                        runningEvidence.completeRun(
-                            versionId,
-                            workoutId,
-                            distance,
-                            elapsed,
-                            startDate,
-                            startTime,
-                            effort,
-                            notes,
-                            done,
-                            treadmill = treadmill,
-                            attemptId = attempt,
-                            onFailure = {
-                                submitting = false
-                                error = it
-                            },
-                        )
-                    } catch (e: Exception) {
-                        submitting = false
-                        error = e.message ?: "Check actual values."
-                    }
+            if (treadmillOnly && workoutId != null)
+                Text("Saving will complete the selected planned workout.")
+            CoachTextInput(distanceLabel, km, { km = it }, decimal = true)
+            CoachTextInput(
+                durationLabel,
+                duration,
+                { duration = it },
+                supporting = "For example, 33:30 or 1:05:00",
+            )
+            if (treadmillOnly) {
+                Text(
+                    if (details) "Enter the start time to match an earlier recording."
+                    else "The run will be logged as finishing now.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                TextButton(
+                    onClick = { details = !details },
+                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                ) {
+                    Text(
+                        if (details) "Use the current finish time"
+                        else "Set start time or add notes"
+                    )
                 }
-            },
-        )
+            }
+            if (details) {
+                CoachDateField("Start date", date, { date = it }, latest = dates.today())
+                CoachTextInput(START_TIME, time, { time = it }, false)
+                CoachTextInput(EFFORT, rpe, { rpe = it }, decimal = true)
+                CoachTextInput("Notes (optional)", notes, { notes = it }, false)
+            }
+            FormMessage(form)
+            PrimaryAction(
+                Discipline.RUNNING,
+                if (treadmill) "Save treadmill run" else "Save actual run",
+                Glyph.CHECK,
+                enabled = !state.busy && !submitting,
+                onClick = {
+                    if (!submitting) {
+                        try {
+                            val distance =
+                                numberIn(
+                                    distanceLabel,
+                                    km,
+                                    "Enter the distance you ran, for example 5.2.",
+                                ) *
+                                    (if (
+                                        state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
+                                    )
+                                        1.609344
+                                    else 1.0)
+                            val elapsed =
+                                inField(durationLabel) { PaceCalculator.parseTime(duration) }
+                            val startDate = if (details) dateIn("Start date", date) else null
+                            val startTime =
+                                if (details)
+                                    inField(START_TIME) {
+                                        try {
+                                            canonicalTime(time)
+                                        } catch (_: Exception) {
+                                            throw IllegalArgumentException(
+                                                "Enter the time as hours and minutes, for example 08:00."
+                                            )
+                                        }
+                                    }
+                                else null
+                            val effort =
+                                optionalNumberIn(EFFORT, rpe, EFFORT_RANGE)?.also {
+                                    if (it !in 0.0..10.0) throw FieldProblem(EFFORT, EFFORT_RANGE)
+                                }
+                            val attempt =
+                                completionAttempt
+                                    ?: runningEvidence.newCompletionAttempt().also {
+                                        completionAttempt = it
+                                    }
+                            form.clear()
+                            submitting = true
+                            runningEvidence.completeRun(
+                                versionId,
+                                workoutId,
+                                distance,
+                                elapsed,
+                                startDate,
+                                startTime,
+                                effort,
+                                notes,
+                                done,
+                                treadmill = treadmill,
+                                attemptId = attempt,
+                                onFailure = {
+                                    submitting = false
+                                    form.show(it)
+                                },
+                            )
+                        } catch (e: Exception) {
+                            submitting = false
+                            form.show(e.message ?: "Check the values.", (e as? FieldProblem)?.field)
+                        }
+                    }
+                },
+            )
+        }
     }
 }
 

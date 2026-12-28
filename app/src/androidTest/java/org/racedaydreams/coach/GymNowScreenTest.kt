@@ -139,7 +139,7 @@ class GymNowScreenTest {
             .onNode(hasText("Generate a workout") and isHeading())
             .performScrollTo()
             .assertIsDisplayed()
-        compose.onNodeWithText("Back to Gym Now").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Back to Gym now").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -224,7 +224,7 @@ class GymNowScreenTest {
         click("Rowing machine")
         compose.onNodeWithText("Rowing machine").assertIsSelected()
         compose.reviewRootCapture(application, "026-rower-equipment")
-        click("Back to Gym Now")
+        click("Back to Gym now")
         click("Start open workout")
         await { execution()?.origin() == GymExecution.Origin.FREE }
         click("Add exercise")
@@ -970,7 +970,7 @@ class GymNowScreenTest {
         // 0.26 Part 9E: the open warm-up card always states the analytics exclusion.
         compose
             .onNodeWithText(
-                "Warm-up sets do not count as working sets, PBs, volume or progression evidence. Suggested loads are practice ideas, not completed lifts."
+                "Warm-up sets do not count towards working sets, PBs, volume or progression. Suggested loads are practice ideas, not completed lifts."
             )
             .performScrollTo()
             .assertIsDisplayed()
@@ -1002,7 +1002,7 @@ class GymNowScreenTest {
         val paused = model.state.value.restTimer!!.remainingMillis()
         click("Add 30 seconds")
         await { model.state.value.restTimer!!.remainingMillis() == paused + 30_000 }
-        click("Back to Gym Now")
+        click("Back to Gym now")
         click("Continue workout")
         assertEquals(paused + 30_000, model.state.value.restTimer!!.remainingMillis())
         click("Resume rest")
@@ -1027,7 +1027,7 @@ class GymNowScreenTest {
             .performClick()
         await { !model.state.value.restPreferences.suggestAfterSet() }
         compose
-            .onNodeWithText("Default rest when no target is prescribed")
+            .onNodeWithText("Default rest when the workout sets none")
             .performScrollTo()
             .assertIsDisplayed()
         assertEquals(actuals, execution()!!.actualSets())

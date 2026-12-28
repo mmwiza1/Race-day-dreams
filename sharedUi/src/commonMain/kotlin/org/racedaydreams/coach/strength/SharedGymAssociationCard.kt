@@ -42,7 +42,7 @@ fun SharedGymAssociationCard(
             style = MaterialTheme.typography.titleLarge,
         )
         Text(
-            "A spontaneous workout is extra unless you explicitly choose a programme association. This does not change actual sets, the original prescription or the workout's origin."
+            "This workout is extra unless you link it to your programme. Linking does not change your sets or the planned workout."
         )
         if (current != null) {
             Text(
@@ -52,7 +52,7 @@ fun SharedGymAssociationCard(
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                "Reviewed programme version ${current.proposal().programmeRevision()}. Association is separate from whether every prescribed set was performed."
+                "Programme version ${current.proposal().programmeRevision()}. A linked workout need not include every planned set."
             )
         }
         if (counted)
@@ -74,7 +74,7 @@ fun SharedGymAssociationCard(
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                "Programme version ${proposal.programmeRevision()} · ${proposal.prescribedExerciseCount()} prescribed exercises"
+                "Programme version ${proposal.programmeRevision()} · ${proposal.prescribedExerciseCount()} planned exercises"
             )
             Button(
                 onClick = {
@@ -109,7 +109,7 @@ fun SharedGymAssociationCard(
             enabled = enabled,
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
-            Text("Refresh evidence and choices")
+            Text("Refresh choices")
         }
     }
     confirmation?.let { (proposal, choice) ->
@@ -136,7 +136,7 @@ fun SharedGymAssociationCard(
                     }
                     HorizontalDivider()
                     Text(
-                        "Preserved prescription · ${proposal.title()} · ${formatDate(proposal.date())}",
+                        "Planned workout · ${proposal.title()} · ${formatDate(proposal.date())}",
                         style = MaterialTheme.typography.titleMedium,
                     )
                     Text("Programme version ${proposal.programmeRevision()}")
@@ -151,9 +151,9 @@ fun SharedGymAssociationCard(
                     }
                     Text(
                         if (choice == GymWorkoutAssociation.Choice.KEEP_EXTRA)
-                            "This workout remains training evidence without satisfying the programme session."
+                            "This workout still counts as training, but not as the planned session."
                         else
-                            "Only this explicitly reviewed association changes. Actual evidence and the original target stay intact. This is not a claim that all target sets were completed."
+                            "Only this link changes. Your sets and the planned targets stay as they are."
                     )
                 }
             },

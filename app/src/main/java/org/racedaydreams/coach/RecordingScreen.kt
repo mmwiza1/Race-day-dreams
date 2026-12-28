@@ -25,7 +25,7 @@ import org.racedaydreams.data.RecordingStore
     // Settings) and whenever a new command is sent, so it never outlives its cause.
     val permissionWarning="Precise location is needed to record genuine distance. Other features remain available."
     androidx.lifecycle.compose.LifecycleEventEffect(androidx.lifecycle.Lifecycle.Event.ON_RESUME){if(recovery==permissionWarning&&context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)recovery=null}
-    fun send(action:String){recovery=null;try{val i=Intent(context,RunRecordingService::class.java).setAction(action).putExtra("planVersion",versionId).putExtra("workoutId",workoutId).putExtra("hilly",hilly).putExtra("customSnapshot",customSnapshot);if(action==RunRecordingService.START)context.startForegroundService(i)else context.startService(i)}catch(_:Exception){recovery="The recording command was not accepted. Review location permissions and keep the app visible when starting. Retained recordings are unchanged."}}
+    fun send(action:String){recovery=null;try{val i=Intent(context,RunRecordingService::class.java).setAction(action).putExtra("planVersion",versionId).putExtra("workoutId",workoutId).putExtra("hilly",hilly).putExtra("customSnapshot",customSnapshot);if(action==RunRecordingService.START)context.startForegroundService(i)else context.startService(i)}catch(_:Exception){recovery="Recording did not start. Check location permission and keep the app open when starting. Your recordings are unchanged."}}
     val permission=rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()){r->if(r[Manifest.permission.ACCESS_FINE_LOCATION]==true)send(RunRecordingService.START)else recovery=permissionWarning}
     fun requestLocation()=permission.launch((listOf(Manifest.permission.ACCESS_FINE_LOCATION,Manifest.permission.ACCESS_COARSE_LOCATION)+if(android.os.Build.VERSION.SDK_INT>=33)listOf(Manifest.permission.POST_NOTIFICATIONS)else emptyList()).toTypedArray())
     var treadmillOpen by androidx.compose.runtime.saveable.rememberSaveable{mutableStateOf(false)}
@@ -79,7 +79,7 @@ import org.racedaydreams.data.RecordingStore
             if(context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED)send(RunRecordingService.START)else requestLocation()
         }
     if(!running&&status==null&&unfinished==null)RecordingReadiness()
-    if(workoutId!=null&&status==null)Text("This uses the preserved workout version. Starting does not change your race goal or recurring availability. Finish early or skip a step whenever needed.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
+    if(workoutId!=null&&status==null)Text("This uses the workout as planned. Starting does not change your race goal or usual days. Finish early or skip a step whenever needed.",style=MaterialTheme.typography.bodySmall,color=MaterialTheme.colorScheme.onSurfaceVariant)
     if(status==null)WhyDetails("Phone GPS stays active with the screen locked. No route leaves your device. Elapsed time includes pauses; moving time excludes manual pauses. Poor fixes and gaps are excluded from distance.","Recording and privacy")
     if (checked && !running && unfinished == null) {
         key(treadmillOpen) {
@@ -96,26 +96,26 @@ import org.racedaydreams.data.RecordingStore
         GuidanceCard {
             Text("Your recorded portion is safe",style=MaterialTheme.typography.titleLarge)
             retainedSummary?.let { summary ->
-                Text("Retained elapsed ${org.racedaydreams.domain.PaceCalculator.formatTime(java.time.Duration.ofMillis(summary.elapsedMillis))}")
+                Text("Time recorded: ${org.racedaydreams.domain.PaceCalculator.formatTime(java.time.Duration.ofMillis(summary.elapsedMillis))}")
                 Text("Active ${org.racedaydreams.domain.PaceCalculator.formatTime(java.time.Duration.ofMillis(summary.activeMillis))} · ${summary.points} GPS observations")
                 if(summary.paused)Text("The run was paused at the last saved checkpoint.")
-                if(summary.structured)Text("Your preserved workout and saved step events are retained.")
+                if(summary.structured)Text("Your workout and completed steps are safe.")
             }
-            Text("Recording was interrupted. Save the retained portion; time and movement after the last checkpoint are unknown. GPS will not restart automatically.")
+            Text("Recording was interrupted. Save what was recorded; time and movement after that point are unknown. GPS will not restart automatically.")
             // Part 1C: without two GPS positions the retained time can still be kept as time only.
             val timeOnly=retainedSummary?.let{it.points<2}==true
-            if(timeOnly)Text("No usable GPS route was retained. Saving keeps the time only; distance and pace stay unavailable.")
+            if(timeOnly)Text("No usable GPS route was recorded. Saving keeps the time only; distance and pace stay unavailable.")
             CoachButton(if(timeOnly)"Save as time-only run" else "Recover recorded portion") {
                 scope.launch {
                     try { val id=withContext(Dispatchers.IO){RecordingStore(context).finish(unfinished!!,allowTimeOnly=timeOnly)};unfinished=null;model.refresh();onSaved(id) }
-                    catch(_:Exception){recovery="Recovery could not finish. Staged evidence is retained. Reopen this screen to refresh the checkpoint or export the raw archive."}
+                    catch(_:Exception){recovery="The run could not be recovered yet. What was recorded is safe. Open this screen again to retry, or export the recording."}
                 }
             }
         }
     }
 
     if(!running&&status==null&&unfinished!=null)TextButton(onClick={discard=true}){Text("Discard unfinished recording…")}
-    if(discard)AlertDialog(onDismissRequest={discard=false},title={Text("Discard recorded evidence?")},text={Text("This permanently deletes the unfinished run. Export the raw recording archive first if you want to retain it.")},confirmButton={TextButton(onClick={discard=false;scope.launch{withContext(Dispatchers.IO){RecordingStore(context).discardUnfinished(unfinished!!.id)};unfinished=null}}){Text("Discard")}},dismissButton={TextButton(onClick={discard=false}){Text("Keep recording")}})
+    if(discard)AlertDialog(onDismissRequest={discard=false},title={Text("Discard this run?")},text={Text("This permanently deletes the unfinished run. Export the recording first if you want to keep it.")},confirmButton={TextButton(onClick={discard=false;scope.launch{withContext(Dispatchers.IO){RecordingStore(context).discardUnfinished(unfinished!!.id)};unfinished=null}}){Text("Discard")}},dismissButton={TextButton(onClick={discard=false}){Text("Keep recording")}})
     saved?.let{id->TextButton(onClick={model.refresh();onSaved(id)}){Text("View last saved run")}}
     notice?.let{Text(it)};recovery?.takeIf{it!=permissionWarning}?.let{Text(it)}
     if(!running){
@@ -155,7 +155,7 @@ internal fun AndroidTreadmillEntry(
         workoutId,
         done,
         startOpen,
-    ) { label, value, change, decimal -> CoachInput(label, value, change, decimal) }
+    )
 }
 
 @Composable

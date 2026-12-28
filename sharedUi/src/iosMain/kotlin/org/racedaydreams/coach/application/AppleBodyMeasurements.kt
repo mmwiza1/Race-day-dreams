@@ -48,8 +48,7 @@ internal fun AppleBodyMeasurements(
                         )
                 },
                 basisAccessNote = {
-                    if (it.provider() == "health-kit") "Retained Apple Health measurement."
-                    else null
+                    if (it.provider() == "health-kit") "Saved from Apple Health." else null
                 },
                 weightAccessNote = { null },
                 heightAccessNote = { _, _ -> null },

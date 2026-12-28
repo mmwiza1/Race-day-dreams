@@ -4,7 +4,6 @@ package org.racedaydreams.coach.strength
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.body.MassUnit
@@ -90,7 +88,10 @@ internal fun PlateCalculatorDialog(
             ) {
                 PlateNumber("Target total ($symbol)", target, "plate-target") { target = it }
                 PlateNumber("Bar weight ($symbol)", barText, "plate-bar", ::bar)
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
                     PlateSetup.commonBars(unit).forEach { weight ->
                         CoachFilterChip(
                             setup.bar == weight,
@@ -124,13 +125,12 @@ internal fun PlateCalculatorDialog(
 
 @Composable
 private fun PlateNumber(label: String, value: String, tag: String, change: (String) -> Unit) =
-    OutlinedTextField(
+    CoachTextInput(
+        label,
         value,
         { if (it.length <= 8) change(it) },
-        label = { Text(label) },
-        singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-        modifier = Modifier.fillMaxWidth().testTag(tag),
+        decimal = true,
+        modifier = Modifier.testTag(tag),
     )
 
 @Composable
@@ -227,6 +227,7 @@ private fun PlateStockEditor(setup: PlateSetup, symbol: String, change: (PlateSe
         FlowRow(
             Modifier.fillMaxWidth(),
             horizontalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
             itemVerticalAlignment = Alignment.CenterVertically,
         ) {
             Text("$name × ${plate.count}", Modifier.widthIn(min = 96.dp))

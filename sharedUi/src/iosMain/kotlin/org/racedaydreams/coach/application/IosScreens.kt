@@ -178,7 +178,6 @@ internal fun IosRouteScreen(
                 today = AppleCalendarDates.today(),
                 now = AppleRecordingClock::now,
                 newId = { NSUUID().UUIDString },
-                parseDate = AppleCalendarDates::parse,
                 formatDecimal = { it.toString().removeSuffix(".0") },
                 formatDistance = {
                     distanceLabel(it, state.profile?.preferences()?.units() == UnitSystem.IMPERIAL)
@@ -189,15 +188,6 @@ internal fun IosRouteScreen(
                             .toLocalDateTime(TimeZone.currentSystemDefault())
                             .date
                     AppleCalendarDates.label(AppleCalendarDates.parse(date.toString()))
-                },
-                purchaseDateField = { value, change ->
-                    AppleDateField(
-                        "Purchase date (optional)",
-                        "Purchase date (YYYY-MM-DD, optional)",
-                        value,
-                        change,
-                        optional = true,
-                    )
                 },
                 saveShoe = session.services.runningEvidence::saveShoe,
             )
@@ -288,9 +278,7 @@ internal fun IosRouteScreen(
                 remember(session) { RaceSeasonActions(session.services.runningPlan) },
                 openRaceDay = { nav.open(IosRoute.RaceDay(it)) },
                 setUpGoal = { nav.open(IosRoute.Goals) },
-            ) { label, value, change ->
-                AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
-            }
+            )
         IosRoute.CheckIn ->
             SharedCheckIn(state, AppleCalendarDates, session.services.checkIns) {
                 nav.open(IosRoute.Weekly)
@@ -525,9 +513,6 @@ internal fun IosRouteScreen(
                 route.replaces,
                 appleGoalPresentation,
                 session.services.strengthGoals,
-                { label, value, change ->
-                    AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
-                },
                 close = { nav.back() },
             )
         IosRoute.Bouldering ->
@@ -686,9 +671,6 @@ internal fun IosRouteScreen(
                 exercises = state.exercises,
                 unit = state.massUnit,
                 today = AppleCalendarDates.today(),
-                dateField = { value, change ->
-                    AppleDateField("PB date", "PB date (YYYY-MM-DD)", value, change)
-                },
                 dateLabel = AppleCalendarDates::label,
                 decimal = { it.toString().removeSuffix(".0") },
                 newId = { NSUUID().UUIDString },
@@ -715,14 +697,6 @@ internal fun IosRouteScreen(
                             day = route.plannedDate ?: AppleCalendarDates.today(),
                             newId = { NSUUID().UUIDString },
                             now = { AppleRecordingClock.now() },
-                            dateField = { value, change ->
-                                AppleDateField(
-                                    "Session date",
-                                    "Session date (YYYY-MM-DD)",
-                                    value,
-                                    change,
-                                )
-                            },
                             exercisePicker = { selected, label, chip, choose ->
                                 ExercisePicker(
                                     state,
@@ -843,8 +817,7 @@ private fun IosHome(
                     state,
                     today,
                     { route -> iosQuickRoute(state, route)?.let(nav::open) },
-                    { session.services.checkIns.keepAsPlanned(it) },
-                    { session.services.checkIns.acceptAdvice(it.session.id, it.option) },
+                    session.services.checkIns,
                 )
             },
             partlyDoneThisWeek =
@@ -874,8 +847,7 @@ private fun IosHome(
             unfinished = unfinished,
             openUnfinished = openUnfinished,
             acknowledgeFeasibility = { session.services.settings.acknowledgeFeasibility(it) },
-            keepNote = { session.services.checkIns.keepAsPlanned(it) },
-            chooseNote = { session.services.checkIns.acceptAdvice(it.session.id, it.option) },
+            noteActions = session.services.checkIns,
         )
     }
 }

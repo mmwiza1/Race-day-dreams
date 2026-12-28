@@ -47,8 +47,13 @@ public final class AppPrivacyTest extends AndroidTestCase {
         String application = getContext().getPackageName();
         assertTrue(manager.getActivityInfo(new ComponentName(application,
                 "org.racedaydreams.coach.CoachActivity"), 0).exported);
-        assertFalse(manager.getActivityInfo(new ComponentName(application,
-                "org.racedaydreams.ui.MainActivity"), 0).exported);
+        // The original main screen is gone (ARCH-01), so nothing outside the app can open it.
+        try {
+            manager.getActivityInfo(new ComponentName(application, "org.racedaydreams.ui.MainActivity"), 0);
+            fail("The removed main screen is still in the manifest.");
+        } catch (PackageManager.NameNotFoundException expected) {
+            // Removed.
+        }
         assertFalse(manager.getServiceInfo(new ComponentName(application,"org.racedaydreams.recording.RunRecordingService"),0).exported);
         assertFalse(manager.getReceiverInfo(new ComponentName(application,
                 "org.racedaydreams.reminders.ReminderReceiver"), 0).exported);

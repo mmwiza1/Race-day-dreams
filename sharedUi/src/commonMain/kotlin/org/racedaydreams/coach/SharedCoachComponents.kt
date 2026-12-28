@@ -2,17 +2,16 @@ package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.LiveRegionMode
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 
 @Composable
@@ -82,24 +81,8 @@ fun CoachLoading(label: String) {
     }
 }
 
-/** Existing plain text/decimal field; platform date-picker detection stays in its host wrapper. */
+/** A brief wait: a bar without visible words, so nothing jumps, that screen readers can name. */
 @Composable
-fun CoachTextInput(
-    label: String,
-    value: String,
-    change: (String) -> Unit,
-    decimal: Boolean = false,
-) {
-    OutlinedTextField(
-        value,
-        change,
-        label = { Text(label) },
-        modifier = Modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.medium,
-        keyboardOptions =
-            KeyboardOptions(
-                keyboardType = if (decimal) KeyboardType.Decimal else KeyboardType.Text
-            ),
-        singleLine = true,
-    )
+fun CoachBusy(label: String) {
+    LinearProgressIndicator(Modifier.fillMaxWidth().semantics { contentDescription = label })
 }

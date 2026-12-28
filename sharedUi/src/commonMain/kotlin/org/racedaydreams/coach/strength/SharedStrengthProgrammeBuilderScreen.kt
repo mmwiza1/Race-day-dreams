@@ -4,7 +4,6 @@ package org.racedaydreams.coach.strength
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -14,6 +13,7 @@ import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.coach.HostDialogTitle
 import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.rememberHostDialogKeyboard
@@ -26,8 +26,6 @@ import org.racedaydreams.domain.time.*
  */
 class ProgrammeScreenPresentation(
     val formatDate: (LocalDate) -> String,
-    val formatInputDate: (LocalDate) -> String,
-    val parseInputDate: (String) -> LocalDate,
     val weekday: (Int) -> DayOfWeek,
     val weekdayLabel: (DayOfWeek, Boolean) -> String,
     val formatExercise: (StrengthExercise) -> String,
@@ -96,7 +94,8 @@ fun SharedStrengthProgrammeBuilderScreen(
                 "Gym programme",
                 if (section == "preview") "Programme preview" else "Build my own programme",
             )
-            if (state.loading || state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+            if (state.loading) CoachLoading("Loading your programme…")
+            else if (state.busy) CoachBusy("Saving your programme")
             state.error?.let {
                 Text(
                     it,
@@ -142,7 +141,7 @@ fun SharedStrengthProgrammeBuilderScreen(
                             style = MaterialTheme.typography.titleLarge,
                         )
                         Text("Your current programming remains active while you prepare a draft.")
-                        WhyDetails(state.current!!.key(), "Preserved programme identity")
+                        WhyDetails(state.current!!.key(), "Programme name and dates")
                         TextButton(onClick = { confirmStop = state.current }, enabled = enabled) {
                             Text("Stop programming")
                         }
@@ -567,7 +566,7 @@ fun SharedStrengthProgrammeBuilderScreen(
     delete?.let { row ->
         ProgrammeConfirmation(
             "Delete this draft?",
-            "${requireNotNull(row.name()).ifBlank { "Untitled programme" }} will be removed. Active programming, historical prescriptions and actual sets remain.",
+            "${requireNotNull(row.name()).ifBlank { "Untitled programme" }} will be removed. Your current programme and recorded workouts remain.",
             state,
             "Delete draft",
             { delete = null },
@@ -579,7 +578,7 @@ fun SharedStrengthProgrammeBuilderScreen(
     confirmStop?.let { reference ->
         ProgrammeConfirmation(
             "Stop current programming?",
-            "Previous programme versions, actual sets and PB evidence remain. No workouts are deleted.",
+            "Earlier programmes, your sets and your PBs remain. No workouts are deleted.",
             state,
             "Stop programming",
             { confirmStop = null },
@@ -621,7 +620,7 @@ private fun ProgrammeSettingsDialog(
     save: (String, LocalDate, StrengthProgramme.Settings) -> Unit,
 ) {
     var name by rememberSaveable { mutableStateOf(draft.name()) }
-    var date by rememberSaveable { mutableStateOf(presentation.formatInputDate(draft.start())) }
+    var date by rememberSaveable { mutableStateOf(draft.start().isoDateText()) }
     var goal by rememberSaveable { mutableStateOf(draft.settings().goal().name) }
     var priority by rememberSaveable { mutableStateOf(draft.settings().priority().name) }
     var experience by rememberSaveable { mutableStateOf(draft.settings().experience().name) }
@@ -632,16 +631,16 @@ private fun ProgrammeSettingsDialog(
         mutableStateOf(draft.settings().equipment().map { it.name })
     }
     var showEquipment by rememberSaveable { mutableStateOf(false) }
-    var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val form = rememberFormState()
     ProgrammeFormDialog(
         "Programme settings",
         state,
         close,
         {
-            try {
+            form.submit("Review the programme settings.") {
                 save(
                     name,
-                    presentation.parseInputDate(date),
+                    dateIn("Start date", date),
                     StrengthProgramme.Settings(
                         GymProgramme.Goal.valueOf(goal),
                         GymProgramme.Priority.valueOf(priority),
@@ -653,23 +652,12 @@ private fun ProgrammeSettingsDialog(
                         equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
                     ),
                 )
-            } catch (failure: Exception) {
-                error = failure.message ?: "Review programme settings."
             }
         },
     ) {
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        FormMessage(form)
         ProgrammeField(name, { name = it }, "Programme name")
-        HostFormattedDateField(
-            "Start date",
-            date,
-            { date = it },
-            true,
-            presentation.parseInputDate,
-            presentation.formatInputDate,
-        ) {
-            ProgrammeField(date, { date = it }, "Start date · dd/mm/yyyy")
-        }
+        CoachDateField("Start date", date, { date = it })
         Text("Goal")
         ProgrammeChips(GymProgramme.Goal.values().map { it.name }, goal) { goal = it }
         Text("Priority")
@@ -743,25 +731,27 @@ private fun ProgrammeBlockDialog(
     var name by rememberSaveable { mutableStateOf(block?.name() ?: "Development") }
     var phase by rememberSaveable { mutableStateOf(block?.phase()?.name ?: "DEVELOPMENT") }
     var weeks by rememberSaveable { mutableStateOf(block?.weeks()?.toString() ?: "4") }
-    var error by rememberSaveable { mutableStateOf<String?>(null) }
+    val form = rememberFormState()
     ProgrammeFormDialog(
         "Training block",
         state,
         close,
         {
-            val value = weeks.toIntOrNull()
-            if (value == null) error = "Enter a whole block duration."
-            else save(name, StrengthProgramme.Phase.valueOf(phase), value)
+            form.submit("Review the block.") {
+                save(
+                    name,
+                    StrengthProgramme.Phase.valueOf(phase),
+                    wholeIn("Block duration · weeks", weeks, "Enter a whole number of weeks."),
+                )
+            }
         },
     ) {
-        error?.let { Text(it) }
+        FormMessage(form)
         ProgrammeField(name, { name = it }, "Block name")
         Text("Block emphasis")
         ProgrammeChips(StrengthProgramme.Phase.values().map { it.name }, phase) { phase = it }
         ProgrammeField(weeks, { weeks = it }, "Block duration · weeks", KeyboardType.Number)
-        Text(
-            "Block labels do not change your targets automatically. Review each workout prescription."
-        )
+        Text("Block labels do not change your targets automatically. Review each workout.")
     }
 }
 
@@ -801,13 +791,7 @@ private fun ProgrammeField(
     label: String,
     keyboard: KeyboardType = KeyboardType.Text,
 ) {
-    OutlinedTextField(
-        value,
-        { change(it.take(2000)) },
-        label = { Text(label) },
-        modifier = Modifier.fillMaxWidth(),
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-    )
+    CoachTextInput(label, value, { change(it.take(2000)) }, keyboard = keyboard)
 }
 
 @Composable
@@ -845,7 +829,7 @@ private fun ProgrammeFormDialog(
                     .hostDialogKeyboard(keyboard),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
             ) {
-                state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                FormMessage(state.error)
                 content()
             }
         },
@@ -868,7 +852,7 @@ private fun ProgrammeChoiceDialog(
         title = { Text(title) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                state.error?.let { Text(it) }
+                FormMessage(state.error)
                 content()
             }
         },
@@ -891,7 +875,7 @@ private fun ProgrammeConfirmation(
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
                 Text(text)
-                state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                FormMessage(state.error)
             }
         },
         confirmButton = { TextButton(onClick = accept, enabled = !state.busy) { Text(action) } },

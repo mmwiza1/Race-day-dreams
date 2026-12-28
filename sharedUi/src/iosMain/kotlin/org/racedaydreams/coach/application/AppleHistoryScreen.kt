@@ -29,6 +29,7 @@ import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.ActivitySources
 import org.racedaydreams.domain.activity.SplitAnalysis
 import org.racedaydreams.domain.activity.SplitCalculator
+import org.racedaydreams.domain.activity.WorkoutHistoryQuery
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.reminders.KotlinxReminderCalendar
 import org.racedaydreams.storage.SqliteRunningSupportArchives.StructuredRun
@@ -45,12 +46,10 @@ fun AppleHistoryScreen(
 ) {
     val state by session.services.operations.state.collectAsState()
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
-    if (strengthOnly) {
-        SharedStrengthHistory(state, ::dateLabel, openStrength)
-        return
-    }
     SharedActivityHistoryScreen(
         state = state,
+        filterFrom =
+            if (strengthOnly) WorkoutHistoryQuery.Kind.STRENGTH else WorkoutHistoryQuery.Kind.ALL,
         open = open,
         openStrength = openStrength,
         openClimb = openClimb,
@@ -177,7 +176,7 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
         val run = activity
         when {
             loading -> Text("Loading run…")
-            failed -> Text("Could not load the run. Your records are retained.")
+            failed -> Text("Could not load the run. Your records are safe.")
             run == null -> Text("This run is unavailable.")
             else ->
                 // The shared summary, heart-rate and route sections carry their own labelled
@@ -200,16 +199,16 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                     (state.error ?: state.message)?.let {
                         Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
-                    TextButton(onClick = { showRoute = !showRoute }) {
-                        Text(if (showRoute) "Hide route" else "View recorded route")
-                    }
+                    // A run typed in by hand has no route to view (UX-09).
+                    if (run.source().provider() !in setOf("manual", "assessment"))
+                        TextButton(onClick = { showRoute = !showRoute }) {
+                            Text(if (showRoute) "Hide route" else "View recorded route")
+                        }
                     if (showRoute) {
                         when {
                             routeLoading -> Text("Loading recorded route…")
                             detailRemoved ->
-                                Text(
-                                    "Detailed route data was removed. The run summary is retained."
-                                )
+                                Text("Detailed route data was removed. The run summary is kept.")
                             routeFailed -> Text("The recorded route could not be loaded.")
                             else -> SharedLiveRecordedRoute(route, unavailable = route == null)
                         }
@@ -412,6 +411,7 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                                         },
                                     ),
                                 verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
                                 Checkbox(
                                     checked = noted,

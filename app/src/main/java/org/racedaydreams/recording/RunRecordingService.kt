@@ -257,7 +257,7 @@ class RunRecordingService : Service() {
                     diagnosticEvent("recording_command_failed")
                     checkpointDiagnostics("operation_failed", force = true)
                     message.value =
-                        "Recording operation could not complete. Saved staging is retained for recovery."
+                        "Recording operation could not complete. What was recorded is safe."
                     // A start that failed before any GPS point leaves nothing to recover; drop its
                     // empty staging so the next Start is not blocked (audit A-R6).
                     if (intent.action == START) discardEmptyUnfinished()

@@ -579,6 +579,7 @@ private fun CalendarDay(
         FlowRow(
             itemVerticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(
                 "${d.getDayOfWeek().name.lowercase().replaceFirstChar{it.uppercase()}} · ${dates.label(d)}",

@@ -66,9 +66,8 @@ fun SharedHomeScreen(
     openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit = {},
     acknowledgeFeasibility: ((String) -> Unit)? = null,
     /** 0.30: remembers "keep as planned" for one coordination note. */
-    keepNote: ((String) -> Unit)? = null,
+    noteActions: NoteActions? = null,
     /** 0.37: makes one change a note offers; undone from the check-in screen. */
-    chooseNote: ((org.racedaydreams.domain.recovery.HybridCoordination.Choice) -> Unit)? = null,
 ) {
     if (state.primaryFocus == org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH) {
         strengthContent()
@@ -90,8 +89,7 @@ fun SharedHomeScreen(
         unfinished,
         openUnfinished,
         acknowledgeFeasibility,
-        keepNote,
-        chooseNote,
+        noteActions,
     )
 }
 
@@ -112,8 +110,7 @@ private fun RunningTodayScreen(
     unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork>,
     openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit,
     acknowledgeFeasibility: ((String) -> Unit)?,
-    keepNote: ((String) -> Unit)?,
-    chooseNote: ((org.racedaydreams.domain.recovery.HybridCoordination.Choice) -> Unit)?,
+    noteActions: NoteActions?,
 ) = CoachPage {
     val currentDate = presentation.currentDate()
     TodayHeader(presentation.dateLabel())
@@ -162,7 +159,6 @@ private fun RunningTodayScreen(
     // UX-01: a goal without a programme is a missing step, not a rest day.
     val noPlan = state.profile != null && state.currentPlan == null && !state.loading
     val needsRace = state.profile?.needsHyroxRace() == true && hasRoute("races")
-    val advice = remember(state, currentDate) { state.hybridAdvice(currentDate).firstOrNull() }
 
     // 1. Today: one hero with the day's training, its one primary action and, on hybrid days,
     // today's strength nested inside so both disciplines read as one day.
@@ -222,7 +218,7 @@ private fun RunningTodayScreen(
             )
             if (completed)
                 Text(
-                    "Completed training is retained. No catch-up mileage.",
+                    "Your completed training stays. No catch-up mileage.",
                     style = MaterialTheme.typography.bodyMedium,
                 )
             if (!completed && hasRoute("execute"))
@@ -351,17 +347,17 @@ private fun RunningTodayScreen(
             }
     }
 
-    if (hasRoute("check-in")) HomeCheckInCard(state, currentDate, keepNote) { quick("check-in") }
-    // 0.30: at most one note about sessions that sit badly together; the plan never moves itself.
-    advice?.let { note ->
-        HybridAdviceCard(
-            note,
-            currentDate,
-            if (hasRoute("calendar")) ({ quick("calendar") }) else null,
-            keepNote?.let { keep -> { keep(note.key) } },
-            chooseNote,
-        )
-    }
+    if (hasRoute("check-in"))
+        HomeCheckInCard(state, currentDate, noteActions?.let { it::keepAsPlanned }) {
+            quick("check-in")
+        }
+    // At most one note in full; the plan never moves itself.
+    HomeNotes(
+        state,
+        currentDate,
+        if (hasRoute("calendar")) ({ quick("calendar") }) else null,
+        noteActions,
+    )
 
     // 2. The days ahead: the rolling strip, then the next sessions in detail.
     if (week.any { it.sessions.isNotEmpty() }) {
@@ -462,7 +458,12 @@ private fun RunningTodayScreen(
         org.racedaydreams.domain.strength.StrengthAnalytics.hardLowerBodyDates(
                 state.strengthSessions
             )
-            .contains(currentDate.minusDays(1))
+            .contains(currentDate.minusDays(1)) &&
+            // Only on a day that has a demanding run to feel harder (UX-09).
+            state.plannedWorkouts.any {
+                it.date() == currentDate &&
+                    org.racedaydreams.domain.strength.RunConflicts.demanding(it.category())
+            }
     if (hard || state.proposals.isNotEmpty())
         SemanticCard(Tile.Insight) {
             Text("Anything I should know?", style = MaterialTheme.typography.titleMedium)
@@ -479,7 +480,7 @@ private fun RunningTodayScreen(
     )
         SemanticCard(Tile.Warning) {
             Text(
-                "Current evidence does not support extra performance-focused workload. Your saved goal and routine have not been changed."
+                "Your recent running does not support extra performance work yet. Your saved goal and routine are unchanged."
             )
         }
 

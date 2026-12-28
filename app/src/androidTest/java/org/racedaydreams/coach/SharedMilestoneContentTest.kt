@@ -46,23 +46,23 @@ class SharedMilestoneContentTest {
     }
     @Test fun disclosureKeepsOriginalSourceIdentityAndNeverAutomaticallyOpensOrRefreshes() {
         show(true)
-        compose.onNodeWithText("View milestone evidence").assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription,"Collapsed"))
+        compose.onNodeWithText("See what earned it").assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription,"Collapsed"))
         compose.onNodeWithText("Open recorded run").assertDoesNotExist()
         compose.runOnIdle{assertTrue(actions.isEmpty());assertNull(opened)}
-        compose.onNodeWithText("View milestone evidence").performScrollTo().performClick()
-        compose.onNodeWithText("Hide milestone evidence").assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription,"Expanded"))
+        compose.onNodeWithText("See what earned it").performScrollTo().performClick()
+        compose.onNodeWithText("Hide what earned it").assert(SemanticsMatcher.expectValue(SemanticsProperties.StateDescription,"Expanded"))
         compose.onNodeWithText("Open recorded run").performScrollTo().performClick()
         compose.runOnIdle{assertSame(proof,opened)}
-        compose.onNodeWithText("Hide milestone evidence").performScrollTo().performClick()
+        compose.onNodeWithText("Hide what earned it").performScrollTo().performClick()
         compose.onNodeWithText("Open recorded run").assertDoesNotExist()
     }
     @Test fun unavailableSourcesRemainHonestAndControlsScrollAtDoubleTextInDarkMode() {
         show(false,true)
-        compose.onNodeWithText("View milestone evidence").performScrollTo().performClick()
-        compose.onNodeWithText("Retained source reference; this source is not currently available on this device.").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("See what earned it").performScrollTo().performClick()
+        compose.onNodeWithText("This activity is not on this device now.").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Open recorded run").assertDoesNotExist()
         compose.onNodeWithContentDescription("Celebrate new milestones in app").performScrollTo().performClick()
-        compose.onNodeWithText("Refresh recorded evidence").performScrollTo().performClick()
+        compose.onNodeWithText("Refresh").performScrollTo().performClick()
         compose.runOnIdle{assertEquals(listOf("refresh:true","refresh:null"),actions);assertNull(opened)}
     }
 }

@@ -297,7 +297,7 @@ private fun MoveToUpdateReadyVersion(actions: AppUpdateActions) {
             "3. Check the file is in your chosen folder and is not empty. Keep it until step 6 is done.",
             "4. Uninstall this copy of Race Day Dreams. Uninstalling deletes its on-phone data, which is why the backup comes first.",
             "5. Install the update-ready version from the release page and open it.",
-            "6. In Settings → Data and storage, choose Choose backup to restore, pick your file and select Validate and replace. Check your history, plans, gym and bouldering sessions, shoes and measurements are there.",
+            "6. In Settings → Data and storage, choose Choose backup to restore, pick your file and select Check and replace. Check your history, plans, gym and bouldering sessions, shoes and measurements are there.",
             "Health Connect permissions are granted again in the new copy. After this one move, future versions install as normal updates.",
         )
         .forEach { Text(it, style = MaterialTheme.typography.bodyMedium) }

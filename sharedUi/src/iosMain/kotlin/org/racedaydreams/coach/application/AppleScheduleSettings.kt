@@ -11,10 +11,13 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.CoachButton
+import org.racedaydreams.coach.CoachDateField
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.storage.SqliteRunningSupportArchives
+
+private const val BUDGET = "Enter a session budget of 15 to 360 minutes."
 
 @Composable
 internal fun AppleScheduleSettings(support: SqliteRunningSupportArchives) {
@@ -64,8 +67,20 @@ private fun AppleScheduleEditor(support: SqliteRunningSupportArchives) {
     Text(
         "These preferences apply when you generate or rebuild a plan. Saving these preferences leaves your current programme unchanged."
     )
-    CoachTextInput("Usual session budget (minutes)", minutes, { minutes = it }, decimal = true)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    CoachTextInput(
+        "Usual session budget (minutes)",
+        minutes,
+        {
+            minutes = it
+            notice = null
+        },
+        decimal = true,
+        error = notice?.takeIf { it == BUDGET },
+    )
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         listOf(
                 "FEWER_LONGER" to "Fewer, longer sessions",
                 "BALANCED" to "Balanced",
@@ -79,7 +94,7 @@ private fun AppleScheduleEditor(support: SqliteRunningSupportArchives) {
                 )
             }
     }
-    AppleDateField("Unavailable date", "Unavailable date (YYYY-MM-DD)", date, { date = it })
+    CoachDateField("Unavailable date", date, { date = it })
     TextButton(
         onClick = {
             try {
@@ -103,7 +118,7 @@ private fun AppleScheduleEditor(support: SqliteRunningSupportArchives) {
         if (!busy) {
             val budget = minutes.trim().toIntOrNull()
             if (budget == null || budget !in 15..360) {
-                notice = "Enter a session budget of 15 to 360 minutes."
+                notice = BUDGET
             } else {
                 val selected =
                     SqliteRunningSupportArchives.SchedulePreferences(

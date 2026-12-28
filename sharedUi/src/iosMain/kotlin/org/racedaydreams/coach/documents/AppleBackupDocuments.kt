@@ -147,7 +147,7 @@ class AppleBackupDocuments(
         exportDocument(presenter, complete) {
             val route = activities.recordedRoute(activityId)
             check(!route.detailRemoved) {
-                "Detailed route data was removed. The run summary is retained."
+                "Detailed route data was removed. The run summary is kept."
             }
             stage("Race-Day-Dreams-run.gpx") { _, write ->
                 RecordedGpxWriter.write(route.points) { write(it.encodeToByteArray()) }

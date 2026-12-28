@@ -284,9 +284,7 @@ class ProgrammeProgressionClarityTest {
         compose.runOnIdle { current = review("push-up", currentLoad = null) }
         compose.onNodeWithTag("progression-review").performScrollToIndex(0)
         compose.onNodeWithText("Complete 2 sets of 4–6 repetitions.").assertIsDisplayed()
-        compose
-            .onNodeWithText("Use your body weight; no added weight is prescribed.")
-            .assertExists()
+        compose.onNodeWithText("Use your body weight, without added weight.").assertExists()
     }
 
     @Test

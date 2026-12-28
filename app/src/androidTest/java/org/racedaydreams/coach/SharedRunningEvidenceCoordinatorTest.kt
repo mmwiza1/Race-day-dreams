@@ -302,9 +302,7 @@ class SharedRunningEvidenceCoordinatorTest {
                                     formVisible.value = false
                                     completions.incrementAndGet()
                                 },
-                            ) { label, value, change, decimal ->
-                                CoachInput(label, value, change, decimal)
-                            }
+                            )
                     }
                 }
             }
@@ -315,7 +313,7 @@ class SharedRunningEvidenceCoordinatorTest {
                     .performScrollTo()
                     .performClick()
                 compose
-                    .onNodeWithText("Actual distance (km)")
+                    .onNodeWithText("Distance (km)")
                     .performScrollTo()
                     .performTextReplacement("5.1")
                 compose.onNodeWithText("Duration").performScrollTo().performTextReplacement("33:30")

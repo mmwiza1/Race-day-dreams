@@ -18,6 +18,8 @@ import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseConventions.Load
 import org.racedaydreams.domain.time.LocalDate
 
+private const val TARGET_DATE = "Date you hope for (optional)"
+
 /** Create, edit or replace a goal. The type of an existing goal is changed by replacing it. */
 @Composable
 fun SharedStrengthGoalForm(
@@ -26,7 +28,6 @@ fun SharedStrengthGoalForm(
     replaces: String?,
     presentation: GoalPresentation,
     actions: StrengthGoalCoordinator,
-    dateInput: @Composable (String, String, (String) -> Unit) -> Unit,
     close: () -> Unit,
 ) {
     val existing = goalId?.let(state.strengthGoals::find)
@@ -81,7 +82,7 @@ fun SharedStrengthGoalForm(
     }
     var frequency by rememberSaveable { mutableStateOf(existing?.sessionsPerWeek ?: 0) }
     var note by rememberSaveable { mutableStateOf(existing?.note.orEmpty()) }
-    var error by remember { mutableStateOf<String?>(null) }
+    val form = rememberFormState()
 
     val exercise = exerciseId.takeIf { it.isNotEmpty() }?.let(text::exercise)
     val setups = ExerciseConfigurations.of(exerciseId)
@@ -113,15 +114,22 @@ fun SharedStrengthGoalForm(
             ?: if (askPair) (if (pair) Load.EACH_IMPLEMENT else Load.TOTAL)
             else ExerciseConventions.load(exerciseId)?.takeIf { it != Load.NONE } ?: Load.TOTAL
 
-    fun number(value: String, message: String): Double =
-        requireNotNull(value.trim().replace(',', '.').toDoubleOrNull()) { message }
+    val weightLabel =
+        (if (basis == Load.EACH_IMPLEMENT) "Weight of each one" else "Total weight") +
+            " (${format.unitLabel}" +
+            if (
+                kind == StrengthGoalKind.MAXIMUM_STRENGTH ||
+                    kind == StrengthGoalKind.LOAD_AND_REPETITIONS
+            )
+                ")"
+            else ", optional)"
 
     fun target(): StrengthGoalTarget =
         when {
             kind == StrengthGoalKind.CONSISTENCY ->
                 StrengthGoalTarget.Consistency(
                     perWeek,
-                    requireNotNull(weeks.trim().toIntOrNull()) { "Choose 1 to 52 weeks." },
+                    wholeIn("Number of weeks", weeks, "Choose 1 to 52 weeks."),
                 )
             kind == StrengthGoalKind.MUSCLE ->
                 StrengthGoalTarget.Muscles(
@@ -141,266 +149,262 @@ fun SharedStrengthGoalForm(
                     kind == StrengthGoalKind.HOLD || kind == StrengthGoalKind.MUSCULAR_ENDURANCE
                 val kilograms =
                     if (!loaded || optional && weight.isBlank()) null
-                    else state.massUnit.toKilograms(number(weight, "Enter the weight."))
+                    else
+                        state.massUnit.toKilograms(
+                            numberIn(weightLabel, weight, "Enter the weight.")
+                        )
                 StrengthGoalTarget.Performance(
                     exerciseId,
                     kilograms,
                     if (kilograms == null) Load.NONE else basis,
                     if (byTime) null
-                    else requireNotNull(reps.trim().toIntOrNull()) { "Enter the repetitions." },
+                    else wholeIn("Repetitions in one set", reps, "Enter the repetitions."),
                     if (byTime)
-                        requireNotNull(seconds.trim().toLongOrNull()) {
-                            "Enter the time in seconds."
-                        }
+                        wholeIn("Time (seconds)", seconds, "Enter the time in seconds.").toLong()
                     else null,
                     configuration,
                 )
             }
         }
 
-    fun day(): LocalDate? =
-        if (date.isBlank()) null
-        else
-            try {
-                presentation.dates.parse(date.trim())
-            } catch (_: Exception) {
-                throw IllegalArgumentException("Enter the date as YYYY-MM-DD.")
-            }
+    fun day(): LocalDate? = if (date.isBlank()) null else dateIn(TARGET_DATE, date)
 
-    CoachPage {
-        ScreenHeader(
-            Discipline.STRENGTH,
-            Glyph.FLAG,
-            "Your goals",
-            when {
-                existing != null -> "Edit goal"
-                replaces != null -> "Replace goal"
-                else -> "New goal"
-            },
-        )
-        if (existing == null)
-            ExpressiveSection("What would you like?", Glyph.FLAG, ChartHue.PLUM) {
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    StrengthGoalKind.entries.forEach { option ->
-                        CoachFilterChip(
-                            kind == option,
-                            {
-                                kind = option
-                                error = null
-                                if (exercise != null && !StrengthGoal.suits(option, exercise)) {
-                                    exerciseId = ""
-                                    configuration = null
-                                }
-                            },
-                            { Text(option.label) },
-                        )
-                    }
-                }
-                Text(
-                    kind.explanation,
-                    Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-            }
-        else QuietNote("${existing.kind.label}. To change the type, replace this goal instead.")
-
-        if (kind.performance)
-            ExpressiveSection("Your target", Glyph.DUMBBELL, ChartHue.PLUM) {
-                ExercisePicker(
-                    state,
-                    exerciseId,
-                    {
-                        exerciseId = it
-                        configuration = null
-                        pair = false
-                        error = null
-                    },
-                    buttonLabel = exercise?.name() ?: "Choose exercise",
-                    eligible = { StrengthGoal.suits(kind, it) },
-                )
-                if (setups.isNotEmpty()) {
-                    Text("Equipment", style = MaterialTheme.typography.titleMedium)
+    CoachForm(form) {
+        CoachPage {
+            ScreenHeader(
+                Discipline.STRENGTH,
+                Glyph.FLAG,
+                "Your goals",
+                when {
+                    existing != null -> "Edit goal"
+                    replaces != null -> "Replace goal"
+                    else -> "New goal"
+                },
+            )
+            if (existing == null)
+                ExpressiveSection("What would you like?", Glyph.FLAG, ChartHue.PLUM) {
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        setups.forEach { setup ->
+                        StrengthGoalKind.entries.forEach { option ->
                             CoachFilterChip(
-                                configuration == setup.id,
-                                { configuration = setup.id },
-                                { Text(setup.label) },
+                                kind == option,
+                                {
+                                    kind = option
+                                    form.clear()
+                                    if (exercise != null && !StrengthGoal.suits(option, exercise)) {
+                                        exerciseId = ""
+                                        configuration = null
+                                    }
+                                },
+                                { Text(option.label) },
                             )
                         }
                     }
+                    Text(
+                        kind.explanation,
+                        Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
                 }
-                if (loaded) {
-                    val optional =
-                        kind != StrengthGoalKind.MAXIMUM_STRENGTH &&
-                            kind != StrengthGoalKind.LOAD_AND_REPETITIONS
-                    if (askPair)
+            else QuietNote("${existing.kind.label}. To change the type, replace this goal instead.")
+
+            if (kind.performance)
+                ExpressiveSection("Your target", Glyph.DUMBBELL, ChartHue.PLUM) {
+                    ExercisePicker(
+                        state,
+                        exerciseId,
+                        {
+                            exerciseId = it
+                            configuration = null
+                            pair = false
+                            form.clear()
+                        },
+                        buttonLabel = exercise?.name() ?: "Choose exercise",
+                        eligible = { StrengthGoal.suits(kind, it) },
+                    )
+                    if (setups.isNotEmpty()) {
+                        Text("Equipment", style = MaterialTheme.typography.titleMedium)
                         FlowRow(
                             horizontalArrangement = Arrangement.spacedBy(8.dp),
                             verticalArrangement = Arrangement.spacedBy(8.dp),
                         ) {
-                            CoachFilterChip(!pair, { pair = false }, { Text("Total weight") })
-                            CoachFilterChip(pair, { pair = true }, { Text("Weight of each one") })
+                            setups.forEach { setup ->
+                                CoachFilterChip(
+                                    configuration == setup.id,
+                                    { configuration = setup.id },
+                                    { Text(setup.label) },
+                                )
+                            }
                         }
-                    CoachTextInput(
-                        (if (basis == Load.EACH_IMPLEMENT) "Weight of each one"
-                        else "Total weight") +
-                            " (${format.unitLabel})" +
-                            if (optional) ", optional" else "",
-                        weight,
-                        { weight = it },
-                        decimal = true,
+                    }
+                    if (loaded) {
+                        if (askPair)
+                            FlowRow(
+                                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                verticalArrangement = Arrangement.spacedBy(8.dp),
+                            ) {
+                                CoachFilterChip(!pair, { pair = false }, { Text("Total weight") })
+                                CoachFilterChip(
+                                    pair,
+                                    { pair = true },
+                                    { Text("Weight of each one") },
+                                )
+                            }
+                        CoachTextInput(weightLabel, weight, { weight = it }, decimal = true)
+                    }
+                    if (
+                        kind == StrengthGoalKind.MUSCULAR_ENDURANCE &&
+                            (exercise == null ||
+                                exercise.measurement().usesReps() &&
+                                    exercise.measurement().usesDuration())
                     )
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(8.dp),
+                            verticalArrangement = Arrangement.spacedBy(8.dp),
+                        ) {
+                            CoachFilterChip(!timed, { timed = false }, { Text("Repetitions") })
+                            CoachFilterChip(timed, { timed = true }, { Text("Time") })
+                        }
+                    if (byTime)
+                        CoachTextInput("Time (seconds)", seconds, { seconds = it }, decimal = true)
+                    else
+                        CoachTextInput(
+                            "Repetitions in one set",
+                            reps,
+                            { reps = it },
+                            decimal = true,
+                        )
+                    QuietNote("One recorded set must reach all of this together.")
                 }
-                if (
-                    kind == StrengthGoalKind.MUSCULAR_ENDURANCE &&
-                        (exercise == null ||
-                            exercise.measurement().usesReps() &&
-                                exercise.measurement().usesDuration())
-                )
+            if (kind == StrengthGoalKind.CONSISTENCY)
+                ExpressiveSection("Your target", Glyph.CALENDAR, ChartHue.PLUM) {
+                    Text("Sessions a week", style = MaterialTheme.typography.titleMedium)
                     FlowRow(
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
-                        CoachFilterChip(!timed, { timed = false }, { Text("Repetitions") })
-                        CoachFilterChip(timed, { timed = true }, { Text("Time") })
+                        (1..6).forEach { n ->
+                            CoachFilterChip(perWeek == n, { perWeek = n }, { Text("$n") })
+                        }
                     }
-                if (byTime)
-                    CoachTextInput("Time (seconds)", seconds, { seconds = it }, decimal = true)
-                else CoachTextInput("Repetitions in one set", reps, { reps = it }, decimal = true)
-                QuietNote("One recorded set must reach all of this together.")
-            }
-        if (kind == StrengthGoalKind.CONSISTENCY)
-            ExpressiveSection("Your target", Glyph.CALENDAR, ChartHue.PLUM) {
-                Text("Sessions a week", style = MaterialTheme.typography.titleMedium)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    (1..6).forEach { n ->
-                        CoachFilterChip(perWeek == n, { perWeek = n }, { Text("$n") })
+                    CoachTextInput("Number of weeks", weeks, { weeks = it }, decimal = true)
+                    QuietNote("Weeks add up. A week off for illness, a race or rest loses nothing.")
+                }
+            if (kind == StrengthGoalKind.MUSCLE)
+                ExpressiveSection("Which muscles?", Glyph.BODY, ChartHue.PLUM) {
+                    val chosen = areas.split(',').filter { it.isNotEmpty() }
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        CoachFilterChip(chosen.isEmpty(), { areas = "" }, { Text("All of them") })
+                        ExerciseMetadata.BodyArea.entries.forEach { area ->
+                            CoachFilterChip(
+                                area.name in chosen,
+                                {
+                                    areas =
+                                        (if (area.name in chosen) chosen - area.name
+                                            else chosen + area.name)
+                                            .joinToString(",")
+                                },
+                                { Text(area.label()) },
+                            )
+                        }
                     }
                 }
-                CoachTextInput("Number of weeks", weeks, { weeks = it }, decimal = true)
-                QuietNote("Weeks add up. A week off for illness, a race or rest loses nothing.")
-            }
-        if (kind == StrengthGoalKind.MUSCLE)
-            ExpressiveSection("Which muscles?", Glyph.BODY, ChartHue.PLUM) {
-                val chosen = areas.split(',').filter { it.isNotEmpty() }
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    CoachFilterChip(chosen.isEmpty(), { areas = "" }, { Text("All of them") })
-                    ExerciseMetadata.BodyArea.entries.forEach { area ->
+            ExpressiveSection("Planning", Glyph.CALENDAR, ChartHue.PLUM, caption = "All optional") {
+                CoachDateField(
+                    TARGET_DATE,
+                    date,
+                    { date = it },
+                    optional = true,
+                    earliest = today.plusDays(1),
+                )
+                CheckRow("This is my main goal", main) { main = it }
+                val previous = state.strengthGoals.primary
+                if (main && previous != null && previous.id != goalId && previous.id != replaces)
+                    QuietNote("${text.title(previous)} will move to “Also working on”.")
+                if (kind != StrengthGoalKind.CONSISTENCY) {
+                    Text("Sessions a week for it", style = MaterialTheme.typography.titleMedium)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         CoachFilterChip(
-                            area.name in chosen,
-                            {
-                                areas =
-                                    (if (area.name in chosen) chosen - area.name
-                                        else chosen + area.name)
-                                        .joinToString(",")
-                            },
-                            { Text(area.label()) },
+                            frequency == 0,
+                            { frequency = 0 },
+                            { Text("As my programme") },
                         )
+                        (1..6).forEach { n ->
+                            CoachFilterChip(frequency == n, { frequency = n }, { Text("$n") })
+                        }
                     }
                 }
+                CoachTextInput("Note, such as equipment limits (optional)", note, { note = it })
             }
-        ExpressiveSection("Planning", Glyph.CALENDAR, ChartHue.PLUM, caption = "All optional") {
-            dateInput("Date you hope for", date) { date = it }
-            if (date.isNotBlank())
-                TextButton({ date = "" }, Modifier.heightIn(min = 48.dp)) { Text("Remove date") }
-            CheckRow("This is my main goal", main) { main = it }
-            val previous = state.strengthGoals.primary
-            if (main && previous != null && previous.id != goalId && previous.id != replaces)
-                QuietNote("${text.title(previous)} will move to “Also working on”.")
-            if (kind != StrengthGoalKind.CONSISTENCY) {
-                Text("Sessions a week for it", style = MaterialTheme.typography.titleMedium)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    CoachFilterChip(frequency == 0, { frequency = 0 }, { Text("As my programme") })
-                    (1..6).forEach { n ->
-                        CoachFilterChip(frequency == n, { frequency = n }, { Text("$n") })
-                    }
-                }
-            }
-            CoachTextInput("Note, such as equipment limits (optional)", note, { note = it })
-        }
-        val entered = runCatching { target() }.getOrNull()
-        val enteredDate = runCatching { day() }.getOrNull()
-        if (entered != null && (kind.performance || kind == StrengthGoalKind.CONSISTENCY))
-            AssessmentCard(
-                remember(
-                    entered,
-                    enteredDate,
-                    frequency,
-                    state.strengthSessions,
-                    state.races,
-                    today,
-                ) {
-                    state.goalAssessment(
-                        kind,
+            val entered = runCatching { target() }.getOrNull()
+            val enteredDate = runCatching { day() }.getOrNull()
+            if (entered != null && (kind.performance || kind == StrengthGoalKind.CONSISTENCY))
+                AssessmentCard(
+                    remember(
                         entered,
                         enteredDate,
-                        frequency.takeIf { it > 0 },
-                        exercise,
+                        frequency,
+                        state.strengthSessions,
+                        state.races,
                         today,
-                        now,
-                    )
-                }
-            )
-        error?.let {
-            Text(
-                it,
-                Modifier.testTag("goal-error").semantics { liveRegion = LiveRegionMode.Assertive },
-                color = MaterialTheme.colorScheme.error,
-            )
-        }
-        Button(
-            onClick = {
-                error = null
-                try {
-                    val chosenDate = day()
-                    require(
-                        chosenDate == null ||
-                            chosenDate == existing?.targetDate ||
-                            chosenDate.toEpochDay() > today.toEpochDay()
                     ) {
-                        "Choose a date after today, or no date."
-                    }
-                    actions.save(
-                        StrengthGoalCoordinator.Entry(
+                        state.goalAssessment(
                             kind,
-                            target(),
-                            if (main) StrengthGoal.Priority.PRIMARY
-                            else StrengthGoal.Priority.SECONDARY,
-                            chosenDate,
-                            frequency.takeIf { it > 0 && kind != StrengthGoalKind.CONSISTENCY },
-                            note.trim(),
-                        ),
-                        goalId,
-                        replaces,
-                        close,
-                    ) {
-                        error = it
+                            entered,
+                            enteredDate,
+                            frequency.takeIf { it > 0 },
+                            exercise,
+                            today,
+                            now,
+                        )
                     }
-                } catch (invalid: IllegalArgumentException) {
-                    error = invalid.message ?: "Check the goal."
-                }
-            },
-            enabled = !state.busy,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("goal-save"),
-        ) {
-            Text("Save goal")
+                )
+            FormMessage(form, Modifier.testTag("goal-error"))
+            Button(
+                onClick = {
+                    form.submit("Check the goal.") {
+                        val chosenDate = day()
+                        inField(TARGET_DATE) {
+                            require(
+                                chosenDate == null ||
+                                    chosenDate == existing?.targetDate ||
+                                    chosenDate.toEpochDay() > today.toEpochDay()
+                            ) {
+                                "Choose a date after today, or no date."
+                            }
+                        }
+                        actions.save(
+                            StrengthGoalCoordinator.Entry(
+                                kind,
+                                target(),
+                                if (main) StrengthGoal.Priority.PRIMARY
+                                else StrengthGoal.Priority.SECONDARY,
+                                chosenDate,
+                                frequency.takeIf { it > 0 && kind != StrengthGoalKind.CONSISTENCY },
+                                note.trim(),
+                            ),
+                            goalId,
+                            replaces,
+                            close,
+                        ) {
+                            form.show(it)
+                        }
+                    }
+                },
+                enabled = !state.busy,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("goal-save"),
+            ) {
+                Text("Save goal")
+            }
+            TextButton(close, Modifier.heightIn(min = 48.dp)) { Text("Close without saving") }
         }
-        TextButton(close, Modifier.heightIn(min = 48.dp)) { Text("Close without saving") }
     }
 }

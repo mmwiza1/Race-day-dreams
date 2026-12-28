@@ -31,6 +31,28 @@ Use Material radio controls for exclusive choices, chips for compact filters, me
 | Settings | Use predictable preference groups, show current values and expose clear default or reset actions for discipline colours. Keep data management and destructive actions distinct from routine preferences. |
 | Diagnostics | Lead with a readable status and useful event or error summary. Keep technical details and redacted JSON review and export available on request. Distinguish unknown status from a verified result. |
 
+## Forms
+
+One set of parts, on Android and iPhone alike (0.38). `FormStandardTest` checks the first three rules.
+
+- **Text** is a `CoachTextInput`. Its label always shows and carries the unit or "(optional)", such as
+  "Distance (km)". The format goes in the supporting text, for example "H:MM:SS, for example 1:59:59".
+  Only the live set table and the exercise search box draw their own.
+- **Dates** are a `CoachDateField`: a calendar, with the date written as "4 March 2026". Never ask for a
+  typed date. Pass `latest`, `earliest` and `optional` instead of explaining them.
+- **Chips and buttons that wrap** have a `verticalArrangement`, so lines never touch.
+- **Errors** belong to a field. Read values inside `form.submit { }` with `numberIn`, `optionalNumberIn`,
+  `wholeIn`, `clockIn`, `dateIn` or `inField`, wrap the fields in `CoachForm(form)` and put
+  `FormMessage(form)` beside Save. The field turns red, comes into view, takes focus and is read with its
+  error. Say what to enter, not only that it is wrong.
+- **Nothing typed is lost** when a save fails, and an unreadable or empty value never becomes zero.
+- **Unusual is not wrong.** Refuse only what cannot be true. Ask about the rest with
+  `ConfirmValueDialog`; records already stored are never judged or changed.
+- **Numbers** open the number keyboard and accept a comma or a point.
+- **Next** on the keyboard moves to the next field, and after the last one closes the keyboard. It never
+  saves.
+- **Deleting** something recorded asks first and says what is removed.
+
 ## Mandatory design acceptance questions
 
 Answer each question for the actual rendered workflow. Record failed and unverified criteria with the review evidence.

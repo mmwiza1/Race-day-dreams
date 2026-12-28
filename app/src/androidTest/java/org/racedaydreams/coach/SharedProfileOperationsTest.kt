@@ -53,9 +53,7 @@ class SharedProfileOperationsTest {
                 operations.save(profile(TrainingStrategy.PERFORMANCE), false)
                 fail("A new Performance choice needs supporting eligibility.")
             } catch (expected: IllegalArgumentException) {
-                assertTrue(
-                    expected.message!!.contains("does not support a new Performance selection")
-                )
+                assertTrue(expected.message!!.contains("does not support choosing Performance yet"))
             }
             assertEquals(original, profiles.load())
             assertEquals(draft, profiles.loadDraft())

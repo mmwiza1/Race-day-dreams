@@ -44,7 +44,7 @@ class SharedBaselineCoordinator(
         onSuccess: () -> Unit = {},
     ) =
         operations.submit(
-            "Assessment result saved as manually entered evidence. A single effort is not a complete fitness assessment.",
+            "Assessment result saved. One effort is not a complete fitness assessment.",
             onSuccess,
         ) {
             require(distanceKm in 1..5) { "Choose an assessment distance from 1K to 5K." }

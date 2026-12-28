@@ -10,7 +10,8 @@ wait:4
 tap:older-block
 wait:4
 shot:q-older-restore
-stap:Validate and replace
+maybe:Validate and replace
+maybe:Check and replace
 wait:15
 maybe:OK
 relaunch

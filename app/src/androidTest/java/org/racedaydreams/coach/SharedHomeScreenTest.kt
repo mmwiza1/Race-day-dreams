@@ -192,7 +192,7 @@ class SharedHomeScreenTest {
     fun completedRunningAt200PercentKeepsDetailsUpcomingAndIndependentRecordingScrollable() {
         show(state(completed = true), dark = true, large = true)
         compose
-            .onNodeWithText("Completed training is retained. No catch-up mileage.")
+            .onNodeWithText("Your completed training stays. No catch-up mileage.")
             .performScrollTo()
             .assertIsDisplayed()
         compose.onNodeWithText("Start with Live Coach").assertDoesNotExist()

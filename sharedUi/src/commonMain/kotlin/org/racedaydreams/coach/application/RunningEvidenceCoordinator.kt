@@ -126,7 +126,7 @@ class RunningEvidenceCoordinator(
         }
 
     fun linkRun(activityId: String, versionId: String, workoutId: String, reps: Int? = null) =
-        operations.submit("Run linked to its preserved prescription.") {
+        operations.submit("Run linked to its planned workout.") {
             require(coaching.responses().none { it.activityId() == activityId }) {
                 "This run is already linked; review its source before changing it."
             }
@@ -270,7 +270,7 @@ class RunningEvidenceCoordinator(
                         version.plan().workouts().firstOrNull { it.id() == workoutId }
                             ?: throw IllegalArgumentException("Workout not found.")
                     require(planned.date().toEpochDay() <= today().toEpochDay()) {
-                        "A future prescription cannot be marked completed."
+                        "A future workout cannot be marked completed."
                     }
                     require(
                         activities.activitySummaries().none { it.plannedWorkoutId() == workoutId }

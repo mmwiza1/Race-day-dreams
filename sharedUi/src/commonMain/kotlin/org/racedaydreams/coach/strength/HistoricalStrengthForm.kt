@@ -4,8 +4,10 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.Saver
 import androidx.compose.runtime.setValue
+import org.racedaydreams.coach.isoDateOrNull
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.hyrox.RunSegment
+import org.racedaydreams.domain.presentation.EntryNumbers
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 
@@ -175,7 +177,7 @@ class HistoricalStrengthForm(
 
     /** The most recent earlier (or same-day) sets of this exercise, never from this workout. */
     fun previous(history: List<StrengthSession>): List<StrengthSession.SetEntry> {
-        val day = parseIsoDate(date) ?: return emptyList()
+        val day = isoDateOrNull(date) ?: return emptyList()
         return history
             .asSequence()
             .filter {
@@ -198,7 +200,7 @@ class HistoricalStrengthForm(
     fun useUnit(unit: MassUnit) {
         if (enteredUnit == unit) return
         load =
-            load.toDoubleOrNull()?.let {
+            EntryNumbers.decimal(load)?.let {
                 unit.fromKilograms(enteredUnit.toKilograms(it)).toString()
             } ?: load
         enteredUnit = unit
@@ -322,18 +324,18 @@ class HistoricalStrengthForm(
         val operation = editingSet
         try {
             val usingRir = rir && profile.usesReps()
-            val effortValue = effort.takeIf { it.isNotBlank() }?.toDouble()
+            val effortValue = effort.takeIf { it.isNotBlank() }?.let(::typed)
             val original = operation?.let { sets[it] }
             val entered =
                 StrengthSession.SetEntry.measured(
                     original?.id() ?: newId(),
                     if (profile.usesReps()) measure.toInt() else 0,
-                    if (profile.usesLoad()) enteredUnit.toKilograms(load.toDouble()) else 0.0,
+                    if (profile.usesLoad()) enteredUnit.toKilograms(typed(load)) else 0.0,
                     effortValue.takeUnless { usingRir },
                     warmUp,
                     if (profile.usesDuration()) StrengthMeasurementPolicy.seconds(measure)
                     else null,
-                    if (profile.usesDistance()) measure.toDouble() * metresPerUnit(yards) else null,
+                    if (profile.usesDistance()) typed(measure) * metresPerUnit(yards) else null,
                     effortValue.takeIf { usingRir },
                     (if (profile.usesCalories()) measures.copy(calories = measure) else measures)
                         .parse(exercise, yards),
@@ -456,12 +458,12 @@ class HistoricalStrengthForm(
         require(!pendingEntry) { "Add, update or clear the current set before saving." }
         val kept = draftGroups()
         require(kept.isNotEmpty()) { "Add at least one completed set." }
-        val day = requireNotNull(parseIsoDate(date)) { "Choose a valid session date." }
+        val day = requireNotNull(isoDateOrNull(date)) { "Choose a valid session date." }
         val timing = HistoricalStrengthTiming.resolve(day, minutes, editing, now, zone)
         val sessionEffort =
             rpe.takeIf { it.isNotBlank() }
                 ?.let {
-                    requireNotNull(it.trim().toDoubleOrNull()) {
+                    requireNotNull(EntryNumbers.decimal(it)) {
                         "Enter the session RPE as a number from 0 to 10."
                     }
                 }
@@ -605,3 +607,7 @@ class HistoricalStrengthForm(
     /** Definitions as this workout recorded them first, then the current library. */
     fun definitions() = existing.map { it.exercise() } + exercises
 }
+
+/** A typed number, comma decimals included; the caller reports what cannot be read. */
+private fun typed(text: String): Double =
+    EntryNumbers.decimal(text) ?: throw NumberFormatException(text)

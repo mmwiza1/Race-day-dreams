@@ -9,6 +9,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
@@ -52,8 +53,10 @@ fun SharedProgrammeSwapDialog(
                         modifier = Modifier.semantics { heading() },
                     )
                     Text(review.original.name(), style = MaterialTheme.typography.titleLarge)
-                    Text("Save a future proposal. Your programme changes only after activation.")
-                    if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                    Text(
+                        "Save a change for later workouts. Your programme changes only when you start it."
+                    )
+                    if (state.busy) CoachBusy("Saving your proposal")
                     state.error?.let {
                         Text(
                             it,
@@ -110,7 +113,7 @@ fun SharedProgrammeSwapDialog(
                                     ?: if (supported)
                                         "No comparable alternative matches this context. Review equipment, exclusions or the programme before changing it."
                                     else
-                                        "No automatic match is inferred for this custom or retained task. Add a replacement with fresh targets to the dated workout, then remove this slot. History remains preserved."
+                                        "The app cannot match your own exercise. Add a replacement with new targets to the workout, then remove this one. Your history is kept."
                             )
                         }
                     }
@@ -160,12 +163,15 @@ fun SharedProgrammeSwapDialog(
                             if (!chosen.measurementChanged()) {
                                 Row(
                                     Modifier.fillMaxWidth()
+                                        .heightIn(min = 48.dp)
                                         .toggleable(
                                             allFuture,
                                             enabled = enabled,
                                             role = Role.Checkbox,
                                             onValueChange = { allFuture = it },
-                                        )
+                                        ),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
                                     Checkbox(allFuture, null, enabled = enabled)
                                     Text(
@@ -175,9 +181,9 @@ fun SharedProgrammeSwapDialog(
                                 }
                                 Text(
                                     if (allFuture)
-                                        "Earlier and completed workouts are excluded. Each phase retains its own rep, effort and rest targets."
+                                        "Earlier and completed workouts are excluded. Each phase keeps its own rep, effort and rest targets."
                                     else
-                                        "Only this dated workout changes. Other future workouts remain as prescribed."
+                                        "Only this dated workout changes. Other future workouts stay as planned."
                                 )
                                 Text(
                                     "Load references are cleared. Choose and record your actual load when training."
@@ -223,7 +229,7 @@ fun SharedProgrammeSwapDialog(
                         Text("Refresh replacement choices")
                     }
                     Text(
-                        "For a change only during an active workout, use Gym Now's today-only replacement controls."
+                        "For a change only during an active workout, use Gym now's today-only replacement controls."
                     )
                     Spacer(Modifier.height(16.dp))
                 }

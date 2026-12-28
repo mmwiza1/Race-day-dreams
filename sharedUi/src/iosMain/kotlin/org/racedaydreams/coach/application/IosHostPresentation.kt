@@ -20,12 +20,10 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import kotlin.native.ref.WeakReference
-import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.coach.HostConfirmationRequest
 import org.racedaydreams.coach.HostConfirmations
 import org.racedaydreams.coach.HostDateInput
 import org.racedaydreams.coach.HostKeyboardEditing
-import org.racedaydreams.coach.LocalHostDateInput
 import org.racedaydreams.coach.isoDateOrNull
 import org.racedaydreams.coach.isoDateText
 import org.racedaydreams.domain.time.CalendarDates
@@ -330,22 +328,4 @@ internal class IosKeyboardEditing(private val host: WeakReference<IosRouteHost>)
     override fun editing(owner: Any, hide: (() -> Unit)?) {
         host.get()?.editing(owner, hide)
     }
-}
-
-/**
- * A date-only field on an iOS screen: the native picker inside a hosted route, or the typed
- * `YYYY-MM-DD` field ([typedLabel]) anywhere without a host.
- */
-@Composable
-internal fun AppleDateField(
-    label: String,
-    typedLabel: String,
-    value: String,
-    onChange: (String) -> Unit,
-    optional: Boolean = false,
-    enabled: Boolean = true,
-) {
-    val host = LocalHostDateInput.current
-    if (host == null) CoachTextInput(typedLabel, value, onChange)
-    else host.Field(label, value, onChange, optional, enabled)
 }

@@ -53,7 +53,7 @@ fun SharedRecoveryContextCard(r: RecoveryCoaching.Context, chooseEasy: ((String)
                         title = { Text("Replace only this session with easy running?") },
                         text = {
                             Text(
-                                "The same distance/time ceiling is retained at conversational effort, RPE about 3. No extra mileage is added. Other sessions, your goal and recurring days stay unchanged. The original version is retained."
+                                "The distance or time stays the same at conversational effort, RPE about 3. Nothing is added. Other sessions, your goal and usual days stay as they are, and the original workout is kept."
                             )
                         },
                         confirmButton = {

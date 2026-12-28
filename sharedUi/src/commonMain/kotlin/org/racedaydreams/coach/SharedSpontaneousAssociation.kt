@@ -66,7 +66,7 @@ else->"Planned programme run"}}"
                     title = { Text("Choose easy instead?") },
                     text = {
                         Text(
-                            "Only tomorrow's session changes to conversational effort. Its current distance/time ceiling is retained; no extra mileage is added. The original plan version is preserved."
+                            "Only tomorrow's session changes, to conversational effort. Its distance or time stays the same and nothing is added. The original plan is kept."
                         )
                     },
                     confirmButton = {
@@ -91,7 +91,7 @@ else->"Planned programme run"}}"
         SemanticCard(Tile.Insight) {
             Text("Extra run or planned training?", style = MaterialTheme.typography.titleMedium)
             Text(
-                "Kept as an extra run unless you explicitly link it. The original prescription and actual GPS remain unchanged."
+                "Kept as an extra run unless you link it. The planned workout and your recording do not change."
             )
             candidates.forEach { w ->
                 TextButton(onClick = { selected = w }) {
@@ -105,7 +105,7 @@ else->"Planned programme run"}}"
             title = { Text("Link this actual run?") },
             text = {
                 Text(
-                    "This will compare your run with the preserved ${dateLabel(w.date())} prescription. It does not rewrite GPS or change the programme."
+                    "This compares your run with the workout planned for ${dateLabel(w.date())}. Your recording and programme do not change."
                 )
             },
             confirmButton = {

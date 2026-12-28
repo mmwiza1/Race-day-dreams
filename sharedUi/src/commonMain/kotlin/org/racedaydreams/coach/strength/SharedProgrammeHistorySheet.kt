@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.LocalDate
 
@@ -58,18 +59,14 @@ fun SharedProgrammeHistoryContent(
                     modifier = Modifier.semantics { heading() },
                 )
                 Text(
-                    "Preserved prescriptions, not completed workouts. Reviewing history never reactivates a programme."
+                    "What was planned, not what you completed. Looking at a programme here never starts it again."
                 )
-                if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                if (state.busy) CoachLoading("Loading earlier programmes…")
+                FormMessage(state.error)
             }
             if (programme == null) {
                 if (state.history.isEmpty())
-                    item {
-                        Text(
-                            "No accepted authored programme revisions yet. Legacy gym history remains available in Strength."
-                        )
-                    }
+                    item { Text("No earlier programmes yet. Your workout history is in Strength.") }
                 items(state.history, key = { "${it.id()}:${it.revision()}" }) { row ->
                     SemanticCard(Tile.Strength) {
                         Text(
@@ -77,7 +74,7 @@ fun SharedProgrammeHistoryContent(
                             style = MaterialTheme.typography.titleLarge,
                         )
                         Text(
-                            "Revision ${row.revision()} · ${formatDate(requireNotNull(row.start()))} – ${formatDate(requireNotNull(row.end()))}"
+                            "Version ${row.revision()} · ${formatDate(requireNotNull(row.start()))} – ${formatDate(requireNotNull(row.end()))}"
                         )
                         OutlinedButton(
                             onClick = {
@@ -85,7 +82,7 @@ fun SharedProgrammeHistoryContent(
                             },
                             enabled = enabled,
                         ) {
-                            Text("Review ${row.name()} revision ${row.revision()}")
+                            Text("Review ${row.name()} version ${row.revision()}")
                         }
                     }
                 }
@@ -93,35 +90,33 @@ fun SharedProgrammeHistoryContent(
                     Text("History page ${state.historyPage + 1}")
                     if (state.historyPage > 0)
                         TextButton(onClick = { changePage(-1) }, enabled = enabled) {
-                            Text("Newer programme revisions")
+                            Text("Newer programmes")
                         }
                     if (state.historyMore)
                         TextButton(onClick = { changePage(1) }, enabled = enabled) {
-                            Text("Older programme revisions")
+                            Text("Older programmes")
                         }
                 }
             } else {
                 item {
                     TextButton(onClick = historicalList, enabled = enabled) {
-                        Text("All programme revisions")
+                        Text("All earlier programmes")
                     }
                     Text(
-                        "${programme.name()} · revision ${programme.revision()}",
+                        "${programme.name()} · version ${programme.revision()}",
                         style = MaterialTheme.typography.titleLarge,
                     )
                     Text(
-                        "${formatDate(programme.start())} – ${formatDate(programme.end())} · preserved read-only"
+                        "${formatDate(programme.start())} – ${formatDate(programme.end())} · cannot be changed"
                     )
-                    WhyDetails(programme.reason(), "Why this revision?")
+                    WhyDetails(programme.reason(), "Why this version?")
                     if (programme.tradeoffs().isNotEmpty())
                         WhyDetails(programme.tradeoffs().joinToString("\n"), "Programme trade-offs")
                 }
                 val workout = programme.workouts().firstOrNull { it.id() == workoutId }
                 if (workout != null) {
                     item {
-                        TextButton(onClick = { workoutId = null }) {
-                            Text("All dated prescriptions")
-                        }
+                        TextButton(onClick = { workoutId = null }) { Text("All dated workouts") }
                         Text(
                             workout.definition().title(),
                             style = MaterialTheme.typography.titleLarge,

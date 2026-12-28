@@ -3,7 +3,11 @@ package org.racedaydreams.coach
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
@@ -389,52 +393,76 @@ internal fun ViewSelector(
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    // At large text the words need the room the pictures take.
+    // At large text the words need the room the pictures take, and then a row each (ACC-04).
     val wordsOnly = LocalDensity.current.fontScale > 1.5f
-    Surface(
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shape = RoundedCornerShape(50),
-        modifier = modifier.fillMaxWidth().testTag("calendar-view-selector"),
-    ) {
-        Row(Modifier.padding(4.dp), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-            options.forEach { (label, glyph) ->
-                val isSelected = label == selected
-                val ink =
-                    if (isSelected) MaterialTheme.colorScheme.onSecondaryContainer
-                    else MaterialTheme.colorScheme.onSurfaceVariant
-                Row(
-                    Modifier.weight(1f)
-                        .clip(RoundedCornerShape(50))
-                        .background(
-                            if (isSelected) MaterialTheme.colorScheme.secondaryContainer
-                            else Color.Transparent
-                        )
-                        .selectable(
-                            selected = isSelected,
-                            role = Role.Tab,
-                            onClick = { onSelect(label) },
-                        )
-                        .heightIn(min = 48.dp)
-                        .padding(horizontal = if (wordsOnly) 2.dp else 8.dp, vertical = 6.dp),
-                    horizontalArrangement = Arrangement.Center,
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    if (!wordsOnly) {
-                        Box(Modifier.clearAndSetSemantics {}) {
-                            if (isSelected) Text("✓", color = ink) else GlyphIcon(glyph, ink, 16.dp)
-                        }
-                        Spacer(Modifier.width(6.dp))
+    val style = MaterialTheme.typography.labelLarge.copy(fontWeight = FontWeight.Bold)
+    BoxWithConstraints(modifier.fillMaxWidth()) {
+        val taken = if (wordsOnly) 4.dp else 38.dp
+        val each = (maxWidth - 8.dp - 4.dp * (options.size - 1)) / options.size - taken
+        val stacked = !wordsFit(each, style, options.map { it.first })
+        Surface(
+            color = MaterialTheme.colorScheme.surfaceContainerHigh,
+            shape = RoundedCornerShape(28.dp),
+            modifier = Modifier.fillMaxWidth().testTag("calendar-view-selector"),
+        ) {
+            val option: @Composable (Pair<String, Glyph>, Modifier) -> Unit =
+                { (label, glyph), cell ->
+                    ViewOption(label, glyph, label == selected, wordsOnly && !stacked, cell) {
+                        onSelect(label)
                     }
-                    Text(
-                        label,
-                        style = MaterialTheme.typography.labelLarge,
-                        fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
-                        color = ink,
-                        maxLines = 1,
-                    )
                 }
-            }
+            if (stacked)
+                Column(Modifier.padding(4.dp).selectableGroup()) {
+                    options.forEach { option(it, Modifier.fillMaxWidth()) }
+                }
+            else
+                Row(
+                    Modifier.padding(4.dp).selectableGroup(),
+                    horizontalArrangement = Arrangement.spacedBy(4.dp),
+                ) {
+                    options.forEach { option(it, Modifier.weight(1f)) }
+                }
         }
+    }
+}
+
+@Composable
+private fun ViewOption(
+    label: String,
+    glyph: Glyph,
+    selected: Boolean,
+    wordsOnly: Boolean,
+    modifier: Modifier,
+    choose: () -> Unit,
+) {
+    val ink =
+        if (selected) MaterialTheme.colorScheme.onSecondaryContainer
+        else MaterialTheme.colorScheme.onSurfaceVariant
+    Row(
+        modifier
+            .clip(RoundedCornerShape(50))
+            .background(
+                if (selected) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent
+            )
+            .selectable(selected = selected, role = Role.Tab, onClick = choose)
+            .heightIn(min = 48.dp)
+            .padding(horizontal = if (wordsOnly) 2.dp else 8.dp, vertical = 6.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (!wordsOnly) {
+            Box(Modifier.clearAndSetSemantics {}) {
+                if (selected) Text("✓", color = ink) else GlyphIcon(glyph, ink, 16.dp)
+            }
+            Spacer(Modifier.width(6.dp))
+        }
+        Text(
+            label,
+            style = MaterialTheme.typography.labelLarge,
+            fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            color = ink,
+            maxLines = 1,
+        )
     }
 }
 

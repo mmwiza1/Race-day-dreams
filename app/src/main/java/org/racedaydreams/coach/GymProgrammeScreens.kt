@@ -55,7 +55,6 @@ fun GymSessionScreen(
             today,
             ::friendlyDate,
             LocalDate::parse,
-            { label, value, change -> DateInput(label, value, change) },
             log = { log(it.toString()) },
             skipped = leave,
         )

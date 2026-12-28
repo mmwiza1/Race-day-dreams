@@ -43,7 +43,8 @@ fun SharedRunFeedbackCard(result: RunFeedback) {
         result.nextStep()?.let { FeedbackText(it) }
         WhyDetails(
             "RPE describes how hard this felt. Run Score describes execution of the intended purpose; neither is a health or fitness-improvement score.",
-            "What does this score mean?",
+            if (result.score() == null) "What do effort and Run Score mean?"
+            else "What does this score mean?",
         )
         WhyDetails(
             result.components().joinToString("\n\n") { c ->
@@ -52,7 +53,7 @@ fun SharedRunFeedbackCard(result: RunFeedback) {
             "Score components",
         )
         WhyDetails(
-            "Deterministic product heuristics, rule version ${RunScoreEngine.RULE_VERSION}; not scientifically validated weights. Missing evidence is excluded.",
+            "Worked out by fixed rules (version ${RunScoreEngine.RULE_VERSION}), not by a scientifically tested formula. Missing measurements are left out.",
             "How was this calculated?",
         )
     }

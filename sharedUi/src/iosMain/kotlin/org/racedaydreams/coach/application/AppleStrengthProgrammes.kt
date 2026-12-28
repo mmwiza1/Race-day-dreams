@@ -5,9 +5,7 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.strength.*
-import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.DayOfWeek
-import org.racedaydreams.domain.time.LocalDate
 import platform.Foundation.NSUUID
 
 private enum class ProgrammePage {
@@ -122,19 +120,6 @@ internal fun AppleStrengthProgrammes(
 private fun appleProgrammePresentation(): ProgrammeScreenPresentation =
     ProgrammeScreenPresentation(
         formatDate = AppleCalendarDates::label,
-        formatInputDate = ::ukInputDate,
-        parseInputDate = { value ->
-            val fields = value.split('/')
-            require(
-                fields.size == 3 &&
-                    fields[0].length == 2 &&
-                    fields[1].length == 2 &&
-                    fields[2].length == 4
-            ) {
-                "Enter the date as DD/MM/YYYY."
-            }
-            CalendarDates.of(fields[2].toInt(), fields[1].toInt(), fields[0].toInt())
-        },
         weekday = { iso -> DayOfWeek.values().single { it.getValue() == iso } },
         weekdayLabel = { day, short ->
             val full = day.name.lowercase().replaceFirstChar { it.uppercase() }
@@ -144,8 +129,3 @@ private fun appleProgrammePresentation(): ProgrammeScreenPresentation =
         formatTarget = ::appleGymTarget,
         formatNumber = { it.toString().removeSuffix(".0") },
     )
-
-private fun ukInputDate(date: LocalDate): String =
-    "${date.getDayOfMonth().toString().padStart(2, '0')}/" +
-        "${date.getMonthValue().toString().padStart(2, '0')}/" +
-        date.getYear().toString().padStart(4, '0')

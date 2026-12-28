@@ -81,18 +81,7 @@ fun PlannedWorkoutScreen(
         openActivity,
         startRun,
         routine,
-        { label, value, change -> DateInput(label, value, change) },
         { id, related, open -> WarmupSupportLink(id, related, open) },
-        { label, value, change, decimal -> CoachInput(label, value, change, decimal) },
         model.preparation,
         openExercise,
     )
-
-@Composable
-fun CoachInput(label: String, value: String, change: (String) -> Unit, decimal: Boolean = false) {
-    if (label.contains("YYYY-MM-DD")) {
-        DateInput(label.substringBefore(" ("), value, change)
-        return
-    }
-    CoachTextInput(label, value, change, decimal)
-}

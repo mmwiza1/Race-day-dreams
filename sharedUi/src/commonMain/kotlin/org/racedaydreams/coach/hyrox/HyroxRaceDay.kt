@@ -132,7 +132,11 @@ internal fun ColumnScope.HyroxRaceDay(
             )
         )
     }
-    FlowRow(Modifier.testTag("hyrox-pages"), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        Modifier.testTag("hyrox-pages"),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         pages.forEach {
             CoachFilterChip(
                 page == it,

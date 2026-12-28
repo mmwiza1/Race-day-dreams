@@ -53,7 +53,7 @@ fun dreamCityPresentation(
                     poster("Queensboro Bridge", "queensboro"),
                     poster("Central Park finish", "central-park"),
                 )
-            else -> error("Unknown retained Dream city")
+            else -> error("Unknown Dream city")
         }
     val geographic = route.id().contains("-geo-")
     val course =

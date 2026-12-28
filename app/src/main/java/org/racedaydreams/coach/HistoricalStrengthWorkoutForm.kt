@@ -28,9 +28,6 @@ internal fun StrengthForm(
         day = plannedDate?.coerceAtMost(today) ?: today,
         newId = { UUID.randomUUID().toString() },
         now = Instant::now,
-        dateField = { value, change ->
-            DateInput("Session date", value, change, latest = today, compact = true)
-        },
         exercisePicker = { selected, label, chip, choose ->
             ExercisePicker(
                 s,

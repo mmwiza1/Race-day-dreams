@@ -1,6 +1,10 @@
 package org.racedaydreams.coach.application
 
+import org.racedaydreams.coach.CoachUiState
+import org.racedaydreams.coach.NoteActions
+import org.racedaydreams.coach.coachingNotes
 import org.racedaydreams.coach.hybridAdvice
+import org.racedaydreams.coach.notesBasis
 import org.racedaydreams.coach.trainingSessions
 import org.racedaydreams.domain.TrainingPlan
 import org.racedaydreams.domain.climbing.PlannedClimb
@@ -11,6 +15,7 @@ import org.racedaydreams.domain.diagnostics.Diagnostics
 import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.recovery.HybridCoordination.Session
 import org.racedaydreams.domain.recovery.HybridCoordination.Sport
+import org.racedaydreams.domain.recovery.NoteLifecycle
 import org.racedaydreams.domain.recovery.RecoveryProgrammeProposal
 import org.racedaydreams.domain.settings.SettingsRepository
 import org.racedaydreams.domain.strength.StrengthProgrammeEditor
@@ -38,7 +43,7 @@ class CheckInCoordinator(
     private val now: () -> Instant,
     private val today: () -> LocalDate,
     private val newId: () -> String,
-) {
+) : NoteActions {
     fun checkIn(feeling: Feeling, factors: Set<FeelingFactor>, onSaved: () -> Unit = {}) =
         operations.submit(onSuccess = onSaved) {
             season.saveCheckIn(
@@ -70,7 +75,7 @@ class CheckInCoordinator(
         }
 
     /** 0.37: a change offered by a note about how the sessions of the week fit together. */
-    fun acceptAdvice(sessionId: String, option: Option) =
+    override fun acceptAdvice(sessionId: String, option: Option) =
         operations.submit("Changed. You can undo this until the session.") {
             val note =
                 requireNotNull(
@@ -321,11 +326,17 @@ class CheckInCoordinator(
     }
 
     /** Remembers "keep as planned", so the same note is not shown again. */
-    fun keepAsPlanned(key: String) =
+    override fun keepAsPlanned(key: String) =
         operations.submit {
             val kept =
                 settings.getSetting(KEPT_NOTES)?.split('\n')?.filter { it.isNotEmpty() }.orEmpty()
             settings.putSetting(KEPT_NOTES, (kept - key + key).takeLast(20).joinToString("\n"))
+            val state = operations.current
+            // A tired day's prompt is answered here too, but it is not one of these notes.
+            if (state.coachingNotes(today()).any { it.advice.key == key })
+                saveSeen(
+                    NoteLifecycle.keep(key, state.seenNotes, state.notesBasis(today()), today())
+                )
             Diagnostics.record(
                 DiagnosticSubsystem.COACHING,
                 "hybrid_advice",
@@ -334,6 +345,33 @@ class CheckInCoordinator(
                 context = mapOf("kind" to key.substringBefore(':')),
             )
         }
+
+    /** "Not now": the note waits quietly; nothing is decided. */
+    override fun notNow(key: String) = remember {
+        NoteLifecycle.later(key, it.seenNotes, it.notesBasis(today()), today())
+    }
+
+    /** Home was shown with its notes. Nothing is read again and nothing else changes. */
+    override fun notesSeen() = remember {
+        NoteLifecycle.seen(it.coachingNotes(today()), it.seenNotes, it.notesBasis(today()), today())
+    }
+
+    /** Takes back "Keep as planned", so the note is asked again. */
+    fun askAgain(key: String) =
+        operations.submit {
+            val kept = settings.getSetting(KEPT_NOTES)?.split('\n').orEmpty()
+            settings.putSetting(KEPT_NOTES, (kept - key).joinToString("\n"))
+            saveSeen(NoteLifecycle.reopen(key, operations.current.seenNotes))
+        }
+
+    private fun saveSeen(records: List<NoteLifecycle.Record>) =
+        settings.putSetting(SEEN_NOTES, NoteLifecycle.encode(records))
+
+    private fun remember(change: (CoachUiState) -> List<NoteLifecycle.Record>) {
+        val records = change(operations.current)
+        if (records != operations.current.seenNotes)
+            operations.saveQuietly({ it.copy(seenNotes = records) }) { saveSeen(records) }
+    }
 
     private fun <T> measured(action: String, option: Option, work: () -> T): T =
         Diagnostics.measure(
@@ -347,6 +385,7 @@ class CheckInCoordinator(
 
     companion object {
         const val KEPT_NOTES = "coaching.kept.notes"
+        const val SEEN_NOTES = "coaching.seen.notes"
     }
 }
 

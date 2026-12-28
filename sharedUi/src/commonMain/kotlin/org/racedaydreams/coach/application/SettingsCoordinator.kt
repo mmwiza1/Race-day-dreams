@@ -87,7 +87,10 @@ class SettingsCoordinator<File>(
             }
             return
         }
-        operations.submit(org.racedaydreams.domain.presentation.BackupText.COMPLETE_EXPORTED) {
+        operations.submit(
+            org.racedaydreams.domain.presentation.BackupText.COMPLETE_EXPORTED,
+            progress = "Making your backup. Keep the app open.",
+        ) {
             org.racedaydreams.domain.diagnostics.Diagnostics.measure(
                 org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
                 "complete_backup_export",
@@ -112,6 +115,7 @@ class SettingsCoordinator<File>(
                 onFailureReason(it)
             },
             invalidatesExternalReads = true,
+            progress = "Restoring your backup. Keep the app open.",
         ) {
             org.racedaydreams.domain.diagnostics.Diagnostics.measure(
                 org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,
@@ -136,6 +140,7 @@ class SettingsCoordinator<File>(
             onSuccess,
             { onFailure() },
             invalidatesExternalReads = true,
+            progress = "Deleting your local data",
         ) {
             org.racedaydreams.domain.diagnostics.Diagnostics.measure(
                 org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.PERSISTENCE,

@@ -2,8 +2,11 @@ package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.text.BasicText
+import androidx.compose.foundation.text.TextAutoSize
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalDensity
@@ -28,6 +31,8 @@ fun CoachShell(
     selectTab: (String) -> Unit,
     onBack: () -> Unit,
     onSettings: () -> Unit,
+    /** Which health measure `progress/health/{measure}` shows, for its name. */
+    measure: String? = null,
     content: @Composable (PaddingValues) -> Unit,
 ) {
     val showNavigation = route in (coachTabs.map { it.first } + "strength?date={date}")
@@ -63,19 +68,33 @@ fun CoachShell(
                     // The full name at a capped size: large text no longer turns it into "RDD"
                     // (C-06).
                     title = {
-                        // Settings names itself here; the other pages follow in 0.38.
-                        val settings = route == "settings"
-                        val title = if (settings) "Settings" else "Race Day Dreams"
-                        Text(
+                        // Pages below the tabs name themselves (NAV-02); long names shrink to
+                        // fit rather than lose their ends.
+                        val page = pageTitle(route, measure)
+                        val title = page ?: APP_NAME
+                        val style = cappedTextStyle(MaterialTheme.typography.titleLarge)
+                        BasicText(
                             title,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
-                            style = cappedTextStyle(MaterialTheme.typography.titleLarge),
+                            style = style.copy(color = LocalContentColor.current),
+                            autoSize =
+                                TextAutoSize.StepBased(
+                                    minFontSize = style.fontSize * 0.7f,
+                                    maxFontSize = style.fontSize,
+                                ),
                             modifier =
-                                Modifier.semantics {
-                                    contentDescription = title
-                                    if (settings) heading()
-                                },
+                                if (page == null || route == "settings")
+                                    Modifier.semantics {
+                                        contentDescription = title
+                                        if (page != null) heading()
+                                    }
+                                // Spoken once, as the name of the page.
+                                else
+                                    Modifier.clearAndSetSemantics {
+                                        contentDescription = title
+                                        heading()
+                                    },
                         )
                     },
                     navigationIcon = {

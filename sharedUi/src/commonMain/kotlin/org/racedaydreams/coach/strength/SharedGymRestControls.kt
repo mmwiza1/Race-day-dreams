@@ -67,7 +67,7 @@ fun GymRestControls(
                         Text(
                             if (seconds > 0)
                                 "Suggested ${restDuration(seconds.toLong())} before your next set"
-                            else "No timed rest prescribed. Continue when ready.",
+                            else "No timed rest. Continue when ready.",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                 }
@@ -133,7 +133,7 @@ fun GymRestControls(
                 Text(if (details) "Timer settings ▴" else "Timer settings ▾")
             }
             if (details) {
-                Text("Default rest when no target is prescribed")
+                Text("Default rest when the workout sets none")
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                     verticalArrangement = Arrangement.spacedBy(8.dp),

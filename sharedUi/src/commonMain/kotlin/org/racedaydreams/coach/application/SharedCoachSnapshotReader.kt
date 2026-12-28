@@ -224,6 +224,10 @@ class SharedCoachSnapshotReader(
                             ?.filter { it.isNotEmpty() }
                             ?.toSet()
                             .orEmpty(),
+                    seenNotes =
+                        org.racedaydreams.domain.recovery.NoteLifecycle.decode(
+                            settings.getSetting(CheckInCoordinator.SEEN_NOTES)
+                        ),
                     activities = activities,
                     results = results,
                     shoes = shoesRepository.shoes(),

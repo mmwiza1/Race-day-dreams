@@ -46,7 +46,7 @@ class StorageManagementViewModel(app: Application) : AndroidViewModel(app) {
                             preview = null,
                             error =
                                 failure.message
-                                    ?: "Storage operation could not finish. Refresh to review retained detail; completed batches remain saved.",
+                                    ?: "This could not finish. Refresh to see what is left.",
                         )
                     }
                 }

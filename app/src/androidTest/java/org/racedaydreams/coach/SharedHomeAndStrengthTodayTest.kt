@@ -61,7 +61,7 @@ class SharedHomeAndStrengthTodayTest {
     @Test fun homeKeepsUnknownEvidenceHonestAndReviewIsAnExplicitAction() {
         compose.setContent {RaceDayTheme(dynamicColour=false){CoachPage{SharedHomeCoachingCard(HomeCoachingSummary.from(null)){actions.add("review")}}}}
         compose.onNodeWithText("Still learning your training").assertIsDisplayed()
-        compose.onNodeWithText("Plan recommendation: Continue gathering evidence").assertIsDisplayed()
+        compose.onNodeWithText("Plan recommendation: Keep recording your training").assertIsDisplayed()
         compose.runOnIdle {assertEquals(emptyList<String>(),actions)}
         compose.onNodeWithText("Weekly coaching review").performClick()
         compose.runOnIdle {assertEquals(listOf("review"),actions)}

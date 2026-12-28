@@ -54,7 +54,7 @@ fun SharedStrengthAnalyticsScreen(
         CoachHeading("Strength trends")
         Text("See what you recorded, rather than what your programme planned.")
         val rows = weeks
-        if (rows == null) CircularProgressIndicator()
+        if (rows == null) CoachLoading("Reading your workouts…")
         else {
             val current = rows.last()
             SemanticCard(Tile.Strength) {
@@ -128,7 +128,7 @@ fun SharedStrengthAnalyticsScreen(
                     Text("No classified working sets recorded this week.")
                 if (current.unclassifiedSets() > 0)
                     Text(
-                        "${current.unclassifiedSets()} working sets have no supported muscle allocation. Their actual results are retained."
+                        "${current.unclassifiedSets()} working sets cannot be matched to a muscle. Their results are kept."
                     )
                 TextButton(
                     onClick = { attribution = !attribution },
@@ -162,9 +162,7 @@ fun SharedStrengthAnalyticsScreen(
                             stateDescription = if (exerciseDetails) "Expanded" else "Collapsed"
                         },
                 ) {
-                    Text(
-                        if (exerciseDetails) "Hide exercise evidence" else "View exercise evidence"
-                    )
+                    Text(if (exerciseDetails) "Hide exercise details" else "View exercise details")
                 }
                 if (exerciseDetails)
                     current.exercises().forEach { exercise ->

@@ -96,7 +96,7 @@ fun GymWarmupGuidanceCard(
             Text("Enter my own warm-up")
         }
         Text(
-            "Warm-up sets do not count as working sets, PBs, volume or progression evidence. Suggested loads are practice ideas, not completed lifts.",
+            "Warm-up sets do not count towards working sets, PBs, volume or progression. Suggested loads are practice ideas, not completed lifts.",
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )

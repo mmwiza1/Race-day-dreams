@@ -756,13 +756,7 @@ fun SharedBoulderingSession(
         "climbing-session-details",
     ) {
         CoachTextInput("Climbing gym or location (optional)", target.location, model::setLocation)
-        OutlinedTextField(
-            target.notes,
-            model::setNotes,
-            label = { Text("Notes (optional)") },
-            modifier = Modifier.fillMaxWidth(),
-            minLines = 2,
-        )
+        CoachTextInput("Notes (optional)", target.notes, model::setNotes, lines = 2)
     }
     var confirmDiscard by remember { mutableStateOf(false) }
     if (editing)
@@ -976,16 +970,17 @@ private fun ProblemEditor(
                         else -> null
                     }
                 hint?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
-                OutlinedTextField(
+                CoachTextInput(
+                    "Name (optional)",
                     name,
                     { if (it.length <= ClimbingProblem.MAX_NAME) name = it },
-                    label = { Text("Name (optional)") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
                 )
                 if (projects.isNotEmpty()) {
                     Text("Project (optional)", style = MaterialTheme.typography.labelLarge)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         CoachFilterChip(project == null, { project = null }, { Text("None") })
                         projects.forEach { p ->
                             CoachFilterChip(
@@ -1030,7 +1025,10 @@ private fun ProblemEditor(
             }
         },
         dismissButton = {
-            FlowRow {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            ) {
                 if (remove != null) TextButton(onClick = remove) { Text("Remove") }
                 TextButton(onClick = dismiss) { Text("Cancel") }
             }
@@ -1074,7 +1072,10 @@ fun SharedBoulderingReview(
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.testTag("climbing-review-date"),
         )
-        FlowRow {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+        ) {
             TextButton(
                 onClick = { model.shiftDate(-1) },
                 modifier = Modifier.heightIn(min = 48.dp),
@@ -1098,20 +1099,16 @@ fun SharedBoulderingReview(
                     ((target.durationSeconds ?: target.elapsedSeconds(now())) / 60).toString()
                 )
             }
-        OutlinedTextField(
+        CoachTextInput(
+            "Climbing time (minutes)",
             minutes,
             { value ->
                 val digits = value.filter { it.isDigit() }.take(4)
                 minutes = digits
                 digits.toLongOrNull()?.let { model.setDurationMinutes(it) }
             },
-            label = { Text("Climbing time (minutes)") },
-            singleLine = true,
-            keyboardOptions =
-                androidx.compose.foundation.text.KeyboardOptions(
-                    keyboardType = androidx.compose.ui.text.input.KeyboardType.Number
-                ),
-            modifier = Modifier.fillMaxWidth().testTag("climbing-minutes"),
+            keyboard = androidx.compose.ui.text.input.KeyboardType.Number,
+            modifier = Modifier.testTag("climbing-minutes"),
         )
     }
     CoachTextInput("Climbing gym or location (optional)", target.location, model::setLocation)
@@ -1127,13 +1124,7 @@ fun SharedBoulderingReview(
             Text("Change problems")
         }
     }
-    OutlinedTextField(
-        target.notes,
-        model::setNotes,
-        label = { Text("Notes (optional)") },
-        modifier = Modifier.fillMaxWidth(),
-        minLines = 2,
-    )
+    CoachTextInput("Notes (optional)", target.notes, model::setNotes, lines = 2)
     Feedback(state)
     Button(
         onClick = { model.save(onSaved) },

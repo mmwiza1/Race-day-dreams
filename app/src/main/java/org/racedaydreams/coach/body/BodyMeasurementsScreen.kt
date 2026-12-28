@@ -82,7 +82,7 @@ fun BodyMeasurementsContent(
                     row.provider() == "health-connect" &&
                         HealthConnectGateway.WEIGHT_PERMISSION !in state.granted
                 )
-                    "Retained import; permission is not currently granted."
+                    "Imported earlier; permission is off now."
                 else null
             },
             { row, summary ->
@@ -90,8 +90,8 @@ fun BodyMeasurementsContent(
                     row.provider() == "health-connect" &&
                         HealthConnectGateway.HEIGHT_PERMISSION !in state.granted
                 )
-                    if (summary) "Retained height import; access is not currently granted."
-                    else "Retained import; permission is not currently granted."
+                    if (summary) "Height imported earlier; access is off now."
+                    else "Imported earlier; permission is off now."
                 else null
             },
         ),

@@ -35,8 +35,6 @@ fun StrengthProgrammeBuilderScreen(
 internal fun programmePresentation() =
     ProgrammeScreenPresentation(
         ::friendlyDate,
-        { it.format(PROGRAMME_DATE) },
-        { LocalDate.parse(it, PROGRAMME_DATE) },
         DayOfWeek::of,
         { day, short ->
             day.getDisplayName(if (short) TextStyle.SHORT else TextStyle.FULL, Locale.UK)
@@ -45,9 +43,6 @@ internal fun programmePresentation() =
         ::gymTargetDescription,
         { java.math.BigDecimal.valueOf(it).stripTrailingZeros().toPlainString() },
     )
-
-private val PROGRAMME_DATE =
-    DateTimeFormatter.ofPattern("dd/MM/uuuu", Locale.UK).withResolverStyle(ResolverStyle.STRICT)
 
 @Composable
 internal fun ProgrammePreviewContent(programme: StrengthProgramme) =

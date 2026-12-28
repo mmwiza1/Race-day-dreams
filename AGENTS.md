@@ -118,6 +118,19 @@ Follow [docs/UI_DESIGN_STANDARDS.md](docs/UI_DESIGN_STANDARDS.md) and consult th
 screen or meaningful UI change. Answer all eight mandatory acceptance questions using actual
 renders of the relevant interaction states. Record the evidence, defects and verification limits.
 
+### Forms, access and wording — permanent standard (0.38)
+
+- Reuse the shared parts (`CoachTextInput`, `CoachDateField`, `CoachFilterChip`, `CoachForm`, `CoachLoading`, `ActionRow`, `HomeNotes`). Do not draw
+  a second version of one. The form rules are in [docs/UI_DESIGN_STANDARDS.md](docs/UI_DESIGN_STANDARDS.md#forms).
+- Labels stay visible and carry the unit. Numbers accept a comma or a point. An empty or unreadable value never becomes zero.
+- Refuse only what cannot be true, ask about what is unusual, and never change or delete a stored value because a rule changed.
+- Every control has a name and is at least 48 dp high. Colour is never the only sign. Check light, dark and 200% text on a narrow screen;
+  let layouts wrap or stack, and never limit text scaling.
+- Every page below the tabs has a name in `PageTitle.kt`. Put detail behind "Show more", not important warnings.
+- Words from the code never reach the athlete. `PlainWordsTest` keeps a list; add to it.
+- A coaching note goes through `NoteLifecycle`: in full once, then quietly, and in full again when its circumstances change.
+- Look at real screenshots of the screens a change touches. A minor change does not need an audit of the whole app.
+
 ## Exercise artwork
 
 Before creating or modifying exercise artwork, consult the [development kit](docs/exercise-artwork/reference-library/README.md) and its [workflow](docs/exercise-artwork/reference-library/WORKFLOW.md). Use the linked Bulgarian split squat benchmark and the relevant exercise specification. Review anatomy, technique and visual consistency before integrating accepted guides.

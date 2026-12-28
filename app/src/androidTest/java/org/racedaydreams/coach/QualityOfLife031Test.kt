@@ -77,7 +77,6 @@ class QualityOfLife031Test {
                     org.racedaydreams.domain.time.LocalDate.parse("2026-12-18"),
                     { UUID.randomUUID().toString() },
                     { Instant.parse("2026-12-20T18:00:00Z") },
-                    dateField = { _, _ -> },
                     exercisePicker = { _, _, chip, pick -> if (chip) choose = pick },
                     setUnit = {},
                     save = {},

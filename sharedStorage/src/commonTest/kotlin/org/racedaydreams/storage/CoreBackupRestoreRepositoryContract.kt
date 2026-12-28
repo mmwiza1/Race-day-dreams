@@ -209,6 +209,8 @@ abstract class CoreBackupRestoreRepositoryContract {
                     Instants.ofEpochSecond(day.plusDays(1).toEpochDay() * 86400),
                 )
             assertEquals(2, activities.coachingActivities(day).size)
+            // Years later they are still listed: the iPhone history filters rely on it.
+            assertEquals(2, activities.coachingActivities(day.plusDays(2000)).size)
             assertEquals(1, baselineAt(activities).activityCount())
             assertEquals(1.5, baselineAt(activities).longestRunKm())
             activities.reviewDuplicateRun("native", "watch", DuplicateRunChoice.COUNT_OTHER)

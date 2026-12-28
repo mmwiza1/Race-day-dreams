@@ -57,7 +57,7 @@ fun StorageManagementContent(
         Text(
             "Keep your training history. Choose how long to keep detailed GPS and sensor recordings."
         )
-        if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+        if (state.busy) CoachBusy("Checking your stored recordings")
         state.error?.let {
             Text(
                 it,
@@ -71,7 +71,7 @@ fun StorageManagementContent(
         SemanticCard(Tile.Progress) {
             Text("Your history stays", style = MaterialTheme.typography.titleLarge)
             Text(
-                "Workout summaries, actual gym sets, personal bests, race results, programme versions, milestones and coaching decisions are retained unless you explicitly delete them."
+                "Workout summaries, actual gym sets, personal bests, race results, programme versions, milestones and coaching decisions stay unless you delete them."
             )
             Text(
                 "Cleanup affects only eligible finished app-owned GPS, high-frequency sensor and recording event detail. Health Connect providers and body measurements are not deleted."
@@ -120,7 +120,7 @@ fun StorageManagementContent(
                 Text(
                     "Detailed GPS and sensor data: about ${storageBytes(inventory.usage().detailPayloadBytes())}"
                 )
-                Text("${inventory.usage().activityRows()} activity summaries retained")
+                Text("${inventory.usage().activityRows()} activity summaries saved")
                 Text(
                     "This is the size of the stored recording content, not the whole database. Removing detail may not immediately free the same amount of device storage."
                 )
@@ -140,7 +140,7 @@ fun StorageManagementContent(
                         "${inventory.usage().pointRows()} GPS/sensor points · ${inventory.usage().eventRows()} recording events"
                     )
                     Text(
-                        "Activity-summary data: about ${storageBytes(inventory.usage().activityPayloadBytes())}. Other programme, gym and health records are additional retained data; this is not a whole-device storage scan."
+                        "Activity-summary data: about ${storageBytes(inventory.usage().activityPayloadBytes())}. Programme, gym and health records take more space than this."
                     )
                     Text(
                         "Database file estimate includes the database, write-ahead log and shared-memory files. Cache, bundled artwork and exported files held by other apps are not included."
@@ -200,7 +200,7 @@ fun StorageManagementContent(
         SemanticCard(Tile.Planned) {
             Text("Back up before cleanup", style = MaterialTheme.typography.titleLarge)
             Text(
-                "Use Export complete backup in Settings → Data and storage to preserve app history and available raw recordings together. The ordinary JSON backup preserves summaries and removal provenance, but does not contain raw GPS detail. Keep the file somewhere you trust."
+                "Use Export complete backup in Settings → Data and storage to keep your history and detailed recordings together. The ordinary JSON backup keeps summaries, but not detailed GPS. Keep the file somewhere you trust."
             )
         }
         TextButton(
@@ -221,7 +221,7 @@ fun StorageManagementContent(
                         Modifier.heightIn(max = 360.dp).verticalScroll(scroll)
                     ) {
                         Text(
-                            "Maps and detailed sensor evidence will be removed. This cannot be undone without a suitable earlier raw backup."
+                            "Maps and detailed sensor readings will be removed. Only a complete backup made earlier can bring them back."
                         )
                         Spacer(Modifier.height(12.dp))
                         Text(

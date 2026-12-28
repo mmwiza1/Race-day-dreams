@@ -1,0 +1,170 @@
+# 0.38: forms, errors, dates, page names, large text, history and measurements. Run on 0.37 first, then on 0.38, so
+# each picture has a match.
+== u-season seed=hybrid
+tab:Home
+stap:Create my running plan
+wait:2
+stap:Generate my programme
+wait:12
+tab:Strength
+stap:Create gym programme
+top
+stap:Plan it for me
+wait:1
+stap:Show programme preview
+wait:12
+stap:Start this programme
+wait:2
+tap:Start programme
+wait:4
+shot:u-season
+host:save season
+== u-goal seed=empty
+stap:Train for a race
+a stap:Looks right
+wait:1
+pages:u-goal-kind:3
+top
+stap:10K
+stap:I have a specific race in mind
+stap:Continue
+wait:1
+pages:u-goal-race-missing:3
+== u-goal-steps seed=empty
+stap:Train for a race
+a stap:Looks right
+stap:Half
+stap:Continue
+wait:1
+pages:u-goal-approach:4
+stap:Continue
+wait:1
+pages:u-goal-week:4
+stap:Continue
+wait:1
+pages:u-goal-review:4
+== u-goal-huge seed=empty text=huge
+stap:Train for a race
+a stap:Looks right
+wait:1
+pages:u-goal-huge:4
+stap:Half
+stap:Continue
+wait:1
+pages:u-goal-huge-approach:4
+== u-goal-dark seed=empty theme=dark
+stap:Train for a race
+a stap:Looks right
+wait:1
+pages:u-goal-dark:2
+== u-weight seed=hybrid
+tab:Progress
+pages:u-progress:3
+tab:Home
+stap:Add weight
+wait:1
+a stap:Record a measurement
+i stap:Measurement history & manual entry
+wait:1
+pages:u-body:3
+a maybe:Weight (
+i top
+i stap:Body weight (kg)
+clear
+type:900
+hide
+pages:u-body-900:2
+a stapx:Add weight
+i stap:Save body-weight measurement
+wait:1
+pages:u-body-900-saved:3
+== u-race seed=season
+tab:Home
+stap:Your races
+wait:1
+stap:Add a race
+wait:1
+pages:u-race-form:4
+stap:Save
+wait:1
+pages:u-race-error:3
+== u-race-huge seed=season text=huge
+tab:Home
+stap:Your races
+wait:1
+pages:u-races-huge:4
+stap:Add a race
+wait:1
+pages:u-race-huge:4
+== u-history seed=season
+tab:Home
+stap:View activity history
+wait:1
+pages:u-history:3
+top
+maybe:Search and date filters
+maybe:Search and filters
+wait:1
+pages:u-history-filters:2
+== u-calendar-huge seed=season text=huge
+tab:Calendar
+pages:u-calendar-huge:3
+tab:Progress
+pages:u-progress-huge:3
+== u-exercise-tabs seed=season
+tab:Strength
+stap:Exercises
+stap:Back Squat
+wait:2
+pages:u-exercise:4
+== u-exercise-huge seed=season text=huge
+tab:Strength
+stap:Exercises
+stap:Back Squat
+wait:2
+pages:u-exercise-huge:5
+== u-programme seed=hybrid
+tab:Strength
+stap:Create gym programme
+wait:1
+pages:u-programme-make:3
+top
+stap:Plan it for me
+wait:1
+pages:u-programme-choices:7
+== u-manual seed=season
+tab:Home
+stap:Run now
+wait:1
+pages:u-run-now:3
+== u-checkin seed=season
+tab:Home
+stap:Not feeling 100%
+wait:1
+pages:u-checkin:3
+== u-climb seed=season
+tab:Strength
+stap:Bouldering
+wait:1
+pages:u-climb:3
+== u-home seed=season
+tab:Home
+pages:u-home:6
+tab:Strength
+pages:u-strength:4
+tab:Calendar
+pages:u-calendar:3
+== u-settings seed=season
+nav:Settings
+wait:1
+pages:u-settings:3
+top
+stap:Data and storage
+wait:1
+pages:u-storage:4
+== u-small seed=season android size=840x1400 text=big
+tab:Home
+stap:Your races
+stap:Add a race
+wait:1
+pages:u-small-race:4

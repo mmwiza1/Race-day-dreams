@@ -127,7 +127,7 @@ fun SharedProgrammeProgressionContent(
             item(key = "advanced-control") {
                 ProgressionDisclosure(
                     "Advanced details",
-                    "Training targets and supporting evidence",
+                    "Training targets and what they are based on",
                     advanced,
                     ProgressionSymbol.DETAILS,
                 ) {
@@ -280,7 +280,7 @@ fun SharedProgrammeProgressionContent(
                             )
                             Text(review.advice.reason())
                             Text(
-                                "Only recent exact-exercise working sets support an increase. Warm-ups do not count; missing effort stays unknown. Saving rechecks the evidence.",
+                                "Only recent working sets of the same exercise support an increase. Warm-ups do not count, and missing effort stays unknown. Saving checks again.",
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
@@ -299,7 +299,7 @@ fun SharedProgrammeProgressionContent(
                         modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
                     )
                 }
-                if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
+                if (busy) CoachBusy("Saving your choices")
             }
             if (target != null)
                 item {

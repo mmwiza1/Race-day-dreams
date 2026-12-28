@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
@@ -50,6 +49,7 @@ import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.ChartHue
+import org.racedaydreams.coach.CoachBusy
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
@@ -57,6 +57,7 @@ import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Discipline
 import org.racedaydreams.coach.ExpandableSection
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.HeroSurface
 import org.racedaydreams.coach.HeroTitle
@@ -120,23 +121,22 @@ fun SharedGymNowScreen(
     backHandler(section != "Overview") { section = "Overview" }
 
     CoachPage {
-        // Where the host's app bar already has a Back that leaves Gym Now (Android), the overview
+        // Where the host's app bar already has a Back that leaves Gym now (Android), the overview
         // does not repeat it. iOS has no app bar Back, so it keeps this in-content control.
-        // Sub-sections always keep "Back to Gym Now", which returns to the overview.
+        // Sub-sections always keep "Back to Gym now", which returns to the overview.
         if (section != "Overview" || !appBarBack)
             TextButton(
                 onClick = { if (section == "Overview") onBack() else section = "Overview" },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text(if (section == "Overview") "Back" else "Back to Gym Now")
+                Text(if (section == "Overview") "Back" else "Back to Gym now")
             }
         when (section) {
             "Overview" -> Unit
-            else -> ScreenHeader(Discipline.STRENGTH, sectionGlyph(section), "Gym Now", section)
+            else -> ScreenHeader(Discipline.STRENGTH, sectionGlyph(section), "Gym now", section)
         }
         if (state.loading) CoachLoading("Loading workout…")
-        if (state.busy && !state.loading)
-            LinearProgressIndicator(modifier = Modifier.fillMaxWidth())
+        if (state.busy && !state.loading) CoachBusy("Saving your workout")
         state.error?.let { message ->
             SemanticCard(Tile.Warning) {
                 Text(message)
@@ -171,7 +171,7 @@ fun SharedGymNowScreen(
                     if (attached)
                         "Your workout remains on this device. Open it to continue or finish."
                     else
-                        "Recorded evidence is safe. Review this unfinished workout; any interruption is kept as a gap."
+                        "Your sets are safe. Review this unfinished workout; any interruption is kept as a gap."
                 )
                 Button(
                     onClick = { if (attached) onWorkout() else model.recover(savedId, onWorkout) },
@@ -195,7 +195,7 @@ fun SharedGymNowScreen(
                         }
                     }
                 // The likeliest choice first: today's planned session, or a suggested workout.
-                HeroSurface(Discipline.STRENGTH, Glyph.DUMBBELL, "Gym Now") {
+                HeroSurface(Discipline.STRENGTH, Glyph.DUMBBELL, "Gym now") {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         HeroTitle(due?.definition()?.title() ?: "Train your way")
                         Text(
@@ -563,7 +563,7 @@ fun SharedGymNowScreen(
     }
     discardId?.let { id ->
         val message =
-            "It will remain marked as discarded and will not count as completed training or PB evidence."
+            "It will remain marked as discarded and will not count as completed training or towards PBs."
         DestructiveConfirmation(
             "Discard this unfinished workout?",
             message,
@@ -600,7 +600,7 @@ fun SharedGymNowScreen(
     if (confirmReload)
         AlertDialog(
             onDismissRequest = { confirmReload = false },
-            title = { Text("Reload saved evidence?") },
+            title = { Text("Reload your saved sets?") },
             text = {
                 Text(
                     "This stops waiting for confirmation and loads what is actually stored. Your form values remain available to review. A saved interrupted workout requires explicit recovery."
@@ -614,7 +614,7 @@ fun SharedGymNowScreen(
                     },
                     enabled = !state.busy,
                 ) {
-                    Text("Reload saved evidence")
+                    Text("Reload saved sets")
                 }
             },
             dismissButton = {
@@ -702,7 +702,7 @@ private fun OneOffWorkoutPicker(
         }
     }
     val suggestion = state.generated?.takeIf { showPreview }
-    error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+    FormMessage(error)
     if (showPreview && state.busy && suggestion == null) {
         Text("Preparing your workout…", style = MaterialTheme.typography.bodyMedium)
     } else if (suggestion == null) {

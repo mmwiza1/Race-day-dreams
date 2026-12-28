@@ -111,7 +111,7 @@ class StorageManagementScreenTest {
         compose.onNodeWithText("Remove this raw detail?").assertIsDisplayed()
         compose
             .onNodeWithText(
-                "Maps and detailed sensor evidence will be removed. This cannot be undone without a suitable earlier raw backup."
+                "Maps and detailed sensor readings will be removed. Only a complete backup made earlier can bring them back."
             )
             .assertIsDisplayed()
         compose

@@ -144,14 +144,14 @@ class CoachingInteractionTest {
         await("Record actual run")
         compose.onNodeWithText("Record actual run").performScrollTo().performClick()
         compose.onNodeWithText("Indoor treadmill run").performScrollTo().performClick()
-        enter("Actual distance (km)", "5")
+        enter("Distance (km)", "5")
         enter("Duration", "31:20")
         // A completed run must end before now, so a fixed early start time fails shortly after
         // midnight (main run on f3360449 at 00:10). Start an hour ago instead, on yesterday's date
         // when that hour falls before midnight.
         val start = java.time.LocalDateTime.now().minusHours(1).withSecond(0).withNano(0)
         if (start.toLocalDate() != LocalDate.now()) choosePastDate("Start date")
-        enter("Start time (HH:mm, local)", start.toLocalTime().toString())
+        enter("Start time (24-hour, HH:MM)", start.toLocalTime().toString())
         compose.onNodeWithText("Save treadmill run").performScrollTo().performClick()
         compose.waitUntil(20_000) { FeatureStore(context).activitySummaries().size == 1 }
         val result = FeatureStore(context).activitySummaries().single()
@@ -172,7 +172,7 @@ class CoachingInteractionTest {
     }
 
     @Test fun actualRunFormPreservesPrescriptionAndShowsPurposeScore(){
-        seedToday();recordActualRun("Actual distance (km)","5")
+        seedToday();recordActualRun("Distance (km)","5")
         await("10/10 — Good execution")
         Assert.assertEquals(5.0,CoachingStore(context).current()!!.plan().workouts()[0].distanceKm()!!,0.00001)
         Assert.assertEquals("today-workout",FeatureStore(context).activities()[0].plannedWorkoutId())
@@ -200,7 +200,7 @@ class CoachingInteractionTest {
             .assertIsDisplayed().assertIsEnabled().performClick()
         compose.onNodeWithText("Choose date").performSemanticsAction(SemanticsActions.OnClick)
         compose.onNodeWithText("Session date: ${friendlyDate(yesterday)}").assertExists()
-        compose.onNodeWithText("Start time (HH:mm, local)").assertDoesNotExist()
+        compose.onNodeWithText("Start time (24-hour, HH:MM)").assertDoesNotExist()
         compose.onNodeWithText("Session details (optional)").performScrollTo().performClick()
         enter("Duration (minutes)","50");enter("Session RPE 0–10 (optional)","7")
         enter("Weight (kg)","80");enter("Reps","5")
@@ -293,7 +293,7 @@ class CoachingInteractionTest {
         val t=profile.preferences()
         profile=UserProfile(profile.raceGoal(),TrainingPreferences(t.strategy(),t.runningDays(),t.runsPerWeek(),t.longRunDay(),t.gymDays(),t.scheduleType(),UnitSystem.IMPERIAL),false)
         SqliteUserPreferencesRepository(context).save(profile)
-        seedToday();recordActualRun("Actual distance (miles)","1")
+        seedToday();recordActualRun("Distance (miles)","1")
         Assert.assertEquals(1609.344,FeatureStore(context).activities()[0].distanceMetres()!!,0.00001)
         Assert.assertEquals(5.0,CoachingStore(context).current()!!.plan().workouts()[0].distanceKm()!!,0.00001)
     }
@@ -301,10 +301,10 @@ class CoachingInteractionTest {
         launch();compose.onNodeWithText("Plan").performClick();compose.waitUntil(20000){compose.onAllNodesWithContentDescription("View workout and purpose").fetchSemanticsNodes().isNotEmpty()}
         compose.onNodeWithContentDescription("View workout and purpose").performScrollTo().performClick();await("Record actual run")
         compose.onNodeWithText("Record actual run").performScrollTo().performClick()
-        enter(distanceLabel,distance);enter("Actual duration (mm:ss or h:mm:ss)","32:30")
+        enter(distanceLabel,distance);enter("Duration","32:30")
         choosePastDate("Start date")
-        enter("Start time (HH:mm, local)","00:01")
-        enter("RPE 0–10 (optional)","3")
+        enter("Start time (24-hour, HH:MM)","00:01")
+        enter("Effort 0–10 (optional)","3")
         compose.onNodeWithText("Save actual run").performScrollTo().performClick()
         compose.waitUntil(20000){FeatureStore(context).activities().size==1}
         await("Run Score and feedback")

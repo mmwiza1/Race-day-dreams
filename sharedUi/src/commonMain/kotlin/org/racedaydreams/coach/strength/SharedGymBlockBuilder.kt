@@ -8,7 +8,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -180,12 +179,11 @@ private fun MinuteChoice(minutes: Int?, enabled: Boolean, onChange: (Int?) -> Un
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(8.dp),
     ) {
-        OutlinedTextField(
+        CoachTextInput(
+            "Other length · minutes",
             custom,
             { custom = it },
-            label = { Text("Other length · minutes") },
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-            singleLine = true,
+            keyboard = KeyboardType.Number,
             enabled = enabled,
             modifier = Modifier.weight(1f),
         )
@@ -291,14 +289,7 @@ private fun NameDialog(
     AlertDialog(
         onDismissRequest = { onDone(null) },
         title = { Text(title) },
-        text = {
-            OutlinedTextField(
-                name,
-                { name = it.take(80) },
-                label = { Text(label) },
-                modifier = Modifier.fillMaxWidth(),
-            )
-        },
+        text = { CoachTextInput(label, name, { name = it.take(80) }) },
         confirmButton = {
             TextButton(onClick = { onDone(name) }, enabled = name.isNotBlank()) { Text(confirm) }
         },
@@ -584,6 +575,7 @@ private fun BlockEditor(
                 FlowRow(
                     Modifier.selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     WorkoutBlock.Kind.entries.forEach { option ->
                         CoachFilterChip(
@@ -661,6 +653,7 @@ private fun BlockEditor(
                 FlowRow(
                     Modifier.selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     // Only the app's own plans call a workout a simulation, so a shorter one is
                     // never labelled as the full race.
@@ -747,14 +740,7 @@ private fun BlockField(
     label: String,
     keyboard: KeyboardType,
 ) {
-    OutlinedTextField(
-        value,
-        change,
-        label = { Text(label) },
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
-    )
+    CoachTextInput(label, value, change, keyboard = keyboard)
 }
 
 @Composable

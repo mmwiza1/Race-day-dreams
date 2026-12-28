@@ -108,7 +108,7 @@ fun DiagnosticExport(state: CoachUiState) {
         }
         sessions?.let { runs ->
             Text(
-                "Reports cover up to 12 recent recording attempts on this device. They include the session time, GPS delivery and saving evidence. Coordinates, routes and health measurements are excluded."
+                "Reports cover up to 12 recent recording attempts on this device. They include the session time, how often GPS arrived and whether saving worked. Coordinates, routes and health measurements are excluded."
             )
             if (runs.isEmpty()) Text("No troubleshooting reports are available yet.")
             if (runs.isNotEmpty()) ActionGroup(null) { runs.forEach { run ->
