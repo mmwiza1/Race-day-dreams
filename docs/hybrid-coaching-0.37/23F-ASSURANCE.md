@@ -146,6 +146,10 @@ Five years of runs, 26 plan versions, three races. Desktop Java in this containe
 The weekly review costs 2.5 ms more because it looks up the plan of each day. The widget figures that varied from 27 to 44 ms in 0.36 were single runs of cold code;
 measured properly, the widget snapshot did not change. Nothing runs in the background that did not before.
 
+**Opening a run's map.** On the slow emulator here, the debug build took 28 to 33 s in 0.37 and 13 to 15 s in 0.36, though the page's code is the same. Android's cache for
+compiled code was filling up: with a larger cache, 0.37 took 8.7 to 10.0 s and 0.36 took 10.6 s. This points to the debug build on that emulator, not to a slower page.
+It has not been measured on a phone.
+
 ## Walks on both platforms
 
 The debug app built from `10b95828a`, with invented records, on an Android 15 emulator (API 35) and an iPhone 17 simulator:
