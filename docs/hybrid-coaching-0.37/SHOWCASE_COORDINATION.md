@@ -1,7 +1,6 @@
 # GitHub showcase handover: 0.37
 
-For Codex and the owner. PR #114 was not changed. Publication details are in `PUBLICATION_EVIDENCE.md` once 0.37.0-test1 / 55 is out;
-until then, describe 0.36 as the released build.
+For Codex and the owner. PR #114 was not changed. 0.37.0-test1 / 55 is published: [PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md).
 
 | | |
 | --- | --- |
