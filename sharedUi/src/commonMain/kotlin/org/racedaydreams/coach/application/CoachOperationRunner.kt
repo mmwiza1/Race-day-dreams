@@ -51,12 +51,22 @@ class CoachOperationRunner(
     /** A calendar view being saved. Reads that began earlier must not bring the old one back. */
     private var chosenCalendarView: String? = null
 
-    /** Shows the view at once, because it needs no data, and then saves it. */
-    internal fun chooseCalendarView(view: String, save: suspend () -> Unit) {
+    /**
+     * Shows the view at once and saves it. Nothing else changed, so nothing is read again: with
+     * years of training that would keep the page waiting.
+     */
+    internal fun chooseCalendarView(view: String, save: () -> Unit) {
         chosenCalendarView = view
         update { it.copy(calendarView = view) }
-        val saved = { if (chosenCalendarView == view) chosenCalendarView = null }
-        submit(onSuccess = saved, onFailure = { saved() }) { save() }
+        scope.launch {
+            try {
+                serialiseDraftWrite(save)
+            } catch (failure: Exception) {
+                if (failure is CancellationException) throw failure
+                showFailure(failure)
+            }
+            if (chosenCalendarView == view) chosenCalendarView = null
+        }
     }
 
     /** True while a mergeable refresh is queued and has not started reading. Main thread only. */

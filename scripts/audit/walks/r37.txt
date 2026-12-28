@@ -29,6 +29,7 @@ pages:s-plan:5
 == s-calendar seed=season
 tab:Calendar
 pages:s-calendar:3
+top
 tap:Next week
 wait:1
 pages:s-calendar-next:3
@@ -39,7 +40,8 @@ wait:1
 pages:s-checkin:2
 top
 stap:Very tired
-wait:2
+stap:See suggestions
+wait:3
 pages:s-checkin-suggest:4
 top
 stap:Rest instead

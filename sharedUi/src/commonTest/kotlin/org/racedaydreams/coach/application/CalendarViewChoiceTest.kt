@@ -31,8 +31,8 @@ class CalendarViewChoiceTest {
         assertEquals("List", runner.current.calendarView)
         finishRead()
         assertEquals("List", runner.current.calendarView)
-        finishRead()
-        assertEquals("List", runner.current.calendarView)
+        assertEquals("List", stored)
+        assertTrue(gates.isEmpty(), "Choosing a view must not read everything again")
         // Later reads follow what is stored again.
         stored = "Month"
         runner.refresh()
