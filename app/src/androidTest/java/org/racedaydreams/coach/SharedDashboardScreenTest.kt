@@ -623,6 +623,7 @@ class SharedDashboardScreenTest {
         compose
             .onNode(
                 hasText(friendlyDate(monday), substring = true) and
+                    hasText("5.0 km", substring = true) and
                     hasAnyAncestor(hasTestTag("week-runs"))
             )
             .performScrollTo()

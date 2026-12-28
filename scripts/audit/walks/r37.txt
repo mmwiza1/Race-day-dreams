@@ -1,17 +1,38 @@
 # 0.37: one season with several goals. Notes, choices and undo, races, the calendar, adherence and the weekly review.
-== s-home seed=hybrid
+== s-make seed=hybrid
+tab:Home
+stap:Create my running plan
+wait:2
+stap:Generate my programme
+wait:12
+pages:s-make-run:6
+tab:Strength
+stap:Create gym programme
+top
+stap:Plan it for me
+wait:1
+stap:Show programme preview
+wait:12
+pages:s-make-preview:6
+stap:Start this programme
+wait:2
+tap:Start programme
+wait:4
+shot:s-made
+host:save season
+== s-home seed=season
 tab:Home
 pages:s-home:6
 relaunch
 tab:Plan
 pages:s-plan:5
-== s-calendar seed=hybrid
+== s-calendar seed=season
 tab:Calendar
 pages:s-calendar:3
-stap:See next week
+tap:Next week
 wait:1
 pages:s-calendar-next:3
-== s-checkin seed=hybrid
+== s-checkin seed=season
 tab:Home
 stap:Not feeling 100%
 wait:1
@@ -29,7 +50,7 @@ tab:Home
 pages:s-checkin-home:4
 tab:Calendar
 pages:s-checkin-calendar:2
-== s-note seed=hybrid
+== s-note seed=season
 tab:Home
 stap:Keep it every week
 wait:1
@@ -37,7 +58,7 @@ pages:s-note-kept:3
 relaunch
 tab:Home
 pages:s-note-after:3
-== s-races seed=hybrid
+== s-races seed=season
 tab:Home
 stap:Your races
 wait:1
@@ -46,24 +67,24 @@ top
 stap:Add a race
 wait:1
 pages:s-race-add:3
-== s-race-priority seed=hybrid
+== s-race-priority seed=season
 tab:Home
 stap:Your races
 stap:Edit race
 wait:1
 pages:s-race-edit:3
-== s-progress seed=hybrid
+== s-progress seed=season
 tab:Progress
 pages:s-progress:3
 top
 tapx:Running
 wait:1
 pages:s-progress-running:4
-tab:Progress
+tab:Home
 stap:View activity history
 wait:1
 pages:s-history:2
-== s-strength seed=hybrid
+== s-strength seed=season
 tab:Strength
 pages:s-strength:4
 == s-empty seed=empty
@@ -75,12 +96,12 @@ tab:Calendar
 pages:s-empty-calendar:2
 tab:Progress
 pages:s-empty-progress:2
-== s-dark-large seed=hybrid theme=dark text=huge
+== s-dark-large seed=season theme=dark text=huge
 tab:Home
 pages:s-huge-home:6
 tab:Calendar
 pages:s-huge-calendar:3
-== s-small seed=hybrid android size=840x1400
+== s-small seed=season android size=840x1400
 tab:Home
 pages:s-small-home:5
 tab:Calendar

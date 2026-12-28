@@ -575,8 +575,9 @@ private fun CalendarDay(
 ) {
     val isToday = d == dates.today()
     Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
+        // The badge moves below a long date at large text instead of being squeezed.
+        FlowRow(
+            itemVerticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             Text(

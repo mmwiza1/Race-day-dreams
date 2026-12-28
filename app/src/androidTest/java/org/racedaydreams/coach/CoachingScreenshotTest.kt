@@ -658,10 +658,11 @@ class CoachingScreenshotTest {
         val choice =
             if (compose.onAllNodes(laterPlanned).fetchSemanticsNodes().isNotEmpty()) laterPlanned
             else laterDay
-        compose.onAllNodes(choice)[0].performClick()
+        // A note about today can stand above the strip and push it below the first screen.
+        compose.onAllNodes(choice)[0].performScrollTo().performClick()
         compose.onNodeWithTag("week-day-detail").assertExists()
         capture("home-next-7-days-selected")
-        compose.onAllNodes(choice)[0].performClick()
+        compose.onAllNodes(choice)[0].performScrollTo().performClick()
         compose.onNodeWithTag("week-day-detail").assertDoesNotExist()
         alignHeading("Start something else")
         capture("today-scrolled")
@@ -720,9 +721,7 @@ class CoachingScreenshotTest {
 
         back()
         click("Calendar")
-        await("Training calendar")
-        click("List")
-        await("Activity calendar")
+        openRecordedList()
         compose.waitUntil(20000) {
             compose
                 .onAllNodes(hasStateDescription("Recorded history ready"))
@@ -808,7 +807,7 @@ class CoachingScreenshotTest {
                 isNotSelected()
         val weeksWithRuns = compose.onAllNodes(earlierWeeks).fetchSemanticsNodes()
         Assert.assertTrue(weeksWithRuns.isNotEmpty())
-        compose.onAllNodes(earlierWeeks)[weeksWithRuns.lastIndex].performClick()
+        compose.onAllNodes(earlierWeeks)[weeksWithRuns.lastIndex].performScrollTo().performClick()
         await("Runs that week")
         Assert.assertTrue(
             compose.onAllNodesWithText("Distance this week").fetchSemanticsNodes().isEmpty()
@@ -2517,9 +2516,7 @@ class CoachingScreenshotTest {
                     (hasText("Calendar") or hasContentDescription("Calendar")) and hasClickAction()
                 )
                 .performClick()
-            await("Training calendar")
-            compose.onNodeWithText("List").performClick()
-            await("Activity calendar")
+            openRecordedList()
             compose.waitUntil(20000) {
                 compose
                     .onAllNodes(hasStateDescription("Recorded history ready"))
@@ -3646,9 +3643,7 @@ class CoachingScreenshotTest {
             capture("running-heart-rate-empty$suffix")
             back()
             clickOriginalNavigationTab("Calendar")
-            await("Training calendar")
-            compose.onNodeWithText("List").performClick()
-            await("Activity calendar")
+            openRecordedList()
             compose.waitUntil(20000) {
                 compose
                     .onAllNodes(hasStateDescription("Recorded history ready"))
@@ -5364,6 +5359,15 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
     }
 
+    /** The calendar opens on this week, or on the view chosen last time. */
+    private fun openRecordedList() {
+        fun shown(text: String) =
+            compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        compose.waitUntil(20000) { shown("Training calendar") || shown("Activity calendar") }
+        if (!shown("Activity calendar")) compose.onNodeWithText("List").performClick()
+        await("Activity calendar")
+    }
+
     private fun click(text: String) {
         compose.onNodeWithText(text).performClick()
         compose.waitForIdle()
@@ -5388,7 +5392,9 @@ class CoachingScreenshotTest {
             // at zero, which must never be accepted as an aligned screenshot.
             val top = heading.fetchSemanticsNode().positionInRoot.y
             val height = compose.onRoot().fetchSemanticsNode().size.height.toFloat()
-            val shift = (top - 160f).coerceIn(-height * .6f, height * .6f)
+            // Never above the page's own top edge: the title bar would cover the heading.
+            val rest = maxOf(160f, container.fetchSemanticsNode().positionInRoot.y + 8f)
+            val shift = (top - rest).coerceIn(-height * .6f, height * .6f)
             if (kotlin.math.abs(shift) <= 24f) {
                 heading.assertIsDisplayed()
                 return
@@ -5466,7 +5472,11 @@ class CoachingScreenshotTest {
             awaitGymReady()
         }
         if (name == "home" || name.startsWith("home-") || name.startsWith("strength-home")) {
-            awaitHomeReady(name.startsWith("strength-home"))
+            awaitHomeReady(
+                name.startsWith("strength-home"),
+                // This picture may be scrolled down to the week, past the title.
+                atTop = name != "home-next-7-days-selected",
+            )
         }
         if (name.startsWith("dream-route")) {
             try {
@@ -5606,6 +5616,7 @@ class CoachingScreenshotTest {
     private fun awaitHomeReady(
         strength: Boolean,
         expectedAction: String = if (strength) "Log this workout by hand" else "Run now",
+        atTop: Boolean = true,
     ) {
         compose.waitUntil(20000) {
             // Use this scenario's model as well as semantics: a retiring activity's
@@ -5637,7 +5648,8 @@ class CoachingScreenshotTest {
                     .isNotEmpty()
         }
         // The page title: a coordination note for the same day is also labelled "Today" (0.30).
-        compose.onNode(hasText("Today") and isHeading()).assertIsDisplayed()
+        val title = compose.onNode(hasText("Today") and isHeading())
+        if (atTop) title.assertIsDisplayed() else title.assertExists()
         compose
             .onNodeWithText(if (strength) "Your strength training" else "How am I doing?")
             .assertExists()
