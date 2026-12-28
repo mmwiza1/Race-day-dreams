@@ -1,5 +1,6 @@
 package org.racedaydreams.coach
 
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -7,6 +8,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.DatePicker
 import androidx.compose.material3.DatePickerDefaults
 import androidx.compose.material3.DatePickerDialog
@@ -105,7 +107,7 @@ fun CoachDateField(
         chosen?.let { "${it.getDayOfMonth()} ${MONTHS[it.getMonthValue() - 1]} ${it.getYear()}" }
             ?: "Choose date"
     val spoken = "$label: $shown"
-    Column {
+    Column(Modifier.revealProblem(form, label)) {
         when {
             host != null -> host.Field(label, value, change, optional, enabled)
             compact -> DatePill(shown, spoken, enabled) { open = true }
@@ -113,6 +115,9 @@ fun CoachDateField(
                 OutlinedButton(
                     onClick = { open = true },
                     enabled = enabled,
+                    border =
+                        if (problem == null) ButtonDefaults.outlinedButtonBorder(enabled)
+                        else BorderStroke(2.dp, MaterialTheme.colorScheme.error),
                     modifier =
                         Modifier.fillMaxWidth()
                             .heightIn(min = 48.dp)
@@ -127,7 +132,9 @@ fun CoachDateField(
         if (problem != null)
             Text(
                 problem,
-                Modifier.padding(horizontal = 16.dp, vertical = 4.dp).clearAndSetSemantics {},
+                Modifier.padding(horizontal = 16.dp, vertical = 4.dp)
+                    // Android's own button already reads it; iPhone's native one cannot.
+                    .then(if (host == null) Modifier.clearAndSetSemantics {} else Modifier),
                 color = MaterialTheme.colorScheme.error,
                 style = MaterialTheme.typography.bodySmall,
             )

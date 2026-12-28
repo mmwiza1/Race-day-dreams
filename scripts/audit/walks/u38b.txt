@@ -44,22 +44,19 @@ wait:1
 pages:v-note-kept:4
 maybe:Ask me again
 wait:2
+back
 tab:Home
 pages:v-note-asked:4
 == v-log seed=hybrid audit
 tab:Strength
 tap:Log a past workout
-wait:1
+wait:2
+maybe:Log a past workout
+wait:2
 pages:v-log:4
-top
-stap:Find an exercise
-type:Back Squat
-hide
-stap:Back Squat
-wait:1
-pages:v-log-exercise:3
-top
-stap:Save
+maybe:Save set
+maybe:Add set
+maybe:Save workout
 wait:1
 pages:v-log-invalid:3
 == v-gym seed=hybrid audit
@@ -90,6 +87,7 @@ top
 stap:Plan by time or blocks
 wait:1
 pages:v-blocks:3
+top
 stap:Add block
 wait:1
 pages:v-block:3
@@ -136,7 +134,10 @@ wait:2
 pages:v-guide-huge:6
 == v-goal seed=hybrid
 tab:Strength
-stap:Set a goal
+maybe:Set a goal
+stap:All goals
+wait:1
+stap:Add a goal
 wait:1
 pages:v-goal:4
 == v-charts seed=vseason theme=dark

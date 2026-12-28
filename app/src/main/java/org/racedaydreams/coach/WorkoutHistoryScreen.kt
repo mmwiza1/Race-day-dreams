@@ -105,7 +105,7 @@ fun WorkoutHistoryScreen(
                         if (strengthOnly) Discipline.STRENGTH else Discipline.RUNNING,
                         if (strengthOnly) Glyph.DUMBBELL else Glyph.LIST,
                         "Your recorded training",
-                        "Workout history",
+                        "Activity history",
                     )
                 }
                 item(key = "filters") {

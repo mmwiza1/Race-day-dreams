@@ -152,6 +152,25 @@ fun FormMessage(message: String?, modifier: Modifier = Modifier) {
 fun FormMessage(form: FormState, modifier: Modifier = Modifier) =
     FormMessage(form.message, modifier)
 
+/** Brings the field named [label] into view each time its form shows a problem with it. */
+@Composable
+internal fun Modifier.revealProblem(
+    form: FormState?,
+    label: String,
+    focus: () -> Unit = {},
+): Modifier {
+    val view = remember { BringIntoViewRequester() }
+    if (form != null)
+        LaunchedEffect(form.shown) {
+            // A restored form keeps its error without moving the page.
+            if (form.shown > 0 && form.field == label) {
+                view.bringIntoView()
+                runCatching(focus)
+            }
+        }
+    return bringIntoViewRequester(view)
+}
+
 /**
  * The one text field. [label] always shows and carries the unit and "optional", such as "Distance
  * (km)" or "Notes (optional)". [supporting] explains the format. An [error], or the surrounding
@@ -176,15 +195,6 @@ fun CoachTextInput(
     val problem = error ?: form?.message?.takeIf { form.field == label }
     val focus = LocalFocusManager.current
     val requester = remember { FocusRequester() }
-    val view = remember { BringIntoViewRequester() }
-    if (form != null)
-        LaunchedEffect(form.shown) {
-            // A restored form keeps its error without moving the page.
-            if (form.shown > 0 && form.field == label) {
-                view.bringIntoView()
-                runCatching { requester.requestFocus() }
-            }
-        }
     OutlinedTextField(
         value,
         {
@@ -195,7 +205,7 @@ fun CoachTextInput(
         modifier =
             modifier
                 .fillMaxWidth()
-                .bringIntoViewRequester(view)
+                .revealProblem(form, label) { requester.requestFocus() }
                 .focusRequester(requester)
                 .then(
                     if (problem == null) Modifier else Modifier.semantics { this.error(problem) }

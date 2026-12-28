@@ -50,7 +50,7 @@ class Release05UiTest {
         CoachingStore(context).saveStrength(StrengthSession("precise",at,ZoneOffset.UTC,duration,7.0,"Keep this note",listOf(StrengthSession.ExerciseSets(e,listOf(StrengthSession.SetEntry("kept-set-id",5,80.0,7.0,false))))))
         fun openSavedWorkout() {
             compose.onNodeWithText("View activity history").performScrollTo().performClick()
-            await("Workout history")
+            await("Activity history")
             val history = compose.onNode(hasScrollToIndexAction())
             history.performScrollToNode(hasText("workouts loaded", substring = true))
             await("1 workouts loaded")

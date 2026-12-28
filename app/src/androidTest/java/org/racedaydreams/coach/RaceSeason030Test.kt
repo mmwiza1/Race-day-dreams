@@ -84,6 +84,15 @@ class RaceSeason030Test {
         compose.onNodeWithText("Add a race").performScrollTo().performClick()
         compose.onNodeWithText("Save race").performScrollTo().performClick()
         compose.onNodeWithText("Choose the race date.").assertExists()
+        // The date itself is marked and brought into view, away from the Save button.
+        compose
+            .onNode(
+                SemanticsMatcher.expectValue(
+                    androidx.compose.ui.semantics.SemanticsProperties.Error,
+                    "Choose the race date.",
+                )
+            )
+            .assertIsDisplayed()
         assertEquals(2, saved.size)
     }
 }
