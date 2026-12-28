@@ -18,11 +18,13 @@
 | Case | Run | Result |
 | --- | --- | --- |
 | A mandatory test fails, another is cancelled | [52378661188](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52378661188) | The gate **refused**, naming Android 15 and the iPhone tests. Nothing was published |
-| Next push after a failure | [52391767015](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52391767015) | Five results reused, two jobs started: the two that had not passed. Result: still running. |
+| Next push after a failure | [52391767015](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52391767015) | Five results reused, two jobs started: the two that had not passed. Android 15 passed. An iPhone test failed, so the gate **refused again** |
+| The one allowed repeat | same run, attempt 2 | Only the iPhone job started. Result: still running. |
 
 - **Android 15:** one of 1,011 optimised tests failed (`HistoricalStrengthForm031Test`). The same source passed it three times elsewhere in that run. It is listed as an unreliable test to correct in 0.39
   ([failure history](04-FAILURE-HISTORY.md)).
-- **iPhone tests:** GitHub had no Mac free for 15 minutes and cancelled the job before it began.
+- **iPhone tests:** GitHub had no Mac free for 15 minutes and cancelled the job before it began. On the next push one of the screen tests failed: `NativeShellTests.testRecordingMinimisesAndReturnsToTheSameRunLight`. Each check in it passed, but the simulator four times
+  waited a full minute for an "animations complete" signal, and the test passed its five-minute limit. The dark version of the same test passed. The same stall was seen in 0.24 and 0.28.
 
 ## Proof with made-up cases
 
@@ -42,6 +44,7 @@ Device test steps, same source kind: Android 9 took 26 minutes (36 before) and A
 
 - **Linux cannot check** Swift, the SQLite binding, linking, packaging or behaviour on an iPhone. The Mac jobs stay mandatory for app changes.
 - **Not yet used for real:** publishing without the simulator app, and promoting files under the new per-job rule. Their scripts are tested; the first proof is the 0.39 publication. Verify the published files then.
+- **The iPhone job is long** (about 80 minutes) and one stalled screen test repeats all of it. Keeping the results of its parts separately is worth considering in the five-release review.
 - **The Android 15 pictures and the upgrade rehearsal** share one job with the tests, so one failed test repeats all of it.
 - **GitHub can run out of Macs.** The gate refuses, correctly. Repeat only that job.
 - **The grouping of tools** was traced by hand. A new or unlisted script starts everything until someone classifies it.

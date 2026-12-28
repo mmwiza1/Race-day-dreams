@@ -25,7 +25,8 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
   owner's approval.** No app code or version changed; 0.38.0-test1 / 56 stays the published build.
 - One plan (`validation-plan.py`), one `Release gate`, results kept per job (`test-evidence.py`). A new script or folder must be classified there, or everything runs.
 - Documents start no app tests. A tool change starts only the checks that use it; tell the owner why before using emulators or Macs.
-- **During 0.39:** save the Stage 2 table of every ready run (observation only; it must not skip anything), correct the unreliable `HistoricalStrengthForm031Test`, and update
+- **During 0.39:** save the Stage 2 table of every ready run (observation only; it must not skip anything), correct the two unreliable tests in
+  `docs/testing-strategy/04-FAILURE-HISTORY.md`, and update
   `docs/assurance/INVENTORY.md`.
 - **At the 0.39 publication:** use `docs/assurance/RELEASE_REPORT_TEMPLATE.md`; check that the simulator app is absent and both iPhone files are present; confirm that file promotion worked. It is the
   fifth version since the 0.35.0 audit, so recommend the assessment (`docs/assurance/WHEN_TO_RECOMMEND.md`).

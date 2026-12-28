@@ -73,6 +73,7 @@ iPhone tests can be compiled on Linux: it took **59 seconds** here with the publ
 | --- | --- | --- |
 | iPhone `testRecordingMinimisesAndReturnsToTheSameRun` (dark or light) | 0.23, 0.28, 0.31.1, 0.33, 0.36 | **Open, cause unknown.** It covers returning to a running recording. A user could be affected, so it must not be waived |
 | Android 15, optimised only: `HistoricalStrengthForm031Test.anIncompleteSetIsExplainedAloudAndNothingIsSaved` | Stage 1 validation, once | **Open, correct in 0.39.** The same source passed three times in that run and in both optimised runs of 0.38. Possible cause, not proved: the keyboard opens while the test presses "Add set" |
+| iPhone `NativeShellTests.testRecordingMinimisesAndReturnsToTheSameRunLight` | 0.24, 0.28 (dark version), Stage 1 validation | **Open.** The simulator does not report that animations ended and loses a minute each time, until the five-minute limit. Investigate in 0.39; do not simply raise the limit |
 | Android 15 `GpsRunDetailTest`, two tests | 0.35, 0.36 | Test set-up fault. One corrected; `representativeRunIsCaptured` still to be checked |
 | Compose crash in `capturesMaterialDevice…`, Android 9 | 0.36, once | Not known |
 | `SqliteUserPreferencesRepositoryTest` crash, optimised | 0.30 | Corrected in 0.31 |
