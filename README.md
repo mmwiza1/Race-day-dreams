@@ -122,7 +122,7 @@ you control, and read every line of the code.
 
 | | Android | iPhone |
 | --- | --- | --- |
-| Install | Signed APK from this page | **Unsigned files**: re-sign with your own Apple ID, or run in the simulator |
+| Install | Signed APK from this page | **Unsigned files**: re-sign with your own Apple ID |
 | Running, strength, bouldering, plans, progress | Yes | Yes |
 | Health readings and adding workouts | Health Connect, optional | Apple Health, optional; not yet checked on a real iPhone |
 | Widgets | Yes | Experimental, in a separate file |
@@ -149,8 +149,6 @@ The release page has the exact version, source commit, file sizes and test run. 
 For iOS developers and technically capable testers. These are **unsigned engineering builds, not
 installable consumer apps** — there is no App Store or TestFlight version.
 
-- **[iOS Simulator app (universal, unsigned)](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-ios-simulator.zip)** ·
-  [Checksum](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-ios-simulator.zip.sha256) — run in Xcode's iOS Simulator on a Mac
 - **[Unsigned iPhone arm64 app](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-iphoneos-unsigned.zip)** ·
   [Checksum](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-iphoneos-unsigned.zip.sha256) — needs your own Apple signing and provisioning
 - **[Unsigned iPhone .ipa](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-unsigned.ipa)** ·
@@ -160,7 +158,7 @@ installable consumer apps** — there is no App Store or TestFlight version.
 - [Build information](https://github.com/mmwiza1/Race-day-dreams/releases/download/development/Race-Day-Dreams-latest-build-info.txt) — version, source commit and SHA-256 of
   every binary. Android and iOS downloads always come from the same verified commit.
 
-See [Build and device testing](TEST_BUILD.md) for simulator installation and re-signing notes.
+See [Build and device testing](TEST_BUILD.md) for re-signing notes and running the simulator from source.
 
 ## For contributors and testers
 

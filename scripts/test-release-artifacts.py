@@ -11,7 +11,7 @@ NOW = datetime.datetime(2026, 12, 24, tzinfo=datetime.timezone.utc)
 REPOSITORY, BUILT, RELEASE = 'owner/app', 'a' * 40, 'b' * 40
 RUN = 'https://github.com/owner/app/actions/runs/'
 VERSION = ('0.32.0-test1', 48)
-WORKFLOWS = {key: (ROOT / platform.workflow).read_text() for key, platform in files.PLATFORMS.items()}
+WORKFLOWS = {key: (ROOT / platform.suite.workflow).read_text() for key, platform in files.PLATFORMS.items()}
 PUBLISHER = (ROOT / '.github/workflows/android.yml').read_text()
 
 
@@ -48,7 +48,6 @@ def contents(commit=BUILT, version=VERSION):
         'Race-Day-Dreams-release-mapping-api-35': {'mapping.txt': b'map'},
         files.DEVICE: with_checks({'RaceDayDreams-iphoneos-unsigned.zip': b'device', 'RaceDayDreams-unsigned.ipa': ipa(),
                                    'RaceDayDreams-widgets-unsigned.ipa': ipa(True)}),
-        files.SIMULATOR: with_checks({'RaceDayDreams-simulator-universal.zip': b'simulator'}),
     }
 
 
@@ -62,12 +61,12 @@ class Case(unittest.TestCase):
         self.addCleanup(temporary.cleanup)
         self.directory = Path(temporary.name)
 
-    def promote(self, key, changed=(), run=None, steps=None, artifact=None, held=None, tamper=False,
+    def promote(self, key, changed=(), run=None, steps=None, job=None, artifact=None, held=None, tamper=False,
                 names=None, version=VERSION, badging=badging()):
         """The whole decision over one invented run, with one thing changed at a time."""
         platform = files.PLATFORMS[key]
         entry = {'id': 7, 'head_sha': BUILT, 'html_url': RUN + '7', 'created_at': '2026-12-23T00:00:00Z',
-                 'status': 'completed', 'conclusion': 'success', 'event': 'pull_request', 'path': platform.workflow,
+                 'status': 'completed', 'conclusion': 'success', 'event': 'pull_request', 'path': files.evidence.ANDROID,
                  'repository': {'full_name': REPOSITORY}, 'head_repository': {'full_name': REPOSITORY}, **(run or {})}
         archives = {name: zipped(entries) for name, entries in (held or contents()).items()}
         listed = [{'id': name, 'name': name, 'expired': False, 'expires_at': '2027-03-01T00:00:00Z',
@@ -77,9 +76,8 @@ class Case(unittest.TestCase):
 
         def api(path):
             if '/jobs?' in path:
-                return {'jobs': [{'name': job, 'conclusion': 'success', 'steps': [
-                    {'name': step, 'conclusion': (steps or {}).get(step, 'success')} for step in required]}
-                    for job, required in platform.required.items()]}
+                return {'jobs': [{'id': 5, 'name': platform.suite.name, 'status': 'completed', 'conclusion': 'success', 'steps': [
+                    {'name': step, 'conclusion': (steps or {}).get(step, 'success')} for step in platform.suite.steps], **(job or {})}]}
             return {'artifacts': listed} if '/artifacts?' in path else {'workflow_runs': [entry]}
 
         def git(command, *arguments):
@@ -105,15 +103,15 @@ class Case(unittest.TestCase):
         harmless = ['docs/screenshots/home.png', 'CONTINUE_CODEX.md', 'scripts/release-artifacts.py']
         for key, platform in files.PLATFORMS.items():
             found = self.promote(key, harmless)
-            self.assertEqual((True, BUILT, RUN + '7', 3), tuple(found[k] for k in (
-                'reused', 'build_commit', 'run_url', 'unrelated_files_changed')))
+            self.assertEqual((True, BUILT, RUN + '7', 5, 3), tuple(found[k] for k in (
+                'reused', 'build_commit', 'run_url', 'job', 'unrelated_files_changed')))
             self.assertEqual(set(platform.artifacts), set(found['artifacts']))
             for name, expected in platform.artifacts.items():
                 self.assertEqual(sorted(expected), sorted(p.name for p in (self.directory / name).iterdir()))
                 shutil.rmtree(self.directory / name)
 
     def test_each_platform_is_decided_on_its_own(self):
-        for path, rebuilt in (('app/src/main/java/A.kt', 'android'), ('app/src/androidTest/java/A.kt', 'android'),
+        for path, rebuilt in (('app/src/main/java/A.kt', 'android'), ('app/src/androidTest/java/A.kt', None),
                               ('iosApp/App.swift', 'ios'), ('sharedUi/src/iosMain/kotlin/A.kt', 'ios')):
             for key in files.PLATFORMS:
                 found = self.promote(key, [path])
@@ -143,23 +141,32 @@ class Case(unittest.TestCase):
                         self.refused('1 relevant differences, such as ' + path, key, changed=['docs/a.md', path])
 
     def test_any_change_to_the_runs_own_workflow_builds_again(self):
-        for key, platform in files.PLATFORMS.items():
-            self.refused('relevant differences', key, changed=[platform.workflow])
+        for key in files.PLATFORMS:
+            for workflow in (files.evidence.ANDROID, files.evidence.MULTIPLATFORM):
+                self.refused('relevant differences', key, changed=[workflow])
 
     # Not trusted
 
-    def test_only_this_repositorys_own_successful_pull_request_run_counts(self):
+    def test_only_this_repositorys_own_finished_pull_request_run_counts(self):
         for run in ({'head_repository': {'full_name': 'someone/fork'}}, {'head_repository': None},
                     {'repository': {'full_name': 'someone/app'}}, {'path': '.github/workflows/other.yml'},
-                    {'event': 'workflow_dispatch'}, {'event': 'pull_request_target'}, {'conclusion': 'failure'},
-                    {'conclusion': 'cancelled'}, {'status': 'in_progress'}, {'created_at': '2026-11-01T00:00:00Z'},
+                    {'event': 'workflow_dispatch'}, {'event': 'pull_request_target'},
+                    {'path': files.evidence.MULTIPLATFORM}, {'status': 'in_progress'}, {'created_at': '2026-11-01T00:00:00Z'},
                     {'head_sha': 'main'}):
             for key in files.PLATFORMS:
                 self.assertIsNone(self.promote(key, run=run), run)
 
+    def test_another_job_may_have_failed_but_not_the_one_that_built_the_files(self):
+        for key in files.PLATFORMS:
+            self.assertIsNotNone(self.promote(key, run={'conclusion': 'failure'}))
+            for left in list(self.directory.iterdir()):
+                shutil.rmtree(left)
+            for job in ({'conclusion': 'failure'}, {'conclusion': 'cancelled'}, {'conclusion': 'skipped'}, {'name': 'other'}):
+                self.refused('did not run in full', key, job=job)
+
     def test_every_listed_build_and_check_step_must_have_passed(self):
         for key, platform in files.PLATFORMS.items():
-            for step in {step for steps in platform.required.values() for step in steps}:
+            for step in platform.suite.steps:
                 for result in ('failure', 'skipped', None):
                     self.refused('did not run in full', key, steps={step: result})
 
@@ -227,7 +234,7 @@ class Case(unittest.TestCase):
         text = files.assets.build_info(*VERSION, RELEASE, RUN + '9', digests, provenance=record)
         self.assertIn('Release commit: ' + RELEASE, text)
         self.assertIn('Android files: built from the release commit in the publishing run.', text)
-        self.assertIn(f'iPhone and simulator files: built from commit {BUILT} in {RUN}7 and reused.', text)
+        self.assertIn(f'iPhone files: built from commit {BUILT} in {RUN}7 and reused.', text)
         self.assertNotIn('All files below', text)
         with self.assertRaises(ValueError):
             files.assets.build_info(*VERSION, BUILT, RUN + '9', digests, provenance=record)
@@ -250,9 +257,8 @@ class Case(unittest.TestCase):
 
     def test_required_steps_and_artifacts_exist_in_the_workflows(self):
         for key, platform in files.PLATFORMS.items():
-            for steps in platform.required.values():
-                for step in steps:
-                    self.assertIn(f'- name: {step}\n', WORKFLOWS[key])
+            for step in platform.suite.steps:
+                self.assertIn(f'- name: {step}\n', WORKFLOWS[key])
             for name, held in platform.artifacts.items():
                 self.assertIn(f'name: {name}\n', WORKFLOWS[key])
                 self.assertIn(f'path: build/promoted/{name}/', self.job('release-ready'))
@@ -260,7 +266,8 @@ class Case(unittest.TestCase):
                     self.assertIn(file, WORKFLOWS[key])
 
     def test_pull_request_files_record_a_commit_that_can_be_found_later(self):
-        for job, workflow in (('build', PUBLISHER), ('apple-device', WORKFLOWS['ios'])):
+        for job, workflow in (('build', PUBLISHER), ('apple-device', WORKFLOWS['ios']), ('apple-shared', WORKFLOWS['ios']),
+                              ('host-tests', PUBLISHER), ('code-check', PUBLISHER), ('release-gate', PUBLISHER)):
             self.assertIn('ref: ${{ github.event.pull_request.head.sha }}', self.job(job, workflow))
 
     def test_the_signing_key_stays_in_the_publishing_job(self):
@@ -301,13 +308,14 @@ class Case(unittest.TestCase):
         for kept in ('sign-distribution-apk.sh', 'verify-signed-upgrade.sh', '--verify-sizes', '--verify-ios', '--update-manifest'):
             self.assertIn(kept, publisher)
 
-    def test_publishing_accepts_a_skipped_android_build_only_when_promoted(self):
+    def test_publishing_accepts_a_skipped_build_only_when_its_files_were_promoted(self):
         condition = ' '.join(self.job('publish-test-release').split('if: >-', 1)[1].split('runs-on', 1)[0].split())
 
-        def publishes(build='success', android='false', ref='refs/heads/main', event='push', cancelled=False, **jobs):
-            results = dict.fromkeys(('release-ready', 'guidance-completeness', 'formatting', 'apple'), 'success')
+        def publishes(build='success', android='false', ios='false', ref='refs/heads/main', event='push', cancelled=False, **jobs):
+            results = dict.fromkeys(('release-ready', 'formatting', 'host-tests', 'code-check', 'apple', 'release-gate'), 'success')
             results.update({k.replace('_', '-'): v for k, v in jobs.items()}, build=build)
             text = condition.replace('needs.release-ready.outputs.android', repr(android))
+            text = text.replace('needs.release-ready.outputs.ios', repr(ios))
             for job, result in results.items():
                 text = text.replace(f'needs.{job}.result', repr(result))
             text = text.replace('github.event_name', repr(event)).replace('github.ref', repr(ref))
@@ -320,9 +328,13 @@ class Case(unittest.TestCase):
         self.assertFalse(publishes('skipped', ''))
         for result in ('failure', 'cancelled'):
             self.assertFalse(publishes(result, 'true'))
-        for job in ('release_ready', 'guidance_completeness', 'formatting', 'apple'):
-            for result in ('failure', 'cancelled', 'skipped'):
-                self.assertFalse(publishes('skipped', 'true', **{job: result}), (job, result))
+        self.assertTrue(publishes('skipped', 'true', 'true', apple='skipped', host_tests='skipped', code_check='skipped'))
+        self.assertFalse(publishes(apple='skipped'))
+        for job in ('release_ready', 'formatting', 'host_tests', 'code_check', 'apple', 'release_gate'):
+            for result in ('failure', 'cancelled'):
+                self.assertFalse(publishes('skipped', 'true', 'true', **{job: result}), (job, result))
+        for job in ('release_ready', 'formatting', 'release_gate'):
+            self.assertFalse(publishes('skipped', 'true', 'true', **{job: 'skipped'}), job)
         self.assertFalse(publishes(event='pull_request'))
         self.assertFalse(publishes(ref='refs/heads/other'))
         self.assertFalse(publishes(cancelled=True))

@@ -4,8 +4,9 @@
 Owner policy (December 2026): a merge alone is not a reason to rebuild an equivalent file. Each platform's
 files are decided separately. They are promoted only when
   * the run belongs to this repository's own workflow file, for a branch of this repository (never a fork),
-    and the whole run passed, including every build and check step listed here,
-  * that workflow file is identical on this commit, so no other job could have replaced a file,
+    has finished, and the job that built the files passed with every build and check step. Another job of that run may
+    have failed: release-gate.py separately requires every test to have passed on this source,
+  * both workflow files are identical on this commit, so no other job could have replaced a file,
   * nothing that can affect the files differs: source, resources, dependencies, build files or version,
   * each file is present, not expired and unique, and its bytes match the digest GitHub recorded, and
   * the commit and version inside the file are the ones that run built.
@@ -31,25 +32,17 @@ def sibling(name):
 
 evidence, assets, versions = sibling('test-evidence'), sibling('development-assets'), sibling('app-version')
 
-APK, DEVICE, SIMULATOR = 'Race-Day-Dreams-release-api-35', 'experimental-ios-device-unsigned', 'ios-simulator-universal-unsigned'
+APK, DEVICE = 'Race-Day-Dreams-release-api-35', 'experimental-ios-device-unsigned'
 VCS_ENTRY = 'META-INF/version-control-info.textproto'
 MAX_BYTES = 1 << 30
 
 
 class Files:
-    def __init__(self, title, workflow, required, artifacts, unrelated=()):
-        # artifacts: {name in the run: the exact files it holds}. required: as in test-evidence.py.
-        self.title, self.workflow, self.required, self.artifacts = title, workflow, required, artifacts
-        self.unrelated = evidence.DOCUMENTS + tuple(re.compile(pattern) for pattern in unrelated)
+    def __init__(self, title, suite, artifacts):
+        # suite: the job in test-evidence.py that builds these files. artifacts: {name in the run: the exact files it holds}.
+        self.title, self.suite, self.artifacts = title, evidence.SUITES[suite], artifacts
 
 
-ANDROID_JOBS = dict(evidence.SUITES['android'].required)
-ANDROID_JOBS['build (35)'] += (
-    'Build, lint and compile instrumentation tests',
-    'Require a non-debuggable distribution build',
-    'Upload non-debuggable distribution APK',
-    'Upload the seeded user data for the signed upgrade check',
-)
 INFORMATION = ('source-commit.txt', 'bundle-version.txt', 'bundle-build.txt')
 
 
@@ -58,39 +51,28 @@ def with_checksums(*names):
 
 
 PLATFORMS = {
-    'android': Files('Android app', evidence.ANDROID, ANDROID_JOBS, {
+    'android': Files('Android app', 'android-files', {
         APK: ('app-release-unsigned.apk',),
         'upgrade-seed-api-35': ('upgrade-seed.tar.gz',),
         'Race-Day-Dreams-release-mapping-api-35': ('mapping.txt',),
-    }, (r'iosApp/(?!Info\.plist$).+', r'shared(Domain|Health|Storage|Ui)/src/ios(Main|Test)/.+')),
-    'ios': Files('iPhone apps', evidence.MULTIPLATFORM, {'apple-device': (
-        'Verify the pinned Xcode',
-        'Build for a physical iPhone without signing',
-        'Build a universal unsigned iOS Simulator app for publication',
-        'Verify the optional WidgetKit extension and standard app-only packaging',
-    )}, {
+    }),
+    'ios': Files('iPhone apps', 'ios-files', {
         DEVICE: with_checksums('RaceDayDreams-iphoneos-unsigned.zip', 'RaceDayDreams-unsigned.ipa',
                                'RaceDayDreams-widgets-unsigned.ipa'),
-        SIMULATOR: with_checksums('RaceDayDreams-simulator-universal.zip'),
-    # The iPhone project uses app/src/main/assets and res, so only Android code and tests are listed.
-    }, (re.escape(evidence.ANDROID), r'app/src/(main/java|test|androidTest)/.+')),
+    }),
 }
 
 
 def differences(platform, changed):
-    """Changed files that could affect the built files. The workflow must be identical, not just the job."""
-    return [path for path in changed if not any(p.fullmatch(path) for p in platform.unrelated)]
+    """Changed files that could affect the built files. Both workflows must be identical, not just the job."""
+    return [path for path in changed
+            if path in (evidence.ANDROID, evidence.MULTIPLATFORM) or platform.suite.affected_by(path)]
 
 
-def trusted(run, platform, repository, now):
-    """A finished, successful pull request run of the expected workflow, on a branch of this repository."""
-    return (run.get('status') == 'completed' and run.get('conclusion') == 'success'
-            and run.get('event') == 'pull_request'
-            and run.get('path', '').split('@')[0] == platform.workflow
-            and (run.get('repository') or {}).get('full_name') == repository
-            and (run.get('head_repository') or {}).get('full_name') == repository
-            and bool(re.fullmatch(r'[0-9a-f]{40}', run.get('head_sha') or ''))
-            and evidence.recent(run['created_at'], now))
+def trusted(run, repository, now):
+    """A finished pull request run of the release workflow, on a branch of this repository."""
+    return (run.get('status') == 'completed' and (run.get('repository') or {}).get('full_name') == repository
+            and evidence.own_run(run, repository) and evidence.recent(run['created_at'], now))
 
 
 def select(platform, run, listed, now):
@@ -157,9 +139,9 @@ def check_android(apk, commit, name, code, badging=badging):
         raise ValueError('The APK is debuggable')
 
 
-def check_ios(device, simulator, commit, name, code):
+def check_ios(device, commit, name, code):
     for kind in assets.IOS_KINDS:
-        assets.check_ios_source(simulator if kind == 'ios-simulator' else device, name, code, commit, kind)
+        assets.check_ios_source(device, name, code, commit, kind)
 
 
 def check(key, directory, commit, name, code, badging=badging):
@@ -167,7 +149,7 @@ def check(key, directory, commit, name, code, badging=badging):
     if key == 'android':
         check_android(directory / APK / 'app-release-unsigned.apk', commit, name, code, badging)
     else:
-        check_ios(directory / DEVICE, directory / SIMULATOR, commit, name, code)
+        check_ios(directory / DEVICE, commit, name, code)
 
 
 def download(path):
@@ -189,16 +171,18 @@ def download(path):
 def promote(key, repository, now, directory, version, api=evidence.api, git=evidence.git, download=download, badging=badging):
     """The provenance record of reusable files, now unpacked in directory, or None to build them again."""
     platform = PLATFORMS[key]
-    workflow_file = platform.workflow.rsplit('/', 1)[1]
+    workflow_file = evidence.ANDROID.rsplit('/', 1)[1]
     runs = api(f'repos/{repository}/actions/workflows/{workflow_file}/runs'
-               '?event=pull_request&status=success&per_page=10')['workflow_runs']
+               f'?event=pull_request&per_page={evidence.SEARCHED_RUNS}')['workflow_runs']
     for run in runs:
-        if not trusted(run, platform, repository, now):
+        if not trusted(run, repository, now):
             continue
         commit, base = run['head_sha'], f"repos/{repository}/actions/runs/{run['id']}"
         try:
-            if not evidence.suite_passed(platform, api(base + '/jobs?per_page=100')['jobs']):
-                raise ValueError('the build or its checks did not run in full')
+            job = evidence.one(api(base + '/jobs?per_page=100')['jobs'], platform.suite.name)
+            state, reason = evidence.job_state(platform.suite, job)
+            if state != 'passed':
+                raise ValueError(f'the build or its checks did not run in full: {reason}')
             git('fetch', '--quiet', '--no-tags', '--depth=1', 'origin', commit)
             changed = git('diff', '--name-only', '--no-renames', '-z', commit, 'HEAD').split('\0')[:-1]
             blocking = differences(platform, changed)
@@ -214,7 +198,7 @@ def promote(key, repository, now, directory, version, api=evidence.api, git=evid
             for name in platform.artifacts:
                 shutil.rmtree(directory / name, ignore_errors=True)
             continue
-        return {'reused': True, 'build_commit': commit, 'run_url': run['html_url'],
+        return {'reused': True, 'build_commit': commit, 'run_url': run['html_url'], 'job': job['id'],
                 'unrelated_files_changed': len(changed),
                 'artifacts': {name: item['digest'] for name, item in chosen.items()}}
     return None
@@ -252,13 +236,12 @@ def main():
     parser.add_argument('--provenance', type=Path, help='--verify writes the checked record here')
     parser.add_argument('--apk', type=Path)
     parser.add_argument('--ios-device', type=Path)
-    parser.add_argument('--ios-simulator', type=Path)
     arguments = parser.parse_args()
     version = versions.read(HERE.parent)
     if arguments.verify:
         record = read_ledger(os.environ.get('PROVENANCE'), arguments.commit, arguments.run_url)
         check_android(arguments.apk, record['android']['build_commit'], *version)
-        check_ios(arguments.ios_device, arguments.ios_simulator, record['ios']['build_commit'], *version)
+        check_ios(arguments.ios_device, record['ios']['build_commit'], *version)
         arguments.provenance.write_text(json.dumps(record, sort_keys=True, indent=1) + '\n')
         print(json.dumps(record, sort_keys=True, indent=1))
         return

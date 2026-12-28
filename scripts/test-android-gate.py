@@ -244,14 +244,14 @@ class AndroidGateTest(unittest.TestCase):
         build = workflow.split('\n  build:', 1)[1].split('\n  formatting:', 1)[0]
         step = build.split('- name: Run the focused classes against the optimised release code', 1)[1]
         step = step.split('\n      - name:', 1)[0]
-        self.assertIn("if: matrix.api-level == 35 && needs.release-ready.outputs.reuse != 'true'", step)
+        self.assertIn("if: matrix.api-level == 35 && contains(fromJSON(needs.release-ready.outputs.test_levels), matrix.api-level)", step)
         self.assertIn('script: sh scripts/optimised-android-gate.sh', step)
         self.assertIn('timeout-minutes: 40', step)
         # The full debug suite and upgrade check still run first, unchanged.
         self.assertLess(build.index('script: sh scripts/run-android-gate.sh &&'),
                         build.index('script: sh scripts/optimised-android-gate.sh'))
         publish = workflow.split('\n  publish-test-release:', 1)[1]
-        self.assertIn('needs: [release-ready, build, guidance-completeness, formatting, apple]', publish)
+        self.assertIn('needs: [release-ready, formatting, host-tests, code-check, build, apple, release-gate]', publish)
 
     def test_development_filter_failure_preserves_exit_and_cleans_reader(self):
         code, _, _ = self.run_gate(RDD_FOCUSED_CLASSES='org.racedaydreams.coach.MaterialThemeTest', RDD_GATE_TEST_GUARD_EXIT='7')
@@ -266,13 +266,9 @@ class AndroidGateTest(unittest.TestCase):
             ['broadcast-idle', 'size:540x1200', 'broadcast-idle', 'density:210', 'broadcast-idle', 'keep-awake', 'display-timeout', 'wake', 'unlock', 'platform-settings', 'window-focus', 'platform-home', 'window-focus', 'reader-start', 'gradle-guard', 'gradle-full', 'fixture-log', 'pull', 'verify', 'reader-stop'],
             self.events(),
         )
-        self.assertEqual([
-            ':app:connectedDebugAndroidTest',
-            '-Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000',
-            '-Pandroid.testInstrumentationRunnerArguments.listener=org.racedaydreams.coach.GateProgressListener',
-        ], json.loads((self.state / 'gradle-args.json').read_text()))
-        guards = json.loads((self.state / 'guard-args.json').read_text())
-        selected = next(arg for arg in guards if arg.startswith('-Pandroid.testInstrumentationRunnerArguments.class='))
+        selected, rest = self.filters()
+        self.assertEqual(selected, rest)  # the second part leaves out exactly what the first part ran
+        selected = ','.join(selected)
         self.assertIn('org.racedaydreams.coach.ExerciseLibraryDesignTest', selected)
         self.assertIn('CoachingScreenshotTest#capturesCompactLibraryFiltersAndRealDetailTabsInAllModes', selected)
         self.assertIn('org.racedaydreams.coach.PlainEnglishUiTest', selected)
@@ -286,11 +282,54 @@ class AndroidGateTest(unittest.TestCase):
         self.assertIn('CoachingScreenshotTest#capturesPublicPermissionRationaleInLightDarkAndLargeText', selected)
         self.assert_reader_stopped()
 
-    def test_native_guard_failure_blocks_full_suite_and_exports(self):
+    def filters(self):
+        """The tests named in the first part, and those left out of the second."""
+        found = []
+        for name, key in (('guard-args.json', 'class='), ('gradle-args.json', 'notClass=')):
+            args = json.loads((self.state / name).read_text())
+            prefix = '-Pandroid.testInstrumentationRunnerArguments.'
+            self.assertEqual([':app:connectedDebugAndroidTest', prefix + 'timeout_msec=600000',
+                              prefix + 'listener=org.racedaydreams.coach.GateProgressListener'], args[:3])
+            self.assertEqual(4, len(args))
+            self.assertTrue(args[3].startswith(prefix + key), args[3])
+            found.append(args[3].removeprefix(prefix + key).split(','))
+        return found
+
+    def test_every_named_test_exists(self):
+        source = instrumentation_test_classes(ROOT)
+        for tour in ('true', 'false'):
+            code, _, stderr = self.run_gate(RDD_PICTURE_TOUR=tour)
+            self.assertEqual(0, code, stderr)
+            selected, _ = self.filters()
+            self.assertEqual(len(selected), len(set(selected)))
+            for entry in selected:
+                name, _, method = entry.partition('#')
+                self.assertIn(name, source)
+                if method:
+                    self.assertRegex(source[name].read_text(), r'\bfun ' + method + r'\b')
+
+    def test_the_picture_tour_is_left_out_on_android_9_and_16_only(self):
+        tour = 'org.racedaydreams.coach.CoachingScreenshotTest'
+        code, _, stderr = self.run_gate(RDD_PICTURE_TOUR='false')
+        self.assertEqual(0, code, stderr)
+        selected, rest = self.filters()
+        self.assertEqual(selected + [tour], rest)  # the whole class, and nothing else that did not run already
+        kept = {entry.split('#')[1] for entry in selected if entry.startswith(tour + '#')}
+        self.assertEqual({
+            'capturesMaterialDeviceAndBrandColoursWithAccessibleLiveControls', 'capturesWideWindowNavigationAndBoundedContent',
+            'capturesPublicPermissionRationaleInLightDarkAndLargeText', 'restoresUnsetFontAfterLargeTextBeforeNormalNavigation',
+            'capturesNarrowLongElapsedAtDoubleTextWithCompleteControlsAndParagraph', 'capturesAppUpdatesInSettingsInAllModes',
+            'capturesCurrentBuildScreensAndVerifiesCoachingNavigation'}, kept)
+        self.assertIn('pull', self.events())
+        self.assertNotIn('verify', self.events())  # the complete set of pictures exists on Android 15 only
+        build = (ROOT / '.github/workflows/android.yml').read_text().split('\n  build:', 1)[1]
+        self.assertIn('RDD_PICTURE_TOUR: ${{ matrix.api-level == 35 }}', build)
+
+    def test_a_failure_in_the_first_part_still_runs_the_rest_and_fails(self):
         code, stdout, stderr = self.run_gate(RDD_GATE_TEST_GUARD_EXIT='17')
         self.assertEqual(17, code, stderr)
         self.assertIn('gradle-guard', self.events())
-        self.assertNotIn('gradle-full', self.events())
+        self.assertIn('gradle-full', self.events())
         self.assertNotIn('pull', self.events())
         self.assertIn('power-state', self.events())
         self.assertIn('window-focus', self.events())
@@ -316,7 +355,6 @@ class AndroidGateTest(unittest.TestCase):
         self.assertIn('[0,123,com.android.launcher3,1,', stdout)
         self.assertIn('synthetic platform dispatch timeout', stdout)
         self.assertNotIn('unrelated-synthetic-private-reason', stdout)
-        self.assertNotIn('gradle-full', self.events())
         self.assert_reader_stopped()
 
     def test_non_platform_anr_content_is_not_printed(self):

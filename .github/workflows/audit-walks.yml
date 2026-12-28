@@ -1,6 +1,7 @@
 # Walks the app as a person would on an iPhone simulator and an Android emulator, with invented data, and keeps
 # the pictures. It has no secret, cannot write to the repository and is not part of any release check.
-# files: "published" (scripts/audit/published.sha256), "branch" (built here, for looking while work goes on) or the number of a CI
+# files: "published" (scripts/audit/published.sha256; versions after 0.38 have no published simulator app, so give the CI
+# run number instead), "branch" (built here, for looking while work goes on) or the number of a CI
 # run, whose release files are walked unchanged.
 name: Product audit walks
 on:
@@ -100,8 +101,8 @@ jobs:
           if [ "$WHICH" = branch ]; then
             gh run download "$GITHUB_RUN_ID" -n branch-ios -D got; mv got/app.zip .
           elif [ "$WHICH" != published ]; then
-            gh run download "$WHICH" -n ios-simulator-universal-unsigned -D got
-            (cd got && shasum -a 256 -c ./*.sha256); cat got/source-commit.txt; mv got/RaceDayDreams-simulator-universal.zip app.zip
+            gh run download "$WHICH" -n experimental-ios-simulator-app -D got
+            (cd got && shasum -a 256 -c ./*.sha256); cat got/source-commit.txt; mv got/RaceDayDreams-simulator.zip app.zip
           else
             file="$(awk '/simulator/{print $2}' scripts/audit/published.sha256)"
             curl -fsSLO --retry 3 "$FILES/$file"

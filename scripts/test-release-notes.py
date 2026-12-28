@@ -104,10 +104,11 @@ class ReleaseNotesTest(unittest.TestCase):
     def test_development_notes_offer_labelled_unsigned_ios_builds_from_same_commit(self):
         result = notes.render(self.root, self.sha, self.url, development=True)
         base = '/releases/download/development/Race-Day-Dreams-0.8.1-test1'
-        for suffix in ('-ios-simulator.zip', '-ios-simulator.zip.sha256', '-iphoneos-unsigned.zip',
+        for suffix in ('-iphoneos-unsigned.zip',
                        '-iphoneos-unsigned.zip.sha256', '-unsigned.ipa', '-unsigned.ipa.sha256',
                        '-build-info.txt'):
             self.assertIn(base + suffix, result)
+        self.assertNotIn('ios-simulator', result)
         self.assertIn('unsigned engineering builds, not installable consumer apps', result)
         self.assertIn('Published files: built from this commit in the publishing run.', result)
 
@@ -118,7 +119,7 @@ class ReleaseNotesTest(unittest.TestCase):
         result = notes.render(self.root, self.sha, self.url, development=True, provenance=record)
         self.assertIn(f'- Commit: `{self.sha}`', result)
         self.assertIn(f"- Android files: built from commit {'c' * 40} in {self.url}9 and reused.", result)
-        self.assertIn('- iPhone and simulator files: built from the release commit in the publishing run.', result)
+        self.assertIn('- iPhone files: built from the release commit in the publishing run.', result)
         self.assertNotIn('Published files: built from this commit', result)
         self.assertLess(result.index('### Unsigned iOS'), result.index('## Installation and first launch'))
 

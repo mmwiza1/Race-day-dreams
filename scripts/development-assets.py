@@ -57,14 +57,14 @@ def verify(directory, version, expected):
 
 
 # Unsigned iOS developer/test builds. Not signed, not App Store/TestFlight packages.
-IOS_KINDS = ('ios-simulator', 'iphoneos-unsigned', 'ipa', 'ipa-widgets')
+# The universal simulator app was published until 0.38; simulator apps are now built for testing only.
+IOS_KINDS = ('iphoneos-unsigned', 'ipa', 'ipa-widgets')
 # CI artifact file for each kind, and the published suffix after "Race-Day-Dreams-<version|latest>-".
 # The .ipa is the same unsigned iPhone app in the standard Payload/ layout, for re-signing tools.
-IOS_SOURCES = {'ios-simulator': 'RaceDayDreams-simulator-universal.zip',
-               'iphoneos-unsigned': 'RaceDayDreams-iphoneos-unsigned.zip',
+IOS_SOURCES = {'iphoneos-unsigned': 'RaceDayDreams-iphoneos-unsigned.zip',
                'ipa': 'RaceDayDreams-unsigned.ipa',
                'ipa-widgets': 'RaceDayDreams-widgets-unsigned.ipa'}
-IOS_SUFFIXES = {'ios-simulator': 'ios-simulator.zip', 'iphoneos-unsigned': 'iphoneos-unsigned.zip',
+IOS_SUFFIXES = {'iphoneos-unsigned': 'iphoneos-unsigned.zip',
                 'ipa': 'unsigned.ipa', 'ipa-widgets': 'widgets-experimental-unsigned.ipa'}
 BUILD_INFO_ALIAS = 'Race-Day-Dreams-latest-build-info.txt'
 
@@ -322,7 +322,7 @@ def origin_lines(provenance, commit, run_url):
     if provenance['release_commit'] != commit:
         raise ValueError('The provenance record is for another release commit')
     lines = []
-    for key, label in (('android', 'Android'), ('ios', 'iPhone and simulator')):
+    for key, label in (('android', 'Android'), ('ios', 'iPhone')):
         entry = provenance[key]
         if not re.fullmatch(r'[0-9a-f]{40}', entry['build_commit']) or not re.fullmatch(RUN_URL, entry['run_url']):
             raise ValueError(f'Incomplete {key} provenance')
@@ -358,7 +358,6 @@ def build_info(version, code, commit, run_url, digests, android_certificate=None
         'android-apk': ('Android APK (debug-signed test build; no in-place updates)' if android_certificate is None
                         else 'Android APK (signed with the Race Day Dreams release key, certificate SHA-256 '
                         f'{android_certificate}; contents identical to the verified test build)'),
-        'ios-simulator': 'iOS Simulator app, universal arm64 + x86_64 (UNSIGNED developer/test build)',
         'iphoneos-unsigned': 'iPhone arm64 app (UNSIGNED; requires your own signing and provisioning)',
         'ipa': 'iPhone .ipa, the same app without widgets (UNSIGNED; re-sign with your own Apple ID before installing)',
         'ipa-widgets': 'iPhone .ipa with widgets, EXPERIMENTAL (UNSIGNED: ad-hoc only; re-sign the app and its widget)',

@@ -1,139 +1,191 @@
 #!/usr/bin/env python3
-"""Reused test evidence must be complete and must match: every doubtful case runs the suite."""
-import datetime, importlib.util, unittest
+"""Reused test evidence must be complete, recent, ours and matching: every doubtful case runs the job."""
+import datetime, importlib.util, re, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 spec = importlib.util.spec_from_file_location('evidence', ROOT / 'scripts/test-evidence.py')
 evidence = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(evidence)
-IOS, DROID = evidence.SUITES['ios'], evidence.SUITES['android']
-WORKFLOWS = {suite: (ROOT / suite.workflow).read_text() for suite in (IOS, DROID)}
+SUITES = evidence.SUITES
+WORKFLOWS = {path: (ROOT / path).read_text() for path in (evidence.ANDROID, evidence.MULTIPLATFORM)}
 NOW = datetime.datetime(2026, 12, 23, tzinfo=datetime.timezone.utc)
-REPOSITORY = 'owner/app'
+REPOSITORY, TESTED = 'owner/app', 'a' * 40
+DEVICE = ('android-28', 'android-35', 'android-36')
+PHONE = ('ios', 'ios-files')
+FILES = ('ios-files', 'android-files')
 
 
-def jobs(suite, conclusion='success', **steps):
-    """A complete pass of the suite, with some results replaced."""
-    made = []
-    for name, tests in suite.required.items():
-        results = {step: 'success' for step in tests}
-        results.update({k: v for k, v in steps.items() if k in results})
-        made.append({'name': name, 'conclusion': conclusion,
-                     'steps': [{'name': k, 'conclusion': v} for k, v in results.items()]})
-    return made
+def a_run(**change):
+    return {'id': 1, 'head_sha': TESTED, 'html_url': 'https://run/1', 'event': 'pull_request', 'path': evidence.ANDROID,
+            'repository': {'full_name': REPOSITORY}, 'head_repository': {'full_name': REPOSITORY}, **change}
 
 
-def differs(suite, *paths, before=None, after=None):
-    text = WORKFLOWS[suite]
-    return evidence.differences(suite, list(paths), before or text, after or text)
+def a_job(suite, steps=None, **change):
+    results = {**dict.fromkeys(suite.steps, 'success'), **(steps or {})}
+    return {'id': 5, 'name': suite.name, 'status': 'completed', 'conclusion': 'success', 'run_id': 1,
+            'completed_at': '2026-12-22T00:00:00Z', 'steps': [{'name': k, 'conclusion': v} for k, v in results.items()], **change}
+
+
+def a_git(changed=(), workflows=None):
+    def git(command, *arguments):
+        if command == 'show':
+            commit, path = arguments[0].split(':')
+            return (workflows or {}).get(path, WORKFLOWS[path]) if commit == TESTED else WORKFLOWS[path]
+        return {'fetch': '', 'diff': ''.join(path + '\0' for path in changed)}[command]
+    return git
 
 
 class EvidenceTest(unittest.TestCase):
-    def test_documents_and_screenshots_do_not_matter(self):
-        for suite in (IOS, DROID):
-            self.assertEqual([], differs(suite, 'docs/screenshots/home.png', 'docs/a/B.md', 'CONTINUE_CODEX.md',
-                                         'scripts/audit/walks/plan.json', '.github/workflows/audit-walks.yml',
-                                         'scripts/test-evidence.py', 'scripts/release-notes.py'))
+    def affected(self, path):
+        return {key for key, suite in SUITES.items() if suite.affected_by(path)}
 
-    def test_source_dependencies_resources_and_test_inputs_always_matter(self):
-        shared = (
-            'sharedUi/src/commonMain/kotlin/A.kt',              # source
-            'sharedStorage/src/commonTest/kotlin/ATest.kt',     # tests
-            'gradle/libs.versions.toml', 'gradle/wrapper/gradle-wrapper.properties',  # dependencies
-            'gradle.properties', 'app/build.gradle', 'sharedUi/build.gradle',         # build files
-            'sharedUi/src/commonMain/composeResources/drawable/a.webp',               # resources
-            'sharedDomain/src/jvmTest/resources/simulation.tsv',                      # fixtures
-            'scripts/upgrade-fixture.json', 'scripts/retry.sh', 'scripts/release-notes-other.py',
-            'scripts/development-assets.py', 'config/android-signing-certificate.sha256',
-            'THIRD_PARTY.md', 'app/README.md', 'something-new.json',
-        )
-        for suite in (IOS, DROID):
-            for path in shared:
-                self.assertEqual([path], differs(suite, 'docs/a.md', path), path)
+    def judged(self, key, changed=(), run=None, workflows=None, **job):
+        suite = SUITES[key]
+        return evidence.judge(suite, a_run(**(run or {})), a_job(suite, **job), REPOSITORY, NOW, a_git(changed, workflows))
 
-    def test_each_platform_ignores_only_the_other_platforms_own_files(self):
-        self.assertEqual([], differs(IOS, evidence.ANDROID))
-        for path in ('iosApp/UITests/NativeShellTests.swift', 'iosApp/README.md', 'sharedUi/src/iosMain/kotlin/A.kt'):
-            self.assertEqual([path], differs(IOS, path))
-            self.assertEqual([], differs(DROID, path))
+    # What a change can affect
+
+    def test_documents_and_the_deciding_scripts_affect_nothing(self):
+        for path in ('docs/screenshots/home.png', 'docs/screenshots/source.sha256', 'docs/a/B.md', 'CONTINUE_CODEX.md',
+                     'scripts/audit/walks/plan.json', '.github/workflows/audit-walks.yml', 'scripts/test-evidence.py',
+                     'scripts/release-gate.py', 'scripts/test-ci-report.py', 'scripts/release-notes.py'):
+            self.assertEqual(set(), self.affected(path), path)
+
+    def test_data_kept_under_docs_affects_the_host_tests_that_read_it(self):
+        for path in ('docs/dream-route-data/tokyo-2026.json', 'docs/exercise-artwork/asset-provenance.json',
+                     'docs/dream-artwork-0.8.2.json', 'docs/strength-coaching-0.25/generation-eligibility.txt'):
+            self.assertTrue((ROOT / path).is_file(), path)
+            self.assertEqual({'host'}, self.affected(path), path)
+            self.assertFalse(any(p.fullmatch(path) for p in evidence.PAPERS), path)
+
+    def test_shared_source_dependencies_and_unknown_files_affect_everything(self):
+        for path in ('sharedUi/src/commonMain/kotlin/A.kt', 'sharedDomain/src/commonMain/kotlin/A.kt',
+                     'sharedStorage/src/commonMain/kotlin/A.kt', 'app/src/main/res/drawable-nodpi/guide.webp',
+                     'app/src/main/assets/third_party.md', 'app/build.gradle', 'gradle/wrapper/gradle-wrapper.properties',
+                     'gradle.properties', 'settings.gradle', 'THIRD_PARTY.md', 'scripts/retry.sh', 'iosApp/Info.plist',
+                     'config/android-signing-certificate.sha256', 'something-new.json', 'newModule/src/A.kt'):
+            self.assertEqual(set(SUITES), self.affected(path), path)
+
+    def test_a_file_of_one_phone_leaves_the_other_alone(self):
+        for path in ('app/src/main/java/A.kt', 'app/src/androidTest/java/ATest.kt'):
+            self.assertFalse(self.affected(path) & set(PHONE), path)
+            self.assertLessEqual(set(DEVICE) | {'compile'}, self.affected(path), path)
+        for path in ('iosApp/RaceDayDreams.swift', 'iosApp/UITests/A.swift', 'sharedUi/src/iosMain/kotlin/A.kt'):
+            self.assertFalse(self.affected(path) & {*DEVICE, 'host', 'android-files'}, path)
+            self.assertIn('ios', self.affected(path))
+        self.assertIn('compile', self.affected('sharedUi/src/iosMain/kotlin/A.kt'))  # it type-checks iPhone code
+
+    def test_correcting_a_test_does_not_rebuild_files_or_repeat_other_devices(self):
+        self.assertEqual({'ios'}, self.affected('iosApp/UITests/NativeShellTests.swift'))
+        self.assertEqual({'host'}, self.affected('sharedDomain/src/jvmTest/kotlin/ATest.kt'))
+        self.assertEqual({'host', 'compile', 'ios'}, self.affected('sharedStorage/src/commonTest/kotlin/ATest.kt'))
+        self.assertEqual({'host', 'compile', *DEVICE}, self.affected('app/src/androidTest/java/ATest.kt'))
+
+    def test_every_real_file_is_classified(self):
+        import subprocess
+        files = subprocess.run(['git', 'ls-files'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
+        self.assertEqual([], evidence.unclassified(files))
+        self.assertEqual(['newModule/src/A.kt'], evidence.unclassified(['app/build.gradle', 'newModule/src/A.kt']))
+
+    # The job's own definition
+
+    def test_only_the_jobs_own_part_of_the_workflow_matters(self):
+        text = WORKFLOWS[evidence.ANDROID]
+        for before, after, changed in (
+                ('emulator-build: 16740729', 'emulator-build: 1', {*DEVICE, 'android-files'}),
+                (':sharedDomain:jvmTest', ':sharedDomain:help', {'host'}),
+                ('bash scripts/check-ios-kotlin.sh', 'true', {'compile'}),
+                ('name: formatting-patch', 'name: other', set()), ("needs.formatting.result == 'success' &&", '', set())):
+            self.assertIn(before, text)
+            other = text.replace(before, after)
+            found = {key for key, suite in SUITES.items() if suite.workflow == evidence.ANDROID
+                     and evidence.differences(suite, [evidence.ANDROID], text, other)}
+            self.assertEqual(changed, found, before)
+        text = WORKFLOWS[evidence.MULTIPLATFORM]
+        for before, after, changed in (
+                (':sharedUi:iosSimulatorArm64Test', ':sharedUi:help', {'ios'}), ('runs-on: macos-26-intel', 'runs-on: x', {'ios-files'}),
+                ('17F113', '17F999', {'ios', 'ios-files'})):
+            self.assertIn(before, text)
+            found = {key for key in PHONE if evidence.differences(SUITES[key], [evidence.MULTIPLATFORM], text, text.replace(before, after))}
+            self.assertEqual(changed, found, before)
+        self.assertTrue(evidence.differences(SUITES['ios'], [evidence.MULTIPLATFORM], 'env:\n  A: b\n' + text, text))
         # The optimised tests read their class list from the other workflow.
-        self.assertEqual([evidence.MULTIPLATFORM], differs(DROID, evidence.MULTIPLATFORM))
+        self.assertTrue(evidence.differences(SUITES['android-35'], [evidence.MULTIPLATFORM], '', ''))
 
-    def test_only_the_suite_part_of_the_workflow_matters(self):
-        cases = {
-            IOS: ((('timeout-minutes: 85', 'timeout-minutes: 90'),),
-                  (('runs-on: macos-26\n    # Run', 'runs-on: macos-27\n    # Run'), ('17F113', '17F999'),
-                   (':sharedUi:iosSimulatorArm64Test', ':sharedUi:help'))),
-            DROID: ((('name: formatting-patch', 'name: other-patch'),),
-                    (("'[28,35,36]'", "'[28,35]'"), ('emulator-build: 16740729', 'emulator-build: 1'),
-                     (':sharedDomain:jvmTest', ':sharedDomain:help'), ("java-version: '17'", "java-version: '21'"))),
-        }
-        for suite, (harmless, relevant) in cases.items():
-            text = WORKFLOWS[suite]
-            for before, after in harmless:
-                self.assertIn(before, text)
-                self.assertEqual([], differs(suite, suite.workflow, after=text.replace(before, after)), before)
-            for before, after in relevant:
-                self.assertIn(before, text)
-                self.assertTrue(differs(suite, suite.workflow, after=text.replace(before, after)), before)
-            self.assertTrue(differs(suite, suite.workflow, before='env:\n  A: b\n' + text))
-
-    def test_every_required_step_exists_in_the_workflow(self):
-        for suite in (IOS, DROID):
-            definition = evidence.suite_definition(suite, WORKFLOWS[suite])
-            self.assertNotIn('\n    if: ', definition)
-            for tests in suite.required.values():
-                for step in tests:
-                    self.assertIn(f'- name: {step}\n', definition)
-        self.assertNotIn('Build for a physical iPhone', evidence.suite_definition(IOS, WORKFLOWS[IOS]))
-
-    def test_a_missing_job_is_an_error_not_a_match(self):
+    def test_every_listed_step_exists_in_its_job(self):
+        for key, suite in SUITES.items():
+            definition = evidence.suite_definition(suite, WORKFLOWS[suite.workflow])
+            self.assertNotRegex(definition, r'\n    (if|needs): ')
+            for step in suite.steps:
+                self.assertIn(f'- name: {step}\n', definition, key)
         with self.assertRaises(ValueError):
-            evidence.suite_definition(IOS, 'jobs:\n  other:\n    runs-on: x\n')
+            evidence.suite_definition(SUITES['ios'], 'jobs:\n  other:\n    runs-on: x\n')
 
-    def test_only_a_complete_pass_counts(self):
-        for suite in (IOS, DROID):
-            self.assertTrue(evidence.suite_passed(suite, jobs(suite)))
-            self.assertFalse(evidence.suite_passed(suite, []))
-            for conclusion in ('failure', 'cancelled', 'skipped', None):
-                self.assertFalse(evidence.suite_passed(suite, jobs(suite, conclusion)))
-            for missing in range(len(suite.required)):
-                partial = jobs(suite)
-                del partial[missing]
-                self.assertFalse(evidence.suite_passed(suite, partial))
-            for step in {step for tests in suite.required.values() for step in tests}:
-                for result in ('skipped', 'failure', None):
-                    self.assertFalse(evidence.suite_passed(suite, jobs(suite, **{step: result})), step)
+    # One job's result
 
-    def test_old_evidence_expires(self):
-        self.assertTrue(evidence.recent('2026-12-10T00:00:00Z', NOW))
-        self.assertFalse(evidence.recent('2026-12-01T00:00:00Z', NOW))
-        self.assertFalse(evidence.recent('2026-12-25T00:00:00Z', NOW))
+    def test_a_complete_pass_is_reused_although_the_rest_of_its_run_failed(self):
+        for key in SUITES:
+            self.assertEqual('reused', self.judged(key, ['docs/a.md'], run={'conclusion': 'failure'})[0], key)
 
-    def search(self, suite, changed=(), results=None, **run):
-        """The whole search over one invented pull request run."""
-        entry = {'id': 1, 'head_sha': 'a' * 40, 'html_url': 'run', 'created_at': '2026-12-22T00:00:00Z',
-                 'head_repository': {'full_name': REPOSITORY}, **run}
+    def test_anything_less_than_a_complete_pass_is_refused_with_its_own_reason(self):
+        for conclusion, answer in (('failure', 'failed'), ('timed_out', 'failed'), ('cancelled', 'cancelled'),
+                                   ('skipped', 'skipped'), ('neutral', 'failed')):
+            self.assertEqual(answer, self.judged('ios', conclusion=conclusion)[0])
+        self.assertEqual('missing', self.judged('ios', status='in_progress', conclusion=None)[0])
+        self.assertEqual('missing', evidence.judge(SUITES['ios'], a_run(), None, REPOSITORY, NOW, a_git())[0])
+        for key, suite in SUITES.items():
+            for step in suite.steps:
+                self.assertEqual('skipped', self.judged(key, steps={step: 'skipped'})[0], step)
+                self.assertEqual('failed', self.judged(key, steps={step: 'failure'})[0], step)
+            self.assertEqual('missing', evidence.job_state(suite, a_job(suite) | {'steps': []})[0])
 
+    def test_two_jobs_of_one_name_are_not_evidence(self):
+        job = a_job(SUITES['ios'])
+        self.assertIsNone(evidence.one([job, job], job['name']))
+
+    def test_old_or_future_results_expire(self):
+        self.assertEqual('reused', self.judged('ios', completed_at='2026-12-10T00:00:00Z')[0])
+        for finished in ('2026-12-08T00:00:00Z', '2026-12-25T00:00:00Z'):
+            self.assertEqual('expired', self.judged('ios', completed_at=finished)[0])
+
+    def test_only_our_own_pull_request_runs_count(self):
+        for run in ({'head_repository': {'full_name': 'someone/fork'}}, {'head_repository': None}, {'event': 'push'},
+                    {'event': 'workflow_dispatch'}, {'event': 'pull_request_target'}, {'path': '.github/workflows/other.yml'},
+                    {'path': evidence.MULTIPLATFORM}, {'repository': {'full_name': 'someone/app'}}, {'head_sha': 'main'}):
+            self.assertEqual('untrusted', self.judged('ios', run=run)[0], run)
+        self.assertEqual('untrusted', self.judged('ios', run_id=2)[0])
+        self.assertEqual('untrusted', self.judged('ios', head_sha='b' * 40)[0])
+
+    def test_a_relevant_change_is_incompatible_and_an_unknown_one_unclassified(self):
+        self.assertEqual('incompatible', self.judged('ios', ['docs/a.md', 'sharedUi/src/commonMain/kotlin/A.kt'])[0])
+        self.assertEqual('unclassified', self.judged('ios', ['newModule/A.kt'])[0])
+        edited = {evidence.MULTIPLATFORM: WORKFLOWS[evidence.MULTIPLATFORM].replace('17F113', '17F999')}
+        self.assertEqual('incompatible', self.judged('ios', [evidence.MULTIPLATFORM], workflows=edited)[0])
+
+    # The search
+
+    def search(self, wanted, runs, jobs, changed=()):
         def api(path):
-            if path.endswith('jobs?per_page=100'):
-                return {'jobs': jobs(suite) if results is None else results}
-            self.assertIn('event=pull_request&status=success', path)
-            return {'workflow_runs': [entry]}
+            if '/jobs?' in path:
+                answer = jobs[int(path.split('/runs/')[1].split('/')[0])]
+                if isinstance(answer, Exception):
+                    raise answer
+                return {'jobs': answer}
+            self.assertIn('/workflows/android.yml/runs?event=pull_request', path)
+            return {'workflow_runs': runs}
+        return evidence.search(wanted, REPOSITORY, NOW, api, a_git(changed), lambda text: None)
 
-        def git(command, *arguments):
-            return {'show': WORKFLOWS[suite], 'fetch': '', 'diff': ''.join(p + '\0' for p in changed)}[command]
-        return evidence.find(suite, REPOSITORY, NOW, api, git)
-
-    def test_the_whole_search_accepts_only_matching_evidence(self):
-        for suite in (IOS, DROID):
-            self.assertEqual(('a' * 40, 'run'), self.search(suite, ['docs/a.md']))
-            self.assertIsNone(self.search(suite, ['sharedDomain/src/commonMain/kotlin/A.kt']))
-            self.assertIsNone(self.search(suite, results=jobs(suite, 'failure')))
-            self.assertIsNone(self.search(suite, created_at='2026-11-01T00:00:00Z'))
-            self.assertIsNone(self.search(suite, head_repository={'full_name': 'someone/fork'}))
-            self.assertIsNone(self.search(suite, head_repository=None))
+    def test_results_are_collected_from_several_runs_newest_first(self):
+        runs = [a_run(id=3), a_run(id=2), a_run(id=1)]
+        jobs = {3: [a_job(SUITES['android-28'], run_id=3, conclusion='failure'), a_job(SUITES['ios'], run_id=3)],
+                2: OSError('gone'),
+                1: [a_job(SUITES['android-28']), a_job(SUITES['ios'])]}
+        found = self.search(['android-28', 'ios', 'host'], runs, jobs)
+        self.assertEqual({'android-28': 1, 'ios': 3}, {key: record['run'] for key, record in found.items()})
+        self.assertEqual({'commit', 'run', 'job', 'finished', 'url'}, set(found['ios']))
+        self.assertEqual({}, self.search(['ios'], runs, jobs, ['iosApp/RaceDayDreams.swift']))
+        self.assertEqual({}, self.search(['ios'], [a_run(id=3, head_repository={'full_name': 'x/y'})], jobs))
 
 
 if __name__ == '__main__':
