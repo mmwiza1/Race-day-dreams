@@ -25,6 +25,7 @@ import org.junit.runner.RunWith
 import org.racedaydreams.coach.strength.StrengthEntryCell
 import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.domain.activity.WorkoutHistoryQuery
+import org.racedaydreams.domain.settings.PrimaryFocus
 
 /** 0.38: forms, tabs and waits at the narrowest supported width and the largest text. */
 @RunWith(AndroidJUnit4::class)
@@ -44,7 +45,13 @@ class Usability038ScreenTest {
     private fun assertWhole(node: SemanticsNodeInteraction, name: String) {
         val layouts = mutableListOf<TextLayoutResult>()
         node.performSemanticsAction(SemanticsActions.GetTextLayoutResult) { it(layouts) }
-        assertFalse("$name is cut short", layouts.single().hasVisualOverflow)
+        // Measured against the box the words are given: the layout's own overflow flag also counts
+        // the free space beside a centred word.
+        val shown = layouts.single()
+        assertEquals("$name is on one line", 1, shown.lineCount)
+        assertEquals("$name is cut short", name.length, shown.getLineEnd(0, visibleEnd = true))
+        val wide = shown.getLineRight(0) - shown.getLineLeft(0)
+        assertTrue("$name needs $wide of ${shown.size.width}", wide <= shown.size.width + 1f)
     }
 
     @Test
@@ -127,7 +134,7 @@ class Usability038ScreenTest {
     /** ACC-04: the Strength tab of Progress ran off the edge. */
     @Test
     fun progressTabsAreAllInViewAtTheLargestText() {
-        val state = CoachUiState(loading = false)
+        val state = CoachUiState(loading = false, primaryFocus = PrimaryFocus.HYBRID)
         show(scale = 2f) {
             SharedProgressDashboard(
                 state,
@@ -135,6 +142,7 @@ class Usability038ScreenTest {
                 { it.atZone(ZoneId.systemDefault()).toLocalDate() },
                 ProgressLink.entries.toList(),
                 {},
+                asOf = Instant.parse("2026-12-28T12:00:00Z"),
             ) {}
         }
         listOf("OVERVIEW", "RUNNING", "STRENGTH").forEach {
