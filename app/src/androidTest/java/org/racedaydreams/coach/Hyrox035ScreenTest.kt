@@ -210,6 +210,29 @@ class Hyrox035ScreenTest {
         capture("07-stations-large")
     }
 
+    /** The calendar's own typed entry, in the order this phone writes a date. */
+    private fun chooseDate(label: String, date: LocalDate) {
+        compose.onNodeWithText("$label: Choose date").performScrollTo().performClick()
+        compose.onNodeWithContentDescription("Switch to text input mode").performClick()
+        val context =
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().targetContext
+        val pattern =
+            android.text.format.DateFormat.getDateFormatOrder(context).joinToString("") {
+                when (it) {
+                    'M' -> "MM"
+                    'd' -> "dd"
+                    else -> "yyyy"
+                }
+            }
+        compose
+            .onNode(hasSetTextAction() and hasAnyAncestor(isDialog()))
+            .performTextReplacement(
+                date.format(java.time.format.DateTimeFormatter.ofPattern(pattern))
+            )
+        compose.onNodeWithText("Choose date").performClick()
+        compose.waitForIdle()
+    }
+
     @Test
     fun aNewRaceAsksForItsCategoryAndWhatTheAthleteCanDo() {
         val saved = mutableListOf<SeasonRace>()
@@ -257,7 +280,7 @@ class Hyrox035ScreenTest {
         }
         compose.onAllNodesWithText("Add a race").onLast().performScrollTo().performClick()
         compose.onAllNodesWithText("HYROX").onFirst().performScrollTo().performClick()
-        compose.onNodeWithText("Race date").performScrollTo().performTextInput("${real.plusWeeks(14)}")
+        chooseDate("Race date", real.plusWeeks(14))
         capture("10-race-goal")
         // Saving without a category explains what is missing.
         compose.onNodeWithText("Save race").performScrollTo().performClick()

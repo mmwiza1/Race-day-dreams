@@ -3090,13 +3090,13 @@ class CoachingScreenshotTest {
                 await("Create gym programme")
                 if (kind == "history") {
                     openReadyAction("Earlier versions")
-                    await("Review ${programme.name()} revision 1")
+                    await("Review ${programme.name()} version 1")
                     compose
                         .onNode(hasScrollToIndexAction())
-                        .performScrollToNode(hasText("Review ${programme.name()} revision 1"))
-                    compose.onNodeWithText("Review ${programme.name()} revision 1").performClick()
-                    await("${programme.name()} · revision 1")
-                    compose.onNodeWithText("${programme.name()} · revision 1").assertIsDisplayed()
+                        .performScrollToNode(hasText("Review ${programme.name()} version 1"))
+                    compose.onNodeWithText("Review ${programme.name()} version 1").performClick()
+                    await("${programme.name()} · version 1")
+                    compose.onNodeWithText("${programme.name()} · version 1").assertIsDisplayed()
                 } else {
                     openReadyAction("Change future workouts")
                     // API 28 software emulation can still be persisting the full durable

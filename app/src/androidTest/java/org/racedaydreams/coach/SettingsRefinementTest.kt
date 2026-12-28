@@ -88,7 +88,7 @@ class SettingsRefinementTest {
         // Nothing to go back to and no focus yet: neither control is offered.
         compose.onNodeWithText("Back").assertDoesNotExist()
         compose.onNodeWithText("Settings").assertDoesNotExist()
-        compose.onNodeWithText("Race Day Dreams").assertExists()
+        compose.onNode(hasContentDescription("Race Day Dreams") and isHeading()).assertExists()
         // The baseline step after the choice can still return to it.
         route = "baseline"
         compose.onNodeWithText("Back").assertExists()

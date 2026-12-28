@@ -58,7 +58,7 @@ class SharedRunFeedbackCardTest {
         compose.onNodeWithText("10/10 — Good execution").assertIsDisplayed()
         compose.onNodeWithText("What went well").assertExists()
         compose.onNodeWithText("How was this calculated?").performScrollTo().performClick()
-        compose.onNodeWithText("rule version 3", substring = true).assertExists()
+        compose.onNodeWithText("fixed rules (version 3)", substring = true).assertExists()
         compose.onNodeWithText("not by a scientifically tested formula", substring = true).assertExists()
         compose.onNodeWithText("Completion alone does not prove fitness improved", substring = true).assertExists()
     }

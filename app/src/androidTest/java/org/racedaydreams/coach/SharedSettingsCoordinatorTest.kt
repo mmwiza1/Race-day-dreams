@@ -91,7 +91,13 @@ class SharedSettingsCoordinatorTest {
         assertNull(execute(f) { f.service.primaryFocus(PrimaryFocus.STRENGTH) }.error)
         assertEquals(PrimaryFocus.STRENGTH, f.focus.load())
         assertNull(execute(f) { f.service.setting("calendar.view", "week") }.error)
-        assertEquals("week", f.settings.getSetting("calendar.view"))
+        // The view shows at once and is saved just after, without a busy state to wait for.
+        assertEquals("week", f.runner.current.calendarView)
+        runBlocking {
+            withTimeout(20_000) {
+                while (f.settings.getSetting("calendar.view") != "week") delay(20)
+            }
+        }
         assertNotNull(execute(f) { f.service.setting("baseline.reviewed", "true") }.error)
         assertNull(f.settings.getSetting("baseline.reviewed"))
         assertNotNull(execute(f) { f.service.startingPath("unsupported") }.error)

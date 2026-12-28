@@ -911,11 +911,11 @@ class StrengthGenerationScreenTest {
         await { model.state.value.history.size == 2 }
         compose
             .onNode(hasScrollToIndexAction())
-            .performScrollToNode(hasText("Review ${original.programme().name()} revision 1"))
-        compose.onNodeWithText("Review ${original.programme().name()} revision 1").performClick()
+            .performScrollToNode(hasText("Review ${original.programme().name()} version 1"))
+        compose.onNodeWithText("Review ${original.programme().name()} version 1").performClick()
         await { model.state.value.historicalProgramme != null }
         assertEquals(original.programme(), model.state.value.historicalProgramme)
-        compose.onNodeWithText("${original.programme().name()} · revision 1").assertIsDisplayed()
+        compose.onNodeWithText("${original.programme().name()} · version 1").assertIsDisplayed()
         compose.onNodeWithText("Start programme").assertDoesNotExist()
         assertEquals(revision2, io { programmes.programme(original.programme().id(), 2) })
         assertEquals(2, io { programmes.currentReference()!!.revision() })

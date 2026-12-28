@@ -95,7 +95,7 @@ class AchievementsScreenTest {
         compose.onAllNodesWithText("See what earned it")[0].performScrollTo().performClick()
         compose
             .onNodeWithText(
-                "Retained recognition from 5 recorded sources. Later imports do not award it again or silently redate it."
+                "Earned from 5 recorded activities. Later imports do not award it again or change its date."
             )
             .performScrollTo()
             .assertIsDisplayed()
