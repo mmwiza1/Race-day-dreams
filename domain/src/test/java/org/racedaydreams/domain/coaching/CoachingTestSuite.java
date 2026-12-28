@@ -46,7 +46,7 @@ public final class CoachingTestSuite {
                 check(profile.preferences().runningDays().contains(workout.date().getDayOfWeek()), "Availability is hard");
                 check(!request.unavailableDates().contains(workout.date()), "Unavailable dates are hard");
                 check(!workout.date().isAfter(plan.endDate()), "No workouts after race");
-                check(workout.note() != null && workout.note().contains("evidence") || workout.category() == WorkoutCategory.RACE, "Explanation reflects evidence");
+                check(workout.note() != null && (workout.note().contains("Starting weekly distance") || workout.note().contains("evidence is missing")) || workout.category() == WorkoutCategory.RACE, "Explanation reflects evidence");
                 var monday = workout.date().with(java.time.temporal.TemporalAdjusters.previousOrSame(DayOfWeek.MONDAY));
                 frequency.merge(monday, 1, Integer::sum);
                 if (AdaptiveCoachingEngine.isDemanding(workout.category()) && workout.category() != WorkoutCategory.RACE) {

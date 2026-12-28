@@ -27,6 +27,7 @@ import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.presentation.DashboardAnalytics
 import org.racedaydreams.domain.presentation.DashboardAnalytics.Period
+import org.racedaydreams.domain.presentation.PlanSchedule
 import org.racedaydreams.domain.presentation.StrengthCoachingNotes
 import org.racedaydreams.domain.presentation.StrengthReport
 import org.racedaydreams.domain.strength.OlderProgrammes
@@ -93,7 +94,17 @@ fun SharedProgressDashboard(
         remember(state.activities, today, period, dateAt, TimeZone.currentSystemDefault().id) {
             DashboardAnalytics.running(state.activities, today, period, dateAt)
         }
-    val planned = state.currentPlan?.plan()?.workouts() ?: state.plannedWorkouts
+    // DATA-01: each day counts against the plan in force on it.
+    val schedule =
+        remember(state.planVersions, state.currentPlan, state.plannedWorkouts, state.activities) {
+            PlanSchedule.of(
+                (state.planVersions + listOfNotNull(state.currentPlan)).distinctBy { it.id() },
+                state.plannedWorkouts,
+                state.activities.mapNotNull { it.plannedWorkoutId() }.toSet(),
+                dateAt,
+            )
+        }
+    val planned = schedule.workouts
     val completion =
         remember(planned, state.activities, state.workoutDecisions, today, period) {
             DashboardAnalytics.planCompletion(
@@ -110,7 +121,15 @@ fun SharedProgressDashboard(
     val thisWeek = period == Period.THIS_WEEK
     val plannedWeek =
         remember(planned, state.activities, state.workoutDecisions, today) {
-            DashboardAnalytics.plannedWeek(planned, state.activities, state.workoutDecisions, today)
+            DashboardAnalytics.plannedWeek(
+                planned,
+                state.activities,
+                state.workoutDecisions,
+                today,
+                schedule.beganInWeek(
+                    today.minusDays((today.getDayOfWeek().getValue() - 1).toLong())
+                ),
+            )
         }
     val strengthFormat =
         StrengthFormat(
@@ -232,7 +251,7 @@ fun SharedProgressDashboard(
                 style = MaterialTheme.typography.bodyMedium,
                 modifier = Modifier.testTag("mixed-running"),
             )
-        if (thisWeek) PlannedDistance(plannedWeek, currentDistance ?: 0.0, distance)
+        if (thisWeek) PlannedDistance(plannedWeek, distance, presentation.friendlyDate)
     }
     val runningKpis: @Composable () -> Unit = {
         val current = overview.current
@@ -252,7 +271,12 @@ fun SharedProgressDashboard(
                     plannedWeek?.let { "${it.completed} / ${it.sessions}" } ?: "None",
                     when {
                         plannedWeek == null -> "No runs planned this week"
-                        plannedWeek.completed == plannedWeek.sessions -> "All done this week"
+                        plannedWeek.completed == plannedWeek.sessions ->
+                            listOfNotNull(
+                                    "All done this week",
+                                    plannedWeek.skipped.takeIf { it > 0 }?.let { "$it skipped" },
+                                )
+                                .joinToString(" · ")
                         else ->
                             listOfNotNull(
                                     plannedWeek.remaining
@@ -263,6 +287,10 @@ fun SharedProgressDashboard(
                                             plannedWeek.remaining)
                                         .takeIf { it > 0 }
                                         ?.let { "$it without a linked run" },
+                                    plannedWeek.skipped.takeIf { it > 0 }?.let { "$it skipped" },
+                                    plannedWeek.unplanned
+                                        .takeIf { it > 0 }
+                                        ?.let { "$it outside the plan" },
                                 )
                                 .joinToString(" · ")
                     },
@@ -835,6 +863,18 @@ private fun SummaryColumn(
     }
 }
 
+/** Gym sessions the athlete replaced with rest and did not undo. */
+internal fun restedStrength(s: CoachUiState): Set<String> =
+    s.adjustments
+        .filter {
+            it.target == org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Target.STRENGTH &&
+                it.option == org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option.REST &&
+                !it.reversed &&
+                !it.status.dormant
+        }
+        .map { it.targetId }
+        .toSet()
+
 /** Scheduled programme sessions and those completed, using the calendar's gym link rules. */
 internal fun programmeSchedule(s: CoachUiState): Pair<List<Pair<String, LocalDate>>, Set<String>>? {
     val sessions = s.gymProgramme?.workouts()?.map { it.id() to it.date() } ?: return null
@@ -873,13 +913,20 @@ internal fun rememberProgrammeCompletion(
     report: StrengthReport.Report,
     today: LocalDate,
 ): DashboardAnalytics.PlanCompletion? =
-    remember(state.gymProgramme, state.gymLinks, state.strengthSessions, report) {
+    remember(
+        state.gymProgramme,
+        state.gymLinks,
+        state.strengthSessions,
+        state.adjustments,
+        report,
+    ) {
         programmeSchedule(state)?.let { (scheduled, completed) ->
             DashboardAnalytics.programmeCompletion(
                 scheduled,
                 completed,
                 DashboardAnalytics.Window(report.start, report.end),
                 today,
+                restedStrength(state),
             )
         }
     }

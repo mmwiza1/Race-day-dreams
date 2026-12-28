@@ -84,6 +84,9 @@ object HyroxProgramme {
         val eased: Int = 0,
     )
 
+    /** Full weeks of station work before running joins it in the general phase. */
+    private const val EARLY_RUNS = 6L
+
     /** Station or mixed days wanted in a week with [days] gym days, hardest last. */
     internal fun wanted(
         phase: HyroxPhase,
@@ -281,6 +284,7 @@ object HyroxProgramme {
         var updated = 0
         var kept = 0
         var blocked = 0
+        var besideRace = 0
         var eased = 0
         var turn = 0
         var parts = 0
@@ -348,7 +352,15 @@ object HyroxProgramme {
                         existing.filter { open(it) && HyroxSessions.untouched(it.definition()) }
                     kept += existing.count { open(it) && it !in mine }
                     val frequency = days.size
-                    val kinds = wanted(phase, frequency, emphasis)
+                    val usual = wanted(phase, frequency, emphasis)
+                    // 0.37 (COACH-04): in a long preparation, running between stations starts early
+                    // and every other week, so it can grow in small steps.
+                    val early =
+                        phase == HyroxPhase.GENERAL &&
+                            week >= EARLY_RUNS &&
+                            week % 2 == 0L &&
+                            usual == listOf(HyroxSessions.Kind.STATIONS)
+                    val kinds = if (early) listOf(HyroxSessions.Kind.MIXED) else usual
                     val need = (kinds.size - (existing.size - mine.size)).coerceAtLeast(0)
                     fun goals(workout: StrengthProgramme.Workout) =
                         workout.definition().slots().any {
@@ -381,7 +393,16 @@ object HyroxProgramme {
                         (mine + fresh.take(minOf(room, maxOf(0, need - mine.size)))).sortedBy {
                             it.date().toEpochDay()
                         }
-                    if (chosen.isEmpty() && need > 0 && existing.isEmpty()) blocked++
+                    if (chosen.isEmpty() && need > 0 && existing.isEmpty())
+                        if (
+                            days.any { workout ->
+                                inputs.otherRaces.any {
+                                    it.toEpochDay() - workout.date().toEpochDay() in -7..2
+                                }
+                            }
+                        )
+                            besideRace++
+                        else blocked++
                     val planned =
                         ((anchor.date().toEpochDay() -
                                 maxOf(inputs.today.toEpochDay(), start.toEpochDay())) / 7)
@@ -477,7 +498,10 @@ object HyroxProgramme {
                                     }
                                     .take(
                                         maxOf(
-                                            if (settings.sessionMinutes() >= 60) 2 else 1,
+                                            // Other days hold the other lifts, so the time goes
+                                            // to the stations (0.37).
+                                            if (settings.sessionMinutes() >= 60 && frequency == 1) 2
+                                            else 1,
                                             workout.definition().slots().count {
                                                 it.exercise().id() in inputs.goalLifts
                                             },
@@ -559,6 +583,10 @@ object HyroxProgramme {
         if (blocked > 0)
             notes +=
                 "$blocked ${if (blocked == 1) "week has" else "weeks have"} no station day, because of goal lifts or hard runs close by. Another gym day would make room."
+        if (besideRace > 0)
+            notes +=
+                "$besideRace ${if (besideRace == 1) "week has" else "weeks have"} no station day on purpose: a race is close, and arriving fresh and recovering come first."
+        longerPractice(blocks, inputs, race, parts, simulated)?.let { notes += it }
         if (kept > 0)
             notes +=
                 "$kept ${if (kept == 1) "workout you changed was" else "workouts you changed were"} kept."
@@ -575,6 +603,40 @@ object HyroxProgramme {
             "No gym day can hold station work without moving a goal lift or a hard run. Add a gym day, or move one."
         }
         return Result(next, added, updated, kept, emphasis, notes, eased)
+    }
+
+    /**
+     * COACH-04: says when the plan holds no longer practice of running between stations, and how to
+     * add one. It is a suggestion; the plan never adds a day.
+     */
+    private fun longerPractice(
+        blocks: List<StrengthProgramme.Block>,
+        inputs: Inputs,
+        race: SeasonRace,
+        parts: Int,
+        simulated: Boolean,
+    ): String? {
+        val days = race.date.toEpochDay() - inputs.today.toEpochDay()
+        if (parts > 0 || simulated || days !in 14L..182L) return null
+        val longest =
+            blocks
+                .flatMap { it.workouts() }
+                .filter {
+                    it.definition().isHyrox && it.date().toEpochDay() < race.date.toEpochDay()
+                }
+                .maxOfOrNull { workout ->
+                    workout
+                        .definition()
+                        .slots()
+                        .filter { RunSegment.matches(it.exercise().id()) }
+                        .sumOf { (it.target()?.metres() ?: 0.0) * (it.target()?.sets() ?: 0) }
+                }
+                ?.toInt() ?: 0
+        return "There is no part simulation in your plan, because no gym day without a goal lift, a hard run or a race beside it is free for one. " +
+            (if (longest > 0)
+                "The most running inside one workout is $longest m; the race has 8,000 m. "
+            else "") +
+            "Your other runs build your running. If you can, do one part simulation two to four weeks before the race, on a day without a hard run beside it."
     }
 
     /**

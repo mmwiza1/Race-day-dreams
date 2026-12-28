@@ -4,6 +4,7 @@ import kotlinx.serialization.json.*
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.race.*
+import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.domain.wellbeing.*
 import org.racedaydreams.storage.GymStoredJson.array
@@ -46,7 +47,7 @@ object SeasonArchiveJson {
             val links = projects.flatMap { it.problems }
             require(links.toSet().size == links.size) { "A climb belongs to two projects." }
             val known = checkIns.map { it.id }.toSet()
-            require(adjustments.all { it.checkInId in known }) {
+            require(adjustments.all { it.checkInId == null || it.checkInId in known }) {
                 "An accepted change has no check-in in this backup."
             }
         }
@@ -244,10 +245,12 @@ object SeasonArchiveJson {
         )
     }
 
+    /** A change after a check-in keeps version 1; version 2 names the note that led to it. */
     fun adjustment(value: AcceptedAdjustment): JsonObject = buildJsonObject {
-        put("version", 1)
+        put("version", if (value.advice == null) 1 else 2)
         put("id", value.id)
-        put("checkInId", value.checkInId)
+        value.checkInId?.let { put("checkInId", it) }
+        value.advice?.let { put("advice", it.name) }
         put("acceptedAt", value.acceptedAt.toString())
         put("target", value.target.name)
         put("targetId", value.targetId)
@@ -259,11 +262,12 @@ object SeasonArchiveJson {
     }
 
     fun adjustment(r: JsonObject): AcceptedAdjustment {
+        val fromNote = "advice" in r
         fields(
             r,
             "version",
             "id",
-            "checkInId",
+            if (fromNote) "advice" else "checkInId",
             "acceptedAt",
             "target",
             "targetId",
@@ -273,10 +277,10 @@ object SeasonArchiveJson {
             "reversed",
             "status",
         )
-        version(r, 1)
+        version(r, if (fromNote) 2 else 1)
         return AcceptedAdjustment(
             text(r, "id", 256),
-            text(r, "checkInId", 256),
+            if (fromNote) null else text(r, "checkInId", 256),
             StoredInstant.parse(text(r, "acceptedAt", 128)),
             choice<AcceptedAdjustment.Target>(r, "target"),
             text(r, "targetId", 1024),
@@ -285,6 +289,7 @@ object SeasonArchiveJson {
             nullableText(r, "originalVersionId", 256),
             bool(r, "reversed"),
             choice<AcceptedAdjustment.Status>(r, "status"),
+            if (fromNote) choice<HybridCoordination.Kind>(r, "advice") else null,
         )
     }
 }

@@ -18,6 +18,7 @@ import org.racedaydreams.domain.body.BodyHeight
 import org.racedaydreams.domain.body.BodyMeasurementsRepository
 import org.racedaydreams.domain.body.HeightUnit
 import org.racedaydreams.domain.climbing.*
+import org.racedaydreams.coach.application.CheckInCoordinator
 import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.health.*
 import org.racedaydreams.storage.SqliteHealthSignals
@@ -418,6 +419,14 @@ class UpgradePathTest {
                 "upgrade-planned-climb", today.plusDays(3), AcceptedAdjustment.Option.LIGHTER, null,
             )
         )
+        // 0.37: a choice the runner undid, and a note they answered with "Keep as planned".
+        season.saveAdjustment(
+            AcceptedAdjustment(
+                "upgrade-undone", "upgrade-check-in", at.plusSeconds(60), AcceptedAdjustment.Target.CLIMB,
+                "upgrade-planned-climb", today.plusDays(3), AcceptedAdjustment.Option.REST, null, reversed = true,
+            )
+        )
+        FeatureStore(context).putSetting(CheckInCoordinator.KEPT_NOTES, KEPT_NOTE)
     }
 
     /**
@@ -888,7 +897,12 @@ class UpgradePathTest {
         assertEquals(goal, SqliteUserPreferencesRepository(context).load().orElseThrow().raceGoal())
         assertEquals("upgrade-race-run", FeatureStore(context).results().single { it.id() == "upgrade-race-result" }.activityId())
         assertEquals("upgrade-planned-climb", season.climbs().single().id)
-        assertEquals("upgrade-check-in", season.adjustments().single().checkInId)
+        assertEquals(
+            mapOf("upgrade-adjustment" to false, "upgrade-undone" to true),
+            season.adjustments().associate { it.id to it.reversed },
+        )
+        assertTrue(season.adjustments().all { it.checkInId == "upgrade-check-in" && it.advice == null })
+        assertEquals(KEPT_NOTE, FeatureStore(context).getSetting(CheckInCoordinator.KEPT_NOTES))
         assertEquals(Feeling.MILD, season.checkIns().single().feeling)
     }
 
@@ -912,6 +926,8 @@ class UpgradePathTest {
     }
 
     private companion object {
+        const val KEPT_NOTE = "GRIP_AND_PULL:weekly:CLIMB-TUESDAY+STRENGTH-MONDAY"
+
         /** The document the goal form writes. */
         const val ONBOARDING_DRAFT =
             """{"version":1,"step":2,"distance":"TEN_K","event":false,"raceName":"","raceDate":null,"goalMode":"FINISH","targetTime":"","strategy":"BALANCED","runningDays":["TUESDAY","THURSDAY","SATURDAY"],"runsPerWeek":3,"longRunDay":"SATURDAY","gymDays":[],"scheduleType":"FLEXIBLE","units":"METRIC"}"""

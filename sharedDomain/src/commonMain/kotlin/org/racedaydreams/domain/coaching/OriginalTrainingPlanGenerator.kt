@@ -301,6 +301,9 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
         // when they have chosen the Distance First approach (Piece 3 correction).
         val generalFitness = goal.distance() == RaceDistance.GENERAL_FITNESS
         val gentleProgression = prefs.strategy() == TrainingStrategy.DISTANCE_FIRST
+        // 0.37 (COACH-03): 18 weeks or more leave time to develop further, at the same weekly rate
+        // and never past the reference for the race: from 80% more up to 120% more at 24 weeks.
+        val longPlan = ((weeks - 16) / 2).coerceIn(0, 4)
         val volumeCap =
             if (generalFitness)
                 (if (gentleProgression) max(historicalBase, min(30.0, historicalBase * 1.3 + 2))
@@ -313,7 +316,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     historicalBase,
                     min(
                         max(referencePeak, historicalBase * 1.3),
-                        max(historicalBase * 1.8, historicalBase + 10),
+                        max(historicalBase * (1.8 + longPlan * .1), historicalBase + 10),
                     ),
                 )
         // The long-run ceiling is the usual peak for the distance, but never below the longest run
@@ -889,7 +892,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                                 else "") +
                                 "If you kept running without recording it, update your recent running and rebuild your plan. "
                         else "") +
-                        "Phase: $phase. " +
+                        "This week is part of ${phaseName(phase)}. " +
                         (if (taper)
                             "Volume is reduced before race day; arriving recovered is the priority. "
                         else "") +
@@ -917,8 +920,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     reason +=
                         " Long runs are kept to about $longMinutes minutes at your usual easy pace for this race distance. "
                 reason += (if (isLong || !hasLong) relocationNote else "") + capacityNote
-                reason +=
-                    " Session distribution: ${request.distribution().lowercase().replace('_', ' ')}; requested running frequency is a maximum, not an obligation."
+                reason += " Your running days are a maximum, not an obligation."
                 workouts.add(
                     PlannedWorkout("$id:$day", day, category, km, duration, segments, reason)
                 )
@@ -964,6 +966,26 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 )
             )
         workouts.sortBy { it.date().toEpochDay() }
+        // 0.37 (COACH-03): a long plan says why its busiest weeks stop growing.
+        val held =
+            race != null && established && !generalFitness && weeks >= 16 && level >= volumeCap - .5
+        val limit =
+            if (volumeCap >= referencePeak - .05)
+                "that is the usual level for this race with $frequency runs a week"
+            else "it follows from the distance you run now"
+        val explained =
+            if (!held) phases
+            else
+                phases.map {
+                    if (it.kind() != TrainingPhase.Kind.RACE_SPECIFIC) it
+                    else
+                        TrainingPhase(
+                            it.kind(),
+                            it.startDate(),
+                            it.endDate(),
+                            "Your busiest weeks are about ${rounded(volumeCap)} km and are held here, not pushed further: $limit. More weeks add steady practice, not more distance. ${it.explanation()}",
+                        )
+                }
         if (race != null) {
             val monday = monday(race)
             while (workouts.count { !before(it.date(), monday) } > prefs.runsPerWeek()) {
@@ -977,7 +999,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             }
         }
         return PostRaceRecovery.apply(
-            TrainingPlan(id, start, end, phases, workouts),
+            TrainingPlan(id, start, end, explained, workouts),
             request.completedRace(),
         )
     }
@@ -1175,7 +1197,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                                 previous,
                                 phaseStart,
                                 day.minusDays(1),
-                                "Allocated from the actual $horizon-day horizon and ${if (established) "established" else "limited"} running evidence. Phase boundaries are projections, not fixed-length schedules.",
+                                "Based on the ${maxOf(1, horizon / 7)} weeks you have and ${if (established) "your regular running" else "little recorded running"}. These dates can change as you train.",
                             )
                         )
                     phaseStart = day
@@ -1186,4 +1208,14 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             return Immutable.copyList(result)
         }
     }
+
+    private fun phaseName(phase: TrainingPhase.Kind): String =
+        when (phase) {
+            TrainingPhase.Kind.FOUNDATION -> "building your base"
+            TrainingPhase.Kind.ENDURANCE_DEVELOPMENT -> "building endurance"
+            TrainingPhase.Kind.RACE_SPECIFIC -> "training for your race"
+            TrainingPhase.Kind.PEAK -> "your fullest training"
+            TrainingPhase.Kind.TAPER -> "easing off before your race"
+            TrainingPhase.Kind.RACE -> "race week"
+        }
 }

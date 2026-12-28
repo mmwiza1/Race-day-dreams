@@ -163,5 +163,11 @@ internal object SchemaStatements {
                 "ALTER TABLE season_races_next RENAME TO season_races",
                 "CREATE UNIQUE INDEX season_races_one_a_day ON season_races(race_date) WHERE state <> 'CANCELLED'",
             ),
+            listOf(
+                "CREATE TABLE wellbeing_adjustments_next (id TEXT PRIMARY KEY NOT NULL, check_in_id TEXT REFERENCES wellbeing_check_ins(id) ON DELETE CASCADE, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 8192))",
+                "INSERT INTO wellbeing_adjustments_next SELECT id,check_in_id,payload FROM wellbeing_adjustments",
+                "DROP TABLE wellbeing_adjustments",
+                "ALTER TABLE wellbeing_adjustments_next RENAME TO wellbeing_adjustments",
+            ),
         )
 }

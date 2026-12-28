@@ -126,9 +126,8 @@ object ConstraintScheduler {
                                 longDay,
                                 quality,
                                 cost,
-                                "Selected from feasible available days; score $cost (lower is preferred). " +
-                                    "Long-run preference, recovery spacing and recorded lower-body work affect placement. " +
-                                    "Gym availability alone is a small preference, not evidence of a hard session.",
+                                "The day was chosen from your running days, to keep hard days apart and your long run where you prefer it. " +
+                                    "Demanding leg work you recorded is kept away from hard runs where possible. A gym day alone is not treated as a hard day.",
                             )
                     }
                 }

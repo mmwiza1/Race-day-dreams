@@ -251,6 +251,13 @@ internal fun IosRouteScreen(
                 createStrength = { nav.open(IosRoute.Programmes) },
                 openRaces = { nav.open(IosRoute.Races) },
             )
+        IosRoute.ActivityHistory ->
+            AppleHistoryScreen(
+                session,
+                { nav.open(IosRoute.StrengthRecord(it)) },
+                { nav.open(IosRoute.BoulderingDetail(it)) },
+                open = openActivity,
+            )
         IosRoute.Plan ->
             AppleRunningPlan(
                 session,
@@ -432,7 +439,7 @@ internal fun IosRouteScreen(
                         ProgressLink.STRENGTH_GOALS -> IosRoute.StrengthGoals
                         ProgressLink.STRENGTH_ANALYTICS -> IosRoute.StrengthAnalytics
                         ProgressLink.HEALTH -> IosRoute.Health
-                        ProgressLink.HISTORY -> IosRoute.Calendar()
+                        ProgressLink.HISTORY -> IosRoute.ActivityHistory
                         ProgressLink.BODY_WEIGHT,
                         ProgressLink.BODY_GUIDANCE -> IosRoute.Body
                     }
@@ -837,6 +844,7 @@ private fun IosHome(
                     today,
                     { route -> iosQuickRoute(state, route)?.let(nav::open) },
                     { session.services.checkIns.keepAsPlanned(it) },
+                    { session.services.checkIns.acceptAdvice(it.session.id, it.option) },
                 )
             },
             partlyDoneThisWeek =
@@ -857,7 +865,7 @@ private fun IosHome(
             weekly = { nav.open(IosRoute.Weekly) },
             baseline = { nav.open(IosRoute.Baseline) },
             assessment = { nav.open(IosRoute.Assessment) },
-            history = { nav.open(IosRoute.Calendar()) },
+            history = { nav.open(IosRoute.ActivityHistory) },
             plan = { nav.open(IosRoute.Plan) },
             workout = { nav.open(IosRoute.Calendar(workoutId = it)) },
             record = record,
@@ -867,6 +875,7 @@ private fun IosHome(
             openUnfinished = openUnfinished,
             acknowledgeFeasibility = { session.services.settings.acknowledgeFeasibility(it) },
             keepNote = { session.services.checkIns.keepAsPlanned(it) },
+            chooseNote = { session.services.checkIns.acceptAdvice(it.session.id, it.option) },
         )
     }
 }

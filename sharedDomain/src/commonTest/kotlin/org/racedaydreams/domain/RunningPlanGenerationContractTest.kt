@@ -269,7 +269,7 @@ class RunningPlanGenerationContractTest {
             )
         assertEquals(3, schedule.days()!!.size)
         assertTrue(schedule.cost() > 0)
-        assertTrue(schedule.explanation()!!.contains("Gym availability alone"))
+        assertTrue(schedule.explanation()!!.contains("A gym day alone"))
     }
 
     @Test

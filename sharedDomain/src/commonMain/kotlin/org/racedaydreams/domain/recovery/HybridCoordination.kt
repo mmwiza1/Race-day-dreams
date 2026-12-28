@@ -10,6 +10,7 @@ import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseMetadata.BodyArea
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
 
 /**
  * 0.30: how running, strength and climbing share a week. It adds no fatigue score and never
@@ -42,6 +43,8 @@ object HybridCoordination {
         val demands: Set<Demand>,
         val done: Boolean = false,
         val race: Boolean = false,
+        /** The programme already cut it to one set an exercise, as it does beside a race. */
+        val eased: Boolean = false,
     ) {
         val demanding: Boolean
             get() = demands.any { it != Demand.GENERAL }
@@ -53,7 +56,14 @@ object HybridCoordination {
         LEGS_AND_RUN,
         GRIP_AND_PULL,
         NO_EASIER_DAY,
+        /** 0.37: three or more days in a row that are hard on the legs, whichever sport asks. */
+        LEG_DAYS_IN_A_ROW,
+        /** 0.37 (COACH-01): two weeks without one day free of training. */
+        NO_REST_DAY,
     }
+
+    /** One change the app can make when the athlete accepts it, and undo until that day. */
+    data class Choice(val session: Session, val option: Option)
 
     data class Advice(
         val kind: Kind,
@@ -64,10 +74,16 @@ object HybridCoordination {
         val headline: String,
         val why: String,
         val options: List<String>,
+        /** What the app can do about it now; [options] are the athlete's own alternatives. */
+        val choices: List<Choice> = emptyList(),
     ) {
-        /** Two set training days that clash again every week. */
+        /** Set training days that clash again every week. */
         val weekly: Boolean
-            get() = kind == Kind.LEGS_AND_RUN || kind == Kind.GRIP_AND_PULL
+            get() =
+                kind == Kind.LEGS_AND_RUN ||
+                    kind == Kind.GRIP_AND_PULL ||
+                    kind == Kind.LEG_DAYS_IN_A_ROW ||
+                    kind == Kind.NO_REST_DAY
 
         /**
          * What "keep as planned" remembers: these sessions or, for set training days, the weekly
@@ -75,7 +91,8 @@ object HybridCoordination {
          */
         val key: String
             get() =
-                if (weekly)
+                if (kind == Kind.NO_REST_DAY) "$kind:weekly"
+                else if (weekly)
                     "$kind:weekly:" +
                         sessions
                             .map { "${it.sport}-${it.date.getDayOfWeek()}" }
@@ -89,6 +106,15 @@ object HybridCoordination {
     const val HORIZON_DAYS = 7L
     /** Home speaks up only this close to the day, when a choice is still practical. */
     const val HOME_DAYS = 3L
+    private const val KEEP = "Keep it as planned"
+    /** This many days in a row with training is worth pointing out. */
+    const val REST_WINDOW = 14
+    /** [review] looks this far back and ahead for a day without training. */
+    const val DAYS_BACK = 7L
+    const val DAYS_AHEAD = 13L
+    /** Fewer demanding days than this in the next week is mostly easy training, by choice. */
+    private const val DEMANDING_WEEK = 3
+    private const val LEG_DAYS = 3
 
     // ---- What each session asks for ----
 
@@ -137,6 +163,7 @@ object HybridCoordination {
                 workout.definition().slots().map { it.exercise() to (it.target()?.sets() ?: 0) },
             )
             .with(workout.definition().structure()?.blocks.orEmpty())
+            .copy(eased = workout.definition().slots().all { (it.target()?.sets() ?: 2) <= 1 })
 
     /** 0.35: runs and stations together are one hard session, not a run and a gym workout. */
     private fun Session.with(blocks: List<WorkoutBlock>): Session =
@@ -197,9 +224,9 @@ object HybridCoordination {
     // ---- What to say about the days ahead ----
 
     /**
-     * Advice for today and the next six days, soonest first. [sessions] holds planned sessions and
-     * those done in the last two days. Someone who trains in one sport gets nothing here: their own
-     * programme already spaces its sessions.
+     * Advice for today and the next six days, soonest first. [sessions] holds planned sessions up
+     * to [DAYS_AHEAD] and those done in the last [DAYS_BACK] days. Someone who trains in one sport
+     * gets nothing here: their own programme already spaces its sessions.
      */
     fun review(sessions: List<Session>, season: RaceSeason, today: LocalDate): List<Advice> {
         val first = today.toEpochDay()
@@ -217,14 +244,22 @@ object HybridCoordination {
                     ?: grip(session, near)
             if (advice != null) out += advice
         }
-        noEasierDay(ahead, first)?.let { out += it }
+        for (run in ahead) if (run.sport == Sport.RUN) legsYesterday(run, near)?.let { out += it }
+        legDaysInARow(near, first)?.let { row ->
+            // One note about the row says it all; its pairs are not repeated.
+            val ids = row.sessions.map { it.id }.toSet()
+            out.removeAll { it.kind == Kind.LEGS_AND_RUN && it.sessions.all { s -> s.id in ids } }
+            out += row
+        }
+        (noRestDay(sessions, first) ?: noEasierDay(ahead, first))?.let { out += it }
         // One grip clash is reported once, not from both sides.
         return out.distinctBy { advice -> advice.kind to advice.sessions.map { it.id }.toSet() }
             .sortedWith(compareBy<Advice> { it.date.toEpochDay() }.thenBy { it.kind.ordinal })
     }
 
     private fun beforeRace(s: Session, season: RaceSeason, today: LocalDate): Advice? {
-        if (!s.demanding) return null
+        // Asking for less when the plan already asks for little would only be noise.
+        if (!s.demanding || s.eased && Demand.LOWER_BODY !in s.demands) return null
         val race =
             season.ahead(today).firstOrNull {
                 val days = it.date.toEpochDay() - s.date.toEpochDay()
@@ -248,18 +283,32 @@ object HybridCoordination {
                 "Heavy leg work can leave your legs sore on race day. Upper-body and light work is fine."
             else "You will race better if you arrive fresh. Easy movement is fine.",
             if (s.sport == Sport.CLIMB)
-                listOf("Climb easily and stop early", "Climb after the race", "Keep it as planned")
-            else
-                listOf(
-                    "Do the upper-body part only",
-                    "Use lighter weights and fewer sets",
-                    "Keep it as planned",
-                ),
+                listOf("Climb easily and stop early", "Climb after the race", KEEP)
+            else listOf("Do the upper-body part only", "Use lighter weights", KEEP),
+            choices(s, rest = true),
         )
     }
 
     private fun afterRace(s: Session, season: RaceSeason, today: LocalDate): Advice? {
-        if (!s.demanding) return null
+        val yesterday =
+            season.races.firstOrNull {
+                it.date.plusDays(1) == s.date &&
+                    it.distance.kilometres() > 10 &&
+                    it.state != RaceState.CANCELLED &&
+                    it.state != RaceState.MISSED
+            }
+        if (yesterday != null)
+            return Advice(
+                Kind.AFTER_RACE,
+                s.date,
+                listOf(s),
+                "${s.title} is the day after ${yesterday.title.ifBlank { "your race" }}",
+                "A full day off is a good default after a long race. Tiredness can last longer than soreness.",
+                listOf("Go for an easy walk instead", KEEP),
+                listOf(Choice(s, Option.REST)),
+            )
+        // Asking for less when the plan already asks for little would only be noise.
+        if (!s.demanding || s.eased && Demand.LOWER_BODY !in s.demands) return null
         val race =
             season.races
                 .filter {
@@ -289,7 +338,8 @@ object HybridCoordination {
             if (Demand.LOWER_BODY in s.demands)
                 "Your running is easy while you recover, so hard leg work here would work against it."
             else "The whole body is still recovering in the first few days after a race.",
-            listOf("Keep it light", "Wait until you feel recovered", "Keep it as planned"),
+            listOf("Keep it light", "Wait until you feel recovered", KEEP),
+            choices(s, rest = true),
         )
     }
 
@@ -314,8 +364,125 @@ object HybridCoordination {
             listOf(
                 "Move the strength session",
                 "Do the upper-body part and leave the leg work",
-                "Keep both",
+                KEEP,
             ),
+            choices(s) + choices(run),
+        )
+    }
+
+    /** The athlete's own recorded work counts, planned or not: hard legs before a hard run. */
+    private fun legsYesterday(run: Session, near: List<Session>): Advice? {
+        if (Demand.LOWER_BODY !in run.demands || run.race) return null
+        val done =
+            near.firstOrNull {
+                it.done &&
+                    Demand.LOWER_BODY in it.demands &&
+                    run.date.toEpochDay() - it.date.toEpochDay() == 1L
+            } ?: return null
+        return Advice(
+            Kind.LEGS_AND_RUN,
+            run.date,
+            listOf(run, done),
+            "Your legs worked hard the day before your ${run.title.lowercase()}",
+            "You recorded ${if (done.sport == Sport.RUN) "a hard run" else "demanding leg work"}. Tired legs can make the run harder than planned.",
+            listOf("Move the run by a day or two", "Start easy and decide after the warm-up", KEEP),
+            choices(run),
+        )
+    }
+
+    private fun choices(s: Session, rest: Boolean = false): List<Choice> =
+        if (s.done || s.race) emptyList()
+        else
+            listOfNotNull(
+                    when (s.sport) {
+                        Sport.RUN ->
+                            if (Demand.HIGH_INTENSITY in s.demands) Option.EASY_INSTEAD
+                            else if (Demand.LONG_ENDURANCE in s.demands) Option.SHORTER else null
+                        Sport.STRENGTH -> Option.FEWER_SETS
+                        Sport.CLIMB -> null
+                    },
+                    Option.REST.takeIf { rest },
+                )
+                .map { Choice(s, it) }
+
+    private fun legDaysInARow(near: List<Session>, first: Long): Advice? {
+        val hard = near.filter { Demand.LOWER_BODY in it.demands && !it.race }
+        val days = hard.map { it.date.toEpochDay() }.toSet()
+        val start =
+            (first - 2 until first + HORIZON_DAYS).firstOrNull { d ->
+                d - 1 !in days && (0 until LEG_DAYS).all { d + it in days } && d + LEG_DAYS > first
+            } ?: return null
+        val end = generateSequence(start) { it + 1 }.takeWhile { it in days }.last()
+        val row =
+            hard.filter { it.date.toEpochDay() in start..end }.sortedBy { it.date.toEpochDay() }
+        val open = row.filter { !it.done && it.date.toEpochDay() >= first }
+        // A day inside the row gives the most relief; the athlete picks which sport gives way.
+        val inside = open.filter { it.date.toEpochDay() in start + 1..end }.ifEmpty { open }
+        val gym = inside.firstOrNull { it.sport == Sport.STRENGTH }
+        val run = inside.firstOrNull { it.sport == Sport.RUN }
+        val pick = gym ?: run ?: return null
+        return Advice(
+            Kind.LEG_DAYS_IN_A_ROW,
+            pick.date,
+            listOf(pick) + (row - pick),
+            "${end - start + 1} days in a row are hard on your legs",
+            row.map { it.title }.distinct().joinToString(", ").replaceFirstChar { it.uppercase() } +
+                ". Each is fine alone. An easier day between them helps you do the important ones well.",
+            listOf("Move one of them to a day after an easy day", KEEP),
+            listOfNotNull(gym, run).flatMap { choices(it) },
+        )
+    }
+
+    /**
+     * COACH-01: complete rest, not only an easier day. Past days count only when something was
+     * recorded, so missing records are never read as training. It suggests the day that costs
+     * least.
+     */
+    private fun noRestDay(sessions: List<Session>, first: Long): Advice? {
+        val trained =
+            sessions
+                .filter {
+                    if (it.done) it.date.toEpochDay() <= first else it.date.toEpochDay() >= first
+                }
+                .groupBy { it.date.toEpochDay() }
+        val back = (1..DAYS_BACK).takeWhile { first - it in trained }.count()
+        val ahead = (0..DAYS_AHEAD).takeWhile { first + it in trained }.count()
+        if (back + ahead < REST_WINDOW || ahead < HORIZON_DAYS) return null
+        val week = (first until first + HORIZON_DAYS).associateWith { trained.getValue(it) }
+        val demanding = week.values.count { day -> day.any { it.demanding } }
+        if (demanding < DEMANDING_WEEK) return null
+        // Leaving out the only session of a day makes it a rest day. Key sessions stay.
+        val open =
+            week.values
+                .mapNotNull { it.singleOrNull() }
+                .filter { !it.done && !it.race && Demand.LOWER_BODY !in it.demands }
+                // The same weekday every week, so the note stays about one day.
+                .sortedBy { it.date.getDayOfWeek() }
+        val picks =
+            listOfNotNull(
+                    open.firstOrNull { it.sport == Sport.RUN },
+                    open.firstOrNull { it.sport != Sport.RUN },
+                )
+                .ifEmpty {
+                    listOfNotNull(
+                        week.values
+                            .mapNotNull { it.singleOrNull() }
+                            .firstOrNull { !it.done && !it.race && it.sport != Sport.RUN }
+                    )
+                }
+        val pick = picks.firstOrNull() ?: return null
+        return Advice(
+            Kind.NO_REST_DAY,
+            pick.date,
+            picks,
+            "Two weeks without a rest day",
+            "You have training every day, and $demanding of the next 7 days are demanding. A day off gives your body time to adapt. Easy days help too, but they are not rest.",
+            listOf(
+                "Do two sessions on one day and leave the other free",
+                "Choose fewer training days in your programme",
+                KEEP,
+            ),
+            picks.map { Choice(it, Option.REST) },
         )
     }
 
@@ -342,11 +509,8 @@ object HybridCoordination {
                 if (other.done && other.sport == Sport.CLIMB)
                     "You climbed ${if (s.date == other.date) "the same day" else "the day before"}; how hard it was is not recorded."
                 else "Skin and fingers need easier days too.",
-            listOf(
-                "Leave out or lighten the pulling exercises",
-                "Leave a day between them",
-                "Keep both",
-            ),
+            listOf("Leave out or lighten the pulling exercises", "Leave a day between them", KEEP),
+            choices(if (s.sport == Sport.CLIMB && !other.done) other else s),
         )
     }
 
@@ -365,7 +529,8 @@ object HybridCoordination {
             listOf(pick),
             "No easier day in the next 7 days",
             "Every day has a demanding session. At least one easy or free day helps you absorb the training.",
-            listOf("Leave out one strength or climbing session", "Keep it light", "Keep the week"),
+            listOf("Move one session, so that a day is free or easy", KEEP),
+            choices(pick, rest = true),
         )
     }
 

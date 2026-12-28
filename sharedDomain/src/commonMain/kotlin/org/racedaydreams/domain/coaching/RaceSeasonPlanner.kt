@@ -143,7 +143,13 @@ object RaceSeasonPlanner {
             roles[race.id] = Role.WITHIN_TRAINING
         }
         return SeasonPlan(
-            if (races.size == 1) plan else describe(tidy(plan, prefs), races, roles),
+            if (races.size == 1) plan
+            else
+                describe(
+                    steady(tidy(plan, prefs), request.baseline().weeklyDistanceKm() ?: 0.0),
+                    races,
+                    roles,
+                ),
             roles,
         )
     }
@@ -377,6 +383,68 @@ object RaceSeasonPlanner {
             }
         }
         return TrainingPlan(plan.id(), plan.startDate(), plan.endDate(), plan.phases(), kept)
+    }
+
+    /**
+     * 0.37 (COACH-02): in the four weeks after a race, running returns in steps from what the
+     * recovery weeks held. A week rises by at most a fifth of the busiest week before the race,
+     * never passes that week, and stays clearly under it when another race is two weeks away.
+     * Coaching judgement: no study gives a safe rate. Quality sessions keep their content; easy and
+     * long runs shorten.
+     */
+    private fun steady(plan: TrainingPlan, usualKm: Double): TrainingPlan {
+        val races =
+            plan
+                .workouts()
+                .filter { it.category() == WorkoutCategory.RACE }
+                .map { it.date().toEpochDay() }
+                .sorted()
+        fun monday(day: LocalDate) = day.toEpochDay() - (day.getDayOfWeek().getValue() - 1)
+        val weeks =
+            plan
+                .workouts()
+                .filter { it.category() != WorkoutCategory.RACE }
+                .groupBy { monday(it.date()) }
+                .toList()
+                .sortedBy { it.first }
+                .associate { it.first to it.second.toMutableList() }
+        fun km(week: Long) = weeks[week]?.sumOf { it.distanceKm() ?: 0.0 } ?: 0.0
+        for ((week, workouts) in weeks) {
+            val last = races.lastOrNull { it < week } ?: continue
+            if (week - last > 28) continue
+            val busiest =
+                maxOf(usualKm, weeks.keys.filter { it <= last }.maxOfOrNull { km(it) } ?: 0.0)
+            val planned = km(week)
+            if (busiest <= 0 || planned <= 0) continue
+            val near = races.any { it - week in 7..14 }
+            val most =
+                minOf(
+                    busiest * if (near) .85 else 1.0,
+                    maxOf(km(week - 7), busiest * .4) + busiest * .2,
+                )
+            if (planned <= most + .05) continue
+            fun flexible(w: PlannedWorkout) =
+                w.category() == WorkoutCategory.LONG_RUN || w.category() == WorkoutCategory.EASY_RUN
+            val room = workouts.filter { flexible(it) }.sumOf { it.distanceKm() ?: 0.0 }
+            if (room <= 0) continue
+            val factor = maxOf(.6, (room - (planned - most)) / room)
+            for ((i, w) in workouts.withIndex()) if (flexible(w))
+                workouts[i] =
+                    shorter(
+                        w,
+                        factor,
+                        "Shorter for now: your running returns in steps after your race.",
+                    )
+        }
+        return TrainingPlan(
+            plan.id(),
+            plan.startDate(),
+            plan.endDate(),
+            plan.phases(),
+            (weeks.values.flatten() +
+                    plan.workouts().filter { it.category() == WorkoutCategory.RACE })
+                .sortedBy { it.date().toEpochDay() },
+        )
     }
 
     private fun restDays(km: Double) = if (km > 10) 2L else 1L

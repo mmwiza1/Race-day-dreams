@@ -41,11 +41,14 @@ class SettingsCoordinator<File>(
     fun primaryFocus(selected: PrimaryFocus, onSuccess: () -> Unit = {}) =
         operations.submit(onSuccess = onSuccess) { focus.save(selected) }
 
-    fun setting(key: String, value: String) =
-        operations.submit {
+    fun setting(key: String, value: String) {
+        val save = {
             require(key in setOf("calendar.view", "mass.unit", "provider.preference"))
             settings.putSetting(key, value)
         }
+        if (key == "calendar.view") operations.chooseCalendarView(value, save)
+        else operations.submit { save() }
+    }
 
     /** 0.31: the bar and plates of the plate calculator. */
     fun plates(setups: org.racedaydreams.domain.strength.PlateSetups) =

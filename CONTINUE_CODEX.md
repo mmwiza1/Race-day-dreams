@@ -20,7 +20,24 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.36.0-test1 / 54 published; nothing further authorised
+## Current work — 0.37 unified hybrid coaching (in progress)
+
+- Authorised by the owner: 23A to 23G, publication as 0.37.0-test1 / 55. Branch `feature/0.37-hybrid-coaching`. **Do not begin 0.38.**
+- `docs/hybrid-coaching-0.37/23A-INVESTIGATION.md` maps the planners and reproduces COACH-01 to 04, DATA-01, UX-02 and NAV-03.
+- `docs/hybrid-coaching-0.37/23B-RESEARCH-AND-POLICY.md` decides the rules and the pass marks. Extend the existing planners and `HybridCoordination`;
+  never add a second generator, a score or a combined workload number.
+- Compare before and after with `SeasonAssurance037Test` (`SEASON_OUT` writes the tables). The 0.36 results are in `data/before/`.
+- 23C is done: `23C-COORDINATION.md`. Notes can now offer a change (`CheckInCoordinator.acceptAdvice`), stored like a check-in change with
+  `advice` instead of `checkInId`: database 26, backup 19. A new install runs `onCreate`, so every migration must be added there too.
+- 23D is done: `23D-SEASON-AND-HYROX.md`; its rules are checks in `SeasonAssurance037Test`.
+- 23E is done: `23E-ADHERENCE-AND-EXPLANATIONS.md`. Every "planned or done" figure goes through `PlanSchedule`; never compare runs with the current plan alone.
+- 23F is done: `23F-ASSURANCE.md` has the comparison, weaker results, journeys, speed, walks and the seven-finding matrix. Walk `r37` in
+  `scripts/audit/walks`, `scripts/audit/season_charts.py` for the charts, a whole season on real storage in `CarryOver030Test`.
+- 23G is next: version 0.37.0 / 55 is set. Rehearse the signed update, run the full checks once on PR #116, rehearse promotion, merge with a clean
+  message, publish, verify the downloads, then add `PUBLICATION_EVIDENCE.md` by a documents-only PR.
+- PR #114 (Codex's showcase) stays separate.
+
+## Previous checkpoint — 0.36.0-test1 / 54 published
 
 - 0.36, checkpoints 22A to 22G, is complete. PR #113, release commit `9c591a842`, built from `6262e8af7`. Evidence:
   `docs/programme-intelligence-0.36/PUBLICATION_EVIDENCE.md`. **Do not begin 0.37 without the owner's approval.**

@@ -42,7 +42,11 @@ internal fun AppleWeeklyReview(
     ScreenHeader(Discipline.RUNNING, Glyph.CALENDAR, "Coaching", "Weekly review")
     val review = state.weeklyReview
     if (review == null)
-        Text("A weekly review appears with a running programme and available training evidence.")
+        WeeklyReviewWithoutPlan(
+            state,
+            AppleCalendarDates.today(),
+            appleHomePresentation(state).distance,
+        )
     else {
         val presentation = appleHomePresentation(state)
         SharedWeeklyReviewContent(

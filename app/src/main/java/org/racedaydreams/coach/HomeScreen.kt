@@ -22,6 +22,7 @@ internal fun HomeScreen(
     unfinished: List<org.racedaydreams.domain.presentation.UnfinishedWork> = emptyList(),
     acknowledgeFeasibility: ((String) -> Unit)? = null,
     keepNote: ((String) -> Unit)? = null,
+    chooseNote: ((org.racedaydreams.domain.recovery.HybridCoordination.Choice) -> Unit)? = null,
 ) =
     SharedHomeScreen(
         state,
@@ -33,6 +34,7 @@ internal fun HomeScreen(
                 gymNow = { quick("gym-now") },
                 unfinished = unfinished,
                 keepNote = keepNote,
+                chooseNote = chooseNote,
             )
         },
         weekly,
@@ -48,6 +50,7 @@ internal fun HomeScreen(
         openUnfinished = { quick(unfinishedRoute(it)) },
         acknowledgeFeasibility = acknowledgeFeasibility,
         keepNote = keepNote,
+        chooseNote = chooseNote,
     )
 
 internal fun unfinishedRoute(

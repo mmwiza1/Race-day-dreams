@@ -67,6 +67,8 @@ fun SharedHomeScreen(
     acknowledgeFeasibility: ((String) -> Unit)? = null,
     /** 0.30: remembers "keep as planned" for one coordination note. */
     keepNote: ((String) -> Unit)? = null,
+    /** 0.37: makes one change a note offers; undone from the check-in screen. */
+    chooseNote: ((org.racedaydreams.domain.recovery.HybridCoordination.Choice) -> Unit)? = null,
 ) {
     if (state.primaryFocus == org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH) {
         strengthContent()
@@ -89,6 +91,7 @@ fun SharedHomeScreen(
         openUnfinished,
         acknowledgeFeasibility,
         keepNote,
+        chooseNote,
     )
 }
 
@@ -110,6 +113,7 @@ private fun RunningTodayScreen(
     openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit,
     acknowledgeFeasibility: ((String) -> Unit)?,
     keepNote: ((String) -> Unit)?,
+    chooseNote: ((org.racedaydreams.domain.recovery.HybridCoordination.Choice) -> Unit)?,
 ) = CoachPage {
     val currentDate = presentation.currentDate()
     TodayHeader(presentation.dateLabel())
@@ -143,6 +147,9 @@ private fun RunningTodayScreen(
             )
         }
     val gymToday = state.gymProgramme?.workouts()?.firstOrNull { it.date() == currentDate }
+    // A gym session the athlete chose to rest from is not offered as the day's next step. A run
+    // they rest from has already left the plan.
+    val restingGym = gymToday != null && gymToday.id() in state.restedSessions(currentDate)
 
     val climbed = state.climbingSessions.any { it.date() == currentDate }
     val plannedClimb =
@@ -317,11 +324,14 @@ private fun RunningTodayScreen(
                 CompanionSession(
                     Discipline.STRENGTH,
                     Glyph.DUMBBELL,
-                    "Today's strength",
+                    if (restingGym) "Resting instead" else "Today's strength",
                     gym.definition().title(),
                     "${gym.definition().slots().size.let { if (it == 1) "1 exercise" else "$it exercises" }} · about ${gym.estimatedMinutes()} min",
                 ) {
-                    if (today == null) CoachButton("Start strength workout") { quick("gym-now") }
+                    if (restingGym) {
+                        // The change and its undo are in the check-in card below.
+                    } else if (today == null)
+                        CoachButton("Start strength workout") { quick("gym-now") }
                     else
                         OutlinedButton(
                             onClick = { quick("gym-now") },
@@ -349,6 +359,7 @@ private fun RunningTodayScreen(
             currentDate,
             if (hasRoute("calendar")) ({ quick("calendar") }) else null,
             keepNote?.let { keep -> { keep(note.key) } },
+            chooseNote,
         )
     }
 
@@ -476,6 +487,7 @@ private fun RunningTodayScreen(
         org.racedaydreams.domain.presentation.HomeCoachingSummary.from(
             state.weeklyReview,
             state.weeklyDecision != null,
+            lastWeekTraining(state, presentation.currentDate()).text(presentation.distance),
         )
     SharedHomeCoachingCard(summary, weekly)
 

@@ -55,6 +55,7 @@ fun NavGraphBuilder.homeGraph(
             unfinished = unfinished,
             acknowledgeFeasibility = model.settings::acknowledgeFeasibility,
             keepNote = { model.checkIns.keepAsPlanned(it) },
+            chooseNote = { model.checkIns.acceptAdvice(it.session.id, it.option) },
         )
     }
 }

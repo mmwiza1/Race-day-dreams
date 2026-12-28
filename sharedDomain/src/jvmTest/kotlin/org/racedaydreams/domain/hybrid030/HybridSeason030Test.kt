@@ -213,7 +213,15 @@ class HybridSeason030Test {
                     // race,
                     // and keeping the plan is always offered.
                     assertTrue(x.sessions.all { it in sessions })
-                    assertTrue(!subject.done && !subject.race && subject.sport != Sport.RUN)
+                    assertTrue(!subject.done && !subject.race)
+                    // Since 0.37 a run may be the one to ease, when a rest day or hard legs ask.
+                    if (subject.sport == Sport.RUN)
+                        assertTrue(
+                            x.kind == Kind.NO_REST_DAY ||
+                                x.kind == Kind.LEG_DAYS_IN_A_ROW ||
+                                x.kind == Kind.LEGS_AND_RUN && x.sessions.last().done
+                        )
+                    assertTrue(x.choices.none { it.session.done || it.session.race })
                     assertTrue(x.options.last().startsWith("Keep"))
                     assertTrue(x.date.toEpochDay() - today.toEpochDay() in 0..6)
                     if (shown.add(x.kind))
@@ -247,7 +255,8 @@ class HybridSeason030Test {
      */
     @Test
     fun keepingAWeeklyPatternHidesNoRaceOrRecoveryNote() {
-        val weekly = setOf(Kind.LEGS_AND_RUN, Kind.GRIP_AND_PULL)
+        val weekly =
+            setOf(Kind.LEGS_AND_RUN, Kind.GRIP_AND_PULL, Kind.LEG_DAYS_IN_A_ROW, Kind.NO_REST_DAY)
         var raised = 0
         for (a in athletes) {
             val world = build(a)

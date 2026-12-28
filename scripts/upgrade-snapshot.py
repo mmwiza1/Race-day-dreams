@@ -186,6 +186,38 @@ def _only_gained_columns(new, old, table):
     return len(now) > len(kept) and now[:len(kept)] == kept
 
 
+def _may_now_be_empty(new, old, table):
+    """Columns BASELINE requires and the seed does not, when that is the only difference; else none."""
+    before = old.execute(f'PRAGMA table_info("{table}")').fetchall()
+    after = new.execute(f'PRAGMA table_info("{table}")').fetchall()
+    relaxed = [b[1] for b, a in zip(before, after) if b[3] and not a[3]]
+
+    def text(connection):
+        sql = ' '.join(_original(connection, 'table', table)[0].split())
+        # Renaming a rebuilt table makes SQLite store its name in quotes.
+        sql = sql.replace(f'CREATE TABLE "{table}"', f'CREATE TABLE {table}', 1)
+        return sql.replace(' NOT NULL', '')
+
+    same = [(b[:3], b[4:]) for b in before] == [(a[:3], a[4:]) for a in after]
+    tightened = any(a[3] and not b[3] for b, a in zip(before, after))
+    return relaxed if same and not tightened and text(old) == text(new) else []
+
+
+def _with_required_columns(new, old, table, required):
+    """Rebuilds one table as BASELINE defines it; returns how many rows left a required column empty."""
+    names = ', '.join(f'"{name}"' for name in _columns(old, table))
+    filled = ' AND '.join(f'"{name}" IS NOT NULL' for name in required)
+    rows = new.execute(f'SELECT {names} FROM "{table}" WHERE {filled}').fetchall()
+    total = new.execute(f'SELECT COUNT(*) FROM "{table}"').fetchone()[0]
+    if total and not rows:
+        raise SystemExit(f'UPGRADE_SCHEMA {table}: the published app could not hold any seeded row')
+    new.execute(f'DROP TABLE "{table}"')
+    for sql in _original(old, 'table', table) + _original(old, 'index', table) + _original(old, 'trigger', table):
+        new.execute(sql)
+    new.executemany(f'INSERT INTO "{table}" ({names}) VALUES ({", ".join("?" * len(_columns(old, table)))})', rows)
+    return total - len(rows)
+
+
 def match_schema(fixture, baseline):
     for path in sorted((Path(fixture) / 'databases').glob('*')):
         if not path.is_file() or path.name.endswith(('-wal', '-shm', '-journal')):
@@ -207,7 +239,10 @@ def match_schema(fixture, baseline):
             differs = [key for key in wanted if found.get(key) != wanted[key]]
             grown = [name for kind, name in differs
                      if kind == 'table' and (kind, name) in found and _only_gained_columns(new, old, name)]
-            differs = [key for key in differs if key[1] not in grown]
+            relaxed = {name: _may_now_be_empty(new, old, name) for kind, name in differs
+                       if kind == 'table' and (kind, name) in found and name not in grown}
+            relaxed = {name: columns for name, columns in relaxed.items() if columns}
+            differs = [key for key in differs if key[1] not in grown and key[1] not in relaxed]
             differs += [key for key in extra if key[0] != 'table' and found[key][0] not in dropped]
             if differs:
                 raise SystemExit(f'UPGRADE_SCHEMA {path.name}: shared definitions differ: {differs}')
@@ -217,6 +252,10 @@ def match_schema(fixture, baseline):
             for name in grown:
                 unused = _without_new_columns(new, old, name)
                 print(f'UPGRADE_SCHEMA {path.name}: {name} without its new columns and the {unused} rows that use them')
+            for name, columns in relaxed.items():
+                unused = _with_required_columns(new, old, name, columns)
+                print(f'UPGRADE_SCHEMA {path.name}: {name} requires {", ".join(columns)} again, '
+                      f'without the {unused} rows that leave it empty')
             new.execute(f'PRAGMA user_version = {version}')
             new.commit()
             if _definitions(new) != wanted or new.execute('PRAGMA foreign_key_check').fetchall():

@@ -48,6 +48,27 @@ class CoachOperationRunner(
         mutableState.update(transform)
     }
 
+    /** A calendar view being saved. Reads that began earlier must not bring the old one back. */
+    private var chosenCalendarView: String? = null
+
+    /**
+     * Shows the view at once and saves it. Nothing else changed, so nothing is read again: with
+     * years of training that would keep the page waiting.
+     */
+    internal fun chooseCalendarView(view: String, save: () -> Unit) {
+        chosenCalendarView = view
+        update { it.copy(calendarView = view) }
+        scope.launch {
+            try {
+                serialiseDraftWrite(save)
+            } catch (failure: Exception) {
+                if (failure is CancellationException) throw failure
+                showFailure(failure)
+            }
+            if (chosenCalendarView == view) chosenCalendarView = null
+        }
+    }
+
     /** True while a mergeable refresh is queued and has not started reading. Main thread only. */
     private var mergeableRefreshWaiting = false
 
@@ -194,6 +215,7 @@ class CoachOperationRunner(
         snapshotsPublished++
         update {
             snapshot.copy(
+                calendarView = chosenCalendarView ?: snapshot.calendarView,
                 message = it.message,
                 savedProfileRevision = it.savedProfileRevision,
                 activitySync = it.activitySync,

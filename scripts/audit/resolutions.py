@@ -46,3 +46,12 @@ r("UX-03", D, R, "Resolved", "One name for each action on both platforms.")
 r("UX-04", D, R, "Resolved", "Gym Now leads with today's planned workout or a generated one, and offers a planned workout only when there is a programme.")
 r("UX-11", D, R, "Resolved", "Forms start from the current programme, or from at least three recorded workouts, and say so. Saved preferences are never changed.", "Experienced is never suggested.")
 r("UI-05", D, R, "Resolved", "Strength programme and Gym Now pages share one header, button order and Back.", "Application-wide forms are 0.38 work.")
+
+R = "0.37.0"
+r("COACH-01", D, R, "Resolved", "Training on 14 days in a row with demanding days ahead raises one note that offers a rest day; the athlete can take, undo or decline it. Notes and explanations now say that easy running is not rest.", "Seven chosen training days are still filled: the example season has 9 full rest days in 26 weeks unless the athlete takes the offer.")
+r("COACH-02", D, R, "Resolved", "Demanding leg sessions no longer sit before a hard run unless strength comes first (19 to 0 in the example season), stretches of three hard leg days fell from 37 days to 0, and running after a race never passes the earlier busiest week for four weeks.", "Strength first keeps 19 such pairs by choice; the app points them out.")
+r("COACH-03", D, R, "Resolved", "A 24-week marathon plan grows past the 16-week one, 45.2 to 55.1 km at its busiest, inside the same weekly and long-run limits. 10K and half marathon plans hold on purpose and say why.", "Plan length alone never adds running.")
+r("COACH-04", D, R, "Resolved", "Running inside HYROX workouts starts in week 7 instead of 15 and grows to 1,800 m instead of 1,200. If no part simulation fits, the plan says so and how to add one. Weeks without stations beside a race are explained.", "It restarts at 800 m after the last half marathon. No study tests how much is best.")
+r("DATA-01", D, R, "Resolved", "Each day counts against the plan in force on that day. Runs before a plan, accepted rest, skipped, moved and duplicate runs are each counted once and correctly.", "A run before the plan counts only if the athlete links it.")
+r("UX-02", D, R, "Resolved", "A week without planned runs says so and shows what was recorded. Without a running plan, Home and the weekly review describe last week.")
+r("NAV-03", D, R, "Resolved", "Calendar opens on this week, today first, with a button to next week. Recorded training is behind View activity history on both platforms.", "A view chosen earlier is kept.")

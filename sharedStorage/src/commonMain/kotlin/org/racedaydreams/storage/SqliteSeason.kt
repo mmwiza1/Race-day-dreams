@@ -265,7 +265,7 @@ class SqliteSeason(private val database: SqlDatabase) {
             "INSERT OR REPLACE INTO wellbeing_adjustments(id,check_in_id,payload) VALUES(?,?,?)",
             listOf(
                 SqlValue.Text(value.id),
-                SqlValue.Text(value.checkInId),
+                value.checkInId?.let { SqlValue.Text(it) } ?: SqlValue.Null,
                 SqlValue.Text(GymStoredJson.write(SeasonArchiveJson.adjustment(value))),
             ),
         )

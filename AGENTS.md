@@ -175,6 +175,18 @@ generate workouts.
 - Never claim that a generated workout is scientifically proven because its principles are supported.
 - Do not repeat research that is still covered by a maintained document. Conditioning: `docs/conditioning-0.34/18A-RESEARCH-AND-POLICY.md`.
   Strength goals: `docs/strength-goals-0.33/17A-RESEARCH-AND-ARCHITECTURE.md`.
+  Several sports and races together: `docs/hybrid-coaching-0.37/23B-RESEARCH-AND-POLICY.md`.
+
+### Coaching across sports (0.37)
+
+- One set of planners. Extend `RaceSeasonPlanner`, `OriginalTrainingPlanGenerator`, `ProgrammeGeneration` and `HybridCoordination`; never add
+  a second generator, a readiness score or one number for all training.
+- The app recommends, the athlete decides. A note may offer a change, which must be undoable and touch only the chosen session.
+- Every "planned or done" figure goes through `PlanSchedule`: a day counts against the plan in force that day.
+- After a change to generation, run `SeasonAssurance037Test` with `SEASON_CHECK=1`, compare it with `docs/hybrid-coaching-0.37/data/after`, and
+  report results that got worse as clearly as those that improved.
+- When a migration changes an existing table, rehearse the signed update from the published version before starting the full checks.
+  `scripts/upgrade-snapshot.py match-schema` refuses kinds of change it does not know, and publication would stop there.
 
 ## Progress updates — standing owner preference
 

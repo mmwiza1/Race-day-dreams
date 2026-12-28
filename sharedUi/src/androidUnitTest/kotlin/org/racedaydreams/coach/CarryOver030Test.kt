@@ -9,8 +9,11 @@ import kotlin.test.*
 import kotlinx.coroutines.*
 import org.racedaydreams.coach.application.*
 import org.racedaydreams.domain.*
+import org.racedaydreams.domain.activity.*
 import org.racedaydreams.domain.baseline.RunnerBaseline
 import org.racedaydreams.domain.coaching.*
+import org.racedaydreams.domain.presentation.DashboardAnalytics
+import org.racedaydreams.domain.presentation.PlanSchedule
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.wellbeing.*
 import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
@@ -26,7 +29,13 @@ class CarryOver030Test {
     private val now = Instant.parse("2027-03-01T09:00:00Z")
     private val ids = AtomicInteger()
 
-    private fun tick() = now.plusSeconds(ids.incrementAndGet().toLong())
+    /** The day the app was last opened; saved versions carry its date, as they do on a phone. */
+    private var opened = monday
+
+    private fun tick() =
+        now.plusSeconds(
+            (opened.toEpochDay() - monday.toEpochDay()) * 86400L + ids.incrementAndGet()
+        )
 
     private fun id() = "id-${ids.incrementAndGet()}"
 
@@ -56,6 +65,7 @@ class CarryOver030Test {
                 workoutDecisions = context.sessionDecisions(),
                 checkIns = season.checkIns(),
                 adjustments = season.adjustments(),
+                activities = activities.activities(),
                 races = season.season().races,
             )
 
@@ -108,6 +118,7 @@ class CarryOver030Test {
 
     /** One launch of the app: every value is read from the file again. */
     private fun launch(day: LocalDate = monday, block: App.() -> Unit) {
+        opened = day
         val db = JdbcDatabase("jdbc:sqlite:${file.path}")
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
         try {
@@ -403,6 +414,165 @@ class CarryOver030Test {
             ok { checkIns.undo(state.adjustments.single().id) }
             assertTrue(on(day)!!.category() in structured)
         }
+    }
+
+    private fun ran(id: String, date: LocalDate, km: Double, planned: String? = null) =
+        ActivityRecord(
+            id,
+            SourceIdentity("manual", id, null),
+            date.atTime(8, 0).toInstant(java.time.ZoneOffset.UTC),
+            date.atTime(9, 0).toInstant(java.time.ZoneOffset.UTC),
+            java.time.ZoneOffset.UTC,
+            java.time.ZoneOffset.UTC,
+            km * 1000,
+            null,
+            null,
+            null,
+            null,
+            null,
+            null,
+            "",
+            emptyList(),
+            emptyList(),
+            planned,
+            null,
+        )
+
+    /** Due, completed, skipped and missed in the week from [start], as Progress counts them. */
+    private fun App.adherence(start: LocalDate): DashboardAnalytics.PlanCompletion {
+        val runs = activities.activities()
+        return DashboardAnalytics.planCompletion(
+            PlanSchedule.of(
+                    coaching.versions(),
+                    workouts(),
+                    runs.mapNotNull { it.plannedWorkoutId() }.toSet(),
+                )
+                .workouts,
+            runs,
+            context.sessionDecisions(),
+            DashboardAnalytics.Window(start, start.plusDays(6)),
+            day,
+        )
+    }
+
+    /**
+     * 0.37 23F: one season as it is lived. Runs are done, missed, moved, skipped and added; races
+     * are added, reordered and finished; the runner is unwell and comes back; the plan is rebuilt
+     * and the phone replaced. What happened in the past never changes because of any of it.
+     */
+    @Test
+    fun aSeasonKeepsItsHistoryThroughEveryChange() {
+        val first = race("First", LocalDate.of(2027, 5, 9))
+        val third = race("Third", LocalDate.of(2027, 5, 23))
+        launch {
+            profiles.save(profile(*usual))
+            ok { plans.saveRace(first) }
+            ok { plans.generatePlan() }
+            val week = workouts().filter { it.date() < monday.plusDays(7) }
+            assertEquals(4, week.size)
+            activities.upsertManualActivity(ran("done", week[0].date(), 6.0, week[0].id()))
+            activities.upsertManualActivity(ran("extra", monday, 4.0))
+            ok { runner.refresh() }
+        }
+        val saturday = monday.plusDays(5)
+        launch(saturday) {
+            // Thursday was missed. Saturday's run is skipped by choice; Sunday's is still to come.
+            ok { plans.changeWorkout(on(saturday)!!.id()) }
+            assertEquals(DashboardAnalytics.PlanCompletion(2, 1, 1, 1), adherence(monday))
+        }
+        val second = monday.plusDays(7)
+        val expected = DashboardAnalytics.PlanCompletion(3, 1, 1, 2)
+        launch(second) {
+            assertEquals(expected, adherence(monday))
+            val tuesday = on(second.plusDays(1))!!
+            ok { plans.changeWorkout(tuesday.id(), second.plusDays(2)) }
+            assertEquals(tuesday.id(), on(second.plusDays(2))!!.id())
+            // Another race and a new order of importance, then the plan is updated for them.
+            ok { plans.saveRace(third) }
+            ok { plans.saveRace(first.copy(priority = RacePriority.C)) }
+            ok { plans.updateForRaces() }
+            assertEquals(3, workouts().count { it.category() == WorkoutCategory.RACE })
+            assertEquals(expected, adherence(monday))
+        }
+        val ill = second.plusDays(3)
+        launch(ill) {
+            ok { checkIns.checkIn(Feeling.UNWELL, emptySet()) }
+            ok { checkIns.accept(on(ill)!!.id(), Option.REST) }
+            assertNull(on(ill))
+        }
+        launch(ill) {
+            // Opening the app again, or rebuilding, never repeats the choice or loses it.
+            ok { plans.generatePlan() }
+            assertNull(on(ill))
+            assertEquals(1, season.adjustments().size)
+            assertEquals(expected, adherence(monday))
+        }
+        val back = ill.plusDays(12)
+        launch(back) {
+            ok { plans.reportInterruption(ill, back, "Illness") }
+            ok { checkIns.checkIn(Feeling.GOOD, emptySet()) }
+            ok { plans.generatePlan() }
+            assertEquals(1, season.adjustments().size)
+            assertEquals(expected, adherence(monday))
+            // Rest the runner accepted is not a missed run.
+            assertEquals(1, adherence(second).skipped)
+        }
+        val after = first.goal.raceDate()!!.plusDays(1)
+        launch(after) {
+            activities.upsertManualActivity(ran("race", first.goal.raceDate()!!, 21.1))
+            val finished =
+                state.races
+                    .single { it.id == "First" }
+                    .copy(
+                        state = RaceState.COMPLETED,
+                        activityId = "race",
+                        effort = RaceEffort.HARD,
+                    )
+            ok { plans.saveRace(finished) }
+            ok { plans.updateForRaces() }
+            val easyDays = workouts().filter { it.date() in after..after.plusDays(6) }
+            assertTrue(easyDays.none { it.category() in structured })
+            assertEquals(
+                setOf(third.goal.raceDate(), main),
+                workouts()
+                    .filter { it.category() == WorkoutCategory.RACE && it.date() >= after }
+                    .map { it.date() }
+                    .toSet(),
+            )
+        }
+        launch(after.plusDays(1)) {
+            ok { plans.generatePlan() }
+            // A finished race stays finished, and its result is not counted twice.
+            assertEquals(RaceState.COMPLETED, state.races.single { it.id == "First" }.state)
+            assertEquals(3, activities.activities().size)
+            assertEquals(expected, adherence(monday))
+            val bytes = SqliteApplicationBackup(db).encode(tick())
+            val before =
+                listOf(
+                    coaching.versions(),
+                    season.season().races,
+                    season.adjustments(),
+                    season.checkIns(),
+                    context.sessionDecisions(),
+                    activities.activities().map { it.id() to it.plannedWorkoutId() },
+                    profiles.load(),
+                )
+            SqliteDataLifecycle(db, file.parent, { "restored" }, ::id).restoreApplication(bytes)
+            ok { runner.refresh() }
+            assertEquals(
+                before,
+                listOf(
+                    coaching.versions(),
+                    season.season().races,
+                    season.adjustments(),
+                    season.checkIns(),
+                    context.sessionDecisions(),
+                    activities.activities().map { it.id() to it.plannedWorkoutId() },
+                    profiles.load(),
+                ),
+            )
+        }
+        launch(after.plusDays(1)) { assertEquals(expected, adherence(monday)) }
     }
 
     /**

@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.coaching
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import kotlin.math.floor
 import kotlin.math.max
@@ -175,6 +176,7 @@ object WeeklyCoaching {
         )
 
     @JvmStatic
+    @JvmOverloads
     fun review(
         version: PlanVersion,
         history: List<PlanVersion>,
@@ -187,6 +189,8 @@ object WeeklyCoaching {
         decisions: List<WorkoutDecision>,
         confidence: BaselineConfidence,
         assessments: List<AssessmentResult>,
+        /** Runs replaced by rest the athlete accepted: neither planned nor missed. */
+        rested: Set<String> = emptySet(),
     ): Review {
         val end = coachingMonday(today)
         val from = end.minusDays(7)
@@ -248,9 +252,13 @@ object WeeklyCoaching {
         val recordedHeavy = StrengthAnalytics.hardLowerBodyDates(strength)
         val difficult = mutableMapOf<DayOfWeek, MutableSet<LocalDate>>()
         val moved = mutableMapOf<DayOfWeek, Int>()
+        // A rebuilt plan repeats accepted rest under a new identity; the day is what was rested.
+        val restDays =
+            decisions.filter { it.workoutId() in rested }.map { it.originalDate() }.toSet()
         val reviewedWorkouts = version.plan().workouts().toMutableList()
         for (d in decisions) if (
             d.kind() == WorkoutDecision.Kind.SKIPPED &&
+                d.originalDate() !in restDays &&
                 d.workoutId() in original &&
                 reviewedWorkouts.none { it.id() == d.workoutId() }
         )
@@ -258,10 +266,6 @@ object WeeklyCoaching {
         for (w in reviewedWorkouts) {
             if (w.category() == WorkoutCategory.RACE) continue
             val a = actual[w.id()]
-            if (!coachingBefore(w.date(), from) && coachingBefore(w.date(), end)) {
-                planned++
-                if (a != null && coachingBefore(coachingDate(a), end)) completed++
-            }
             if (coachingBefore(w.date(), window) || !coachingBefore(w.date(), end)) continue
             val first = original[w.id()] ?: w
             val wasMoved = first.date() != w.date() || a != null && coachingDate(a) != first.date()
@@ -305,6 +309,30 @@ object WeeklyCoaching {
                 }
             }
         }
+        // DATA-01: a rebuilt plan does not hide what the plan before it asked for that week, and a
+        // new
+        // plan asks for nothing before it began.
+        val asked =
+            org.racedaydreams.domain.presentation.PlanSchedule.of(
+                    (history + version).distinctBy { it.id() },
+                    version.plan().workouts(),
+                    actual.keys,
+                )
+                .workouts
+        val skipped =
+            decisions
+                .filter {
+                    it.kind() == WorkoutDecision.Kind.SKIPPED && it.originalDate() !in restDays
+                }
+                .distinctBy { it.originalDate() }
+                .mapNotNull { original[it.workoutId()] }
+        for (w in (asked + skipped).distinctBy { it.id() }) {
+            if (w.category() == WorkoutCategory.RACE || w.id() in rested) continue
+            if (coachingBefore(w.date(), from) || !coachingBefore(w.date(), end)) continue
+            val a = actual[w.id()]
+            planned++
+            if (a != null && coachingBefore(coachingDate(a), end)) completed++
+        }
         for ((day, weeks) in difficult.entries.sortedBy { it.key.getValue() }) if (weeks.size >= 3)
             observations.add(
                 "$day was missed or moved in ${weeks.size} of the last four weeks (${moved[day] ?: 0} moved and completed). Consider editing your regular days; no catch-up mileage is suggested."
@@ -333,12 +361,13 @@ object WeeklyCoaching {
         val consistent = planned >= 2 && completed == planned
         val explicitSkips =
             decisions
-                .count {
+                .filter {
                     it.kind() == WorkoutDecision.Kind.SKIPPED &&
                         !coachingBefore(it.originalDate(), window) &&
                         coachingBefore(it.originalDate(), end)
                 }
-                .toLong()
+                .distinctBy { it.originalDate() }
+                .size
         if (explicitSkips > 0)
             observations.add(
                 "$explicitSkips sessions were explicitly skipped; this is distinct from an unrecorded workout."

@@ -59,6 +59,8 @@ object PostRaceRecovery {
                     base.copy(
                         easyOnlyDays = base.easyOnlyDays + 2,
                         noHardDays = base.noHardDays + 3,
+                        // 0.37: the plan already returns in steps, so harder means shorter too.
+                        easyCapKm = minOf(base.easyCapKm, 6.0),
                     )
                 else
                     base.copy(

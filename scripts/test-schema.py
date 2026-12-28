@@ -82,8 +82,8 @@ def create_schema(connection, version=14, frozen=False):
 def migrate_to_latest(connection, target=14):
     old = connection.execute("PRAGMA user_version").fetchone()[0]
     # Match the Java preflight guard before running any intermediate DDL.
-    if target not in (14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25) or old < 1 or old >= target:
-        raise ValueError("Only explicit upgrades to historical 14–24 or current 25 are supported")
+    if target not in (14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26) or old < 1 or old >= target:
+        raise ValueError("Only explicit upgrades to historical 14–25 or current 26 are supported")
     # SQLiteOpenHelper invokes the whole onUpgrade in one transaction. A failure
     # in the second migration must roll back the first migration as well.
     with connection:
@@ -471,7 +471,7 @@ class AnnotationMigrationSchemaTest(unittest.TestCase):
             db.close()
 
     def test_unsupported_source_and_target_paths_are_rejected_before_writes(self):
-        for source, target in ((0,6), (6,6), (99,6), (1,2), (2,2), (1,11), (2,11), (1,26), (2,26), (14,14)):
+        for source, target in ((0,6), (6,6), (99,6), (1,2), (2,2), (1,11), (2,11), (1,27), (2,27), (14,14)):
             with self.subTest(source=source, target=target):
                 db = self.make_v2()
                 try:
@@ -1302,6 +1302,27 @@ class HyroxSeasonSchemaTest(unittest.TestCase):
         db.execute('CREATE TABLE season_races_next (conflict TEXT)');db.commit()
         with self.assertRaises(sqlite3.OperationalError):migrate_to_latest(db,25)
         self.assertEqual(24,db.execute('PRAGMA user_version').fetchone()[0]);db.close()
+
+class AdviceChoiceSchemaTest(unittest.TestCase):
+    def test_every_supported_upgrade_keeps_choices_and_check_ins(self):
+        for old in range(1,26):
+            with self.subTest(old=old):
+                db=sqlite3.connect(':memory:');create_schema(db,old)
+                if old>=21:
+                    db.execute("INSERT INTO wellbeing_check_ins VALUES('c',1,'{}')")
+                    db.execute("INSERT INTO wellbeing_adjustments VALUES('a','c','{}')");db.commit()
+                before=db.execute('SELECT * FROM wellbeing_adjustments').fetchall() if old>=21 else []
+                migrate_to_latest(db,26)
+                self.assertEqual(before,db.execute('SELECT * FROM wellbeing_adjustments').fetchall())
+                db.execute("INSERT INTO wellbeing_adjustments VALUES('b',NULL,'{}')")
+                with self.assertRaises(sqlite3.IntegrityError):db.execute("INSERT INTO wellbeing_adjustments VALUES('x','missing','{}')")
+                self.assertEqual([],db.execute('PRAGMA foreign_key_check').fetchall())
+                self.assertEqual('ok',db.execute('PRAGMA integrity_check').fetchone()[0]);db.close()
+    def test_failed_migration_keeps_schema_twenty_five(self):
+        db=sqlite3.connect(':memory:');create_schema(db,25)
+        db.execute('CREATE TABLE wellbeing_adjustments_next (conflict TEXT)');db.commit()
+        with self.assertRaises(sqlite3.OperationalError):migrate_to_latest(db,26)
+        self.assertEqual(25,db.execute('PRAGMA user_version').fetchone()[0]);db.close()
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

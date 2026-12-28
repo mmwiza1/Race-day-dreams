@@ -230,13 +230,23 @@ class RaceSeason030Test {
             pace(alone.plan) - pace(planB.plan) <= 2,
             "${pace(alone.plan)} vs ${pace(planB.plan)}",
         )
-        // Training away from the tune-ups is untouched.
-        val same =
+        // Training away from the tune-ups is untouched. Since 0.37 running returns in steps in the
+        // four weeks after a race: easy and long runs may be shorter, never longer or harder.
+        val later =
             planB.plan.workouts().filter {
                 it.date().toEpochDay() > day(5, 6).toEpochDay() &&
                     it.category() != WorkoutCategory.RACE
             }
-        assertTrue(alone.plan.workouts().containsAll(same))
+        val usual = alone.plan.workouts().associateBy { it.date() }
+        for (w in later) {
+            val planned = usual.getValue(w.date())
+            if (w == planned) continue
+            assertTrue(w.date().toEpochDay() <= day(5, 30).toEpochDay(), "${w.date()}")
+            assertEquals(planned.category(), w.category())
+            assertTrue(w.category() in setOf(WorkoutCategory.EASY_RUN, WorkoutCategory.LONG_RUN))
+            assertTrue(w.distanceKm()!! < planned.distanceKm()!!)
+        }
+        assertTrue(later.any { it == usual[it.date()] })
         show("B. Marathon (A) with a 10K (C) and a half marathon (B)", planB.plan, planB.roles)
 
         // C: well separated main races each get a build.

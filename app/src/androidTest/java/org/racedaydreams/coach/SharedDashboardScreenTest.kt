@@ -210,8 +210,9 @@ class SharedDashboardScreenTest {
         movingSeconds: Long?,
         planned: String? = null,
         provider: String = "rdd",
+        hour: Int = 12,
     ): ActivityRecord {
-        val start = date.atTime(12, 0).atZone(ZoneId.systemDefault()).toInstant()
+        val start = date.atTime(hour, 0).atZone(ZoneId.systemDefault()).toInstant()
         return ActivityRecord(
             id,
             SourceIdentity(provider, id, null),
@@ -588,7 +589,8 @@ class SharedDashboardScreenTest {
                 activities =
                     listOf(
                         run("monday", monday, 5_000.0, 1_500, planned = "a"),
-                        run("no-distance", today, null, null, provider = "gpx"),
+                        // Another time of day: on a Monday the same hour would make them one run.
+                        run("no-distance", today, null, null, provider = "gpx", hour = 6),
                     ),
                 plannedWorkouts = listOf(planned("a", monday), planned("b", monday.plusDays(6))),
             )
@@ -621,6 +623,7 @@ class SharedDashboardScreenTest {
         compose
             .onNode(
                 hasText(friendlyDate(monday), substring = true) and
+                    hasText("5.0 km", substring = true) and
                     hasAnyAncestor(hasTestTag("week-runs"))
             )
             .performScrollTo()

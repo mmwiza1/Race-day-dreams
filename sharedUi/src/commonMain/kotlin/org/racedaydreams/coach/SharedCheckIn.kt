@@ -285,7 +285,11 @@ internal fun HomeCheckInCard(
         }
     if (changed.isNotEmpty())
         SemanticCard(Tile.Insight) {
-            Text("Changed after your check-in", style = MaterialTheme.typography.titleMedium)
+            Text(
+                if (changed.all { it.checkInId != null }) "Changed after your check-in"
+                else "Changes you chose",
+                style = MaterialTheme.typography.titleMedium,
+            )
             changed.forEach {
                 Text(
                     (if (it.targetDate == today) "Today" else "Tomorrow") +
@@ -336,6 +340,7 @@ fun StrengthHomeNotes(
     today: LocalDate,
     quick: (String) -> Unit,
     keepNote: ((String) -> Unit)?,
+    choose: ((HybridCoordination.Choice) -> Unit)? = null,
 ) {
     if (state.intendedStrengthDay(today, today))
         SemanticCard(Tile.Planned) {
@@ -365,6 +370,7 @@ fun StrengthHomeNotes(
             today,
             { quick("calendar") },
             keepNote?.let { keep -> { keep(note.key) } },
+            choose,
         )
     }
     ActionGroup(null) {
@@ -374,6 +380,17 @@ fun StrengthHomeNotes(
     }
 }
 
+/** For example "Easy run instead: Thursday's intervals" as one plain button. */
+private fun HybridCoordination.Choice.title(today: LocalDate): String {
+    val day =
+        when (session.date.toEpochDay() - today.toEpochDay()) {
+            0L -> "today"
+            1L -> "tomorrow"
+            else -> WeekAtAGlance.dayLabel(session.date)
+        }
+    return "${option.label}: ${session.title}, $day"
+}
+
 /** One coordination note at a time; keeping the plan is always the quickest answer. */
 @Composable
 internal fun HybridAdviceCard(
@@ -381,6 +398,7 @@ internal fun HybridAdviceCard(
     today: LocalDate,
     openCalendar: (() -> Unit)?,
     keep: (() -> Unit)?,
+    choose: ((HybridCoordination.Choice) -> Unit)? = null,
 ) =
     SemanticCard(Tile.Insight) {
         Text(
@@ -397,7 +415,26 @@ internal fun HybridAdviceCard(
             modifier = Modifier.semantics { heading() },
         )
         Text(advice.why)
-        advice.options.forEach { Text("• $it", style = MaterialTheme.typography.bodyMedium) }
+        if (choose != null)
+            advice.choices.forEach { choice ->
+                OutlinedButton({ choose(choice) }, Modifier.fillMaxWidth().heightIn(min = 48.dp)) {
+                    Text(choice.title(today))
+                }
+                Text(effect(choice.option), style = MaterialTheme.typography.bodySmall)
+            }
+        if (choose != null && advice.choices.isNotEmpty())
+            Text(
+                "Only the session you choose changes, and you can undo it until its day is over.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+        val others = advice.options.filterNot { it.startsWith("Keep it as planned") }
+        if (others.isNotEmpty())
+            Text(
+                "${if (choose != null && advice.choices.isNotEmpty()) "Or" else "You could"}: " +
+                    others.joinToString("; ") { it.replaceFirstChar { c -> c.lowercase() } } +
+                    ".",
+                style = MaterialTheme.typography.bodyMedium,
+            )
         FlowActions(
             listOfNotNull(
                 keep?.let {

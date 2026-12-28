@@ -8,6 +8,7 @@ import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
 import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
 import org.racedaydreams.domain.diagnostics.Diagnostics
+import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.recovery.HybridCoordination.Session
 import org.racedaydreams.domain.recovery.HybridCoordination.Sport
 import org.racedaydreams.domain.recovery.RecoveryProgrammeProposal
@@ -61,57 +62,79 @@ class CheckInCoordinator(
 
     fun accept(sessionId: String, option: Option) =
         operations.submit("Changed. You can undo this until the session.") {
-            val state = operations.current
             val checkIn =
                 requireNotNull(CheckInGuidance.current(season.checkIns(), today())) {
                     "Check in again first: your last answer has expired."
                 }
-            val session =
-                requireNotNull(
-                    state.trainingSessions(today()).firstOrNull { it.id == sessionId && !it.done }
-                ) {
-                    "This session has changed. Look at it again first."
-                }
-            require(
-                season.adjustments().none { it.targetId == sessionId && it.isActive(today()) }
-            ) {
-                "You have already changed this session. Undo that first."
-            }
-            measured("accept", option) {
-                coaching.transaction(
-                    object : CoachingTransaction {
-                        override fun run() {
-                            // A choice waiting for this day is replaced by the new one.
-                            season
-                                .adjustments()
-                                .filter {
-                                    it.target == session.target() &&
-                                        it.targetDate == session.date &&
-                                        it.isCurrent(today())
-                                }
-                                .forEach { season.saveAdjustment(it.copy(reversed = true)) }
-                            season.saveAdjustment(
-                                AcceptedAdjustment(
-                                    newId(),
-                                    checkIn.id,
-                                    now(),
-                                    session.target(),
-                                    session.id,
-                                    session.date,
-                                    option,
-                                    change(session, option),
-                                )
-                            )
-                        }
-                    }
-                )
-            }
+            apply(sessionId, option, checkIn.id, null)
         }
 
+    /** 0.37: a change offered by a note about how the sessions of the week fit together. */
+    fun acceptAdvice(sessionId: String, option: Option) =
+        operations.submit("Changed. You can undo this until the session.") {
+            val note =
+                requireNotNull(
+                    operations.current.hybridAdvice(today()).firstOrNull { advice ->
+                        advice.choices.any { it.session.id == sessionId && it.option == option }
+                    }
+                ) {
+                    "Your training has changed. Look at it again first."
+                }
+            apply(sessionId, option, null, note.kind)
+        }
+
+    private fun apply(
+        sessionId: String,
+        option: Option,
+        checkInId: String?,
+        advice: HybridCoordination.Kind?,
+    ) {
+        val state = operations.current
+        val session =
+            requireNotNull(
+                state.trainingSessions(today()).firstOrNull { it.id == sessionId && !it.done }
+            ) {
+                "This session has changed. Look at it again first."
+            }
+        require(season.adjustments().none { it.targetId == sessionId && it.isActive(today()) }) {
+            "You have already changed this session. Undo that first."
+        }
+        measured("accept", option) {
+            coaching.transaction(
+                object : CoachingTransaction {
+                    override fun run() {
+                        // A choice waiting for this day is replaced by the new one.
+                        season
+                            .adjustments()
+                            .filter {
+                                it.target == session.target() &&
+                                    it.targetDate == session.date &&
+                                    it.isCurrent(today())
+                            }
+                            .forEach { season.saveAdjustment(it.copy(reversed = true)) }
+                        season.saveAdjustment(
+                            AcceptedAdjustment(
+                                newId(),
+                                checkInId,
+                                now(),
+                                session.target(),
+                                session.id,
+                                session.date,
+                                option,
+                                change(session, option, advice != null),
+                                advice = advice,
+                            )
+                        )
+                    }
+                }
+            )
+        }
+    }
+
     /** Applies the change and names the version that holds the original. */
-    private fun change(session: Session, option: Option): String? =
+    private fun change(session: Session, option: Option, note: Boolean): String? =
         when (session.sport) {
-            Sport.RUN -> changeRun(session, option)
+            Sport.RUN -> changeRun(session, option, note)
             Sport.STRENGTH ->
                 if (option == Option.FEWER_SETS)
                     revise { programme, protected ->
@@ -135,7 +158,7 @@ class CheckInCoordinator(
 
     private fun climb(id: String) = season.climbs().firstOrNull { it.id == id }
 
-    private fun changeRun(session: Session, option: Option): String {
+    private fun changeRun(session: Session, option: Option, note: Boolean): String {
         val current = requireNotNull(coaching.current()) { "No current plan." }
         val original = current.plan().workouts().first { it.id() == session.id }
         requireOpen(original.id())
@@ -143,7 +166,7 @@ class CheckInCoordinator(
         saveRuns(
             current,
             current.plan().workouts().mapNotNull { if (it.id() == original.id()) changed else it },
-            "Runner chose \"${option.label}\" after a check-in",
+            "Runner chose \"${option.label}\" after a ${if (note) "note about the week" else "check-in"}",
         )
         if (changed == null) decide(original.id(), current.id(), original.date(), null)
         return current.id()
@@ -291,7 +314,7 @@ class CheckInCoordinator(
         ) {
             "Your programme has changed since, so there is nothing to undo."
         }
-        saveRuns(current, others + original, "Runner undid a change made after a check-in")
+        saveRuns(current, others + original, "Runner undid a change they had chosen")
         // A later decision that keeps the original day replaces the earlier "skipped" one.
         if (saved.option == Option.REST)
             decide(original.id(), current.id(), original.date(), original.date())

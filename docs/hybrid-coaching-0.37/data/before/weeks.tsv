@@ -1,0 +1,307 @@
+season	week	monday	race	run km	long run km	key runs	gym sessions	hard leg sets	all leg sets	other sets	single-leg sets	goal lift sets	HYROX	in-workout run m	conditioning	complete rest days	easy running days	demanding leg days in a row
+Three halves, balanced, 60 min	1	2027-01-04		32.1	14.4	TEMPO_THRESHOLD_RUN	3	5	19	30	2	5	HYROX stations	0	0	0	2	3
+Three halves, balanced, 60 min	2	2027-01-11		34.3	15.4	TEMPO_THRESHOLD_RUN	3	5	19	27	2	5	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	3	2027-01-18		36.7	16.0	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	4	2027-01-25		29.3	12.8	TEMPO_THRESHOLD_RUN	3	6	14	29	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	5	2027-02-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	6	2027-02-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	7	2027-02-15		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	8	2027-02-22		31.1	12.8	TEMPO_THRESHOLD_RUN	3	6	14	29	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	9	2027-03-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	10	2027-03-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	11	2027-03-15		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	12	2027-03-22		31.1	12.8	TEMPO_THRESHOLD_RUN	3	6	14	29	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	13	2027-03-29		41.5	16.0	RACE_PACE_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	14	2027-04-05		41.5	16.0	RACE_PACE_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 60 min	15	2027-04-12		41.5	16.0	TEMPO_THRESHOLD_RUN	3	6	12	29	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, balanced, 60 min	16	2027-04-19		33.3	12.8	RACE_PACE_RUN	3	6	12	29	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, balanced, 60 min	17	2027-04-26		41.5	16.0	RACE_PACE_RUN	3	6	10	30	0	6	HYROX runs and stations	1200	0	0	2	4
+Three halves, balanced, 60 min	18	2027-05-03	First half (B)	18.6	0.0	RACE_PACE_RUN	3	3	11	17	2	3	Easy station practice	0	0	0	2	4
+Three halves, balanced, 60 min	19	2027-05-10	Main half (A)	5.2	0.0		3	2	3	19	1	0		0	0	2	1	1
+Three halves, balanced, 60 min	20	2027-05-17		22.4	0.0		3	3	6	16	1	1		0	0	1	3	1
+Three halves, balanced, 60 min	21	2027-05-24	Third half (B)	19.2	0.0		3	3	9	19	2	3	Easy station practice	0	0	0	3	1
+Three halves, balanced, 60 min	22	2027-05-31		24.0	0.0		3	3	6	16	1	1		0	0	1	3	1
+Three halves, balanced, 60 min	23	2027-06-07		32.3	10.9		3	6	12	29	0	6	HYROX runs and stations	800	0	0	3	1
+Three halves, balanced, 60 min	24	2027-06-14		43.1	14.0	INTERVALS	3	6	10	29	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, balanced, 60 min	25	2027-06-21	Invented HYROX (B)	13.0	0.0		3	3	9	19	2	3	Easy station practice	0	0	1	2	2
+Three halves, balanced, 60 min	26	2027-06-28		0.0	0.0		3	5	9	23	1	4		0	0	4	0	1
+Three halves, balanced, 45 min	1	2027-01-04		32.1	14.4	TEMPO_THRESHOLD_RUN	3	4	14	22	0	4	HYROX stations	0	0	0	2	3
+Three halves, balanced, 45 min	2	2027-01-11		34.3	15.4	TEMPO_THRESHOLD_RUN	3	4	14	19	0	4	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	3	2027-01-18		36.7	16.0	TEMPO_THRESHOLD_RUN	3	6	16	23	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	4	2027-01-25		29.3	12.8	TEMPO_THRESHOLD_RUN	3	6	14	19	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	5	2027-02-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	23	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	6	2027-02-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	20	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	7	2027-02-15		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	23	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	8	2027-02-22		31.1	12.8	TEMPO_THRESHOLD_RUN	3	6	14	19	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	9	2027-03-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	23	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	10	2027-03-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	20	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	11	2027-03-15		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	23	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	12	2027-03-22		31.1	12.8	TEMPO_THRESHOLD_RUN	3	6	14	19	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	13	2027-03-29		41.5	16.0	RACE_PACE_RUN	3	6	16	23	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	14	2027-04-05		41.5	16.0	RACE_PACE_RUN	3	6	16	20	0	6	HYROX stations	0	0	0	2	4
+Three halves, balanced, 45 min	15	2027-04-12		41.5	16.0	TEMPO_THRESHOLD_RUN	3	6	12	19	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, balanced, 45 min	16	2027-04-19		33.3	12.8	RACE_PACE_RUN	3	6	12	19	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, balanced, 45 min	17	2027-04-26		41.5	16.0	RACE_PACE_RUN	3	6	10	20	0	6	HYROX runs and stations	1200	0	0	2	4
+Three halves, balanced, 45 min	18	2027-05-03	First half (B)	18.6	0.0	RACE_PACE_RUN	3	3	9	15	0	3	Easy station practice	0	0	0	2	4
+Three halves, balanced, 45 min	19	2027-05-10	Main half (A)	5.2	0.0		3	1	2	15	1	0		0	0	2	1	1
+Three halves, balanced, 45 min	20	2027-05-17		22.4	0.0		3	2	4	12	1	1		0	0	1	3	0
+Three halves, balanced, 45 min	21	2027-05-24	Third half (B)	19.2	0.0		3	3	7	17	0	3	Easy station practice	0	0	0	3	1
+Three halves, balanced, 45 min	22	2027-05-31		24.0	0.0		3	2	4	12	1	1		0	0	1	3	0
+Three halves, balanced, 45 min	23	2027-06-07		32.3	10.9		3	6	12	19	0	6	HYROX runs and stations	800	0	0	3	1
+Three halves, balanced, 45 min	24	2027-06-14		43.1	14.0	INTERVALS	3	6	10	19	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, balanced, 45 min	25	2027-06-21	Invented HYROX (B)	13.0	0.0		3	3	7	17	0	3	Easy station practice	0	0	1	2	2
+Three halves, balanced, 45 min	26	2027-06-28		0.0	0.0		3	5	9	14	1	4		0	0	4	0	1
+Three halves, running first, 60 min	1	2027-01-04		32.1	14.4	TEMPO_THRESHOLD_RUN	3	4	18	26	0	4	HYROX stations	0	0	0	2	3
+Three halves, running first, 60 min	2	2027-01-11		34.3	15.4	TEMPO_THRESHOLD_RUN	3	4	18	23	0	4	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	3	2027-01-18		36.7	16.0	TEMPO_THRESHOLD_RUN	3	5	15	27	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	4	2027-01-25		29.3	12.8	TEMPO_THRESHOLD_RUN	3	5	13	23	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	5	2027-02-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	5	15	27	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	6	2027-02-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	5	15	24	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	7	2027-02-15		38.8	16.0	TEMPO_THRESHOLD_RUN	3	5	15	27	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	8	2027-02-22		31.1	12.8	TEMPO_THRESHOLD_RUN	3	5	13	23	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	9	2027-03-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	5	15	27	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	10	2027-03-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	5	15	24	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	11	2027-03-15		38.8	16.0	TEMPO_THRESHOLD_RUN	3	5	15	27	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	12	2027-03-22		31.1	12.8	TEMPO_THRESHOLD_RUN	3	5	13	23	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	13	2027-03-29		41.5	16.0	RACE_PACE_RUN	3	5	15	27	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	14	2027-04-05		41.5	16.0	RACE_PACE_RUN	3	5	15	24	0	5	HYROX stations	0	0	0	2	4
+Three halves, running first, 60 min	15	2027-04-12		41.5	16.0	TEMPO_THRESHOLD_RUN	3	5	11	23	0	5	HYROX runs and stations	800	0	0	2	4
+Three halves, running first, 60 min	16	2027-04-19		33.3	12.8	RACE_PACE_RUN	3	5	11	23	0	5	HYROX runs and stations	800	0	0	2	4
+Three halves, running first, 60 min	17	2027-04-26		41.5	16.0	RACE_PACE_RUN	3	5	9	24	0	5	HYROX runs and stations	1200	0	0	2	4
+Three halves, running first, 60 min	18	2027-05-03	First half (B)	18.6	0.0	RACE_PACE_RUN	3	3	9	16	0	3	Easy station practice	0	0	0	2	4
+Three halves, running first, 60 min	19	2027-05-10	Main half (A)	5.2	0.0		3	2	3	16	1	0		0	0	2	1	1
+Three halves, running first, 60 min	20	2027-05-17		22.4	0.0		3	2	4	15	1	1		0	0	1	3	0
+Three halves, running first, 60 min	21	2027-05-24	Third half (B)	19.2	0.0		3	3	7	18	0	3	Easy station practice	0	0	0	3	1
+Three halves, running first, 60 min	22	2027-05-31		24.0	0.0		3	2	4	15	1	1		0	0	1	3	0
+Three halves, running first, 60 min	23	2027-06-07		32.3	10.9		3	5	11	23	0	5	HYROX runs and stations	800	0	0	3	1
+Three halves, running first, 60 min	24	2027-06-14		43.1	14.0	INTERVALS	3	5	9	23	0	5	HYROX runs and stations	800	0	0	2	4
+Three halves, running first, 60 min	25	2027-06-21	Invented HYROX (B)	13.0	0.0		3	3	7	18	0	3	Easy station practice	0	0	1	2	2
+Three halves, running first, 60 min	26	2027-06-28		0.0	0.0		3	5	9	19	0	4		0	0	4	0	1
+Three halves, strength first, 60 min	1	2027-01-04		32.1	14.4	TEMPO_THRESHOLD_RUN	3	5	17	29	2	5	HYROX stations	0	0	0	2	3
+Three halves, strength first, 60 min	2	2027-01-11		34.3	15.4	TEMPO_THRESHOLD_RUN	3	5	17	26	2	5	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	3	2027-01-18		36.7	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	4	2027-01-25		29.3	12.8	TEMPO_THRESHOLD_RUN	3	6	14	26	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	5	2027-02-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	6	2027-02-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	27	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	7	2027-02-15		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	8	2027-02-22		31.1	12.8	TEMPO_THRESHOLD_RUN	3	6	14	26	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	9	2027-03-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	10	2027-03-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	27	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	11	2027-03-15		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	12	2027-03-22		31.1	12.8	TEMPO_THRESHOLD_RUN	3	6	14	26	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	13	2027-03-29		41.5	16.0	RACE_PACE_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	14	2027-04-05		41.5	16.0	RACE_PACE_RUN	3	6	16	27	0	6	HYROX stations	0	0	0	2	4
+Three halves, strength first, 60 min	15	2027-04-12		41.5	16.0	TEMPO_THRESHOLD_RUN	3	6	12	26	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, strength first, 60 min	16	2027-04-19		33.3	12.8	RACE_PACE_RUN	3	6	12	26	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, strength first, 60 min	17	2027-04-26		41.5	16.0	RACE_PACE_RUN	3	6	10	27	0	6	HYROX runs and stations	1200	0	0	2	4
+Three halves, strength first, 60 min	18	2027-05-03	First half (B)	18.6	0.0	RACE_PACE_RUN	3	3	9	19	0	3	Easy station practice	0	0	0	2	4
+Three halves, strength first, 60 min	19	2027-05-10	Main half (A)	5.2	0.0		3	1	2	18	1	0		0	0	2	1	1
+Three halves, strength first, 60 min	20	2027-05-17		22.4	0.0		3	2	4	16	1	1		0	0	1	3	0
+Three halves, strength first, 60 min	21	2027-05-24	Third half (B)	19.2	0.0		3	3	7	21	0	3	Easy station practice	0	0	0	3	1
+Three halves, strength first, 60 min	22	2027-05-31		24.0	0.0		3	2	4	16	1	1		0	0	1	3	0
+Three halves, strength first, 60 min	23	2027-06-07		32.3	10.9		3	6	12	26	0	6	HYROX runs and stations	800	0	0	3	1
+Three halves, strength first, 60 min	24	2027-06-14		43.1	14.0	INTERVALS	3	6	10	26	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, strength first, 60 min	25	2027-06-21	Invented HYROX (B)	13.0	0.0		3	3	7	21	0	3	Easy station practice	0	0	1	2	2
+Three halves, strength first, 60 min	26	2027-06-28		0.0	0.0		3	5	9	21	1	4		0	0	4	0	1
+Three halves, interrupted, 60 min	1	2027-01-04		32.1	14.4	TEMPO_THRESHOLD_RUN	3	5	19	30	2	5	HYROX stations	0	0	0	2	3
+Three halves, interrupted, 60 min	2	2027-01-11		34.3	15.4	TEMPO_THRESHOLD_RUN	3	5	19	27	2	5	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	3	2027-01-18		36.7	16.0	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	4	2027-01-25		29.3	12.8	TEMPO_THRESHOLD_RUN	3	6	14	29	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	5	2027-02-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	6	2027-02-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	7	2027-02-15		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	8	2027-02-22		31.1	12.8	TEMPO_THRESHOLD_RUN	3	6	14	29	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	9	2027-03-01		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	10	2027-03-08		38.8	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	11	2027-03-15		34.9	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	12	2027-03-22		37.3	16.0	TEMPO_THRESHOLD_RUN	3	6	14	31	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	13	2027-03-29		39.7	16.0	TEMPO_THRESHOLD_RUN	3	6	16	30	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	14	2027-04-05		32.0	12.8	TEMPO_THRESHOLD_RUN	3	6	16	33	0	6	HYROX stations	0	0	0	2	4
+Three halves, interrupted, 60 min	15	2027-04-12		42.6	16.2	RACE_PACE_RUN	3	6	10	29	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, interrupted, 60 min	16	2027-04-19		45.1	17.2	TEMPO_THRESHOLD_RUN	3	6	14	27	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, interrupted, 60 min	17	2027-04-26		45.1	17.2	RACE_PACE_RUN	3	6	13	30	0	6	HYROX runs and stations	1200	0	0	2	4
+Three halves, interrupted, 60 min	18	2027-05-03	First half (B)	20.4	0.0	RACE_PACE_RUN	3	3	9	19	2	3	Easy station practice	0	0	0	2	3
+Three halves, interrupted, 60 min	19	2027-05-10	Main half (A)	5.7	0.0		3	2	3	19	1	0		0	0	2	1	1
+Three halves, interrupted, 60 min	20	2027-05-17		23.8	0.0		3	3	6	16	1	1		0	0	1	3	1
+Three halves, interrupted, 60 min	21	2027-05-24	Third half (B)	21.0	0.0		3	3	7	19	2	3	Easy station practice	0	0	0	3	1
+Three halves, interrupted, 60 min	22	2027-05-31		24.0	0.0		3	3	6	16	1	1		0	0	1	3	1
+Three halves, interrupted, 60 min	23	2027-06-07		35.1	11.7		3	6	14	27	0	6	HYROX runs and stations	800	0	0	3	1
+Three halves, interrupted, 60 min	24	2027-06-14		46.7	14.6	INTERVALS	3	6	12	29	0	6	HYROX runs and stations	800	0	0	2	4
+Three halves, interrupted, 60 min	25	2027-06-21	Invented HYROX (B)	14.0	0.0		3	3	7	19	2	3	Easy station practice	0	0	1	2	2
+Three halves, interrupted, 60 min	26	2027-06-28		0.0	0.0		3	5	9	23	1	4		0	0	4	0	1
+Beginner runner, 10K	1	2027-01-04		12.1	5.5		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	2	2027-01-11		12.9	6.1		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	3	2027-01-18		13.7	6.7		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	4	2027-01-25		11.0	5.4		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	5	2027-02-01		14.8	7.4		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	6	2027-02-08		15.7	7.9		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	7	2027-02-15		16.8	8.4		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	8	2027-02-22		13.5	6.7		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	9	2027-03-01		18.0	9.0		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	10	2027-03-08		19.2	9.6		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	11	2027-03-15		20.7	10.3		0	0	0	0	0	0		0	0	4	2	1
+Beginner runner, 10K	12	2027-03-22	10K (A)	8.2	0.0		0	0	0	0	0	0		0	0	4	2	1
+Experienced runner, marathon	1	2027-01-04		49.9	21.5	PROGRESSION_RUN	2	4	12	12	6	0		0	0	0	3	1
+Experienced runner, marathon	2	2027-01-11		53.0	23.0		2	4	12	12	6	0		0	0	0	4	1
+Experienced runner, marathon	3	2027-01-18		55.3	24.5	PROGRESSION_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	4	2027-01-25		44.4	19.6		2	6	15	11	7	0		0	0	0	4	1
+Experienced runner, marathon	5	2027-02-01		55.3	24.9	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	6	2027-02-08		58.2	26.2	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	7	2027-02-15		60.4	27.2	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	8	2027-02-22		48.6	21.8	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	9	2027-03-01		60.4	27.2	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	10	2027-03-08		60.4	27.2	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	11	2027-03-15		60.4	27.2	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	12	2027-03-22		48.6	21.8	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	13	2027-03-29		60.4	27.2	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	14	2027-04-05		60.4	27.2	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	15	2027-04-12		60.4	27.2	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	16	2027-04-19		48.5	21.8	RACE_PACE_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	17	2027-04-26		63.6	28.0	RACE_PACE_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	18	2027-05-03		65.2	28.0	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	19	2027-05-10		65.2	28.0	RACE_PACE_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	20	2027-05-17		52.1	22.4	RACE_PACE_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	21	2027-05-24		65.2	28.0	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	22	2027-05-31		52.0	19.6	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	3	2
+Experienced runner, marathon	23	2027-06-07		42.5	0.0	TEMPO_THRESHOLD_RUN	2	6	15	11	7	0		0	0	0	4	2
+Experienced runner, marathon	24	2027-06-14	Marathon (A)	17.7	0.0		2	1	3	8	1	0		0	0	1	3	1
+Strength only	1	2027-01-04		0.0	0.0		4	6	32	45	11	4		0	0	3	0	1
+Strength only	2	2027-01-11		0.0	0.0		4	6	32	45	11	4		0	0	3	0	1
+Strength only	3	2027-01-18		0.0	0.0		4	9	33	44	9	6		0	0	3	0	1
+Strength only	4	2027-01-25		0.0	0.0		4	9	33	44	9	6		0	0	3	0	1
+Strength only	5	2027-02-01		0.0	0.0		4	9	33	44	9	6		0	0	3	0	1
+Strength only	6	2027-02-08		0.0	0.0		4	9	33	44	9	6		0	0	3	0	1
+Strength only	7	2027-02-15		0.0	0.0		4	9	33	44	9	6		0	0	3	0	1
+Strength only	8	2027-02-22		0.0	0.0		4	9	33	44	9	6		0	0	3	0	1
+Strength only	9	2027-03-01		0.0	0.0		4	9	33	44	9	6		0	0	3	0	1
+Strength only	10	2027-03-08		0.0	0.0		4	9	33	44	9	6		0	0	3	0	1
+Strength only	11	2027-03-15		0.0	0.0		4	10	33	44	9	7		0	0	3	0	1
+Strength only	12	2027-03-22		0.0	0.0		4	10	33	44	9	7		0	0	3	0	1
+Running-first hybrid, half	1	2027-01-04		27.9	12.6	TEMPO_THRESHOLD_RUN	2	2	6	20	4	0		0	0	1	2	2
+Running-first hybrid, half	2	2027-01-11		30.0	13.5	TEMPO_THRESHOLD_RUN	2	2	6	20	4	0		0	0	1	2	2
+Running-first hybrid, half	3	2027-01-18		32.1	14.4	TEMPO_THRESHOLD_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	4	2027-01-25		25.6	11.5	TEMPO_THRESHOLD_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	5	2027-02-01		34.3	15.4	TEMPO_THRESHOLD_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	6	2027-02-08		36.7	16.0	TEMPO_THRESHOLD_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	7	2027-02-15		37.3	16.0	TEMPO_THRESHOLD_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	8	2027-02-22		29.9	12.8	TEMPO_THRESHOLD_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	9	2027-03-01		37.3	16.0	TEMPO_THRESHOLD_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	10	2027-03-08		37.3	16.0	TEMPO_THRESHOLD_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	11	2027-03-15		39.7	16.0	RACE_PACE_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	12	2027-03-22		31.7	12.8	TEMPO_THRESHOLD_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	13	2027-03-29		40.0	16.0	RACE_PACE_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	14	2027-04-05		40.0	16.0	RACE_PACE_RUN	2	3	8	19	5	0		0	0	1	2	2
+Running-first hybrid, half	15	2027-04-12		30.0	0.0	RACE_PACE_RUN	2	3	8	19	5	0		0	0	1	3	2
+Running-first hybrid, half	16	2027-04-19	Half (A)	10.0	0.0		2	2	6	4	3	0		0	0	2	2	1
+Strength-first hybrid, 10K	1	2027-01-04		18.0	8.8	TEMPO_THRESHOLD_RUN	4	6	32	45	11	4		0	0	0	1	2
+Strength-first hybrid, 10K	2	2027-01-11		19.2	9.6	TEMPO_THRESHOLD_RUN	4	6	32	45	11	4		0	0	0	1	2
+Strength-first hybrid, 10K	3	2027-01-18		20.7	10.3	TEMPO_THRESHOLD_RUN	4	9	33	44	9	6		0	0	0	1	2
+Strength-first hybrid, 10K	4	2027-01-25		16.4	8.2	TEMPO_THRESHOLD_RUN	4	9	33	44	9	6		0	0	0	1	2
+Strength-first hybrid, 10K	5	2027-02-01		22.0	11.0	TEMPO_THRESHOLD_RUN	4	9	33	44	9	6		0	0	0	1	2
+Strength-first hybrid, 10K	6	2027-02-08		23.6	11.8	TEMPO_THRESHOLD_RUN	4	9	33	44	9	6		0	0	0	1	2
+Strength-first hybrid, 10K	7	2027-02-15		25.2	12.0	TEMPO_THRESHOLD_RUN	4	9	33	44	9	6		0	0	0	1	2
+Strength-first hybrid, 10K	8	2027-02-22		20.2	9.6	TEMPO_THRESHOLD_RUN	4	9	33	44	9	6		0	0	0	1	2
+Strength-first hybrid, 10K	9	2027-03-01		27.0	12.2	TEMPO_THRESHOLD_RUN	4	9	33	44	9	6		0	0	0	1	2
+Strength-first hybrid, 10K	10	2027-03-08		28.8	13.0	INTERVALS	4	9	33	44	9	6		0	0	0	1	2
+Strength-first hybrid, 10K	11	2027-03-15		29.8	13.4	INTERVALS	4	10	33	44	9	7		0	0	0	1	2
+Strength-first hybrid, 10K	12	2027-03-22	10K (B)	11.8	0.0		4	1	9	16	3	1		0	0	0	2	1
+HYROX first	1	2027-01-04		25.0	11.0	TEMPO_THRESHOLD_RUN	3	5	13	38	2	0	HYROX stations	0	0	1	1	2
+HYROX first	2	2027-01-11		26.8	12.0	TEMPO_THRESHOLD_RUN	3	5	13	35	2	0	HYROX stations	0	0	1	1	2
+HYROX first	3	2027-01-18		28.6	12.6	TEMPO_THRESHOLD_RUN	3	4	12	40	2	0	HYROX stations	0	0	1	1	2
+HYROX first	4	2027-01-25		22.9	10.1	TEMPO_THRESHOLD_RUN	3	4	10	38	2	0	HYROX stations	0	0	1	1	2
+HYROX first	5	2027-02-01		30.2	12.6	TEMPO_THRESHOLD_RUN	3	4	12	37	2	0	HYROX stations	0	0	1	1	2
+HYROX first	6	2027-02-08		30.2	12.6	TEMPO_THRESHOLD_RUN	3	4	12	40	2	0	HYROX stations	0	0	1	1	2
+HYROX first	7	2027-02-15		30.2	12.6	TEMPO_THRESHOLD_RUN	3	4	8	36	2	0	HYROX runs and stations	800	0	1	1	2
+HYROX first	8	2027-02-22		24.3	10.1	TEMPO_THRESHOLD_RUN	3	4	8	36	2	0	HYROX runs and stations	800	0	1	1	2
+HYROX first	9	2027-03-01		30.2	12.6	TEMPO_THRESHOLD_RUN	3	4	6	37	2	0	HYROX runs and stations	1200	0	1	1	2
+HYROX first	10	2027-03-08		30.2	12.6	TEMPO_THRESHOLD_RUN	3	4	6	37	2	0	HYROX runs and stations	1200	0	1	1	2
+HYROX first	11	2027-03-15		32.3	13.9	INTERVALS	3	0	11	27	0	0	HYROX stations+HYROX part simulation	3200	0	1	1	2
+HYROX first	12	2027-03-22		25.9	11.1	TEMPO_THRESHOLD_RUN	3	0	7	27	0	0	HYROX stations+HYROX runs and stations	1200	0	1	1	2
+HYROX first	13	2027-03-29		32.6	14.0	INTERVALS	3	0	8	29	0	0	HYROX stations+HYROX part simulation	3200	0	1	1	2
+HYROX first	14	2027-04-05		32.6	14.0	INTERVALS	3	0	6	31	0	0	HYROX stations+HYROX runs and stations	1800	0	1	1	2
+HYROX first	15	2027-04-12		32.6	14.0	TEMPO_THRESHOLD_RUN	3	0	12	28	0	0	HYROX stations+HYROX runs and stations	2400	0	1	1	2
+HYROX first	16	2027-04-19	Invented HYROX (A)	13.0	0.0		3	2	4	12	1	0	Easy station practice	0	0	1	2	1
+Climbing and strength	1	2027-01-04		12.0	7.0		2	7	13	20	4	0		0	0	1	1	1
+Climbing and strength	2	2027-01-11		12.0	7.0		2	7	13	20	4	0		0	0	1	1	1
+Climbing and strength	3	2027-01-18		12.0	7.0		2	6	10	24	2	0		0	0	1	1	1
+Climbing and strength	4	2027-01-25		9.6	5.6		2	6	10	24	2	0		0	0	1	1	1
+Climbing and strength	5	2027-02-01		12.0	7.0		2	6	10	24	2	0		0	0	1	1	1
+Climbing and strength	6	2027-02-08		12.0	7.0		2	6	10	24	2	0		0	0	1	1	1
+Climbing and strength	7	2027-02-15		12.0	7.0		2	7	11	22	2	0		0	0	1	1	1
+Climbing and strength	8	2027-02-22		9.6	5.6		2	7	11	22	2	0		0	0	1	1	1
+Returning after a break, 10K	1	2027-01-04		12.1	5.5		2	0	10	20	2	0		0	0	2	2	1
+Returning after a break, 10K	2	2027-01-11		12.9	6.1		2	0	10	20	2	0		0	0	2	2	2
+Returning after a break, 10K	3	2027-01-18		13.7	6.7		2	0	10	20	2	0		0	0	2	2	2
+Returning after a break, 10K	4	2027-01-25		11.0	5.4		2	0	11	19	2	0		0	0	2	2	2
+Returning after a break, 10K	5	2027-02-01		14.8	7.4		2	0	11	19	2	0		0	0	2	2	2
+Returning after a break, 10K	6	2027-02-08		15.7	7.9		2	0	11	19	2	0		0	0	2	2	2
+Returning after a break, 10K	7	2027-02-15		16.8	8.4		2	0	11	19	2	0		0	0	2	2	2
+Returning after a break, 10K	8	2027-02-22	10K (A)	6.8	0.0		2	0	2	11	0	0		0	0	2	2	1
+Limited time, half	1	2027-01-04		18.0	10.8		1	2	2	6	0	0		0	0	4	1	1
+Limited time, half	2	2027-01-11		19.3	11.6		1	2	2	6	0	0		0	0	4	1	1
+Limited time, half	3	2027-01-18		20.6	12.4		1	2	2	7	0	0		0	0	4	1	1
+Limited time, half	4	2027-01-25		16.5	9.9		1	2	2	7	0	0		0	0	4	1	1
+Limited time, half	5	2027-02-01		22.0	13.2		1	2	2	7	0	0		0	0	4	1	1
+Limited time, half	6	2027-02-08		23.6	14.2		1	2	2	7	0	0		0	0	4	1	1
+Limited time, half	7	2027-02-15		25.2	15.1		1	2	2	7	0	0		0	0	4	1	1
+Limited time, half	8	2027-02-22		20.2	12.1		1	2	2	7	0	0		0	0	4	1	1
+Limited time, half	9	2027-03-01		27.0	16.2		1	2	2	7	0	0		0	0	4	1	1
+Limited time, half	10	2027-03-08		28.0	16.8		1	2	2	7	0	0		0	0	4	1	1
+Limited time, half	11	2027-03-15		21.0	0.0		1	2	2	7	0	0		0	0	4	2	1
+Limited time, half	12	2027-03-22	Half (A)	7.0	0.0		1	0	0	4	0	0		0	0	4	1	1
+Dumbbells only, 10K	1	2027-01-04		20.0	8.8	TEMPO_THRESHOLD_RUN	3	0	14	27	8	0		0	0	1	1	2
+Dumbbells only, 10K	2	2027-01-11		21.5	9.7	TEMPO_THRESHOLD_RUN	3	0	14	27	8	0		0	0	1	1	2
+Dumbbells only, 10K	3	2027-01-18		22.9	10.7	TEMPO_THRESHOLD_RUN	3	0	16	33	9	0		0	0	1	1	2
+Dumbbells only, 10K	4	2027-01-25		18.4	8.6	TEMPO_THRESHOLD_RUN	3	0	16	33	9	0		0	0	1	1	2
+Dumbbells only, 10K	5	2027-02-01		24.6	11.8	TEMPO_THRESHOLD_RUN	3	0	16	33	9	0		0	0	1	1	2
+Dumbbells only, 10K	6	2027-02-08		26.2	12.0	TEMPO_THRESHOLD_RUN	3	0	16	33	9	0		0	0	1	1	2
+Dumbbells only, 10K	7	2027-02-15		27.7	12.5	TEMPO_THRESHOLD_RUN	3	0	16	33	9	0		0	0	1	1	2
+Dumbbells only, 10K	8	2027-02-22		22.2	10.0	TEMPO_THRESHOLD_RUN	3	0	16	33	9	0		0	0	1	1	2
+Dumbbells only, 10K	9	2027-03-01		29.5	13.3	TEMPO_THRESHOLD_RUN	3	0	16	33	9	0		0	0	1	1	2
+Dumbbells only, 10K	10	2027-03-08		29.8	13.4	INTERVALS	3	0	16	33	9	0		0	0	1	1	2
+Dumbbells only, 10K	11	2027-03-15		29.8	13.4	INTERVALS	3	0	16	33	9	0		0	0	1	1	2
+Dumbbells only, 10K	12	2027-03-22	10K (A)	11.8	0.0		3	0	7	12	4	0		0	0	1	2	1
+Marathon with two earlier races	1	2027-01-04		35.0	15.8	PROGRESSION_RUN	2	2	4	22	2	0		0	0	1	2	2
+Marathon with two earlier races	2	2027-01-11		37.6	16.9		2	4	10	16	2	0		0	0	1	3	2
+Marathon with two earlier races	3	2027-01-18		39.9	18.0	PROGRESSION_RUN	2	3	5	21	2	0		0	0	1	2	2
+Marathon with two earlier races	4	2027-01-25		32.1	14.4		2	6	10	15	2	0		0	0	1	3	2
+Marathon with two earlier races	5	2027-02-01		43.0	19.3	TEMPO_THRESHOLD_RUN	2	3	5	21	2	0		0	0	1	2	2
+Marathon with two earlier races	6	2027-02-08		45.8	20.6	TEMPO_THRESHOLD_RUN	2	3	5	22	0	0		0	0	1	2	2
+Marathon with two earlier races	7	2027-02-15		49.0	22.0	TEMPO_THRESHOLD_RUN	2	3	5	21	2	0		0	0	1	2	2
+Marathon with two earlier races	8	2027-02-22		39.2	17.6	TEMPO_THRESHOLD_RUN	2	3	5	22	0	0		0	0	1	2	2
+Marathon with two earlier races	9	2027-03-01		51.2	23.0	TEMPO_THRESHOLD_RUN	2	3	5	21	2	0		0	0	1	2	2
+Marathon with two earlier races	10	2027-03-08	10K (C)	24.4	0.0	TEMPO_THRESHOLD_RUN	2	3	5	22	0	0		0	0	1	2	2
+Marathon with two earlier races	11	2027-03-15		48.4	23.0		2	1	2	9	1	0		0	0	1	3	1
+Marathon with two earlier races	12	2027-03-22		40.9	18.4	TEMPO_THRESHOLD_RUN	2	3	5	22	0	0		0	0	1	2	2
+Marathon with two earlier races	13	2027-03-29		51.2	23.0	TEMPO_THRESHOLD_RUN	2	3	5	21	2	0		0	0	1	2	2
+Marathon with two earlier races	14	2027-04-05		51.2	23.0	TEMPO_THRESHOLD_RUN	2	3	5	22	0	0		0	0	1	2	2
+Marathon with two earlier races	15	2027-04-12		51.2	23.0	TEMPO_THRESHOLD_RUN	2	3	5	21	2	0		0	0	1	2	2
+Marathon with two earlier races	16	2027-04-19		40.9	18.4	RACE_PACE_RUN	2	3	5	22	0	0		0	0	1	2	2
+Marathon with two earlier races	17	2027-04-26	Half (B)	23.7	0.0	RACE_PACE_RUN	2	1	2	17	1	0		0	0	1	2	1
+Marathon with two earlier races	18	2027-05-03		24.0	0.0		2	1	2	9	1	0		0	0	2	3	0
+Marathon with two earlier races	19	2027-05-10		55.1	24.8		2	6	10	15	2	0		0	0	1	3	1
+Marathon with two earlier races	20	2027-05-17		44.1	19.8	RACE_PACE_RUN	2	3	5	22	0	0		0	0	1	2	2
+Marathon with two earlier races	21	2027-05-24		55.1	24.8	TEMPO_THRESHOLD_RUN	2	3	5	21	2	0		0	0	1	2	2
+Marathon with two earlier races	22	2027-05-31		55.1	24.8	RACE_PACE_RUN	2	3	5	22	0	0		0	0	1	2	2
+Marathon with two earlier races	23	2027-06-07		35.6	0.0	RACE_PACE_RUN	2	3	5	21	2	0		0	0	1	3	2
+Marathon with two earlier races	24	2027-06-14	Marathon (A)	12.4	0.0		2	2	4	6	1	0		0	0	2	2	1
+Squat and bench goals, half	1	2027-01-04		25.1	12.5	TEMPO_THRESHOLD_RUN	3	8	16	37	4	14		0	0	1	1	3
+Squat and bench goals, half	2	2027-01-11		26.8	13.4	TEMPO_THRESHOLD_RUN	3	8	16	37	4	14		0	0	1	1	4
+Squat and bench goals, half	3	2027-01-18		28.7	14.3	TEMPO_THRESHOLD_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	4	2027-01-25		22.8	11.4	TEMPO_THRESHOLD_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	5	2027-02-01		30.7	15.3	TEMPO_THRESHOLD_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	6	2027-02-08		31.6	15.8	TEMPO_THRESHOLD_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	7	2027-02-15		31.6	15.8	TEMPO_THRESHOLD_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	8	2027-02-22		25.2	12.6	TEMPO_THRESHOLD_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	9	2027-03-01		31.6	15.8	TEMPO_THRESHOLD_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	10	2027-03-08		31.6	15.8	TEMPO_THRESHOLD_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	11	2027-03-15		33.8	16.0	RACE_PACE_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	12	2027-03-22		27.0	12.8	TEMPO_THRESHOLD_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	13	2027-03-29		34.0	16.0	RACE_PACE_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	14	2027-04-05		34.0	16.0	RACE_PACE_RUN	3	10	16	37	2	18		0	0	1	1	4
+Squat and bench goals, half	15	2027-04-12		25.5	0.0	RACE_PACE_RUN	3	10	16	37	2	18		0	0	1	2	4
+Squat and bench goals, half	16	2027-04-19	Half (A)	11.4	0.0		3	2	5	15	2	4		0	0	1	2	1
+Hybrid, four weeks to 10K	1	2027-01-04		20.0	8.8	TEMPO_THRESHOLD_RUN	2	6	10	17	2	0		0	0	2	1	2
+Hybrid, four weeks to 10K	2	2027-01-11		21.5	9.7	TEMPO_THRESHOLD_RUN	2	6	10	16	2	0		0	0	2	1	2
+Hybrid, four weeks to 10K	3	2027-01-18		22.9	10.7	TEMPO_THRESHOLD_RUN	2	6	10	16	2	0		0	0	2	1	2
+Hybrid, four weeks to 10K	4	2027-01-25	10K (A)	9.2	0.0		2	1	2	9	0	0		0	0	2	2	1

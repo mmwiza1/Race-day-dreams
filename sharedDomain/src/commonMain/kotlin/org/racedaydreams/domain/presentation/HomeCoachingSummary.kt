@@ -21,7 +21,18 @@ data class HomeCoachingSummary(
     companion object {
         @JvmStatic
         @kotlin.jvm.JvmOverloads
-        fun from(review: WeeklyCoaching.Review?, decided: Boolean = false): HomeCoachingSummary {
+        fun from(
+            review: WeeklyCoaching.Review?,
+            decided: Boolean = false,
+            /** UX-02: last week's recorded training in words, or null when there was none. */
+            lastWeek: String? = null,
+        ): HomeCoachingSummary {
+            if (review == null && lastWeek != null)
+                return HomeCoachingSummary(
+                    "Training without a running plan",
+                    Immutable.list("Last week: $lastWeek."),
+                    null,
+                )
             if (review == null)
                 return HomeCoachingSummary(
                     "Still learning your training",
@@ -33,7 +44,12 @@ data class HomeCoachingSummary(
             val known =
                 review.channels().any { it.state() != WeeklyCoaching.State.INSUFFICIENT_EVIDENCE }
             val notes =
-                mutableListOf("${review.completed()} / ${review.planned()} planned runs completed")
+                mutableListOf(
+                    if (review.planned() > 0)
+                        "${review.completed()} / ${review.planned()} planned runs completed"
+                    else if (lastWeek != null) "You did $lastWeek."
+                    else "Nothing was recorded last week."
+                )
             for (c in review.channels()) if (
                 c.state() != WeeklyCoaching.State.INSUFFICIENT_EVIDENCE && notes.size < 4
             )
@@ -42,6 +58,7 @@ data class HomeCoachingSummary(
                 if (review.recommendation()?.startsWith("No adjustment required") == false)
                     if (decided) "Review completed" else "An adjustment is suggested"
                 else if (attention) "Worth a look"
+                else if (review.planned() == 0) "No runs were planned last week"
                 else if (known) "Training is on track" else "Still learning your training",
                 Immutable.copyList(notes),
                 review.recommendation(),

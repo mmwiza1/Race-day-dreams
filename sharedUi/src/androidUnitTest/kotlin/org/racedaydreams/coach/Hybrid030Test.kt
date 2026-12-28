@@ -17,6 +17,7 @@ import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.health.*
 import org.racedaydreams.domain.presentation.CalendarData
+import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.wellbeing.*
 import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
@@ -548,6 +549,81 @@ class Hybrid030Test {
         ok { checkIns.keepAsPlanned(note.key) }
         assertEquals(emptyList(), state.hybridAdvice(today))
         assertEquals(before, coaching.current())
+    }
+
+    @Test
+    fun aNoteOffersAChangeThatIsStoredCarriedThroughABackupAndUndone() = world {
+        plan(
+            run("fast", 1, WorkoutCategory.INTERVALS, 8.0),
+            run("long", 3, WorkoutCategory.LONG_RUN, 16.0),
+        )
+        val legs = workout("legs", 2)
+        programming.activate(programme(listOf(legs)), null, id(), emptyList())
+        runner.refresh()
+        val original = coaching.current()!!.plan()
+        val note = state.hybridAdvice(today).single()
+        assertEquals(HybridCoordination.Kind.LEG_DAYS_IN_A_ROW, note.kind)
+        // Nothing changes until one offered change is chosen; anything else is refused.
+        assertEquals(original, coaching.current()!!.plan())
+        checkIns.acceptAdvice("long", AcceptedAdjustment.Option.REST)
+        assertNotNull(state.error)
+        assertEquals(emptyList(), season.adjustments())
+        val easier = note.choices.first { it.option == AcceptedAdjustment.Option.FEWER_SETS }
+        ok { checkIns.acceptAdvice(easier.session.id, easier.option) }
+        val saved = season.adjustments().single()
+        assertNull(saved.checkInId)
+        assertEquals(HybridCoordination.Kind.LEG_DAYS_IN_A_ROW, saved.advice)
+        assertEquals(emptyList(), season.checkIns())
+        // Settled: the same clash is not raised again, and a refresh changes nothing more.
+        assertEquals(emptyList(), state.hybridAdvice(today))
+        runner.refresh()
+        assertEquals(listOf(saved), season.adjustments())
+        val bytes = SqliteApplicationBackup(db).encode(now)
+        SqliteDataLifecycle(db, System.getProperty("java.io.tmpdir"), { "epoch" }, ::id)
+            .restoreApplication(bytes)
+        assertEquals(listOf(saved), season.adjustments())
+        runner.refresh()
+        ok { checkIns.undo(saved.id) }
+        assertTrue(season.adjustments().single().reversed)
+        assertEquals(
+            legs.definition().slots().map { it.target()?.sets() },
+            state.gymProgramme!!.workouts().single().definition().slots().map {
+                it.target()?.sets()
+            },
+        )
+        assertEquals(listOf(note.key), state.hybridAdvice(today).map { it.key })
+    }
+
+    @Test
+    fun oneRestDayAcceptedFromTheWeeklyNoteIsEnoughForThatWeek() = world {
+        plan(
+            *(0L..13L)
+                .map {
+                    if (it % 2 == 1L) run("run$it", it, WorkoutCategory.TEMPO_THRESHOLD_RUN, 8.0)
+                    else run("run$it", it, WorkoutCategory.EASY_RUN, 5.0)
+                }
+                .toTypedArray()
+        )
+        boulders.refresh()
+        boulders.planClimb(today.plusDays(2), "Easy")
+        runner.refresh()
+        val note =
+            state.hybridAdvice(today).single { it.kind == HybridCoordination.Kind.NO_REST_DAY }
+        val choice = note.choices.single()
+        ok { checkIns.acceptAdvice(choice.session.id, choice.option) }
+        assertTrue(coaching.current()!!.plan().workouts().none { it.id() == choice.session.id })
+        assertTrue(
+            state.hybridAdvice(today).none { it.kind == HybridCoordination.Kind.NO_REST_DAY }
+        )
+        // Making the plan again does not treat a note as tiredness: no other day is eased.
+        assertEquals(1, season.adjustments().size)
+        ok { checkIns.undo(season.adjustments().single().id) }
+        assertTrue(coaching.current()!!.plan().workouts().any { it.id() == choice.session.id })
+        // Declined, it stays away for good.
+        ok { checkIns.keepAsPlanned(note.key) }
+        assertTrue(
+            state.hybridAdvice(today).none { it.kind == HybridCoordination.Kind.NO_REST_DAY }
+        )
     }
 
     @Test

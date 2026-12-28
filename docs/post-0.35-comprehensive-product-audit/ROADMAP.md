@@ -27,6 +27,8 @@ The phone checks (REL-01, REL-02) can start now, beside any release.
 
 ## 0.37 Hybrid coaching and recovery
 
+**All 7 findings resolved on 28 December 2026.** What was done and what still limits each: [FINDINGS.md](FINDINGS.md). Evidence: [23F assurance](../hybrid-coaching-0.37/23F-ASSURANCE.md).
+
 - **Aim:** Better long seasons.
 - **Findings (7):** COACH-01, COACH-02, COACH-03, COACH-04, DATA-01, UX-02, NAV-03
 - **Needs first:** None; best after 0.36. **Size:** M. **Risk:** Medium: changes training advice.

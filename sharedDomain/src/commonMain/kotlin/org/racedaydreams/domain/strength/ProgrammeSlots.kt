@@ -157,6 +157,7 @@ internal object ProgrammeSlots {
         settings: StrengthProgramme.Settings,
         sessionOrdinal: Int,
         lowerOrdinal: Int,
+        singleLeg: Boolean = false,
     ): List<Slot> {
         val goal = settings.goal()
         val running = goal == GymProgramme.Goal.SUPPORT_RUNNING
@@ -165,6 +166,14 @@ internal object ProgrammeSlots {
         val lowerSecondary =
             if (running || !squatEmphasis)
                 slot("single leg", Kind.SECONDARY, unilateral, Role.UNILATERAL)
+            // 0.37: beside a squat, one leg at a time from the hip rather than a second squat.
+            else if (singleLeg)
+                slot(
+                    "single leg",
+                    Kind.SECONDARY,
+                    listOf("single-leg-rdl") + unilateral,
+                    Role.UNILATERAL,
+                )
             else slot("hip extension", Kind.SECONDARY, hipExtension, Role.HIP_EXTENSION)
         val otherPattern =
             if (squatEmphasis)
@@ -437,6 +446,7 @@ internal object ProgrammeSlots {
         lowerOrdinal: Int,
         favourites: Set<String>,
         excluded: Set<String>,
+        singleLeg: Boolean = false,
     ): Selection {
         val chosen = mutableListOf<Pair<Slot, String>>()
         val used = mutableSetOf<String>()
@@ -449,7 +459,8 @@ internal object ProgrammeSlots {
                 catalogueByRole[role].orEmpty().any { eligible(it, settings, excluded) }
             }
         var upperBackUsed = !noPulling
-        val planned = template(template, settings, sessionOrdinal, lowerOrdinal).toMutableList()
+        val planned =
+            template(template, settings, sessionOrdinal, lowerOrdinal, singleLeg).toMutableList()
         var index = 0
         while (index < planned.size) {
             val next = planned[index++]

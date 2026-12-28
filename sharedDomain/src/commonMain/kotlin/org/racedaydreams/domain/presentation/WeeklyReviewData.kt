@@ -22,11 +22,12 @@ data class WeeklyReviewData(
      * PA26-029: one interpretation for the headline and the recommendation. An adjustment is named
      * only when one is actually recommended; items worth noticing without a change say so.
      */
-    fun headline(completed: Int, decided: Boolean = false): String =
+    fun headline(completed: Int, decided: Boolean = false, planned: Int = completed): String =
         when {
             decided && !noChange() -> "Review completed"
             !noChange() -> "An adjustment is suggested"
             attention().orEmpty().isNotEmpty() -> "Worth a look"
+            planned == 0 -> NOTHING_PLANNED
             completed < 2 -> "Still learning your training"
             else -> "Training is on track"
         }
@@ -42,6 +43,9 @@ data class WeeklyReviewData(
         "WeeklyReviewData[positives=$positives, attention=$attention, recommendation=$recommendation, noChange=$noChange]"
 
     companion object {
+        /** UX-02: a week the plan asked nothing of is not a lack of training. */
+        const val NOTHING_PLANNED = "No runs were planned that week"
+
         @JvmStatic
         fun of(review: WeeklyCoaching.Review): WeeklyReviewData {
             val positive = mutableListOf<String>()

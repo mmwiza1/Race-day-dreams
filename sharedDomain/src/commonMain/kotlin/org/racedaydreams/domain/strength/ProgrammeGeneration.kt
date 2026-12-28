@@ -32,7 +32,10 @@ internal class Generation(
         val title: String,
         val placements: List<StrengthGoalPolicy.Placement>,
         val lower: Boolean,
-    )
+    ) {
+        /** Practises a lower-body goal, so it never loses that lift. */
+        val legGoal = placements.any { StrengthGoalPolicy.lowerBody(it.exerciseId) }
+    }
 
     private val split: Split? =
         request.templateId()?.let { requireNotNull(StrengthProgrammeTemplates.require(it).split()) }
@@ -232,7 +235,7 @@ internal class Generation(
         }
 
     private fun placements(index: Int, shape: SessionComposer.Shape) =
-        if (shape.template == week[index].shape.template) week[index].placements
+        if (shape.goalLift || shape.template == week[index].shape.template) week[index].placements
         else week[index].placements.filterNot { StrengthGoalPolicy.lowerBody(it.exerciseId) }
 
     private fun trains(template: String, area: BodyArea): Boolean =
@@ -252,19 +255,24 @@ internal class Generation(
         val first = request.start().plusWeeks(number.toLong())
         val days = days(first)
         val beside = days.indices.filter { besideRace(days[it]) && week[it].shape.template == FULL }
-        // Upper body next to a demanding run, but never every lower session of the week (F25-14),
-        // and never the session that practises a lower-body goal.
+        // Upper body next to a demanding run, but never every lower session of the week (F25-14).
+        // A session that practises a lower-body goal keeps that lift and changes the rest (0.37).
         val nextToRun =
             if (settings.priority() == GymProgramme.Priority.STRENGTH_FIRST) emptyList()
             else
                 days.indices.filter { i ->
                     week[i].shape.template == FULL &&
                         week[i].lower &&
-                        week[i].placements.none { StrengthGoalPolicy.lowerBody(it.exerciseId) } &&
                         (days[i] in runs || days[i].plusDays(1) in runs)
                 }
         val keepsLower = days.indices.any { week[it].lower && it !in nextToRun && it !in beside }
-        val upper = (if (keepsLower) nextToRun else nextToRun.drop(1)).toSet()
+        val upper =
+            if (keepsLower) nextToRun.toSet()
+            else
+                nextToRun.toSet() -
+                    setOfNotNull(
+                        nextToRun.firstOrNull { week[it].legGoal } ?: nextToRun.firstOrNull()
+                    )
         // When that removes a whole pattern, squat and hinge take turns in what is left.
         val kept = days.indices.filter { week[it].lower && it !in upper }
         val oneKind =
@@ -277,13 +285,23 @@ internal class Generation(
                 kept.size == 1 -> if (number % 2 == 1) kept.toSet() else emptySet()
                 else -> kept.filterIndexed { k, _ -> k % 2 == 1 }.toSet()
             }
+        // Someone who runs gets one leg at a time in a session with a goal lift, which no other
+        // sport's workout replaces.
+        val singleLeg =
+            if (runs.isEmpty()) null
+            else
+                kept.firstOrNull {
+                    week[it].shape.template == FULL && week[it].legGoal && it !in turned
+                }
         val shapes =
             week.mapIndexed { i, planned ->
                 val shape = planned.shape
                 when (i) {
-                    in upper,
                     in beside -> SessionComposer.Shape("Upper", shape.ordinal, 0)
+                    in upper ->
+                        SessionComposer.Shape("Upper", shape.ordinal, 0, goalLift = planned.legGoal)
                     in turned -> shape.copy(lowerOrdinal = shape.lowerOrdinal + 1)
+                    singleLeg -> shape.copy(singleLeg = true)
                     else -> shape
                 }
             }
@@ -417,6 +435,13 @@ internal class Generation(
             if (day in runs) cost += weight
             if (day.plusDays(1) in runs) cost += weight
             if (day.minusDays(1) in runs) cost += weight / 3
+            // A goal lift belongs where the whole session can stay; the others can change (0.37).
+            if (
+                week[index].legGoal &&
+                    settings.priority() != GymProgramme.Priority.STRENGTH_FIRST &&
+                    (day in runs || day.plusDays(1) in runs)
+            )
+                cost += weight / 2
             if (day.minusDays(1) in hardActual) cost += weight
             if (day.minusDays(1) in lowerDates) cost += 40
             return cost
