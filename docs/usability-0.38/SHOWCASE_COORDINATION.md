@@ -1,7 +1,6 @@
 # GitHub showcase handover: 0.38
 
-For Codex and the owner. PR #114 was not changed. **Until 0.38 is published, 0.37 is still the latest build**; see `PUBLICATION_EVIDENCE.md` here
-once it exists.
+For Codex and the owner. PR #114 was not changed. 0.38.0-test1 / 56 is published: [PUBLICATION_EVIDENCE.md](PUBLICATION_EVIDENCE.md).
 
 | | |
 | --- | --- |
