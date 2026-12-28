@@ -1,0 +1,21 @@
+release,commit,job,minutes,result,already_proved_by
+0.29,ff4e50d49,apple-device,32,success,1ee8debee
+0.29,491d3c2df,apple-device,40,success,ff4e50d49
+0.30,309c004bf,apple-device,43,success,98735325d
+0.30,c7a97b1f8,apple-device,45,success,309c004bf
+0.32,0d34ed85a,apple-device,46,success,600d1d85c
+0.34,75ad43bb1,apple-shared,72,success,66102fdb0
+0.34,75ad43bb1,apple-device,54,failure,66102fdb0
+0.34,75ad43bb1,apple-device,47,success,66102fdb0
+0.35,0dc6c67aa,apple-device,14,cancelled,5862c0c57
+0.35,388b735b1,apple-device,65,success,5862c0c57
+0.35.1,d41bb19d0,apple-device,61,failure,f6211fd10
+0.35.1,d41bb19d0,build (36),3,cancelled,f6211fd10
+0.35.1,d41bb19d0,build (28),3,cancelled,f6211fd10
+0.35.1,d41bb19d0,build (35),3,cancelled,f6211fd10
+0.35.1,d41bb19d0,apple-device,56,success,f6211fd10
+0.35.1,684f2404d,apple-device,36,success,17102fdee
+0.36,3794d5a42,apple-device,68,success,62aa4b2a7
+0.38,521ddf33f,apple-device,42,success,404eaa295
+0.38,521ddf33f,build (35),69,success,404eaa295
+0.38,521ddf33f,build (36),47,success,404eaa295

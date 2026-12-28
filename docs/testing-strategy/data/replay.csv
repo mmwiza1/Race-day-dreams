@@ -1,0 +1,144 @@
+option,release,linux_minutes,mac_minutes
+actual,0.29,386,327
+actual,0.30,427,211
+actual,0.31,404,288
+actual,0.31.1,374,218
+actual,0.32,190,195
+actual,0.33,302,303
+actual,0.34,282,307
+actual,0.34.1,173,150
+actual,0.35,549,423
+actual,0.35.1,650,618
+actual,0.36,545,538
+actual,0.37,292,181
+actual,0.38,519,326
+A,0.29,379,257
+A,0.30,306,140
+A,0.31,393,242
+A,0.31.1,290,215
+A,0.32,188,145
+A,0.33,295,303
+A,0.34,275,135
+A,0.34.1,169,150
+A,0.35,501,341
+A,0.35.1,643,464
+A,0.36,535,462
+A,0.37,289,181
+A,0.38,403,281
+A+stage,0.29,250,253
+A+stage,0.30,226,123
+A+stage,0.31,393,242
+A+stage,0.31.1,219,215
+A+stage,0.32,170,147
+A+stage,0.33,212,200
+A+stage,0.34,204,174
+A+stage,0.34.1,169,150
+A+stage,0.35,350,225
+A+stage,0.35.1,476,293
+A+stage,0.36,415,330
+A+stage,0.37,235,125
+A+stage,0.38,301,222
+C,0.29,224,253
+C,0.30,200,123
+C,0.31,315,242
+C,0.31.1,193,215
+C,0.32,144,147
+C,0.33,186,200
+C,0.34,178,174
+C,0.34.1,143,150
+C,0.35,324,225
+C,0.35.1,424,293
+C,0.36,363,330
+C,0.37,209,125
+C,0.38,262,222
+B (one Android version),0.29,158,253
+B (one Android version),0.30,129,123
+B (one Android version),0.31,170,242
+B (one Android version),0.31.1,150,215
+B (one Android version),0.32,103,147
+B (one Android version),0.33,133,200
+B (one Android version),0.34,131,174
+B (one Android version),0.34.1,90,150
+B (one Android version),0.35,270,225
+B (one Android version),0.35.1,308,293
+B (one Android version),0.36,258,330
+B (one Android version),0.37,159,125
+B (one Android version),0.38,171,222
+only dupes,0.29,361,327
+only dupes,0.30,398,211
+only dupes,0.31,375,288
+only dupes,0.31.1,349,218
+only dupes,0.32,176,195
+only dupes,0.33,283,303
+only dupes,0.34,263,307
+only dupes,0.34.1,163,150
+only dupes,0.35,515,423
+only dupes,0.35.1,607,618
+only dupes,0.36,511,538
+only dupes,0.37,271,181
+only dupes,0.38,488,326
+only reuse,0.29,386,257
+only reuse,0.30,427,124
+only reuse,0.31,404,288
+only reuse,0.31.1,374,218
+only reuse,0.32,190,149
+only reuse,0.33,302,303
+only reuse,0.34,282,135
+only reuse,0.34.1,173,150
+only reuse,0.35,549,358
+only reuse,0.35.1,650,467
+only reuse,0.36,545,470
+only reuse,0.37,292,181
+only reuse,0.38,404,285
+only preflight,0.29,404,327
+only preflight,0.30,327,184
+only preflight,0.31,422,242
+only preflight,0.31.1,310,215
+only preflight,0.32,202,190
+only preflight,0.33,314,303
+only preflight,0.34,294,307
+only preflight,0.34.1,179,150
+only preflight,0.35,534,405
+only preflight,0.35.1,686,616
+only preflight,0.36,569,530
+only preflight,0.37,310,181
+only preflight,0.38,543,322
+only stage,0.29,251,253
+only stage,0.30,266,125
+only stage,0.31,404,245
+only stage,0.31.1,219,218
+only stage,0.32,172,152
+only stage,0.33,214,200
+only stage,0.34,206,174
+only stage,0.34.1,173,150
+only stage,0.35,362,229
+only stage,0.35.1,470,355
+only stage,0.36,418,338
+only stage,0.37,231,125
+only stage,0.38,411,266
+only pictures,0.29,321,327
+only pictures,0.30,349,211
+only pictures,0.31,326,288
+only pictures,0.31.1,296,218
+only pictures,0.32,164,195
+only pictures,0.33,250,303
+only pictures,0.34,230,307
+only pictures,0.34.1,147,150
+only pictures,0.35,471,423
+only pictures,0.35.1,546,618
+only pictures,0.36,454,538
+only pictures,0.37,240,181
+only pictures,0.38,441,326
+only opt-core,0.29,386,327
+only opt-core,0.30,422,211
+only opt-core,0.31,404,288
+only opt-core,0.31.1,369,218
+only opt-core,0.32,185,195
+only opt-core,0.33,297,303
+only opt-core,0.34,277,307
+only opt-core,0.34.1,168,150
+only opt-core,0.35,539,423
+only opt-core,0.35.1,640,618
+only opt-core,0.36,545,538
+only opt-core,0.37,287,181
+only opt-core,0.38,509,326
