@@ -245,6 +245,7 @@ private fun ChecklistItem(
                 contentDescription = PreparationText.itemDescription(item, progress, emptySet())
             },
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Checkbox(checked = done, onCheckedChange = null, enabled = enabled)
         Column(Modifier.weight(1f)) {

@@ -25,13 +25,16 @@ relaunch
 tab:Home
 pages:v-note-again:4
 top
+down
+maybe:Not now
+down
 maybe:Not now
 wait:1
 top
 pages:v-note-quiet:3
 top
-maybe:open suggestion
-maybe:Open suggestion
+down
+maybe:suggestion
 wait:1
 pages:v-note-opened:4
 top
@@ -115,7 +118,7 @@ tab:Strength
 stap:Exercises
 wait:1
 field:1
-type:High Knees
+type:High Kne
 hide
 wait:1
 stap:High Knees
@@ -126,7 +129,7 @@ tab:Strength
 stap:Exercises
 wait:1
 field:1
-type:Machine Row
+type:Machine Ro
 hide
 wait:1
 stap:Machine Row

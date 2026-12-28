@@ -812,6 +812,7 @@ fun SharedGymWorkoutScreen(
                                     },
                                 ),
                             verticalAlignment = Alignment.CenterVertically,
+                            horizontalArrangement = Arrangement.spacedBy(12.dp),
                         ) {
                             Checkbox(
                                 checked = state.form.warmUp,

@@ -411,6 +411,7 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                                         },
                                     ),
                                 verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
                             ) {
                                 Checkbox(
                                     checked = noted,

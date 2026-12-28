@@ -9,6 +9,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
@@ -162,12 +163,15 @@ fun SharedProgrammeSwapDialog(
                             if (!chosen.measurementChanged()) {
                                 Row(
                                     Modifier.fillMaxWidth()
+                                        .heightIn(min = 48.dp)
                                         .toggleable(
                                             allFuture,
                                             enabled = enabled,
                                             role = Role.Checkbox,
                                             onValueChange = { allFuture = it },
-                                        )
+                                        ),
+                                    verticalAlignment = Alignment.CenterVertically,
+                                    horizontalArrangement = Arrangement.spacedBy(12.dp),
                                 ) {
                                     Checkbox(allFuture, null, enabled = enabled)
                                     Text(

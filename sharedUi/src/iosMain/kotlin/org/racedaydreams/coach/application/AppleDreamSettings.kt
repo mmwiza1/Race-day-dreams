@@ -1,5 +1,6 @@
 package org.racedaydreams.coach.application
 
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.toggleable
@@ -104,6 +105,7 @@ private fun DreamPreferenceRow(
                 onValueChange = change,
             ),
         verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Checkbox(checked, onCheckedChange = null, enabled = enabled)
         Text(label)

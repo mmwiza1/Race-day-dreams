@@ -72,12 +72,22 @@ class FormStandardTest {
 
     /** UI-08: a radio circle never touches its label. */
     @Test
-    fun radioRowsKeepSpaceBeforeTheirLabel() {
+    fun radioAndTickRowsKeepSpaceBeforeTheirLabel() {
         val touching =
             screens.flatMap { file ->
                 val lines = file.readLines()
                 lines.indices
-                    .filter { lines[it].trimStart().startsWith("RadioButton(") }
+                    .filter {
+                        val line = lines[it].trimStart()
+                        // A tick box with its own press keeps a 48 dp target; one in a pressed row
+                        // does not.
+                        line.startsWith("RadioButton(") ||
+                            line.startsWith("Checkbox(") &&
+                                Regex("onCheckedChange = null|, null[,)]")
+                                    .containsMatchIn(
+                                        lines.subList(it, minOf(it + 5, lines.size)).joinToString()
+                                    )
+                    }
                     .filter { i ->
                         val row = lines.subList(maxOf(0, i - 20), i)
                         val opened =

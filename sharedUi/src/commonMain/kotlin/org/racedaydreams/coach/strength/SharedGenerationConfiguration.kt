@@ -7,10 +7,12 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
@@ -289,12 +291,15 @@ fun ColumnScope.SharedGenerationConfiguration(
     }
     Row(
         Modifier.fillMaxWidth()
+            .heightIn(min = 48.dp)
             .toggleable(
                 value = recovery,
                 enabled = enabled,
                 role = Role.Checkbox,
                 onValueChange = { recovery = it },
-            )
+            ),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
     ) {
         Checkbox(recovery, null, enabled = enabled)
         Text(
