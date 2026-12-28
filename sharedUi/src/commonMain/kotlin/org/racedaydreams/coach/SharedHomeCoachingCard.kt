@@ -14,10 +14,9 @@ fun SharedHomeCoachingCard(summary: HomeCoachingSummary, weekly: () -> Unit) {
         summary.title()?.let { Text(it, style = MaterialTheme.typography.titleLarge) }
         val observations = summary.observations().orEmpty().take(3)
         observations.firstOrNull()?.let { Text(it) }
-        Text(
-            "Plan recommendation: ${summary.recommendation()}",
-            style = MaterialTheme.typography.bodyMedium,
-        )
+        summary.recommendation()?.let {
+            Text("Plan recommendation: $it", style = MaterialTheme.typography.bodyMedium)
+        }
         // Further observations stay one tap away rather than lengthening Today.
         if (observations.size > 1)
             Explainer("More from this week", observations.drop(1).joinToString("\n\n"))

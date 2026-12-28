@@ -14,9 +14,9 @@ ACC-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Rows are one named co
 ARCH-01,"Outstanding, planned for 0.38",,,,,
 ARCH-03,"Outstanding, planned for 0.39",,,,,
 ARCH-04,"Outstanding, planned for 0.39",,,,,
-COACH-01,"Outstanding, planned for 0.37",,,,,
-COACH-02,"Outstanding, planned for 0.37",,,,,
-COACH-03,"Outstanding, planned for 0.37",,,,,
+COACH-01,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Training on 14 days in a row with demanding days ahead raises one note that offers a rest day; the athlete can take, undo or decline it. Notes and explanations now say that easy running is not rest.",Seven chosen training days are still filled: the example season has 9 full rest days in 26 weeks unless the athlete takes the offer.
+COACH-02,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Demanding leg sessions no longer sit before a hard run unless strength comes first (19 to 0 in the example season), stretches of three hard leg days fell from 37 days to 0, and running after a race never passes the earlier busiest week for four weeks.",Strength first keeps 19 such pairs by choice; the app points them out.
+COACH-03,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"A 24-week marathon plan grows past the 16-week one, 45.2 to 55.1 km at its busiest, inside the same weekly and long-run limits. 10K and half marathon plans hold on purpose and say why.",Plan length alone never adds running.
 COACH-06,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Beginners get a pull with every kind of equipment that allows one, and a plain statement when none does. Full pull-ups are no longer a beginner fallback. Exercises without an alternative: 22 before, 1 now.",Body weight alone offers no real pull. Cable internal rotation has no honest alternative.
 DOC-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Both platforms show the same safety advice.,
 FUNC-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"HYROX can be the first goal; the race form follows, then the programme.",
@@ -31,7 +31,7 @@ REL-03,"Outstanding, planned for 0.39",,,,,
 UI-01,"Outstanding, planned for 0.38",,,,,
 UI-07,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"One Back, no fixed links, tabs wrap, and each exercise shows its muscle and equipment once.",Pages inside Gym now and the custom exercise form still have a written Back beside the arrow (0.38 forms work).
 UX-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"Home offers to create the plan, or to add the HYROX race.",
-UX-02,"Outstanding, planned for 0.37",,,,,
+UX-02,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"A week without planned runs says so and shows what was recorded. Without a running plan, Home and the weekly review describe last week.",
 UX-03,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,One name for each action on both platforms.,
 UX-05,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"A goal lift the plan cannot train is shown beside the start button and again before starting, with its reason and a button to review equipment. It is never folded away. Equipment is suggested from recorded workouts.",Equipment is suggested only when a recorded exercise leaves no doubt.
 UX-11,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Forms start from the current programme, or from at least three recorded workouts, and say so. Saved preferences are never changed.",Experienced is never suggested.
@@ -39,13 +39,13 @@ ACC-01,"Outstanding, planned for 0.38",,,,,
 ACC-03,"Outstanding, planned for 0.38",,,,,
 ACC-04,"Outstanding, planned for 0.38",,,,,
 ARCH-05,"Outstanding, planned for 0.39",,,,,
-COACH-04,"Outstanding, planned for 0.37",,,,,
-DATA-01,"Outstanding, planned for 0.37",,,,,
+COACH-04,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Running inside HYROX workouts starts in week 7 instead of 15 and grows to 1,800 m instead of 1,200. If no part simulation fits, the plan says so and how to add one. Weeks without stations beside a race are explained.",It restarts at 800 m after the last half marathon. No study tests how much is best.
+DATA-01,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Each day counts against the plan in force on that day. Runs before a plan, accepted rest, skipped, moved and duplicate runs are each counted once and correctly.",A run before the plan counts only if the athlete links it.
 DATA-02,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"Goal pages read effort as Progress does, including reps in reserve.",
 DATA-03,"Outstanding, planned for 0.38",,,,,
 FUNC-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,The iPhone programme page shows the programme's weeks and sessions.,"Moving a gym day was checked by automated tests, not on a screen: the test data led to no suggestion."
 NAV-02,"Outstanding, planned for 0.38",,,,,
-NAV-03,"Outstanding, planned for 0.37",,,,,
+NAV-03,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Calendar opens on this week, today first, with a button to next week. Recorded training is behind View activity history on both platforms.",A view chosen earlier is kept.
 NAV-08,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,The Strength tab shows the same unfinished-workout card as Home.,
 PRIV-02,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"The message names what goes and what stays, offers a backup and says when it is done.",
 SEC-01,"Outstanding, planned for 0.39",,,,,

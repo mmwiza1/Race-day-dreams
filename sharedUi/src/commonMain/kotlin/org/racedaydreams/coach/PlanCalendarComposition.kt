@@ -389,6 +389,8 @@ internal fun ViewSelector(
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    // At large text the words need the room the pictures take.
+    val wordsOnly = LocalDensity.current.fontScale > 1.5f
     Surface(
         color = MaterialTheme.colorScheme.surfaceContainerHigh,
         shape = RoundedCornerShape(50),
@@ -413,14 +415,16 @@ internal fun ViewSelector(
                             onClick = { onSelect(label) },
                         )
                         .heightIn(min = 48.dp)
-                        .padding(horizontal = 8.dp, vertical = 6.dp),
+                        .padding(horizontal = if (wordsOnly) 2.dp else 8.dp, vertical = 6.dp),
                     horizontalArrangement = Arrangement.Center,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Box(Modifier.clearAndSetSemantics {}) {
-                        if (isSelected) Text("✓", color = ink) else GlyphIcon(glyph, ink, 16.dp)
+                    if (!wordsOnly) {
+                        Box(Modifier.clearAndSetSemantics {}) {
+                            if (isSelected) Text("✓", color = ink) else GlyphIcon(glyph, ink, 16.dp)
+                        }
+                        Spacer(Modifier.width(6.dp))
                     }
-                    Spacer(Modifier.width(6.dp))
                     Text(
                         label,
                         style = MaterialTheme.typography.labelLarge,

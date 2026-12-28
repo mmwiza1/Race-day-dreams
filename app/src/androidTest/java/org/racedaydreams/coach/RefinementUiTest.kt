@@ -101,7 +101,7 @@ class RefinementUiTest {
     fun monthHasCategoryLabelsAndNoGenericCountDescription() {
         launch()
         compose.onNodeWithText("Calendar").performClick()
-        await("Activity calendar")
+        await("Training calendar")
         compose.onNodeWithText("Month").performClick()
         await("Training calendar")
         compose.onNodeWithText("Calendar key ⓘ").performClick()

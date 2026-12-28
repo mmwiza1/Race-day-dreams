@@ -30,7 +30,8 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - 23C is done: `23C-COORDINATION.md`. Notes can now offer a change (`CheckInCoordinator.acceptAdvice`), stored like a check-in change with
   `advice` instead of `checkInId`: database 26, backup 19. A new install runs `onCreate`, so every migration must be added there too.
 - 23D is done: `23D-SEASON-AND-HYROX.md`; its rules are checks in `SeasonAssurance037Test`.
-- Next: 23E (DATA-01, UX-02, NAV-03).
+- 23E is done: `23E-ADHERENCE-AND-EXPLANATIONS.md`. Every "planned or done" figure goes through `PlanSchedule`; never compare runs with the current plan alone.
+- 23F is in progress: `scripts/audit/season_charts.py` draws the charts, walk `r37` in `scripts/audit/walks`, a whole season on real storage in `CarryOver030Test`.
 - PR #114 (Codex's showcase) stays separate.
 
 ## Previous checkpoint — 0.36.0-test1 / 54 published

@@ -85,6 +85,9 @@ sealed class IosRoute(
                 else IosPresentation.PUSH
     }
 
+    /** 0.37 (NAV-03): recorded workouts, pushed from Home and Progress, as on Android. */
+    data object ActivityHistory : IosRoute("Activity history", null, "ACTIVITY_HISTORY")
+
     data object Progress : IosRoute("Progress", ColourDiscipline.PROGRESS, "PROGRESS") {
         override val presentation = IosPresentation.TAB_ROOT
     }
@@ -321,6 +324,8 @@ sealed class IosRoute(
                 "STRENGTH_GOAL_FORM",
                 // 0.35.1 additions, with no former page.
                 "GOALS",
+                // 0.37 additions, with no former page.
+                "ACTIVITY_HISTORY",
             )
 
         /** One representative route per former page (arguments are sample values). */
@@ -330,6 +335,7 @@ sealed class IosRoute(
                 Goals,
                 Recording(),
                 Calendar(),
+                ActivityHistory,
                 Plan,
                 Weekly,
                 Baseline,

@@ -332,11 +332,45 @@ fun SharedActivityCalendarScreen(
                             )
                         }
                     }
-            } else
-                repeat(7) {
-                    val d = start.plusDays(it.toLong())
-                    CalendarDay(state, d, entries[d].orEmpty(), open, dates, distanceLabel)
+            } else {
+                val week = (0L..6L).map { start.plusDays(it) }
+                val now = dates.today().toEpochDay()
+                // NAV-03: this week opens on today and what is next; the days before follow.
+                val (ahead, earlier) =
+                    if (week.any { it.toEpochDay() == now })
+                        week.partition { it.toEpochDay() >= now }
+                    else week to emptyList()
+                for (d in ahead) CalendarDay(
+                    state,
+                    d,
+                    entries[d].orEmpty(),
+                    open,
+                    dates,
+                    distanceLabel,
+                )
+                if (earlier.isNotEmpty()) {
+                    FilledTonalButton(
+                        onClick = { focus = day.plusWeeks(1).toString() },
+                        modifier = Modifier.heightIn(min = 48.dp).testTag("calendar-next-week"),
+                    ) {
+                        Text("See next week")
+                    }
+                    Text(
+                        "Earlier this week",
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Bold,
+                        modifier = Modifier.semantics { heading() },
+                    )
                 }
+                for (d in earlier) CalendarDay(
+                    state,
+                    d,
+                    entries[d].orEmpty(),
+                    open,
+                    dates,
+                    distanceLabel,
+                )
+            }
         }
     }
 }

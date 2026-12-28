@@ -40,8 +40,8 @@ class SharedWeeklyReviewContentTest {
 
     @Test fun incompleteEvidenceStaysHonestAndKeepRequiresAnExplicitAction() {
         show()
-        compose.onNodeWithText("Still learning your training").assertExists()
-        compose.onNodeWithText("0 of 0 planned runs completed").assertExists()
+        compose.onNodeWithText("No runs were planned that week").assertExists()
+        compose.onNodeWithText("Nothing was missed.").assertExists()
         compose.runOnIdle { assertEquals(emptyList<String>(), decisions) }
         compose.onNodeWithText("Keep original plan").performScrollTo().performClick()
         compose.runOnIdle { assertEquals(listOf("keep"), decisions) }

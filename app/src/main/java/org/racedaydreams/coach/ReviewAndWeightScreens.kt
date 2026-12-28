@@ -19,7 +19,7 @@ import org.racedaydreams.domain.body.MassUnit
 @Composable fun WeeklyReviewScreen(s:CoachUiState,model:CoachViewModel,editRoutine:()->Unit = {})=CoachPage{
     ScreenHeader(Discipline.RUNNING, Glyph.CALENDAR, "Coaching", "Weekly coaching review")
     val r=s.weeklyReview
-    if(r==null)Text("Create a programme to review its completed weeks.") else{
+    if(r==null)WeeklyReviewWithoutPlan(s,AndroidCoachCalendarDates.today()){formatDistance(it,s)} else{
         SharedWeeklyReviewContent(
             r, s.currentPlan?.plan(), s.weeklyDecision, s.busy, editRoutine,
             model.runningPlan::weeklyDecision, ::friendlyDate, ::shortDate, ::decimal,

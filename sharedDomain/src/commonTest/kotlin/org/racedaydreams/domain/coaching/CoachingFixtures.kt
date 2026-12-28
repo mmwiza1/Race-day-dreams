@@ -87,6 +87,7 @@ internal object CoachingFixtures {
         provider: String = "health-connect",
         id: String = "$provider:$day",
         quality: RecordingQuality? = null,
+        effort: Double? = null,
     ) =
         ActivityRecord(
             id,
@@ -101,7 +102,7 @@ internal object CoachingFixtures {
             null,
             null,
             null,
-            null,
+            effort,
             null,
             emptyList(),
             emptyList(),

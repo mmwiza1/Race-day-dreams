@@ -17,6 +17,7 @@ import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.coaching.PlannedWorkoutRepository
 import org.racedaydreams.domain.coaching.WeeklyCoaching
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.wellbeing.AcceptedAdjustment
 import org.racedaydreams.domain.wellbeing.CheckInGuidance
 import org.racedaydreams.health.HealthAvailability
 import org.racedaydreams.storage.SqliteCoachSnapshotReads
@@ -112,6 +113,15 @@ class SharedCoachSnapshotReader(
                                 decisions,
                                 baseline.confidence(),
                                 assessments,
+                                sources
+                                    .adjustments()
+                                    .filter {
+                                        it.target == AcceptedAdjustment.Target.RUN &&
+                                            it.option == AcceptedAdjustment.Option.REST &&
+                                            !it.reversed
+                                    }
+                                    .map { it.targetId }
+                                    .toSet(),
                             )
                         }
                         ?.let {
@@ -236,7 +246,7 @@ class SharedCoachSnapshotReader(
                     exerciseChoices = sources.exerciseChoices(),
                     exerciseExclusions = sources.exerciseExclusions(),
                     acknowledgedPbs = sources.acknowledgedPbs(),
-                    calendarView = settings.getSetting("calendar.view") ?: "List",
+                    calendarView = settings.getSetting("calendar.view") ?: "Week",
                     workoutDecisions = decisions,
                     weeklyReview = review,
                     weeklyDecision = review?.let { sources.decisionForReview(it) },

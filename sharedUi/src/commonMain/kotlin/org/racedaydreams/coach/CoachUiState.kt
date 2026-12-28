@@ -73,7 +73,7 @@ data class CoachUiState(
     /** 0.31: the bar and plates of the plate calculator. */
     val plates: org.racedaydreams.domain.strength.PlateSetups =
         org.racedaydreams.domain.strength.PlateSetups(),
-    val calendarView: String = "List",
+    val calendarView: String = "Week",
     val gymLinks:
         Map<String, org.racedaydreams.domain.presentation.StrengthTodaySummary.Association> =
         emptyMap(),

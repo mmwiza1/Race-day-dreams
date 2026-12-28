@@ -720,6 +720,8 @@ class CoachingScreenshotTest {
 
         back()
         click("Calendar")
+        await("Training calendar")
+        click("List")
         await("Activity calendar")
         compose.waitUntil(20000) {
             compose
@@ -2515,6 +2517,8 @@ class CoachingScreenshotTest {
                     (hasText("Calendar") or hasContentDescription("Calendar")) and hasClickAction()
                 )
                 .performClick()
+            await("Training calendar")
+            compose.onNodeWithText("List").performClick()
             await("Activity calendar")
             compose.waitUntil(20000) {
                 compose
@@ -3642,6 +3646,8 @@ class CoachingScreenshotTest {
             capture("running-heart-rate-empty$suffix")
             back()
             clickOriginalNavigationTab("Calendar")
+            await("Training calendar")
+            compose.onNodeWithText("List").performClick()
             await("Activity calendar")
             compose.waitUntil(20000) {
                 compose

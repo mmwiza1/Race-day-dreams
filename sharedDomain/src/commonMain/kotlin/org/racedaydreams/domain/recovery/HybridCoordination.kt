@@ -43,6 +43,8 @@ object HybridCoordination {
         val demands: Set<Demand>,
         val done: Boolean = false,
         val race: Boolean = false,
+        /** The programme already cut it to one set an exercise, as it does beside a race. */
+        val eased: Boolean = false,
     ) {
         val demanding: Boolean
             get() = demands.any { it != Demand.GENERAL }
@@ -161,6 +163,7 @@ object HybridCoordination {
                 workout.definition().slots().map { it.exercise() to (it.target()?.sets() ?: 0) },
             )
             .with(workout.definition().structure()?.blocks.orEmpty())
+            .copy(eased = workout.definition().slots().all { (it.target()?.sets() ?: 2) <= 1 })
 
     /** 0.35: runs and stations together are one hard session, not a run and a gym workout. */
     private fun Session.with(blocks: List<WorkoutBlock>): Session =
@@ -255,7 +258,8 @@ object HybridCoordination {
     }
 
     private fun beforeRace(s: Session, season: RaceSeason, today: LocalDate): Advice? {
-        if (!s.demanding) return null
+        // Asking for less when the plan already asks for little would only be noise.
+        if (!s.demanding || s.eased && Demand.LOWER_BODY !in s.demands) return null
         val race =
             season.ahead(today).firstOrNull {
                 val days = it.date.toEpochDay() - s.date.toEpochDay()
@@ -303,7 +307,8 @@ object HybridCoordination {
                 listOf("Go for an easy walk instead", KEEP),
                 listOf(Choice(s, Option.REST)),
             )
-        if (!s.demanding) return null
+        // Asking for less when the plan already asks for little would only be noise.
+        if (!s.demanding || s.eased && Demand.LOWER_BODY !in s.demands) return null
         val race =
             season.races
                 .filter {

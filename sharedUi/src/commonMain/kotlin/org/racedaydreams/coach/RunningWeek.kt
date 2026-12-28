@@ -49,10 +49,11 @@ internal fun runCoverage(measured: Int, runs: Int): String =
 @Composable
 internal fun PlannedDistance(
     planned: DashboardAnalytics.PlannedWeek?,
-    metres: Double,
     distance: (Double) -> String,
+    friendlyDate: (LocalDate) -> String,
 ) {
     val target = planned?.targetMetres?.takeIf { it > 0.0 } ?: return
+    val metres = planned.metres
     val share = metres / target
     Column(
         Modifier.fillMaxWidth()
@@ -64,6 +65,13 @@ internal fun PlannedDistance(
             "${distance(metres)} of ${distance(target)} planned this week · ${(share * 100).roundToInt()}%",
             style = MaterialTheme.typography.bodyMedium,
         )
+        planned.since?.let {
+            Text(
+                "Your plan began on ${friendlyDate(it)}. Runs before that are not counted here.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
         val tones = chartAccent(ChartHue.BLUE)
         LinearProgressIndicator(
             progress = { share.toFloat().coerceIn(0f, 1f) },

@@ -481,6 +481,7 @@ private fun RunningTodayScreen(
         org.racedaydreams.domain.presentation.HomeCoachingSummary.from(
             state.weeklyReview,
             state.weeklyDecision != null,
+            lastWeekTraining(state, presentation.currentDate()).text(presentation.distance),
         )
     SharedHomeCoachingCard(summary, weekly)
 

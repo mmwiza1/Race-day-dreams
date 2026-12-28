@@ -125,13 +125,7 @@ object DashboardAnalytics {
         // usually absent from [workouts]. Its decision keeps the workout's original date: count
         // it from there (audit B-06). Due and completed figures are unchanged.
         val present = workouts.mapTo(HashSet()) { it.id() }
-        for (d in latest.values) if (
-            d.kind() == WorkoutDecision.Kind.SKIPPED &&
-                d.workoutId() !in present &&
-                d.workoutId() !in linked &&
-                window.contains(d.originalDate())
-        )
-            skipped++
+        skipped += skippedDays(workouts, latest.values, linked, window) { it !in present }
         for (w in workouts.distinctBy { it.id() }) {
             val decision = latest[w.id()]
             val date =
@@ -151,25 +145,55 @@ object DashboardAnalytics {
     }
 
     /**
+     * Days with a skipped run. A rebuilt plan gives the run of a day a new identity, and rest that
+     * was accepted before is applied to it again, so one skipped day can hold several decisions. A
+     * day the plan asks for again is not skipped.
+     */
+    private fun skippedDays(
+        workouts: List<PlannedWorkout>,
+        latest: Collection<WorkoutDecision>,
+        linked: Set<String>,
+        window: Window,
+        counts: (String) -> Boolean,
+    ): Int {
+        val decided = latest.associateBy { it.workoutId() }
+        val asked =
+            workouts.filter { decided[it.id()] == null }.mapTo(HashSet()) { it.date().toEpochDay() }
+        return latest
+            .filter {
+                it.kind() == WorkoutDecision.Kind.SKIPPED &&
+                    counts(it.workoutId()) &&
+                    it.workoutId() !in linked &&
+                    window.contains(it.originalDate()) &&
+                    it.originalDate().toEpochDay() !in asked
+            }
+            .distinctBy { it.originalDate().toEpochDay() }
+            .size
+    }
+
+    /**
      * Gym programme completion in [window]: a scheduled session is complete when the existing gym
-     * link associates it with a retained actual workout (the calendar rule).
+     * link associates it with a retained actual workout (the calendar rule). A session in [rested]
+     * was replaced by rest the athlete accepted, so it is skipped by choice and never missed.
      */
     fun programmeCompletion(
         scheduled: List<Pair<String, LocalDate>>,
         completedIds: Set<String>,
         window: Window,
         today: LocalDate,
+        rested: Set<String> = emptySet(),
     ): PlanCompletion {
         var due = 0
         var completed = 0
+        var skipped = 0
         for ((id, date) in scheduled.distinctBy { it.first }) {
             if (!window.contains(date)) continue
             if (id in completedIds) {
                 due++
                 completed++
-            } else if (before(date, today)) due++
+            } else if (id in rested) skipped++ else if (before(date, today)) due++
         }
-        return PlanCompletion(due, completed, 0, due - completed)
+        return PlanCompletion(due, completed, skipped, due - completed)
     }
 
     data class RecentRun(
@@ -277,6 +301,14 @@ object DashboardAnalytics {
         /** Not completed, dated today or later. */
         val remaining: Int,
         val targetMetres: Double?,
+        /** Distance run while the plan applied, or for one of its runs. */
+        val metres: Double = 0.0,
+        /** The day the plan began, when that was inside this week. */
+        val since: LocalDate? = null,
+        /** Runs this week that belong to no planned run. */
+        val unplanned: Int = 0,
+        /** Planned runs the athlete chose to skip or replace with rest. */
+        val skipped: Int = 0,
     )
 
     fun plannedWeek(
@@ -284,6 +316,8 @@ object DashboardAnalytics {
         activities: List<ActivityRecord>,
         decisions: List<WorkoutDecision>,
         today: LocalDate,
+        /** When the plan began, if that was inside this week. */
+        began: PlanSchedule.Period? = null,
     ): PlannedWeek? {
         val start = monday(today)
         val week = Window(start, start.plusDays(6))
@@ -296,6 +330,7 @@ object DashboardAnalytics {
         var completed = 0
         var remaining = 0
         val due = mutableListOf<PlannedWorkout>()
+        val skipped = skippedDays(workouts, latest.values, linked, week) { true }
         for (w in workouts.distinctBy { it.id() }) {
             val decision = latest[w.id()]
             val done = w.id() in linked
@@ -309,11 +344,23 @@ object DashboardAnalytics {
         }
         if (due.isEmpty()) return null
         val metres = due.map { it.distanceKm()?.takeIf { km -> km > 0.0 }?.times(1000.0) }
+        val dueIds = due.map { it.id() }.toSet()
+        val covered =
+            org.racedaydreams.domain.activity.PhysicalRunSessions.counted(activities).filter {
+                week.contains(org.racedaydreams.domain.activity.ActivityDates.localDate(it)) &&
+                    (began == null ||
+                        !it.start().isBefore(began.since) ||
+                        it.plannedWorkoutId() in dueIds)
+            }
         return PlannedWeek(
             due.size,
             completed,
             remaining,
             if (metres.any { it == null }) null else metres.sumOf { requireNotNull(it) },
+            covered.sumOf { countedDistance(it) ?: 0.0 },
+            began?.from,
+            covered.count { it.plannedWorkoutId() == null },
+            skipped,
         )
     }
 

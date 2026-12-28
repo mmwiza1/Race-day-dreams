@@ -12,6 +12,8 @@ import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.PlannedWorkout
 import org.racedaydreams.domain.TrainingPlan
 import org.racedaydreams.domain.coaching.WeeklyCoaching
+import org.racedaydreams.domain.presentation.DashboardAnalytics
+import org.racedaydreams.domain.presentation.RecordedTraining
 import org.racedaydreams.domain.presentation.WeeklyReviewData
 import org.racedaydreams.domain.time.LocalDate
 
@@ -26,6 +28,40 @@ internal fun weeklyDistanceHeadline(
     return "${formatNumber(DisplayUnits.distance(kilometres, imperial))} $unit" +
         (longestKm?.let { " · longest ${formatNumber(DisplayUnits.distance(it, imperial))} $unit" }
             ?: "")
+}
+
+/** Last Monday to Sunday, the week the review covers, as recorded. */
+internal fun lastWeekTraining(state: CoachUiState, today: LocalDate): RecordedTraining {
+    val monday = today.minusDays((today.getDayOfWeek().getValue() - 1).toLong())
+    return RecordedTraining.of(
+        state.activities,
+        state.strengthSessions,
+        DashboardAnalytics.Window(monday.minusDays(7), monday.minusDays(1)),
+    )
+}
+
+/**
+ * UX-02: the review page without a running plan. It says what was recorded and what a review needs,
+ * instead of asking for more training.
+ */
+@Composable
+fun WeeklyReviewWithoutPlan(state: CoachUiState, today: LocalDate, distance: (Double) -> String) {
+    val text = lastWeekTraining(state, today).text(distance)
+    SectionLabel("Your week", Glyph.RUN, ChartHue.BLUE, "Last week")
+    Panel {
+        Text(
+            "You have no running plan",
+            style = MaterialTheme.typography.headlineSmall,
+            fontWeight = FontWeight.Bold,
+        )
+        Text(
+            text?.let { "Last week you did $it." } ?: "Nothing was recorded last week.",
+            style = MaterialTheme.typography.bodyLarge,
+        )
+        Text(
+            "This review compares your runs with a plan. Create a running plan to use it. Your recorded training is in Progress."
+        )
+    }
 }
 
 /** Actual weekly review and explicit preview/accept flow; platform owns storage and formatting. */
@@ -58,7 +94,7 @@ fun SharedWeeklyReviewContent(
     )
     Panel {
         Text(
-            presentation.headline(review.completed(), decision != null),
+            presentation.headline(review.completed(), decision != null, review.planned()),
             style = MaterialTheme.typography.headlineSmall,
             fontWeight = FontWeight.Bold,
         )
@@ -70,11 +106,21 @@ fun SharedWeeklyReviewContent(
             color = chartAccent(ChartHue.BLUE).strong,
         )
         Text(
-            "${review.completed()} of ${review.planned()} planned runs completed",
+            if (review.planned() > 0)
+                "${review.completed()} of ${review.planned()} planned runs completed"
+            else
+                "Nothing was missed." +
+                    when (val gym = review.strengthSessions()) {
+                        0 -> ""
+                        1 -> " You also did 1 strength workout."
+                        else -> " You also did $gym strength workouts."
+                    },
             style = MaterialTheme.typography.bodyLarge,
         )
         Text(
             if (attention.isNotEmpty()) attention.first()
+            else if (review.planned() == 0)
+                "The review compares runs with your plan, so it starts with the first week that has planned runs."
             else if (review.completed() < 2)
                 "More recorded training will help us understand your response."
             else "No meaningful warning signals in this week's recorded evidence."
@@ -106,6 +152,7 @@ fun SharedWeeklyReviewContent(
             if (presentation.noChange()) {
                 if (review.completed() >= 2)
                     "Your recent training supports continuing the current plan."
+                else if (review.planned() == 0) "Continue with the runs in your plan."
                 else "Continue the current plan while more training evidence becomes available."
             } else recommendation
         )

@@ -19,7 +19,7 @@ import org.racedaydreams.domain.time.*
 internal class Season037(val who: Athlete) {
     class Lift(val id: String, val kg: Double, val reps: Int)
 
-    class Athlete(
+    data class Athlete(
         val name: String,
         val weeks: Int,
         val weeklyKm: Double,
