@@ -26,14 +26,14 @@ Investigation after 0.38.0-test1 / 56, December 2026. **These are proposals. No 
 | 5 | [What GitHub requires](05-GITHUB-REQUIREMENTS.md) |
 | 6 | [ChatGPT's proposals A to J](06-PROPOSALS.md) |
 | 7 | [What an ordinary change needs](07-ROUTINE-MATRIX.md) |
-| 8 | [Comprehensive Product Assurance Programme](08-ASSURANCE-PROGRAMME.md) |
-| 9 | [Coverage inventory](09-COVERAGE-INVENTORY.md) |
-| 10 | [When to recommend a campaign, and deferrals](10-RECOMMENDATION-POLICY.md) |
+| 8 | [Comprehensive Product Assurance Programme](../assurance/PLAN.md) |
+| 9 | [Coverage inventory](../assurance/INVENTORY.md) |
+| 10 | [When to recommend a campaign, and deferrals](../assurance/WHEN_TO_RECOMMEND.md) |
 | 11 | [What could be saved](11-SAVINGS.md) |
 | 12 | [Three options](12-OPTIONS.md) |
 | 13 | [Proposed plan](13-IMPLEMENTATION-PLAN.md) |
 | 14 | [Risks and limits](14-RISKS-AND-LIMITATIONS.md) |
-| Data | [jobs](data/jobs.csv), [replay](data/replay.csv), [repeated jobs](data/repeated-jobs.csv), [coverage](data/coverage.csv) |
+| Data | [jobs](data/jobs.csv), [replay](data/replay.csv), [repeated jobs](data/repeated-jobs.csv), [coverage](../assurance/coverage.csv) |
 
 ## The 20 questions
 
@@ -54,7 +54,7 @@ Investigation after 0.38.0-test1 / 56, December 2026. **These are proposals. No 
 14. **Keeping assurance alive?** One inventory changed with the app, separate modules, a record that continues, kinds of evidence kept apart.
 15. **When to recommend it?** After five published app versions, or earlier on listed signs. We are at four.
 16. **Deferrals?** Written down with reasons, risks, interim checks and a date. Not raised again without something new. Release checks never relax.
-17. **Instructions for agents?** The text in [section 10](10-RECOMMENDATION-POLICY.md#text-for-agentsmd-after-approval).
+17. **Instructions for agents?** The text in [section 10](../TESTING_AND_ASSURANCE.md#whole-product-assurance).
 18. **Before 0.39?** Stage 1, yes: it is small and 0.39 would benefit. Stage 2 should watch during 0.39 and act after it. The rest can wait.
 19. **Is 0.40 the first campaign?** Better: test the **published 0.39**, and let 0.40 correct what is found. A campaign tests a fixed version. It is not a release.
 20. **Your decisions?** Below.

@@ -1,0 +1,149 @@
+# Testing and assurance policy
+
+**The one place for these rules.** Approved by the owner on 28 December 2026. They apply equally to Claude, Codex and every future agent. If another document disagrees, this one is right:
+correct the other. Why these choices were made, with the measurements: [testing strategy review](testing-strategy/README.md).
+
+## Philosophy
+
+1. **Test intelligently, not repetitively.** Repeat a test when something it depends on changed, never because a commit, branch or merge is new. *Test the code, not the branch.*
+2. **Comprehensive testing stays comprehensive.** Every app release has every suite, run or proved. Whole-product campaigns are not replaced by CI.
+3. **Protect what is essential.** Athlete data, real storage, known past faults, recording recovery, old backups, security, signing, the origin of files, the signed update, release integrity. These
+   are never traded for minutes.
+4. **Evidence over assumption.** Before removing or adding a check, look at the risk, what it has found, its cost, what depends on it, what happens if it is missing, and what else would notice.
+5. **Improve the whole process.** Reliability, waiting time, machine time, simplicity and the quality of evidence together. Fewer minutes alone is not success.
+
+Never skip, disable or quarantine a test, weaken an assertion, or call a check passed that did not run.
+
+## What runs, and when
+
+| Situation | What runs |
+| --- | --- |
+| Working on a piece | Focused local tests. Push checkpoints and documents with `[skip ci]`. Never use it to avoid a check that the change needs |
+| Before pushing shared code or tests | `bash scripts/check-ios-kotlin.sh`, and compile the Android tests |
+| Draft pull request, ordinary push | Quick checks, a focused Android 15 set, iPhone shared tests, and iPhone on-screen tests if native iPhone code changed. **Never merge approval** |
+| Ready pull request, ordinary push | The plan below, then one gate |
+| `main`, app version changed | The same plan, promoted files, then signing and publication |
+| `main`, no app version changed | Merge with `[skip ci]` in the title. Nothing to publish |
+| Version tag | Everything, always |
+
+A ready pull request runs in this order:
+
+1. **`release-ready`**, about a minute: every script test, then the plan.
+2. **`formatting`, `host-tests`, `code-check`**, side by side on Linux, about ten minutes. Host tests include the coaching simulations, database, backups and real-storage journeys. `code-check`
+   compiles the app and all tests for Android, and type-checks them for iPhone.
+3. **Android 9, 15 and 16, and the iPhone jobs**, side by side. They start only when step 2 passed or is proved.
+4. **`Release gate`**. The only check that decides.
+
+A failure in one job never stops or repeats another.
+
+**Android versions.** Every app release is tested on Android 9, 15 and 16. The picture tour (`CoachingScreenshotTest`) runs on Android 15 only. Android 9 and 16 keep the seven parts of it that depend
+on the version: phone colours, window sizes, permission and installer pages, very large text, and one walk through the real app. `scripts/run-android-gate.sh` lists them. A new test
+that depends on the Android version goes in that list. Leaving out Android 9 or 16 by risk is still being studied and **needs the owner's approval**.
+
+## When an earlier result counts
+
+`scripts/test-evidence.py` decides for one job at a time. **All** of this must hold:
+
+| | |
+| --- | --- |
+| Complete | That job passed, with every step in its list. Another job of the same run may have failed |
+| Ours | A pull request run of `android.yml` in this repository, never a fork |
+| Recent | Finished at most 14 days ago, because GitHub changes its machines under the same name |
+| Same | No changed file can affect that job, and its own part of the workflow is identical |
+| Known | Every changed file belongs to a folder somebody has classified. **A new folder means everything runs** |
+
+The lists name what is *safe*, never what is dangerous. Data under `docs/` that a test reads counts as source. The owner can set the repository variable `RDD_FULL_VALIDATION` to `true`: then
+nothing is reused.
+
+Release files follow *build once, verify and promote*: see [Reusing release files](DEVELOPMENT_WORKFLOW.md#reusing-release-files). Signing, the signed update, checksums and the download check always
+run on `main`.
+
+**By hand:** when a person reuses evidence outside these scripts, record the tested commit, the run, the result and the comparison.
+
+## The gate
+
+`scripts/release-gate.py` runs after everything, even after failures. It asks GitHub what really happened, and checks reused evidence a second time.
+
+| Answer | Accepted |
+| --- | --- |
+| Passed | Yes |
+| Valid evidence reused | Yes |
+| Not needed: only documents changed (pull requests only) | Yes |
+| Failed · cancelled · missing · expired · incompatible · untrusted origin · skipped · unclassified | **No** |
+
+**A skipped job is never a passed test.** A failure in the current run is never covered by older evidence. If the gate cannot ask GitHub, it refuses. On a draft it has another name, so that a draft
+can never satisfy a branch rule.
+
+## iPhone: six different things
+
+The December 2026 rule "iPhone simulator tests only when iPhone functionality changes" stays, and is now exact: **a change that cannot affect the iPhone app reuses the last iPhone result. It does not
+go without one.**
+
+| | When |
+| --- | --- |
+| 1. **Fresh native tests** (`apple-shared`): shared tests on iPhone, start, on-screen tests | Shared code, native iPhone code, build files or their tests changed, or no valid result exists |
+| 2. **Reused iPhone result** | Only Android code, Android tests, host tests or documents changed since |
+| 3. **Packaging a new IPA** (`apple-device`) | A file that goes into the app changed. A corrected iPhone test alone does not need it |
+| 4. **Checking a promoted IPA** | Every release: commit, version, contents and checksums, even if nothing was rebuilt |
+| 5. **Simulator app for our own use** | Built by `apple-shared` whenever it runs, kept as `experimental-ios-simulator-app`, and used by the walks |
+| 6. **Simulator app for the public** | **No longer published**, from the next release. Older ones stay where they are |
+
+Public iPhone files are the standard unsigned IPA, the experimental widget IPA and the unsigned ZIP. Both IPAs come from one build.
+
+### What the Linux check can and cannot find
+
+`scripts/check-ios-kotlin.sh` type-checks about 1,140 shared files, app and tests, for the iPhone simulator, in two to three minutes and without a Mac.
+
+| Finds (each tried with a planted fault) | Cannot find |
+| --- | --- |
+| A call that exists only on Android or the JVM, such as `String.format` or `java.io.File` | A fault in Swift, or between Swift and Kotlin |
+| A name or type error in shared iPhone code or its tests | A fault in `AppleSqliteDatabase.kt`, which is replaced by a stand-in |
+| A test name that iPhone does not allow | Linking, packaging, permissions text, widgets |
+| An `expect` without its `actual` | **Any behaviour.** It runs no test |
+
+It never replaces the native tests, the simulator, or packaging.
+
+## Stage 2: observation only
+
+Proposed: run Android 15 first, and let Android 9, 16 and the Macs wait or be left out during development when the change allows it. **It changes nothing yet.** After every ready run the gate writes a
+table with `scripts/ci-report.py --observe`: what ran, what Stage 2 would have done, the minutes, and any failure it would have missed.
+
+During 0.39, copy each table into the release evidence. At the end present: jobs it would have run and left out, evidence reused, failures found earlier, minutes and waiting time, wrong
+classifications, missed dependencies and real faults it could have missed. **The owner decides. It never switches itself on.**
+
+## Whole-product assurance
+
+- [Plan](assurance/PLAN.md): modules, athletes, linked features, planted faults.
+- [Inventory](assurance/INVENTORY.md) and [the list](assurance/coverage.csv): every feature, page and journey with its last evidence.
+- [When to recommend it](assurance/WHEN_TO_RECOMMEND.md) and [the record of assessments and deferrals](assurance/RECORD.md).
+
+Duties of every agent:
+
+1. A pull request that adds, removes, renames or changes a feature, page, state or journey updates `coverage.csv` **in the same pull request**.
+2. Every release report has the two sections of the [template](assurance/RELEASE_REPORT_TEMPLATE.md).
+3. After **five** published app versions, or earlier when a listed sign appears, assess and recommend. Never start a campaign without the owner.
+4. If the owner defers, record it. Do not ask again without something new. A deferral never relaxes a release check.
+5. Never say "comprehensive" while an important gap is open. Reading code is not testing a page, and an emulator is not a phone.
+
+## Measuring
+
+`python3 scripts/ci-report.py --branch NAME` makes the CI table. It counts each job once: GitHub lists finished jobs again after a retry, and reports before December 2026 counted those copies. For
+0.38 the real figure is 1,307 minutes, not 1,610. Corrected figures: [runner use](testing-strategy/02-RUNNER-USAGE.md).
+
+Keep three things apart: **machine time** (all jobs added), **waiting time** (first to last), **money** (nothing: the repository is public).
+
+**Review of this policy:** after five app versions published under it, starting with 0.39, write a separate assessment: minutes and waiting time against the
+[baseline](testing-strategy/11-SAVINGS.md), what each layer found, faults that got through, and changes worth making. No further reduction happens by itself.
+
+## After a failure
+
+1. Read the log. Find out whether the app, the test or the machine is at fault.
+2. Reproduce and correct it locally, then search for the same outdated wording or class in the other suites, on both platforms.
+3. Push once. Passed jobs that the correction cannot affect are reused.
+4. A job that never got a machine may be requested again. A real failure is not repeated in the hope that it passes: one repeat at most, and say so.
+
+## Going back
+
+- **At once:** set the repository variable `RDD_FULL_VALIDATION` to `true`. Every ready run and `main` then run everything.
+- **Completely:** revert the merge commit of the pull request that introduced this policy. Nothing in the app depends on it.
+- Go back if a published version has a fault that a left-out check would have caught, or if the gate accepts something it should refuse.

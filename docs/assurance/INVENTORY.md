@@ -1,6 +1,6 @@
 # 9. Coverage inventory
 
-The complete list is [data/coverage.csv](data/coverage.csv): one row for each feature, page and journey, with the last evidence on each platform, the version it was seen in, what
+The complete list is [coverage.csv](coverage.csv): one row for each feature, page and journey, with the last evidence on each platform, the version it was seen in, what
 changed since, the states to cover, what needs a phone, and the reason for each gap.
 
 It continues the audit's lists ([features](../post-0.35-comprehensive-product-audit/INVENTORY.md), [pages](../post-0.35-comprehensive-product-audit/SCREENS.md),
