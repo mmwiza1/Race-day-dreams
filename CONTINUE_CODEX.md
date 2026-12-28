@@ -20,6 +20,16 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
+## Current work — 0.38 Usability, accessibility and design consistency
+
+- The owner approved 0.37 and authorised 0.38, checkpoints 24A to 24H, through publication of 0.38.0-test1 / 56. Do not begin 0.39.
+- Branch `feature/0.38-usability`, one draft PR. Push checkpoints with `[skip ci]`.
+- Start with `docs/usability-0.38/24A-INVESTIGATION.md`: the 15 findings, the components, and the pass marks.
+- `scripts/audit/walks/u38.txt` takes the same pictures of 0.37 and 0.38. Run the workflow "Product audit walks".
+- 24H: seed accepted, declined and unanswered coaching notes in `UpgradePathTest`, and rehearse the signed update 55 to 56 before
+  the merge.
+- PR #114 (Codex's showcase) stays separate.
+
 ## Previous checkpoint — 0.37.0-test1 / 55 published
 
 - 0.37, checkpoints 23A to 23G, is complete. PR #116, release commit `4e59b4723`, built from `00fbe6920`. Evidence:
