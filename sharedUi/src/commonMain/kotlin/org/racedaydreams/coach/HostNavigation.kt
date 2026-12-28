@@ -13,7 +13,7 @@ import kotlinx.coroutines.flow.Flow
  * returns to the previous screen, so iOS does not show two Back buttons.
  *
  * The default is false, so Android and any host that does not opt in keep every existing control.
- * Controls that move between sections inside one screen ("Back to Gym Now", "Saved drafts") are not
+ * Controls that move between sections inside one screen ("Back to Gym now", "Saved drafts") are not
  * host navigation and stay visible on every platform.
  */
 val LocalHostProvidesNavigation = staticCompositionLocalOf { false }

@@ -57,7 +57,7 @@ fun SharedStrengthRecordsScreen(
                     fontWeight = FontWeight.SemiBold,
                 )
                 Text(
-                    "Record your actual performance in Gym Now or log a workout. Warm-ups do not award these records."
+                    "Record your actual performance in Gym now or log a workout. Warm-ups do not award these records."
                 )
             }
         else {

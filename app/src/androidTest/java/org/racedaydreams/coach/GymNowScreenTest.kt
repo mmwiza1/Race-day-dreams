@@ -139,7 +139,7 @@ class GymNowScreenTest {
             .onNode(hasText("Generate a workout") and isHeading())
             .performScrollTo()
             .assertIsDisplayed()
-        compose.onNodeWithText("Back to Gym Now").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Back to Gym now").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -224,7 +224,7 @@ class GymNowScreenTest {
         click("Rowing machine")
         compose.onNodeWithText("Rowing machine").assertIsSelected()
         compose.reviewRootCapture(application, "026-rower-equipment")
-        click("Back to Gym Now")
+        click("Back to Gym now")
         click("Start open workout")
         await { execution()?.origin() == GymExecution.Origin.FREE }
         click("Add exercise")
@@ -1002,7 +1002,7 @@ class GymNowScreenTest {
         val paused = model.state.value.restTimer!!.remainingMillis()
         click("Add 30 seconds")
         await { model.state.value.restTimer!!.remainingMillis() == paused + 30_000 }
-        click("Back to Gym Now")
+        click("Back to Gym now")
         click("Continue workout")
         assertEquals(paused + 30_000, model.state.value.restTimer!!.remainingMillis())
         click("Resume rest")

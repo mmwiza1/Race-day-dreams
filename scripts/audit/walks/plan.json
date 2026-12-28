@@ -1,6 +1,11 @@
 {
  "ios": [
   {
+   "name": "u38",
+   "device": "iPhone-17",
+   "walks": "u38"
+  },
+  {
    "name": "u38b",
    "device": "iPhone-17",
    "walks": "u38b"

@@ -82,7 +82,7 @@ fun SharedGymWorkoutBuilderScreen(
     formatTarget: (GymWorkoutDefinition.Slot) -> String,
     formatNumber: (Double) -> String,
 ) {
-    // Practice opens this page directly, so it cannot rely on Gym Now having read saved workouts.
+    // Practice opens this page directly, so it cannot rely on Gym now having read saved workouts.
     LaunchedEffect(model) { if (model.state.value.loading) model.refresh() }
     val draft = state.builder
     var editorOpen by rememberSaveable { mutableStateOf(false) }
@@ -195,7 +195,7 @@ fun SharedGymWorkoutBuilderScreen(
 
     CoachPage {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("Back to Gym Now")
+            Text("Back to Gym now")
         }
         // Compact strength header; the screen's one filled action stays "Start this workout".
         ScreenHeader(

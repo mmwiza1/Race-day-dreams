@@ -1373,7 +1373,8 @@ class SharedGymNowCoordinator(
     fun updateForm(update: (GymSetDraft) -> GymSetDraft) {
         if (mutable.value.busy || mutable.value.view?.pending() != null) return
         val next = update(mutable.value.form)
-        mutable.update { it.copy(form = next) }
+        // The reason the last save was refused goes once the set is corrected.
+        mutable.update { it.copy(form = next, error = null) }
         // A correction is not the next set's draft, so it is not retained over it.
         if (mutable.value.editingSetId == null)
             selectedSlot()?.let { saveForm(formKey(it.id()), next) }

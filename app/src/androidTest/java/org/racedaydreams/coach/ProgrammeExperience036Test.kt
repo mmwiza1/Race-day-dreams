@@ -265,7 +265,7 @@ class ProgrammeExperience036Test {
         everyLook("01-gym-now") { compose.onNodeWithText("Generate a workout") }
         click("Generate a workout")
         compose.onNodeWithTag("suggested-setup").assertDoesNotExist()
-        click("Back to Gym Now")
+        click("Back to Gym now")
         repeat(3) { record() }
 
         click("Generate a workout")
@@ -275,7 +275,7 @@ class ProgrammeExperience036Test {
         click("Review suggested workout")
         assertNotNull(model.state.value.generated)
         everyLook("03-suggestion") { compose.onNodeWithText("Edit workout choices") }
-        click("Back to Gym Now")
+        click("Back to Gym now")
 
         page = "programme"
         act { planner.reload() }

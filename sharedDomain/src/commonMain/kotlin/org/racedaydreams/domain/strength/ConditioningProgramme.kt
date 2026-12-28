@@ -42,7 +42,7 @@ object ConditioningProgramme {
         val settings = programme.settings()
         val keep = remaining(programme, inputs)
         require(settings.frequency() > keep) {
-            "Keep at least ${if (keep == 1) "one strength workout" else "two strength workouts"} a week for this programme. Add a training day first, or use Gym Now for conditioning."
+            "Keep at least ${if (keep == 1) "one strength workout" else "two strength workouts"} a week for this programme. Add a training day first, or use Gym now for conditioning."
         }
         val goalLifts = inputs.context.goals.goals.mapNotNull { it.exerciseId }.toSet()
         var changed = 0

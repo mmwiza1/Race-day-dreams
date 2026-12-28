@@ -229,7 +229,7 @@ fun SharedProgrammeSwapDialog(
                         Text("Refresh replacement choices")
                     }
                     Text(
-                        "For a change only during an active workout, use Gym Now's today-only replacement controls."
+                        "For a change only during an active workout, use Gym now's today-only replacement controls."
                     )
                     Spacer(Modifier.height(16.dp))
                 }

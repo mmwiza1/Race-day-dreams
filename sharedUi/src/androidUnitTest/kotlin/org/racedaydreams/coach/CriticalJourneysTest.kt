@@ -220,7 +220,13 @@ class CriticalJourneysTest {
             }
             app.act { app.model.startGenerated {} }
             assertEquals(GymExecution.Origin.GENERATED, app.execution.origin())
+            // 0.38 ACC-02: an empty set says why it was not saved, until it is corrected.
+            app.model.saveSet()
+            runBlocking { withTimeout(20_000) { while (app.state.busy) delay(5) } }
+            assertEquals(0, app.execution.actualSets().size)
+            assertNotNull(app.state.error)
             app.act { app.model.updateForm { it.copy(kilograms = "12", repetitions = "10") } }
+            assertNull(app.state.error)
             app.act { app.model.saveSet() }
             seconds += 1800
             app.act { app.model.finish(true) }

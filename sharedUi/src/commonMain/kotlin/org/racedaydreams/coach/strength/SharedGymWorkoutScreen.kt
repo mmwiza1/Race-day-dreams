@@ -114,7 +114,7 @@ fun SharedGymWorkoutScreen(
     CoachPage {
         TextButton(onClick = onBack, modifier = Modifier.heightIn(min = 48.dp)) {
             Text(
-                if (terminal) "Back to Strength" else "Back to Gym Now",
+                if (terminal) "Back to Strength" else "Back to Gym now",
                 style = MaterialTheme.typography.labelLarge,
             )
         }
@@ -127,7 +127,7 @@ fun SharedGymWorkoutScreen(
         if (execution == null) {
             if (!pending) {
                 SemanticCard(Tile.Insight) {
-                    Text("Choose a workout, or continue an unfinished one, in Gym Now.")
+                    Text("Choose a workout, or continue an unfinished one, in Gym now.")
                     Text(
                         "After an interruption, review the saved workout before restarting its timer."
                     )
@@ -566,7 +566,9 @@ fun SharedGymWorkoutScreen(
                             onCommit = model::saveSet,
                             enabled = canEdit,
                             canCommit = canEdit && entryProblem == null,
-                            problem = entryProblem,
+                            // Also a refused save: its reason belongs with the set, not only at
+                            // the top of the page (ACC-02).
+                            problem = entryProblem ?: state.error,
                         ),
                 )
                 if (measuresLead(slot.exercise()))

@@ -121,19 +121,19 @@ fun SharedGymNowScreen(
     backHandler(section != "Overview") { section = "Overview" }
 
     CoachPage {
-        // Where the host's app bar already has a Back that leaves Gym Now (Android), the overview
+        // Where the host's app bar already has a Back that leaves Gym now (Android), the overview
         // does not repeat it. iOS has no app bar Back, so it keeps this in-content control.
-        // Sub-sections always keep "Back to Gym Now", which returns to the overview.
+        // Sub-sections always keep "Back to Gym now", which returns to the overview.
         if (section != "Overview" || !appBarBack)
             TextButton(
                 onClick = { if (section == "Overview") onBack() else section = "Overview" },
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
-                Text(if (section == "Overview") "Back" else "Back to Gym Now")
+                Text(if (section == "Overview") "Back" else "Back to Gym now")
             }
         when (section) {
             "Overview" -> Unit
-            else -> ScreenHeader(Discipline.STRENGTH, sectionGlyph(section), "Gym Now", section)
+            else -> ScreenHeader(Discipline.STRENGTH, sectionGlyph(section), "Gym now", section)
         }
         if (state.loading) CoachLoading("Loading workout…")
         if (state.busy && !state.loading) CoachBusy("Saving your workout")
@@ -195,7 +195,7 @@ fun SharedGymNowScreen(
                         }
                     }
                 // The likeliest choice first: today's planned session, or a suggested workout.
-                HeroSurface(Discipline.STRENGTH, Glyph.DUMBBELL, "Gym Now") {
+                HeroSurface(Discipline.STRENGTH, Glyph.DUMBBELL, "Gym now") {
                     Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
                         HeroTitle(due?.definition()?.title() ?: "Train your way")
                         Text(
