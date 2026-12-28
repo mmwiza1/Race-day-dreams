@@ -4,6 +4,11 @@
    "name": "u38",
    "device": "iPhone-17",
    "walks": "u38"
+  },
+  {
+   "name": "u38b",
+   "device": "iPhone-17",
+   "walks": "u38b"
   }
  ],
  "android": [
@@ -11,6 +16,11 @@
    "name": "u38",
    "api": 35,
    "walks": "seed u38"
+  },
+  {
+   "name": "u38b",
+   "api": 35,
+   "walks": "u38b"
   }
  ]
 }

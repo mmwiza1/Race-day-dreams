@@ -26,7 +26,7 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - Branch `feature/0.38-usability`, one draft PR. Push checkpoints with `[skip ci]`.
 - Start with `docs/usability-0.38/24A-INVESTIGATION.md`: the 15 findings, the components, and the pass marks.
 - Done: 24B (`24B-FORMS.md`), 24C (`24C-ACCESSIBILITY.md`), 24D (`24D-NAVIGATION.md`), 24E (`24E-ARTWORK.md`) and 24F (`24F-COACHING-NOTES.md`). Next: 24G
-  coaching messages, then 24G assurance walks and 24H release. The 24A pictures of 0.37 still need one complete iPhone walk.
+  assurance walks, then 24H release. The 24A pictures of 0.37 still need one complete iPhone walk.
 - `scripts/audit/walks/u38.txt` takes the same pictures of 0.37 and 0.38. Run the workflow "Product audit walks".
 - 24H: seed accepted, declined and unanswered coaching notes in `UpgradePathTest`, and rehearse the signed update 55 to 56 before
   the merge.
