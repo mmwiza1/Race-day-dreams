@@ -25,9 +25,9 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - The owner approved 0.37 and authorised 0.38, checkpoints 24A to 24H, through publication of 0.38.0-test1 / 56. Do not begin 0.39.
 - Branch `feature/0.38-usability`, one draft PR. Push checkpoints with `[skip ci]`.
 - Start with `docs/usability-0.38/24A-INVESTIGATION.md`: the 15 findings, the components, and the pass marks.
-- Done: 24B (`24B-FORMS.md`), 24C (`24C-ACCESSIBILITY.md`), 24D (`24D-NAVIGATION.md`), 24E (`24E-ARTWORK.md`) and 24F (`24F-COACHING-NOTES.md`). Next: 24G
-  assurance walks, then 24H release. The 24A pictures of 0.37 still need one complete iPhone walk.
-- `scripts/audit/walks/u38.txt` takes the same pictures of 0.37 and 0.38. Run the workflow "Product audit walks".
+- Done: 24B to 24G. `24G-ASSURANCE.md` has the 15-finding matrix, before-and-after pictures, form checks and known gaps. Next: 24H, the full release
+  checks, merge, publication and `PUBLICATION_EVIDENCE.md`.
+- `scripts/audit/walks/u38.txt` and `u38b.txt` take the same pictures of 0.37 and 0.38. Run the workflow "Product audit walks".
 - 24H: seed accepted, declined and unanswered coaching notes in `UpgradePathTest`, and rehearse the signed update 55 to 56 before
   the merge.
 - PR #114 (Codex's showcase) stays separate.

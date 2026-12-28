@@ -17,7 +17,9 @@ rejects a value.
 **Kept as they were:** what saving an edited goal does. Android also builds the programme, and its button now
 says so. iPhone saves the goal and offers the rebuild in Plan.
 
-**Not changed:** the live set table keeps its compact cells, whose errors already name the field beside the
-entry, and the exercise search box keeps its own shape.
+**Added after looking at the running app:** a wrong date moves the page to it and gets a red outline, an empty workout set says
+why beside the set, and tick boxes have space before their words.
+
+**Not changed:** the live set table keeps its compact cells, and the exercise search box keeps its own shape.
 
 Screenshots of these forms on both platforms come from the matched walk; see `BASELINE_SCREENS.md`.
