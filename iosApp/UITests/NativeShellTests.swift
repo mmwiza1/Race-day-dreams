@@ -691,7 +691,7 @@ final class NativeShellTests: XCTestCase {
         let restored = app.descendants(matching: .any)
             .matching(NSPredicate(format: "label CONTAINS %@", "Your unsaved answers are back.")).firstMatch
         tap("Train for a race", in: app)
-        tap("10K", in: app)
+        tap("10K (10 km)", in: app)
         XCTAssertFalse(restored.exists)
         tap("I have a specific race in mind", in: app)
         tap("Race name (optional)", in: app)
@@ -825,7 +825,7 @@ final class NativeShellTests: XCTestCase {
 
     private func openRaceGoal(in app: XCUIApplication) {
         tap("Train for a race", in: app)
-        tap("5K", in: app)
+        tap("5K (5 km)", in: app)
     }
 
     /// Strength › Gym now › Build a workout › Add exercise › Bench Press.
