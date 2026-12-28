@@ -3,7 +3,7 @@
 **State:** checkpoints 20A to 20I are finished as far as this environment allows. The draft pull request is #110, branch `audit/post-0.35-product-audit`. The owner approved the audit and its
 merge without an app release. Fixes belong in their own branch, starting from `main`.
 
-**Since then:** 0.35.1 is published and resolved its 26 findings ([evidence](../reliability-parity-0.35.1/PUBLICATION_EVIDENCE.md)). 0.36 is published and resolved its 8 ([evidence](../programme-intelligence-0.36/PUBLICATION_EVIDENCE.md)). The next release in [ROADMAP.md](ROADMAP.md) is 0.37, which waits for the owner's approval.
+**Since then:** 0.35.1 is published and resolved its 26 findings ([evidence](../reliability-parity-0.35.1/PUBLICATION_EVIDENCE.md)). 0.36 is published and resolved its 8 ([evidence](../programme-intelligence-0.36/PUBLICATION_EVIDENCE.md)). 0.37 is published and resolved its 7 ([evidence](../hybrid-coaching-0.37/PUBLICATION_EVIDENCE.md)). The next release in [ROADMAP.md](ROADMAP.md) is 0.38, which waits for the owner's approval.
 
 ## Not done, and what it needs
 
