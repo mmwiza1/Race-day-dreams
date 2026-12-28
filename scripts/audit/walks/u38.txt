@@ -25,7 +25,7 @@ a stap:Looks right
 wait:1
 pages:u-goal-kind:3
 top
-stapx:10K
+stap:10K
 stap:I have a specific race in mind
 stap:Continue
 wait:1
