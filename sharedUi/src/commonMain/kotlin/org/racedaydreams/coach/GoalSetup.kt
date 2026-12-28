@@ -6,8 +6,8 @@ import org.racedaydreams.domain.time.LocalDate
 
 /**
  * The rules of the four goal steps: what each step needs before the next one, and the profile the
- * answers describe. They are the rules of Android's `OnboardingDraft`; both use the same domain
- * validation, the same saved draft and the same profile, so there is one kind of goal.
+ * answers describe. Both platforms use them with the same domain validation, the same saved draft
+ * and the same profile, so there is one kind of goal.
  */
 data class GoalSetup(
     val answers: GoalFormDraft,
@@ -42,21 +42,30 @@ data class GoalSetup(
     val canChooseMode: Boolean
         get() = canNameRace
 
+    /** Performance stays the saved choice although recent training no longer supports it. */
+    val keepsPerformanceWithoutEvidence: Boolean
+        get() =
+            keepsPerformance &&
+                !performanceEligible &&
+                answers.strategy == TrainingStrategy.PERFORMANCE
+
     val canSelectPerformance: Boolean
         get() = performanceEligible || keepsPerformance
 
     private fun goal(mode: GoalMode): RaceGoal {
-        require(!answers.event || answers.raceDate.isNotBlank()) {
-            "Choose a race date, or turn off the specific-race option."
-        }
+        if (answers.event && answers.raceDate.isBlank())
+            throw FieldProblem(
+                RACE_DATE,
+                "Choose a race date, or turn off the specific-race option.",
+            )
         return RaceGoal(
             answers.distance,
             answers.raceName.takeIf { answers.event },
-            if (answers.event)
-                requireNotNull(isoDateOrNull(answers.raceDate)) { "Enter the date as YYYY-MM-DD." }
-            else null,
+            if (answers.event) dateIn(RACE_DATE, answers.raceDate) else null,
             mode,
-            if (mode == GoalMode.TARGET_TIME) PaceCalculator.parseTime(answers.targetTime) else null,
+            if (mode == GoalMode.TARGET_TIME)
+                inField(TARGET_TIME) { PaceCalculator.parseTime(answers.targetTime) }
+            else null,
         )
     }
 
@@ -100,6 +109,9 @@ data class GoalSetup(
     }
 
     companion object {
+        const val RACE_DATE = "Race date"
+        const val TARGET_TIME = "Target finishing time"
+
         val stepNames = listOf("Your goal", "Your approach", "Your week", "Review")
 
         /** The same starting answers as Android: a race distance, never General Fitness. */

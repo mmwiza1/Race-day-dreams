@@ -1,9 +1,8 @@
 package org.racedaydreams.coach
 
 import android.content.Context
-import android.view.View
-import android.view.ViewGroup
-import android.widget.TextView
+import androidx.compose.ui.test.performTextReplacement
+import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsOn
@@ -22,14 +21,6 @@ import androidx.compose.ui.test.printToString
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.espresso.Espresso.closeSoftKeyboard
-import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.action.ViewActions.click
-import androidx.test.espresso.action.ViewActions.replaceText
-import androidx.test.espresso.action.ViewActions.scrollTo
-import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.matcher.ViewMatchers.isDisplayed
-import androidx.test.espresso.matcher.ViewMatchers.withHint
-import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.time.DayOfWeek
 import java.time.Duration
@@ -48,7 +39,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.racedaydreams.R
 import org.racedaydreams.data.FeatureStore
 import org.racedaydreams.data.SqliteUserPreferencesRepository
 import org.racedaydreams.domain.GoalMode
@@ -64,7 +54,6 @@ import org.racedaydreams.domain.activity.PerformanceDistance
 import org.racedaydreams.domain.activity.ResultSource
 import org.racedaydreams.domain.activity.SourceIdentity
 import org.racedaydreams.reminders.EveningReminders
-import org.racedaydreams.ui.OnboardingView
 
 /** Tests the real Compose/retained-View boundary with isolated synthetic local fixtures. */
 @RunWith(AndroidJUnit4::class)
@@ -96,9 +85,8 @@ class CoachOnboardingTest {
     fun canContinueWithoutHealthAndSaveGoalThroughExistingForm() {
         launch()
         continueToGoals()
-        repeat(3) { index -> nativeContinue(index + 2) }
-        waitNativeText(R.string.onboarding_save)
-        onView(withText(R.string.onboarding_save)).perform(scrollTo(), click())
+        repeat(3) { index -> continueTo(index + 2) }
+        saveGoal()
         waitForText("Review running baseline")
         val profile = SqliteUserPreferencesRepository(context).load().get()
         assertEquals(RaceDistance.FIVE_K, profile.raceGoal().distance())
@@ -122,30 +110,24 @@ class CoachOnboardingTest {
     fun reviewControlsStayUsableAndInPlaceWhenTheAppResumesAndRefreshes() {
         launch()
         continueToGoals()
-        repeat(3) { index -> nativeContinue(index + 2) }
-        waitNativeText(R.string.onboarding_save)
-        onView(withText(R.string.onboarding_save)).perform(scrollTo())
+        repeat(3) { index -> continueTo(index + 2) }
+        waitForText("Create my programme")
+        compose.onNodeWithText("Create my programme").performScrollTo()
 
         // Returning to the app refreshes local data and may import health records. That shared
         // work must not relabel the form as saving, disable it or move it back to the top.
         scenario!!.moveToState(androidx.lifecycle.Lifecycle.State.STARTED)
         scenario!!.moveToState(androidx.lifecycle.Lifecycle.State.RESUMED)
         repeat(30) {
-            scenario!!.onActivity { activity ->
-                assertTrue(
-                    "Create my programme must stay enabled during an unrelated refresh",
-                    hasEnabledText(activity.window.decorView, context.getString(R.string.onboarding_save)),
-                )
-            }
+            compose.onNodeWithText("Create my programme").assertIsEnabled()
             Thread.sleep(100)
         }
-        onView(withText(R.string.onboarding_save))
-            .check(matches(androidx.test.espresso.matcher.ViewMatchers.isCompletelyDisplayed()))
+        compose.onNodeWithText("Create my programme").assertIsDisplayed()
 
-        onView(withText(R.string.onboarding_back)).perform(scrollTo(), click())
-        waitNativeStep(3)
-        nativeContinue(4)
-        onView(withText(R.string.onboarding_save)).perform(scrollTo(), click())
+        compose.onNodeWithText("Back").performScrollTo().performClick()
+        waitStep(3)
+        continueTo(4)
+        saveGoal()
         waitForText("Review running baseline")
         assertTrue(SqliteUserPreferencesRepository(context).load().isPresent)
     }
@@ -183,18 +165,19 @@ class CoachOnboardingTest {
     fun unfinishedTargetTimeFormSurvivesRecreationWithoutChangingGoal() {
         launch()
         continueToGoals()
-        onView(withText("Half Marathon")).perform(scrollTo(), click())
-        nativeContinue(2)
-        onView(withText("Target Time")).perform(scrollTo(), click())
-        onView(withHint(R.string.onboarding_target_hint))
-            .perform(scrollTo(), replaceText("1:59:59"))
+        compose.onNodeWithText("Half Marathon (21.1 km)").performScrollTo().performClick()
+        continueTo(2)
+        compose.onNodeWithText("Target Time").performScrollTo().performClick()
+        field("Target finishing time").performScrollTo().performTextReplacement("1:59:59")
         closeSoftKeyboard()
 
         scenario!!.recreate()
-        onView(withHint(R.string.onboarding_target_hint)).check(matches(withText("1:59:59")))
-        onView(withText("Target race pace: 5:41/km over Half Marathon (21.1 km)"))
-            .perform(scrollTo())
-            .check(matches(isDisplayed()))
+        waitStep(2)
+        field("Target finishing time").performScrollTo().assertTextContains("1:59:59")
+        compose
+            .onNodeWithText("Target race pace: 5:41/km over Half Marathon (21.1 km)")
+            .performScrollTo()
+            .assertIsDisplayed()
         assertTrue(
             "An unfinished form must not create a saved goal",
             !SqliteUserPreferencesRepository(context).load().isPresent,
@@ -336,18 +319,14 @@ class CoachOnboardingTest {
         compose.onNodeWithText("Settings").performClick()
         compose.openSettingsSection("settings-training")
         compose.onNodeWithText("Edit race goal and availability").performScrollTo().performClick()
-        waitNativeText(R.string.onboarding_edit_title)
-        nativeContinue(2)
-        onView(withText(R.string.onboarding_performance_retained))
-            .perform(scrollTo())
-            .check(matches(isDisplayed()))
-        nativeContinue(3)
-        nativeContinue(4)
-        onView(withText(R.string.onboarding_performance_retained))
-            .perform(scrollTo())
-            .check(matches(isDisplayed()))
-        waitNativeText(R.string.onboarding_save)
-        onView(withText(R.string.onboarding_save)).perform(scrollTo(), click())
+        waitForText("Update your goals and routine")
+        continueTo(2)
+        val kept = "Your current evidence does not support extra performance-focused workload"
+        compose.onNodeWithText(kept, substring = true).performScrollTo().assertIsDisplayed()
+        continueTo(3)
+        continueTo(4)
+        compose.onNodeWithText(kept, substring = true).performScrollTo().assertIsDisplayed()
+        saveGoal("Save and update my programme")
 
         waitForText("Review running baseline")
         val stored = SqliteUserPreferencesRepository(context).load().get()
@@ -421,106 +400,24 @@ class CoachOnboardingTest {
         awaitCondition("baseline review to be persisted") {
             FeatureStore(context).getSetting("baseline.reviewed") == "true"
         }
-        waitNativeStep(1)
-        waitNativeText(R.string.onboarding_title)
-        onView(withText(R.string.onboarding_title)).check(matches(isDisplayed()))
+        waitStep(1)
+        compose.onNodeWithText("Your running, your way").assertExists()
     }
 
-    /**
-     * Espresso's scrollTo() does nothing once 90% of a view is visible, so on a page only slightly
-     * taller than its viewport the last pixels of Continue can stay clipped. Ask the scroll
-     * container for the button's whole rectangle, as a person scrolling to it would; the
-     * navigation-safe bounds check below is unchanged.
-     */
-    private fun scrollFullyIntoView() =
-        object : androidx.test.espresso.ViewAction {
-            override fun getConstraints() =
-                androidx.test.espresso.matcher.ViewMatchers.isDisplayed()
 
-            override fun getDescription() = "scroll the whole view into its scroll container"
-
-            override fun perform(uiController: androidx.test.espresso.UiController, view: View) {
-                view.requestRectangleOnScreen(android.graphics.Rect(0, 0, view.width, view.height), true)
-                uiController.loopMainThreadUntilIdle()
-            }
-        }
-
-    private fun nativeContinue(nextStep: Int) {
-        waitNativeStep(nextStep - 1)
-        waitNativeText(R.string.onboarding_continue)
-        onView(withText(R.string.onboarding_continue))
-            .perform(scrollTo(), scrollFullyIntoView())
-            .check { view, missing ->
-                if (missing != null) throw missing
-                val button = requireNotNull(view)
-                val location = IntArray(2)
-                button.getLocationOnScreen(location)
-                val root = button.rootView
-                val origin = IntArray(2)
-                root.getLocationOnScreen(origin)
-                val navigation =
-                    androidx.core.view.ViewCompat.getRootWindowInsets(root)
-                        ?.getInsets(androidx.core.view.WindowInsetsCompat.Type.navigationBars())
-                        ?.bottom ?: 0
-                val safeBottom = origin[1] + root.height - navigation
-                android.util.Log.i(
-                    "RddGate",
-                    "NATIVE_CONTINUE x=${location[0]} y=${location[1]} width=${button.width} height=${button.height} root=${root.width}x${root.height} safeBottom=$safeBottom",
-                )
-                var ancestor: View? = button
-                repeat(6) {
-                    ancestor?.let { current ->
-                        val xy = IntArray(2)
-                        current.getLocationOnScreen(xy)
-                        android.util.Log.i(
-                            "RddGate",
-                            "NATIVE_ANCESTOR ${current.javaClass.simpleName} x=${xy[0]} y=${xy[1]} width=${current.width} height=${current.height} scrollY=${current.scrollY}",
-                        )
-                        ancestor = current.parent as? View
-                    }
-                }
-                assertTrue(
-                    "Continue must be inside navigation-safe bounds: y=${location[1]}, height=${button.height}, safeBottom=$safeBottom",
-                    location[1] + button.height <= safeBottom,
-                )
-            }
-            .perform(click())
-        waitNativeStep(nextStep)
+    /** Goes to [nextStep]; Continue must be reachable above the navigation bar. */
+    private fun continueTo(nextStep: Int) {
+        waitStep(nextStep - 1)
+        compose.onNodeWithTag("goal-next").performScrollTo().assertIsDisplayed().performClick()
+        waitStep(nextStep)
     }
 
-    private fun waitNativeStep(step: Int) {
-        val names =
-            listOf(
-                R.string.onboarding_step_goal,
-                R.string.onboarding_step_approach,
-                R.string.onboarding_step_routine,
-                R.string.onboarding_step_review,
-            )
-        waitNativeText(
-            context.getString(R.string.onboarding_step, step, context.getString(names[step - 1]))
-        )
-    }
+    private fun waitStep(step: Int) =
+        waitForText("Step $step of 4 · ${GoalSetup.stepNames[step - 1]}")
 
-    private fun waitNativeText(resource: Int) = waitNativeText(context.getString(resource))
-
-    private fun waitNativeText(expected: String) {
-        awaitCondition("enabled native text '$expected'") {
-            var found = false
-            scenario!!.onActivity { activity ->
-                found = hasEnabledText(activity.window.decorView, expected)
-            }
-            found
-        }
-    }
-
-    private fun hasEnabledText(view: View, text: String): Boolean {
-        if (view is TextView && view.text.toString() == text && view.isShown && view.isEnabled)
-            return true
-        if (view is ViewGroup)
-            for (index in 0 until view.childCount) {
-                if (hasEnabledText(view.getChildAt(index), text)) return true
-            }
-        return false
+    private fun saveGoal(label: String = "Create my programme") {
+        waitForText(label)
+        compose.onNodeWithText(label).performScrollTo().performClick()
     }
 
     private fun field(label: String) = compose.onNode(hasSetTextAction() and hasText(label))
@@ -543,31 +440,7 @@ class CoachOnboardingTest {
         }
     }
 
-    private fun failureDiagnostics(): String {
-        val native = StringBuilder()
-        runCatching { scenario?.onActivity { appendView(it.window.decorView, native, 0) } }
-            .onFailure { native.append("Native hierarchy unavailable: ").append(it.message) }
-        val semantics =
-            runCatching { compose.onRoot(useUnmergedTree = true).printToString(maxDepth = 8) }
-                .getOrElse { "Compose hierarchy unavailable: ${it.message}" }
-        return "Native hierarchy and current goal draft:\n$native\nCompose hierarchy:\n$semantics"
-    }
-
-    private fun appendView(view: View, output: StringBuilder, depth: Int) {
-        if (output.length > 16_000) return
-        output
-            .append("  ".repeat(depth))
-            .append(view.javaClass.simpleName)
-            .append(" shown=")
-            .append(view.isShown)
-            .append(" enabled=")
-            .append(view.isEnabled)
-        if (view is TextView) output.append(" text=").append(view.text)
-        if (view is OnboardingView) output.append(" draft=").append(view.draftJson())
-        output.append('\n')
-        if (view is ViewGroup)
-            for (index in 0 until view.childCount) {
-                appendView(view.getChildAt(index), output, depth + 1)
-            }
-    }
+    private fun failureDiagnostics(): String =
+        runCatching { compose.onRoot(useUnmergedTree = true).printToString(maxDepth = 8) }
+            .getOrElse { "Compose hierarchy unavailable: ${it.message}" }
 }

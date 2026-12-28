@@ -306,12 +306,7 @@ fun AppleRecordingScreen(
                     plannedVersion,
                     plannedId,
                     openSaved,
-                ) { label, value, change, decimal ->
-                    // The shared entry's one date-only field gets the native date picker.
-                    if (label.contains("YYYY-MM-DD"))
-                        AppleDateField(label.replace(" (YYYY-MM-DD)", ""), label, value, change)
-                    else CoachTextInput(label, value, change, decimal)
-                }
+                )
             }
 
             if (!authorized) {
@@ -472,7 +467,10 @@ fun AppleRecordingScreen(
                         Text(if (showQuickTargets) "Hide quick targets" else "Quick run targets")
                     }
                     if (showQuickTargets) {
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                        ) {
                             listOf(3, 5, 10).forEach { kilometres ->
                                 TextButton(onClick = { quickDistance = kilometres.toString() }) {
                                     Text("$kilometres km")
@@ -503,7 +501,10 @@ fun AppleRecordingScreen(
                         ) {
                             Text("Start distance target")
                         }
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                        ) {
                             listOf(20, 30, 45, 60).forEach { minutes ->
                                 TextButton(onClick = { quickMinutes = minutes.toString() }) {
                                     Text("$minutes min")

@@ -91,6 +91,6 @@ fun SharedRaceChecklist(
                     }
                 }
             }
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        FormMessage(error)
     }
 }

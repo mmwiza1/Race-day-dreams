@@ -185,7 +185,6 @@ private fun StrengthSavedNotice() {
         s.exercises,
         s.massUnit,
         LocalDate.now(),
-        dateField = { value, change -> DateInput("PB date", value, change) },
         decimal = ::decimal,
         newId = { UUID.randomUUID().toString() },
         busy = s.busy,

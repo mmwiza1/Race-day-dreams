@@ -25,7 +25,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
@@ -47,8 +46,10 @@ import org.racedaydreams.coach.ChartHue
 import org.racedaydreams.coach.CoachExerciseSearch
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachSpace
+import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.coach.CoachUiState
 import org.racedaydreams.coach.Discipline
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.HostDialogTitle
 import org.racedaydreams.coach.LibraryChipScrollRow
@@ -791,12 +792,7 @@ private fun CustomExerciseDialog(
                 Modifier.verticalScroll(rememberScrollState()).hostDialogKeyboard(keyboard),
                 verticalArrangement = Arrangement.spacedBy(CoachSpace.Card),
             ) {
-                OutlinedTextField(
-                    name,
-                    { name = it },
-                    label = { Text("Exercise name") },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                CoachTextInput("Exercise name", name, { name = it })
                 Text("Measurement", style = MaterialTheme.typography.titleMedium)
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
@@ -833,7 +829,7 @@ private fun CustomExerciseDialog(
                     "Custom exercises retain their own logging, history and valid PB categories. Equipment and movement classification is not inferred from the name.",
                     style = MaterialTheme.typography.bodySmall,
                 )
-                error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                FormMessage(error)
             }
         },
         confirmButton = {

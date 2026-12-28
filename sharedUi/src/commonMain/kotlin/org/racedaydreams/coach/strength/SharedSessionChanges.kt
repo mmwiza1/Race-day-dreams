@@ -31,7 +31,6 @@ fun SharedSessionChanges(
     today: LocalDate,
     formatDate: (LocalDate) -> String,
     parseDate: (String) -> LocalDate,
-    dateInput: @Composable (String, String, (String) -> Unit) -> Unit,
     /** Logs the session by hand and links it to this one. */
     log: (LocalDate) -> Unit,
     /** The session has left the programme, so there is nothing more to show here. */
@@ -63,7 +62,7 @@ fun SharedSessionChanges(
         }
     }
     if (moving) {
-        dateInput("Move to", date) { date = it }
+        CoachDateField("Move to", date, { date = it }, earliest = today)
         val to = runCatching { parseDate(date) }.getOrNull()
         val taken =
             to != null && programme.workouts().any { it.id() != workout.id() && it.date() == to }

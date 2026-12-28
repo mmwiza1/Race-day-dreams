@@ -1,11 +1,10 @@
 package org.racedaydreams.coach
 
 import android.content.Context
-import android.view.View
-import android.view.ViewGroup
-import android.widget.EditText
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.assertIsSelected
+import androidx.compose.ui.test.hasSetTextAction
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createEmptyComposeRule
 import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
@@ -17,10 +16,6 @@ import androidx.compose.ui.test.printToString
 import androidx.lifecycle.ViewModelProvider
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
-import androidx.test.espresso.Espresso.onView
-import androidx.test.espresso.assertion.ViewAssertions.matches
-import androidx.test.espresso.matcher.ViewMatchers.withHint
-import androidx.test.espresso.matcher.ViewMatchers.withText
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.time.DayOfWeek
 import java.time.Duration
@@ -38,7 +33,6 @@ import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.racedaydreams.R
 import org.racedaydreams.data.CoachingStore
 import org.racedaydreams.data.FeatureStore
 import org.racedaydreams.data.GymProgrammeStore
@@ -211,7 +205,6 @@ class PrimaryFocusOnboardingTest {
         SqliteUserPreferencesRepository(context).saveDraft(raceDraft())
         launch()
         awaitDraftTarget()
-        onView(withHint(R.string.onboarding_target_hint)).check(matches(withText("1:")))
         assertEquals(PrimaryFocus.RUNNING, SqlitePrimaryFocusRepository(context).load().get())
         assertNull(store.getSetting("primary.focus"))
         assertFalse(SqliteUserPreferencesRepository(context).load().isPresent)
@@ -219,7 +212,6 @@ class PrimaryFocusOnboardingTest {
 
         scenario!!.recreate()
         awaitDraftTarget()
-        onView(withHint(R.string.onboarding_target_hint)).check(matches(withText("1:")))
         assertNull(GymProgrammeStore(context).current())
         assertEquals("race", store.getSetting("starting.path"))
     }
@@ -360,10 +352,13 @@ class PrimaryFocusOnboardingTest {
     }
 
     private fun awaitDraftTarget() {
-        awaitCondition("unfinished native race target") {
-            var shown = false
-            scenario!!.onActivity { activity -> shown = hasDraftTarget(activity.window.decorView) }
-            shown
+        awaitCondition("unfinished race target") {
+            compose
+                .onAllNodes(
+                    hasSetTextAction() and hasText("Target finishing time") and hasText("1:")
+                )
+                .fetchSemanticsNodes()
+                .isNotEmpty()
         }
     }
 
@@ -408,21 +403,6 @@ class PrimaryFocusOnboardingTest {
             runCatching { compose.onRoot(useUnmergedTree = true).printToString(maxDepth = 12) }
                 .getOrElse { "Compose hierarchy unavailable: ${it.message}" }
         return "$observations\nCompose hierarchy:\n$semantics"
-    }
-
-    private fun hasDraftTarget(view: View): Boolean {
-        if (
-            view is EditText &&
-                view.isShown &&
-                view.hint?.toString() == context.getString(R.string.onboarding_target_hint) &&
-                view.text.toString() == "1:"
-        )
-            return true
-        if (view is ViewGroup)
-            for (index in 0 until view.childCount) {
-                if (hasDraftTarget(view.getChildAt(index))) return true
-            }
-        return false
     }
 
     private fun profile() =

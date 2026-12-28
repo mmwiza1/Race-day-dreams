@@ -102,7 +102,7 @@ class SupportingScreensReviewTest {
         compose.onNodeWithText("Log an indoor treadmill run").performScrollTo().performClick()
         compose.onNodeWithText("Indoor treadmill run").performScrollTo()
         compose.reviewRootCapture(context, "g1-treadmill-form")
-        compose.onNodeWithText("Actual distance (km)").performScrollTo().performTextReplacement("5.1")
+        compose.onNodeWithText("Distance (km)").performScrollTo().performTextReplacement("5.1")
         compose.onNodeWithText("Duration").performScrollTo().performTextReplacement("33:30")
         compose.onNodeWithText("Save treadmill run").performScrollTo()
         compose.reviewRootCapture(context, "g1-treadmill-save")

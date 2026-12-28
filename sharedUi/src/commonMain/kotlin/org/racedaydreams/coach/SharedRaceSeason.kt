@@ -78,7 +78,6 @@ fun SharedRaceSeason(
     actions: RaceSeasonActions,
     openRaceDay: (String) -> Unit,
     setUpGoal: () -> Unit,
-    dateInput: @Composable (String, String, (String) -> Unit) -> Unit,
 ) {
     val today = dates.today()
     val season = remember(state.races) { state.season }
@@ -102,7 +101,6 @@ fun SharedRaceSeason(
             state.busy,
             actions.save,
             actions.remove,
-            dateInput,
         ) {
             editing = null
         }
@@ -296,7 +294,10 @@ private fun RaceCard(
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             TextButton({ openRaceDay(race.id) }, Modifier.heightIn(min = 48.dp)) {
                 Text(if (race.isHyrox) "HYROX plan" else "Race Day plan")
             }
@@ -325,7 +326,10 @@ private fun RaceOutcome(
         caption = dates.label(race.date),
     ) {
         Text("How hard was it? This sets how much recovery is protected.")
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             RaceEffort.entries.forEach {
                 CoachFilterChip(effort == it, { effort = it }, { Text(it.label) })
             }
@@ -346,7 +350,7 @@ private fun RaceOutcome(
                 }
             }
         }
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+        FormMessage(error)
         val failed: (String) -> Unit = { error = it }
         Button(
             onClick = {
@@ -378,6 +382,8 @@ private fun RaceOutcome(
 private fun org.racedaydreams.domain.activity.ActivityRecord.on(date: LocalDate) =
     ActivityDates.localDate(this) == date
 
+private const val TARGET_TIME = "Target time (HH:MM:SS)"
+
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun RaceForm(
@@ -389,7 +395,6 @@ private fun RaceForm(
     busy: Boolean,
     save: (SeasonRace, () -> Unit, (String) -> Unit) -> Unit,
     remove: (String) -> Unit,
-    dateInput: @Composable (String, String, (String) -> Unit) -> Unit,
     close: () -> Unit,
 ) {
     val today = dates.today()
@@ -423,24 +428,22 @@ private fun RaceForm(
     // A new HYROX race never assumes a category: the athlete picks one before saving.
     var chosen by rememberSaveable(id) { mutableStateOf(existing?.hyrox != null) }
     val isHyrox = distance == RaceDistance.HYROX
-    var error by remember { mutableStateOf<String?>(null) }
+    val form = rememberFormState()
     var removing by rememberSaveable(id) { mutableStateOf(false) }
 
     /** Throws a readable message while the answers are incomplete. */
     fun entered(): SeasonRace {
         require(!isHyrox || chosen) { "Choose your category." }
-        require(date.isNotBlank()) { "Choose the race date." }
+
         val goal =
             RaceGoal(
                 distance,
                 name,
-                try {
-                    dates.parse(date.trim())
-                } catch (_: Exception) {
-                    throw IllegalArgumentException("Enter the date as YYYY-MM-DD.")
-                },
+                isoDateOrNull(date) ?: throw FieldProblem("Race date", "Choose the race date."),
                 mode,
-                if (mode == GoalMode.TARGET_TIME) PaceCalculator.parseTime(target) else null,
+                if (mode == GoalMode.TARGET_TIME)
+                    inField(TARGET_TIME) { PaceCalculator.parseTime(target) }
+                else null,
             )
         val race =
             (existing ?: SeasonRace(id, goal, priority, hyrox = hyrox.takeIf { isHyrox })).copy(
@@ -448,10 +451,14 @@ private fun RaceForm(
                 priority = priority,
                 hyrox = hyrox.takeIf { isHyrox },
             )
-        require(race.state != RaceState.UPCOMING || race.date.toEpochDay() >= today.toEpochDay()) {
-            "Choose today or a later date."
+        inField("Race date") {
+            require(
+                race.state != RaceState.UPCOMING || race.date.toEpochDay() >= today.toEpochDay()
+            ) {
+                "Choose today or a later date."
+            }
+            season.requireFreeDate(race)
         }
-        season.requireFreeDate(race)
         return race
     }
     val candidate = runCatching { entered() }.getOrNull()
@@ -465,98 +472,122 @@ private fun RaceForm(
                     )
                     .filter { it.earlier.id == id || it.later.id == id }
         }
-    CoachPage {
-        ScreenHeader(
-            Discipline.RUNNING,
-            Glyph.FLAG,
-            "Your races",
-            if (existing == null) "Add a race" else "Edit race",
-        )
-        Panel {
-            Text(if (isHyrox) "Race" else "Distance", style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                RaceDistance.entries
-                    .filter { it != RaceDistance.GENERAL_FITNESS }
-                    .forEach {
-                        CoachFilterChip(distance == it, { distance = it }, { Text(it.label()) })
-                    }
-            }
-            dateInput("Race date", date) { date = it }
-            CoachTextInput("Race name (optional)", name, { name = it })
-            Text("Goal", style = MaterialTheme.typography.titleMedium)
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                GoalMode.entries.forEach {
-                    CoachFilterChip(mode == it, { mode = it }, { Text(it.label()) })
-                }
-            }
-            if (mode == GoalMode.TARGET_TIME)
-                CoachTextInput("Target time (HH:MM:SS)", target, { target = it })
-        }
-        if (isHyrox) {
-            HyroxDetailsForm(hyrox, chosen) {
-                hyrox = it
-                chosen = true
-                error = null
-            }
-            val known = candidate
-            if (known != null)
-                HyroxFeasibilityCard(
-                    remember(known, state.strengthSessions, state.baseline) {
-                        state.hyroxFeasibility(
-                            id,
-                            hyrox,
-                            known.date,
-                            known.goal.targetTime()?.getSeconds(),
-                            today,
-                        )
-                    }
-                )
-        }
-        SectionLabel("How important is it?", Glyph.FLAG, ChartHue.VIOLET)
-        Panel(contentPadding = PaddingValues(vertical = 8.dp)) {
-            Column(Modifier.selectableGroup()) {
-                RacePriority.entries.forEach { PriorityRow(it, priority == it) { priority = it } }
-            }
-        }
-        conflicts.forEach { ConflictCard(it) }
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        Button(
-            onClick = {
-                error = null
-                try {
-                    save(entered(), close) { error = it }
-                } catch (invalid: IllegalArgumentException) {
-                    error = invalid.message ?: "Check the race."
-                }
-            },
-            enabled = !busy,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text("Save race")
-        }
-        TextButton(close, Modifier.heightIn(min = 48.dp)) { Text("Close without saving") }
-        if (existing != null) {
-            if (existing.isAhead(today))
-                TextButton(
-                    { save(existing.copy(state = RaceState.CANCELLED), close) { error = it } },
-                    Modifier.heightIn(min = 48.dp),
-                    enabled = !busy,
-                ) {
-                    Text("Cancel this race")
-                }
-            if (
-                existing.state == RaceState.CANCELLED &&
-                    existing.date.toEpochDay() >= today.toEpochDay()
+    CoachForm(form) {
+        CoachPage {
+            ScreenHeader(
+                Discipline.RUNNING,
+                Glyph.FLAG,
+                "Your races",
+                if (existing == null) "Add a race" else "Edit race",
             )
-                TextButton(
-                    { save(existing.copy(state = RaceState.UPCOMING), close) { error = it } },
-                    Modifier.heightIn(min = 48.dp),
-                    enabled = !busy,
+            Panel {
+                Text(
+                    if (isHyrox) "Race" else "Distance",
+                    style = MaterialTheme.typography.titleMedium,
+                )
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    Text("Put this race back")
+                    RaceDistance.entries
+                        .filter { it != RaceDistance.GENERAL_FITNESS }
+                        .forEach {
+                            CoachFilterChip(distance == it, { distance = it }, { Text(it.label()) })
+                        }
                 }
-            TextButton({ removing = true }, Modifier.heightIn(min = 48.dp), enabled = !busy) {
-                Text("Remove this race…", color = MaterialTheme.colorScheme.error)
+                CoachDateField(
+                    "Race date",
+                    date,
+                    { date = it },
+                    earliest = today.takeIf { existing == null },
+                )
+                CoachTextInput("Race name (optional)", name, { name = it })
+                Text("Goal", style = MaterialTheme.typography.titleMedium)
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    GoalMode.entries.forEach {
+                        CoachFilterChip(mode == it, { mode = it }, { Text(it.label()) })
+                    }
+                }
+                if (mode == GoalMode.TARGET_TIME)
+                    CoachTextInput(
+                        TARGET_TIME,
+                        target,
+                        { target = it },
+                        supporting = "For example, 1:55:00",
+                    )
+            }
+            if (isHyrox) {
+                HyroxDetailsForm(hyrox, chosen) {
+                    hyrox = it
+                    chosen = true
+                    form.clear()
+                }
+                val known = candidate
+                if (known != null)
+                    HyroxFeasibilityCard(
+                        remember(known, state.strengthSessions, state.baseline) {
+                            state.hyroxFeasibility(
+                                id,
+                                hyrox,
+                                known.date,
+                                known.goal.targetTime()?.getSeconds(),
+                                today,
+                            )
+                        }
+                    )
+            }
+            SectionLabel("How important is it?", Glyph.FLAG, ChartHue.VIOLET)
+            Panel(contentPadding = PaddingValues(vertical = 8.dp)) {
+                Column(Modifier.selectableGroup()) {
+                    RacePriority.entries.forEach {
+                        PriorityRow(it, priority == it) { priority = it }
+                    }
+                }
+            }
+            conflicts.forEach { ConflictCard(it) }
+            FormMessage(form)
+            Button(
+                onClick = {
+                    form.submit("Check the race.") { save(entered(), close) { form.show(it) } }
+                },
+                enabled = !busy,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text("Save race")
+            }
+            TextButton(close, Modifier.heightIn(min = 48.dp)) { Text("Close without saving") }
+            if (existing != null) {
+                if (existing.isAhead(today))
+                    TextButton(
+                        {
+                            save(existing.copy(state = RaceState.CANCELLED), close) {
+                                form.show(it)
+                            }
+                        },
+                        Modifier.heightIn(min = 48.dp),
+                        enabled = !busy,
+                    ) {
+                        Text("Cancel this race")
+                    }
+                if (
+                    existing.state == RaceState.CANCELLED &&
+                        existing.date.toEpochDay() >= today.toEpochDay()
+                )
+                    TextButton(
+                        {
+                            save(existing.copy(state = RaceState.UPCOMING), close) { form.show(it) }
+                        },
+                        Modifier.heightIn(min = 48.dp),
+                        enabled = !busy,
+                    ) {
+                        Text("Put this race back")
+                    }
+                TextButton({ removing = true }, Modifier.heightIn(min = 48.dp), enabled = !busy) {
+                    Text("Remove this race…", color = MaterialTheme.colorScheme.error)
+                }
             }
         }
     }

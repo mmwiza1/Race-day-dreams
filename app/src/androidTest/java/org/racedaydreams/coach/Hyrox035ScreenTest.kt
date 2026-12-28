@@ -251,9 +251,7 @@ class Hyrox035ScreenTest {
                         ),
                         {},
                         {},
-                    ) { label, value, change ->
-                        CoachTextInput(label, value, change)
-                    }
+                    )
                 }
             }
         }

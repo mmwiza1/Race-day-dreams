@@ -319,6 +319,7 @@ internal fun PartDialog(model: SharedGymNowCoordinator, state: GymNowState) {
                 FlowRow(
                     Modifier.selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     listOf(BlockPart.Outcome.COMPLETED, BlockPart.Outcome.PARTIAL).forEach { option
                         ->

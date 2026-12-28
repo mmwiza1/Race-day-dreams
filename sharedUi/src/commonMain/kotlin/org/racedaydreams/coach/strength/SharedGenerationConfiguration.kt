@@ -4,7 +4,6 @@ package org.racedaydreams.coach.strength
 
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -26,8 +25,6 @@ fun ColumnScope.SharedGenerationConfiguration(
     initial: StrengthProgramme?,
     externalError: String?,
     today: () -> LocalDate,
-    formatDate: (LocalDate) -> String,
-    parseDate: (String) -> LocalDate,
     weekday: (Int) -> DayOfWeek,
     weekdayLabel: (DayOfWeek) -> String,
     formatLabel: (String) -> String,
@@ -47,7 +44,7 @@ fun ColumnScope.SharedGenerationConfiguration(
         }
     var date by
         rememberSaveable(templateId, initial?.id()) {
-            mutableStateOf(formatDate(initial?.start() ?: today()))
+            mutableStateOf((initial?.start() ?: today()).isoDateText())
         }
     var weeks by
         rememberSaveable(templateId, initial?.id()) {
@@ -123,7 +120,7 @@ fun ColumnScope.SharedGenerationConfiguration(
                 } == true
             )
         }
-    var error by rememberSaveable(templateId, initial?.id()) { mutableStateOf<String?>(null) }
+    val form = rememberFormState(templateId, initial?.id())
     template?.let {
         SemanticCard(Tile.Insight) {
             if (it.frequency() != frequency) {
@@ -136,35 +133,18 @@ fun ColumnScope.SharedGenerationConfiguration(
             }
         }
     }
-    error?.let {
-        Text(
-            it,
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-    }
     if (initial == null)
         suggested.explanation()?.let {
             SemanticCard(Tile.Insight) { Text(it, Modifier.testTag("suggested-setup")) }
         }
     GenerationField(name, { name = it }, "Programme name", enabled)
-    HostFormattedDateField(
+    CoachDateField(
         "Start date",
         date,
         { date = it },
         // A regeneration keeps the original start: shown, never changed.
-        enabled && (initial?.parentRevision() ?: 0) == 0,
-        parseDate,
-        formatDate,
-    ) {
-        GenerationField(
-            date,
-            { date = it },
-            "Start date · dd/mm/yyyy",
-            enabled,
-            readOnly = (initial?.parentRevision() ?: 0) > 0,
-        )
-    }
+        enabled = enabled && (initial?.parentRevision() ?: 0) == 0,
+    )
     if ((initial?.parentRevision() ?: 0) > 0)
         Text(
             "The start date stays. Only future workouts change; earlier and completed workouts stay as they are."
@@ -325,15 +305,9 @@ fun ColumnScope.SharedGenerationConfiguration(
     Text(
         "Nothing starts yet. The plan keeps hard leg work away from your demanding runs and races, and never moves a run."
     )
-    externalError?.let {
-        Text(
-            it,
-            color = MaterialTheme.colorScheme.error,
-            modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-        )
-    }
+    FormMessage(form.message ?: externalError)
     StrengthPrimaryButton("Show programme preview", enabled) {
-        try {
+        form.submit("Review these preferences.") {
             val settings =
                 StrengthProgramme.Settings(
                     GymProgramme.Goal.valueOf(goal),
@@ -341,21 +315,20 @@ fun ColumnScope.SharedGenerationConfiguration(
                     GymProgramme.Experience.valueOf(experience),
                     days.map { weekday(it) }.toSet(),
                     frequency,
-                    minutes.toIntOrNull()
-                        ?: throw IllegalArgumentException("Enter a whole session length."),
+                    wholeIn("Workout length · minutes (20–120)", minutes, "Enter whole minutes."),
                     equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
                 )
             generate(
                 name,
-                parseDate(date),
-                weeks.toIntOrNull()
-                    ?: throw IllegalArgumentException("Enter whole programme weeks."),
+                dateIn("Start date", date),
+                wholeIn(
+                    "Programme duration · weeks (1–26)",
+                    weeks,
+                    "Enter a whole number of weeks.",
+                ),
                 settings,
                 recovery,
             )
-            error = null
-        } catch (failure: Exception) {
-            error = failure.message ?: "Review these preferences."
         }
     }
 }
@@ -369,16 +342,13 @@ private fun GenerationField(
     number: Boolean = false,
     readOnly: Boolean = false,
 ) {
-    OutlinedTextField(
+    CoachTextInput(
+        label,
         value,
         change,
-        label = { Text(label) },
+        keyboard = if (number) KeyboardType.Number else KeyboardType.Text,
         enabled = enabled,
         readOnly = readOnly,
-        singleLine = true,
-        keyboardOptions =
-            KeyboardOptions(keyboardType = if (number) KeyboardType.Number else KeyboardType.Text),
-        modifier = Modifier.fillMaxWidth(),
     )
 }
 

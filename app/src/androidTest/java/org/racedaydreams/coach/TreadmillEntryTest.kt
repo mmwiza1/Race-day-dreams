@@ -75,9 +75,7 @@ class TreadmillEntryTest {
                                 if (deliveries.incrementAndGet() == 1)
                                     error("Test: result delivery failed")
                             },
-                        ) { label, value, change, decimal ->
-                            CoachInput(label, value, change, decimal)
-                        }
+                        ) 
                     }
                 }
             }
@@ -86,7 +84,7 @@ class TreadmillEntryTest {
         compose.onNodeWithText("Indoor treadmill run").performScrollTo().assertIsDisplayed()
         capturePart2(app, "treadmill-entry")
         compose
-            .onNodeWithText("Actual distance (km)")
+            .onNodeWithText("Distance (km)")
             .performScrollTo()
             .performTextReplacement("5.1")
         compose.onNodeWithText("Duration").performScrollTo().performClick()
@@ -96,11 +94,11 @@ class TreadmillEntryTest {
             .assertExists()
         capturePart2(app, "treadmill-duration")
         compose.onNodeWithText("Duration").performImeAction()
-        compose.onNodeWithText("Start time (HH:mm, local)").assertDoesNotExist()
+        compose.onNodeWithText("Start time (24-hour, HH:MM)").assertDoesNotExist()
         compose.onNodeWithText("Set start time or add notes").performScrollTo().performClick()
-        compose.onNodeWithText("Start time (HH:mm, local)").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Start time (24-hour, HH:MM)").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Use the current finish time").performScrollTo().performClick()
-        compose.onNodeWithText("Start time (HH:mm, local)").assertDoesNotExist()
+        compose.onNodeWithText("Start time (24-hour, HH:MM)").assertDoesNotExist()
         compose.onNodeWithText("Save treadmill run").performScrollTo().assertIsDisplayed()
         capturePart2(app, "treadmill-save")
         // Repeat the supported action before the button can recompose with the busy state.

@@ -4,6 +4,7 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.racedaydreams.coach.application.applicationIoDispatcher
 import org.racedaydreams.domain.body.*
+import org.racedaydreams.domain.presentation.EntryNumbers
 import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.domain.time.*
 
@@ -137,7 +138,7 @@ class SharedBodyMeasurementsCoordinator(
         val id = "manual-height:${newId()}"
         val metres =
             unit.toMetres(
-                value.trim().toDoubleOrNull() ?: error("Enter a height in ${unit.label()}.")
+                EntryNumbers.decimal(value) ?: error("Enter a height in ${unit.label()}.")
             )
         repository.saveHeight(BodyHeight(id, metres, at, offsetAt(at), "manual", id, null, null))
         "Height recorded locally. Height does not determine your protein range."
@@ -149,8 +150,7 @@ class SharedBodyMeasurementsCoordinator(
         val id = "manual-weight:${newId()}"
         val kg =
             unit.toKilograms(
-                value.trim().toDoubleOrNull()
-                    ?: error("Enter a weight in ${unit.name.lowercase()}.")
+                EntryNumbers.decimal(value) ?: error("Enter a weight in ${unit.name.lowercase()}.")
             )
         repository.saveWeight(BodyWeight(id, kg, at, offsetAt(at), "manual", id, null))
         "Weight recorded locally. Choose it explicitly if you want to use it for protein guidance."

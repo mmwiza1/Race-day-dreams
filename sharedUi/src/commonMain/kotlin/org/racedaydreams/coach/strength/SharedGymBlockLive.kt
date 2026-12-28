@@ -5,7 +5,6 @@ package org.racedaydreams.coach.strength
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -270,7 +269,10 @@ private fun OpenBlock(
                     OutlinedButton(onClick = model::openRound, enabled = enabled, modifier = wide) {
                         record()
                     }
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 if (!allRounds)
                     TextButton(
                         onClick = { model.countRound(1) },
@@ -445,7 +447,11 @@ private fun IntervalRow(
         "Interval ${index + 1}" + if (answer == null) " · not recorded yet" else "",
         style = MaterialTheme.typography.labelLarge,
     )
-    FlowRow(Modifier.selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        Modifier.selectableGroup(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         IntervalResult.Outcome.entries.forEach { option ->
             CoachFilterChip(
                 option == answer,
@@ -495,6 +501,7 @@ internal fun EndBlockDialog(
                 FlowRow(
                     Modifier.selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     outcomes.forEach { option ->
                         CoachFilterChip(
@@ -505,13 +512,11 @@ internal fun EndBlockDialog(
                     }
                 }
                 if (rounds)
-                    OutlinedTextField(
+                    CoachTextInput(
+                        "Reps of an unfinished round · optional",
                         repetitions,
                         { repetitions = it },
-                        label = { Text("Reps of an unfinished round · optional") },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        singleLine = true,
-                        modifier = Modifier.fillMaxWidth(),
+                        keyboard = KeyboardType.Number,
                     )
             }
         },

@@ -83,10 +83,6 @@ internal fun AppleRecordedResults(
             SharedResultEditor(
                 state = state,
                 today = AppleCalendarDates.today(),
-                parseDate = AppleCalendarDates::parse,
-                resultDateField = { value, change ->
-                    AppleDateField("Result date", "Result date (YYYY-MM-DD)", value, change)
-                },
                 describeActivity = {
                     AppleCalendarDates.label(
                         org.racedaydreams.domain.activity.ActivityDates.localDate(it)

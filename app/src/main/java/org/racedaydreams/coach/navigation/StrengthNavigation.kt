@@ -206,7 +206,6 @@ fun NavGraphBuilder.strengthGraph(
             d.arguments?.getString("replaces"),
             goalPresentation,
             model.strengthGoals,
-            { label, value, change -> DateInput(label, value, change) },
         ) {
             nav.popBackStack()
         }

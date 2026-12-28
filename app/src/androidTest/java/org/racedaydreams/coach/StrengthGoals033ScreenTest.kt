@@ -282,7 +282,6 @@ class StrengthGoals033ScreenTest {
         show {
             SharedStrengthGoalForm(
                 state, state.strengthGoals.open.firstOrNull()?.id, null, presentation, actions,
-                { label, value, change -> DateInput(label, value, change) },
             ) {}
         }
         look(CoachUiState(loading = false))

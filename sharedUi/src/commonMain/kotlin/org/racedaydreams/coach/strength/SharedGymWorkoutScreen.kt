@@ -35,6 +35,7 @@ import androidx.compose.ui.unit.sp
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachSpace
+import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
@@ -396,7 +397,10 @@ fun SharedGymWorkoutScreen(
                                 "Log this movement's set below, then continue to the next.",
                                 style = MaterialTheme.typography.bodySmall,
                             )
-                        FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
+                        FlowRow(
+                            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                            verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
+                        ) {
                             TextButton(onClick = model::skipMovement, enabled = enabled) {
                                 Text("Skip this movement today")
                             }
@@ -1133,12 +1137,7 @@ private fun GymExercisePicker(
                 Modifier.verticalScroll(rememberScrollState()).hostDialogKeyboard(keyboard),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedTextField(
-                    query,
-                    { query = it },
-                    label = { Text("Exercise name or alias") },
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                CoachTextInput("Exercise name or alias", query, { query = it })
                 Text(
                     "Recent and favourite exercises appear first. Search to explore all.",
                     style = MaterialTheme.typography.bodySmall,

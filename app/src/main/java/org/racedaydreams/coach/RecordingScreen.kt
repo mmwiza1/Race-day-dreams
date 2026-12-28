@@ -155,7 +155,7 @@ internal fun AndroidTreadmillEntry(
         workoutId,
         done,
         startOpen,
-    ) { label, value, change, decimal -> CoachInput(label, value, change, decimal) }
+    )
 }
 
 @Composable

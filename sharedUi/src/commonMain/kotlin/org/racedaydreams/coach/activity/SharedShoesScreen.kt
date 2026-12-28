@@ -9,6 +9,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.activity.Shoe
 import org.racedaydreams.domain.activity.ShoeMileage
@@ -21,11 +22,9 @@ fun SharedShoesScreen(
     today: LocalDate,
     now: () -> Instant,
     newId: () -> String,
-    parseDate: (String) -> LocalDate,
     formatDecimal: (Double) -> String,
     formatDistance: (Double) -> String,
     firstRunDate: (Instant) -> String,
-    purchaseDateField: @Composable (String, (String) -> Unit) -> Unit,
     saveShoe: (Shoe, () -> Unit) -> Unit,
 ) {
     var showEditor by rememberSaveable { mutableStateOf(false) }
@@ -54,9 +53,7 @@ fun SharedShoesScreen(
                 state,
                 today,
                 newId,
-                parseDate,
                 formatDecimal,
-                purchaseDateField,
                 saveShoe,
             ) {
                 showEditor = false
@@ -105,9 +102,7 @@ private fun ShoeEditor(
     state: CoachUiState,
     today: LocalDate,
     newId: () -> String,
-    parseDate: (String) -> LocalDate,
     formatDecimal: (Double) -> String,
-    purchaseDateField: @Composable (String, (String) -> Unit) -> Unit,
     saveShoe: (Shoe, () -> Unit) -> Unit,
     onDone: () -> Unit,
 ) {
@@ -126,80 +121,82 @@ private fun ShoeEditor(
     var retired by rememberSaveable(id) { mutableStateOf(shoe?.retired() ?: false) }
     var default by rememberSaveable(id) { mutableStateOf(shoe?.defaultShoe() ?: false) }
     var notes by rememberSaveable(id) { mutableStateOf(shoe?.notes() ?: "") }
-    var error by rememberSaveable(id) { mutableStateOf<String?>(null) }
-    Panel {
-        Text(
-            if (shoe == null) "Add shoes" else "Edit shoes",
-            style = MaterialTheme.typography.titleLarge,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.semantics { heading() },
-        )
-        CoachTextInput("Brand (optional)", brand, { brand = it })
-        CoachTextInput("Model", name, { name = it })
-        purchaseDateField(date) { date = it }
-        CoachTextInput(
-            "Starting mileage (${if (imperial) "mi" else "km"}, optional)",
-            starting,
-            { starting = it },
-            decimal = true,
-        )
-        Text(
-            "Leave starting mileage blank if it is unknown. Enter 0 only if no earlier running mileage needs to be included."
-        )
-        ShoeCheckRow("Retired", retired) {
-            retired = it
-            if (it) default = false
-        }
-        if (!retired) ShoeCheckRow("Use as default for new runs", default) { default = it }
-        OutlinedTextField(
-            notes,
-            { notes = it },
-            label = { Text("Shoe notes (optional)") },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        PrimaryAction(
-            Discipline.RUNNING,
-            "Save shoes",
-            Glyph.CHECK,
-            enabled = !state.busy,
-            onClick = {
-                try {
-                    val purchase = date.trim().takeIf { it.isNotEmpty() }?.let(parseDate)
-                    require(purchase == null || purchase.toEpochDay() <= today.toEpochDay()) {
-                        "Purchase date cannot be in the future."
-                    }
-                    val mileage =
-                        starting
-                            .trim()
-                            .takeIf { it.isNotEmpty() }
-                            ?.let {
-                                val value = it.toDoubleOrNull()
-                                require(value != null && value.isFinite()) {
-                                    "Enter a number, or leave starting mileage blank."
-                                }
-                                value * metresPerUnit
+    val form = rememberFormState(id)
+    val mileageLabel = "Starting mileage (${if (imperial) "mi" else "km"}, optional)"
+    CoachForm(form) {
+        Panel {
+            Text(
+                if (shoe == null) "Add shoes" else "Edit shoes",
+                style = MaterialTheme.typography.titleLarge,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.semantics { heading() },
+            )
+            CoachTextInput("Brand (optional)", brand, { brand = it })
+            CoachTextInput("Model", name, { name = it })
+            CoachDateField(
+                "Purchase date (optional)",
+                date,
+                { date = it },
+                optional = true,
+                latest = today,
+            )
+            CoachTextInput(mileageLabel, starting, { starting = it }, decimal = true)
+            Text(
+                "Leave starting mileage blank if it is unknown. Enter 0 only if no earlier running mileage needs to be included."
+            )
+            ShoeCheckRow("Retired", retired) {
+                retired = it
+                if (it) default = false
+            }
+            if (!retired) ShoeCheckRow("Use as default for new runs", default) { default = it }
+            CoachTextInput("Shoe notes (optional)", notes, { notes = it }, lines = 2)
+            FormMessage(form)
+            PrimaryAction(
+                Discipline.RUNNING,
+                "Save shoes",
+                Glyph.CHECK,
+                enabled = !state.busy,
+                onClick = {
+                    form.submit("Check the shoe details.") {
+                        val purchase = isoDateOrNull(date)
+                        inField("Purchase date (optional)") {
+                            require(
+                                purchase == null || purchase.toEpochDay() <= today.toEpochDay()
+                            ) {
+                                "Purchase date cannot be in the future."
                             }
-                    val result =
-                        Shoe(
-                            shoe?.id() ?: newId(),
-                            brand.trim(),
-                            name.trim(),
-                            purchase,
-                            mileage,
-                            retired,
-                            notes.trim().takeIf { it.isNotEmpty() },
-                            default && !retired,
-                        )
-                    error = null
-                    saveShoe(result, onDone)
-                } catch (failure: Exception) {
-                    error = failure.message ?: "Check the shoe details."
-                }
-            },
-        )
-        TextButton(onClick = onDone, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
-            Text("Cancel shoe changes")
+                        }
+                        if (name.isBlank())
+                            throw FieldProblem("Model", "Enter the model, for example Pegasus.")
+                        val mileage =
+                            optionalNumberIn(
+                                    mileageLabel,
+                                    starting,
+                                    "Enter a number, or leave this empty.",
+                                )
+                                ?.also {
+                                    if (it < 0)
+                                        throw FieldProblem(mileageLabel, "Enter zero or more.")
+                                }
+                                ?.times(metresPerUnit)
+                        val result =
+                            Shoe(
+                                shoe?.id() ?: newId(),
+                                brand.trim(),
+                                name.trim(),
+                                purchase,
+                                mileage,
+                                retired,
+                                notes.trim().takeIf { it.isNotEmpty() },
+                                default && !retired,
+                            )
+                        saveShoe(result, onDone)
+                    }
+                },
+            )
+            TextButton(onClick = onDone, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
+                Text("Cancel shoe changes")
+            }
         }
     }
 }

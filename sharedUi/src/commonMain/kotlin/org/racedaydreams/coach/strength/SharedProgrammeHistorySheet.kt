@@ -11,6 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.LocalDate
 
@@ -61,7 +62,7 @@ fun SharedProgrammeHistoryContent(
                     "Preserved prescriptions, not completed workouts. Reviewing history never reactivates a programme."
                 )
                 if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-                state.error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+                FormMessage(state.error)
             }
             if (programme == null) {
                 if (state.history.isEmpty())

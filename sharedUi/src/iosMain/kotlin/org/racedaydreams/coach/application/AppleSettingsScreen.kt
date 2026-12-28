@@ -588,7 +588,10 @@ private fun AppleRetentionPreferences(
         Text(
             "A shorter choice can make old map routes and detailed sensor readings eligible for future cleanup. Workout summaries and training history stay."
         )
-        FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+        FlowRow(
+            horizontalArrangement = Arrangement.spacedBy(8.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
+        ) {
             DetailRetention.Policy.entries.forEach { policy ->
                 FilterChip(
                     selected = selected == policy,

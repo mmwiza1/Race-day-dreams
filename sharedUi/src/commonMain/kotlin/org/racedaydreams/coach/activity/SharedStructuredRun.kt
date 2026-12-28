@@ -3,10 +3,6 @@ package org.racedaydreams.coach.activity
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.semantics.LiveRegionMode
-import androidx.compose.ui.semantics.liveRegion
-import androidx.compose.ui.semantics.semantics
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.WorkoutSegment
@@ -175,11 +171,14 @@ private fun RaceResult(
     }
     var entered by rememberSaveable(activity.id()) { mutableStateOf("") }
     var error by remember { mutableStateOf<String?>(null) }
-    OutlinedTextField(
-        value = entered,
-        onValueChange = { entered = it },
-        label = { Text("Official chip time (h:mm:ss or m:ss)") },
-        isError = error != null,
+    CoachTextInput(
+        "Official chip time (h:mm:ss or m:ss)",
+        entered,
+        {
+            entered = it
+            error = null
+        },
+        error = error,
     )
     TextButton(
         enabled = !state.busy,
@@ -207,11 +206,5 @@ private fun RaceResult(
     ) {
         Text("Save separate official result")
     }
-    error?.let {
-        Text(
-            it,
-            Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            color = MaterialTheme.colorScheme.error,
-        )
-    }
+    FormMessage(error)
 }

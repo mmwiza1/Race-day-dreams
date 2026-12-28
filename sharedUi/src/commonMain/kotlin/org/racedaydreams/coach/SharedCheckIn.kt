@@ -112,7 +112,10 @@ fun SharedCheckIn(
             if (feeling != null && feeling != Feeling.GOOD)
                 Panel {
                     Text("What is it? (optional)", style = MaterialTheme.typography.titleMedium)
-                    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
                         FeelingFactor.entries.forEach { factor ->
                             CoachFilterChip(
                                 factor.name in factorNames,
@@ -448,7 +451,10 @@ internal fun HybridAdviceCard(
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun FlowActions(actions: List<Pair<String, () -> Unit>>) =
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         actions.forEach { (label, action) ->
             TextButton(action, Modifier.heightIn(min = 48.dp)) { Text(label) }
         }

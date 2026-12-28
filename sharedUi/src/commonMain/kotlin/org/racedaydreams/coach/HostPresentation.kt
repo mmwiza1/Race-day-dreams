@@ -120,36 +120,6 @@ fun isoDateOrNull(text: String): LocalDate? {
 }
 
 /**
- * A date field whose screen keeps its own text format (such as DD/MM/YYYY). With a host date input
- * it is presented natively, converting through [parse] and [format]; otherwise [typed], the
- * screen's existing field, is shown unchanged.
- */
-@Composable
-fun HostFormattedDateField(
-    label: String,
-    text: String,
-    onText: (String) -> Unit,
-    enabled: Boolean,
-    parse: (String) -> LocalDate,
-    format: (LocalDate) -> String,
-    typed: @Composable () -> Unit,
-) {
-    val host = LocalHostDateInput.current
-    if (host == null) {
-        typed()
-        return
-    }
-    val iso = runCatching { parse(text).isoDateText() }.getOrDefault("")
-    host.Field(
-        label,
-        iso,
-        { chosen -> isoDateOrNull(chosen)?.let { onText(format(it)) } },
-        false,
-        enabled,
-    )
-}
-
-/**
  * A host control that hides the keyboard (the iOS number pad has no Return key). The host is told
  * while a text field inside a [hostKeyboardDone] region has focus, and [hide] then clears that
  * focus. Null, the default and always on Android, adds nothing. The control never saves or submits

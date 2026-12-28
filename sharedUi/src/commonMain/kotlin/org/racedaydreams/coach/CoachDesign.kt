@@ -53,6 +53,7 @@ fun CoachSectionTabs(options: List<String>, selected: String, choose: (String) -
     androidx.compose.foundation.layout.FlowRow(
         Modifier.fillMaxWidth().selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+        verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
     ) {
         options.forEach { option ->
             val chosen = option == selected

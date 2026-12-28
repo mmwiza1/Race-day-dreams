@@ -5,7 +5,6 @@ package org.racedaydreams.coach.strength
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -234,7 +233,10 @@ internal fun HistoricalBlockSection(form: HistoricalStrengthForm, enabled: Boole
                     record.stations.joinToString { it.exercise().name() },
                 style = MaterialTheme.typography.bodyMedium,
             )
-            FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            FlowRow(
+                horizontalArrangement = Arrangement.spacedBy(8.dp),
+                verticalArrangement = Arrangement.spacedBy(8.dp),
+            ) {
                 TextButton(
                     onClick = { editing = record.block.id },
                     enabled = enabled,
@@ -304,6 +306,7 @@ private fun PastBlockDialog(
                     FlowRow(
                         Modifier.selectableGroup(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
                     ) {
                         WorkoutBlock.Kind.entries.forEach { kind ->
                             CoachFilterChip(
@@ -365,6 +368,7 @@ private fun PastBlockDialog(
                 FlowRow(
                     Modifier.selectableGroup(),
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
                     BlockOutcome.entries
                         .filter {
@@ -432,12 +436,4 @@ private fun Entry(
     value: String,
     keyboard: KeyboardType = KeyboardType.Number,
     change: (String) -> Unit,
-) =
-    OutlinedTextField(
-        value,
-        change,
-        label = { Text(label) },
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
-    )
+) = CoachTextInput(label, value, change, keyboard = keyboard)

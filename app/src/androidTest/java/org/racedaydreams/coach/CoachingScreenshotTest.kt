@@ -2953,7 +2953,7 @@ class CoachingScreenshotTest {
                     .performClick()
                 await("Your programme choices")
                 compose.onNodeWithText("Your programme choices").assertIsDisplayed()
-                compose.onNodeWithText("Start date · dd/mm/yyyy").assert(hasSetTextAction().not())
+                compose.onNodeWithText("Start date:", substring = true).assertIsNotEnabled()
                 capture("strength-future-settings$suffix")
                 Assert.assertEquals(1, repository.currentReference()!!.revision())
                 Assert.assertEquals(programme, repository.programme(programme.id(), 1))
@@ -4329,48 +4329,18 @@ class CoachingScreenshotTest {
                     .onNodeWithText("Edit race goal and availability")
                     .performScrollTo()
                     .performClick()
-                androidx.test.espresso.Espresso.onView(
-                        androidx.test.espresso.matcher.ViewMatchers.withText(
-                            org.racedaydreams.R.string.onboarding_edit_title
-                        )
-                    )
-                    .check(
-                        androidx.test.espresso.assertion.ViewAssertions.matches(
-                            androidx.test.espresso.matcher.ViewMatchers.isDisplayed()
-                        )
-                    )
+                compose.onNodeWithText("Update your goals and routine").assertIsDisplayed()
                 capture("onboarding-material-${mode.suffix}")
                 // The simplified later steps: strategy and weekly extras start closed.
                 fun continueStep() =
-                    androidx.test.espresso.Espresso.onView(
-                            androidx.test.espresso.matcher.ViewMatchers.withText(
-                                org.racedaydreams.R.string.onboarding_continue
-                            )
-                        )
-                        .perform(
-                            androidx.test.espresso.action.ViewActions.scrollTo(),
-                            androidx.test.espresso.action.ViewActions.click(),
-                        )
+                    compose.onNodeWithTag("goal-next").performScrollTo().performClick()
                 continueStep()
                 capture("onboarding-approach-${mode.suffix}")
                 continueStep()
                 capture("onboarding-week-${mode.suffix}")
                 if (mode.suffix == "light") {
-                    androidx.test.espresso.Espresso.onView(
-                            androidx.test.espresso.matcher.ViewMatchers.withText(
-                                "More options: long-run day, schedule and units"
-                            )
-                        )
-                        .perform(
-                            androidx.test.espresso.action.ViewActions.scrollTo(),
-                            androidx.test.espresso.action.ViewActions.click(),
-                        )
-                    androidx.test.espresso.Espresso.onView(
-                            androidx.test.espresso.matcher.ViewMatchers.withText(
-                                org.racedaydreams.R.string.onboarding_units
-                            )
-                        )
-                        .perform(androidx.test.espresso.action.ViewActions.scrollTo())
+                    compose.onNodeWithTag("goal-week-options").performScrollTo().performClick()
+                    compose.onNodeWithText("Distance units").performScrollTo()
                     capture("onboarding-week-options-light")
                 }
                 // Step back to the first step so the retained draft matches the saved profile.
@@ -4751,35 +4721,26 @@ class CoachingScreenshotTest {
         click("Settings")
         openSettingsSection("settings-training")
         compose.onNodeWithText("Edit race goal and availability").performScrollTo().performClick()
-        val espresso = androidx.test.espresso.Espresso::onView
-        fun text(value: String) = androidx.test.espresso.matcher.ViewMatchers.withText(value)
-        fun text(resource: Int) = androidx.test.espresso.matcher.ViewMatchers.withText(resource)
-        val scroll = androidx.test.espresso.action.ViewActions.scrollTo()
-        val tap = androidx.test.espresso.action.ViewActions.click()
-        espresso(text("10K")).perform(scroll, tap)
-        espresso(text("Riverside Half"))
-            .perform(scroll, androidx.test.espresso.action.ViewActions.replaceText("Hackney Half"))
+        fun next() = compose.onNodeWithTag("goal-next").performScrollTo().performClick()
+        compose.onNodeWithText("10K (10 km)").performScrollTo().performClick()
+        compose
+            .onNodeWithText("Riverside Half")
+            .performScrollTo()
+            .performTextReplacement("Hackney Half")
         androidx.test.espresso.Espresso.closeSoftKeyboard()
-        espresso(text(org.racedaydreams.R.string.onboarding_continue)).perform(scroll, tap)
-        espresso(
-                androidx.test.espresso.matcher.ViewMatchers.withHint(
-                    org.racedaydreams.R.string.onboarding_target_hint
-                )
-            )
-            .perform(scroll, androidx.test.espresso.action.ViewActions.replaceText("1:55:00"))
+        next()
+        compose
+            .onNodeWithText("Target finishing time")
+            .performScrollTo()
+            .performTextReplacement("1:55:00")
         androidx.test.espresso.Espresso.closeSoftKeyboard()
-        espresso(text(org.racedaydreams.R.string.onboarding_continue)).perform(scroll, tap)
-        espresso(text(org.racedaydreams.R.string.onboarding_continue)).perform(scroll, tap)
-        espresso(text(org.racedaydreams.R.string.onboarding_save))
-            .check(
-                androidx.test.espresso.assertion.ViewAssertions.matches(
-                    androidx.test.espresso.matcher.ViewMatchers.isEnabled()
-                )
-            )
+        next()
+        next()
+        compose.onNodeWithTag("goal-next").performScrollTo().assertIsEnabled()
         compose.waitForIdle()
         capture("onboarding-review-distance")
-        // Bring both review actions into view (Create my programme and Back below it).
-        espresso(text(org.racedaydreams.R.string.onboarding_back)).perform(scroll)
+        // Bring both review actions into view (saving and Back below it).
+        compose.onNodeWithText("Cancel editing").performScrollTo()
         compose.waitForIdle()
         capture("onboarding-review-actions")
     }

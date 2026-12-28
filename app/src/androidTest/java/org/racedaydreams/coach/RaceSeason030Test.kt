@@ -65,9 +65,7 @@ class RaceSeason030Test {
                     ),
                     { opened += it },
                     {},
-                ) { label, value, change ->
-                    DateInput(label, value, change)
-                }
+                )
             }
         }
         // A passed race waits for the runner; nothing completes it.

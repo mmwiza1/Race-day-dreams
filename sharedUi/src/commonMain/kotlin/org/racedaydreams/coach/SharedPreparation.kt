@@ -261,7 +261,10 @@ private fun ChecklistItem(
             }
         }
     }
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Tiny)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+        verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
+    ) {
         if (PreparationText.adjustable(item.dose)) {
             val value = PreparationText.doseValue(item.dose, adjusted) ?: 0
             val step = PreparationText.adjustStep(item.dose)

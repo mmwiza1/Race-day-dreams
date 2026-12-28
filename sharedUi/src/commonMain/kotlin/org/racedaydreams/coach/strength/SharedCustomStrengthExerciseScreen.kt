@@ -3,13 +3,11 @@
 package org.racedaydreams.coach.strength
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.strength.*
 
@@ -50,14 +48,7 @@ fun SharedCustomStrengthExerciseScreen(
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
-        OutlinedTextField(
-            name,
-            { name = it.take(120) },
-            label = { Text("Exercise name") },
-            enabled = enabled,
-            modifier = Modifier.fillMaxWidth(),
-            keyboardOptions = KeyboardOptions(capitalization = KeyboardCapitalization.Words),
-        )
+        CoachTextInput("Exercise name", name, { name = it.take(120) }, enabled = enabled)
         CustomMetadataChoice(
             "Body area",
             ExerciseMetadata.BodyArea.values().map { it.name to it.label() },
@@ -108,12 +99,12 @@ fun SharedCustomStrengthExerciseScreen(
                 }
             }
         }
-        OutlinedTextField(
+        CoachTextInput(
+            "Notes · optional",
             notes,
             { notes = it.take(2000) },
-            label = { Text("Notes · optional") },
+            lines = 2,
             enabled = enabled,
-            modifier = Modifier.fillMaxWidth(),
         )
         SemanticCard(Tile.Insight) {
             Text("Your definition", style = MaterialTheme.typography.titleMedium)

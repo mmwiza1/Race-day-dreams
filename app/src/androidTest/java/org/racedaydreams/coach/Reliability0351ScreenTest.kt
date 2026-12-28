@@ -45,9 +45,7 @@ class Reliability0351ScreenTest {
             { profile, _ -> saved = profile },
             { actions.add("leave") },
             { actions.add("discard") },
-        ) { label, value, change ->
-            CoachTextInput(label, value, change)
-        }
+        ) 
     }
 
     private fun press(text: String) = compose.onNodeWithText(text).performScrollTo().performClick()
@@ -58,13 +56,13 @@ class Reliability0351ScreenTest {
     fun theGoalStepsSayWhatIsMissingAndSaveOnlyAtTheEnd() {
         goal(CoachUiState(loading = false), scale = 2f)
         compose.onNodeWithText("Step 1 of 4 · Your goal").assertExists()
-        press("10K")
+        press("10K (10 km)")
         press("I have a specific race in mind")
         next()
         compose.onNodeWithTag("goal-problem").assert(hasText("race date", substring = true))
-        compose.onNodeWithText("Race date").performScrollTo().performTextReplacement("${day.plusWeeks(12)}")
-        // The keyboard opens after typing and moves the page; close it before tapping.
-        closeSoftKeyboard()
+        compose.onNodeWithText("Race date: Choose date").performScrollTo().performClick()
+        // The calendar opens on today, which is a date a race can have.
+        compose.onNodeWithText("Choose date").performClick()
         next()
         compose.onNodeWithText("Step 2 of 4 · Your approach").assertExists()
         next()
@@ -81,10 +79,67 @@ class Reliability0351ScreenTest {
         next()
         next()
         compose.runOnIdle {
-            assertEquals(day.plusWeeks(12), saved!!.raceGoal().raceDate())
+            assertEquals(day, saved!!.raceGoal().raceDate())
             assertEquals(4, saved!!.preferences().runsPerWeek())
             assertEquals(3, draft!!.step)
         }
+    }
+
+    /** 0.38 ARCH-01: what Android's own form explained stays explained in the shared one. */
+    @Test
+    fun aRaceNameThatDisagreesWithItsDistanceIsQuestionedAndThePaceNamesItsDistance() {
+        goal(
+            CoachUiState(
+                loading = false,
+                draft =
+                    GoalSetup.first()
+                        .copy(
+                            distance = RaceDistance.TEN_K,
+                            event = true,
+                            raceName = "Spring half marathon",
+                            raceDate = "${day.plusWeeks(12)}",
+                            mode = GoalMode.TARGET_TIME,
+                            targetTime = "1:00:00",
+                            step = 3,
+                        )
+                        .encode(),
+            )
+        )
+        compose.onNodeWithTag("goal-distance-conflict").performScrollTo().assert(hasText("10K (10 km)", substring = true))
+        compose.onNodeWithText("6:00/km over 10K (10 km)").assertExists()
+        press("Change race distance")
+        compose.onNodeWithText("Step 1 of 4 · Your goal").assertExists()
+    }
+
+    @Test
+    fun aFailedSaveKeepsTheAnswersAndSaysWhatToDo() {
+        var fail: ((String) -> Unit)? = null
+        show {
+            SharedGoalSetup(
+                CoachUiState(loading = false, draft = GoalSetup.first().copy(step = 3).encode()),
+                AndroidCoachCalendarDates,
+                { draft = it },
+                { null },
+                { _, failed -> fail = failed },
+                {},
+                {},
+            )
+        }
+        next()
+        compose.onNodeWithText("Saving…").assertExists().assertIsNotEnabled()
+        compose.runOnIdle { fail!!("Storage is full.") }
+        compose.onNodeWithTag("goal-problem").assert(hasText("Storage is full.", substring = true))
+        compose.onNodeWithText("Create my programme").assertIsEnabled()
+    }
+
+    @Test
+    fun strategiesAreExplainedAndPerformanceSaysWhyItIsUnavailable() {
+        goal(CoachUiState(loading = false, draft = GoalSetup.first().copy(step = 1).encode()), scale = 2f)
+        press("What do these mean?")
+        compose.onNodeWithText("Finish: focus on completing the distance comfortably.").assertExists()
+        compose.onNodeWithTag("goal-strategy").performScrollTo().performClick()
+        press("Why is Performance unavailable?")
+        compose.onNodeWithText("does not yet support a new Performance selection", substring = true).assertExists()
     }
 
     @Test

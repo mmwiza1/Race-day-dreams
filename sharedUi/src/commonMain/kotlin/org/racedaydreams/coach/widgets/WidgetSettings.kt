@@ -136,13 +136,12 @@ fun WidgetSetupEditor(
     Choices(WidgetExample.entries, example, { it.label }, "Try it with") { example = it }
 
     if (named)
-        OutlinedTextField(
+        CoachTextInput(
+            "Name",
             name,
             { name = it.take(WidgetSetups.MAX_NAME) },
-            Modifier.fillMaxWidth().testTag("widget-setup-name"),
-            label = { Text("Name") },
-            supportingText = { Text("Pick it by this name when you edit the widget.") },
-            singleLine = true,
+            supporting = "Pick it by this name when you edit the widget.",
+            modifier = Modifier.testTag("widget-setup-name"),
         )
 
     Section("What decides the page") {
@@ -367,6 +366,7 @@ private fun <T> Choices(
     FlowRow(
         Modifier.semantics { contentDescription = group },
         horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         options.forEach { option ->
             FilterChip(

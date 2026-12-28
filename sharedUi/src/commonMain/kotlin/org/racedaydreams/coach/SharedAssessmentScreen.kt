@@ -21,12 +21,16 @@ data class CompletedAssessmentInput(
     val notes: String,
 )
 
+private const val START = "Start time (24-hour, HH:MM)"
+private const val ELAPSED = "Total time (MM:SS or H:MM:SS)"
+private const val EFFORT = "Effort 0–10 (optional)"
+private const val RANGE = "Enter an effort from 0 to 10, or leave it empty."
+
 @Composable
 fun SharedAssessmentScreen(
     state: CoachUiState,
     defaultDate: String,
     defaultTime: String,
-    dateField: @Composable (String, (String) -> Unit) -> Unit,
     save: (CompletedAssessmentInput) -> Unit,
     onDone: () -> Unit,
     saveError: String? = null,
@@ -39,85 +43,79 @@ fun SharedAssessmentScreen(
     var time by rememberSaveable { mutableStateOf("") }
     var rpe by rememberSaveable { mutableStateOf("") }
     var notes by rememberSaveable { mutableStateOf("") }
-    var error by rememberSaveable { mutableStateOf<String?>(null) }
-    CoachPage {
-        CoachHeading("Optional baseline assessment")
-        recommendation.reasons().forEach { Text(it) }
-        Text(
-            "Choose a distance and effort that fit your experience. You may stop, shorten it, or skip it. This screen records an assessment you have already completed; it does not record GPS."
-        )
-        Text("Assessment distance", style = MaterialTheme.typography.titleMedium)
-        (1..5).forEach { value ->
-            // One selectable row announced as a single radio button.
-            Row(
-                Modifier.fillMaxWidth()
-                    .heightIn(min = 48.dp)
-                    .selectable(
-                        selected = distance == value,
-                        role = androidx.compose.ui.semantics.Role.RadioButton,
-                        onClick = { distance = value },
-                    ),
-                verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
-            ) {
-                RadioButton(selected = distance == value, onClick = null)
-                Text("${value}K", style = MaterialTheme.typography.bodyLarge)
-            }
-        }
-        CheckRow("Best effort (optional; controlled effort is the default)", bestEffort) {
-            bestEffort = it
-        }
-        Text(
-            if (bestEffort)
-                "Avoid an unnecessary maximal effort when new or returning to running. One result is not proof of longer-distance endurance."
-            else
-                "Controlled assessment: use a sustainable effort. The entered pace will not automatically become your easy-running pace."
-        )
-        dateField(date) { date = it }
-        CoachTextInput("Start time (HH:MM, device local time)", startTime, { startTime = it })
-        CoachTextInput("Total elapsed time (MM:SS or H:MM:SS)", time, { time = it })
-        CoachTextInput("Effort / RPE, 0–10 (optional)", rpe, { rpe = it })
-        OutlinedTextField(
-            notes,
-            { notes = it },
-            label = { Text("Context or notes (optional)") },
-            modifier = Modifier.fillMaxWidth(),
-        )
-        (error ?: saveError)?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        Button(
-            onClick = {
-                try {
-                    val duration = PaceCalculator.parseTime(time)
-                    val effort = rpe.trim().toDoubleOrNull()
-                    require(rpe.isBlank() || effort != null && effort in 0.0..10.0) {
-                        "RPE must be between 0 and 10."
-                    }
-                    error = null
-                    save(
-                        CompletedAssessmentInput(
-                            distance,
-                            duration,
-                            date.trim(),
-                            startTime.trim(),
-                            bestEffort,
-                            effort,
-                            notes,
-                        )
-                    )
-                } catch (failure: Exception) {
-                    error = failure.message ?: "Check the assessment values."
+    val form = rememberFormState()
+    CoachForm(form) {
+        CoachPage {
+            CoachHeading("Optional baseline assessment")
+            recommendation.reasons().forEach { Text(it) }
+            Text(
+                "Choose a distance and effort that fit your experience. You may stop, shorten it, or skip it. This screen records an assessment you have already completed; it does not record GPS."
+            )
+            Text("Assessment distance", style = MaterialTheme.typography.titleMedium)
+            (1..5).forEach { value ->
+                // One selectable row announced as a single radio button.
+                Row(
+                    Modifier.fillMaxWidth()
+                        .heightIn(min = 48.dp)
+                        .selectable(
+                            selected = distance == value,
+                            role = androidx.compose.ui.semantics.Role.RadioButton,
+                            onClick = { distance = value },
+                        ),
+                    verticalAlignment = androidx.compose.ui.Alignment.CenterVertically,
+                ) {
+                    RadioButton(selected = distance == value, onClick = null)
+                    Text("${value}K", style = MaterialTheme.typography.bodyLarge)
                 }
-            },
-            enabled = !state.busy,
-            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-        ) {
-            Text("Save completed assessment")
+            }
+            CheckRow("Best effort (optional; controlled effort is the default)", bestEffort) {
+                bestEffort = it
+            }
+            Text(
+                if (bestEffort)
+                    "Avoid an unnecessary maximal effort when new or returning to running. One result is not proof of longer-distance endurance."
+                else
+                    "Controlled assessment: use a sustainable effort. The entered pace will not automatically become your easy-running pace."
+            )
+            CoachDateField("Completed run date", date, { date = it })
+            CoachTextInput(START, startTime, { startTime = it })
+            CoachTextInput(ELAPSED, time, { time = it })
+            CoachTextInput(EFFORT, rpe, { rpe = it }, decimal = true)
+            CoachTextInput("Context or notes (optional)", notes, { notes = it }, lines = 2)
+            FormMessage(form.message ?: saveError)
+            Button(
+                onClick = {
+                    form.submit("Check the values.") {
+                        val duration = inField(ELAPSED) { PaceCalculator.parseTime(time) }
+                        val effort = optionalNumberIn(EFFORT, rpe, RANGE)
+                        if (effort != null && effort !in 0.0..10.0)
+                            throw FieldProblem(EFFORT, RANGE)
+                        dateIn("Completed run date", date)
+                        save(
+                            CompletedAssessmentInput(
+                                distance,
+                                duration,
+                                date.trim(),
+                                startTime.trim(),
+                                bestEffort,
+                                effort,
+                                notes,
+                            )
+                        )
+                    }
+                },
+                enabled = !state.busy,
+                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+            ) {
+                Text("Save completed assessment")
+            }
+            Text(
+                "No splits, HR, cadence or elevation are invented. When reliable imported samples exist, they can provide additional analysis."
+            )
+            Text(
+                "If you experience chest pain, fainting, severe difficulty breathing or serious injury symptoms, stop exercise and seek appropriate medical advice."
+            )
+            TextButton(onDone) { Text("Skip assessment") }
         }
-        Text(
-            "No splits, HR, cadence or elevation are invented. When reliable imported samples exist, they can provide additional analysis."
-        )
-        Text(
-            "If you experience chest pain, fainting, severe difficulty breathing or serious injury symptoms, stop exercise and seek appropriate medical advice."
-        )
-        TextButton(onDone) { Text("Skip assessment") }
     }
 }

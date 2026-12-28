@@ -1,6 +1,7 @@
 package org.racedaydreams.coach.strength
 
 import org.racedaydreams.domain.body.MassUnit
+import org.racedaydreams.domain.presentation.EntryNumbers
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.StrengthExercise
@@ -54,7 +55,7 @@ fun ladderText(target: GymWorkoutDefinition.Target?, unit: MassUnit): String =
  */
 fun referenceKilogramsText(typed: String, unit: MassUnit): String {
     if (unit == MassUnit.KG) return typed
-    val value = typed.trim().toDoubleOrNull() ?: return typed
+    val value = EntryNumbers.decimal(typed) ?: return typed
     if (!value.isFinite() || value < 0) return typed
     return unit.toKilograms(value).toString()
 }
@@ -116,8 +117,7 @@ fun gymSlotFromInput(
 }
 
 private fun number(value: String, label: String): Double =
-    value.trim().toDoubleOrNull()?.takeIf { it.isFinite() }
-        ?: throw IllegalArgumentException("Enter a valid $label.")
+    EntryNumbers.decimal(value) ?: throw IllegalArgumentException("Enter a valid $label.")
 
 private fun whole(value: String, label: String): Int =
     value.trim().toIntOrNull() ?: throw IllegalArgumentException("Enter a whole number for $label.")

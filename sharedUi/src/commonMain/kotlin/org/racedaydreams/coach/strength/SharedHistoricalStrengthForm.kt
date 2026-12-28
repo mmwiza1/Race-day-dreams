@@ -23,7 +23,6 @@ import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.hyrox.RunSegment
 import org.racedaydreams.domain.strength.*
-import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.domain.time.LocalZone
@@ -46,7 +45,6 @@ fun SharedHistoricalStrengthForm(
     day: LocalDate,
     newId: () -> String,
     now: () -> Instant,
-    dateField: @Composable (value: String, change: (String) -> Unit) -> Unit,
     exercisePicker: HistoricalExercisePicker,
     setUnit: (MassUnit) -> Unit,
     save: (StrengthSession) -> Unit,
@@ -190,7 +188,13 @@ fun SharedHistoricalStrengthForm(
                     Text("Discard unsaved entries")
                 }
             }
-        dateField(form.date) { form.date = it }
+        CoachDateField(
+            "Session date",
+            form.date,
+            { form.date = it },
+            latest = deviceToday(),
+            compact = true,
+        )
         StrengthExerciseHeader(
             exercise.name(),
             previousWorking?.let { strengthSetSummary(it, unit, imperial) },
@@ -423,7 +427,10 @@ fun SharedHistoricalStrengthForm(
         }
         if (form.setDetails) {
             if (profile.usesReps())
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     listOf(false, true).forEach { useRir ->
                         CoachFilterChip(
                             form.rir == useRir,
@@ -458,7 +465,10 @@ fun SharedHistoricalStrengthForm(
                     onCheckedChange = form::markDropSet,
                 )
             if (profile.usesLoad() && SetDetailsPolicy.loadBasisChoice(exercise.id()))
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     val current =
                         ExerciseConventions.Load.entries.firstOrNull { it.name == form.loadBasis }
                             ?: ExerciseConventions.load(exercise.id())
@@ -565,7 +575,10 @@ fun SharedHistoricalStrengthForm(
         }
         if (sessionDetails)
             Panel {
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
                     MassUnit.entries.forEach { choice ->
                         CoachFilterChip(
                             selected = unit == choice,
@@ -578,11 +591,7 @@ fun SharedHistoricalStrengthForm(
                 CoachTextInput("Session RPE 0–10 (optional)", form.rpe, { form.rpe = it }, true)
                 CoachTextInput("Notes (optional)", form.notes, { form.notes = it })
             }
-        error?.let {
-            SemanticCard(Tile.Warning) {
-                Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
-            }
-        }
+        FormMessage(error)
         val exerciseCount = form.groups.size
         if (exerciseCount > 0) {
             val setCount = form.groups.sumOf { it.sets().size }
@@ -611,7 +620,10 @@ fun SharedHistoricalStrengthForm(
                     }
                 },
                 dismissButton = {
-                    FlowRow {
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    ) {
                         TextButton(onClick = { switchTarget = null }) { Text("Cancel") }
                         TextButton(
                             onClick = {
@@ -697,14 +709,6 @@ internal fun strengthSetSummary(
             set.mainCalories() != null -> "${set.mainCalories()} cal"
             else -> "${set.reps()} reps"
         }
-}
-
-/** "YYYY-MM-DD" to a date, or null. */
-internal fun parseIsoDate(text: String): LocalDate? {
-    val parts = text.trim().split('-')
-    if (parts.size != 3) return null
-    val (y, m, d) = parts.map { it.toIntOrNull() ?: return null }
-    return runCatching { CalendarDates.of(y, m, d) }.getOrNull()
 }
 
 /** A saved set as text, with the 0.24 count, load and detail labels only where stamped. */

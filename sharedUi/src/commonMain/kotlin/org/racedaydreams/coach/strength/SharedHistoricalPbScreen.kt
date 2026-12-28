@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import org.racedaydreams.coach.*
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.LocalDate
@@ -20,7 +21,6 @@ fun SharedHistoricalPbScreen(
     exercises: List<StrengthExercise>,
     unit: MassUnit,
     today: LocalDate,
-    dateField: @Composable (value: String, change: (String) -> Unit) -> Unit,
     dateLabel: (LocalDate) -> String,
     decimal: (Double) -> String,
     newId: () -> String,
@@ -55,7 +55,6 @@ fun SharedHistoricalPbScreen(
                     exercises = exercises,
                     unit = unit,
                     today = today,
-                    dateField = dateField,
                     decimal = decimal,
                     newId = newId,
                     busy = busy,
@@ -126,6 +125,13 @@ fun SharedHistoricalPbScreen(
     }
 }
 
+private const val PB_DATE = "PB date"
+private const val REPS = "Reps"
+private const val DURATION = "Duration (seconds or m:ss)"
+private const val DISTANCE = "Distance (metres)"
+
+private fun loadLabel(unit: MassUnit) = "Load (${unit.name.lowercase()})"
+
 /** One historical PB, with messages that say what is missing (UI-06). */
 @Composable
 fun HistoricalPbForm(
@@ -133,7 +139,6 @@ fun HistoricalPbForm(
     exercises: List<StrengthExercise>,
     unit: MassUnit,
     today: LocalDate,
-    dateField: @Composable (value: String, change: (String) -> Unit) -> Unit,
     decimal: (Double) -> String,
     newId: () -> String,
     busy: Boolean,
@@ -161,7 +166,7 @@ fun HistoricalPbForm(
     var date by remember { mutableStateOf((existing?.date() ?: today).toString()) }
     var notes by remember { mutableStateOf(existing?.notes().orEmpty()) }
     var query by remember { mutableStateOf("") }
-    var error by remember { mutableStateOf<String?>(null) }
+    val form = rememberFormState()
     val choices =
         remember(exercises, existing) {
             ExerciseCatalog.selectable(exercises, listOfNotNull(existing?.exercise()?.id()))
@@ -171,102 +176,109 @@ fun HistoricalPbForm(
                 }
                 .sortedBy { it.name() }
         }
-    CoachCard {
-        Text(
-            if (existing == null) "New historical PB" else "Edit historical PB",
-            style = MaterialTheme.typography.titleMedium,
-        )
-        val selected = exercise
-        if (selected == null) {
-            CoachTextInput("Find an exercise", query, { query = it })
-            val needle = query.trim().lowercase()
-            if (needle.isNotEmpty())
-                ExerciseSearch.search(choices, needle, emptySet(), emptyList(), emptySet())
-                    .take(8)
-                    .forEach { choice ->
-                        TextButton(
-                            onClick = {
-                                exercise = choice
-                                load = ""
-                                measure = ""
-                                error = null
-                            },
-                            modifier = Modifier.heightIn(min = CoachSpace.Touch),
-                        ) {
-                            Text(choice.name())
+    CoachForm(form) {
+        CoachCard {
+            Text(
+                if (existing == null) "New historical PB" else "Edit historical PB",
+                style = MaterialTheme.typography.titleMedium,
+            )
+            val selected = exercise
+            if (selected == null) {
+                CoachTextInput("Find an exercise", query, { query = it })
+                val needle = query.trim().lowercase()
+                if (needle.isNotEmpty())
+                    ExerciseSearch.search(choices, needle, emptySet(), emptyList(), emptySet())
+                        .take(8)
+                        .forEach { choice ->
+                            TextButton(
+                                onClick = {
+                                    exercise = choice
+                                    load = ""
+                                    measure = ""
+                                    form.clear()
+                                },
+                                modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                            ) {
+                                Text(choice.name())
+                            }
                         }
+            } else {
+                Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
+                    Text(
+                        selected.name(),
+                        style = MaterialTheme.typography.titleSmall,
+                        modifier = Modifier.weight(1f),
+                    )
+                    TextButton(
+                        onClick = { exercise = null },
+                        modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                    ) {
+                        Text("Change exercise")
                     }
-        } else {
-            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                Text(
-                    selected.name(),
-                    style = MaterialTheme.typography.titleSmall,
-                    modifier = Modifier.weight(1f),
-                )
-                TextButton(
-                    onClick = { exercise = null },
-                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
-                ) {
-                    Text("Change exercise")
+                }
+                val profile = selected.measurement()
+                if (profile.usesLoad())
+                    CoachTextInput(
+                        loadLabel(unit),
+                        load,
+                        { load = it },
+                        decimal = true,
+                        supporting = "For weighted bodyweight exercises, the added load.",
+                    )
+                if (profile.usesReps()) CoachTextInput(REPS, measure, { measure = it }, true)
+                if (profile.usesDuration()) CoachTextInput(DURATION, measure, { measure = it })
+                if (profile.usesDistance())
+                    CoachTextInput(DISTANCE, measure, { measure = it }, true)
+                if (needsWorkoutForConfiguration(selected, existing))
+                    Text("Log this result as a past workout to record its equipment configuration.")
+            }
+            Row(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
+                HistoricalStrengthRecord.DatePrecision.entries.forEach { p ->
+                    CoachFilterChip(
+                        selected = precision == p,
+                        onClick = { precision = p },
+                        label = { Text(p.name.lowercase()) },
+                    )
                 }
             }
-            val profile = selected.measurement()
-            if (profile.usesLoad())
-                CoachTextInput(
-                    "Load (${unit.name.lowercase()}; added load for weighted bodyweight)",
-                    load,
-                    { load = it },
-                    true,
-                )
-            if (profile.usesReps()) CoachTextInput("Reps", measure, { measure = it }, true)
-            if (profile.usesDuration())
-                CoachTextInput("Duration (seconds or m:ss)", measure, { measure = it })
-            if (profile.usesDistance())
-                CoachTextInput("Distance (metres)", measure, { measure = it }, true)
-            if (needsWorkoutForConfiguration(selected, existing))
-                Text("Log this result as a past workout to record its equipment configuration.")
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
-            HistoricalStrengthRecord.DatePrecision.entries.forEach { p ->
-                CoachFilterChip(
-                    selected = precision == p,
-                    onClick = { precision = p },
-                    label = { Text(p.name.lowercase()) },
-                )
-            }
-        }
-        if (precision != HistoricalStrengthRecord.DatePrecision.UNKNOWN)
-            dateField(date) { date = it }
-        CoachTextInput("Notes (optional)", notes, { notes = it })
-        error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
-        Row(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
-            Button(
-                onClick = {
-                    historicalPbRecord(
-                            existing?.id() ?: newId(),
-                            exercise,
-                            existing,
-                            unit,
-                            load,
-                            measure,
-                            precision,
-                            date,
-                            notes,
-                            today,
-                        )
-                        .onSuccess {
-                            error = null
-                            save(it)
-                        }
-                        .onFailure { error = it.message ?: "Check record values." }
-                },
-                enabled = !busy,
-                modifier = Modifier.heightIn(min = CoachSpace.Touch),
-            ) {
-                Text("Save historical PB")
-            }
-            TextButton(onClick = cancel, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
-                Text("Cancel")
+            if (precision != HistoricalStrengthRecord.DatePrecision.UNKNOWN)
+                CoachDateField(PB_DATE, date, { date = it }, latest = today)
+            CoachTextInput("Notes (optional)", notes, { notes = it })
+            FormMessage(form)
+            Row(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip)) {
+                Button(
+                    onClick = {
+                        historicalPbRecord(
+                                existing?.id() ?: newId(),
+                                exercise,
+                                existing,
+                                unit,
+                                load,
+                                measure,
+                                precision,
+                                date,
+                                notes,
+                                today,
+                            )
+                            .onSuccess {
+                                form.clear()
+                                save(it)
+                            }
+                            .onFailure {
+                                form.show(
+                                    it.message ?: "Check the values.",
+                                    (it as? FieldProblem)?.field,
+                                )
+                            }
+                    },
+                    enabled = !busy,
+                    modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                ) {
+                    Text("Save historical PB")
+                }
+                TextButton(onClick = cancel, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
+                    Text("Cancel")
+                }
             }
         }
     }
@@ -303,20 +315,16 @@ internal fun historicalPbRecord(
     val profile = exercise.measurement()
     val day =
         if (precision == HistoricalStrengthRecord.DatePrecision.UNKNOWN) null
-        else requireNotNull(parseIsoDate(date)) { "Enter the date as YYYY-MM-DD." }
-    require(day == null || day.toEpochDay() <= today.toEpochDay()) {
-        "A historical PB cannot be in the future."
+        else dateIn(PB_DATE, date)
+    inField(PB_DATE) {
+        require(day == null || day.toEpochDay() <= today.toEpochDay()) {
+            "A historical PB cannot be in the future."
+        }
     }
     val kilograms =
-        if (profile.usesLoad())
-            unit.toKilograms(
-                requireNotNull(load.trim().replace(',', '.').toDoubleOrNull()) { "Enter the load." }
-            )
+        if (profile.usesLoad()) unit.toKilograms(numberIn(loadLabel(unit), load, "Enter the load."))
         else 0.0
-    val reps =
-        if (profile.usesReps())
-            requireNotNull(measure.trim().toIntOrNull()) { "Enter the number of reps." }
-        else 0
+    val reps = if (profile.usesReps()) wholeIn(REPS, measure, "Enter the number of reps.") else 0
     HistoricalStrengthRecord(
         id,
         exercise,
@@ -325,11 +333,9 @@ internal fun historicalPbRecord(
         day,
         precision,
         notes.trim().ifEmpty { null },
-        if (profile.usesDuration()) StrengthMeasurementPolicy.seconds(measure) else null,
-        if (profile.usesDistance())
-            requireNotNull(measure.trim().replace(',', '.').toDoubleOrNull()) {
-                "Enter the distance in metres."
-            }
+        if (profile.usesDuration()) inField(DURATION) { StrengthMeasurementPolicy.seconds(measure) }
+        else null,
+        if (profile.usesDistance()) numberIn(DISTANCE, measure, "Enter the distance in metres.")
         else null,
     )
 }

@@ -1,0 +1,81 @@
+package org.racedaydreams.coach
+
+import java.io.File
+import kotlin.test.Test
+import kotlin.test.assertEquals
+import kotlin.test.assertTrue
+
+/**
+ * 0.38: docs/UI_DESIGN_STANDARDS.md, "Forms", checked against the screens' source, so a new form
+ * cannot quietly bring back its own field, a typed date or chips that touch each other.
+ */
+class FormStandardTest {
+    private val root =
+        generateSequence(File("").absoluteFile) { it.parentFile }
+            .first { File(it, "settings.gradle").exists() }
+
+    private val screens =
+        listOf("sharedUi/src/commonMain/kotlin", "sharedUi/src/iosMain/kotlin", "app/src/main/java")
+            .flatMap { File(root, it).walkTopDown().filter { file -> file.extension == "kt" } }
+
+    private fun uses(pattern: Regex, allowed: Set<String> = emptySet()): List<String> =
+        screens
+            .filter { it.name !in allowed }
+            .flatMap { file ->
+                file.readLines().mapIndexedNotNull { i, line ->
+                    "${file.name}:${i + 1}"
+                        .takeIf {
+                            pattern.containsMatchIn(line) && !line.trimStart().startsWith("import")
+                        }
+                }
+            }
+
+    @Test
+    fun everyTextFieldIsTheSharedOne() {
+        assertTrue(screens.size > 100, "The screens were not found")
+        assertEquals(
+            emptyList(),
+            uses(
+                Regex("""\b(OutlinedTextField|TextField|BasicTextField|EditText)\("""),
+                // The field itself, the live set table's cells and the exercise search box.
+                setOf("CoachForm.kt", "StrengthSetTable.kt", "ExerciseLibraryControls.kt"),
+            ),
+        )
+    }
+
+    @Test
+    fun datesAreChosenNeverTyped() {
+        assertEquals(emptyList(), uses(Regex(""""[^"]*(YYYY-MM-DD|(?i:dd/mm/yyyy))""")))
+        assertEquals(
+            emptyList(),
+            uses(Regex("""\b(DatePicker|DatePickerDialog)\("""), setOf("CoachDateField.kt")),
+        )
+    }
+
+    @Test
+    fun wrappedChipsAndButtonsKeepSpaceBetweenLines() {
+        val touching =
+            screens.flatMap { file ->
+                val source = file.readText()
+                Regex("""\bFlowRow\s*(\(|\{)""")
+                    .findAll(source)
+                    .filter { found ->
+                        found.groupValues[1] == "{" ||
+                            "verticalArrangement" !in arguments(source, found.range.last)
+                    }
+                    .map {
+                        "${file.name}:${source.take(it.range.first).count { c -> c == '\n' } + 1}"
+                    }
+            }
+        assertEquals(emptyList(), touching)
+    }
+
+    private fun arguments(source: String, open: Int): String {
+        var depth = 0
+        for (i in open until source.length) {
+            if (source[i] == '(') depth++
+            if (source[i] == ')' && --depth == 0) return source.substring(open, i)
+        }
+        return source.substring(open)
+    }
+}

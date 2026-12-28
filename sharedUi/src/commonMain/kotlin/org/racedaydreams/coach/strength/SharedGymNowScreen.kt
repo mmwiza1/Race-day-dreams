@@ -57,6 +57,7 @@ import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Discipline
 import org.racedaydreams.coach.ExpandableSection
+import org.racedaydreams.coach.FormMessage
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.HeroSurface
 import org.racedaydreams.coach.HeroTitle
@@ -702,7 +703,7 @@ private fun OneOffWorkoutPicker(
         }
     }
     val suggestion = state.generated?.takeIf { showPreview }
-    error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+    FormMessage(error)
     if (showPreview && state.busy && suggestion == null) {
         Text("Preparing your workout…", style = MaterialTheme.typography.bodyMedium)
     } else if (suggestion == null) {

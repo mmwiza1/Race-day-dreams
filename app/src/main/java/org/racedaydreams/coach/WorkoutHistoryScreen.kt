@@ -134,7 +134,7 @@ fun WorkoutHistoryScreen(
                 }
                 if (filters) {
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        CoachInput(
+                        CoachTextInput(
                             "Strength exercise or alias",
                             query,
                             {
@@ -142,7 +142,7 @@ fun WorkoutHistoryScreen(
                                 more = 20
                             },
                         )
-                        DateInput(
+                        CoachDateField(
                             "From (optional)",
                             from,
                             {
@@ -150,7 +150,7 @@ fun WorkoutHistoryScreen(
                                 more = 20
                             },
                         )
-                        DateInput(
+                        CoachDateField(
                             "Through (optional)",
                             through,
                             {

@@ -1,17 +1,16 @@
 package org.racedaydreams.coach.body
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.*
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.body.*
+import org.racedaydreams.domain.body.MeasurementPlausibility
 import org.racedaydreams.domain.time.Instant
 
 /** Real date/number/access presentation. Unknown Apple read access must never be called denied. */
@@ -49,6 +48,10 @@ fun SharedBodyMeasurementsContent(
     var unit by rememberSaveable { mutableStateOf(MassUnit.KG) }
     var weightCount by rememberSaveable { mutableIntStateOf(10) }
     val heightUnit = state.preferences.heightUnit()
+    val heightForm = rememberFormState()
+    val weightForm = rememberFormState()
+    var question by rememberSaveable { mutableStateOf<String?>(null) }
+    var asksHeight by rememberSaveable { mutableStateOf(false) }
     CoachPage {
         // Android hosts pass appBarBack = true: the shell's app bar already has Back for this
         // route (audit C-04). iOS has no app bar Back, so it keeps this in-content control.
@@ -59,13 +62,7 @@ fun SharedBodyMeasurementsContent(
             "Optional measurements and general adult nutrition guidance. Your programme works without them."
         )
         if (state.busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-        state.error?.let {
-            Text(
-                it,
-                color = MaterialTheme.colorScheme.error,
-                modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
-            )
-        }
+        FormMessage(state.error)
         state.notice?.let {
             Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
         }
@@ -132,16 +129,29 @@ fun SharedBodyMeasurementsContent(
                         )
                     }
                 }
-                OutlinedTextField(
-                    height,
-                    { height = it },
-                    label = { Text("Height (${heightUnit.label()})") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                )
+                val heightLabel = "Height (${heightUnit.label()})"
+                CoachForm(heightForm) {
+                    CoachTextInput(heightLabel, height, { height = it }, decimal = true)
+                }
                 Button(
-                    onClick = { onHeightSave(height, heightUnit) },
+                    onClick = {
+                        heightForm.submit("Check the height.") {
+                            val typed = numberIn(heightLabel, height, "Enter a number.")
+                            val metres = if (typed > 0) heightUnit.toMetres(typed) else 0.0
+                            if (metres <= 0 || metres > 3)
+                                throw FieldProblem(
+                                    heightLabel,
+                                    "Enter a height above zero and up to 3 metres.",
+                                )
+                            question =
+                                MeasurementPlausibility.heightQuestion(
+                                    metres,
+                                    "$height ${heightUnit.label()}",
+                                )
+                            asksHeight = true
+                            if (question == null) onHeightSave(height, heightUnit)
+                        }
+                    },
                     enabled = !state.busy && height.isNotBlank(),
                 ) {
                     Text("Save height measurement")
@@ -162,16 +172,24 @@ fun SharedBodyMeasurementsContent(
                         )
                     }
                 }
-                OutlinedTextField(
-                    weight,
-                    { weight = it },
-                    label = { Text("Body weight (${unit.name.lowercase()})") },
-                    modifier = Modifier.fillMaxWidth(),
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                )
+                val weightLabel = "Body weight (${unit.name.lowercase()})"
+                CoachForm(weightForm) {
+                    CoachTextInput(weightLabel, weight, { weight = it }, decimal = true)
+                }
                 Button(
-                    onClick = { onWeightSave(weight, unit) },
+                    onClick = {
+                        weightForm.submit("Check the weight.") {
+                            val kilograms = bodyWeightIn(weightLabel, weight, unit)
+                            question =
+                                MeasurementPlausibility.weightQuestion(
+                                    kilograms,
+                                    state.weights.maxByOrNull { it.at() }?.kilograms(),
+                                    unit,
+                                )
+                            asksHeight = false
+                            if (question == null) onWeightSave(weight, unit)
+                        }
+                    },
                     enabled = !state.busy && weight.isNotBlank(),
                 ) {
                     Text("Save body-weight measurement")
@@ -190,7 +208,7 @@ fun SharedBodyMeasurementsContent(
                     )
                     Text(bodySource(row.provider(), row.origin()))
                     Text(
-                        "Recorded ${presentation.formatEvidenceTime(row.at())} · stored offset ${row.offset()}",
+                        "Recorded ${presentation.formatEvidenceTime(row.at())}",
                         style = MaterialTheme.typography.bodySmall,
                     )
                     presentation.weightAccessNote(row)?.let {
@@ -239,4 +257,23 @@ fun SharedBodyMeasurementsContent(
         }
         providerControls()
     }
+    question?.let {
+        ConfirmValueDialog(
+            it,
+            save = {
+                question = null
+                if (asksHeight) onHeightSave(height, heightUnit) else onWeightSave(weight, unit)
+            },
+            change = { question = null },
+        )
+    }
+}
+
+/** The typed body weight in kilograms, refused only when it cannot be one. */
+fun bodyWeightIn(label: String, text: String, unit: MassUnit): Double {
+    val typed = numberIn(label, text, "Enter a number, for example 72.5.")
+    if (typed <= 0) throw FieldProblem(label, "Enter a weight above zero.")
+    val kilograms = unit.toKilograms(typed)
+    if (kilograms > 1000) throw FieldProblem(label, "Enter a weight up to 1,000 kg.")
+    return kilograms
 }

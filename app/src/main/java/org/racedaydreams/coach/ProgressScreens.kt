@@ -309,10 +309,6 @@ private fun ResultEditor(state: CoachUiState, model: CoachViewModel, onDone: () 
     org.racedaydreams.coach.activity.SharedResultEditor(
         state = state,
         today = LocalDate.now(),
-        parseDate = LocalDate::parse,
-        resultDateField = { value, change ->
-            CoachField("Result date (YYYY-MM-DD)", value, change)
-        },
         describeActivity = ::displayActivityDate,
         formatDistance = { formatDistance(it, state) },
         newId = { UUID.randomUUID().toString() },
@@ -327,13 +323,9 @@ fun ShoesScreen(state: CoachUiState, model: CoachViewModel) {
         today = LocalDate.now(),
         now = java.time.Instant::now,
         newId = { UUID.randomUUID().toString() },
-        parseDate = LocalDate::parse,
         formatDecimal = ::decimal,
         formatDistance = { formatDistance(it, state) },
         firstRunDate = { friendlyDate(it.atZone(ZoneId.systemDefault()).toLocalDate()) },
-        purchaseDateField = { value, change ->
-            CoachField("Purchase date (YYYY-MM-DD, optional)", value, change)
-        },
         saveShoe = model.runningEvidence::saveShoe,
     )
 }

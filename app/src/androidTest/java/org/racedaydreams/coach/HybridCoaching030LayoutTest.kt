@@ -216,9 +216,7 @@ class HybridCoaching030LayoutTest {
                 RaceSeasonActions({ "new" }, { _, done, _ -> done() }, {}, {}, {}),
                 {},
                 {},
-            ) { label, value, change ->
-                DateInput(label, value, change)
-            }
+            )
         }
         for (columns in listOf(320, 360, 411)) for (size in listOf(1f, 1.3f, 2f)) {
             look(size, columns = columns)

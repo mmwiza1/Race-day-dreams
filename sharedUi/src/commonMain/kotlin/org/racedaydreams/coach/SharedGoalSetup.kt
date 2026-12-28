@@ -21,11 +21,9 @@ import org.racedaydreams.domain.coaching.PlanFeasibility
 import org.racedaydreams.domain.time.DayOfWeek
 
 /**
- * UX-08: the guided goal steps (goal, approach, week, review with a verdict), as Android's setup
- * has had since 0.29. The iPhone used one long form that forgot what the person had just chosen.
- *
- * Android still draws its own native view of the same steps; 0.38 replaces it with this one. The
- * answers, rules and saved goal are already the same (see [GoalSetup]).
+ * The guided goal steps (goal, approach, week, review with a verdict) on both platforms (UX-08,
+ * ARCH-01). The answers and rules are in [GoalSetup]; unfinished ones keep the draft format they
+ * have always had, so a form left open in an earlier version continues here.
  */
 @Composable
 fun SharedGoalSetup(
@@ -37,14 +35,19 @@ fun SharedGoalSetup(
     /** Leaves the form; first-time setup keeps its answers. */
     leave: () -> Unit,
     discard: () -> Unit,
-    dateInput: @Composable (String, String, (String) -> Unit) -> Unit,
+    /** Saving an edited goal also builds its programme (Android); otherwise Plan offers it. */
+    updatesPlan: Boolean = false,
+    /** Where the system has a Back: goes to the previous step, then leaves. */
+    backHandler: @Composable (onBack: () -> Unit) -> Unit = {},
 ) {
     val saved = state.profile
     val editing = saved != null
     val restored = remember { GoalFormDraft.decode(state.draft) }
     val start = remember { restored ?: saved?.let(GoalSetup::from) ?: GoalSetup.first() }
     var answers by remember { mutableStateOf(start) }
-    var problem by remember { mutableStateOf<String?>(null) }
+    val form = rememberFormState()
+    // Only this form's own save holds it; unrelated work, such as a health import, does not.
+    var saving by remember { mutableStateOf(false) }
     // UX26-034: kept after each change; opening the form without changing it keeps nothing.
     LaunchedEffect(answers) { if (answers != start || restored != null) changed(answers) }
     val setup =
@@ -55,90 +58,91 @@ fun SharedGoalSetup(
         )
     val step = answers.step
     fun change(next: GoalFormDraft) {
-        problem = null
+        form.clear()
         answers = next
     }
-    fun attempt(action: () -> Unit) {
-        problem = null
-        try {
-            action()
-        } catch (invalid: IllegalArgumentException) {
-            problem = invalid.message ?: "Check your answers."
-        }
-    }
+    fun back() = change(answers.copy(step = step - 1))
+    fun exit() = if (editing) discard() else leave()
+    backHandler { if (!saving) if (step > 0) back() else exit() }
     // Each step opens at its top.
     key(step) {
-        CoachPage {
-            CoachHeading(if (editing) "Update your goals and routine" else "Your running, your way")
-            Text(
-                "Step ${step + 1} of 4 · ${GoalSetup.stepNames[step]}",
-                style = MaterialTheme.typography.titleMedium,
-                modifier =
-                    Modifier.testTag("goal-step").semantics {
-                        heading()
-                        liveRegion = LiveRegionMode.Polite
-                    },
-            )
-            if (restored != null && answers == restored)
-                SemanticCard(Tile.Insight) {
-                    Column {
-                        Text("Your unsaved answers are back.")
-                        TextButton(discard, Modifier.heightIn(min = 48.dp), enabled = !state.busy) {
-                            Text("Discard these answers")
-                        }
-                    }
-                }
-            when (step) {
-                0 -> GoalStep(setup, editing, ::change, dateInput)
-                1 -> ApproachStep(setup, ::change)
-                2 -> WeekStep(answers, ::change)
-                else -> ReviewStep(setup, dates, preview) { change(answers.copy(step = 0)) }
-            }
-            problem?.let {
+        CoachForm(form) {
+            CoachPage {
+                CoachHeading(
+                    if (editing) "Update your goals and routine" else "Your running, your way"
+                )
                 Text(
-                    it,
-                    color = MaterialTheme.colorScheme.error,
+                    "Step ${step + 1} of 4 · ${GoalSetup.stepNames[step]}",
+                    style = MaterialTheme.typography.titleMedium,
                     modifier =
-                        Modifier.testTag("goal-problem").semantics {
-                            liveRegion = LiveRegionMode.Assertive
+                        Modifier.testTag("goal-step").semantics {
+                            heading()
+                            liveRegion = LiveRegionMode.Polite
                         },
                 )
-            }
-            Button(
-                onClick = {
-                    attempt {
-                        setup.check(dates.today())
-                        if (step < 3) change(answers.copy(step = step + 1))
-                        else save(setup.profile(dates.today())) { problem = it }
+                if (restored != null && answers == restored)
+                    SemanticCard(Tile.Insight) {
+                        Column {
+                            Text("Your unsaved answers are back.")
+                            TextButton(discard, Modifier.heightIn(min = 48.dp), enabled = !saving) {
+                                Text("Discard these answers")
+                            }
+                        }
                     }
-                },
-                enabled = !state.busy,
-                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("goal-next"),
-            ) {
-                Text(
-                    when {
-                        step < 3 -> "Continue"
-                        editing -> "Save goal"
-                        answers.distance == RaceDistance.HYROX && !answers.event ->
-                            "Save and add my race"
-                        else -> "Create my programme"
-                    }
-                )
-            }
-            if (step > 0)
-                OutlinedButton(
-                    onClick = { change(answers.copy(step = step - 1)) },
-                    enabled = !state.busy,
-                    modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                ) {
-                    Text("Back")
+                when (step) {
+                    0 -> GoalStep(setup, editing, ::change, dates.today())
+                    1 -> ApproachStep(setup, ::change)
+                    2 -> WeekStep(answers, ::change)
+                    else -> ReviewStep(setup, dates, preview) { change(answers.copy(step = 0)) }
                 }
-            TextButton(
-                onClick = { if (editing) discard() else leave() },
-                enabled = !state.busy,
-                modifier = Modifier.heightIn(min = 48.dp),
-            ) {
-                Text(if (editing) "Cancel editing" else "Finish later")
+                FormMessage(form, Modifier.testTag("goal-problem"))
+                Button(
+                    onClick = {
+                        form.submit("Check your answers.") {
+                            setup.check(dates.today())
+                            if (step < 3) change(answers.copy(step = step + 1))
+                            else {
+                                val profile = setup.profile(dates.today())
+                                saving = true
+                                save(profile) {
+                                    saving = false
+                                    form.show(
+                                        "Your goal was not saved: $it Your answers are kept, so you can check them and try again."
+                                    )
+                                }
+                            }
+                        }
+                    },
+                    enabled = !saving,
+                    modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("goal-next"),
+                ) {
+                    Text(
+                        when {
+                            saving -> "Saving…"
+                            step < 3 -> "Continue"
+                            editing && updatesPlan -> "Save and update my programme"
+                            editing -> "Save goal"
+                            answers.distance == RaceDistance.HYROX && !answers.event ->
+                                "Save and add my race"
+                            else -> "Create my programme"
+                        }
+                    )
+                }
+                if (step > 0)
+                    OutlinedButton(
+                        onClick = ::back,
+                        enabled = !saving,
+                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                    ) {
+                        Text("Back")
+                    }
+                TextButton(
+                    onClick = ::exit,
+                    enabled = !saving,
+                    modifier = Modifier.heightIn(min = 48.dp),
+                ) {
+                    Text(if (editing) "Cancel editing" else "Finish later")
+                }
             }
         }
     }
@@ -149,7 +153,7 @@ private fun GoalStep(
     setup: GoalSetup,
     editing: Boolean,
     change: (GoalFormDraft) -> Unit,
-    dateInput: @Composable (String, String, (String) -> Unit) -> Unit,
+    today: org.racedaydreams.domain.time.LocalDate,
 ) {
     val answers = setup.answers
     QuietNote(
@@ -159,7 +163,7 @@ private fun GoalStep(
         "What are you working toward?",
         setup.distances(editing),
         answers.distance,
-        { it.label() },
+        ::distanceName,
     ) {
         change(setup.choose(it))
     }
@@ -184,12 +188,13 @@ private fun GoalStep(
                 answers.raceName,
                 { change(answers.copy(raceName = it)) },
             )
-            RaceNameDistanceCheck.conflict(answers.raceName, answers.distance)?.let {
-                Text(
-                    "“${answers.raceName.trim()}” sounds like a ${it.label()}, but you chose ${answers.distance.label()}. Check it before you continue."
-                )
-            }
-            dateInput("Race date", answers.raceDate) { change(answers.copy(raceDate = it)) }
+            DistanceConflict(answers)
+            CoachDateField(
+                GoalSetup.RACE_DATE,
+                answers.raceDate,
+                { change(answers.copy(raceDate = it)) },
+                earliest = today,
+            )
         }
     QuietNote(
         "Fitness guidance, not medical care. If you experience chest pain, fainting, severe difficulty breathing or serious injury symptoms, stop exercise and seek appropriate medical advice."
@@ -210,32 +215,64 @@ private fun ApproachStep(setup: GoalSetup, change: (GoalFormDraft) -> Unit) {
         }
         if (answers.mode == GoalMode.TARGET_TIME) {
             CoachTextInput(
-                "Target finishing time (H:MM:SS)",
+                GoalSetup.TARGET_TIME,
                 answers.targetTime,
                 { change(answers.copy(targetTime = it)) },
+                supporting = "H:MM:SS or MM:SS, for example 1:59:59",
             )
             pacePreview(answers)?.let { QuietNote(it) }
         }
+        Explanation(
+            "What do these mean?",
+            "Finish: focus on completing the distance comfortably.",
+            "Maximum performance: work toward your strongest realistic performance without a fixed finishing time.",
+        )
     } else if (answers.distance == RaceDistance.HYROX)
         QuietNote("You can set a target time when you add your race.")
-    Choices(
-        "Training strategy",
-        TrainingStrategy.entries.filter {
-            it != TrainingStrategy.PERFORMANCE || setup.canSelectPerformance
-        },
-        answers.strategy,
-        { it.label() },
-    ) {
-        change(answers.copy(strategy = it))
+    StepLabel("Training strategy")
+    // Beginners can keep the suggested strategy; the choice is one tap away.
+    Panel {
+        Text(answers.strategy.label(), style = MaterialTheme.typography.titleSmall)
+        Text(answers.strategy.description())
     }
-    QuietNote(answers.strategy.description())
+    val mustReview = setup.keepsPerformanceWithoutEvidence
+    if (mustReview) PerformanceKept()
+    ExpandableSection(
+        "Change training strategy",
+        "Compare the choices",
+        "goal-strategy",
+        initiallyExpanded = mustReview,
+    ) {
+        Choices(
+            null,
+            TrainingStrategy.entries.filter {
+                it != TrainingStrategy.PERFORMANCE || setup.canSelectPerformance
+            },
+            answers.strategy,
+            { it.label() },
+        ) {
+            change(answers.copy(strategy = it))
+        }
+        Explanation(
+            "Compare strategies",
+            "Distance First: build the endurance foundation for your distance before gradually adding more race-specific speed work.",
+            "Balanced: develop endurance and speed together, with room for recovery.",
+            "Performance: more threshold, interval and race-pace work. Choosing it for the first time needs recent training that supports it.",
+            "Zone 2: lower-intensity training that builds aerobic endurance while limiting unnecessary hard work.",
+        )
+        if (!setup.canSelectPerformance)
+            Explanation(
+                "Why is Performance unavailable?",
+                "Your recent training does not yet support a new Performance selection. Choose another strategy or review your baseline. You can still choose Maximum Performance as your race goal.",
+            )
+    }
 }
 
 private fun pacePreview(answers: GoalFormDraft): String? =
     if (answers.targetTime.isBlank()) "Enter a target time to calculate average race pace."
     else
         try {
-            "Target race pace: ${PaceCalculator.targetPace(PaceCalculator.parseTime(answers.targetTime), answers.distance, answers.units)}"
+            "Target race pace: ${PaceCalculator.targetPace(PaceCalculator.parseTime(answers.targetTime), answers.distance, answers.units)} over ${distanceName(answers.distance)}"
         } catch (invalid: IllegalArgumentException) {
             invalid.message
         }
@@ -290,6 +327,9 @@ private fun WeekStep(answers: GoalFormDraft, change: (GoalFormDraft) -> Unit) {
         Chips("Weekly schedule", ScheduleType.entries, { it == answers.schedule }, { it.label() }) {
             change(answers.copy(schedule = it))
         }
+        QuietNote(
+            "Fixed keeps your preferred days consistent. Flexible leaves room to move sessions around your week."
+        )
         Chips("Distance units", UnitSystem.entries, { it == answers.units }, { it.label() }) {
             change(answers.copy(units = it))
         }
@@ -336,9 +376,16 @@ private fun ReviewStep(
                 }
             }
         }
+    if (setup.keepsPerformanceWithoutEvidence) PerformanceKept()
+    if (
+        answers.event && RaceNameDistanceCheck.conflict(answers.raceName, answers.distance) != null
+    ) {
+        DistanceConflict(answers)
+        OutlinedButton(changeGoal, Modifier.heightIn(min = 48.dp)) { Text("Change race distance") }
+    }
     Panel {
         val rows = buildList {
-            add("Goal" to answers.distance.label())
+            add("Goal" to distanceName(answers.distance))
             if (answers.event) {
                 add("Race" to answers.raceName.trim().ifEmpty { "Unnamed race" })
                 add(
@@ -348,7 +395,12 @@ private fun ReviewStep(
             }
             if (setup.canChooseMode) {
                 add("Approach" to answers.mode.label())
-                if (answers.mode == GoalMode.TARGET_TIME) add("Target" to answers.targetTime)
+                if (answers.mode == GoalMode.TARGET_TIME) {
+                    add("Target" to answers.targetTime)
+                    pacePreview(answers)?.let {
+                        add("Pace" to it.removePrefix("Target race pace: "))
+                    }
+                }
             }
             add("Strategy" to answers.strategy.label())
             add("Runs per week" to answers.runsPerWeek)
@@ -380,13 +432,13 @@ private fun dayName(day: DayOfWeek): String =
 /** One choice of several, each a full-width row that grows with its text. */
 @Composable
 private fun <T> Choices(
-    label: String,
+    label: String?,
     values: List<T>,
     selected: T,
     name: (T) -> String,
     choose: (T) -> Unit,
 ) {
-    StepLabel(label)
+    label?.let { StepLabel(it) }
     Panel(contentPadding = PaddingValues(vertical = 8.dp)) {
         Column(Modifier.selectableGroup()) {
             values.forEach { value ->
@@ -418,7 +470,10 @@ private fun <T> Chips(
     choose: (T) -> Unit,
 ) {
     StepLabel(label)
-    FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+    FlowRow(
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
         values.forEach { value ->
             CoachFilterChip(
                 selected(value),
@@ -429,6 +484,42 @@ private fun <T> Chips(
             )
         }
     }
+}
+
+/** "Half marathon (21.1 km)": the name with the distance its pace is worked out over. */
+private fun distanceName(distance: RaceDistance): String {
+    if (!distance.isRunningRace()) return distance.label()
+    val tenths = kotlin.math.round(distance.kilometres() * 10).toLong()
+    val km = if (tenths % 10 == 0L) "${tenths / 10}" else "${tenths / 10}.${tenths % 10}"
+    return "${distance.label()} ($km km)"
+}
+
+@Composable
+private fun DistanceConflict(answers: GoalFormDraft) {
+    RaceNameDistanceCheck.conflict(answers.raceName, answers.distance)?.let {
+        Text(
+            "“${answers.raceName.trim()}” sounds like a ${it.label()}, but the chosen distance is ${distanceName(answers.distance)}. Your target pace and programme use the chosen distance, so check it before you continue.",
+            Modifier.testTag("goal-distance-conflict").semantics {
+                liveRegion = LiveRegionMode.Polite
+            },
+        )
+    }
+}
+
+@Composable
+private fun PerformanceKept() =
+    QuietNote(
+        "Your current evidence does not support extra performance-focused workload. Performance is your saved preference: you can keep it or choose another strategy. Keeping it does not confirm training readiness, and nothing changes until you save."
+    )
+
+/** A button that shows its explanation in place. */
+@Composable
+private fun Explanation(label: String, vararg lines: String) {
+    var open by androidx.compose.runtime.saveable.rememberSaveable(label) { mutableStateOf(false) }
+    TextButton({ open = !open }, Modifier.heightIn(min = 48.dp)) {
+        Text(if (open) "Hide details" else label)
+    }
+    if (open) lines.forEach { Text(it) }
 }
 
 @Composable

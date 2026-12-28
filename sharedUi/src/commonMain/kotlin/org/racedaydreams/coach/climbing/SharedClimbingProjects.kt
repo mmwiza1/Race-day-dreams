@@ -234,30 +234,26 @@ internal fun ProjectEditor(
                 Modifier.verticalScroll(rememberScrollState()),
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                OutlinedTextField(
+                CoachTextInput(
+                    "Name (optional)",
                     name,
                     { if (it.length <= ClimbingProblem.MAX_NAME) name = it },
-                    label = { Text("Name (optional)") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth().testTag("project-name"),
+                    modifier = Modifier.testTag("project-name"),
                 )
-                OutlinedTextField(
+                CoachTextInput(
+                    "Gym or crag (optional)",
                     venue,
                     { if (it.length <= ClimbingSession.MAX_LOCATION) venue = it },
-                    label = { Text("Gym or crag (optional)") },
-                    singleLine = true,
-                    modifier = Modifier.fillMaxWidth(),
                 )
                 GradePicker(pick, choices) {
                     source = it.source
                     value = it.value
                 }
-                OutlinedTextField(
+                CoachTextInput(
+                    "Notes (optional)",
                     notes,
                     { if (it.length <= ClimbingSession.MAX_NOTES) notes = it },
-                    label = { Text("Notes (optional)") },
-                    minLines = 2,
-                    modifier = Modifier.fillMaxWidth(),
+                    lines = 2,
                 )
             }
         },
@@ -306,7 +302,10 @@ internal fun PlannedClimbs(
                 if (climb.note.isNotBlank()) Text(climb.note)
                 if (climb.state == PlannedClimb.State.CANCELLED) QuietNote("Cancelled")
                 else if (past) QuietNote("Not logged")
-                FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    verticalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
                     if (past && state.draft == null)
                         TextButton(
                             {
@@ -366,7 +365,10 @@ private fun PlanClimb(
         text = {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 Text(friendlyDate(date), style = MaterialTheme.typography.titleLarge)
-                FlowRow {
+                FlowRow(
+                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                ) {
                     TextButton({ days -= 1 }, Modifier.heightIn(min = 48.dp), enabled = days > 0) {
                         Text("‹ Earlier day")
                     }
@@ -378,11 +380,11 @@ private fun PlanClimb(
                         Text("Later day ›")
                     }
                 }
-                OutlinedTextField(
+                CoachTextInput(
+                    "Note (optional)",
                     note,
                     { if (it.length <= PlannedClimb.MAX_NOTE) note = it },
-                    label = { Text("Note (optional)") },
-                    modifier = Modifier.fillMaxWidth(),
+                    lines = 2,
                 )
             }
         },

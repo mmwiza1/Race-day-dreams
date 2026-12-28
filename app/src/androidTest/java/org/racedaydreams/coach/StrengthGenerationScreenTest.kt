@@ -497,7 +497,7 @@ class StrengthGenerationScreenTest {
         await { model.state.value.draft?.programme()?.parentRevision() == 1 }
         val future = model.state.value.draft!!
         click("Change choices and plan future workouts again")
-        compose.onNodeWithText("Start date · dd/mm/yyyy").assert(hasSetTextAction().not())
+        compose.onNodeWithText("Start date:", substring = true).assertIsNotEnabled()
         click("2")
         compose.onNodeWithText("Customised structure").assertExists()
         click("Show programme preview")

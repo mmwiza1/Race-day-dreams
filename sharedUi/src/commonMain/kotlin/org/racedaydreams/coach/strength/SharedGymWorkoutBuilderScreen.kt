@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -26,7 +25,6 @@ import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -49,6 +47,7 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.racedaydreams.coach.ChartHue
 import org.racedaydreams.coach.CoachPage
+import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Discipline
 import org.racedaydreams.coach.ExpressiveSection
@@ -212,14 +211,7 @@ fun SharedGymWorkoutBuilderScreen(
         if (state.loading) CircularProgressIndicator()
         state.error?.let { error -> SemanticCard(Tile.Warning) { Text(error) } }
         state.notice?.let { notice -> SemanticCard(Tile.Insight) { Text(notice) } }
-        OutlinedTextField(
-            value = draft.title,
-            onValueChange = model::builderTitle,
-            label = { Text("Workout name") },
-            enabled = enabled,
-            singleLine = false,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        CoachTextInput("Workout name", draft.title, model::builderTitle, enabled = enabled)
         SessionTimeSection(model, state, enabled)
         if (draft.structure != null) Unit
         else if (draft.slots.isEmpty()) {
@@ -497,12 +489,7 @@ fun SharedGymSlotEditor(
                     )
                     if (allowExerciseChange || slot == null) {
                         Text("Choose an exercise", style = MaterialTheme.typography.titleMedium)
-                        OutlinedTextField(
-                            value = query,
-                            onValueChange = { query = it },
-                            label = { Text("Search by name or alias") },
-                            modifier = Modifier.fillMaxWidth(),
-                        )
+                        CoachTextInput("Search by name or alias", query, { query = it })
                     }
                     selected?.let {
                         SemanticCard(Tile.Strength) {
@@ -783,12 +770,5 @@ private fun GymBuilderField(
     label: String,
     keyboard: KeyboardType,
 ) {
-    OutlinedTextField(
-        value = value,
-        onValueChange = change,
-        label = { Text(label) },
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
-        singleLine = true,
-        modifier = Modifier.fillMaxWidth(),
-    )
+    CoachTextInput(label, value, change, keyboard = keyboard)
 }

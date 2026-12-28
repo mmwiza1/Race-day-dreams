@@ -100,7 +100,5 @@ internal fun AppleGoalForm(
         },
         leave = leave,
         discard = { session.goalDraft.discard(leave) },
-    ) { label, value, change ->
-        AppleDateField(label, "$label (YYYY-MM-DD)", value, change)
-    }
+    )
 }

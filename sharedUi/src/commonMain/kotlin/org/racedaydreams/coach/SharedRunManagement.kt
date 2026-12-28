@@ -1,15 +1,15 @@
 package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.input.KeyboardType
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.RecordingQualityLevel
 import org.racedaydreams.domain.time.*
+
+private const val MOVING_TIME = "Moving time (h:mm:ss or mm:ss)"
 
 /**
  * UX26-002: delete any saved run, and correct the distance or moving time of a run entered or
@@ -63,61 +63,53 @@ fun SharedRunManagement(
                 rememberSaveable(activity.id()) {
                     mutableStateOf(activity.movingTime()?.let(RunManagementText::clock) ?: "")
                 }
-            var problem by remember { mutableStateOf<String?>(null) }
+            val form = rememberFormState()
+            val distanceLabel = "Distance ($unit)"
             if (distanceEditable)
-                OutlinedTextField(
-                    distance,
-                    { distance = it },
-                    label = { Text("Distance ($unit)") },
-                    singleLine = true,
-                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
-                    modifier = Modifier.fillMaxWidth(),
-                )
+                CoachForm(form) {
+                    CoachTextInput(distanceLabel, distance, { distance = it }, decimal = true)
+                }
             else
                 Text(
                     "This recording's GPS evidence was incomplete, so its distance stays uncounted and can't be corrected.",
                     style = MaterialTheme.typography.bodySmall,
                 )
-            OutlinedTextField(
-                time,
-                { time = it },
-                label = { Text("Moving time (h:mm:ss or mm:ss)") },
-                singleLine = true,
-                modifier = Modifier.fillMaxWidth(),
-            )
-            problem?.let { Text(it, color = MaterialTheme.colorScheme.error) }
+            CoachForm(form) { CoachTextInput(MOVING_TIME, time, { time = it }) }
+            FormMessage(form)
             Button(
                 onClick = {
-                    val metres =
-                        if (
-                            !distanceEditable ||
-                                distance.isBlank() ||
-                                !RunManagementText.distanceEdited(
-                                    distance,
-                                    activity.distanceMetres(),
-                                    unitMetres,
-                                )
-                        )
-                            null
-                        else distance.trim().replace(',', '.').toDoubleOrNull()?.times(unitMetres)
-                    val moving = if (time.isBlank()) null else RunManagementText.parseClock(time)
-                    problem =
-                        when {
+                    form.submit("Check the correction.") {
+                        val corrected =
                             distanceEditable &&
                                 distance.isNotBlank() &&
                                 RunManagementText.distanceEdited(
                                     distance,
                                     activity.distanceMetres(),
                                     unitMetres,
-                                ) &&
-                                (metres == null || metres <= 0) -> "Enter a distance above zero."
-                            time.isNotBlank() && moving == null ->
-                                "Enter moving time as h:mm:ss or mm:ss."
-                            moving != null && moving > activity.elapsedTime() ->
-                                "Moving time cannot exceed the run's elapsed time (${RunManagementText.clock(activity.elapsedTime())})."
-                            else -> null
-                        }
-                    if (problem == null) {
+                                )
+                        val metres =
+                            if (!corrected) null
+                            else
+                                numberIn(
+                                    distanceLabel,
+                                    distance,
+                                    "Enter the distance as a number.",
+                                ) * unitMetres
+                        if (metres != null && metres <= 0)
+                            throw FieldProblem(distanceLabel, "Enter a distance above zero.")
+                        val moving =
+                            if (time.isBlank()) null
+                            else
+                                RunManagementText.parseClock(time)
+                                    ?: throw FieldProblem(
+                                        MOVING_TIME,
+                                        "Enter moving time as h:mm:ss or mm:ss.",
+                                    )
+                        if (moving != null && moving > activity.elapsedTime())
+                            throw FieldProblem(
+                                MOVING_TIME,
+                                "Moving time cannot exceed the run's elapsed time (${RunManagementText.clock(activity.elapsedTime())}).",
+                            )
                         onCorrect(metres, moving)
                         editing = false
                     }
