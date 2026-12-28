@@ -892,7 +892,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                                 else "") +
                                 "If you kept running without recording it, update your recent running and rebuild your plan. "
                         else "") +
-                        "Phase: $phase. " +
+                        "This week is part of ${phaseName(phase)}. " +
                         (if (taper)
                             "Volume is reduced before race day; arriving recovered is the priority. "
                         else "") +
@@ -920,8 +920,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     reason +=
                         " Long runs are kept to about $longMinutes minutes at your usual easy pace for this race distance. "
                 reason += (if (isLong || !hasLong) relocationNote else "") + capacityNote
-                reason +=
-                    " Session distribution: ${request.distribution().lowercase().replace('_', ' ')}; requested running frequency is a maximum, not an obligation."
+                reason += " Your running days are a maximum, not an obligation."
                 workouts.add(
                     PlannedWorkout("$id:$day", day, category, km, duration, segments, reason)
                 )
@@ -1198,7 +1197,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                                 previous,
                                 phaseStart,
                                 day.minusDays(1),
-                                "Allocated from the actual $horizon-day horizon and ${if (established) "established" else "limited"} running evidence. Phase boundaries are projections, not fixed-length schedules.",
+                                "Based on the ${maxOf(1, horizon / 7)} weeks you have and ${if (established) "your regular running" else "little recorded running"}. These dates can change as you train.",
                             )
                         )
                     phaseStart = day
@@ -1209,4 +1208,14 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             return Immutable.copyList(result)
         }
     }
+
+    private fun phaseName(phase: TrainingPhase.Kind): String =
+        when (phase) {
+            TrainingPhase.Kind.FOUNDATION -> "building your base"
+            TrainingPhase.Kind.ENDURANCE_DEVELOPMENT -> "building endurance"
+            TrainingPhase.Kind.RACE_SPECIFIC -> "training for your race"
+            TrainingPhase.Kind.PEAK -> "your fullest training"
+            TrainingPhase.Kind.TAPER -> "easing off before your race"
+            TrainingPhase.Kind.RACE -> "race week"
+        }
 }

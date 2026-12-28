@@ -145,7 +145,7 @@ class SharedBackupEnvelopeTest {
         manifest.verify(receipts)
         val parent =
             org.racedaydreams.storage.UserBackupDataJson.inspect(entries.getValue("app.json"))
-        assertEquals(18, parent.version)
+        assertEquals(19, parent.version)
         assertTrue(parent.snapshot.engine!!.executions.isEmpty())
         val inspectedPackage =
             org.racedaydreams.storage.InspectedBackupPackage.inspect(
@@ -1027,7 +1027,7 @@ class SharedBackupEnvelopeTest {
     fun originalOldCurrentAndSharedExportsPassTheSameCompleteSnapshotValidator() {
         val source = repository.exportUserData()
         assertCoreCaptureMatchesOriginal(source)
-        for (version in 1..18) {
+        for (version in 1..19) {
             val data = JSONObject(source.toString())
             for ((section, minimum) in introduced) if (version < minimum) data.remove(section)
             val bytes = envelope(data, version)
@@ -1117,13 +1117,13 @@ class SharedBackupEnvelopeTest {
         val badRows = JSONObject(before).put("settings", JSONObject().put("invalid", 42))
         val bad =
             listOf(
-                envelope(JSONObject(before), 19),
-                envelope(badRows, 18),
-                envelope(JSONObject(before).apply { remove("detailRetention") }, 18),
-                envelope(JSONObject(before).apply { remove("climbing") }, 18),
-                envelope(JSONObject(before).apply { remove("season") }, 18),
-                envelope(JSONObject(before).apply { remove("strengthGoals") }, 18),
-                envelope(JSONObject(before).apply { remove("structureTemplates") }, 18),
+                envelope(JSONObject(before), 20),
+                envelope(badRows, 19),
+                envelope(JSONObject(before).apply { remove("detailRetention") }, 19),
+                envelope(JSONObject(before).apply { remove("climbing") }, 19),
+                envelope(JSONObject(before).apply { remove("season") }, 19),
+                envelope(JSONObject(before).apply { remove("strengthGoals") }, 19),
+                envelope(JSONObject(before).apply { remove("structureTemplates") }, 19),
             )
         for (bytes in bad) {
             assertTrue(runCatching { original.inspect(ByteArrayInputStream(bytes)) }.isFailure)

@@ -67,6 +67,8 @@ fun SharedHomeScreen(
     acknowledgeFeasibility: ((String) -> Unit)? = null,
     /** 0.30: remembers "keep as planned" for one coordination note. */
     keepNote: ((String) -> Unit)? = null,
+    /** 0.37: makes one change a note offers; undone from the check-in screen. */
+    chooseNote: ((org.racedaydreams.domain.recovery.HybridCoordination.Choice) -> Unit)? = null,
 ) {
     if (state.primaryFocus == org.racedaydreams.domain.settings.PrimaryFocus.STRENGTH) {
         strengthContent()
@@ -89,6 +91,7 @@ fun SharedHomeScreen(
         openUnfinished,
         acknowledgeFeasibility,
         keepNote,
+        chooseNote,
     )
 }
 
@@ -110,6 +113,7 @@ private fun RunningTodayScreen(
     openUnfinished: (org.racedaydreams.domain.presentation.UnfinishedWork.Kind) -> Unit,
     acknowledgeFeasibility: ((String) -> Unit)?,
     keepNote: ((String) -> Unit)?,
+    chooseNote: ((org.racedaydreams.domain.recovery.HybridCoordination.Choice) -> Unit)?,
 ) = CoachPage {
     val currentDate = presentation.currentDate()
     TodayHeader(presentation.dateLabel())
@@ -349,6 +353,7 @@ private fun RunningTodayScreen(
             currentDate,
             if (hasRoute("calendar")) ({ quick("calendar") }) else null,
             keepNote?.let { keep -> { keep(note.key) } },
+            chooseNote,
         )
     }
 

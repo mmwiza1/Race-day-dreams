@@ -4,15 +4,18 @@ import org.racedaydreams.domain.activity.ActivityDates
 import org.racedaydreams.domain.climbing.PlannedClimb
 import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.recovery.HybridCoordination.Session
+import org.racedaydreams.domain.recovery.RecoveryProgrammeProposal
 import org.racedaydreams.domain.time.DayOfWeek
 import org.racedaydreams.domain.time.LocalDate
 import org.racedaydreams.domain.wellbeing.AcceptedAdjustment
 import org.racedaydreams.domain.wellbeing.CheckInGuidance
 import org.racedaydreams.domain.wellbeing.Feeling
 
-/** Every session from two days ago to a week ahead, whatever the sport (0.30). */
+/** Every session from a week ago to two weeks ahead, whatever the sport (0.30, 0.37). */
 internal fun CoachUiState.trainingSessions(today: LocalDate): List<Session> {
-    fun near(date: LocalDate) = date.toEpochDay() - today.toEpochDay() in -2..7
+    fun near(date: LocalDate) =
+        date.toEpochDay() - today.toEpochDay() in
+            -HybridCoordination.DAYS_BACK..HybridCoordination.DAYS_AHEAD
     val doneRuns =
         (activities.mapNotNull { it.plannedWorkoutId() } +
                 runResponses.mapNotNull { it.plannedWorkoutId() })
@@ -46,11 +49,41 @@ internal fun CoachUiState.trainingSessions(today: LocalDate): List<Session> {
 }
 
 /** Notes about sessions that sit badly together, without those already kept as planned. */
-internal fun CoachUiState.hybridAdvice(today: LocalDate): List<HybridCoordination.Advice> =
-    HybridCoordination.review(trainingSessions(today), season, today).filter {
-        it.key !in keptNotes &&
-            it.date.toEpochDay() - today.toEpochDay() < HybridCoordination.HOME_DAYS
-    }
+internal fun CoachUiState.hybridAdvice(today: LocalDate): List<HybridCoordination.Advice> {
+    // An answered clash is settled, and one rest day accepted is enough for its week.
+    val eased = activeAdjustments(today).map { it.targetId }.toSet()
+    val restChosen =
+        adjustments.any {
+            it.advice == HybridCoordination.Kind.NO_REST_DAY &&
+                !it.reversed &&
+                it.option == AcceptedAdjustment.Option.REST &&
+                today.toEpochDay() - it.targetDate.toEpochDay() < HybridCoordination.HORIZON_DAYS
+        }
+    val reducible =
+        gymProgramme
+            ?.workouts()
+            .orEmpty()
+            .filter { RecoveryProgrammeProposal.canReduce(it.definition()) }
+            .map { it.id() }
+            .toSet()
+    return HybridCoordination.review(trainingSessions(today), season, today)
+        .filter { note ->
+            note.key !in keptNotes &&
+                note.sessions.none { it.id in eased } &&
+                !(restChosen && note.kind == HybridCoordination.Kind.NO_REST_DAY) &&
+                (note.date.toEpochDay() - today.toEpochDay() < HybridCoordination.HOME_DAYS ||
+                    note.kind == HybridCoordination.Kind.NO_REST_DAY)
+        }
+        .map { note ->
+            note.copy(
+                choices =
+                    note.choices.filter {
+                        it.option != AcceptedAdjustment.Option.FEWER_SETS ||
+                            it.session.id in reducible
+                    }
+            )
+        }
+}
 
 internal fun CoachUiState.activeAdjustments(today: LocalDate): List<AcceptedAdjustment> =
     adjustments.filter { it.isActive(today) }

@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.wellbeing
 
+import org.racedaydreams.domain.recovery.HybridCoordination
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
 
@@ -42,10 +43,14 @@ data class CheckIn(
     }
 }
 
-/** A change the runner accepted for one session. The original prescription stays available. */
+/**
+ * A change the runner accepted for one session, after a check-in or (0.37) a note about how their
+ * sessions fit together. The original prescription stays available.
+ */
 data class AcceptedAdjustment(
     val id: String,
-    val checkInId: String,
+    /** The answer it followed, or null when [advice] led to it. */
+    val checkInId: String?,
     val acceptedAt: Instant,
     val target: Target,
     /** The workout, programme session or planned climb it applies to. */
@@ -56,6 +61,8 @@ data class AcceptedAdjustment(
     val originalVersionId: String? = null,
     val reversed: Boolean = false,
     val status: Status = Status.AS_CHOSEN,
+    /** The kind of coordination note it followed, or null after a check-in. */
+    val advice: HybridCoordination.Kind? = null,
 ) {
     /** What became of the choice when the programme around it changed. */
     enum class Status(
@@ -89,9 +96,10 @@ data class AcceptedAdjustment(
     }
 
     init {
-        require(id.isNotBlank() && checkInId.isNotBlank() && targetId.isNotBlank()) {
+        require(id.isNotBlank() && checkInId?.isBlank() != true && targetId.isNotBlank()) {
             "Check this change."
         }
+        require((checkInId == null) != (advice == null)) { "Check this change." }
     }
 
     /** Shown to the runner up to its own day, unless reversed. */

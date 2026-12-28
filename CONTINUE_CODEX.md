@@ -27,6 +27,9 @@ Follow the risk-based validation and evidence-reuse policy in AGENTS.md and docs
 - `docs/hybrid-coaching-0.37/23B-RESEARCH-AND-POLICY.md` decides the rules and the pass marks. Extend the existing planners and `HybridCoordination`;
   never add a second generator, a score or a combined workload number.
 - Compare before and after with `SeasonAssurance037Test` (`SEASON_OUT` writes the tables). The 0.36 results are in `data/before/`.
+- 23C is done: `23C-COORDINATION.md`. Notes can now offer a change (`CheckInCoordinator.acceptAdvice`), stored like a check-in change with
+  `advice` instead of `checkInId`: database 26, backup 19. A new install runs `onCreate`, so every migration must be added there too.
+- Next: 23D (HYROX overview wording, long plans), then 23E (DATA-01, UX-02, NAV-03).
 - PR #114 (Codex's showcase) stays separate.
 
 ## Previous checkpoint — 0.36.0-test1 / 54 published

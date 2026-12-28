@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Owns the local schema. Future versions must supply explicit, non-destructive migrations. */
 final class ProfileDatabase extends SQLiteOpenHelper {
     static final String NAME = "racedaydreams.db";
-    static final int VERSION = 25;
+    static final int VERSION = 26;
     private static ProfileDatabase shared;
 
     /** A shared helper ensures confirmed reset closes every repository's connection pool. */
@@ -74,6 +74,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateTwentyTwoToTwentyThree(db);
         migrateTwentyThreeToTwentyFour(db);
         migrateTwentyFourToTwentyFive(db);
+        migrateTwentyFiveToTwentySix(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"
@@ -710,10 +711,24 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         // V25_SCHEMA_END
     }
 
+    private static void migrateTwentyFiveToTwentySix(SQLiteDatabase db) {
+        // V26_SCHEMA_BEGIN - a change may follow a note about the week, not only a check-in.
+        db.execSQL(
+                "CREATE TABLE wellbeing_adjustments_next (id TEXT PRIMARY KEY NOT NULL,"
+                        + " check_in_id TEXT REFERENCES wellbeing_check_ins(id) ON DELETE CASCADE,"
+                        + " payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 8192))");
+        db.execSQL(
+                "INSERT INTO wellbeing_adjustments_next SELECT id,check_in_id,payload FROM"
+                        + " wellbeing_adjustments");
+        db.execSQL("DROP TABLE wellbeing_adjustments");
+        db.execSQL("ALTER TABLE wellbeing_adjustments_next RENAME TO wellbeing_adjustments");
+        // V26_SCHEMA_END
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Reject unsupported paths before executing any DDL or touching existing rows.
-        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 24)) {
+        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 25)) {
             throw new SQLiteException(
                     "An explicit migration is required from schema "
                             + oldVersion
@@ -744,6 +759,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         if (oldVersion <= 21) migrateTwentyOneToTwentyTwo(db);
         if (oldVersion <= 22) migrateTwentyTwoToTwentyThree(db);
         if (oldVersion <= 23) migrateTwentyThreeToTwentyFour(db);
-        migrateTwentyFourToTwentyFive(db);
+        if (oldVersion <= 24) migrateTwentyFourToTwentyFive(db);
+        migrateTwentyFiveToTwentySix(db);
     }
 }

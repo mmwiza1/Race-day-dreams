@@ -124,7 +124,7 @@ class CheckInCarryOver(
                     saved.planId(),
                     saved.version() + 1,
                     now(),
-                    "Kept the changes chosen after a check-in",
+                    "Kept the changes the runner chose",
                     saved.goalSnapshot(),
                     saved.evidenceSnapshot(),
                     saved.plan().with(workouts),
@@ -164,16 +164,18 @@ class CheckInCarryOver(
         apply: (PlannedWorkout, Option) -> Unit,
     ): List<AcceptedAdjustment> {
         val checkIns = season.checkIns()
+        // A note about one clash eases that session only; a check-in is about the person.
+        val easier = choices.filter { it.checkInId != null }
         val until =
             AdjustmentReview.easierUntil(
-                choices,
+                easier,
                 CheckInGuidance.current(checkIns, today()),
                 today(),
             ) ?: return emptyList()
         // Includes choices the runner has undone: that day is theirs again.
         val decided =
             season.adjustments().filter { it.target == Target.RUN }.map { it.targetDate }.toSet()
-        val source = choices.maxBy { it.acceptedAt }
+        val source = easier.maxBy { it.acceptedAt }
         val feeling = checkIns.first { it.id == source.checkInId }.feeling
         return saved.plan().workouts().mapNotNull { session ->
             val date = session.date()

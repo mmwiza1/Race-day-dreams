@@ -188,6 +188,9 @@ class SeasonAssurance037Test {
             }
             if (checked) check(athlete, season)
             System.getenv("SEASON_OUT")?.let {
+                File(it, "full").mkdirs()
+                File(it, "full/${athlete.name.replace(Regex("[^A-Za-z0-9]+"), "-")}.md")
+                    .writeText(inFull(athlete, season))
                 File(it, "notes").mkdirs()
                 File(it, "notes/${athlete.name.replace(Regex("[^A-Za-z0-9]+"), "-")}.txt")
                     .writeText(season.notes.joinToString("\n"))
@@ -201,18 +204,147 @@ class SeasonAssurance037Test {
         }
     }
 
+    /** Every week exactly as the planners made it, with the notes each morning would show. */
+    private fun inFull(athlete: Season037.Athlete, season: Season037) = buildString {
+        appendLine("# ${athlete.name}")
+        for (w in 0 until athlete.weeks) {
+            val week = season.week(w)
+            appendLine("\n## Week ${w + 1}, from ${week[0].date}\n")
+            appendLine("| Day | Training | Details |\n| --- | --- | --- |")
+            for (d in week) {
+                val parts = mutableListOf<Pair<String, String>>()
+                d.race?.let {
+                    parts +=
+                        "Race: ${it.title}" to
+                            "Main race".takeIf { _ -> it.priority == RacePriority.A }.orEmpty()
+                }
+                d.run?.let { r ->
+                    parts +=
+                        "${r.category().name.lowercase().replace('_', ' ')}, ${f(r.distanceKm() ?: 0.0)} km" to
+                            (r.segments()
+                                    .takeIf { it.size > 1 }
+                                    .orEmpty()
+                                    .map { g ->
+                                        listOfNotNull(
+                                                g.kind().name.lowercase().replace('_', ' '),
+                                                g.distanceKm()?.let { "${f(it)} km" },
+                                                g.duration()?.let { "${it.getSeconds() / 60} min" },
+                                            )
+                                            .joinToString(" ")
+                                    } +
+                                    listOfNotNull(
+                                        r.note()
+                                            ?.substringBefore(" Starting weekly distance")
+                                            ?.take(240)
+                                    ))
+                                .joinToString("; ")
+                }
+                d.gym?.let { g ->
+                    val slots = g.definition().slots()
+                    parts +=
+                        "${g.definition().title()}, ${g.estimatedMinutes()} min" to
+                            slots.joinToString("; ") { slot ->
+                                val t = slot.target()!!
+                                val each =
+                                    t.metres()?.let { "${it.toInt()} m" }
+                                        ?: t.seconds()?.let { "$it s" }
+                                        ?: if (t.minimumReps() == t.maximumReps())
+                                            "${t.minimumReps()}"
+                                        else "${t.minimumReps()}–${t.maximumReps()}"
+                                "${slot.exercise().name()} ${t.sets()} × $each"
+                            }
+                }
+                if (d.climb) parts += "Climbing" to ""
+                if (parts.isEmpty()) parts += "Rest" to ""
+                val name =
+                    d.date.getDayOfWeek().name.lowercase().replaceFirstChar { it.uppercase() }
+                for ((what, detail) in parts) appendLine("| $name | $what | $detail |")
+            }
+            val notes =
+                week
+                    .map { it.date }
+                    .flatMap { today ->
+                        HybridCoordination.review(
+                            sessions(season.days, today),
+                            RaceSeason(athlete.races),
+                            today,
+                        )
+                    }
+                    .filter { it.date.toEpochDay() <= week.last().date.toEpochDay() }
+                    .distinctBy { it.key }
+            for (n in notes) {
+                appendLine("\n**${n.headline}.** ${n.why}")
+                appendLine(
+                    "Offered: " +
+                        (n.choices
+                                .filter { offered(season, it) }
+                                .map {
+                                    "${it.option.label} (${it.session.title}, ${it.session.date})"
+                                } + n.options)
+                            .joinToString("; ") +
+                        "."
+                )
+            }
+        }
+    }
+
+    /** The app leaves out fewer sets where every exercise already has one. */
+    private fun offered(season: Season037, choice: HybridCoordination.Choice) =
+        choice.option != org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option.FEWER_SETS ||
+            season.days
+                .firstOrNull { it.gym?.id() == choice.session.id }
+                ?.gym
+                ?.let {
+                    org.racedaydreams.domain.recovery.RecoveryProgrammeProposal.canReduce(
+                        it.definition()
+                    )
+                } == true
+
     private fun check(athlete: Season037.Athlete, season: Season037) {
+        // 0.37 23C: demanding leg sessions keep clear of the next day's hard run, unless the
+        // athlete
+        // put strength first; a leg goal still trains in every ordinary week.
+        val clashes =
+            season.days.zipWithNext().count { (a, b) -> a.hardLegs && a.gym != null && b.hardRun }
+        if (athlete.priority != GymProgramme.Priority.STRENGTH_FIRST)
+            assertEquals(0, clashes, athlete.name)
         for (race in athlete.races) assertTrue(
             season.days.none { it.date == race.date && it.gym != null },
             "${athlete.name}: gym on ${race.title}",
         )
     }
 
+    /**
+     * What the app would know that morning: the last week recorded without effort, then the plan.
+     */
     private fun sessions(all: List<Season037.Day>, today: LocalDate) = buildList {
-        for (d in all) if (d.date.toEpochDay() - today.toEpochDay() in 0..7) {
-            d.run?.let { add(HybridCoordination.run(it)) }
-            d.session?.let { add(it) }
-            if (d.climb) add(HybridCoordination.climb(PlannedClimb("climb-${d.date}", d.date)))
+        for (d in all) {
+            val away = d.date.toEpochDay() - today.toEpochDay()
+            if (away !in -7..13) continue
+            val done = away < 0
+            val runs = listOfNotNull(d.run?.let { HybridCoordination.run(it) })
+            for (run in runs) add(
+                if (done) run.copy(demands = setOf(HybridCoordination.Demand.GENERAL), done = true)
+                else run
+            )
+            if (d.race != null && d.race.hyrox == null)
+                add(
+                    HybridCoordination.Session(
+                        HybridCoordination.Sport.RUN,
+                        d.race.id,
+                        d.date,
+                        "Race",
+                        setOf(HybridCoordination.Demand.LOWER_BODY),
+                        done,
+                        true,
+                    )
+                )
+            d.session?.let { add(it.copy(done = done)) }
+            if (d.climb)
+                add(
+                    HybridCoordination.climb(PlannedClimb("climb-${d.date}", d.date))
+                        .copy(done = done)
+                )
         }
     }
 }
