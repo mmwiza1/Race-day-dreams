@@ -84,6 +84,9 @@ object HyroxProgramme {
         val eased: Int = 0,
     )
 
+    /** Full weeks of station work before running joins it in the general phase. */
+    private const val EARLY_RUNS = 6L
+
     /** Station or mixed days wanted in a week with [days] gym days, hardest last. */
     internal fun wanted(
         phase: HyroxPhase,
@@ -349,7 +352,15 @@ object HyroxProgramme {
                         existing.filter { open(it) && HyroxSessions.untouched(it.definition()) }
                     kept += existing.count { open(it) && it !in mine }
                     val frequency = days.size
-                    val kinds = wanted(phase, frequency, emphasis)
+                    val usual = wanted(phase, frequency, emphasis)
+                    // 0.37 (COACH-04): in a long preparation, running between stations starts early
+                    // and every other week, so it can grow in small steps.
+                    val early =
+                        phase == HyroxPhase.GENERAL &&
+                            week >= EARLY_RUNS &&
+                            week % 2 == 0L &&
+                            usual == listOf(HyroxSessions.Kind.STATIONS)
+                    val kinds = if (early) listOf(HyroxSessions.Kind.MIXED) else usual
                     val need = (kinds.size - (existing.size - mine.size)).coerceAtLeast(0)
                     fun goals(workout: StrengthProgramme.Workout) =
                         workout.definition().slots().any {

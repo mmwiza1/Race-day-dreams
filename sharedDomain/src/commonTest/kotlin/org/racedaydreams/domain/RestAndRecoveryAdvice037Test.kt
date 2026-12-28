@@ -7,11 +7,11 @@ import org.racedaydreams.domain.recovery.HybridCoordination.Demand
 import org.racedaydreams.domain.recovery.HybridCoordination.Kind
 import org.racedaydreams.domain.recovery.HybridCoordination.Session
 import org.racedaydreams.domain.recovery.HybridCoordination.Sport
-import org.racedaydreams.domain.time.LocalDate
+import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
 
 class RestAndRecoveryAdvice037Test {
-    private val today = LocalDate.of(2027, 3, 8)
+    private val today = CalendarDates.of(2027, 3, 8)
     private val none = RaceSeason(emptyList())
     private val legs = setOf(Demand.LOWER_BODY)
     private val hard = setOf(Demand.LOWER_BODY, Demand.HIGH_INTENSITY)

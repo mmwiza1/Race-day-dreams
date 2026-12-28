@@ -308,6 +308,44 @@ class SeasonAssurance037Test {
             season.days.zipWithNext().count { (a, b) -> a.hardLegs && a.gym != null && b.hardRun }
         if (athlete.priority != GymProgramme.Priority.STRENGTH_FIRST)
             assertEquals(0, clashes, athlete.name)
+        // 23D: after a race in a season of several, no week for four weeks passes the busiest one
+        // before it. The busiest week is never race week, nor the week before a half or longer.
+        val km =
+            (0 until athlete.weeks).map { w ->
+                season.week(w).sumOf { it.run?.distanceKm() ?: 0.0 }
+            }
+        val runRaces = athlete.races.filter { it.hyrox == null }
+        if (runRaces.size > 1)
+            for (race in runRaces) {
+                val w = ((race.date.toEpochDay() - season.start.toEpochDay()) / 7).toInt()
+                val before = km.take(w + 1).max()
+                for (n in w + 1..minOf(w + 4, athlete.weeks - 1)) assertTrue(
+                    km[n] <= before + .11,
+                    "${athlete.name}: week ${n + 1} has ${km[n]} km after ${race.title}",
+                )
+            }
+        runRaces
+            .firstOrNull { it.priority == RacePriority.A }
+            ?.let { main ->
+                val w = ((main.date.toEpochDay() - season.start.toEpochDay()) / 7).toInt()
+                if (w >= 6)
+                    assertTrue(
+                        km.take(w + 1).let { it.indexOf(it.max()) } <=
+                            w - (if (main.distance.kilometres() > 10) 2 else 1),
+                        athlete.name,
+                    )
+            }
+        // Running between stations starts early in a long preparation and grows in small steps.
+        if (athlete.races.any { it.hyrox != null } && athlete.weeks >= 14) {
+            val metres = (0 until athlete.weeks).map { w -> season.week(w).maxOf { it.runMetres } }
+            assertTrue(metres.take(8).any { it > 0 }, athlete.name)
+            assertTrue(metres.max() >= 1800, "${athlete.name} ${metres.max()}")
+            val done = metres.filter { it in 1..3000 }
+            assertTrue(done.first() <= 1200)
+            for ((a, b) in done.zipWithNext()) assertTrue(b <= a * 1.51, "${athlete.name}: $a, $b")
+            if (metres.max() < 2400)
+                assertTrue(season.notes.any { it.startsWith("There is no part simulation") })
+        }
         for (race in athlete.races) assertTrue(
             season.days.none { it.date == race.date && it.gym != null },
             "${athlete.name}: gym on ${race.title}",

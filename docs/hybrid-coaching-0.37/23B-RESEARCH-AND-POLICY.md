@@ -71,7 +71,7 @@ A mandatory rest day is **not** set. The evidence does not name a number that su
 | The main race keeps the taper; B and C races ease only the days before them | D, C |
 | Between close races: rest, easy running, short upper-body or one-set strength. No second build | J |
 | A block after a race never plans more running than the season's busiest week before it, and rises from what the recovery weeks really held | J |
-| The largest week is never in the last two weeks before a race | D, C |
+| The largest week is never race week, nor the week before a half marathon or longer. A 10K keeps its one-week taper (clarified in 23D) | D, C |
 | The day after a half marathon or longer is offered as rest | J |
 | Stations pause around races, and the plan says that is why | P |
 
@@ -103,7 +103,7 @@ Measured with `SeasonAssurance037Test` on the same athletes, before and after.
 
 1. Seasons with no rest day in two weeks always get the note, at most once a week, and never after "keep".
 2. Sets of demanding leg work before a hard run fall by at least a third for balanced and running-first athletes with a leg goal; goal sets stay within 10%.
-3. No block after a race passes the season's earlier busiest week, and no busiest week falls in the last two weeks before a race.
+3. No block after a race passes the season's earlier busiest week, and no busiest week falls in race week or, for a half or longer, the week before it.
 4. Marathon plans of 24 weeks reach a later or higher peak than 16-week ones, within every existing limit.
 5. Runners who lift get single-leg work in most ordinary weeks. Total weekly sets do not grow by more than one or two.
 6. HYROX running inside workouts grows through the season, or the plan says why not.
