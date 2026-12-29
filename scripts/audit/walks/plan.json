@@ -73,9 +73,9 @@
  ],
  "android": [
   {
-   "name": "perf",
+   "name": "hard",
    "api": 35,
-   "walks": "seed seed-years perf"
+   "walks": "seed c001-hard"
   }
  ]
 }

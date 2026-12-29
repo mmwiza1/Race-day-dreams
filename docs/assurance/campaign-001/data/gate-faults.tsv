@@ -1,0 +1,12 @@
+none	control	PASSED	
+GATE-1	A skipped job is accepted	CAUGHT	test-release-gate.py FAILED (failures=5)
+GATE-2	A failure is covered by older evidence	CAUGHT	test-release-gate.py FAILED (failures=1)
+GATE-3	"Not needed" is believed without checking the changed files	CAUGHT	test-release-gate.py FAILED (failures=2)
+GATE-4	Reused evidence is not judged again	CAUGHT	test-release-gate.py FAILED (failures=4)
+GATE-5	The gate reports refusals but exits as a success	CAUGHT	test-release-gate.py FAILED (failures=1)
+EVID-1	Evidence never expires	CAUGHT	test-release-gate.py FAILED (failures=1); test-test-evidence.py FAILED (failures=1); test-release-artifacts.py FAILED (failures=1)
+EVID-2	A skipped step counts as run	CAUGHT	test-release-gate.py FAILED (failures=1); test-test-evidence.py FAILED (failures=1); test-release-artifacts.py FAILED (failures=1)
+EVID-3	A fork may supply evidence	CAUGHT	test-release-gate.py FAILED (failures=1); test-test-evidence.py FAILED (failures=2); test-release-artifacts.py FAILED (failures=1)
+EVID-4	A missing step is not noticed	CAUGHT	test-release-gate.py FAILED (failures=1); test-test-evidence.py FAILED (failures=1)
+EVID-5	A changed job definition is not noticed	CAUGHT	test-release-gate.py FAILED (failures=1); test-test-evidence.py FAILED (failures=2)
+EVID-6	Unknown files do not count as a difference	CAUGHT	test-release-gate.py FAILED (failures=6); test-test-evidence.py FAILED (failures=6); test-release-artifacts.py FAILED (failures=38)

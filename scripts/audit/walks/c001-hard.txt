@@ -1,0 +1,87 @@
+== h-full-gym seed=hybrid android
+tab:Strength
+tap:Gym now
+stap:Generate a workout
+stap:Review suggested workout
+wait:4
+stap:Start this workout
+wait:4
+shell:n=$(df /data | tail -1 | awk '{print $4}'); fallocate -l ${n}K /data/local/tmp/fill; dd if=/dev/zero of=/data/local/tmp/fill2 bs=4096 2>&1 | tail -1; df /data | tail -1
+top
+stap:Actual load
+type:60
+hide
+stap:Actual repetitions
+type:10
+hide
+stap:Save actual set
+wait:2
+shot:h-full-set
+stap:Save actual set
+wait:2
+shot:h-full-set-2
+stap:Finish and save workout
+wait:2
+shot:h-full-finish
+shell:rm -f /data/local/tmp/fill /data/local/tmp/fill2; df /data | tail -1
+back
+shot:h-full-after-room
+relaunch
+wait:2
+pages:h-full-home:2
+host:sql PRAGMA integrity_check
+host:sql SELECT count(*) FROM strength_executions
+tab:Strength
+shot:h-full-strength
+stap:Review workout
+pages:h-full-live:3
+
+== h-full-weight seed=hybrid android
+shell:n=$(df /data | tail -1 | awk '{print $4}'); fallocate -l ${n}K /data/local/tmp/fill; dd if=/dev/zero of=/data/local/tmp/fill2 bs=4096 2>&1 | tail -1; df /data | tail -1
+relaunch
+shot:h-full-start
+nav:Settings
+stap:Data and storage
+stap:Export local backup
+wait:4
+shot:h-full-export
+shell:rm -f /data/local/tmp/fill /data/local/tmp/fill2
+relaunch
+host:sql PRAGMA integrity_check
+
+== h-kill-restore seed=hybrid android
+nav:Settings
+stap:Data and storage
+stap:Choose backup to restore
+wait:4
+a host:picker
+tap:hybrid-5-years
+wait:4
+host:sql SELECT count(*) FROM activities
+maybe:Validate and replace
+maybe:Check and replace
+shell:sleep 1; kill -9 $(pidof org.racedaydreams); echo killed
+host:sql SELECT count(*) FROM activities
+open
+wait:3
+pages:h-killed-home:2
+host:sql PRAGMA integrity_check
+host:sql SELECT count(*) FROM activities
+
+== h-zone seed=hybrid android
+shell:getprop persist.sys.timezone; date
+tab:Home
+pages:h-zone-before:2
+shell:cmd alarm set-timezone Pacific/Auckland; date
+wait:2
+shot:h-zone-open
+relaunch
+pages:h-zone-auckland:2
+tab:Plan
+pages:h-zone-plan-auckland:2
+shell:cmd alarm set-timezone Pacific/Honolulu; date
+relaunch
+pages:h-zone-honolulu:2
+tab:Plan
+pages:h-zone-plan-honolulu:2
+shell:cmd alarm set-timezone UTC; date

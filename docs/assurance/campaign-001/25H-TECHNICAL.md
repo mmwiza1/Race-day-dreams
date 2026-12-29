@@ -23,7 +23,7 @@ Published version 0.39.0-test1 / 57. Findings carry the numbers used in the [reg
 **What is good.** The layers hold: no rule imports storage or a screen, no storage class imports a screen, and no shared file imports Android or iOS code. Rules can be tested without a device. There are
 two TODO notes in the whole application.
 
-**What is not (C1-07).** The remaining size is in screens. `SharedGymWorkoutScreen`, `StrengthInsights` (1,790 lines) and `SharedDashboards` (1,424) hold functions of several hundred lines, and 216 of about 7,600
+**What is not (C1-08).** The remaining size is in screens. `SharedGymWorkoutScreen`, `StrengthInsights` (1,790 lines) and `SharedDashboards` (1,424) hold functions of several hundred lines, and 216 of about 7,600
 functions are longer than 150 lines, many of them catalogue data. Screens also have the fewest test lines for their size. Every usability change of the next releases lands there, so split each one when it is
 next changed. A separate rewrite is not worth its risk.
 
@@ -45,19 +45,19 @@ A run that is not repeated proves nothing, and neither does one that is. REL-03 
 | Area | Result | Evidence |
 | --- | --- | --- |
 | Libraries in the app | 124, no known notice | OSV, 29 December 2026. OSV knows some of these packages poorly, so "none" is weak evidence |
-| Build tools | 151, **11 with notices** (guava, protobuf-java, netty, commons-compress, jose4j, bouncycastle, jdom2) | They come with the Android and Gradle tools, run only on build machines and are not in the app. **C1-08**, low |
+| Build tools | 151, **11 with notices** (guava, protobuf-java, netty, commons-compress, jose4j, bouncycastle, jdom2) | They come with the Android and Gradle tools, run only on build machines and are not in the app. **C1-09**, low |
 | Kotlin build-tool notice CVE-2026-135284 | Still open, build machine only, corrected in Kotlin 2.5.0 | Move to 2.5.x when Compose supports it |
 | Network | Two purposes: the optional update check and an update you choose. Both go to GitHub. Two links open HYROX pages in the browser | Addresses in the source; unencrypted traffic is off by default |
 | Android backup by the system | Off (`allowBackup=false`) | Manifest |
-| Permissions | 33 on Android, each tied to a feature, asked for when used. Health permissions are optional one by one | Manifest. **All 17 health permissions are for optional imports**; none blocks the app |
+| Permissions | 33 on Android, each tied to a feature, asked for when used. Health permissions are optional one by one | Manifest. **All 16 health permissions are for optional imports**; none blocks the app |
 | Battery exception request | Asked only from the recording page | The one permission a shop review would question |
-| Backup file | Holds everything in readable text and is **not encrypted**. The app says so before exporting | Known choice. A password option belongs in the opportunities list |
+| Backup file | Holds everything in readable text and is **not encrypted**. The iPhone says so beside the export buttons; Android says it only under Privacy (**C1-11**, low) | Known choice. A password option belongs in the opportunities list |
 | Diagnostics | Cleaned of names, places and values by shared code with its own tests | Reused from 0.39: same code |
 | Release signing | The key exists only in the publishing job on `main`; pull requests never receive it | Workflow file |
 | Origin of the files | Every published file names its commit and is checked before publishing | Run 52527016406 |
 | Workflows | Read-only by default; no job runs a stranger's pull request with secrets | Workflow files |
 
-**C1-09, low: outside build steps are named by a movable label.** All of the workflows' outside steps use labels such as `@v2`, which their owner can point at new code. One of them,
+**C1-10, low: outside build steps are named by a movable label.** All of the workflows' outside steps use labels such as `@v2`, which their owner can point at new code. One of them,
 `reactivecircus/android-emulator-runner`, runs in the publishing job after signing, where the finished file and a token that can change releases are present. Naming the exact commit closes this. It is a CI
 change, so it is only recommended here.
 
