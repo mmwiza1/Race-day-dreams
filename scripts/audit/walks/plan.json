@@ -1,5 +1,10 @@
 {
- "ios": [{"name": "crash-a", "device": "iPhone-17", "walks": "c001-crash"}, {"name": "crash-b", "device": "iPhone-17", "walks": "c001-crash"},
-         {"name": "crash-c", "device": "iPhone-17", "walks": "c001-crash"}, {"name": "crash-d", "device": "iPhone-17", "walks": "c001-crash"}],
- "android": [{"name": "drafts", "api": 35, "walks": "seed d040"}, {"name": "screens", "api": 35, "walks": "seed e040"}]
+ "ios": [],
+ "android": [
+  {
+   "name": "gps",
+   "api": 35,
+   "walks": "seed g040"
+  }
+ ]
 }

@@ -186,7 +186,11 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
             )
             .isNotEmpty()
 
-    data class RecordedRoute(val points: List<RunMetricsEngine.Point>, val detailRemoved: Boolean)
+    data class RecordedRoute(
+        val points: List<RunMetricsEngine.Point>,
+        val detailRemoved: Boolean,
+        val pauses: List<SqliteRecordingStaging.Pause> = emptyList(),
+    )
 
     /** Reads only retained normalized coordinates. Missing coordinates are never reconstructed. */
     fun recordedRoute(activityId: String): RecordedRoute =
@@ -202,7 +206,7 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
                     ?.single()
                     ?.sqlText() ?: return@transaction RecordedRoute(emptyList(), false)
             val points = buildList { readRecordingPoints(key) { add(it) } }
-            RecordedRoute(points, false)
+            RecordedRoute(points, false, recordingPauses(database, key, points))
         }
 
     private fun readRecordingPoints(key: String, consume: (RunMetricsEngine.Point) -> Unit) {

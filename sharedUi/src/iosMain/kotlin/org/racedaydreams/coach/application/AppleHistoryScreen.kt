@@ -30,6 +30,9 @@ import org.racedaydreams.domain.activity.ActivitySources
 import org.racedaydreams.domain.activity.SplitAnalysis
 import org.racedaydreams.domain.activity.SplitCalculator
 import org.racedaydreams.domain.activity.WorkoutHistoryQuery
+import org.racedaydreams.domain.presentation.DreamRouteProgress
+import org.racedaydreams.domain.support.DreamRandoms
+import org.racedaydreams.domain.support.DreamRoutes
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.reminders.KotlinxReminderCalendar
 import org.racedaydreams.storage.SqliteRunningSupportArchives.StructuredRun
@@ -96,12 +99,9 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
     // A correction, a note or a new link changes this record, so the page reads the run again.
     val retained = state.activities.firstOrNull { it.id() == id }
     var splits by remember(id, splitMiles) { mutableStateOf<SplitAnalysis?>(null) }
-    var route by remember(id) { mutableStateOf<PreparedLiveRoute?>(null) }
-    var splitDetailRemoved by remember(id) { mutableStateOf(false) }
-    var detailRemoved by remember(id) { mutableStateOf(false) }
+    var prepared by remember(id) { mutableStateOf<PreparedRunAnalysis?>(null) }
+    var dream by remember(id) { mutableStateOf<DreamRoutes.Assignment?>(null) }
     var editingShoes by remember(id) { mutableStateOf(false) }
-    var showRoute by remember(id) { mutableStateOf(false) }
-    var showSplits by remember(id) { mutableStateOf(false) }
     var loading by remember(id) { mutableStateOf(true) }
     var failed by remember(id) { mutableStateOf(false) }
     LaunchedEffect(id, splitMiles, retained) {
@@ -112,14 +112,12 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                 withContext(applicationIoDispatcher()) {
                     val detail = session.activities.recordedRunDetail(id)
                     val analysis =
-                        detail
-                            ?.takeUnless { it.detailRemoved }
-                            ?.let {
-                                SplitCalculator.calculate(
-                                    it.activity,
-                                    if (splitMiles) 1609.344 else 1000.0,
-                                )
-                            }
+                        detail?.let {
+                            SplitCalculator.calculate(
+                                it.activity,
+                                if (splitMiles) 1609.344 else 1000.0,
+                            )
+                        }
                     Triple(
                         detail,
                         analysis,
@@ -131,7 +129,6 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
             activity = detail?.activity
             splits = analysis
             structured = execution
-            splitDetailRemoved = detail?.detailRemoved == true
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
@@ -140,28 +137,44 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
             loading = false
         }
     }
-    var routeFailed by remember(id) { mutableStateOf(false) }
-    var routeLoading by remember(id) { mutableStateOf(false) }
-    LaunchedEffect(id, showRoute) {
-        if (!showRoute) return@LaunchedEffect
-        routeLoading = true
+    var analysisFailed by remember(id) { mutableStateOf(false) }
+    // One published snapshot, so that no card appears before the evidence behind it was read.
+    LaunchedEffect(id, activity, imperial) {
+        val run = activity ?: return@LaunchedEffect
         try {
-            val (prepared, removed) =
+            val (ready, assigned) =
                 withContext(applicationIoDispatcher()) {
                     val saved = session.activities.recordedRoute(id)
-                    saved.points
-                        .takeIf { it.isNotEmpty() }
-                        ?.let { PreparedLiveRoute.fromPoints(it) } to saved.detailRemoved
+                    val metres = run.distanceMetres() ?: 0.0
+                    val now = org.racedaydreams.recording.AppleRecordingClock.now()
+                    PreparedRunAnalysis(
+                        run,
+                        saved.points,
+                        saved.pauses.map { RoutePause(it.start, it.duration, it.metres) },
+                        saved.detailRemoved,
+                        // A distance correction removes the GPS samples (UX26-002).
+                        gpsDistanceStands = saved.points.isEmpty() || run.samples().isNotEmpty(),
+                        imperial,
+                    ) to
+                        if (metres > 0)
+                            session.runningSupport
+                                .dreamAssignment(id, metres, now) { distance, cities ->
+                                    DreamRoutes.assign(
+                                        distance,
+                                        DreamRandoms.seeded(now.getEpochSecond()),
+                                        cities,
+                                    )
+                                }
+                                ?.let { DreamRouteProgress.shown(it, metres) }
+                        else null
                 }
-            route = prepared
-            detailRemoved = removed
-            routeFailed = false
+            prepared = ready
+            dream = assigned
+            analysisFailed = false
         } catch (cancelled: CancellationException) {
             throw cancelled
         } catch (_: Exception) {
-            routeFailed = true
-        } finally {
-            routeLoading = false
+            analysisFailed = true
         }
     }
     if (deleted) {
@@ -199,70 +212,51 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                     (state.error ?: state.message)?.let {
                         Text(it, Modifier.semantics { liveRegion = LiveRegionMode.Polite })
                     }
-                    // A run typed in by hand has no route to view (UX-09).
-                    if (run.source().provider() !in setOf("manual", "assessment"))
-                        TextButton(onClick = { showRoute = !showRoute }) {
-                            Text(if (showRoute) "Hide route" else "View recorded route")
-                        }
-                    if (showRoute) {
-                        when {
-                            routeLoading -> Text("Loading recorded route…")
-                            detailRemoved ->
-                                Text("Detailed route data was removed. The run summary is kept.")
-                            routeFailed -> Text("The recorded route could not be loaded.")
-                            else -> SharedLiveRecordedRoute(route, unavailable = route == null)
-                        }
-                    }
-                    if (
-                        showRoute &&
-                            !routeLoading &&
-                            !routeFailed &&
-                            !detailRemoved &&
-                            (route?.xy?.size ?: 0) >= 2
-                    ) {
-                        TextButton(
-                            enabled = !exporting,
-                            onClick = {
-                                exporting = true
-                                exportStatus = null
-                                scope.launch {
-                                    try {
-                                        session.backupDocuments.exportRecordedRoute(
-                                            id,
-                                            session.activities,
-                                            presenter,
-                                        ) {
+                    if (analysisFailed)
+                        Text("The detailed recording could not be read. The run summary is safe.")
+                    else
+                        SharedRunAnalysis(
+                            prepared,
+                            splits,
+                            splitMiles,
+                            { splitMiles = it },
+                            dream?.let { { AppleSavedDreamRoute(it) } },
+                        ) {
+                            TextButton(
+                                enabled = !exporting,
+                                onClick = {
+                                    exporting = true
+                                    exportStatus = null
+                                    scope.launch {
+                                        try {
+                                            session.backupDocuments.exportRecordedRoute(
+                                                id,
+                                                session.activities,
+                                                presenter,
+                                            ) {
+                                                exporting = false
+                                                exportStatus =
+                                                    when (it) {
+                                                        AppleBackupDocuments.Outcome.SAVED ->
+                                                            "GPX file saved."
+                                                        AppleBackupDocuments.Outcome.CANCELLED ->
+                                                            "GPX export cancelled."
+                                                    }
+                                            }
+                                        } catch (cancelled: CancellationException) {
+                                            throw cancelled
+                                        } catch (failure: Exception) {
                                             exporting = false
                                             exportStatus =
-                                                when (it) {
-                                                    AppleBackupDocuments.Outcome.SAVED ->
-                                                        "GPX file saved."
-                                                    AppleBackupDocuments.Outcome.CANCELLED ->
-                                                        "GPX export cancelled."
-                                                }
+                                                failure.message ?: "Could not export the route."
                                         }
-                                    } catch (cancelled: CancellationException) {
-                                        throw cancelled
-                                    } catch (failure: Exception) {
-                                        exporting = false
-                                        exportStatus =
-                                            failure.message ?: "Could not export the route."
                                     }
-                                }
-                            },
-                        ) {
-                            Text("Export recorded route (GPX)")
+                                },
+                            ) {
+                                Text("Export recorded route (GPX)")
+                            }
                         }
-                    }
                     exportStatus?.let { Text(it) }
-                    TextButton(onClick = { showSplits = !showSplits }) {
-                        Text(if (showSplits) "Hide splits" else "View splits")
-                    }
-                    if (showSplits) {
-                        if (splitDetailRemoved)
-                            Text("Detailed recording data was removed. Splits are unavailable.")
-                        else SharedRunSplits(id, splits, splitMiles) { splitMiles = it }
-                    }
                     SharedRunLaps(run) { distanceLabel(it, imperial) }
                     structured?.let {
                         SharedStructuredRunSection(
@@ -342,12 +336,11 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                     )
                     ExpandableSection(
                         "Compare and look back",
-                        "Similar runs and your Dream Route",
+                        "Similar runs you have done",
                         "run-detail-compare",
                         glyph = Glyph.TREND,
                     ) {
                         AppleSimilarRuns(state, run, imperial)
-                        AppleSavedDreamRoute(session, id)
                     }
                     ExpandableSection(
                         "Shoe and your notes",

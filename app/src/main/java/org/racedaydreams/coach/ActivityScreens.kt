@@ -114,14 +114,14 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         RecordedHeartRateSummary(activity)
-        // A distance correction removes the GPS samples (UX26-002): GPS kilometres no longer apply.
-        RecordedRouteCard(
+        RecordedRunAnalysis(
             activity,
+            analysis,
+            imperial,
+            { imperial = it },
+            state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
             gpsDistanceStands = retained?.let { it.samples().isNotEmpty() } ?: true,
         )
-        // UX26-006: a run with no usable samples has one line here, not an empty chart.
-        val splitAnalysis = analysis
-        SharedRunSplits(activity.id(), analysis, imperial) { imperial = it }
         SharedRunLaps(activity) { formatDistance(it, state) }
         StructuredRunSection(state, model, activity)
         SharedPlannedAndActual(state, activity) { formatDistance(it, state) }
@@ -146,12 +146,11 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
         )
         ExpandableSection(
             "Compare and look back",
-            "Similar runs and your Dream Route",
+            "Similar runs you have done",
             "run-detail-compare",
             glyph = Glyph.TREND,
         ) {
             RunComparisonSection(state, activity)
-            DreamRouteSection(activity)
         }
         ExpandableSection(
             "Shoe and your notes",

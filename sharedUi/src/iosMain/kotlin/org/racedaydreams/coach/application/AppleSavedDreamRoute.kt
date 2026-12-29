@@ -21,7 +21,6 @@ import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.CoachCard
 import org.racedaydreams.coach.WhyDetails
@@ -31,24 +30,7 @@ import org.racedaydreams.domain.support.DreamBasemap
 import org.racedaydreams.domain.support.DreamRoutes
 
 @Composable
-internal fun AppleSavedDreamRoute(session: AppleCoachSession<*>, activityId: String) {
-    var failed by remember(session, activityId) { mutableStateOf(false) }
-    var assignment by
-        remember(session, activityId) { mutableStateOf<DreamRoutes.Assignment?>(null) }
-    LaunchedEffect(session, activityId) {
-        try {
-            assignment =
-                withContext(applicationIoDispatcher()) {
-                    session.runningSupport.dreamAssignment(activityId)
-                }
-        } catch (cancelled: CancellationException) {
-            throw cancelled
-        } catch (_: Exception) {
-            failed = true
-        }
-    }
-    if (failed) Text("The saved Dream Route could not be loaded.")
-    val saved = assignment ?: return
+internal fun AppleSavedDreamRoute(saved: DreamRoutes.Assignment) {
     val route = remember(saved.routeId()) { DreamRoutes.forId(saved.routeId()) }
     val city = remember(route.id()) { dreamCityPresentation(route) }
     val progress = remember(saved) { DreamRouteProgress.of(saved) }

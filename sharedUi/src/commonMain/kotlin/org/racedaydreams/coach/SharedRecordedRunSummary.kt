@@ -90,14 +90,13 @@ fun SharedRecordedHeartRateSummary(activity: ActivityRecord, decimal: (Double) -
         Modifier.fillMaxWidth().testTag("recorded-heart-rate"),
         verticalArrangement = Arrangement.spacedBy(12.dp),
     ) {
-        SectionLabel("Recorded heart rate", Glyph.TREND, ChartHue.CORAL)
         LiveSecondaryMetrics(
             listOfNotNull(
                 activity.averageHeartRate()?.let {
-                    LiveFigure(Glyph.HEART, "Average recorded heart rate", "${decimal(it)} bpm")
+                    LiveFigure(Glyph.HEART, "Average heart rate", "${decimal(it)} bpm")
                 },
                 activity.maxHeartRate()?.let {
-                    LiveFigure(Glyph.HEART, "Maximum recorded heart rate", "${decimal(it)} bpm")
+                    LiveFigure(Glyph.HEART, "Highest heart rate", "${decimal(it)} bpm")
                 },
             ),
             largeText,

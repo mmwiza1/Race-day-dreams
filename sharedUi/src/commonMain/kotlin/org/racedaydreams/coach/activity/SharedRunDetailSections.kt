@@ -64,7 +64,8 @@ fun SharedRunSplits(
     else {
         if (splitAnalysis.splits().isEmpty())
             Text("This run has no detailed distance and time, so splits cannot be shown.")
-        splitAnalysis.reasons().forEach {
+        // The last reason is how splits are worked out; the ones before it are about this run.
+        splitAnalysis.reasons().dropLast(1).forEach {
             Text(
                 it,
                 style = MaterialTheme.typography.bodyMedium,
@@ -86,7 +87,7 @@ fun SharedRunSplits(
                 ?.takeIf { it != fastestNumber }
         if (splitAnalysis.splits().isNotEmpty()) {
             Text(
-                "Tap a split to highlight it · a longer bar means a faster recorded pace",
+                "Tap a split for its details · a longer bar means a faster recorded pace",
                 style = MaterialTheme.typography.bodySmall,
             )
             Panel(contentPadding = PaddingValues(8.dp)) {
@@ -103,6 +104,9 @@ fun SharedRunSplits(
                         selectedSplit = split.number()
                     }
                 }
+            }
+            splitAnalysis.reasons().lastOrNull()?.let {
+                WhyDetails(it, "How splits are worked out")
             }
         }
     }
@@ -374,47 +378,49 @@ private fun SplitRow(
             Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
+            val length =
+                if (imperial) split.distanceMetres() / 1609.344 else split.distanceMetres() / 1000.0
+            val pace = split.secondsPerKilometre() * if (imperial) 1.609344 else 1.0
             FlowRow(
+                Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
                 itemVerticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(
-                    "Split ${split.number()}${if (split.partial()) " · partial" else ""}",
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
+                    if (split.partial()) "Last ${RunDetailText.decimal(length)} $units"
+                    else "$units ${split.number()}",
+                    style = MaterialTheme.typography.titleSmall,
+                    modifier = Modifier.weight(1f),
                 )
                 if (fastest) FigureTag("Fastest", ChartHue.VIOLET)
                 if (slowest) FigureTag("Slowest", ChartHue.VIOLET)
-                if (selected)
-                    Text(
-                        "Selected",
-                        style = MaterialTheme.typography.labelMedium,
-                        color = MaterialTheme.colorScheme.primary,
-                    )
+                Text(
+                    "${RunDetailText.pace(pace)}/$units",
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                )
             }
-            val length =
-                if (imperial) split.distanceMetres() / 1609.344 else split.distanceMetres() / 1000.0
-            val pace = split.secondsPerKilometre() * if (imperial) 1.609344 else 1.0
-            Text(
-                "${RunDetailText.decimal(length)} $units · ${PaceCalculator.formatTime(split.duration())} · ${RunDetailText.pace(pace)}/$units",
-                style = MaterialTheme.typography.titleMedium,
-            )
             LinearProgressIndicator(
                 progress = {
                     ((fastestPace ?: split.secondsPerKilometre()) / split.secondsPerKilometre())
                         .toFloat()
                         .coerceIn(0f, 1f)
                 },
-                modifier = Modifier.fillMaxWidth().height(10.dp).clearAndSetSemantics {},
+                modifier = Modifier.fillMaxWidth().height(8.dp).clearAndSetSemantics {},
                 color = if (selected || fastest) tones.strong else tones.soft,
                 trackColor = MaterialTheme.colorScheme.surfaceContainerHighest,
                 gapSize = 0.dp,
                 drawStopIndicator = {},
             )
+            if (!selected) return@Column
+            Text(
+                "${RunDetailText.decimal(length)} $units in ${PaceCalculator.formatTime(split.duration())}",
+                style = MaterialTheme.typography.bodyMedium,
+            )
             listOfNotNull(
                     split.averageHeartRate()?.let {
-                        "Available-sample HR: ${RunDetailText.decimal(it)} bpm"
+                        "Average heart rate: ${RunDetailText.decimal(it)} bpm"
                     },
                     split.elevationChangeMetres()?.let {
                         "Elevation change: ${RunDetailText.decimal(it)} m"

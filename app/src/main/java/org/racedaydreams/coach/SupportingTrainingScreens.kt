@@ -52,21 +52,6 @@ fun RoutineScreen(id: String?, related: String?, done: () -> Unit) {
 }
 
 @Composable
-fun DreamRouteSection(activity: org.racedaydreams.domain.activity.ActivityRecord) {
-    val metres = activity.distanceMetres() ?: return
-    if (metres <= 0) return
-    val context = LocalContext.current
-    val assignment by
-        produceState<DreamRoutes.Assignment?>(null, activity.id()) {
-            value =
-                withContext(Dispatchers.IO) { SupportStore(context).dream(activity.id(), metres) }
-        }
-    val a = assignment ?: return
-    val route = DreamRoutes.forId(a.routeId())
-    DreamRouteExperience(route, a)
-}
-
-@Composable
 fun WarmupSupportLink(id: String, related: String, open: () -> Unit) {
     val context = LocalContext.current
     val completed by

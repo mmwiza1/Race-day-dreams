@@ -756,12 +756,13 @@ class CoachingScreenshotTest {
         // The detail title is available before the retained GPS projection is published.
         // Wait for the real route/story content, as in the long-route flow below, before
         // capturing or scrolling its merged semantics. Do not capture a loading frame.
+        openRunCard("ROUTE")
         await("Route story")
         await("Your recorded route")
         capture("activity-detail")
         alignHeading("Your recorded route")
         capture("post-run-route")
-        compose.onNodeWithTag("run-detail-compare").performScrollTo().performClick()
+        openRunCard("DREAM_ROUTE")
         compose.waitUntil(20000) {
             compose
                 .onAllNodes(hasText("Dream Route ·", substring = true))
@@ -777,6 +778,7 @@ class CoachingScreenshotTest {
                 .text
         alignHeading(dreamHeading)
         capture("dream-route")
+        compose.onNodeWithTag("run-detail-compare").performScrollTo().performClick()
         compose.onNodeWithText("Compare this run").performScrollTo().performClick()
         alignHeading("Compare this run")
         capture("run-comparison")
@@ -2536,6 +2538,7 @@ class CoachingScreenshotTest {
             // This fixture has genuine retained samples. Wait for both asynchronous
             // analyses ABOVE Dream Routes before positioning the target card.
             try {
+                openRunCard("ROUTE")
                 await("Route story")
                 compose.onNodeWithText("Route story").performScrollTo().assertIsDisplayed()
                 compose.waitUntil(20000) {
@@ -2562,7 +2565,7 @@ class CoachingScreenshotTest {
                     failure,
                 )
             }
-            compose.onNodeWithTag("run-detail-compare").performScrollTo().performClick()
+            openRunCard("DREAM_ROUTE")
             await("Dream Route · ${route.name()}")
             // Later sections start collapsed, so the page would end before the landmarks heading
             // could reach the top of the capture. Open the next one, as a reader would.
@@ -3656,7 +3659,7 @@ class CoachingScreenshotTest {
             compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Recorded run"))
             compose.onAllNodesWithText("Recorded run")[0].performClick()
             await("Run detail")
-            await("Your recorded route")
+            await("Distance splits")
             alignHeading("Recorded summary")
             compose.onNodeWithTag("run-summary-metrics").assertIsDisplayed()
             capture("run-summary-refined$suffix")
@@ -5334,6 +5337,16 @@ class CoachingScreenshotTest {
 
     private fun click(text: String) {
         compose.onNodeWithText(text).performClick()
+        compose.waitForIdle()
+    }
+
+    /** The run's analysis is one card at a time; its named chip opens each. */
+    private fun openRunCard(key: String) {
+        val tag = "analysis-tab-$key"
+        compose.waitUntil(20000) {
+            compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        }
+        compose.onNodeWithTag(tag).performScrollTo().performClick()
         compose.waitForIdle()
     }
 

@@ -357,7 +357,7 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         tap("Save recorded run", in: app)
         // D-4: the shared run analysis card is on the iOS run detail (an unplanned run).
         XCTAssertTrue(reveal("Run Analysis", in: app))
-        tap("View recorded route", in: app)
+        tap("Route", in: app)
         XCTAssertTrue(control("Your recorded route", in: app).waitForExistence(timeout: 20))
         tap("Export recorded route (GPX)", in: app)
         guard waitForFilesSave(in: app) != nil else { return }

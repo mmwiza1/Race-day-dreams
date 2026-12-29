@@ -54,9 +54,9 @@ class RunSummaryPresentationTest {
             .onNodeWithText("Elapsed time, including pauses: 0:10:00 · 10:00/km")
             .performScrollTo()
             .assertIsDisplayed()
-        compose.onNodeWithText("Average recorded heart rate").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Average heart rate").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("140.0 bpm").assertExists()
-        compose.onNodeWithText("Maximum recorded heart rate").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Highest heart rate").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("160.0 bpm").assertExists()
         assertEquals(140.0, recorded.averageHeartRate()!!, 0.0)
     }
@@ -117,7 +117,7 @@ class RunSummaryPresentationTest {
             androidx.test.core.app.ApplicationProvider.getApplicationContext(),
             "run-summary",
         )
-        compose.onNodeWithText("Maximum recorded heart rate").performScrollTo()
+        compose.onNodeWithText("Highest heart rate").performScrollTo()
         compose.reviewRootCapture(
             androidx.test.core.app.ApplicationProvider.getApplicationContext(),
             "run-summary-heart-rate",
@@ -137,9 +137,9 @@ class RunSummaryPresentationTest {
         compose.onNodeWithText("Distance unavailable").assertExists()
         compose.onNodeWithText("Not available").assertExists()
         // 0.29 UX26-006: nothing was recorded, so there is no empty heart-rate section.
-        compose.onNodeWithText("Recorded heart rate").assertDoesNotExist()
+        compose.onNodeWithTag("recorded-heart-rate").assertDoesNotExist()
         compose.onNodeWithText("0 bpm").assertDoesNotExist()
-        compose.onNodeWithText("Maximum recorded heart rate").assertDoesNotExist()
+        compose.onNodeWithText("Highest heart rate").assertDoesNotExist()
     }
 
     private fun record(distance: Double?, average: Double?, maximum: Double?): ActivityRecord {
