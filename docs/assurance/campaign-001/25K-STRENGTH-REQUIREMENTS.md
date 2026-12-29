@@ -156,12 +156,12 @@ Search results and abstracts were read, not every full paper. Block lengths, lad
 | Step | Contents | Why here | Size | Done when |
 | --- | --- | --- | --- | --- |
 | **0.40, corrections** | C1-13 list alignment; C1-14 search names; C1-17 low bar; C1-18 length step; library link in Settings; 10 and 15 minutes and the five-minute control in Gym Now; vest, belt, parallel bars and skipping rope in Gym Now | Small, clear, no change to stored data | S each | Pictures on both platforms. The length table never falls as time rises. The owner's phrase finds the thruster |
-| **0.40, coaching** | C1-15 weighted bodyweight, C1-16 bands, together with C1-01 (planned change) | One change of the planner's choices, tested once | M | Athletes 2, 3 and 4 above get suitable plans. Everyone else's plan changes only where intended |
-| **0.41, places and days** | Places; time and place for each day; shorten today | The owner's most useful new feature. Needs a new table and a backup change | L | A 20, 35 and 50 minute week, park on Saturday. Old programmes, backups and updates unchanged |
-| **0.42, muscles and choice** | Muscles for a programme and to spare; optional exercise; "one of these"; assisted variants; missing exercises | Builds on 0.41's day settings | L | All six boards written without a compromise |
-| **0.43, Wiki** | Benefits, then text | Research and writing, not risk | L | Every claim has a source or is marked as custom |
+| **0.41, coaching** | C1-15 weighted bodyweight, C1-16 bands, together with C1-01 (planned change) | One change of the planner's choices, tested once | M | Athletes 2, 3 and 4 above get suitable plans. Everyone else's plan changes only where intended |
+| **0.42, places and days** | Places; time and place for each day; shorten today | The owner's most useful new feature. Needs a new table and a backup change | L | A 20, 35 and 50 minute week, park on Saturday. Old programmes, backups and updates unchanged |
+| **0.43, muscles and choice** | Muscles for a programme and to spare; optional exercise; "one of these"; assisted variants; missing exercises | Builds on 0.42's day settings | L | All six boards written without a compromise |
+| **0.44, Wiki** | Benefits, then text | Research and writing, not risk | L | Every claim has a source or is marked as custom |
 
-**Not all of it belongs in 0.40.** 0.40 should stay a release of corrections.
+**Not all of it belongs in 0.40.** 0.40 should stay a release of corrections. This table fits into the [roadmap for the whole app](ROADMAP.md).
 
 **Risks.** Plans change for people in the middle of a programme: keep the current programme until they ask for a new one. More choices can bury a beginner: "Coach decides" stays the default everywhere. Places need a backup version: an older app will refuse a newer backup, as today.
 

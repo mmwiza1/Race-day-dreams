@@ -1,0 +1,566 @@
+# Findings of campaign 001
+
+30 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
+
+| Kind | Critical | High | Medium | Low |
+| --- | ---: | ---: | ---: | ---: |
+| Architectural debt | 0 | 0 | 0 | 3 |
+| Confirmed defect | 0 | 0 | 3 | 5 |
+| Evidence gap | 0 | 0 | 1 | 1 |
+| Usability weakness | 0 | 0 | 6 | 11 |
+
+**No finding loses data, leaks it or endangers an athlete.** Size: S small, M medium, L large. Findings of the earlier audit are at the end.
+
+## C1-01. Strength plans hardly change over time
+
+**Medium** · Usability weakness · sure: high · size M · priority high · suggested for 0.41
+
+| | |
+| --- | --- |
+| Part of the app | Strength coaching |
+| Platforms | Both |
+| Evidence | 25E-COACHING.md, 25K-STRENGTH-REQUIREMENTS.md, 14 programmes |
+| Steps | Make a strength programme of 16 to 24 weeks and compare its weeks |
+| Expected | Exercises, sets or repetitions change with a stated purpose every few weeks |
+| Seen | Only one to four changes in 24 weeks for all 14 athletes. Weeks 3 to 16 of the balanced season are the same |
+| Effect | Boredom; trained athletes stop improving once weight cannot rise |
+| Cause | The planner has a build phase, an easier week and a race phase, but no blocks in between |
+| Advice | Planned blocks of four to six weeks: one supporting exercise and the repetition range change, main lifts stay |
+| Test | Count planned changes in 24 weeks for the 14 athletes |
+| Needs first | None |
+
+## C1-02. The half marathon long run stops at 16 km eleven weeks before the race
+
+**Medium** · Usability weakness · sure: high · size M · priority medium · suggested for 0.41
+
+| | |
+| --- | --- |
+| Part of the app | Running coaching |
+| Platforms | Both |
+| Evidence | 25E-COACHING.md |
+| Steps | Make a half marathon plan of 16 weeks or more |
+| Expected | The long run grows towards about 18 to 20 km when the athlete tolerates it |
+| Seen | 16 km from week 5 until the race |
+| Effect | Less preparation for the last 5 km. The link with faster times is from one study, not proof |
+| Cause | A chosen limit. The plan says why it holds |
+| Advice | Let the long run grow in the last eight weeks for athletes who completed the earlier ones; keep today's as the careful choice |
+| Test | Season simulation: longest run by athlete |
+| Needs first | Research review |
+| Related | COACH-03, resolved in 0.37 by explaining the choice. This questions the choice itself |
+
+## C1-03. Strength first adds no strength work but keeps its cost
+
+**Medium** · Usability weakness · sure: high · size M · priority high · suggested for 0.41
+
+| | |
+| --- | --- |
+| Part of the app | Hybrid coaching |
+| Platforms | Both |
+| Evidence | 25E-COACHING.md |
+| Steps | Compare the same season with Balanced and Strength first |
+| Expected | More useful strength work, or fewer clashes |
+| Seen | The same 7 squat sets and 10 hard leg sets a week, and 16 hard leg days before a hard run |
+| Effect | The athlete pays for a choice that gives nothing |
+| Cause | The priority changes the order of days, not the weekly sets |
+| Advice | Give strength first more main-lift sets, and move the clash when a free day exists |
+| Test | Season simulation: sets and clashes by priority |
+| Needs first | C1-01 |
+| Related | Follow-up to COACH-02's stated limit |
+
+## C1-04. Running stops after the last race
+
+**Medium** · Usability weakness · sure: high · size S · priority high · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Running coaching |
+| Platforms | Both |
+| Evidence | 25E-COACHING.md |
+| Steps | Let a plan with races end |
+| Expected | The app offers easy running or a new goal |
+| Seen | Weeks without any running until the athlete makes a new plan |
+| Effect | A gap by omission |
+| Cause | The plan ends with its race |
+| Advice | One card after the last race: keep easy running, or choose a goal |
+| Test | Season simulation after the last race; a walk of the card |
+| Needs first | None |
+
+## C1-05. A first 5K plan may never reach the time the race takes
+
+**Medium** · Usability weakness · sure: high · size S · priority medium · suggested for 0.41
+
+| | |
+| --- | --- |
+| Part of the app | Running coaching |
+| Platforms | Both |
+| Evidence | 25E-COACHING.md |
+| Steps | Complete beginner, 5K in eight weeks |
+| Expected | One session near the expected time on foot, walking included |
+| Seen | The longest session is 24 minutes |
+| Effect | Many first-timers need 35 to 45 minutes |
+| Cause | Limits meant to protect beginners are the same for every length of plan |
+| Advice | Lengthen one run-walk session slowly, or say plainly what the plan leads to |
+| Test | Simulation: longest session against expected race time |
+| Needs first | Research review |
+
+## C1-13. Exercise rows are centred one by one instead of lined up
+
+**Medium** · Confirmed defect · sure: high · size S · priority high · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Strength |
+| Platforms | Both |
+| Evidence | ExercisePicker.kt:86, 25K-STRENGTH-REQUIREMENTS.md, the owner's report |
+| Steps | Progress, log a past workout, choose an exercise |
+| Expected | Pictures and names start on one line |
+| Seen | Each row sits in the middle, so the left edge is ragged |
+| Effect | Slow to scan a list of 516 |
+| Cause | The row's text column does not take the full width |
+| Advice | Let the column fill the row; the other lists are right |
+| Test | A layout test: equal left edges at both text sizes |
+| Needs first | None |
+
+## C1-15. Weighted bodyweight exercises are never planned
+
+**Medium** · Confirmed defect · sure: high · size M · priority high · suggested for 0.41
+
+| | |
+| --- | --- |
+| Part of the app | Strength coaching |
+| Platforms | Both |
+| Evidence | Programme supplement/04, 96 sessions |
+| Steps | Experienced athlete with bars, belt and vest; calisthenics |
+| Expected | Weighted pull-ups and dips once body weight is easy |
+| Seen | None in 96 sessions |
+| Effect | The plan is too easy for its athlete |
+| Cause | The planner's pool leaves weighted variants out |
+| Advice | Let them in when history shows enough repetitions |
+| Test | The programme as a permanent test |
+| Needs first | C1-01 |
+
+## C1-16. Owning bands does not change a strength programme
+
+**Medium** · Confirmed defect · sure: high · size M · priority high · suggested for 0.41
+
+| | |
+| --- | --- |
+| Part of the app | Strength coaching |
+| Platforms | Both |
+| Evidence | Programmes supplement/02 and /03 |
+| Steps | Choose bands as equipment |
+| Expected | Band rows, presses and curls |
+| Seen | The same plan as without equipment |
+| Effect | No pulling at home although the band allows it |
+| Cause | Bands are used only by conditioning and single workouts |
+| Advice | Let the planner use them; the anchor stays a separate question |
+| Test | The programmes as a permanent test |
+| Needs first | C1-01 |
+
+## C1-24. Five rules can break without a unit test noticing
+
+**Medium** · Evidence gap · sure: high · size S · priority high · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Tests |
+| Platforms | Tests |
+| Evidence | 25H-TECHNICAL.md, data/deliberate-faults.tsv |
+| Steps | Put the five faults in and run the unit tests |
+| Expected | Red |
+| Seen | Green |
+| Effect | None today; a later mistake would not be noticed |
+| Cause | Missing cases, and one test whose numbers cannot fail |
+| Advice | Five small tests |
+| Test | The same five faults |
+| Needs first | None |
+
+## C1-25. Changing a running programme is hidden
+
+**Medium** · Usability weakness · sure: high · size S · priority high · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Strength |
+| Platforms | Both |
+| Evidence | 25I-PRODUCT.md |
+| Steps | Start a programme, then look for a way to change its days |
+| Expected | A button on the programme's page |
+| Seen | Two pages behind Build my own programme |
+| Effect | Athletes start again, or give up |
+| Cause | An older place kept |
+| Advice | Change future workouts on My strength programme |
+| Test | A walk of the steps |
+| Needs first | None |
+
+## C1-06. Block patterns stop near 50 minutes
+
+**Low** · Usability weakness · sure: high · size S · priority low · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Conditioning |
+| Platforms | Both |
+| Evidence | 25E-COACHING.md |
+| Steps | Ask for 75 or 90 minutes with a block pattern |
+| Expected | The length asked for, or the limit shown before choosing |
+| Seen | About 50 minutes; the reason comes afterwards |
+| Effect | The athlete chooses twice |
+| Cause | A limit on blocks for each pattern |
+| Advice | Show the limit on the choice |
+| Test | Length matrix |
+| Needs first | None |
+
+## C1-07. Coach-made conditioning repeats three sessions
+
+**Low** · Usability weakness · sure: high · size M · priority low · suggested for 0.41
+
+| | |
+| --- | --- |
+| Part of the app | Conditioning |
+| Platforms | Both |
+| Evidence | 25E-COACHING.md |
+| Steps | Generate six weeks |
+| Expected | More variety or visible progress |
+| Seen | Three sessions in turn |
+| Effect | Boredom |
+| Cause | A fixed rotation |
+| Advice | More sessions, and progress in each kind |
+| Test | Simulation: different sessions in six weeks |
+| Needs first | None |
+
+## C1-08. Pages stretch across a tablet, and some screen files are very large
+
+**Low** · Architectural debt · sure: high · size M · priority low · suggested for 0.42
+
+| | |
+| --- | --- |
+| Part of the app | Screens |
+| Platforms | Both |
+| Evidence | 25H-TECHNICAL.md |
+| Steps | Open the app at tablet size |
+| Expected | A readable column |
+| Seen | Full-width text and buttons; page files of up to 1,790 lines |
+| Effect | Harder to read; harder to change |
+| Cause | No maximum width |
+| Advice | A maximum width in the shared page; split the largest files when they are next changed |
+| Test | Picture at tablet size |
+| Needs first | None |
+
+## C1-09. Known notices in build tools
+
+**Low** · Architectural debt · sure: medium · size S · priority low · suggested for 0.42
+
+| | |
+| --- | --- |
+| Part of the app | Build |
+| Platforms | Build only |
+| Evidence | 25H-TECHNICAL.md, data/vulnerabilities-build.csv |
+| Steps | Compare the build's libraries with the public list |
+| Expected | No known notices |
+| Seen | Notices in tools that build the app. None ships in it |
+| Effect | None for athletes |
+| Cause | Older versions brought in by the Android build tools |
+| Advice | Update the build tools with the next routine update |
+| Test | The same comparison |
+| Needs first | None |
+| Related | SEC-01 covered the shipped library and is resolved |
+
+## C1-10. Outside build steps are named by a movable label
+
+**Low** · Architectural debt · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Release |
+| Platforms | Build only |
+| Evidence | 25H-TECHNICAL.md |
+| Steps | Read the workflows |
+| Expected | Each outside step fixed to one exact version |
+| Seen | Labels such as @v2, one of them in the publishing job after signing |
+| Effect | A changed step could touch a release |
+| Cause | Common habit |
+| Advice | Name exact commits, first in the publishing job |
+| Test | A check that refuses labels |
+| Needs first | Owner approval: a CI change |
+
+## C1-11. Android does not say beside the button that a backup is readable
+
+**Low** · Usability weakness · sure: high · size S · priority low · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Privacy |
+| Platforms | Android |
+| Evidence | 25H-TECHNICAL.md |
+| Steps | Open Your data on both platforms |
+| Expected | The same warning beside the button |
+| Seen | On Android only under Privacy |
+| Effect | Someone may share health data without realising |
+| Cause | Different page text |
+| Advice | The iPhone's sentence on Android |
+| Test | A test of the page text |
+| Needs first | None |
+
+## C1-12. A new boulder problem starts as Flash
+
+**Low** · Usability weakness · sure: medium · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Bouldering |
+| Platforms | Both |
+| Evidence | Pictures climb-problem-1 and -2 |
+| Steps | Add a problem during a session |
+| Expected | No result chosen, or the last one used |
+| Seen | Flash, the best result, is already chosen |
+| Effect | An unsent problem can be saved as a success |
+| Cause | A default value |
+| Advice | Start without a result and ask |
+| Test | A test of the empty form |
+| Needs first | None |
+
+## C1-14. The search misses everyday names
+
+**Low** · Usability weakness · sure: high · size S · priority high · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Exercise library |
+| Platforms | Both |
+| Evidence | data/future-search.tsv |
+| Steps | Search for squat and press, assisted pull up or band pull up |
+| Expected | The thruster and the assisted choices |
+| Seen | Nothing |
+| Effect | The athlete believes the exercise is missing |
+| Cause | Names missing from the search words |
+| Advice | Add the names; say what is nearest when nothing fits |
+| Test | The phrases as a test |
+| Needs first | None |
+
+## C1-17. A pull-up bar counts as a low bar
+
+**Low** · Confirmed defect · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Strength coaching |
+| Platforms | Both |
+| Evidence | data/future-lengths.tsv |
+| Steps | Workout in a park with a pull-up bar |
+| Expected | No inverted row without a low bar |
+| Seen | 233 workouts contain one |
+| Effect | An exercise that cannot be done |
+| Cause | One kind of equipment for two heights |
+| Advice | A low bar as its own choice |
+| Test | The park matrix as a test |
+| Needs first | None |
+
+## C1-18. Asking for 70 minutes gives less than 65
+
+**Low** · Confirmed defect · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Conditioning |
+| Platforms | Both |
+| Evidence | data/future-lengths.tsv |
+| Steps | Conditioning for 65, then 70 minutes |
+| Expected | Never shorter |
+| Seen | 58, then 52 minutes |
+| Effect | Surprise |
+| Cause | The number of blocks changes at that point |
+| Advice | Choose the plan nearest to the time asked |
+| Test | Length never falls as time rises |
+| Needs first | None |
+
+## C1-19. No permanent test for a full phone
+
+**Low** · Evidence gap · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Data |
+| Platforms | Tests |
+| Evidence | 25G-DATA.md |
+| Expected | A test in every build |
+| Seen | Only the campaign's own test |
+| Effect | A later change could lose this safety unseen |
+| Cause | Never written |
+| Advice | Keep the campaign's test |
+| Test | Itself |
+| Needs first | None |
+
+## C1-20. No backup is possible above 32 MB
+
+**Low** · Usability weakness · sure: high · size M · priority low · suggested for Later
+
+| | |
+| --- | --- |
+| Part of the app | Data |
+| Platforms | Both |
+| Evidence | 25G-DATA.md, data/backup-growth.tsv |
+| Steps | Fill the app until its backup passes 32 MB |
+| Expected | A backup, or a way to get the data out |
+| Seen | A clear refusal. Data stays safe on the phone |
+| Effect | Decades away for normal use; sooner with imported heart rates |
+| Cause | A limit for memory |
+| Advice | Write the backup piece by piece |
+| Test | The growth test |
+| Needs first | None |
+
+## C1-21. Pace unavailable is broken inside a word
+
+**Low** · Confirmed defect · sure: high · size S · priority low · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Running |
+| Platforms | Android seen |
+| Evidence | Picture run-paused |
+| Steps | Pause a run, open Route |
+| Expected | Whole words |
+| Seen | unavailabl / e at normal text size |
+| Effect | Looks unfinished |
+| Cause | A narrow number box also holds a sentence |
+| Advice | A dash there, the words below |
+| Test | Layout test with the longest value |
+| Needs first | None |
+
+## C1-22. Wrong plurals
+
+**Low** · Confirmed defect · sure: high · size S · priority low · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Words |
+| Platforms | Both |
+| Evidence | Pictures builder-exercise-1, recover-live-1 |
+| Steps | Build a workout with one exercise |
+| Expected | 1 exercise |
+| Seen | 1 exercises, 1 recorded sets, Its 0 problems |
+| Effect | Looks unfinished |
+| Cause | Fixed text beside a number |
+| Advice | One shared plural helper |
+| Test | The three texts |
+| Needs first | None |
+
+## C1-23. Charts are empty on Monday
+
+**Low** · Usability weakness · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Analytics |
+| Platforms | Both |
+| Evidence | Pictures progress-running-2, progress-strength-3 |
+| Steps | Open Progress early in the week |
+| Expected | Something useful |
+| Seen | A large blank frame above 26 weeks of data |
+| Effect | The page looks broken |
+| Cause | It always starts with This week |
+| Advice | Start with four weeks when the week is empty |
+| Test | A test on a Monday |
+| Needs first | None |
+
+## C1-26. Log a past workout has to be pressed twice
+
+**Low** · Usability weakness · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Strength |
+| Platforms | Both |
+| Evidence | Picture log-1 |
+| Steps | Progress, Log a past workout |
+| Expected | The form |
+| Seen | A page with the same button |
+| Effect | One step more each time |
+| Cause | The list and the form share a page |
+| Advice | Open the form |
+| Test | A walk |
+| Needs first | None |
+
+## C1-27. The workout preview is long
+
+**Low** · Usability weakness · sure: high · size M · priority low · suggested for 0.42
+
+| | |
+| --- | --- |
+| Part of the app | Strength |
+| Platforms | Both |
+| Evidence | Pictures length-* |
+| Steps | Preview seven exercises |
+| Expected | The whole workout at a glance |
+| Seen | Five screens |
+| Effect | Hard to judge the workout |
+| Cause | A full card for each exercise |
+| Advice | One line each, details on touch |
+| Test | Picture |
+| Needs first | None |
+
+## C1-28. Building your own programme shows many text links
+
+**Low** · Usability weakness · sure: high · size M · priority low · suggested for 0.42
+
+| | |
+| --- | --- |
+| Part of the app | Strength |
+| Platforms | Both |
+| Evidence | Picture own-workout-1 |
+| Steps | Build a programme with several blocks |
+| Expected | One menu for each block |
+| Seen | Up to nine links for each block and workout |
+| Effect | Hard to scan |
+| Cause | Every action is always shown |
+| Advice | A menu |
+| Test | Picture |
+| Needs first | None |
+
+## C1-29. Some sentences are not plain
+
+**Low** · Usability weakness · sure: high · size S · priority low · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Words |
+| Platforms | Both |
+| Evidence | 25I-PRODUCT.md |
+| Steps | Move a run; open Recovery; close the past workout form |
+| Expected | Plain words |
+| Seen | No neighbouring conflict was found in the available evidence |
+| Effect | The meaning is lost |
+| Cause | Older pages |
+| Advice | The wording in 25I |
+| Test | None: words |
+| Needs first | None |
+| Related | UX-10 dealt with other sentences |
+
+## C1-30. Overhead Dumbbell Lunge shows two dumbbells
+
+**Low** · Confirmed defect · sure: high · size S · priority low · suggested for 0.42
+
+| | |
+| --- | --- |
+| Part of the app | Artwork |
+| Platforms | Both |
+| Evidence | data/illustration-review.csv |
+| Steps | Open the exercise |
+| Expected | One dumbbell, as the guide says |
+| Seen | Two |
+| Effect | An athlete may use the wrong load |
+| Cause | The picture |
+| Advice | Correct the picture |
+| Test | A second look at the picture |
+| Needs first | Artwork |
+
+## The 65 findings of the earlier audit
+
+| State | Count | Which |
+| --- | ---: | --- |
+| Resolved | 60 | [The register](../../post-0.35-comprehensive-product-audit/FINDINGS.md) names the release of each |
+| Waiting for a phone | 2 | REL-01 health connections; REL-02 recording, timers, notifications, widgets, battery |
+| Planned for later | 2 | INT-01 GPS inside mixed workouts; FUNC-03 |
+| Partly resolved | 1 | REL-03 unstable tests: see [25H](25H-TECHNICAL.md) |
+
+New findings that touch an old one say so under "Related". None of them reopens it: C1-02 and C1-03 question limits that 0.37 had already written down.
