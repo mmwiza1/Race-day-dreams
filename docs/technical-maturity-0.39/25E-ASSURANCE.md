@@ -20,7 +20,7 @@ Invented data only. Walk pictures are kept by GitHub for 90 days.
 
 | Walk | Version | Result |
 | --- | --- | --- |
-| 14 journeys through the Gym now pages, Android 15 (52478507613) | 0.39 | All completed |
+| 14 journeys through the Gym now pages, Android 15 (52478507613, 52482861153) | 0.39 and published 0.38 | All completed on both, 91 pictures each. The few differing words sit at the edge of a scrolled picture |
 | Workout, builder, goals, past PBs, excluding an exercise, Android 15 | 0.39 | Stopped at 10 places |
 | The same, Android 15 (52482861153) | Published 0.38 | Stopped at **the same 10 places** |
 | The same, iPhone 17 (52478507613) | 0.39 | Stopped at the same places, and in one journey a step later |
