@@ -39,7 +39,7 @@ pictures with page, state, theme, text size and walk: [pictures.csv](data/pictur
 
 ## Faults found
 
-No crash and no lost data on Android. Display and use: C1-12, C1-13, C1-21 to C1-23, C1-25 to C1-29 in [FINDINGS.md](FINDINGS.md).
+Saved training was never lost. Two faults come close: an unfinished past workout can be lost (C1-31), and on a full phone the app closes at once (C1-35). Display and use: C1-12, C1-13, C1-21 to C1-23, C1-25 to C1-29 in [FINDINGS.md](FINDINGS.md).
 
 **Walks that stopped.** @@STOPS@@
 

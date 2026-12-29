@@ -2009,6 +2009,130 @@ k-log-large,iPhone,S130,k-choose-large,no,"Hybrid, 26 weeks",Populated,Light,Lar
 k-log-light,iPhone,S130,k-choose-light,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52541925334,walk-ios-owner
 k-settings-1,iPhone,S190,k-library,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52541925334,walk-ios-owner
 k-settings-2,iPhone,S190,k-library,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52541925334,walk-ios-owner
+cal-day-gym,Android,S033,prog-nav-cal,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+finish-early,Android,S119,gym-live,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+gen-form-1,Android,S141,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+gen-form-2,Android,S141,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+gen-form-3,Android,S141,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+gen-form-4,Android,S141,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+gen-form-5,Android,S141,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+home-active-1,Android,S010,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+home-active-2,Android,S010,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+home-active-3,Android,S010,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+home-active-4,Android,S010,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+home-active-5,Android,S010,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+home-strength-day,Android,S010,prog-old-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+hx-result-1,Android,S051,m-hyrox-result,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+hx-result-2,Android,S051,m-hyrox-result,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+live-1,Android,S114,gym-live,yes,"Hybrid, 26 weeks",Active workout,Light,Normal,Phone,52543811798,walk-android-gaps4
+live-2,Android,S114,gym-live,yes,"Hybrid, 26 weeks",Active workout,Light,Normal,Phone,52543811798,walk-android-gaps4
+live-3,Android,S114,gym-live,yes,"Hybrid, 26 weeks",Active workout,Light,Normal,Phone,52543811798,walk-android-gaps4
+live-4,Android,S114,gym-live,yes,"Hybrid, 26 weeks",Active workout,Light,Normal,Phone,52543811798,walk-android-gaps4
+live-discard,Android,S120,gym-recover,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52543811798,walk-android-gaps4
+live-paused,Android,S114,last-live,yes,"Hybrid, 26 weeks",Paused,Light,Normal,Phone,52543811798,walk-android-gaps4
+live-set-empty,Android,S114,gym-live,yes,"Hybrid, 26 weeks",Empty,Light,Normal,Phone,52543811798,walk-android-gaps4
+live-set-saved-1,Android,S114,last-live,yes,"Hybrid, 26 weeks",Saved,Light,Normal,Phone,52543811798,walk-android-gaps4
+live-set-saved-2,Android,S114,last-live,yes,"Hybrid, 26 weeks",Saved,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-change-future-1,Android,S140,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-change-future-2,Android,S140,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-change-future-3,Android,S140,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-change-future-4,Android,S140,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-change-future-5,Android,S140,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-hyrox-raceday-1,Android,S050,m-hyrox-result,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-hyrox-raceday-2,Android,S050,m-hyrox-result,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-hyrox-raceday-3,Android,S050,m-hyrox-result,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-hyrox-raceday-4,Android,S050,m-hyrox-result,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-library-active-1,Android,S160,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-library-active-2,Android,S160,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-library-active-3,Android,S160,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-own-active-1,Android,S144,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-own-active-2,Android,S144,m-change-future,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-own-blank-1,Android,S144,m-program-own,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-own-blank-2,Android,S144,m-program-own,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-own-blank-3,Android,S144,m-program-own,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-own-blank-4,Android,S144,m-program-own,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-own-refused-1,Android,S144,m-program-own,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-own-refused-2,Android,S144,m-program-own,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-race-edit-1,Android,S041,m-plans-word,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-race-edit-2,Android,S041,m-plans-word,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-race-edit-3,Android,S041,m-plans-word,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-race-edit-4,Android,S041,m-plans-word,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-settings-training-1,Android,S191,m-session,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-settings-training-2,Android,S191,m-session,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-settings-training-3,Android,S191,m-session,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-settings-training-4,Android,S191,m-session,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-settings-training-5,Android,S191,m-session,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+m-settings-training-6,Android,S191,m-session,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+nav-cal-gym-1,Android,S146,prog-nav-cal,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+nav-plan-gym-1,Android,S020 S146,prog-nav-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+nav-plan-gym-2,Android,S020 S146,prog-nav-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+nav-plan-gym-3,Android,S020 S146,prog-nav-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-active-1,Android,S020,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-active-2,Android,S020,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-active-3,Android,S020,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-active-4,Android,S020,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-gym-only-1,Android,S020,prog-nav-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-gym-only-2,Android,S020,prog-nav-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-made-1,Android,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-made-2,Android,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-made-3,Android,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-made-4,Android,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-made-5,Android,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+plan-seed-1,Android,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-activate,Android,S145,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-active,Android,S140,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-builder-1,Android,S144,prog-custom,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-builder-2,Android,S144,prog-custom,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-exercise-1,Android,S143,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-exercise-2,Android,S143,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-exercise-3,Android,S143,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-exercise-4,Android,S143,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-exercise-5,Android,S143,deep-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-home-1,Android,S140,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-home-2,Android,S140,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-home-3,Android,S140,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-home-4,Android,S140,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-own-1,Android,S144,prog-custom,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-own-2,Android,S144,prog-custom,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-own-3,Android,S144,prog-custom,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-own-4,Android,S144,prog-custom,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-page-1,Android,S140,prog-overview,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-page-2,Android,S140,prog-overview,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-page-3,Android,S140,prog-overview,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-page-4,Android,S140,prog-overview,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-page-5,Android,S140,prog-overview,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-preview-1,Android,S142,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-preview-2,Android,S142,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-preview-3,Android,S142,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-preview-4,Android,S142,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-preview-5,Android,S142,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-preview-6,Android,S142,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-preview-7,Android,S142,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+prog-preview-8,Android,S142,prog-make,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+race-remove-ask,Android,S043,last-race-remove,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52543811798,walk-android-gaps4
+recover-home-1,Android,S067,last-recover,yes,"Hybrid, 26 weeks",Interrupted,Light,Normal,Phone,52543811798,walk-android-gaps4
+recover-home-2,Android,S067,last-recover,yes,"Hybrid, 26 weeks",Interrupted,Light,Normal,Phone,52543811798,walk-android-gaps4
+recover-live-1,Android,S111 S114,last-recover,yes,"Hybrid, 26 weeks",Interrupted,Light,Normal,Phone,52543811798,walk-android-gaps4
+recover-live-2,Android,S111 S114,last-recover,yes,"Hybrid, 26 weeks",Interrupted,Light,Normal,Phone,52543811798,walk-android-gaps4
+recover-strength-1,Android,S110,last-recover,yes,"Hybrid, 26 weeks",Interrupted,Light,Normal,Phone,52543811798,walk-android-gaps4
+recover-strength-2,Android,S110,last-recover,yes,"Hybrid, 26 weeks",Interrupted,Light,Normal,Phone,52543811798,walk-android-gaps4
+restore-ask,Android,S197,seed-hybrid,yes,"None, new athlete",Question before a change,Light,Normal,Phone,52543811798,walk-android-gaps4
+restore-done,Android,S197,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+restored-home,Android,S010,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+routine-1,Android,S167,x-routine,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+routine-2,Android,S167,x-routine,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+routine-3,Android,S167,x-routine,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+routines-1,Android,S166,fix-prep-routines,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+routines-2,Android,S166,fix-prep-routines,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+routines-3,Android,S166,fix-prep-routines,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+routines-4,Android,S166,fix-prep-routines,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+strength-active-1,Android,S110,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+strength-active-2,Android,S110,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+strength-active-3,Android,S110,prog-day,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+widget-agenda-1,Android,S203 S212,deep-widget-change,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+widget-agenda-2,Android,S203 S212,deep-widget-change,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+widget-clear-1,Android,S203 S211,deep-widget-change,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
+widget-clear-2,Android,S203 S211,deep-widget-change,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52543811798,walk-android-gaps4
 o-choose-small-keyboard,Android,S128,o-small,yes,"Hybrid, 26 weeks",Populated,Light,Normal,720x1280,52544938007,walk-android-owner2
 o-choose-small-open,Android,S128,o-small,yes,"Hybrid, 26 weeks",Populated,Light,Normal,720x1280,52544938007,walk-android-owner2
 o-choose-small,Android,S128,o-small,yes,"Hybrid, 26 weeks",Populated,Light,Normal,720x1280,52544938007,walk-android-owner2
