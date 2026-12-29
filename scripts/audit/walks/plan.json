@@ -1,21 +1,16 @@
 {
  "ios": [
   {
-   "name": "gymnow",
+   "name": "r39",
    "device": "iPhone-17",
-   "walks": "live deep-gym"
+   "walks": "r39"
   }
  ],
  "android": [
   {
-   "name": "gymnow",
+   "name": "r39",
    "api": 35,
-   "walks": "seed live deep-gym"
-  },
-  {
-   "name": "gympages",
-   "api": 35,
-   "walks": "seed gym"
+   "walks": "seed r39"
   }
  ]
 }
