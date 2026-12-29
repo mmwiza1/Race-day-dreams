@@ -19,7 +19,7 @@ pictures with page, state, theme, text size and walk: [pictures.csv](data/pictur
 | One health reading's own page (S103) | The walk missed its link. **Not verified** |
 | Write failed: reload (S122) | Tests only: 200 of 200 refused writes were handled |
 | Old main activity (S223) | No athlete can reach it |
-| One iPhone page | Does not exist on Android |
+| Lock Screen widget (S213) | iPhone only |
 
 Of the 28 newly found questions, 13 were opened and 15 rest on tests.
 
