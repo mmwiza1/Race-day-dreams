@@ -11,7 +11,17 @@ pictures with page, state, theme, text size and walk: [pictures.csv](data/pictur
 
 ## Pages
 
-@@PAGES@@
+**144 of 150 pages, dialogs and other surfaces were opened**, and all 51 features. 2,244 pictures were taken. The other six:
+
+| Page | Why not |
+| --- | --- |
+| Preview plan change (S013), Rebuild for the season (S042) | They appear only in a situation that did not arise with this data. **Not verified** |
+| One health reading's own page (S103) | The walk missed its link. **Not verified** |
+| Write failed: reload (S122) | Tests only: 200 of 200 refused writes were handled |
+| Old main activity (S223) | No athlete can reach it |
+| One iPhone page | Does not exist on Android |
+
+Of the 28 newly found questions, 13 were opened and 15 rest on tests.
 
 ## What was operated, not only opened
 
@@ -41,7 +51,9 @@ pictures with page, state, theme, text size and walk: [pictures.csv](data/pictur
 
 Saved training was never lost. Two faults come close: an unfinished past workout can be lost (C1-31), and on a full phone the app closes at once (C1-35). Display and use: C1-12, C1-13, C1-21 to C1-23, C1-25 to C1-29 in [FINDINGS.md](FINDINGS.md).
 
-**Walks that stopped.** @@STOPS@@
+**Walks that stopped.** 506 walks ran, repeats included, and 161 stopped before their last step. Each stop was looked at. They came from the walker: an older button name, a folded section, an invented athlete without
+the record it looked for, or a walk that failed because the one before it had not prepared its data. The faults that are real are in FINDINGS. 257 different walks finished at least once; **65 never reached their last step**, and what
+only they would have shown is not counted as tested.
 
 ## What an emulator cannot show
 

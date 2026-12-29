@@ -11,7 +11,7 @@ F05,feature,Running plan,,Android,Opened in this campaign,5 of its 5 pages opene
 F05,feature,Running plan,,iPhone,Opened in this campaign,1 of its 5 pages opened,
 F06,feature,Calendar,,Android,Opened in this campaign,4 of its 4 pages opened,
 F06,feature,Calendar,,iPhone,Opened in this campaign,3 of its 4 pages opened,
-F07,feature,Race goals and seasons,,Android,Opened in this campaign,4 of its 6 pages opened,
+F07,feature,Race goals and seasons,,Android,Opened in this campaign,5 of its 6 pages opened,
 F07,feature,Race goals and seasons,,iPhone,Opened in this campaign,2 of its 6 pages opened,
 F08,feature,HYROX race and division,,Android,Opened in this campaign,3 of its 3 pages opened,
 F08,feature,HYROX race and division,,iPhone,Covered by automated tests only,0 of its 3 pages opened,
@@ -23,7 +23,7 @@ F11,feature,HYROX results and simulations,,Android,Opened in this campaign,1 of 
 F11,feature,HYROX results and simulations,,iPhone,Covered by automated tests only,0 of its 1 pages opened,
 F12,feature,Run Now,,Android,Opened in this campaign,2 of its 2 pages opened,
 F12,feature,Run Now,,iPhone,Opened in this campaign,1 of its 2 pages opened,
-F13,feature,GPS run recording and Live Coach,,Android,Opened in this campaign,7 of its 8 pages opened,
+F13,feature,GPS run recording and Live Coach,,Android,Opened in this campaign,8 of its 8 pages opened,
 F13,feature,GPS run recording and Live Coach,,iPhone,Covered by automated tests only,0 of its 8 pages opened,
 F14,feature,Treadmill and past runs,,Android,Opened in this campaign,1 of its 1 pages opened,
 F14,feature,Treadmill and past runs,,iPhone,Covered by automated tests only,0 of its 1 pages opened,
@@ -49,7 +49,7 @@ F24,feature,Multi-metric logging,,Android,Opened in this campaign,2 of its 2 pag
 F24,feature,Multi-metric logging,,iPhone,Opened in this campaign,2 of its 2 pages opened,
 F25,feature,Past workout logging,,Android,Opened in this campaign,5 of its 5 pages opened,
 F25,feature,Past workout logging,,iPhone,Opened in this campaign,2 of its 5 pages opened,
-F26,feature,Strength programme,,Android,Opened in this campaign,7 of its 8 pages opened,
+F26,feature,Strength programme,,Android,Opened in this campaign,8 of its 8 pages opened,
 F26,feature,Strength programme,,iPhone,Opened in this campaign,6 of its 8 pages opened,
 F27,feature,Build my own programme,,Android,Opened in this campaign,1 of its 1 pages opened,
 F27,feature,Build my own programme,,iPhone,Opened in this campaign,1 of its 1 pages opened,
@@ -81,7 +81,7 @@ F40,feature,Hybrid coordination,,Android,Opened in this campaign,3 of its 3 page
 F40,feature,Hybrid coordination,,iPhone,Opened in this campaign,3 of its 3 pages opened,
 F41,feature,Widgets,,Android,Opened in this campaign,6 of its 7 pages opened,
 F41,feature,Widgets,,iPhone,Opened in this campaign,1 of its 7 pages opened,
-F42,feature,Reminders and notifications,,Android,Opened in this campaign,1 of its 2 pages opened,
+F42,feature,Reminders and notifications,,Android,Opened in this campaign,2 of its 2 pages opened,
 F42,feature,Reminders and notifications,,iPhone,Covered by automated tests only,0 of its 2 pages opened,
 F43,feature,"Settings, units and appearance",,Android,Opened in this campaign,5 of its 5 pages opened,
 F43,feature,"Settings, units and appearance",,iPhone,Opened in this campaign,1 of its 5 pages opened,
@@ -119,7 +119,7 @@ S008,step,Goal setup 4: review and verdict,F01,Android,Opened in this campaign,"
 S008,step,Goal setup 4: review and verdict,F01,iPhone,Opened in this campaign,"2 pictures, such as u-goal-review-1",Populated
 S009,dialog,Date picker,F01,Android,Opened in this campaign,"1 pictures, such as date-picker",Populated
 S009,dialog,Date picker,F01,iPhone,Not verified,The race date uses Apple's picker; seen in other forms only,
-S010,tab,Home (Today),F02 F40 F50,Android,Opened in this campaign,"178 pictures, such as restored-home",After a restart; Dark; Empty; Five years of data; Interrupted; Largest text; Phone full; Populated; Small phone
+S010,tab,Home (Today),F02 F40 F50,Android,Opened in this campaign,"185 pictures, such as restored-home",After a restart; Dark; Empty; Five years of data; Interrupted; Largest text; Phone full; Populated; Small phone
 S010,tab,Home (Today),F02 F40 F50,iPhone,Opened in this campaign,"15 pictures, such as s-home-1",Populated; Small phone
 S011,form,How am I doing (check-in),F03,Android,Opened in this campaign,"12 pictures, such as s-checkin-1",Populated
 S011,form,How am I doing (check-in),F03,iPhone,Opened in this campaign,"1 pictures, such as u-checkin-1",Populated
@@ -129,7 +129,7 @@ S013,dialog,Preview plan change,F04,Android,Not verified,Appears only when the w
 S013,dialog,Preview plan change,F04,iPhone,Not verified,Appears only when the week's review suggests a change; none arose with this data | Appears only when the week's review suggests a change; none arose with this data,
 S014,dialog,Easier alternative after recovery,F02,Android,Opened in this campaign,"1 pictures, such as checkin-3-1",Populated
 S014,dialog,Easier alternative after recovery,F02,iPhone,Not verified,,
-S020,tab,Plan (this week),F05 F40,Android,Opened in this campaign,"144 pictures, such as plan-made-1",Empty; Largest text; Populated
+S020,tab,Plan (this week),F05 F40,Android,Opened in this campaign,"153 pictures, such as plan-made-1",Empty; Largest text; Populated
 S020,tab,Plan (this week),F05 F40,iPhone,Opened in this campaign,"21 pictures, such as plan-made-1",Populated
 S021,screen,Whole running plan,F05,Android,Opened in this campaign,"8 pictures, such as plan-details-1",Populated
 S021,screen,Whole running plan,F05,iPhone,Not verified,,
@@ -145,7 +145,7 @@ S031,tab,Calendar: week,F06,Android,Opened in this campaign,"23 pictures, such a
 S031,tab,Calendar: week,F06,iPhone,Opened in this campaign,"3 pictures, such as u-calendar-huge-1",Largest text; Populated
 S032,tab,Calendar: month,F06,Android,Opened in this campaign,"2 pictures, such as years-month-1",Five years of data; Populated
 S032,tab,Calendar: month,F06,iPhone,Not verified,,
-S033,sheet,Calendar: day details,F06,Android,Opened in this campaign,"5 pictures, such as cal-day-gym",Populated
+S033,sheet,Calendar: day details,F06,Android,Opened in this campaign,"6 pictures, such as cal-day-gym",Populated
 S033,sheet,Calendar: day details,F06,iPhone,Opened in this campaign,"1 pictures, such as cal-day-gym",Populated
 S040,screen,Races (season),F07,Android,Opened in this campaign,"33 pictures, such as races-1",Largest text; Populated
 S040,screen,Races (season),F07,iPhone,Opened in this campaign,"5 pictures, such as u-races-huge-1",Largest text; Populated
@@ -183,9 +183,9 @@ S064,screen,Record a run: live,F13,Android,Opened in this campaign,"10 pictures,
 S064,screen,Record a run: live,F13,iPhone,Not verified,,
 S065,dialog,Finish this run,F13,Android,Opened in this campaign,"2 pictures, such as run-finish-1",Populated
 S065,dialog,Finish this run,F13,iPhone,Not verified,,
-S066,dialog,Discard this run,F13,Android,Not verified,"Finish was tried on Android, discard on iPhone",
+S066,dialog,Discard this run,F13,Android,Opened in this campaign,"1 pictures, such as z-run-discard",Question before a change
 S066,dialog,Discard this run,F13,iPhone,Not verified,"Finish was tried on Android, discard on iPhone",
-S067,dialog,Interrupted recording,F13,Android,Opened in this campaign,"12 pictures, such as interrupted-home-1",Interrupted; Populated
+S067,dialog,Interrupted recording,F13,Android,Opened in this campaign,"14 pictures, such as interrupted-home-1",Interrupted; Populated
 S067,dialog,Interrupted recording,F13,iPhone,Not verified,,
 S068,form,Treadmill or manual run,F14,Android,Opened in this campaign,"2 pictures, such as treadmill-form-1",Populated
 S068,form,Treadmill or manual run,F14,iPhone,Not verified,,
@@ -225,15 +225,15 @@ S102,screen,Health,F38,Android,Opened in this campaign,"5 pictures, such as heal
 S102,screen,Health,F38,iPhone,Not verified,,
 S103,screen,Health measure detail,F38,Android,Not verified,One reading's own page was not opened | One reading's own page was not opened,
 S103,screen,Health measure detail,F38,iPhone,Not verified,One reading's own page was not opened | One reading's own page was not opened,
-S110,tab,Strength,F19,Android,Opened in this campaign,"69 pictures, such as strength-1",Empty; Interrupted; Largest text; Phone full; Populated; Small phone
+S110,tab,Strength,F19,Android,Opened in this campaign,"74 pictures, such as strength-1",Empty; Interrupted; Largest text; Phone full; Populated; Small phone
 S110,tab,Strength,F19,iPhone,Opened in this campaign,"9 pictures, such as s-strength-1",Populated; Small phone
-S111,screen,Gym Now: design a workout,F19,Android,Opened in this campaign,"45 pictures, such as design-1",Dark; Interrupted; Largest text; Populated
+S111,screen,Gym Now: design a workout,F19,Android,Opened in this campaign,"47 pictures, such as design-1",Dark; Interrupted; Largest text; Populated
 S111,screen,Gym Now: design a workout,F19,iPhone,Opened in this campaign,"2 pictures, such as k-gymnow-1",Populated
 S112,screen,Gym Now: preview,F19,Android,Opened in this campaign,"69 pictures, such as cond-review-1",Dark; Largest text; Populated
 S112,screen,Gym Now: preview,F19,iPhone,Not verified,,
 S113,sheet,Replace an exercise,F19,Android,Opened in this campaign,"8 pictures, such as replace-1",Populated
 S113,sheet,Replace an exercise,F19,iPhone,Opened in this campaign,"1 pictures, such as r39-swap",Populated
-S114,screen,Live strength workout,F20 F24,Android,Opened in this campaign,"93 pictures, such as live-1",Active workout; Empty; Interrupted; Paused; Phone full; Saved
+S114,screen,Live strength workout,F20 F24,Android,Opened in this campaign,"103 pictures, such as live-1",Active workout; Empty; Interrupted; Paused; Phone full; Saved
 S114,screen,Live strength workout,F20 F24,iPhone,Opened in this campaign,"9 pictures, such as r39-draft-live-1",Active workout; Interrupted; Paused
 S115,screen,Live timed block,F22,Android,Opened in this campaign,"30 pictures, such as cond-block-1",Active workout; After a restart; Interrupted; Populated
 S115,screen,Live timed block,F22,iPhone,Not verified,,
@@ -243,9 +243,9 @@ S117,screen,"Runs and stations, one part at a time",F23,Android,Opened in this c
 S117,screen,"Runs and stations, one part at a time",F23,iPhone,Not verified,0.35.1: practice opens on iPhone (FUNC-04),
 S118,dialog,Add an exercise,F20,Android,Opened in this campaign,"4 pictures, such as add-exercise-1",Populated
 S118,dialog,Add an exercise,F20,iPhone,Not verified,,
-S119,dialog,Finish early,F20,Android,Opened in this campaign,"8 pictures, such as finish-early",Phone full; Populated; Question before a change
+S119,dialog,Finish early,F20,Android,Opened in this campaign,"9 pictures, such as finish-early",Phone full; Populated; Question before a change
 S119,dialog,Finish early,F20,iPhone,Opened in this campaign,"1 pictures, such as r39-finish-ask",Question before a change
-S120,dialog,Discard unfinished workout,F20,Android,Opened in this campaign,"6 pictures, such as live-discard-ask",Question before a change
+S120,dialog,Discard unfinished workout,F20,Android,Opened in this campaign,"7 pictures, such as live-discard-ask",Question before a change
 S120,dialog,Discard unfinished workout,F20,iPhone,Opened in this campaign,"1 pictures, such as r39-discard-ask",Question before a change
 S121,screen,Workout summary,F20,Android,Opened in this campaign,"2 pictures, such as r39-summary-1",Populated
 S121,screen,Workout summary,F20,iPhone,Opened in this campaign,"1 pictures, such as r39-summary-1",Populated
@@ -273,23 +273,23 @@ S133,screen,Strength workout detail,F25,Android,Opened in this campaign,"50 pict
 S133,screen,Strength workout detail,F25,iPhone,Not verified,"Shared page, seen on Android; the iPhone run of this walk got no Mac",
 S134,screen,Strength workout list,,Android,Opened in this campaign,"9 pictures, such as gym-history-1",Populated
 S134,screen,Strength workout list,,iPhone,Not verified,"Shared list, seen on Android",
-S140,screen,Strength programme,F26,Android,Opened in this campaign,"69 pictures, such as prog-active",Populated
+S140,screen,Strength programme,F26,Android,Opened in this campaign,"79 pictures, such as prog-active",Populated
 S140,screen,Strength programme,F26,iPhone,Opened in this campaign,"14 pictures, such as prog-active",Populated
-S141,form,Programme wizard,F26,Android,Opened in this campaign,"49 pictures, such as gen-form-1",Populated
+S141,form,Programme wizard,F26,Android,Opened in this campaign,"54 pictures, such as gen-form-1",Populated
 S141,form,Programme wizard,F26,iPhone,Opened in this campaign,"11 pictures, such as u-programme-choices-1",Populated
-S142,screen,Programme preview,F26,Android,Opened in this campaign,"62 pictures, such as prog-preview-1",Populated
+S142,screen,Programme preview,F26,Android,Opened in this campaign,"70 pictures, such as prog-preview-1",Populated
 S142,screen,Programme preview,F26,iPhone,Opened in this campaign,"8 pictures, such as prog-preview-1",Populated
 S143,dialog,"Swap, progression and history of an exercise",F26,Android,Opened in this campaign,"5 pictures, such as prog-exercise-1",Populated
 S143,dialog,"Swap, progression and history of an exercise",F26,iPhone,Not verified,,
-S144,screen,Build my own programme,F27,Android,Opened in this campaign,"39 pictures, such as r-own-1",Populated
+S144,screen,Build my own programme,F27,Android,Opened in this campaign,"45 pictures, such as r-own-1",Populated
 S144,screen,Build my own programme,F27,iPhone,Opened in this campaign,"4 pictures, such as prog-builder-1",Populated
-S145,dialog,Activate programme,F26,Android,Opened in this campaign,"7 pictures, such as prog-activate",Populated; Question before a change
+S145,dialog,Activate programme,F26,Android,Opened in this campaign,"8 pictures, such as prog-activate",Populated; Question before a change
 S145,dialog,Activate programme,F26,iPhone,Opened in this campaign,"1 pictures, such as prog-activate",Populated
-S146,screen,Planned strength session,F26,Android,Opened in this campaign,"28 pictures, such as nav-cal-gym-1",Populated
+S146,screen,Planned strength session,F26,Android,Opened in this campaign,"32 pictures, such as nav-cal-gym-1",Populated
 S146,screen,Planned strength session,F26,iPhone,Opened in this campaign,"7 pictures, such as nav-plan-gym-1",Populated
 S147,dialog,Move or skip a session,F26,Android,Opened in this campaign,"3 pictures, such as run-move-open",Populated
 S147,dialog,Move or skip a session,F26,iPhone,Opened in this campaign,"4 pictures, such as run-move-open",Populated
-S148,dialog,Keep as extra workout,F26,Android,Not verified,,
+S148,dialog,Keep as extra workout,F26,Android,Opened in this campaign,"1 pictures, such as z-extra-ask",Question before a change
 S148,dialog,Keep as extra workout,F26,iPhone,Not verified,,
 S150,screen,Strength progress,F29,Android,Opened in this campaign,"28 pictures, such as strength-progress-1",Dark; Populated
 S150,screen,Strength progress,F29,iPhone,Not verified,,
@@ -359,7 +359,7 @@ S195,dialog,Settings: training words,F43 F49,Android,Opened in this campaign,"8 
 S195,dialog,Settings: training words,F43 F49,iPhone,Not verified,,
 S196,screen,Settings: backup and restore,F44,Android,Opened in this campaign,"11 pictures, such as set-data-1",Populated; Small phone
 S196,screen,Settings: backup and restore,F44,iPhone,Opened in this campaign,"6 pictures, such as s-set-open-1",Populated; Small phone
-S197,dialog,Restore confirmation and result,F44,Android,Opened in this campaign,"97 pictures, such as restore-ask",Populated; Question before a change
+S197,dialog,Restore confirmation and result,F44,Android,Opened in this campaign,"99 pictures, such as restore-ask",Populated; Question before a change
 S197,dialog,Restore confirmation and result,F44,iPhone,Not verified,Only Apple's file page was reached; Apple's picker cannot be driven here. The release tests restore on the simulator,
 S198,dialog,Diagnostics review and export,F46,Android,Opened in this campaign,"2 pictures, such as set-diag-1",Populated
 S198,dialog,Diagnostics review and export,F46,iPhone,Not verified,,
@@ -387,7 +387,7 @@ S220,system,Health permission rationale,,Android,Opened in this campaign,"6 pict
 S220,system,Health permission rationale,,iPhone,Not on this platform,,
 S221,system,Recording notification,F13,Android,Opened in this campaign,"4 pictures, such as run-notification",Populated
 S221,system,Recording notification,F13,iPhone,Not on this platform,,
-S222,system,Rest and reminder notifications,F42,Android,Not verified,Needs waiting with the screen off; phone check 7 | Needs waiting with the screen off; phone check 7,
+S222,system,Rest and reminder notifications,F42,Android,Opened in this campaign,"1 pictures, such as z-rest-notification",Populated
 S222,system,Rest and reminder notifications,F42,iPhone,Not verified,Needs waiting with the screen off; phone check 7 | Needs waiting with the screen off; phone check 7,
 S223,screen,Old main activity,,Android,Read in the source only,No athlete can reach it,
 S223,screen,Old main activity,,iPhone,Not on this platform,,
@@ -395,7 +395,7 @@ S230,dialog,Unusual value: check before saving,F39 F25,Android,Opened in this ca
 S230,dialog,Unusual value: check before saving,F39 F25,iPhone,Opened in this campaign,"3 pictures, such as u-body-900-saved-1",Saved
 S231,sheet,"Rest instead, and undo",F03 F02,Android,Opened in this campaign,"3 pictures, such as s-checkin-rested-1",Populated
 S231,sheet,"Rest instead, and undo",F03 F02,iPhone,Not verified,"Seen in its release, not in every state",
-S232,screen,Races too close: options,F07,Android,Not verified,"Seen in its release, not in every state",
+S232,screen,Races too close: options,F07,Android,Opened in this campaign,"3 pictures, such as z-races-options-1",Populated
 S232,screen,Races too close: options,F07,iPhone,Not verified,"Seen in its release, not in every state",
 S233,screen,Weekly note with an offered change,F04 F02,Android,Opened in this campaign,"13 pictures, such as s-note-after-1",Populated; Question before a change
 S233,screen,Weekly note with an offered change,F04 F02,iPhone,Not verified,"Seen in its release, not in every state",

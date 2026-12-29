@@ -44,6 +44,12 @@ How to meet the standard "Assurance of screens, routes and data" in AGENTS.md at
 
 Record in the handover which kind of evidence each check is. The walkers start with `audit-walks.yml` and are not a release gate.
 
+### Raw test output
+
+Walk pictures, logs, downloads and build files stay **outside the repository**, for example in the session's scratch folder. GitHub keeps them 90 days. Only three things are committed: the index of the pictures with their
+origin, the pictures a report shows, and the results. `.gitignore` stops the usual names. `test-test-evidence.py` refuses the rest, and any file over 5 MB. Run it before a push with `[skip ci]`, because then nothing
+else will. Look at `git status` before `git add -A`.
+
 ## Which workflow does what
 
 What runs, when an earlier result counts, and how the gate decides: [TESTING_AND_ASSURANCE.md](TESTING_AND_ASSURANCE.md#what-runs-and-when).

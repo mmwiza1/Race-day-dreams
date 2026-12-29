@@ -13,6 +13,15 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 
 ## Entries
 
+### 29 December 2026 — looking and using; reuse of the iPhone test app
+
+- **Agreed:** the [four levels](../TESTING_AND_ASSURANCE.md#looking-and-using-four-levels) are permanent policy.
+- **Approved for after the campaign:** V-1, reuse of the iPhone test app, with [seven conditions](VISUAL_VERIFICATION.md#proposals-and-the-owners-decision).
+- **Backlog, next CI efficiency review:** V-2 (more iPhone pages in the ordinary tour) and V-3 (walks grouped by athlete).
+- **Accident:** 262 raw files (33 MB) and one small download were committed on the campaign branch and removed again. They hold invented athletes and stock emulator pages only; no credentials, personal details or
+  phone data were found in the text, the pictures or their hidden data. A trial squash merge brings none of them into `main`. **Merge pull request #124 only by squash.** GitHub keeps the old commits
+  with the branch and the pull request. History was not rewritten.
+
 ### 29 December 2026 — campaign 001 approved
 
 - **Decision:** the owner approved the full campaign on the published 0.39.0-test1 / 57, all ten checkpoints without stops between them, ending with a review. Nothing deferred.

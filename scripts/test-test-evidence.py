@@ -88,6 +88,19 @@ class EvidenceTest(unittest.TestCase):
         self.assertEqual([], evidence.unclassified(files))
         self.assertEqual(['newModule/src/A.kt'], evidence.unclassified(['app/build.gradle', 'newModule/src/A.kt']))
 
+    def test_no_raw_test_output_is_committed(self):
+        """In December 2026, 33 MB of raw walk output was committed by accident."""
+        import re, subprocess
+        raw = re.compile(r'(^|/)(walks/\d+|walk-(android|ios)-[^/]+|[^/]+\.xcresult)/|\.(log|ipa|apk|aab|hprof|tmp)$|^[^/]+\.(zip|png|txt|log)$')
+        for path in ('walks/52/walk-android-six/log.txt', 't.zip', 'docs/walk-ios-six/shots/a.png', 'a/b.xcresult/Info.plist', 'docs/x.log'):
+            self.assertTrue(raw.search(path), path)
+        for path in ('scripts/audit/walks/plan.json', 'scripts/audit/seeds/hybrid-5-years.zip', 'docs/screenshots/a.png'):
+            self.assertFalse(raw.search(path), path)
+        names = subprocess.run(['git', 'ls-files', '-z'], cwd=ROOT, capture_output=True, text=True, check=True).stdout.split('\0')[:-1]
+        self.assertEqual([], [n for n in names if raw.search(n)], 'raw output does not belong in the repository')
+        # Larger files need a deliberate decision: raise the limit here, and say why.
+        self.assertEqual([], [n for n in names if (ROOT / n).is_file() and (ROOT / n).stat().st_size > 5_000_000], 'over 5 MB')
+
     # The job's own definition
 
     def test_only_the_jobs_own_part_of_the_workflow_matters(self):

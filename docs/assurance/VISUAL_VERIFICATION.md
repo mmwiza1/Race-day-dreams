@@ -86,9 +86,9 @@ in this campaign several iPhone jobs waited 15 minutes and were cancelled withou
 3. **Wording is not always only visual.** Screen readers speak it, tests search for it, and longer words can push a button off a small page. The policy names the signs that ask for a higher level.
 4. **The bigger waste is not looking, it is building and starting.** The proposals below aim there.
 
-## Proposals that need the owner's approval
+## Proposals and the owner's decision
 
-None is implemented. All concern workflows or tests.
+**29 December 2026: V-1 approved, as a separate piece after campaign 001. V-2 and V-3 stay in the backlog for the next CI efficiency review.** None is implemented yet.
 
 | # | Proposal | Gain | Risk |
 | --- | --- | --- | --- |
@@ -96,7 +96,15 @@ None is implemented. All concern workflows or tests.
 | V-2 | Add the most used deeper iPhone pages to the iPhone on-screen tour, and keep that set in the repository with a source fingerprint, as on Android | Fewer iPhone sessions for looking | A few more Mac minutes in each release; more files |
 | V-3 | The walk plan groups walks by the invented athlete they need | Fewer starts | A failed job repeats more |
 
-Recommended: V-1 first. V-2 only for pages that were really looked for twice. Review with the policy after five versions.
+Conditions for V-1:
+
+1. The campaign is finished first, with its full coverage.
+2. A separate, risk-based change, following the existing rules for reused evidence and promoted files.
+3. The app is used only if all of this fits: source, dependencies, resources, build settings, test support, simulator architecture, system version and origin.
+4. Missing, expired or not fitting: build it, as today.
+5. No interactive test, release check or functional check is left out because of it.
+6. Find out whether the same works for Android walks, and write it down. **Do not build it without approval.**
+7. Measure machine time and waiting time afterwards, and keep what was measured apart from what was projected.
 
 ## Honest note
 
