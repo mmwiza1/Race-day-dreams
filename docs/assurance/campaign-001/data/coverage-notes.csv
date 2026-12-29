@@ -46,7 +46,6 @@ J16,iPhone,Walked to the end,"Review opened from Home and Progress, with and wit
 J17,iPhone,Walked to the end,"Search, filters, guide, progress, exclude and restore"
 J19,iPhone,Walked to the end,"Moved, same day refused, skipped, seen in Plan"
 J20,iPhone,Walked to the end,Run and gym workout offered again after a restart
-J21,iPhone,Walked in part,"Backup page, file picker and erase question; the built-in history does not come from a backup file. Restoring by tests"
 J22,iPhone,Covered by automated tests only,Widgets need a signed build; the set-up page in the app was walked
 J23,iPhone,Covered by automated tests only,No signed iPhone build exists; every change of the database by tests
 J24,iPhone,Walked in part,Invented readings on all health pages; Apple's permission question needs a phone
@@ -59,3 +58,5 @@ J02,iPhone,Walked to the end,"Start without a running question; Home, Plan, Cale
 J03,iPhone,Walked to the end,"Session started, problem added, reviewed and saved: one in the storage"
 J18,iPhone,Walked to the end,"Session saved in one walk, project and grades in others"
 J06,iPhone,Walked to the end,"5.0 km in 32:00 saved: 102 runs became 103, 6:24 a kilometre, in the history after a restart (run 52601541779)"
+J21,iPhone,Walked in part,"Complete backup saved to the phone and the app erased, on screen. A small test file restored and a damaged one refused, on screen, by the release tests (run 52511149099). A full history through Apple's file window: not verified"
+S197,iPhone,Covered by automated tests only,"Question, result and refusal passed on screen in the release tests (run 52511149099) with a small file; not reached by the walks"

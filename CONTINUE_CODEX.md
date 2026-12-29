@@ -19,12 +19,18 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.39.0-test1 / 57 published, waiting for the owner
+## Current checkpoint — campaign 001 finished, waiting for the owner's review
+
+- Draft PR #124, branch `audit/campaign-001`: the whole published 0.39.0 assessed, nothing in the app changed. Start: `docs/assurance/campaign-001/README.md`.
+- **Do not** correct findings, merge #124, begin 0.40, activate Stage 2 or change PR #114 without the owner's word. Merge #124 only by squash: its history holds raw walk files.
+- Approved, but only after the review and as its own piece: V-1, reuse of the iPhone test app (`docs/assurance/VISUAL_VERIFICATION.md`).
+- Proposed next: 0.40, corrections only, C1-31 first (`docs/assurance/campaign-001/ROADMAP.md`).
+
+## Previous checkpoint — 0.39.0-test1 / 57 published
 
 - Published and verified on 29 December 2026: PR #122, `25f148265`. Evidence: `docs/technical-maturity-0.39/PUBLICATION_EVIDENCE.md`.
 - ARCH-03, ARCH-04, ARCH-05 and SEC-01 are resolved. **REL-03 only in part:** `25D-RELIABILITY.md` says what is still unknown.
-- Five versions since the last audit: `docs/assurance/ASSESSMENT_0_39.md` recommends a full campaign on the published 0.39. **The owner decides.**
-- **Do not** begin 0.40 or a campaign, activate Stage 2, or change PR #114 without the owner's word.
+- Five versions since the last audit: `docs/assurance/ASSESSMENT_0_39.md` recommended a full campaign on the published 0.39, which the owner approved.
 - For the next release: the update test must start from 0.39.0. A new shrinker or compiler version needs the optimised Android 15 tests, not only a build.
 
 ## Previous checkpoint — CI rationalisation, Stage 1 complete

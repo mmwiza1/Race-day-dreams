@@ -13,9 +13,9 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 | Features | 51 |
 | — changed since 0.39.0 | 0 |
 | Pages, dialogs and other surfaces | 178 |
-| — never walked on at least one platform | 26 |
+| — never walked on at least one platform | 27 |
 | — walked, but their feature has changed since that walk | 0 |
-| — evidence may still count, if unchanged code is proved | 152 |
+| — evidence may still count, if unchanged code is proved | 151 |
 | Journeys | 28 |
 | — not yet finished on both platforms | 9 |
 
@@ -28,15 +28,16 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 
 | Page | Platform | Reason recorded |
 | --- | --- | --- |
-| S013 Preview plan change | Android and iPhone | Android: Android: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data |
-| S042 Rebuild for the season | Android and iPhone | Android: Android: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan |
+| S013 Preview plan change | Android and iPhone | Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data |
+| S042 Rebuild for the season | Android and iPhone | Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan |
 | S103 Health measure detail | Android | Android: Needs sleep or heart readings, which backups leave out; check on a phone |
-| S116 End block and round editing | iPhone | iPhone: iPhone: iPhone: iPhone: Shared page, seen on Android; the iPhone block was started but not finished |
+| S116 End block and round editing | iPhone | iPhone: Shared page, seen on Android; the iPhone block was started but not finished |
 | S122 Write failed: reload | Android and iPhone | Android: Failed writes: 200 of 200 handled in tests; iPhone: Same shared code; failed writes in tests |
-| S204 Widget set-up from the launcher | iPhone | iPhone: iPhone: iPhone: iPhone: Needs a signed build |
-| S210 Widget: Stride | iPhone | iPhone: iPhone: iPhone: iPhone: Needs a signed build; drawn by the release's widget tests |
-| S213 Lock Screen widget | iPhone | iPhone: iPhone: iPhone: iPhone: Needs a signed build |
-| S222 Rest and reminder notifications | iPhone | iPhone: iPhone: iPhone: iPhone: Needs waiting with the screen off; phone check 7 |
+| S197 Restore confirmation and result | iPhone | iPhone: Question, result and refusal passed on screen in the release tests (run 52511149099) with a small file; not reached by the walks |
+| S204 Widget set-up from the launcher | iPhone | iPhone: Needs a signed build |
+| S210 Widget: Stride | iPhone | iPhone: Needs a signed build; drawn by the release's widget tests |
+| S213 Lock Screen widget | iPhone | iPhone: Needs a signed build |
+| S222 Rest and reminder notifications | iPhone | iPhone: Needs waiting with the screen off; phone check 7 |
 | S223 Old main activity | Android | Android: No athlete can reach it |
 | D01 Delete a body measurement | Android | Android: tests only |
 | D02 Run Now: repeat a group | Android and iPhone | Android: tests only; iPhone: tests only |
@@ -62,7 +63,7 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 | J08 Build a timed workout, do it, reuse it | Finished | Partly walked | iPhone: Built with blocks, started, first block; end of the block not reached by the walk |
 | J09 Log a past workout, edit it, delete it | Partly walked | Finished | Android: Logged and opened on screen; the deletion's effect by storage test |
 | J14 HYROX result | Tests only | Tests only | Android: Needs a race in the past; storage tests; iPhone: Needs a race in the past; storage tests |
-| J21 Back up, erase, restore | Partly walked | Partly walked | Android: Back up and restore walked in every part; erase: question opened, kept. Erasing by tests; iPhone: Backup page, file picker and erase question; the built-in history does not come from a backup file. Restoring by tests |
+| J21 Back up, erase, restore | Partly walked | Partly walked | Android: Back up and restore walked in every part; erase: question opened, kept. Erasing by tests; iPhone: Complete backup saved to the phone and the app erased, on screen. A small test file restored and a damaged one refused, on screen, by the release tests (run 52511149099). A full history through Apple's file window: not verified |
 | J22 Widget is set up and matches the app | Finished | Tests only | iPhone: Widgets need a signed build; the set-up page in the app was walked |
 | J23 Update from the previous version | Finished | Tests only | iPhone: No signed iPhone build exists; every change of the database by tests |
 | J24 Health data connected, denied and revoked | Partly walked | Partly walked | Android: Invented readings and permission page. Real Health Connect needs a phone; iPhone: Invented readings on all health pages; Apple's permission question needs a phone |

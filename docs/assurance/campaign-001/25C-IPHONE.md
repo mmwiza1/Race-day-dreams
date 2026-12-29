@@ -6,23 +6,17 @@ the app, and reads what the screen offers to VoiceOver. Nothing here is taken ov
 ## Pages
 
 <!-- IPAGES -->
-**131 of 150 pages, dialogs and other surfaces were opened**, and 51 of 51 features. 1,232 pictures were taken and looked at; 47 are dark and 111 use the largest text. Of the 28 newly found questions, 8 were opened. The other pages:
+**137 of 150 pages, dialogs and other surfaces were opened**, and 51 of 51 features. 1,404 pictures were taken and looked at; 55 are dark and 114 use the largest text. Of the 28 newly found questions, 13 were opened. The other pages:
 <!-- /IPAGES -->
 
 | Page | Why not |
 | --- | --- |
-| Starting choice (S001) | **Not verified.** |
-| Baseline: fill gaps (S003) | **Not verified.** iPhone has one baseline page |
-| Baseline: optional assessment (S004) | **Not verified.** Not linked from the iPhone set-up |
 | Preview plan change (S013) | **Not verified.** Appears only when the week's review suggests a change; none arose with this data |
-| Rebuild remaining programme (S022) | **Not verified.** Appears only after a plan's inputs change |
 | Rebuild for the season (S042) | **Not verified.** Appears only when a change of season needs a new plan |
 | Run Now: step editor (S061) | Not on iPhone. |
 | End block and round editing (S116) | **Not verified.** Shared page, seen on Android; the iPhone block was started but not finished |
 | Write failed: reload (S122) | Tests only. Same shared code; failed writes in tests |
-| Bouldering session (S171) | **Not verified.** |
-| Add or edit problem (S172) | **Not verified.** |
-| Bouldering review (S173) | **Not verified.** |
+| Restore confirmation and result (S197) | Tests only. Question, result and refusal passed on screen in the release tests (run 52511149099) with a small file; not reached by the walks |
 | Widget set-up from the launcher (S204) | **Not verified.** Needs a signed build |
 | Widget: Stride (S210) | **Not verified.** Needs a signed build; drawn by the release's widget tests |
 | Lock Screen widget (S213) | **Not verified.** Needs a signed build |
@@ -47,7 +41,9 @@ the app, and reads what the screen offers to VoiceOver. Nothing here is taken ov
 
 The same request gives the same workout on both: 20, 45 and 90 minutes gave 3, 5 and 10 exercises and an estimated 19, 44 and 84 minutes on each.
 
-@@IBACKUP@@
+**Backup.** A complete backup was saved to the phone's own files, and *Delete everything* emptied the app: 102 runs, 78 workouts and 13 climbing sessions became 0 (run 52605745481).
+The release tests, on the same source, restored a small file and refused a damaged one, both on screen (run 52511149099).
+**Not verified: a full history brought back through Apple's file window.** Three walks tried. The first two stopped because of the script; in the third, Apple's window did not save the file and the app said "Backup export cancelled". The storage tests restore full histories with the same code. A person can close the gap in five minutes: check I6 of the [checklist](DEVICE_CHECKLIST.md).
 
 ## The two open questions from 0.39
 
@@ -83,7 +79,7 @@ Above Android, below iPhone, with the same invented athlete: Home, Calendar, Pro
 | Missing on one platform | 0 | |
 | Confirmed defect | 8 | C1-11, C1-26, C1-31 (Android); C1-34, C1-37, C1-40 (iPhone); C1-38, C1-41 (both) |
 | External restriction | 5 | Widgets and Lock Screen need a signed build; health source; recording sign; app updates |
-| Unverified | 4 | Restoring a file on the iPhone screen, heart and sleep readings on Android, screen readers as heard, full phone on iPhone |
+| Unverified | 4 | A full history restored through Apple's file window, heart and sleep readings on Android, screen readers as heard, full phone on iPhone |
 
 In the 0.35 audit moving and skipping a run was missing on iPhone, and practice workouts never started there. Both work now.
 

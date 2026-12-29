@@ -18,7 +18,7 @@ Strength,Opening a recorded workout's editor,Workout options,Edit or delete work
 Calendar,List heading,Activity calendar,Activity history,"Equivalent, shown differently","x-history, tread-list",One name
 Data,Backup is readable text: said beside the button,Only under Privacy,Yes,Confirmed defect,C1-11,Follow iPhone
 Data,Looking for a new version,Asks the release page,"Not offered, and says so",External restriction,settings-updates,Keep
-Data,Restoring a file on screen,Walked in every part,Being walked; until then by tests,Unverified,25G,Finish the walk
+Data,Restoring a file on screen,Walked in every part,"Saved and erased on screen; a small file restored by the release tests; a full history not verified",Unverified,25C,Phone check I6
 Health,Source,Health Connect,Apple Health,External restriction,health,Keep
 Health,Sleep and heart readings,"Not in a backup, so not seen in the walks",Opened with invented readings,Unverified,S103,Check on a phone
 Widgets,Home Screen widgets,"Set up, placed and touched",Need a signed build; only the set-up page in the app was seen,External restriction,S204 S210 S213,Needs a signed build

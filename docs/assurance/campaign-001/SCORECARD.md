@@ -4,7 +4,7 @@
 
 The score says how good the app is. **Confidence says how well that is known.** A part nobody could try on a phone does not get a higher score for that, only a lower confidence.
 
-| Area | Weight | 0.35 | **0.39** | Confidence | Why it changed | Held back by |
+| Area | Weight | 0.35 | **0.39** | Sure | Why it changed | Held back by |
 | --- | ---: | ---: | ---: | --- | --- | --- |
 | Running | 8 | 76 | **79** | High | iPhone can move and skip runs; one goal form; unusual values are questioned | The long run stops growing (C1-02); nothing planned after the last race (C1-04); 24-minute sessions for a first 5K (C1-05) |
 | Strength | 8 | 72 | **78** | High | One programme maker; lengths kept or explained; six real gym sessions work | The plan hardly changes for months (C1-01); weighted bodyweight and bands never planned (C1-15, C1-16) |
@@ -44,7 +44,7 @@ The score says how good the app is. **Confidence says how well that is known.** 
 
 | | Android | iPhone |
 | --- | ---: | ---: |
-| Pages scored | 138 | 112 |
+| Pages scored | 138 | 120 |
 | Mean, all scored pages | 83 | 81 |
 
 Each page: [SCREEN_SCORES.md](SCREEN_SCORES.md). A feature's score is that of its area above; its pages show where it is weak.

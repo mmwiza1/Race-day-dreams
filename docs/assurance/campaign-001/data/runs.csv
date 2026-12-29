@@ -110,10 +110,11 @@ run,started,job,machine,result,minutes
 52593004013,2026-12-29T19:08,"android (tread, 35, seed c001-tread)",Linux,success,4.9
 52594114426,2026-12-29T19:14,"android (tread, 35, seed c001-tread)",Linux,success,4.6
 52594719412,2026-12-29T19:17,"ios (part1, iPhone-17, planned c001-iextra c001-six2 race c001-owner3 c001-leave)",Mac,success,24.6
-52594719412,2026-12-29T19:17,"ios (part2, iPhone-17, planned c001-gaps c001-gaps2 c001-gaps3)",Mac,never got a machine,0
-52594719412,2026-12-29T19:17,"ios (part3, iPhone-17, start u38b)",Mac,in_progress,0
+52594719412,2026-12-29T19:17,"ios (part2, iPhone-17, planned c001-gaps c001-gaps2 c001-gaps3)",Mac,success,24.8
+52594719412,2026-12-29T19:17,"ios (part3, iPhone-17, start u38b)",Mac,success,31.8
 52595133725,2026-12-29T19:20,"android (tread, 35, seed c001-tread)",Linux,success,5.5
 52596421973,2026-12-29T19:27,"android (tread, 35, seed c001-tread)",Linux,success,5.8
-52601541779,2026-12-29T19:56,"ios (tread, iPhone-17, c001-tread)",Mac,queued,0
+52601541779,2026-12-29T19:56,"ios (tread, iPhone-17, c001-tread)",Mac,success,9.8
 52601737326,2026-12-29T19:57,"ios (backup, iPhone-17, c001-backup)",Mac,success,10.9
-52605745481,2026-12-29T20:20,"ios (backup2, iPhone-17, c001-backup c001-iextra)",Mac,queued,0
+52605745481,2026-12-29T20:20,"ios (backup2, iPhone-17, c001-backup c001-iextra)",Mac,success,13.3
+52615544388,2026-12-29T21:16,"ios (backup3, iPhone-17, c001-backup)",Mac,success,11.2

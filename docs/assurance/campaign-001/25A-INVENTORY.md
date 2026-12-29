@@ -7,9 +7,9 @@ pictures and prints the counts, so the figures below cannot drift from the evide
 | | Android | iPhone |
 | --- | --- | --- |
 | Features: 51 | opened in this campaign 51 | opened in this campaign 51 |
-| Pages: 150 | opened in this campaign 144; covered by automated tests only 1; read in the source only 1; not on this platform 1; not verified 3 | opened in this campaign 131; covered by automated tests only 1; not on this platform 4; not verified 14 |
-| Questions found new: 28 | opened in this campaign 13; covered by automated tests only 15 | opened in this campaign 8; covered by automated tests only 20 |
-| Journeys: 28 | walked to the end 22; walked in part 4; covered by automated tests only 2 | walked to the end 15; walked in part 4; covered by automated tests only 4; not verified 5 |
+| Pages: 150 | opened in this campaign 144; covered by automated tests only 1; read in the source only 1; not on this platform 1; not verified 3 | opened in this campaign 137; covered by automated tests only 2; not on this platform 4; not verified 7 |
+| Questions found new: 28 | opened in this campaign 13; covered by automated tests only 15 | opened in this campaign 13; covered by automated tests only 15 |
+| Journeys: 28 | walked to the end 22; walked in part 4; covered by automated tests only 2 | walked to the end 20; walked in part 4; covered by automated tests only 4 |
 <!-- /COUNTS -->
 
 ## What the dispositions mean

@@ -26,7 +26,7 @@ Release engineering|5|85|88|High|Eleven of eleven planted faults stopped; files 
 def main():
     fields = ["area", "weight", "score_0_35", "score_0_39", "confidence", "why_changed", "held_back_by"]
     with open(OUT / "data/scorecard.csv", "w", newline="") as f: w = csv.writer(f, lineterminator="\n"); w.writerow(fields); w.writerows(ROWS)
-    print("| Area | Weight | 0.35 | **0.39** | Confidence | Why it changed | Held back by |\n| --- | ---: | ---: | ---: | --- | --- | --- |")
+    print("| Area | Weight | 0.35 | **0.39** | Sure | Why it changed | Held back by |\n| --- | ---: | ---: | ---: | --- | --- | --- |")
     for a, w, o, n, c, y, h in ROWS: print(f"| {a} | {w} | {o} | **{n}** | {c} | {y} | {h} |")
     total = lambda k: sum(int(r[1]) * int(r[k]) for r in ROWS) / sum(int(r[1]) for r in ROWS)
     print(f"\nWEIGHTS {sum(int(r[1]) for r in ROWS)} OLD {total(2):.1f} NEW {total(3):.1f}", file=sys.stderr)

@@ -28,7 +28,7 @@ The other links the brief names:
 
 ## The 18 journeys
 
-iPhone results are added when its walks finish; "tests" there means the shared code, which both platforms run.
+"Tests" means the shared code, which both platforms run.
 
 | | Journey | Expected | Android | iPhone |
 | ---: | --- | --- | --- | --- |
@@ -47,6 +47,6 @@ iPhone results are added when its walks finish; "tests" there means the shared c
 | 13 | Log past workouts | Six real sessions, as written | Six sessions read back; form walked. **Crooked list, a needless extra button** (C1-13, C1-26) | Six sessions read back; form and its draft walked, kept after closing. Crooked list (C1-13) |
 | 14 | Correct and delete | Everything follows | Table above; walked correct, invalid value, delete, keep | Walked: a run corrected, a wrong value refused, a workout edited, one deleted (78 to 77, still 77 after a restart) |
 | 15 | Import health data | Once only, never doubled | Import rules by tests; permission page walked. **Real data needs a phone** | Needs a signed app |
-| 16 | Back up and restore | Everything returns | Walked in every part; table above; signed updates ([25G](25G-DATA.md)) | Backup page, file picker, erase question walked; **restoring a file by tests only** |
+| 16 | Back up and restore | Everything returns | Walked in every part; table above; signed updates ([25G](25G-DATA.md)) | Backup saved and app erased; small file restored by the release tests; **full history not verified** |
 | 17 | Interrupted | Offered again, nothing lost | Walked run and gym after a kill; 40 kills during writes ([25G](25G-DATA.md)) | Walked run and gym after a restart: both offered again |
 | 18 | Offline | Everything works | The walks need no server; only the update check uses the internet ([25H](25H-TECHNICAL.md)) | No page of the walks needs the internet; the iPhone app does not check for updates at all |

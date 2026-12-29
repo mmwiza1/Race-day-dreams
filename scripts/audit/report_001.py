@@ -15,7 +15,12 @@ def body(name, title):
     return f"# {title}\n\n" + "\n".join(out).strip()
 def widths(m):
     rows = [[re.sub(r"[*`]|\]\(.*?\)", "", c) for c in l.strip().strip("|").split("|")] for l in m[0].strip().split("\n")]
-    n = max(3, len(rows[0])); size = [min(48, max([13 if n > 4 else 9] + [max([len(w) for w in r[i].split()] or [1]) + 2 for r in rows if len(r) > i] + [max(len(r[i]) for r in rows if len(r) > i)])) for i in range(len(rows[0]))]
+    if len(rows[0]) > 10:  # Too wide for a page: two tables, each with the first column.
+        cells = [[c.strip() for c in l.strip().strip("|").split("|")] for l in m[0].strip().split("\n")]; half = (len(cells[0]) + 1) // 2
+        two = ["\n".join("| " + " | ".join(c[:1] + part(c)) + " |" for c in cells) for part in (lambda c: c[1:half], lambda c: c[half:])]
+        return "\n\n".join(widths([t]) for t in two) + "\n"
+    cap = 36 if len(rows[0]) > 5 else 48
+    size = [round(min(cap, max(8, 1.7 * max([len(w) for r in rows if len(r) > i and not set(r[i].strip()) <= set("-: ") for w in r[i].split()] or [1]) + 3, max(len(r[i]) for r in rows if len(r) > i)))) for i in range(len(rows[0]))]
     L = m[0].split("\n"); a = [c.strip() for c in L[1].strip().strip("|").split("|")]
     L[1] = "|" + "|".join("-" * k + (":" if x.endswith(":") else "") for k, x in zip(size, a)) + "|"; return "\n".join(L)
 F = json.load(open(f"{D}/data/findings.json"))
@@ -43,6 +48,8 @@ for s in d.sections: s.page_width, s.page_height, s.left_margin, s.right_margin 
 for t in d.tables:
     lens = [min(60, max(8, max(len(c.text) for c in col.cells))) for col in t.columns]; W = 174; low = min(16, W / len(lens)); t.autofit = False
     w = [max(low, W * x / sum(lens)) for x in lens]; w = [x * W / sum(w) for x in w]
+    words = [max([len(x) for c in col.cells for x in c.text.split()] or [1]) for col in t.columns]; full = [max(len(c.text) for c in col.cells) for col in t.columns]
+    z = [min(36 if len(full) > 5 else 48, max(8, 1.7 * a + 3, b)) for a, b in zip(words, full)]; w = [174 * x / sum(z) for x in z]
     for i, col in enumerate(t.columns):
         col.width = Mm(w[i])
         for c in col.cells: c.width = Mm(w[i])

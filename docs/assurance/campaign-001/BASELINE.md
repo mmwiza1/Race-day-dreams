@@ -80,11 +80,12 @@ owner:** the nine pictures, attached to a message.
 | 52592977711 | ios tread | 1 success |
 | 52593004013 | android tread | 1 success |
 | 52594114426 | android tread | 1 success |
-| 52594719412 | ios part1, ios part2, ios part3 | 1 success, 1 never got a machine, 1 in_progress |
+| 52594719412 | ios part1, ios part2, ios part3 | 3 success |
 | 52595133725 | android tread | 1 success |
 | 52596421973 | android tread | 1 success |
-| 52601541779 | ios tread | 1 queued |
+| 52601541779 | ios tread | 1 success |
 | 52601737326 | ios backup | 1 success |
-| 52605745481 | ios backup2 | 1 queued |
+| 52605745481 | ios backup2 | 1 success |
+| 52615544388 | ios backup3 | 1 success |
 
 `success` means the machine finished. Whether each walk passed was read in its own log: [pictures.csv](data/pictures.csv), column `walk_finished`. Minutes: [runs.csv](data/runs.csv).

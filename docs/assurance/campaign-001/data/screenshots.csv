@@ -1,5 +1,6 @@
 file,platform,screen,state,theme,text,size,build,findings,run,walk
 screenshots/android-climb-problem-1.webp,Android,S172,Populated,Light,Normal,Phone,0.39.0-test1 / 57,C1-12,52536409972,start-climb
+screenshots/iphone-climb-problem-1.webp,iPhone,S172,Populated,Light,Normal,Phone,"0.39.0-test1 / 57, simulator build of the same commit",C1-12,52594719412,start-climb
 screenshots/android-k-choose-light.webp,Android,S128,Populated,Light,Normal,Phone,0.39.0-test1 / 57,C1-13,52541899927,k-choose-light
 screenshots/android-o-choose-small-keyboard.webp,Android,S128,Populated,Light,Normal,720x1280,0.39.0-test1 / 57,C1-13,52544938007,o-small
 screenshots/android-run-paused.webp,Android,S064,Paused,Light,Normal,Phone,0.39.0-test1 / 57,C1-21,52536409972,run-gps
@@ -32,11 +33,14 @@ screenshots/android-h-zone-before-2.webp,Android,S010,Populated,Light,Normal,Pho
 screenshots/android-s-huge-home-6.webp,Android,S010,Populated,Dark,200%,Phone,0.39.0-test1 / 57,C1-37,52536409972,s-dark-large
 screenshots/iphone-s-huge-home-6.webp,iPhone,S010,Populated,Dark,Largest,Phone,"0.39.0-test1 / 57, simulator build of the same commit",C1-37,52551191018,s-dark-large
 screenshots/android-tread-again.webp,Android,,Populated,Light,Normal,Phone,0.39.0-test1 / 57,C1-38,52596421973,t-treadmill
-screenshots/iphone-tread-again.webp,iPhone,,Populated,Light,Normal,Phone,"0.39.0-test1 / 57, simulator build of the same commit",C1-38,52592977711,t-treadmill
+screenshots/iphone-tread-again.webp,iPhone,,Populated,Light,Normal,Phone,"0.39.0-test1 / 57, simulator build of the same commit",C1-38,52601541779,t-treadmill
 screenshots/android-tread-filled.webp,Android,,Populated,Light,Normal,Phone,0.39.0-test1 / 57,C1-39,52596421973,t-treadmill
-screenshots/iphone-tread-filled.webp,iPhone,,Populated,Light,Normal,Phone,"0.39.0-test1 / 57, simulator build of the same commit",C1-39,52592977711,t-treadmill
+screenshots/iphone-tread-filled.webp,iPhone,,Populated,Light,Normal,Phone,"0.39.0-test1 / 57, simulator build of the same commit",C1-39,52601541779,t-treadmill
 screenshots/android-length-45-1.webp,Android,S112,Populated,Light,Normal,Phone,0.39.0-test1 / 57,C1-40,52536409972,length-45
 screenshots/iphone-length-45-1.webp,iPhone,S112,Populated,Light,Normal,Phone,"0.39.0-test1 / 57, simulator build of the same commit",C1-40,52551191018,length-45
+screenshots/android-start-choice-1.webp,Android,S001,Populated,Light,Normal,Phone,0.39.0-test1 / 57,C1-41,52536409972,start-choice
+screenshots/iphone-start-choice-1.webp,iPhone,S001,Populated,Light,Normal,Phone,"0.39.0-test1 / 57, simulator build of the same commit",C1-41,52594719412,start-choice
+screenshots/iphone-b-erased.webp,iPhone,,Populated,Light,Normal,Phone,"0.39.0-test1 / 57, simulator build of the same commit",C1-41,52605745481,b-roundtrip
 screenshots/android-s-home-1.webp,Android,S010,Populated,Light,Normal,840x1400,0.39.0-test1 / 57,,52536409972,s-pages
 screenshots/android-s-calendar-1.webp,Android,S031,Populated,Light,Normal,Phone,0.39.0-test1 / 57,,52536409972,s-calendar
 screenshots/android-s-progress-1.webp,Android,S090,Populated,Light,Normal,Phone,0.39.0-test1 / 57,,52536409972,s-progress

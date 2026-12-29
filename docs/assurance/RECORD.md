@@ -8,10 +8,16 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 | --- | --- |
 | Last comprehensive assurance | Post-0.35 audit with checkpoint 20I, on **0.35.0**, December 2026 |
 | Published app versions since | **5 of 5**: 0.35.1, 0.36.0, 0.37.0, 0.38.0, 0.39.0 |
-| Assessment | [Made for 0.39.0](ASSESSMENT_0_39.md). Approved: [campaign 001](campaign-001/README.md) is under way |
+| Assessment | [Made for 0.39.0](ASSESSMENT_0_39.md). [Campaign 001](campaign-001/README.md) on 0.39.0 is finished; its report waits for the owner |
 | Open deferrals | None |
 
 ## Entries
+
+### 29 December 2026 — campaign 001 finished, waiting for review
+
+- **Result:** [summary](campaign-001/SUMMARY.md). Nothing critical or high. What stays unverified is named there.
+- **Asked of the owner:** the decisions in the [roadmap](campaign-001/ROADMAP.md#decisions-for-the-owner) and in [25K](campaign-001/25K-STRENGTH-REQUIREMENTS.md).
+- **Next campaign:** assess after five more published versions. Advised earlier: a small one for coaching and storage after 0.42.
 
 ### 29 December 2026 — looking and using; reuse of the iPhone test app
 

@@ -85,7 +85,7 @@ put("SUMMARY.md", f"""# Summary
 
 **The published 0.39.0 is a sound app: {w:.0f} of 100, against {o:.0f} for 0.35 on the same scale.** No fault was found that loses saved training, leaks data or endangers an athlete. The weakest part is not a fault: **once a plan reaches its ceiling, it hardly develops for months.**
 
-**This is not complete coverage.** No real phone was used. {len(nv('Android'))} pages on Android and {len(nv('iPhone'))} on iPhone were not verified, and the iPhone app was tried only in a simulator, built from the released source.
+**This is not complete coverage.** No real phone was used. {len(nv('Android'))} pages on Android and {len(nv('iPhone'))} on iPhone were not verified, and the iPhone app was tried only in a simulator, built from the released source. A full history was not restored there through Apple's file window; a small one was.
 
 ## What to know
 
@@ -112,7 +112,7 @@ There are {sev['Critical']} critical, {sev['High']} high and {sev['Low']} low on
 | Pages, dialogs and other surfaces found | {tot('Pages')} and {tot('Questions found new')} questions the old list had missed; {und:,} different combinations of page, state, theme, text size and platform were pictured |
 | Opened and used, Android | {g('Pages', 'Android', OP)} pages, {g('Questions found new', 'Android', OP)} questions |
 | Opened and used, iPhone | {g('Pages', 'iPhone', OP)} pages, {g('Questions found new', 'iPhone', OP)} questions |
-| Known from tests or source only | Android {g('Pages', 'Android', TE) + g('Pages', 'Android', SO)} pages, {g('Questions found new', 'Android', TE)} questions. iPhone {g('Pages', 'iPhone', TE)} page, {g('Questions found new', 'iPhone', TE)} questions |
+| Known from tests or source only | Android {g('Pages', 'Android', TE) + g('Pages', 'Android', SO)} pages, {g('Questions found new', 'Android', TE)} questions. iPhone {g('Pages', 'iPhone', TE)} pages, {g('Questions found new', 'iPhone', TE)} questions |
 | Not on that platform | Android {g('Pages', 'Android', NO)}, iPhone {g('Pages', 'iPhone', NO)} |
 | **Not verified** | Android {len(nv('Android'))}, iPhone {len(nv('iPhone'))} |
 | Journeys, Android | {g('Journeys', 'Android', EN)} to the end, {g('Journeys', 'Android', PA)} in part, {g('Journeys', 'Android', TE)} by tests only, {g('Journeys', 'Android', NV)} not verified |

@@ -4,11 +4,11 @@
 
 | | Linux | Mac |
 | --- | ---: | ---: |
-| Jobs that ran | 72 | 15 |
-| Minutes | 1,204 | 480 |
-| of these, in jobs that finished | 948 | 419 |
+| Jobs that ran | 72 | 20 |
+| Minutes | 1,204 | 571 |
+| of these, in jobs that finished | 948 | 510 |
 
-28 further requests **never got a machine** (GitHub had no Mac free). They cost no minutes, count as no evidence, and were asked for again. Every job, once: [runs.csv](data/runs.csv). Pushes used `[skip ci]`; no release check ran for this campaign.
+27 further requests **never got a machine** (GitHub had no Mac free). They cost no minutes, count as no evidence, and were asked for again. Every job, once: [runs.csv](data/runs.csv). Pushes used `[skip ci]`; no release check ran for this campaign.
 
 For comparison, the checks of the last three releases: 0.37 292 Linux and 181 Mac minutes, 0.38 470 and 326, 0.39 461 and 287.
 
@@ -28,4 +28,4 @@ An iPhone walk of an earlier commit (52491834087) was **not** counted.
 
 ## Kept, and not kept
 
-The report, the lists and a small choice of pictures are in the repository. All 3,504 pictures are listed in [pictures.csv](data/pictures.csv) with their run; GitHub keeps the files for 90 days. The chosen ones: [screenshots.csv](data/screenshots.csv).
+The report, the lists and a small choice of pictures are in the repository. All 3,676 pictures are listed in [pictures.csv](data/pictures.csv) with their run; GitHub keeps the files for 90 days. The chosen ones: [screenshots.csv](data/screenshots.csv).

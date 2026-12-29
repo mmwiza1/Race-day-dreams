@@ -3,7 +3,7 @@
 import collections, csv, re, subprocess, sys
 sys.path.insert(0, "scripts/audit"); import coverage as K
 P = "docs/assurance/coverage.csv"; D = "docs/assurance/campaign-001/data/coverage.csv"; V = "0.39.0"
-R = csv.DictReader(open(P)); base = [r for r in R if not re.fullmatch(r"D\d\d", r["id"])]; F = R.fieldnames
+R = csv.DictReader(subprocess.run(["git", "show", "78957e4ee:docs/assurance/coverage.csv"], capture_output=True, text=True, check=True).stdout.splitlines(True)); base = [r for r in R if not re.fullmatch(r"D\d\d", r["id"])]; F = R.fieldnames
 now = {(r["id"], r["platform"]): r for r in csv.DictReader(open(D))}
 WORD = {"Walked to the end": "Finished", "Walked in part": "Partly walked", "Covered by automated tests only": "Tests only", "Not verified": "Not verified"}
 for r in base:

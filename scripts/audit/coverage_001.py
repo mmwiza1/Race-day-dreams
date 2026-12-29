@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """Audit only, campaign 001: one final disposition for every feature, page, question and journey, on each platform.
 
-Reads docs/assurance/coverage.csv, the campaign's pictures.csv and the notes below; writes data/coverage.csv and prints the counts.
+Reads docs/assurance/coverage.csv as it was before the campaign, the campaign's pictures.csv and the notes below; writes data/coverage.csv and prints the counts.
 "Opened" always means: the published app (Android) or the simulator app of the same commit (iPhone) showed it in this campaign, and the picture is kept by GitHub."""
-import collections, csv, pathlib, sys
+import collections, csv, pathlib, subprocess, sys
 ROOT = pathlib.Path(__file__).resolve().parents[2]; HERE = ROOT / "docs/assurance/campaign-001"
 FULL, PART, OPEN, TEST, OLD, SOURCE, NONE, NA = "Walked to the end", "Walked in part", "Opened in this campaign", "Covered by automated tests only", "Earlier walk, same code since", "Read in the source only", "Not verified", "Not on this platform"
 # Questions and pop-ups the inventory did not list, found by reading every dialog in the source: id, name, feature, pictures that show it, tests or reason.
@@ -42,7 +42,7 @@ def main():
         stem = r["picture"].rsplit("-", 1)[0] if r["picture"].rsplit("-", 1)[-1].isdigit() else r["picture"]
         names[r["platform"]].add(stem)
         for s in r["screens"].split(): seen[r["platform"]][s].append(r)
-    rows = []; base = [r for r in csv.DictReader(open(ROOT / "docs/assurance/coverage.csv")) if r["id"][0] != "D"]; notes = HERE / "data/coverage-notes.csv"
+    rows = []; base = [r for r in csv.DictReader(subprocess.run(["git", "show", "78957e4ee:docs/assurance/coverage.csv"], capture_output=True, text=True, check=True).stdout.splitlines(True)) if r["id"][0] != "D"]; notes = HERE / "data/coverage-notes.csv"
     note = {(r["id"], r["platform"]): r for r in csv.DictReader(open(notes))} if notes.exists() else {}
     where = collections.defaultdict(list)
     for r in base:

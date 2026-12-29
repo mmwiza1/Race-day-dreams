@@ -3672,3 +3672,6 @@ baseline-assess-2,iPhone,S004,baseline-assess,yes,"Hybrid, 26 weeks",Populated,L
 baseline-assess-3,iPhone,S004,baseline-assess,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
 baseline-assess-4,iPhone,S004,baseline-assess,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
 baseline-fill-1,iPhone,S003,baseline-fill,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
+b-export-place,iPhone,,b-roundtrip,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52615544388,walk-ios-backup3
+b-export,iPhone,,b-roundtrip,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52615544388,walk-ios-backup3
+b-exported,iPhone,,b-roundtrip,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52615544388,walk-ios-backup3
