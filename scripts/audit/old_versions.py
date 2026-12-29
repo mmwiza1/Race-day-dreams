@@ -1,0 +1,93 @@
+#!/usr/bin/env python3
+"""Audit only: real updates from published versions to the audited one, on a rootable emulator.
+
+Usage: old_versions.py OUT SEED.tar.gz each VERSION...   every version straight to app.apk
+       old_versions.py OUT SEED.tar.gz chain VERSION...  one phone, updated through every version
+
+`each` first runs the release's own check (verify-signed-upgrade.sh: invented data in every table that
+version had). Where the old version cannot take that data, the attempt is reported as it failed, and a
+smaller one follows: only runs, weights and settings. The two are never reported as the same thing."""
+import json, os, pathlib, shutil, subprocess, sys, tarfile, time
+OUT, SEED, MODE, VERSIONS = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4:]
+HERE = pathlib.Path(__file__).resolve().parents[2]; PKG = "org.racedaydreams"; DATA = f"/data/data/{PKG}"
+SITE = "https://github.com/mmwiza1/Race-day-dreams/releases/download/development/"
+OUT.mkdir(parents=True, exist_ok=True); LOG = open(OUT / "log.txt", "a", buffering=1)
+PLAIN = ("activities", "activity_annotations", "shoes", "manual_results", "best_efforts", "run_responses", "run_feedback", "settings", "user_profile", "race_goal", "training_preferences", "availability_day", "body_heights", "health_observations", "android_metadata")
+def log(t): LOG.write(t + "\n"); print(t, flush=True)
+def run(*a, t=240): r = subprocess.run(a, capture_output=True, text=True, timeout=t, errors="replace"); return r.returncode, r.stdout + r.stderr
+def sh(c): return run("adb", "shell", c)[1].strip()
+def need(ok, why):
+    if not ok: raise RuntimeError(why)
+def fetch(v):
+    name = f"Race-Day-Dreams-{v}-test1.apk"
+    if not pathlib.Path(name).exists():
+        for f in (name, name + ".sha256"): need(run("curl", "-fsSLO", "--retry", "3", SITE + f)[0] == 0, "no file " + f)
+        need(run("sha256sum", "-c", name + ".sha256")[0] == 0, "checksum of " + name)
+    return name
+def snap(name):
+    d = OUT / name; shutil.rmtree(d, ignore_errors=True); d.mkdir()
+    for p in ("databases", "shared_prefs", "no_backup"): run("adb", "pull", f"{DATA}/{p}", str(d))
+    code, text = run("python3", str(HERE / "scripts/upgrade-snapshot.py"), "snapshot", str(d), str(OUT / (name + ".json"))); need(code == 0, text)
+    s = json.load(open(OUT / (name + ".json"))); return s, text.strip()
+def launch(what):
+    run("adb", "logcat", "-c"); a = sh(f"cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.LAUNCHER {PKG} | tail -1")
+    sh(f"am start -W -n {a}")
+    for _ in range(60):
+        if f"{PKG}/" in sh("dumpsys window | grep mCurrentFocus"): break
+        time.sleep(1)
+    else: raise RuntimeError(what + " never showed its window")
+    time.sleep(8); need(sh(f"pidof {PKG}"), what + " is not running")
+    crash = run("adb", "logcat", "-d", "-b", "crash")[1]; need(f"Process: {PKG}" not in crash, what + " crashed\n" + crash[:3000])
+def picture(name): (OUT / f"{name}.png").write_bytes(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+def small_seed(v):
+    """The seed without what an old version could not read, in that version's own schema."""
+    import sqlite3
+    launch(v + " empty"); sh(f"am force-stop {PKG}"); e, f = OUT / "empty", OUT / "fixture"
+    for d in (e, f): shutil.rmtree(d, ignore_errors=True); d.mkdir()
+    run("adb", "pull", DATA + "/databases", str(e)); tarfile.open(SEED).extractall(f, filter="data")
+    code, text = run("python3", str(HERE / "scripts/upgrade-snapshot.py"), "match-schema", str(f), str(e)); need(code == 0, "seed does not fit: " + text[-600:])
+    db = next((f / "databases").glob("*.db")); c = sqlite3.connect(db); c.execute("PRAGMA foreign_keys=OFF")
+    kept = {}
+    for (t,) in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall():
+        if t not in PLAIN: c.execute(f'DELETE FROM "{t}"')
+        else: kept[t] = c.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0]
+    # Rows an empty installation has itself, such as choices with one fixed row.
+    o = sqlite3.connect(next((e / "databases").glob("*.db")))
+    for (t,) in o.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall():
+        if t in PLAIN: continue
+        for r in o.execute(f'SELECT * FROM "{t}"').fetchall(): c.execute(f'INSERT INTO "{t}" VALUES ({",".join("?" * len(r))})', r)
+    c.commit(); c.execute("PRAGMA wal_checkpoint(TRUNCATE)"); c.close()
+    for x in db.parent.glob("*-*"): x.unlink()
+    sh(f"rm -rf {DATA}/databases"); run("adb", "push", str(f / "databases"), DATA + "/")
+    sh(f"chown -R $(stat -c %u:%g {DATA}) {DATA}/databases; restorecon -R {DATA}"); log(f"  small data in {v}: {kept}")
+def update(v, apk):
+    first = sh(f"dumpsys package {PKG} | grep -m1 firstInstallTime"); code, text = run("adb", "install", "-r", apk); need("Success" in text, f"{v}: update refused: {text[-300:]}")
+    need(sh(f"dumpsys package {PKG} | grep -m1 firstInstallTime") == first, "reinstalled")
+def compare(a, b):
+    code, text = run("python3", str(HERE / "scripts/upgrade-snapshot.py"), "compare", str(OUT / (a + ".json")), str(OUT / (b + ".json")), "--mode", "preserved"); return code == 0, text.strip()[-900:]
+def begin(v): run("adb", "uninstall", PKG); need("Success" in run("adb", "install", fetch(v))[1], v + " did not install")
+def version(s): return next(d["user_version"] for n, d in s["databases"].items() if n.endswith(".db"))
+run("adb", "root"); run("adb", "wait-for-device"); results = []
+if MODE == "each":
+    for v in VERSIONS:
+        t = time.time(); row = {"version": v}
+        try:
+            code, text = run("sh", str(HERE / "scripts/verify-signed-upgrade.sh"), fetch(v), "app.apk", SEED, str(HERE / "config/android-signing-certificate.sha256"), t=600)
+            (OUT / f"{v}-full.txt").write_text(text); row["full"] = "passed" if code == 0 else "FAILED: " + " | ".join(text.strip().splitlines()[-3:])[-500:]
+            if code:
+                begin(v); small_seed(v); launch(v + " with data"); picture(v + "-old"); sh(f"am force-stop {PKG}"); s, _ = snap("before"); row["schema"] = version(s)
+                update(v, "app.apk"); launch("updated from " + v); picture(v + "-new"); sh(f"am force-stop {PKG}"); snap("after"); ok, text = compare("before", "after")
+                row["small"] = "passed" if ok else "FAILED: " + text
+        except Exception as e: row["small" if "full" in row else "full"] = "FAILED: " + str(e)[:1500]
+        row["seconds"] = round(time.time() - t); results.append(row); log(json.dumps(row))
+else:
+    begin(VERSIONS[0]); small_seed(VERSIONS[0]); launch(VERSIONS[0]); sh(f"am force-stop {PKG}"); snap("start")
+    for v in VERSIONS[1:] + ["audited"]:
+        row = {"version": v}
+        try:
+            update(v, "app.apk" if v == "audited" else fetch(v)); launch(v); picture("chain-" + v); sh(f"am force-stop {PKG}"); s, text = snap("now"); row["schema"] = version(s)
+            ok, text = compare("start", "now"); row["kept"] = "every first row" if ok else text
+        except Exception as e: row["kept"] = "FAILED: " + str(e)[:1500]
+        results.append(row); log(json.dumps(row))
+(OUT / "results.json").write_text(json.dumps(results, indent=1))
+for d in ("empty", "fixture", "before", "after", "now", "start"): shutil.rmtree(OUT / d, ignore_errors=True)
