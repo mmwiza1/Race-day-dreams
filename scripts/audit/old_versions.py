@@ -35,26 +35,31 @@ def launch(what):
     for _ in range(60):
         if f"{PKG}/" in sh("dumpsys window | grep mCurrentFocus"): break
         time.sleep(1)
-    else: raise RuntimeError(what + " never showed its window")
+    else: raise RuntimeError(what + " never showed its window; " + sh("dumpsys window | grep mCurrentFocus") + " " + run("adb", "logcat", "-d", "-b", "crash")[1][:1200])
     time.sleep(8); need(sh(f"pidof {PKG}"), what + " is not running")
     crash = run("adb", "logcat", "-d", "-b", "crash")[1]; need(f"Process: {PKG}" not in crash, what + " crashed\n" + crash[:3000])
 def picture(name): (OUT / f"{name}.png").write_bytes(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
-def small_seed(v):
-    """The seed without what an old version could not read, in that version's own schema."""
+def small_seed(v, whole=False):
+    """The seed in the version's own schema; unless `whole`, without what an old version could not read."""
     import sqlite3
-    launch(v + " empty"); sh(f"am force-stop {PKG}"); e, f = OUT / "empty", OUT / "fixture"
+    launch(v + " empty")
+    for _ in range(40):
+        if "racedaydreams.db" in sh(f"ls {DATA}/databases"): break
+        time.sleep(1)
+    time.sleep(3); sh(f"am force-stop {PKG}")
+    e, f = OUT / "empty", OUT / "fixture"
     for d in (e, f): shutil.rmtree(d, ignore_errors=True); d.mkdir()
     run("adb", "pull", DATA + "/databases", str(e)); tarfile.open(SEED).extractall(f, filter="data")
     code, text = run("python3", str(HERE / "scripts/upgrade-snapshot.py"), "match-schema", str(f), str(e)); need(code == 0, "seed does not fit: " + text[-600:])
     db = next((f / "databases").glob("*.db")); c = sqlite3.connect(db); c.execute("PRAGMA foreign_keys=OFF")
     kept = {}
     for (t,) in c.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall():
-        if t not in PLAIN: c.execute(f'DELETE FROM "{t}"')
+        if t not in PLAIN and not whole: c.execute(f'DELETE FROM "{t}"')
         else: kept[t] = c.execute(f'SELECT count(*) FROM "{t}"').fetchone()[0]
     # Rows an empty installation has itself, such as choices with one fixed row.
     o = sqlite3.connect(next((e / "databases").glob("*.db")))
     for (t,) in o.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall():
-        if t in PLAIN: continue
+        if t in PLAIN or whole: continue
         for r in o.execute(f'SELECT * FROM "{t}"').fetchall(): c.execute(f'INSERT INTO "{t}" VALUES ({",".join("?" * len(r))})', r)
     # Rows that pointed at what was left out go too, so the data is whole before the app sees it.
     while bad := {(r[0], r[1]) for r in c.execute("PRAGMA foreign_key_check")}:
@@ -63,7 +68,7 @@ def small_seed(v):
     c.commit(); c.execute("PRAGMA wal_checkpoint(TRUNCATE)"); c.close()
     for x in db.parent.glob("*-*"): x.unlink()
     sh(f"rm -rf {DATA}/databases"); run("adb", "push", str(f / "databases"), DATA + "/")
-    sh(f"chown -R $(stat -c %u:%g {DATA}) {DATA}/databases; restorecon -R {DATA}"); log(f"  small data in {v}: {kept}")
+    sh(f"chown -R $(stat -c %u:%g {DATA}) {DATA}/databases; restorecon -R {DATA}"); log(f"  {'whole' if whole else 'small'} data in {v}: {sum(kept.values())} rows, {sum(1 for x in kept.values() if x)} tables")
 def update(v, apk):
     first = sh(f"dumpsys package {PKG} | grep -m1 firstInstallTime"); code, text = run("adb", "install", "-r", apk); need("Success" in text, f"{v}: update refused: {text[-300:]}")
     need(sh(f"dumpsys package {PKG} | grep -m1 firstInstallTime") == first, "reinstalled")
@@ -77,12 +82,15 @@ if MODE == "each":
         t = time.time(); row = {"version": v}
         try:
             code, text = run("sh", str(HERE / "scripts/verify-signed-upgrade.sh"), fetch(v), "app.apk", SEED, str(HERE / "config/android-signing-certificate.sha256"), t=600)
-            (OUT / f"{v}-full.txt").write_text(text); row["full"] = "passed" if code == 0 else "FAILED: " + " | ".join(text.strip().splitlines()[-3:])[-500:]
-            if code:
-                begin(v); small_seed(v); launch(v + " with data"); picture(v + "-old"); sh(f"am force-stop {PKG}"); s, _ = snap("before"); row["schema"] = version(s)
-                update(v, "app.apk"); launch("updated from " + v); picture(v + "-new"); sh(f"am force-stop {PKG}"); snap("after"); ok, text = compare("before", "after")
-                row["small"] = "passed" if ok else "FAILED: " + text
-        except Exception as e: row["small" if "full" in row else "full"] = "FAILED: " + str(e)[:1500]
+            (OUT / f"{v}-full.txt").write_text(text); row["full"] = "passed" if code == 0 else "FAILED: " + " | ".join(x for x in text.splitlines() if "FAILED" in x)[-1500:]
+            for size in ("whole", "small") if code else ():  # The release's check waits for a record only 0.26.1 and later write.
+                try:
+                    begin(v); small_seed(v, size == "whole"); launch(v + " with data"); picture(f"{v}-{size}-old"); sh(f"am force-stop {PKG}"); s, _ = snap("before"); row["schema"] = version(s)
+                    update(v, "app.apk"); launch("updated from " + v); picture(f"{v}-{size}-new"); sh(f"am force-stop {PKG}"); snap("after"); ok, text = compare("before", "after")
+                    row[size] = "passed" if ok else "FAILED: " + text
+                except Exception as e: row[size] = "FAILED: " + str(e)[:1500]
+                if row[size] == "passed": break
+        except Exception as e: row["full"] = "FAILED: " + str(e)[:1500]
         row["seconds"] = round(time.time() - t); results.append(row); log(json.dumps(row))
 else:
     begin(VERSIONS[0]); small_seed(VERSIONS[0]); launch(VERSIONS[0]); sh(f"am force-stop {PKG}"); snap("start")
@@ -95,4 +103,4 @@ else:
         results.append(row); log(json.dumps(row))
 (OUT / "results.json").write_text(json.dumps(results, indent=1))
 for d in ("empty", "fixture", "before", "after", "now", "start"): shutil.rmtree(OUT / d, ignore_errors=True)
-if any("FAILED" in str(r.get("small", r.get("full", ""))) or MODE == "chain" and r.get("kept") != "every first row" for r in results): sys.exit("not every update passed")
+if any(MODE == "each" and "passed" not in (r.get("full"), r.get("whole"), r.get("small")) or MODE == "chain" and r.get("kept") != "every first row" for r in results): sys.exit("not every update passed")
