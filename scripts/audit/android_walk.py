@@ -78,6 +78,18 @@ def reset(o):
     sh("cmd", "uimode", "night", "yes" if o.get("theme") == "dark" else "no")
     sh("settings", "put", "system", "font_scale", {"huge": "2.0", "big": "1.5"}.get(o.get("text", ""), "1.0"))
     sh("wm", "size", o.get("size", "reset")); sh("input", "keyevent", "KEYCODE_WAKEUP"); time.sleep(.5)
+def perf(name):
+    """Start-up, tabs, memory and size with the data now in the app. An emulator's numbers compare sizes of data, not phones."""
+    cold = []
+    for _ in range(6):
+        sh("am", "force-stop", PKG); time.sleep(2); m = re.search(r"TotalTime: (\d+)", sh("am", "start", "-W", "-n", PKG + "/.coach.CoachActivity")); time.sleep(6); cold.append(int(m[1]) if m else -1)
+    log(f"  PERF {name} cold start ms, first left out: {sorted(cold[1:])}")
+    for t in ("Plan", "Strength", "Progress", "Home") * 2:
+        sh("dumpsys", "gfxinfo", PKG, "reset"); run("tab:" + t); time.sleep(3); g = sh("dumpsys", "gfxinfo", PKG)
+        log(f"  PERF {name} tab {t} " + " ".join(re.findall(r"(?:Total frames rendered|Janky frames|90th percentile|99th percentile): [^\n(]*", g)[:4]))
+    log(f"  PERF {name} memory " + " ".join(re.findall(r"TOTAL PSS: +\d+|TOTAL RSS: +\d+", sh("dumpsys", "meminfo", PKG))))
+    log(f"  PERF {name} database " + sh(f"ls -l /data/data/{PKG}/databases | awk '{{print $5, $NF}}' | tr '\\n' ' '"))
+    e = sh(f"grep -hE 'uration|illis|_ms' /data/data/{PKG}/no_backup/diagnostics/events.jsonl | tail -60"); log("  PERF " + name + " events\n" + e)
 def run(s):
     c, _, a = s.partition(":")
     if c in ("tap", "tapx", "stap", "stapx"): tap(a, c.endswith("x"), c[0] == "s")
@@ -137,6 +149,7 @@ def run(s):
     elif c == "rotate": sh("settings", "put", "system", "accelerometer_rotation", "0"); sh("settings", "put", "system", "user_rotation", "1" if a == "left" else "0"); time.sleep(2)
     elif c == "url": log("  " + sh("am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", f"'{a}'", PKG)[-160:]); time.sleep(2)
     elif c == "host": host(a)
+    elif c == "perf": perf(a)
     elif c == "shell": log("  " + sh(a)[:1500])
     else: raise Stop("unknown step " + c)
 def host(a):
