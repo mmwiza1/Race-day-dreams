@@ -1,0 +1,9 @@
+change	answers that changed	same after reopening	back to the start when undone
+nothing	[]	true	
+gym workout deleted, then put back	[history, gym volume, next weight, recovery]	true	yes
+gym workout 40 kg heavier, then corrected	[gym bests, gym volume, next weight]	true	yes
+newest run deleted	[history, running baseline]	true	
+run that holds a best deleted	[history, running bests, running baseline]	true	
+run corrected to half the distance	[running baseline]	true	
+restored: answers that differ from the original	[]		
+restored into an empty app	[]	true	
