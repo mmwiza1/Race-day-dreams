@@ -7,11 +7,16 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 | | |
 | --- | --- |
 | Last comprehensive assurance | Post-0.35 audit with checkpoint 20I, on **0.35.0**, December 2026 |
-| Published app versions since | **4 of 5**: 0.35.1, 0.36.0, 0.37.0, 0.38.0 |
-| Next assessment | When **0.39** is published and verified |
+| Published app versions since | **5 of 5**: 0.35.1, 0.36.0, 0.37.0, 0.38.0, 0.39.0 |
+| Assessment | [Made for 0.39.0](ASSESSMENT_0_39.md). Waiting for the owner's decision |
 | Open deferrals | None |
 
 ## Entries
+
+### 29 December 2026 — assessment after five versions
+
+- **Recommended:** a full campaign on the published 0.39.0-test1 / 57, before new features. Reasons, scope and cost: [ASSESSMENT_0_39.md](ASSESSMENT_0_39.md).
+- **Decision:** none yet. Nothing has been started.
 
 ### 28 December 2026 — programme adopted by the owner
 

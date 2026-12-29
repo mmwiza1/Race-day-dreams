@@ -19,8 +19,8 @@ The count starts again at 0 only when a campaign's report is accepted. A targete
 | | |
 | --- | --- |
 | Last comprehensive assurance | Post-0.35 audit with 20I, on **0.35.0** |
-| Cycles since | **4**: 0.35.1, 0.36, 0.37, 0.38 |
-| Next mandatory assessment | When **0.39** is published. That is the fifth |
+| Cycles since | **5**: 0.35.1, 0.36, 0.37, 0.38, 0.39 |
+| Mandatory assessment | [Made on 29 December 2026](ASSESSMENT_0_39.md): a full campaign is recommended. **Waiting for the owner** |
 
 ## The assessment
 

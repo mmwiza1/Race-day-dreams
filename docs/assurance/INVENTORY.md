@@ -108,7 +108,7 @@ Some of these faults were corrected in 0.35.1. The rows change only when the who
 | iPhone 17 and iPhone SE simulators | M2 | 0.35.1 walks | Large iPhone and iPad not covered |
 | Linked features | M4 | Real-storage journeys since 0.34.1 | No complete matrix run yet |
 | Data | M5 | Every old backup format, 0.38 | Phone to phone, both ways |
-| Update from the previous version | M6 | 0.37 to 0.38, signed, 277 rows | Update that skips versions |
+| Update from the previous version | M6 | 0.38 to 0.39, signed, 279 rows | Update that skips versions |
 | Interruption | M7 | Restart and recovery tests | Low memory, device restart |
 | Limits and mistakes | M8 | 0.38 forms | Clock changes across all features |
 | Coaching | M9 | 0.37 seasons | Real athletes |
@@ -116,8 +116,8 @@ Some of these faults were corrected in 0.35.1. The rows change only when the who
 | TalkBack, VoiceOver, keyboard | M10 | **None** | Needs a person |
 | Speed | M12 | 0.35 audit, host and emulator | Phone; battery |
 | Offline | M13 | Parts, 0.35 | No complete run |
-| Library vulnerabilities | M14 | 0.35 audit | Since 0.35 |
-| Do the tests work? | M16 | Single cases only | No set of faults run |
+| Library vulnerabilities | M14 | 0.39 | Kotlin build tool notice, until 2.5 |
+| Do the tests work? | M16 | Five faults in 0.39 | No set of faults run |
 | Real phone | M17 | **No results in the documents since 0.26.1** | The checklist |
 
 ## Keeping it true
@@ -129,4 +129,4 @@ A pull request that adds, removes, renames or changes a feature, page, state or 
 3. Run `python3 scripts/audit/coverage.py --write` and correct the table above.
 
 CI checks that the list is consistent. It cannot know that a page is missing from it: that is the author's duty, and part of every review.
-**At the end of 0.39:** add its changes, then make the assessment in [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEND.md).
+The assessment made with this state is [ASSESSMENT_0_39.md](ASSESSMENT_0_39.md).
