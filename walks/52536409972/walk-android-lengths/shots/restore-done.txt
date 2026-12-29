@@ -1,3 +1,0 @@
-183,670 463x84 TextView 'Backup restored'
-183,796 714x265 TextView 'This device now has 102 runs, 78 strength workouts and 13 bouldering sessions. Your goals, programmes and settings came back with them. Imported runs can be read again from their source.'
-796,1161 50x53 TextView 'OK'

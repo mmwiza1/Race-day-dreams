@@ -1,4 +1,0 @@
-183,575 714x168 TextView 'Replace local app data from this backup?'
-183,785 714x371 TextView 'The file is checked before anything changes. A successful restore replaces this app’s current local data; a complete backup also adds its detailed recordings. Health Connect records can be imported again. Export your current data first if you want to keep it.'
-366,1256 113x53 TextView 'Cancel'
-564,1256 301x53 TextView 'Check and replace'

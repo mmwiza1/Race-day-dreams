@@ -99,6 +99,7 @@ These add to the CI batching, evidence reuse and artifact promotion rules above.
 1. **Real persistence.** A critical journey that changes data is tested against the real production storage, not only against mocked repositories.
 2. **Routes.** Every new or materially changed navigation entry point is verified to open the destination it names.
 3. **Screens.** Every new or materially changed screen needs an authentic rendered screenshot that somebody has looked at.
+   How to get it, and what it cannot prove: [the four levels](docs/TESTING_AND_ASSURANCE.md#looking-and-using-four-levels).
 4. **Journeys.** Significant new functionality is walked end to end as an athlete would use it.
 5. **Both platforms.** Shared functionality is verified on each platform it affects. Shared code that works on Android can still fail inside the iPhone frame (FUNC-04, FUNC-05).
 6. **Parity.** Whenever functionality is added or materially changed, assess the other platform and update
@@ -129,7 +130,7 @@ renders of the relevant interaction states. Record the evidence, defects and ver
 - Every page below the tabs has a name in `PageTitle.kt`. Put detail behind "Show more", not important warnings.
 - Words from the code never reach the athlete. `PlainWordsTest` keeps a list; add to it.
 - A coaching note goes through `NoteLifecycle`: in full once, then quietly, and in full again when its circumstances change.
-- Look at real screenshots of the screens a change touches. A minor change does not need an audit of the whole app.
+- Look at real, fresh screenshots of the screens a change touches, at the lowest sufficient [level](docs/TESTING_AND_ASSURANCE.md#looking-and-using-four-levels). A minor change does not need an audit of the whole app.
 
 ## Exercise artwork
 

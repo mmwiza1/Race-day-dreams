@@ -56,6 +56,40 @@ change without another run on `main`.
 on the version: phone colours, window sizes, permission and installer pages, very large text, and one walk through the real app. `scripts/run-android-gate.sh` lists them. A new test
 that depends on the Android version goes in that list. Leaving out Android 9 or 16 by risk is still being studied and **needs the owner's approval**.
 
+## Looking and using: four levels
+
+Requested by the owner on 29 December 2026. **Seeing that a page looks right and proving that it works are different activities.** Use the lowest level that gives enough evidence for the change and its
+risk. Do not start an emulator or simulator only to look at a few pages when valid pictures exist.
+
+| Level | Enough for | Never proves |
+| --- | --- | --- |
+| **1. Look at what exists**: artwork files, valid pictures, the owner's screenshots | Illustrations before integration; finding or describing a visual fault; pages that a change did not touch | That a changed page is now right |
+| **2. Fresh pictures of the affected pages only** | Alignment, spacing, typography, colours, wording, illustrations in place | Anything in the list below |
+| **3. Use it**: a device test or a walk of the affected journey | New or changed behaviour | The rest of the app |
+| **4. Whole-product assurance** | A campaign the owner approved | A real phone |
+
+**A picture never proves** navigation, the keyboard, names and order for a screen reader, saved data, that a control works, recording, links between features, or any other behaviour. Those need level 3.
+
+**A level never replaces a gate.** The levels choose the extra looking and walking around a change. Every suite in "What runs, and when" still runs or is proved.
+
+**An old picture counts** only if all of this is unchanged since it was taken: the page's code and shared parts, its words, pictures and theme, the display (platform, size, light or dark, text size), and
+the state shown. Either `python3 scripts/screenshot-source.py` prints the source recorded with the picture, or the person compares the files and records both commits. In doubt, take a new one. So an old
+picture can show a fault, but **the changed page itself always needs a fresh one**.
+
+**Getting a fresh picture,** cheapest first:
+
+1. The pictures the ordinary checks make: `docs/screenshots` and the artifacts `actual-build-screenshots-api-35` and `ios-review-screenshots`. If the page is missing, add it to that tour in the same pull
+   request, not to a separate walk.
+2. Extra pictures in an emulator or simulator session that is needed anyway. Collect the requests and take them together.
+3. A session of its own, for the affected pages and states only. Record why 1 and 2 were not enough.
+
+**Take the higher level when** a "visual" change can alter behaviour: wording that a screen reader speaks or a test looks for, a control that moves, shrinks or can be covered by the keyboard, or text
+that must still fit at the largest size. Look on both platforms when the page is drawn differently on each: page frame, date pickers, keyboard, permission pages, widgets.
+
+**In a campaign** the approved interactive coverage stays. A page only looked at is counted as **V**, or **E** if the picture is older, never as **I**.
+
+Measurements and reasons: [visual and functional verification](assurance/VISUAL_VERIFICATION.md).
+
 ## When an earlier result counts
 
 `scripts/test-evidence.py` decides for one job at a time. **All** of this must hold:
