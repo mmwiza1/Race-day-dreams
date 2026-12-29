@@ -22,8 +22,10 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 ## Current checkpoint — 0.39 Technical Maturity and Reliability, in progress
 
 - Approved by the owner through publication of 0.39.0-test1 / 57. Branch `feature/0.39-technical-maturity`, draft PR #122. Plan and evidence: `docs/technical-maturity-0.39/`.
-- Done: 25A baseline; 25B ARCH-03, ARCH-04, ARCH-05. Next: 25C SEC-01 (Kotlin 2.4.21, serialization 1.13.0, R8 9.1.57), 25D unreliable tests, 25E assurance, 25F Stage 2 observation and
-  release rehearsal, 25G release, 25H five-cycle assessment.
+- Done: 25A baseline; 25B ARCH-03, ARCH-04, ARCH-05; 25C SEC-01. Written, being proved: 25D, the iPhone return to a recording (`IosShell.restoreRecording`) and two Android tests. Version, notes, upgrade data,
+  inventory and the workout reference library are ready.
+- 25D proof: the workflow "Product audit walks" taps Return 320 times on the published 0.38 and on this branch (`scripts/audit/walks/return.txt`); compare the number of STUCK lines.
+- Next: 25E walks of Gym Now, the ready run, 25F Stage 2 table and rehearsal, 25G release, 25H assessment.
 - Do not activate Stage 2, touch PR #114, or begin 0.40.
 
 ## Previous checkpoint — CI rationalisation, Stage 1 complete

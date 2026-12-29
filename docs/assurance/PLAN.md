@@ -94,6 +94,7 @@ long-term athlete who has all of them.
 - **Three half marathons and a HYROX in one season**, with a strength goal (`AuditSeason035Test`, `SeasonAssurance037Test`).
 - A squat goal on top of running, with little time.
 - Beginner, 20 to 30 minutes, few weights; a missed week; illness; two goals that disagree; a year without a race.
+- **The owner's real gym sessions**: compare generated workouts with every entry of the [reference library](REFERENCE_WORKOUTS.md), using its table. Good sessions for each athlete, not copies.
 - For each: the hardest week, the longest run of hard days, sessions refused or moved, and whether the athlete's own choice was kept.
 
 ### M16: faults to put in
