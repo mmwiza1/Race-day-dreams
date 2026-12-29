@@ -59,7 +59,7 @@ Android Gradle Plugin 8.9.2, Gradle 8.11.1 and Compose 1.8.2 stay.
 | `GpsRunDetailTest.representativeRunIsCaptured`, Android 15 | 0.35: "multithreaded access to SnapshotStateObserver". Its sister test gave the same message in 0.36 | **Confirmed for the sister test, same setup here:** the page loads on background threads, and Compose's default test dispatcher continues in them. The app returns to the main thread |
 | `HistoricalStrengthForm031Test.anIncompleteSetIsExplainedAloudAndNothingIsSaved`, Android 15 optimised | Once, "the message must be announced" | **Suspected:** the test types and taps at once, while the keyboard moves the page. The same pattern was corrected in another test in 0.36 |
 | iPhone `testRecordingMinimisesAndReturnsToTheSameRun` | 0.23, 0.24, 0.28, 0.31.1, 0.33, 0.36, Stage 1 | The simulator waits 60 seconds for "animations complete" and does not always get it. Why: to be examined in 25D |
-| `capturesMaterialDeviceAndBrandColours…`, Android 9 | Once, 0.36 | Unknown |
+| `capturesMaterialDeviceAndBrandColours…`, Android 9 | Once, 0.36 | Unknown at this point. **Later explained:** the emulator vanished, see [25D](25D-RELIABILITY.md) |
 
 ## Testing policy
 

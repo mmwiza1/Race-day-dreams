@@ -1,0 +1,31 @@
+# 25D. Failures that come and go: REL-03
+
+"Confirmed" means we made it happen, or the log names it. "Suspected" means it fits the evidence and nothing more. A later pass is never used as proof.
+
+| Failure | Cause | Change in 0.39 | What now protects us | Still uncertain |
+| --- | --- | --- | --- | --- |
+| iPhone: the app stops settling after **Return to recording** | **Reproduced.** Mechanism **suspected** | The return control is hidden only once the recorder is fully open | The existing iPhone tests, and the `return` walk, which counts | Which part of iOS waits. See below |
+| Android 15: `GpsRunDetailTest`, "multithreaded access to SnapshotStateObserver" | **Confirmed** for one test. The others had the same set-up | Every test of this page uses the test's own clock and thread | The set-up itself | A test fault. No sign of it in the app |
+| Android 15, optimised: the unfinished strength set, "the message must be announced" | **Suspected:** the test typed and tapped at once, while the keyboard moved the page | The test closes the keyboard first, and prints the page if it fails | Same check, not weakened. The next failure explains itself | Seen once and **never reproduced**. Not proved fixed |
+| Android 9: `capturesMaterialDevice…` | **Confirmed from the log:** the emulator vanished ("device 'emulator-5554' not found") | None needed | | It was wrongly listed as an app crash |
+| A Compose crash on a Gym Now test page, on our own computer, in 0.34.1 | **Unknown** | None | | **Open.** Seen once, in a test page and never in the app |
+
+## The iPhone recording
+
+**Evidence.** In every saved failure log, the first "App animations complete notification not received" comes right after a tap on Return to recording. Each later wait then costs 60 seconds, until the test's five minutes are used up.
+
+**Measured.** A walk minimises and returns to a recording, up to 40 times in each of 8 recordings, light and dark, on an iPhone 17 simulator.
+A return that takes more than 30 seconds counts as stuck and ends that recording.
+
+| Version | Returns | Stuck | Run |
+| --- | ---: | ---: | --- |
+| Published 0.38.0 | 262 | **3** (returns 19, 37 and 6) | 52476637138 |
+| 0.39 | | | 52476649627, running |
+
+A normal return takes 1 to 4 seconds.
+
+**What it means for a person.** The app keeps working: the later steps of the failed tests were still carried out, slowly. The recording is not affected. "Stuck" is what Apple's test tool reports, and nobody has reported it from a phone.
+
+**Suspected mechanism.** The control lives in the system's bar above the tabs. It was removed while it was still answering the tap, as the full-screen recorder covered it. The older banner control never failed.
+
+**What the numbers can prove.** At the 0.38 rate, a version with the same fault would pass 320 returns without one failure about 1 time in 40. So a clean result is good evidence, not certainty.
