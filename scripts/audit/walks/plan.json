@@ -1,21 +1,16 @@
 {
  "ios": [
   {
-   "name": "gapsx",
+   "name": "owner2",
    "device": "iPhone-17",
-   "walks": "planned programme c001-gaps2 c001-gaps3 c001-gaps4"
-  },
-  {
-   "name": "six",
-   "device": "iPhone-17",
-   "walks": "r39 c001-six return"
+   "walks": "c001-owner2"
   }
  ],
  "android": [
   {
-   "name": "gaps4",
+   "name": "owner2",
    "api": 35,
-   "walks": "seed planned programme live c001-gaps4"
+   "walks": "seed c001-owner2"
   }
  ]
 }
