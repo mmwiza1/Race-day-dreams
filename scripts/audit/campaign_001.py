@@ -28,6 +28,12 @@ NEW = {
  "S190": "u-settings r-set-dark r-set-huge r-set-kept s-set s-set-huge", "S191": "done-settings-training", "S193": "r-set-reminders", "S194": "r-set-dark-open r-set-dark-updates r-set-huge-updates set-updates", "S195": "r-set-words r-set-words-back", "S196": "u-storage h-full-export s-set-open picker", "S197": "q-older-restore restore-ask restore-done",
  "S201": "c-licences proof-safety", "S202": "r-set-widgets s-widgets c-widgets", "S203": "widget-configure c-widget-standard", "S204": "x-links", "S233": "v-note-opened v-note-asked s-note-kept s-note-after", "S234": "v-delete-ask v-delete-kept",
 }
+if True:  # c001-owner, c001-owner2, c001-gaps4 and names found while reading
+    for s, n in {"S128": "k-choose-light k-choose-light-open k-choose-light-keyboard k-choose-dark k-choose-dark-open k-choose-dark-keyboard k-choose-large k-choose-large-open k-choose-large-keyboard k-choose-small k-choose-small-open k-choose-small-keyboard k-search-none k-weighted-pullup k-weight-keyboard o-choose-small o-choose-small-open o-choose-small-keyboard",
+  "S130": "k-log-light k-log-dark k-log-large k-log-small k-log-after-close k-set-added k-exercise-saved k-reps-keyboard o-chosen o-weight-keyboard o-reps-keyboard o-set-two o-exercise-saved o-after-close-form o-after-close-draft o-date-picker", "S132": "o-remove-ask", "S155": "o-goal-form k-goal-form",
+  "S111": "k-gymnow k-gymnow-equipment k-gymnow-more", "S190": "k-settings", "S160": "k-library m-library-active", "S112": "length-90 ", "S030": "s-list", "S100": "u-body-900", "S010": "o-after-close-home", "S143": "prog-exercise",
+  "S166": "routines", "S167": "routine", "S211": "widget-clear", "S212": "widget-agenda", "S050": "m-hyrox-raceday", "S051": "hx-result", "S103": "health-measure", "S191": "m-settings-training", "S121": "extra-summary", "S148": "extra-ask", "S222": "rest-notification",
+  "S041": "m-race-edit", "S043": "race-remove-ask", "S125": "m-structure", "S144": "m-own-active m-own-blank m-own-refused", "S140": "m-change-future"}.items(): NEW[s] = NEW.get(s, "") + " " + n
 SKIP = re.compile(r"^(fail-|raw|c-raw|picker)")
 stem = lambda n: re.sub(r"-\d+$", "", n)
 PAGE = collections.defaultdict(set)
