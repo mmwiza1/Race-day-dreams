@@ -28,8 +28,10 @@ wait:8
 relaunch
 host:sql select (select count(*) from activities)||' runs, '||(select count(*) from strength_sessions)||' workouts, '||(select count(*) from season_races)||' races, '||(select count(*) from strength_goals)||' goals, '||(select count(*) from climbing_sessions)||' climbs'
 shot:b-erased
-maybe:Record my runs
+maybe:Focus on strength
 wait:2
+tab:Home
+wait:1
 nav:Settings
 stap:Data and storage
 stap:Choose backup to restore
