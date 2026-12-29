@@ -1,0 +1,49 @@
+# Campaign 001: does the app open on a full phone? Two other apps are opened the same way for comparison.
+== f-zero seed=hybrid android
+shell:logcat -b all -c
+shell:n=$(df /data | tail -1 | awk '{print $4}'); fallocate -l $((n-0))K /data/local/tmp/fill; dd if=/dev/zero of=/data/local/tmp/fill2 bs=4096 2>&1 | tail -1; df /data | tail -1
+shell:am force-stop org.racedaydreams; am start -W -n org.racedaydreams/.coach.CoachActivity | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof org.racedaydreams); dumpsys window | grep mCurrentFocus
+shell:logcat -b crash -d | cut -c1-200 | head -45
+shell:logcat -d | grep -iE "racedaydreams|No space|ENOSPC|disk is full|SQLITE_FULL" | grep -v "WindowManager" | cut -c1-230 | head -40
+shell:am force-stop com.google.android.deskclock; am start -W -a android.intent.action.SHOW_ALARMS | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof com.google.android.deskclock); dumpsys window | grep mCurrentFocus
+shell:am force-stop com.android.settings; am start -W -a android.settings.SETTINGS | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof com.android.settings); dumpsys window | grep mCurrentFocus
+shell:rm -f /data/local/tmp/fill /data/local/tmp/fill2; df /data | tail -1
+relaunch
+host:sql PRAGMA integrity_check
+shot:f-zero-after
+== f-2mb seed=hybrid android
+shell:logcat -b all -c
+shell:n=$(df /data | tail -1 | awk '{print $4}'); fallocate -l $((n-2048))K /data/local/tmp/fill; df /data | tail -1
+shell:am force-stop org.racedaydreams; am start -W -n org.racedaydreams/.coach.CoachActivity | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof org.racedaydreams); dumpsys window | grep mCurrentFocus
+shell:logcat -b crash -d | cut -c1-200 | head -45
+shell:logcat -d | grep -iE "racedaydreams|No space|ENOSPC|disk is full|SQLITE_FULL" | grep -v "WindowManager" | cut -c1-230 | head -40
+shell:am force-stop com.google.android.deskclock; am start -W -a android.intent.action.SHOW_ALARMS | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof com.google.android.deskclock); dumpsys window | grep mCurrentFocus
+shell:am force-stop com.android.settings; am start -W -a android.settings.SETTINGS | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof com.android.settings); dumpsys window | grep mCurrentFocus
+shell:rm -f /data/local/tmp/fill /data/local/tmp/fill2; df /data | tail -1
+relaunch
+host:sql PRAGMA integrity_check
+shot:f-2mb-after
+== f-20mb seed=hybrid android
+shell:logcat -b all -c
+shell:n=$(df /data | tail -1 | awk '{print $4}'); fallocate -l $((n-20480))K /data/local/tmp/fill; df /data | tail -1
+shell:am force-stop org.racedaydreams; am start -W -n org.racedaydreams/.coach.CoachActivity | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof org.racedaydreams); dumpsys window | grep mCurrentFocus
+shell:logcat -b crash -d | cut -c1-200 | head -45
+shell:logcat -d | grep -iE "racedaydreams|No space|ENOSPC|disk is full|SQLITE_FULL" | grep -v "WindowManager" | cut -c1-230 | head -40
+shell:am force-stop com.google.android.deskclock; am start -W -a android.intent.action.SHOW_ALARMS | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof com.google.android.deskclock); dumpsys window | grep mCurrentFocus
+shell:am force-stop com.android.settings; am start -W -a android.settings.SETTINGS | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof com.android.settings); dumpsys window | grep mCurrentFocus
+shell:rm -f /data/local/tmp/fill /data/local/tmp/fill2; df /data | tail -1
+relaunch
+host:sql PRAGMA integrity_check
+shot:f-20mb-after
+== f-100mb seed=hybrid android
+shell:logcat -b all -c
+shell:n=$(df /data | tail -1 | awk '{print $4}'); fallocate -l $((n-102400))K /data/local/tmp/fill; df /data | tail -1
+shell:am force-stop org.racedaydreams; am start -W -n org.racedaydreams/.coach.CoachActivity | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof org.racedaydreams); dumpsys window | grep mCurrentFocus
+shell:logcat -b crash -d | cut -c1-200 | head -45
+shell:logcat -d | grep -iE "racedaydreams|No space|ENOSPC|disk is full|SQLITE_FULL" | grep -v "WindowManager" | cut -c1-230 | head -40
+shell:am force-stop com.google.android.deskclock; am start -W -a android.intent.action.SHOW_ALARMS | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof com.google.android.deskclock); dumpsys window | grep mCurrentFocus
+shell:am force-stop com.android.settings; am start -W -a android.settings.SETTINGS | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof com.android.settings); dumpsys window | grep mCurrentFocus
+shell:rm -f /data/local/tmp/fill /data/local/tmp/fill2; df /data | tail -1
+relaunch
+host:sql PRAGMA integrity_check
+shot:f-100mb-after

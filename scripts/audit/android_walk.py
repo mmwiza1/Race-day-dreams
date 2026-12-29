@@ -150,7 +150,7 @@ def run(s):
     elif c == "url": log("  " + sh("am", "start", "-W", "-a", "android.intent.action.VIEW", "-d", f"'{a}'", PKG)[-160:]); time.sleep(2)
     elif c == "host": host(a)
     elif c == "perf": perf(a)
-    elif c == "shell": log("  " + sh(a)[:1500])
+    elif c == "shell": log("  " + sh(a)[:9000])
     else: raise Stop("unknown step " + c)
 def host(a):
     c, _, r = a.partition(" ")

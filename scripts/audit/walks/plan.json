@@ -1,16 +1,10 @@
 {
- "ios": [
-  {
-   "name": "leave",
-   "device": "iPhone-17",
-   "walks": "c001-leave"
-  }
- ],
+ "ios": [],
  "android": [
   {
-   "name": "leave",
+   "name": "full",
    "api": 35,
-   "walks": "seed c001-leave"
+   "walks": "seed c001-full"
   }
  ]
 }
