@@ -1,5 +1,76 @@
 {
- "ios": [],
+ "ios": [
+  {
+   "name": "six",
+   "device": "iPhone-17",
+   "walks": "r39 c001-six return"
+  },
+  {
+   "name": "gaps",
+   "device": "iPhone-17",
+   "walks": "planned c001-gaps race"
+  },
+  {
+   "name": "u38",
+   "device": "iPhone-17",
+   "walks": "u38 small"
+  },
+  {
+   "name": "gym",
+   "device": "iPhone-17",
+   "walks": "gym live lengths-gym"
+  },
+  {
+   "name": "start",
+   "device": "iPhone-17",
+   "walks": "start planned u38b"
+  },
+  {
+   "name": "run",
+   "device": "iPhone-17",
+   "walks": "planned run"
+  },
+  {
+   "name": "deepgym",
+   "device": "iPhone-17",
+   "walks": "live deep-gym lengths"
+  },
+  {
+   "name": "programme",
+   "device": "iPhone-17",
+   "walks": "planned programme deep-prog close"
+  },
+  {
+   "name": "plans",
+   "device": "iPhone-17",
+   "walks": "r36 r37"
+  },
+  {
+   "name": "other",
+   "device": "iPhone-17",
+   "walks": "other"
+  },
+  {
+   "name": "deepother",
+   "device": "iPhone-17",
+   "walks": "planned deep-other finish"
+  },
+  {
+   "name": "extra",
+   "device": "iPhone-17",
+   "walks": "planned extra r351"
+  },
+  {
+   "name": "last",
+   "device": "iPhone-17",
+   "walks": "planned last"
+  },
+  {
+   "name": "closing",
+   "device": "iPhone-17",
+   "walks": "closing"
+  }
+ ],
  "android": [
   {
    "name": "chain",
