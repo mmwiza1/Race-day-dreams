@@ -1,20 +1,57 @@
 # Campaign 001, iPhone: save a backup to the phone's own files, erase the app, restore the file.
-# Apple's file window is not in the app's own tree, so it is pressed by position.
+# Apple's file window is slow to appear on a build machine, so the walk waits and writes down what it offers.
 == b-roundtrip seed=hybrid ios
-host:sql select (select count(*) from activities), (select count(*) from strength_sessions), (select count(*) from races)
+host:sql select (select count(*) from activities)||' runs, '||(select count(*) from strength_sessions)||' workouts, '||(select count(*) from season_races)||' races, '||(select count(*) from strength_goals)||' goals, '||(select count(*) from climbing_sessions)||' climbs'
 nav:Settings
 stap:Data and storage
 stap:Export complete backup
-wait:6
+wait:40
 shot:b-export
 dump
-xy:364,110
-wait:5
-shot:b-exported
-stap:Choose backup to restore
-wait:6
-shot:b-recents
-xy:70,220
-wait:6
-shot:b-chosen
+maybe:Browse
+wait:3
+maybe:On My iPhone
+wait:3
+shot:b-export-place
 dump
+maybe:Save
+maybe:Move
+wait:12
+maybe:Replace
+wait:3
+shot:b-exported
+dump
+stap:Delete all app data
+wait:1
+tapx:Delete everything
+wait:8
+relaunch
+host:sql select (select count(*) from activities)||' runs, '||(select count(*) from strength_sessions)||' workouts, '||(select count(*) from season_races)||' races, '||(select count(*) from strength_goals)||' goals, '||(select count(*) from climbing_sessions)||' climbs'
+shot:b-erased
+maybe:Record my runs
+wait:2
+nav:Settings
+stap:Data and storage
+stap:Choose backup to restore
+wait:40
+shot:b-recents
+dump
+maybe:Browse
+wait:3
+maybe:On My iPhone
+wait:3
+shot:b-place
+dump
+tap:Race-Day-Dreams-complete
+wait:20
+shot:b-question
+dump
+maybe:Replace app data
+wait:25
+shot:b-restored
+relaunch
+host:sql select (select count(*) from activities)||' runs, '||(select count(*) from strength_sessions)||' workouts, '||(select count(*) from season_races)||' races, '||(select count(*) from strength_goals)||' goals, '||(select count(*) from climbing_sessions)||' climbs'
+tab:Home
+shot:b-restored-home
+tab:Strength
+shot:b-restored-strength

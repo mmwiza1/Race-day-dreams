@@ -44,7 +44,7 @@ iPhone results are added when its walks finish; "tests" there means the shared c
 | 10 | Tired or ill | Easier choice, never forced | Walked all three check-in pages, swap and undo | Walked: very tired, rest taken, shown on Home, undo offered |
 | 11 | Goals or days change | Rebuilt, history kept | Walked race edit and rebuild question; storage tests | Walked race edit and programme questions; storage tests |
 | 12 | Move, skip, part of a session | Only that session changes | Walked move, same-day refusal, skip, finish early | Walked move, same-day refusal, skip, finish early |
-| 13 | Log past workouts | Six real sessions, as written | Six sessions read back; form walked. **Crooked list, a needless extra button** (C1-13, C1-26) | @13 |
+| 13 | Log past workouts | Six real sessions, as written | Six sessions read back; form walked. **Crooked list, a needless extra button** (C1-13, C1-26) | Six sessions read back; form and its draft walked, kept after closing. Crooked list (C1-13) |
 | 14 | Correct and delete | Everything follows | Table above; walked correct, invalid value, delete, keep | Walked: a run corrected, a wrong value refused, a workout edited, one deleted (78 to 77, still 77 after a restart) |
 | 15 | Import health data | Once only, never doubled | Import rules by tests; permission page walked. **Real data needs a phone** | Needs a signed app |
 | 16 | Back up and restore | Everything returns | Walked in every part; table above; signed updates ([25G](25G-DATA.md)) | Backup page, file picker, erase question walked; **restoring a file by tests only** |

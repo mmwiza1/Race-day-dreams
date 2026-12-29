@@ -59,10 +59,10 @@ The six sessions, with the invented results, were put into the published app fro
 | All six listed as favourites, every block and exercise readable | Yes, also at the largest text in the dark | Yes. At the largest text in the dark, the three looked at also read well |
 | Edit: block lengths, kinds and targets as on the board | Yes | Yes, on the one session opened (R5) |
 | Start; clock, targets and next block | Yes | Yes |
-| Record a round | Works. **A refused round hides its reason** (C1-32) | @@F4@@ |
-| App closed in the middle | "Unfinished workout" on Today; the time away is not counted | @@F5@@ |
-| Read an old session | Complete, but sets first and blocks last (C1-33) | @@F6@@ |
-| Progress | Volume, bests and muscles include them | @@F7@@ |
+| Record a round | Works. **A refused round hides its reason** (C1-32) | The same: a weight left empty is refused, and the reason is at the top of the window (C1-32) |
+| App closed in the middle | "Unfinished workout" on Today; the time away is not counted | Offered again under Gym now, marked Recovered; the time away is not counted |
+| Read an old session | Complete, but sets first and blocks last (C1-33) | The same (C1-33) |
+| Progress | Volume, bests and muscles include them | The page opens; "This week" is empty, as these sessions are older. Longer periods were not opened with these six |
 
 ## Exercises checked against the catalogue
 

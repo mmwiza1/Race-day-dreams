@@ -1,43 +1,17 @@
-# Campaign 001: set-up, race date and race options on iPhone; Android walked them under other names.
-== start-race seed=empty audit ios
-stap:Train for a race
-pages:setup-baseline:3
-stap:Looks right
-pages:setup-goal:3
-stap:Half
-stap:Continue
+# Campaign 001: baseline pages on iPhone, which are reached from Settings there.
+== baseline-fill seed=hybrid ios
+nav:Settings
+stap:Training
+stap:Review running baseline
 wait:1
-pages:setup-approach:3
-stap:Continue
-wait:1
-pages:setup-week:4
-stap:Continue
-wait:1
-pages:setup-verdict:4
-stap:Create my programme
-wait:12
-pages:setup-made:4
-== baseline-fill seed=empty audit ios
-stap:Train for a race
 stap:Fill gaps
+wait:1
 pages:baseline-fill:4
-== baseline-assess seed=empty audit ios
-stap:Train for a race
+== baseline-assess seed=hybrid ios
+nav:Settings
+stap:Training
+stap:Review running baseline
+wait:1
 stap:Optional baseline assessment
+wait:1
 pages:baseline-assess:4
-== z-date seed=hybrid ios
-tab:Home
-stap:Your races
-wait:1
-stap:Add a race
-wait:1
-stap:Race date
-wait:2
-shot:date-picker
-== g-close-races seed=hybrid ios
-tab:Home
-stap:Your races
-wait:2
-stap:Your options
-wait:1
-pages:z-races-options:3
