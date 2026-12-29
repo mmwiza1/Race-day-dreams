@@ -6,7 +6,8 @@ a stap:Looks right
 a wait:1
 pages:setup-goal:3
 top
-tapx:Half Marathon
+a tap:Half Marathon
+i tapx:Half Marathon
 stap:Continue
 wait:1
 pages:setup-approach:3

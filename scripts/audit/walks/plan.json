@@ -73,9 +73,14 @@
  ],
  "android": [
   {
-   "name": "hard",
+   "name": "api36",
+   "api": 36,
+   "walks": "seed r39 c001-six"
+  },
+  {
+   "name": "race",
    "api": 35,
-   "walks": "seed c001-hard"
+   "walks": "race"
   }
  ]
 }

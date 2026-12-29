@@ -8,7 +8,7 @@ stap:Data and storage
 stap:Choose backup to restore
 wait:4
 a host:picker
-tap:six-sessions
+tapx:six-sessions.zip
 wait:4
 maybe:Validate and replace
 maybe:Check and replace
