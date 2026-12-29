@@ -22,7 +22,7 @@ wrong, the cause is clear.
 | **Critical and high** | None found |
 | **Data and reliability** | C1-19 and C1-24 (tests, 0.40); C1-10 (release step, 0.40); C1-31 (lost drafts, 0.40); C1-35 (full phone, 0.40); C1-20 (large backups, later); REL-03 (keep watching) |
 | **Coaching** | C1-01 to C1-07, C1-15 to C1-18 |
-| **Usability and accessibility** | C1-11 to C1-14, C1-21 to C1-23, C1-25 to C1-30, C1-32 to C1-34, C1-36 to C1-38 |
+| **Usability and accessibility** | C1-11 to C1-14, C1-21 to C1-23, C1-25 to C1-30, C1-32 to C1-34, C1-36 to C1-39 |
 | **Technical debt** | C1-08, C1-09 |
 | **Needs a phone** | REL-01 and REL-02: [checklist](DEVICE_CHECKLIST.md). They do not wait for a release and are the largest gap in what is known |
 | **Future functions** | 25K, [OPPORTUNITIES.md](../OPPORTUNITIES.md), INT-01 |

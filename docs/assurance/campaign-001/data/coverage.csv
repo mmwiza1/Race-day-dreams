@@ -188,7 +188,7 @@ S066,dialog,Discard this run,F13,iPhone,Opened in this campaign,"1 pictures, suc
 S067,dialog,Interrupted recording,F13,Android,Opened in this campaign,"14 pictures, such as interrupted-home-1",Interrupted; Populated
 S067,dialog,Interrupted recording,F13,iPhone,Opened in this campaign,"6 pictures, such as interrupted-home-1",Interrupted; Populated
 S068,form,Treadmill or manual run,F14,Android,Opened in this campaign,"7 pictures, such as treadmill-form-1",Populated; Saved
-S068,form,Treadmill or manual run,F14,iPhone,Opened in this campaign,"2 pictures, such as treadmill-form-1",Populated
+S068,form,Treadmill or manual run,F14,iPhone,Opened in this campaign,"4 pictures, such as treadmill-form-1",Populated; Saved
 S069,form,How did it feel,F15,Android,Opened in this campaign,"14 pictures, such as run-finish-1",Populated; Saved
 S069,form,How did it feel,F15,iPhone,Opened in this campaign,"5 pictures, such as run-finish-1",Populated; Saved
 S070,screen,Race run,F13,Android,Opened in this campaign,"3 pictures, such as race-run-1",Populated

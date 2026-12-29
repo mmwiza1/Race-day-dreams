@@ -1,4 +1,4 @@
 {
- "ios": [],
- "android": [{"name": "tread", "api": 35, "walks": "seed c001-tread"}]
+ "ios": [{"name": "tread", "device": "iPhone-17", "walks": "c001-tread"}],
+ "android": []
 }

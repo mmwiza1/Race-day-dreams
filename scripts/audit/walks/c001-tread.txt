@@ -23,10 +23,10 @@ shot:tread-again
 stap:Distance (km)
 clear
 type:5.0
-a hide
+hide
 stap:Duration
 type:32:00
-a hide
+hide
 shot:tread-filled
 stap:Save treadmill run
 wait:3

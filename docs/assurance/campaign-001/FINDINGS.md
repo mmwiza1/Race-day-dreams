@@ -1,13 +1,13 @@
 # Findings of campaign 001
 
-38 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
+39 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
 
 | Kind | Critical | High | Medium | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Architectural debt | 0 | 0 | 0 | 3 |
 | Confirmed defect | 0 | 0 | 5 | 6 |
 | Evidence gap | 0 | 0 | 1 | 1 |
-| Usability weakness | 0 | 0 | 6 | 16 |
+| Usability weakness | 0 | 0 | 6 | 17 |
 
 **No finding loses saved training, leaks data or endangers an athlete.** One loses a draft that was not finished yet: C1-31. Size: S small, M medium, L large. Findings of the earlier audit are at the end.
 
@@ -687,8 +687,8 @@
 | | |
 | --- | --- |
 | Part of the app | Running |
-| Platforms | Android seen |
-| Evidence | Run 52595133725, picture tread-again; run 52596421973 |
+| Platforms | Both |
+| Evidence | Run 52595133725, picture tread-again; run 52596421973; iPhone run 52592977711 |
 | Steps | Run now, Treadmill run, type a distance, go back, open the form again |
 | Expected | The distance is still there, or a question before it is dropped |
 | Seen | Both boxes are empty and nothing was asked |
@@ -698,6 +698,24 @@
 | Test | Type, go back, open again, expect the value |
 | Needs first | None |
 | Related | C1-31 |
+
+## C1-39. Times are typed on the letter keyboard
+
+**Low** · Usability weakness · sure: high · size S · priority low · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Running |
+| Platforms | Both |
+| Evidence | iPhone run 52592977711, picture tread-filled; SharedPlannedWorkoutScreen.kt:464, SharedGymBlockBuilder.kt:616 |
+| Steps | Log a treadmill run, touch Duration |
+| Expected | A keyboard with digits and a colon |
+| Seen | Letters appear first; digits need one more touch, and letters can be typed into a time |
+| Effect | One extra touch at every time in the app |
+| Cause | A number keyboard has no colon, so the text keyboard is used |
+| Advice | Offer separate boxes for hours, minutes and seconds, or add the colon by itself |
+| Test | Touch the field, expect digits |
+| Needs first | None |
 
 ## The 65 findings of the earlier audit
 

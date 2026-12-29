@@ -3414,6 +3414,10 @@ z-day-gym-1,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,5
 z-day-gym-2,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
 z-day-gym-3,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
 z-day,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+tread-again,iPhone,,t-treadmill,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52592977711,walk-ios-tread
+tread-filled,iPhone,,t-treadmill,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52592977711,walk-ios-tread
+treadmill-saved-1,iPhone,S068,run-treadmill,yes,"Hybrid, 26 weeks",Saved,Light,Normal,Phone,52592977711,walk-ios-tread
+treadmill-saved-2,iPhone,S068,run-treadmill,yes,"Hybrid, 26 weeks",Saved,Light,Normal,Phone,52592977711,walk-ios-tread
 restore-ask,Android,S197,seed-hybrid,yes,"None, new athlete",Question before a change,Light,Normal,Phone,52593004013,walk-android-tread
 restore-done,Android,S197,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52593004013,walk-android-tread
 restored-home,Android,S010,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52593004013,walk-android-tread
