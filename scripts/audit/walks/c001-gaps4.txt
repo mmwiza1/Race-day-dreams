@@ -1,0 +1,127 @@
+== m-change-future seed=active
+tab:Strength
+stap:Gym programme
+wait:2
+stap:Build my own programme
+wait:2
+pages:m-own-active:2
+stap:Let the app plan it
+wait:2
+pages:m-library-active:3
+stap:Change future workouts
+wait:6
+pages:m-change-future:5
+stap:Full body 1
+wait:2
+pages:prog-exercise:5
+== m-routines seed=planned
+tab:Plan
+stap:View routines
+wait:1
+pages:routines:4
+stap:Hips
+wait:1
+pages:routine:4
+== m-widget-styles seed=hybrid
+nav:Settings
+stap:Widgets
+wait:1
+stap:Smart
+wait:2
+stap:Clear
+wait:1
+pages:widget-clear:2
+top
+stap:Agenda
+wait:1
+pages:widget-agenda:2
+== m-hyrox-result seed=hybrid
+tab:Strength
+stap:Example HYROX
+wait:2
+stap:Race day
+wait:1
+pages:m-hyrox-raceday:4
+stap:result
+wait:2
+pages:hx-result:4
+== m-measure seed=hybrid
+tab:Progress
+stap:Health and recovery
+wait:1
+stap:Details
+wait:1
+pages:health-measure:3
+== m-session seed=hybrid
+nav:Settings
+stapx:Training
+wait:1
+pages:m-settings-training:6
+== m-extra seed=active
+tab:Strength
+tap:Gym now
+stap:Generate a workout
+stap:Review suggested workout
+wait:4
+stap:Start this workout
+wait:4
+top
+field:1
+type:60
+field:2
+type:10
+hide
+stap:Save actual set
+wait:2
+stap:Finish and save workout
+wait:1
+tap:Finish early and save
+wait:3
+pages:extra-summary:6
+stap:Keep as extra workout
+wait:1
+shot:extra-ask
+== m-rest-timer seed=live android allow=1
+tab:Strength
+stap:Review workout
+wait:2
+maybe:Review unfinished workout
+wait:2
+stap:Start rest timer
+wait:2
+shot:m-rest-running
+home
+wait:1
+shell:cmd statusbar expand-notifications
+wait:2
+shot:rest-notification
+shell:cmd statusbar collapse
+== m-plans-word seed=hybrid
+tab:Home
+stap:Your races
+wait:1
+stap:Edit race
+wait:1
+pages:m-race-edit:4
+stap:Remove
+wait:1
+shot:race-remove-ask
+== m-builder-structures seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Plan by time or blocks
+wait:1
+stap:14, 7, 7
+wait:1
+pages:m-structure:4
+== m-program-own seed=hybrid
+tab:Strength
+stap:Create gym programme
+a stap:Build my own programme
+stap:Start a blank programme
+wait:1
+pages:m-own-blank:4
+stap:Show programme preview
+wait:2
+pages:m-own-refused:3
