@@ -46,12 +46,92 @@ Blocks total **31 minutes 30 seconds** (3 × 9 min, then 3 × 90 s), without pre
 
 **Not stated by the owner, so not assumed:** whether 6–8, 8 and similar numbers are for each side, how the rope was set up, and any weight.
 
-## What both have in common
+## R3: four 7-minute blocks and "Trial by Fire", 5 December 2026
 
-Read from the two tables, so a description and not a rule:
+| Block | Exercise | Prescribed |
+| --- | --- | --- |
+| 1, 7 min | Incline dumbbell press | 10, 8, 6, 4 |
+| | Seated rear delt fly | 12–14 |
+| 2, 7 min | Adductor sliders | 6–8 |
+| | Side clamshells | 12 |
+| | Q-Rope pulldowns, optional | 20, unit not stated |
+| 3, 7 min | Zottman curls | 8–10 |
+| | Bulgarian split squats | 8–10 |
+| 4, 7 min | Kettlebell tightrope rotations | 10 each side |
+| | Kneeling overhead press | 8–10 |
+| Trial by Fire, 2 min | Single-leg wall sit | 1 minute per leg |
+| | Plank hold | Not stated |
+| | Resistance band flutter, then hold | 1 minute, then 1 minute |
+| | Plate squat to overhead press | 1 minute, or 2 minutes with half the weight |
 
-- About 31 minutes of blocks, with three exercises in most blocks.
-- One ladder on a heavy barbell or trap-bar lift, early in the session.
+**Not stated, so not assumed:** how many of the four challenges to do, or in which order; the band movement; the unit of the rope pulldowns.
+
+## R4: five blocks of 5.5 minutes and a finisher, 11 December 2026
+
+| Block | Exercise | Prescribed |
+| --- | --- | --- |
+| 1 | Foot-elevated single-leg hip thrust | 10–12 |
+| | Air bike | 6–8, unit not stated |
+| 2 | Medicine ball dead bugs | 16–20 |
+| | Incline dumbbell press | 3 to warm up, then retest the most weight for 8 |
+| 3 | Cable face pulls | 10–12 |
+| | Kettlebell swings | 10–12 |
+| 4 | Trap-bar deadlift | 5–7 |
+| | Dumbbell thrusters | 10–12 |
+| 5 | Single-arm dumbbell row | 6–8 |
+| | Q-Rope pulldowns | 20, unit not stated |
+| Finisher, 1 min | Overhead marches, **or** jumping lunge and jump squat together | Athlete's choice |
+
+## R5: three 9-minute blocks, core and a finisher, 21 December 2026
+
+| Block | Exercise | Prescribed |
+| --- | --- | --- |
+| 1, 9 min | Bird dog row | 8 each side |
+| | Kettlebell sumo deadlift | 8 |
+| | Weighted dead bug: weight held above the chest with straight arms, legs alternate | 20 |
+| 2, 9 min | Banded pause squat | 10 |
+| | Standing dumbbell Arnold press | 10 |
+| | Bicep curl | 10 |
+| 3, 9 min | Single-arm dumbbell bench press | 8 each side |
+| | Alternating reverse lunges | 16 |
+| | SkiErg sprint | 100 m |
+| Core, 3 min | Plank leg raises | 10 |
+| | Side V-ups | 10 |
+| | Bicycle kicks | 10 |
+| Finisher | Kettlebell swings, medicine ball slams | "30 × 2" |
+
+**Not confirmed:** "30 × 2" may mean two rounds of 30 seconds.
+
+## R6: mixed blocks, 14, 7, 7 and 2 minutes, 29 December 2026
+
+Blocks total **30 minutes**.
+
+| Block | Exercise | Prescribed |
+| --- | --- | --- |
+| 1, 14 min | Bench press | Ladder 10, 8, 6, 8, 10 |
+| | Kettlebell goblet squat with a band just below the knees | 15 |
+| | Medicine ball slams, optional | 6 |
+| 2, 7 min | Barbell split squat | 6–8 |
+| | Single-arm dumbbell row | 10 |
+| | Bike, SkiErg or Q-Rope, athlete's choice | 20 s |
+| 3, 7 min | Romanian deadlift | 8 |
+| | Dumbbell shoulder press, "core-focused" | 8 |
+| Finisher, 2 min | Elbow plank, bicycle kicks, oblique heel taps | 20 s each |
+
+**Not confirmed:** two rounds of the finisher follow from its length but were not stated; the exact shoulder press.
+
+## Dates and pictures
+
+By date the order is R3 (5 December), R4 (11), R5 (21), R1 (23), R2 (28), R6 (29). R1 and R2 keep the numbers they were given first. For R1 the owner later added the date and the finisher's ladder: **2, 4, 6, 8, 6, 4, 2**.
+
+The owner has nine photographs of the boards. They have not reached the repository, so every entry comes from the owner's transcription. No substitute was made.
+
+## What they have in common
+
+Read from the tables, so a description and not a rule:
+
+- About 28 to 32 minutes of blocks, with two or three exercises in each.
+- A ladder or a retest on one main lift in five of six, usually early.
 - Each long block mixes legs, a push or pull, and something faster.
 - A short finisher with light or no equipment, and work for the trunk.
 
@@ -72,10 +152,9 @@ Create sessions of the same length, equipment and experience, at least one for e
 | Recovery | Days before a long run, a race or climbing |
 | Hybrid fit | Does it still fit with running, HYROX or climbing that week? |
 
-## Open question for a later catalogue check
+## Which lines the app can hold
 
-The first exercise of R2 has both feet on the floor and one hand on a chest-height box. The catalogue's **Dumbbell Row** (`dumbbell-row`) has one hand **and one knee** on a bench, and `standing-single-arm-staggered-stance-dumbbell-row`
-is a standing version. Whether one of them covers it exactly has **not been decided**. Check it before adding anything, so that no duplicate appears. Nothing was added in 0.39.
+Checked line by line in [campaign 001](campaign-001/25F-REFERENCE_WORKOUTS.md), with the exact catalogue names and the [missing-exercise backlog](MISSING_EXERCISES.md).
 
 ## Adding a session
 

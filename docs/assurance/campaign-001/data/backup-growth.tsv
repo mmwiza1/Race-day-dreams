@@ -1,0 +1,17 @@
+workouts	backup bytes	database bytes	task	memory MB	result	ms
+225	7826679	9138176	export	64	works	3493
+225	7826679	9138176	restore	64	works	2512
+450	0	17514496	export	64	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	1592
+450	15651954	17514496	export	96	works	4022
+450	15651954	17514496	restore	64	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	547
+450	15651954	17514496	restore	96	works	3162
+900	0	34279424	export	64	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	5517
+900	0	34279424	export	96	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	3542
+900	0	34279424	export	128	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	3055
+900	31302504	34279424	export	192	works	8240
+900	31302504	34279424	restore	64	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	598
+900	31302504	34279424	restore	96	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	680
+900	31302504	34279424	restore	128	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	858
+900	31302504	34279424	restore	192	works	6417
+1800	0	67858432	export	64	Exception in thread "main" java.lang.IllegalArgumentException: Retained strength data exceeds the backup size; existing 	1895
+1800	0	67858432	restore	64	Exception in thread "main" java.io.FileNotFoundException: /tmp/claude-0/s/781720169232/scratchpad/camp/growth/backup-180	502

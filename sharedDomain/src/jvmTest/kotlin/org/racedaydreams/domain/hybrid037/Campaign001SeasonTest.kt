@@ -86,7 +86,7 @@ class Campaign001SeasonTest {
     private fun line(d: Season037.Day): String {
         val parts = mutableListOf<String>()
         d.race?.let { parts += "**Race: ${it.title}**" }
-        d.run?.let { r -> parts += "${r.category().name.lowercase().replace('_', ' ')} ${f(r.distanceKm() ?: 0.0)} km" }
+        d.run?.let { r -> parts += "${r.category().name.lowercase().replace('_', ' ')} ${r.distanceKm()?.let { "${f(it)} km" } ?: "${r.duration()?.toMinutes()} min"}" }
         d.gym?.let { g ->
             parts +=
                 "${g.definition().title()} ${g.estimatedMinutes()} min, ${g.definition().slots().sumOf { it.target()!!.sets() }} sets: " +
@@ -118,7 +118,7 @@ class Campaign001SeasonTest {
                 buildString {
                     appendLine("# ${a.name}\n\nInvented athlete and dates, made by the production planners. Not advice.\n")
                     for (w in 0 until a.weeks) {
-                        appendLine("## Week ${w + 1}, ${s.week(w)[0].date}: ${f(km[w])} km\n")
+                        appendLine("## Week ${w + 1}, ${s.week(w)[0].date}${if (km[w] > 0) ": ${f(km[w])} km" else ""}\n")
                         for (d in s.week(w)) appendLine("- ${d.date.getDayOfWeek().name.take(3)}: ${line(d)}")
                         val today = s.week(w)[0].date
                         HybridCoordination.review(seasonSessions(s.days, today), RaceSeason(a.races), today)

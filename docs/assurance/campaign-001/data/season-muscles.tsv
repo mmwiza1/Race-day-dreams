@@ -1,0 +1,266 @@
+athlete	muscle	direct sets week 3	indirect sets week 3	direct most
+Scenario running first 60	Upper trapezius	0	10	0
+Scenario running first 60	Mid back	5	7	5
+Scenario running first 60	Lats	10	0	10
+Scenario running first 60	Lower back	0	10	0
+Scenario running first 60	Front shoulders	8	9	9
+Scenario running first 60	Side shoulders	0	8	1
+Scenario running first 60	Rear shoulders	2	10	2
+Scenario running first 60	Chest	9	0	9
+Scenario running first 60	Biceps	2	10	2
+Scenario running first 60	Triceps	2	17	2
+Scenario running first 60	Forearm flexors	0	9	0
+Scenario running first 60	Forearm extensors and brachioradialis	2	0	2
+Scenario running first 60	Abs	2	10	4
+Scenario running first 60	Obliques	2	2	4
+Scenario running first 60	Hip flexors	0	2	0
+Scenario running first 60	Glutes	10	0	10
+Scenario running first 60	Side glutes	0	4	0
+Scenario running first 60	Quads	6	0	9
+Scenario running first 60	Inner thighs	0	10	0
+Scenario running first 60	Hamstrings	4	0	5
+Scenario balanced 60	Upper trapezius	0	9	0
+Scenario balanced 60	Mid back	8	10	8
+Scenario balanced 60	Lats	16	0	16
+Scenario balanced 60	Lower back	2	12	3
+Scenario balanced 60	Front shoulders	6	10	8
+Scenario balanced 60	Side shoulders	0	6	1
+Scenario balanced 60	Rear shoulders	2	16	3
+Scenario balanced 60	Chest	10	0	10
+Scenario balanced 60	Biceps	2	16	3
+Scenario balanced 60	Triceps	2	16	2
+Scenario balanced 60	Forearm flexors	0	13	0
+Scenario balanced 60	Forearm extensors and brachioradialis	2	0	3
+Scenario balanced 60	Abs	2	6	4
+Scenario balanced 60	Obliques	0	2	4
+Scenario balanced 60	Hip flexors	0	2	0
+Scenario balanced 60	Glutes	16	0	16
+Scenario balanced 60	Side glutes	0	4	0
+Scenario balanced 60	Quads	9	0	9
+Scenario balanced 60	Inner thighs	0	14	0
+Scenario balanced 60	Hamstrings	7	2	7
+Scenario balanced 45	Upper trapezius	0	6	0
+Scenario balanced 45	Mid back	8	6	8
+Scenario balanced 45	Lats	11	0	12
+Scenario balanced 45	Lower back	2	11	2
+Scenario balanced 45	Front shoulders	3	8	5
+Scenario balanced 45	Side shoulders	0	3	1
+Scenario balanced 45	Rear shoulders	3	11	3
+Scenario balanced 45	Chest	8	0	8
+Scenario balanced 45	Biceps	2	11	2
+Scenario balanced 45	Triceps	0	11	2
+Scenario balanced 45	Forearm flexors	0	13	0
+Scenario balanced 45	Forearm extensors and brachioradialis	2	0	2
+Scenario balanced 45	Abs	0	3	4
+Scenario balanced 45	Glutes	13	0	15
+Scenario balanced 45	Side glutes	0	2	0
+Scenario balanced 45	Quads	6	0	8
+Scenario balanced 45	Inner thighs	0	11	0
+Scenario balanced 45	Hamstrings	7	0	7
+Scenario strength first 60	Upper trapezius	0	11	0
+Scenario strength first 60	Mid back	8	7	8
+Scenario strength first 60	Lats	15	0	16
+Scenario strength first 60	Lower back	0	12	2
+Scenario strength first 60	Front shoulders	8	11	8
+Scenario strength first 60	Side shoulders	0	8	1
+Scenario strength first 60	Rear shoulders	0	15	0
+Scenario strength first 60	Chest	9	0	9
+Scenario strength first 60	Biceps	0	15	1
+Scenario strength first 60	Triceps	0	17	1
+Scenario strength first 60	Forearm flexors	0	11	0
+Scenario strength first 60	Abs	4	10	4
+Scenario strength first 60	Obliques	4	2	4
+Scenario strength first 60	Hip flexors	0	2	0
+Scenario strength first 60	Glutes	16	2	16
+Scenario strength first 60	Side glutes	0	6	0
+Scenario strength first 60	Quads	9	4	9
+Scenario strength first 60	Inner thighs	0	16	0
+Scenario strength first 60	Hamstrings	5	4	7
+Scenario with HYROX on 3 July	Upper trapezius	0	6	3
+Scenario with HYROX on 3 July	Mid back	5	11	8
+Scenario with HYROX on 3 July	Lats	14	0	16
+Scenario with HYROX on 3 July	Lower back	2	9	3
+Scenario with HYROX on 3 July	Front shoulders	9	6	9
+Scenario with HYROX on 3 July	Side shoulders	0	6	1
+Scenario with HYROX on 3 July	Rear shoulders	2	14	3
+Scenario with HYROX on 3 July	Chest	6	0	9
+Scenario with HYROX on 3 July	Biceps	2	11	3
+Scenario with HYROX on 3 July	Triceps	2	18	2
+Scenario with HYROX on 3 July	Forearm flexors	0	7	3
+Scenario with HYROX on 3 July	Forearm extensors and brachioradialis	2	0	3
+Scenario with HYROX on 3 July	Abs	5	9	7
+Scenario with HYROX on 3 July	Obliques	0	5	4
+Scenario with HYROX on 3 July	Hip flexors	0	2	0
+Scenario with HYROX on 3 July	Glutes	17	3	17
+Scenario with HYROX on 3 July	Side glutes	0	5	0
+Scenario with HYROX on 3 July	Quads	13	0	13
+Scenario with HYROX on 3 July	Inner thighs	0	9	0
+Scenario with HYROX on 3 July	Hamstrings	4	3	5
+Scenario with HYROX on 3 July	Calves	0	3	0
+Scenario three runs balanced 60	Upper trapezius	0	9	0
+Scenario three runs balanced 60	Mid back	8	10	8
+Scenario three runs balanced 60	Lats	16	0	16
+Scenario three runs balanced 60	Lower back	2	12	3
+Scenario three runs balanced 60	Front shoulders	6	10	8
+Scenario three runs balanced 60	Side shoulders	0	6	1
+Scenario three runs balanced 60	Rear shoulders	2	16	3
+Scenario three runs balanced 60	Chest	10	0	10
+Scenario three runs balanced 60	Biceps	2	16	3
+Scenario three runs balanced 60	Triceps	2	16	2
+Scenario three runs balanced 60	Forearm flexors	0	13	0
+Scenario three runs balanced 60	Forearm extensors and brachioradialis	2	0	3
+Scenario three runs balanced 60	Abs	2	6	4
+Scenario three runs balanced 60	Obliques	0	2	4
+Scenario three runs balanced 60	Hip flexors	0	2	0
+Scenario three runs balanced 60	Glutes	16	0	16
+Scenario three runs balanced 60	Side glutes	0	4	0
+Scenario three runs balanced 60	Quads	9	0	9
+Scenario three runs balanced 60	Inner thighs	0	14	0
+Scenario three runs balanced 60	Hamstrings	7	2	7
+Muscle experienced 90 min	Upper trapezius	0	24	0
+Muscle experienced 90 min	Mid back	9	13	11
+Muscle experienced 90 min	Lats	18	0	18
+Muscle experienced 90 min	Lower back	0	10	0
+Muscle experienced 90 min	Front shoulders	8	20	8
+Muscle experienced 90 min	Side shoulders	6	8	6
+Muscle experienced 90 min	Rear shoulders	4	18	5
+Muscle experienced 90 min	Chest	13	0	13
+Muscle experienced 90 min	Biceps	8	18	8
+Muscle experienced 90 min	Triceps	8	17	8
+Muscle experienced 90 min	Forearm flexors	2	19	3
+Muscle experienced 90 min	Forearm extensors and brachioradialis	4	0	4
+Muscle experienced 90 min	Abs	18	8	18
+Muscle experienced 90 min	Obliques	9	11	9
+Muscle experienced 90 min	Hip flexors	0	11	0
+Muscle experienced 90 min	Glutes	16	11	16
+Muscle experienced 90 min	Side glutes	4	6	4
+Muscle experienced 90 min	Quads	16	11	16
+Muscle experienced 90 min	Inner thighs	0	16	0
+Muscle experienced 90 min	Hamstrings	14	4	14
+Muscle experienced 90 min	Calves	8	8	8
+Muscle beginner bodyweight 30 min	Mid back	6	0	8
+Muscle beginner bodyweight 30 min	Front shoulders	0	8	0
+Muscle beginner bodyweight 30 min	Side shoulders	0	6	0
+Muscle beginner bodyweight 30 min	Rear shoulders	6	0	8
+Muscle beginner bodyweight 30 min	Chest	6	0	7
+Muscle beginner bodyweight 30 min	Triceps	0	6	0
+Muscle beginner bodyweight 30 min	Abs	4	8	4
+Muscle beginner bodyweight 30 min	Obliques	4	2	4
+Muscle beginner bodyweight 30 min	Hip flexors	0	2	0
+Muscle beginner bodyweight 30 min	Glutes	12	2	12
+Muscle beginner bodyweight 30 min	Side glutes	0	10	0
+Muscle beginner bodyweight 30 min	Quads	6	2	6
+Muscle beginner bodyweight 30 min	Inner thighs	0	6	0
+Muscle beginner bodyweight 30 min	Hamstrings	0	6	0
+Strength 26 weeks	Upper trapezius	0	11	0
+Strength 26 weeks	Mid back	8	7	8
+Strength 26 weeks	Lats	15	0	15
+Strength 26 weeks	Lower back	0	10	0
+Strength 26 weeks	Front shoulders	7	10	7
+Strength 26 weeks	Side shoulders	0	7	0
+Strength 26 weeks	Rear shoulders	0	15	0
+Strength 26 weeks	Chest	8	0	8
+Strength 26 weeks	Biceps	0	15	0
+Strength 26 weeks	Triceps	0	15	0
+Strength 26 weeks	Forearm flexors	0	12	0
+Strength 26 weeks	Abs	2	9	4
+Strength 26 weeks	Obliques	4	0	4
+Strength 26 weeks	Glutes	16	2	16
+Strength 26 weeks	Side glutes	0	4	0
+Strength 26 weeks	Quads	8	6	8
+Strength 26 weeks	Inner thighs	0	16	0
+Strength 26 weeks	Hamstrings	4	6	5
+Climber with strength 12 weeks	Upper trapezius	0	6	0
+Climber with strength 12 weeks	Mid back	3	3	4
+Climber with strength 12 weeks	Lats	6	0	8
+Climber with strength 12 weeks	Lower back	0	6	0
+Climber with strength 12 weeks	Front shoulders	3	3	3
+Climber with strength 12 weeks	Side shoulders	0	3	0
+Climber with strength 12 weeks	Rear shoulders	0	6	0
+Climber with strength 12 weeks	Chest	3	0	3
+Climber with strength 12 weeks	Biceps	0	6	0
+Climber with strength 12 weeks	Triceps	0	6	0
+Climber with strength 12 weeks	Forearm flexors	0	6	0
+Climber with strength 12 weeks	Abs	0	3	4
+Climber with strength 12 weeks	Glutes	11	0	11
+Climber with strength 12 weeks	Side glutes	0	2	0
+Climber with strength 12 weeks	Quads	5	3	6
+Climber with strength 12 weeks	Inner thighs	0	11	0
+Climber with strength 12 weeks	Hamstrings	3	5	3
+HYROX singles 24 weeks	Upper trapezius	0	13	4
+HYROX singles 24 weeks	Mid back	9	5	9
+HYROX singles 24 weeks	Lats	17	0	17
+HYROX singles 24 weeks	Lower back	0	4	0
+HYROX singles 24 weeks	Front shoulders	6	11	9
+HYROX singles 24 weeks	Side shoulders	3	6	3
+HYROX singles 24 weeks	Rear shoulders	0	14	0
+HYROX singles 24 weeks	Chest	9	0	9
+HYROX singles 24 weeks	Biceps	2	14	3
+HYROX singles 24 weeks	Triceps	2	21	2
+HYROX singles 24 weeks	Forearm flexors	0	15	4
+HYROX singles 24 weeks	Abs	7	12	7
+HYROX singles 24 weeks	Obliques	2	5	2
+HYROX singles 24 weeks	Hip flexors	0	2	0
+HYROX singles 24 weeks	Glutes	12	8	17
+HYROX singles 24 weeks	Side glutes	0	2	0
+HYROX singles 24 weeks	Quads	8	5	12
+HYROX singles 24 weeks	Inner thighs	0	6	0
+HYROX singles 24 weeks	Hamstrings	4	5	5
+HYROX singles 24 weeks	Calves	0	6	0
+HYROX doubles 12 weeks	Upper trapezius	0	13	3
+HYROX doubles 12 weeks	Mid back	6	5	9
+HYROX doubles 12 weeks	Lats	13	0	16
+HYROX doubles 12 weeks	Lower back	0	4	0
+HYROX doubles 12 weeks	Front shoulders	6	10	8
+HYROX doubles 12 weeks	Side shoulders	3	6	3
+HYROX doubles 12 weeks	Rear shoulders	0	13	0
+HYROX doubles 12 weeks	Chest	6	0	9
+HYROX doubles 12 weeks	Biceps	2	11	3
+HYROX doubles 12 weeks	Triceps	2	16	2
+HYROX doubles 12 weeks	Forearm flexors	0	12	3
+HYROX doubles 12 weeks	Abs	6	6	7
+HYROX doubles 12 weeks	Obliques	2	2	2
+HYROX doubles 12 weeks	Hip flexors	0	2	0
+HYROX doubles 12 weeks	Glutes	8	4	13
+HYROX doubles 12 weeks	Side glutes	0	2	0
+HYROX doubles 12 weeks	Quads	4	2	12
+HYROX doubles 12 weeks	Inner thighs	0	6	0
+HYROX doubles 12 weeks	Hamstrings	4	4	4
+HYROX doubles 12 weeks	Calves	0	2	0
+HYROX beginner two days 16 weeks	Upper trapezius	0	2	3
+HYROX beginner two days 16 weeks	Mid back	5	4	6
+HYROX beginner two days 16 weeks	Lats	10	0	11
+HYROX beginner two days 16 weeks	Lower back	2	0	2
+HYROX beginner two days 16 weeks	Front shoulders	2	7	5
+HYROX beginner two days 16 weeks	Side shoulders	0	2	0
+HYROX beginner two days 16 weeks	Rear shoulders	0	7	0
+HYROX beginner two days 16 weeks	Chest	5	0	6
+HYROX beginner two days 16 weeks	Biceps	0	7	0
+HYROX beginner two days 16 weeks	Triceps	0	13	0
+HYROX beginner two days 16 weeks	Forearm flexors	0	5	3
+HYROX beginner two days 16 weeks	Abs	5	6	5
+HYROX beginner two days 16 weeks	Obliques	2	3	2
+HYROX beginner two days 16 weeks	Glutes	12	8	12
+HYROX beginner two days 16 weeks	Quads	8	7	9
+HYROX beginner two days 16 weeks	Inner thighs	0	4	0
+HYROX beginner two days 16 weeks	Hamstrings	2	5	2
+HYROX beginner two days 16 weeks	Calves	0	6	0
+Ill for a week, half	Upper trapezius	0	11	0
+Ill for a week, half	Mid back	6	7	6
+Ill for a week, half	Lats	13	0	13
+Ill for a week, half	Lower back	0	6	0
+Ill for a week, half	Front shoulders	5	6	5
+Ill for a week, half	Side shoulders	3	5	3
+Ill for a week, half	Rear shoulders	0	13	1
+Ill for a week, half	Chest	6	0	6
+Ill for a week, half	Biceps	2	13	2
+Ill for a week, half	Triceps	0	11	2
+Ill for a week, half	Forearm flexors	0	11	0
+Ill for a week, half	Abs	2	5	2
+Ill for a week, half	Obliques	0	2	2
+Ill for a week, half	Hip flexors	0	2	0
+Ill for a week, half	Glutes	10	0	10
+Ill for a week, half	Side glutes	0	2	0
+Ill for a week, half	Quads	5	2	5
+Ill for a week, half	Inner thighs	0	10	0
+Ill for a week, half	Hamstrings	3	4	3

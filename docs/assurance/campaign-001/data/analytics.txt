@@ -1,0 +1,4 @@
++++ b/docs/strength-coaching-0.25/analytics-benchmark.txt
++campaign001: 624 workouts, 12480 sets; median ms — snapshot (initial load) 21.8, Strength dashboard report + notes 11.0, Progress range switch This week 4.2, 4 weeks 7.0, 12 weeks 13.4, 6 months 18.2, 12 months 22.5, All 51.1, one exercise page 10.5
++campaign001: 624 workouts, 12480 sets; median ms — records 14.3, legacy progression 32.0, weekly volume (52 weeks) 7.3, dashboard strength (1 year) 51.5
++campaign001; median ms — 3 weeks (240 sets): snapshot 0.1, cache check on an equal re-read 0.02, notes 0.1, All-history report 0.7; 12 weeks (960 sets): snapshot 0.6, cache check on an equal re-read 0.05, notes 0.1, All-history report 5.7; 156 weeks (12480 sets): snapshot 17.7, cache check on an equal re-read 0.33, notes 1.5, All-history report 57.4; 520 weeks (41600 sets): snapshot 27.2, cache check on an equal re-read 1.00, notes 4.4, All-history report 126.7
