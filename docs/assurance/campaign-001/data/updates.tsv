@@ -1,0 +1,28 @@
+version	schema	rows_after	rows_changed_or_gone
+0.15.1	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.15.2	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.15.3	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.15.4	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.15.5	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.16.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.17.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.18.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.19.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.20.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.21.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.22.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.23.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.24.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.25.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.26.0	20	245	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []
+0.30.0	21	252	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []; settings: notes list grew, old entry kept
+0.31.0	21	252	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []; settings: notes list grew, old entry kept
+0.31.1	21	252	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []; settings: notes list grew, old entry kept
+0.32.0	22	257	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []; settings: notes list grew, old entry kept
+0.33.0	23	261	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []; settings: notes list grew, old entry kept
+0.34.0	24	262	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []; settings: notes list grew, old entry kept
+0.34.1	24	262	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []; settings: notes list grew, old entry kept
+0.35.0	25	263	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []; settings: notes list grew, old entry kept
+0.35.1	25	263	gym_current: CHANGED [1, "upgrade-gym:v1"] NOW []; settings: notes list grew, old entry kept
+0.36.0	25	278	settings: notes list grew, old entry kept
+0.37.0	26	279	settings: notes list grew, old entry kept

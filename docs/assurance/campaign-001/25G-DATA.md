@@ -60,4 +60,23 @@ None hides a risk. Fill `strength_programme_current` in the next upgrade data; t
 
 ## Updating from every published version
 
-@@UPDATES@@
+Each old version was installed from its published file, filled with invented data, and updated in place to the published 0.39.0. Then every row was compared. This was done on an Android 15 test phone, not on a real one.
+
+| From | Versions | Result | Kind of evidence |
+| --- | ---: | --- | --- |
+| 0.26.1 to 0.29.0, and 0.38.0 | 6 | The complete release check passed | Actual signed update |
+| 0.15.1 to 0.26.0 | 16 | Every row kept, but for one that is converted on purpose (below) | Actual signed update, row by row |
+| 0.30.0 to 0.37.0 | 11 | The same, and one settings row that grew. The strict release check reports that row as a difference | Actual signed update, row by row |
+| 0.15.1, step by step through 21 versions | 1 chain | Every row of the first version still there | Actual signed updates |
+| Older data formats | 25 | 25 of 25 converted | Historical migration, not an update |
+| Old backup files | – | See the restore tests above | Backup restoration, not an update |
+| 0.14.0 and older | – | Cannot be updated in place: they were signed with another key | Unavailable |
+
+**The two rows.** [Version by version](data/updates.tsv).
+
+- `gym_current` says which old gym plan is in use. Version 0.36 turned that plan into a programme, so the row is emptied after the change. Updates from 0.36.0 and later do not touch it.
+- `coaching.seen.notes` lists the notes the athlete has already seen. Opening 0.39 near a race adds one. The earlier ones stay.
+
+**No training data was lost in any update.** The release check should allow that list to grow; otherwise it raises a false alarm.
+
+The data was invented and small, about 250 rows. Large histories were tested by restoring a backup, not by updating.
