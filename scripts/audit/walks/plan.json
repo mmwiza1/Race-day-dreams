@@ -2,9 +2,9 @@
  "ios": [],
  "android": [
   {
-   "name": "gaps5",
+   "name": "leave2",
    "api": 35,
-   "walks": "seed programme live c001-gaps5"
+   "walks": "seed c001-leave2"
   }
  ]
 }

@@ -1,0 +1,52 @@
+# Campaign 001: the app taken out of the recent apps, which is what swiping it away does.
+== y-log seed=hybrid allow=1 android
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+stap:Fill in last
+wait:1
+stap:Save exercise
+wait:2
+pages:y-log-before:2
+home
+shell:t=$(dumpsys activity recents | grep -m1 -oE 'Task\{[^}]*racedaydreams' | grep -oE '#[0-9]+' | tr -d '#'); echo task $t; am stack remove $t; sleep 3; echo running as $(pidof org.racedaydreams); echo in recents $(dumpsys activity recents | grep -c 'Recent #.*racedaydreams')
+open
+wait:3
+shot:y-log-opened
+tab:Strength
+tap:Log a past workout
+wait:1
+maybe:Log a past workout
+wait:2
+pages:y-log-after:3
+== y-build seed=hybrid allow=1 android
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Workout name
+type:Audit legs
+hide
+stap:Add exercise
+stap:Back Squat
+wait:1
+stap:Minimum repetitions
+type:6
+hide
+stap:Maximum repetitions
+type:8
+hide
+stap:Save exercise
+wait:2
+pages:y-build-before:3
+home
+shell:t=$(dumpsys activity recents | grep -m1 -oE 'Task\{[^}]*racedaydreams' | grep -oE '#[0-9]+' | tr -d '#'); echo task $t; am stack remove $t; sleep 3; echo running as $(pidof org.racedaydreams); echo in recents $(dumpsys activity recents | grep -c 'Recent #.*racedaydreams')
+open
+wait:3
+shot:y-build-opened
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+wait:2
+pages:y-build-after:3
