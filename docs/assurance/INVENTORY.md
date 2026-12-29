@@ -14,10 +14,10 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 | — changed since 0.39.0 | 0 |
 | Pages, dialogs and other surfaces | 178 |
 | — never walked on at least one platform | 34 |
-| — walked, but their feature has changed since that walk | 4 |
-| — evidence may still count, if unchanged code is proved | 140 |
+| — walked, but their feature has changed since that walk | 0 |
+| — evidence may still count, if unchanged code is proved | 144 |
 | Journeys | 28 |
-| — not yet finished on both platforms | 14 |
+| — not yet finished on both platforms | 10 |
 
 `python3 scripts/audit/coverage.py` prints these figures and refuses a wrong list. After editing a row, run it with `--write`.
 
@@ -28,18 +28,18 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 
 | Page | Platform | Reason recorded |
 | --- | --- | --- |
-| S003 Baseline: fill gaps | iPhone | iPhone: iPhone has one baseline page |
-| S004 Baseline: optional assessment | iPhone | iPhone: Not linked from the iPhone set-up |
-| S013 Preview plan change | Android and iPhone | Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data |
-| S022 Rebuild remaining programme | iPhone | iPhone: Appears only after a plan's inputs change |
-| S042 Rebuild for the season | Android and iPhone | Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan |
+| S003 Baseline: fill gaps | iPhone | iPhone: iPhone: iPhone has one baseline page |
+| S004 Baseline: optional assessment | iPhone | iPhone: iPhone: Not linked from the iPhone set-up |
+| S013 Preview plan change | Android and iPhone | Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data |
+| S022 Rebuild remaining programme | iPhone | iPhone: iPhone: Appears only after a plan's inputs change |
+| S042 Rebuild for the season | Android and iPhone | Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan |
 | S103 Health measure detail | Android | Android: Needs sleep or heart readings, which backups leave out; check on a phone |
-| S116 End block and round editing | iPhone | iPhone: Shared page, seen on Android; the iPhone block was started but not finished |
+| S116 End block and round editing | iPhone | iPhone: iPhone: Shared page, seen on Android; the iPhone block was started but not finished |
 | S122 Write failed: reload | Android and iPhone | Android: Failed writes: 200 of 200 handled in tests; iPhone: Same shared code; failed writes in tests |
-| S204 Widget set-up from the launcher | iPhone | iPhone: Needs a signed build |
-| S210 Widget: Stride | iPhone | iPhone: Needs a signed build; drawn by the release's widget tests |
-| S213 Lock Screen widget | iPhone | iPhone: Needs a signed build |
-| S222 Rest and reminder notifications | iPhone | iPhone: Needs waiting with the screen off; phone check 7 |
+| S204 Widget set-up from the launcher | iPhone | iPhone: iPhone: Needs a signed build |
+| S210 Widget: Stride | iPhone | iPhone: iPhone: Needs a signed build; drawn by the release's widget tests |
+| S213 Lock Screen widget | iPhone | iPhone: iPhone: Needs a signed build |
+| S222 Rest and reminder notifications | iPhone | iPhone: iPhone: Needs waiting with the screen off; phone check 7 |
 | S223 Old main activity | Android | Android: No athlete can reach it |
 | D01 Delete a body measurement | Android | Android: tests only |
 | D02 Run Now: repeat a group | Android and iPhone | Android: tests only; iPhone: tests only |
@@ -67,14 +67,10 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 
 | Journey | Android | iPhone | What is missing |
 | --- | --- | --- | --- |
-| J01 New runner sets up and gets a plan | Finished | Not verified | iPhone: No result yet |
-| J02 New strength athlete starts without running questions | Finished | Not verified | iPhone: No result yet |
-| J03 New climber records a first session | Finished | Not verified | iPhone: No result yet |
 | J06 Log a treadmill run | Finished | Not verified | iPhone: No result yet |
 | J08 Build a timed workout, do it, reuse it | Finished | Partly walked | iPhone: Built with blocks, started, first block; end of the block not reached by the walk |
 | J09 Log a past workout, edit it, delete it | Partly walked | Finished | Android: Logged and opened on screen; the deletion's effect by storage test |
 | J14 HYROX result | Tests only | Tests only | Android: Needs a race in the past; storage tests; iPhone: Needs a race in the past; storage tests |
-| J18 Bouldering session with a project | Finished | Not verified | iPhone: No result yet |
 | J21 Back up, erase, restore | Partly walked | Partly walked | Android: Back up and restore walked in every part; erase: question opened, kept. Erasing by tests; iPhone: Backup page, file picker and erase question; the built-in history does not come from a backup file. Restoring by tests |
 | J22 Widget is set up and matches the app | Finished | Tests only | iPhone: Widgets need a signed build; the set-up page in the app was walked |
 | J23 Update from the previous version | Finished | Tests only | iPhone: No signed iPhone build exists; every change of the database by tests |

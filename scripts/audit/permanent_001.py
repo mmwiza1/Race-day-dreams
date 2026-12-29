@@ -32,7 +32,7 @@ with open(P, "w", newline="") as f: w = csv.DictWriter(f, F, lineterminator="\n"
 print(subprocess.run([sys.executable, "scripts/audit/coverage.py", "--write"], capture_output=True, text=True, check=True).stdout)
 rows = list(csv.DictReader(open(P))); pg = [r for r in rows if r["type"] == "screen"]; js = [r for r in rows if r["type"] == "journey"]; st = lambda f: sum(f(r["status_for_next_campaign"]) for r in pg)
 never = [r for r in pg if "first time" in r["status_for_next_campaign"]]; open_ = [r for r in js if r["status_for_next_campaign"].startswith("Not yet")]
-s = open("docs/assurance/INVENTORY.md").read(); a, b = s.index("## State after 0.39"), s.index("## Features that need a phone")
+s = open("docs/assurance/INVENTORY.md").read(); a, b = s.index("## State after "), s.index("## Features that need a phone")
 s = s[:a] + f"""## State after campaign 001, on 0.39.0
 
 | | Count |
