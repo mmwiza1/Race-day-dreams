@@ -71,3 +71,10 @@ r("UX-09", D, R, "Resolved", "Each listed message now appears only when it appli
 r("UX-10", D, R, "Resolved", "About 200 messages were rewritten in plain words. A test keeps the listed words out.")
 r("UX-12", D, R, "Resolved", "Sessions planned within two days of the run come first. Others are behind \"Show sessions from other days\".")
 r("DATA-03", D, R, "Resolved", "A weight outside 30 to 300 kg, or more than 20% from the last one, is saved only after a question. Deleting asks first. Stored values are never changed.")
+
+D, R = "29 December 2026", "0.39.0"
+r("ARCH-03", D, R, "Resolved", "Android uses the storage, backup, restore and clean-up code that iPhone uses. Android-only storage code fell from 12,531 to 2,151 lines. No table or backup format changed.", "The 0.38 Android code is kept in the tests only, to prove that old data still opens.")
+r("ARCH-04", D, R, "Resolved", "One class of 158 functions became an entry point of 38 and seven parts with one job each. Only one part can start a command. The pages behave as before.", "The number of lines is about the same.")
+r("ARCH-05", D, R, "Resolved", "The strength/history route and 42 unused declarations are gone, and a check in every build refuses new ones.", "46 names stay, each with a written reason. The check compares names, so it can miss an unused function that shares a name.")
+r("SEC-01", D, R, "Resolved", "kotlinx.serialization 1.13.0 with Kotlin 2.4.21. A test fails if a version without the correction returns.", "A notice about Kotlin's own build tool stays open until Kotlin 2.5. It never reaches a phone.")
+r("REL-03", D, R, "Partially resolved", "The Android 15 run tests failed because of their own set-up, now corrected. The iPhone recording stall was reproduced (3 in 262 returns on 0.38) and did not occur in 320 returns on 0.39.", "The exact iPhone mechanism and the cause of the 0.34.1 crash are not known. The unfinished strength set test has a likely cause only.")

@@ -12,8 +12,8 @@ ACC-02,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"One shared field and
 ACC-05,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Weight and repetitions keep their names while empty.,Not yet heard with TalkBack on a phone.
 ACC-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,Rows are one named control on iPhone.,Not yet heard with VoiceOver on a phone.
 ARCH-01,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Android and iPhone use one goal form. The Java form and its page are removed, and an unfinished form carries on.",Saving an edited goal also rebuilds the plan on Android; iPhone offers that in Plan.
-ARCH-03,"Outstanding, planned for 0.39",,,,,
-ARCH-04,"Outstanding, planned for 0.39",,,,,
+ARCH-03,Resolved in 0.39.0,29 December 2026,0.39.0,Resolved,"Android uses the storage, backup, restore and clean-up code that iPhone uses. Android-only storage code fell from 12,531 to 2,151 lines. No table or backup format changed.","The 0.38 Android code is kept in the tests only, to prove that old data still opens."
+ARCH-04,Resolved in 0.39.0,29 December 2026,0.39.0,Resolved,One class of 158 functions became an entry point of 38 and seven parts with one job each. Only one part can start a command. The pages behave as before.,The number of lines is about the same.
 COACH-01,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Training on 14 days in a row with demanding days ahead raises one note that offers a rest day; the athlete can take, undo or decline it. Notes and explanations now say that easy running is not rest.",Seven chosen training days are still filled: the example season has 9 full rest days in 26 weeks unless the athlete takes the offer.
 COACH-02,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Demanding leg sessions no longer sit before a hard run unless strength comes first (19 to 0 in the example season), stretches of three hard leg days fell from 37 days to 0, and running after a race never passes the earlier busiest week for four weeks.",Strength first keeps 19 such pairs by choice; the app points them out.
 COACH-03,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"A 24-week marathon plan grows past the 16-week one, 45.2 to 55.1 km at its busiest, inside the same weekly and long-run limits. 10K and half marathon plans hold on purpose and say why.",Plan length alone never adds running.
@@ -27,7 +27,7 @@ NAV-05,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"A recorded gym worko
 NAV-06,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"Plan shows the strength week. Without a programme, a strength-first athlete is offered one before running.",
 NAV-07,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,One Recorded workouts list by date; every row opens.,Filters by kind and date remain Android only (PARITY.md).
 PRIV-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"iPhone has the same confirmed deletion, finished at the next start if it is interrupted.",
-REL-03,"Outstanding, planned for 0.39",,,,,
+REL-03,Partially resolved in 0.39.0,29 December 2026,0.39.0,Partially resolved,"The Android 15 run tests failed because of their own set-up, now corrected. The iPhone recording stall was reproduced (3 in 262 returns on 0.38) and did not occur in 320 returns on 0.39.",The exact iPhone mechanism and the cause of the 0.34.1 crash are not known. The unfinished strength set test has a likely cause only.
 UI-01,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,The marks were painted out of all six pictures.,
 UI-07,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"One Back, no fixed links, tabs wrap, and each exercise shows its muscle and equipment once.",Pages inside Gym now and the custom exercise form still have a written Back beside the arrow (0.38 forms work).
 UX-01,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"Home offers to create the plan, or to add the HYROX race.",
@@ -38,7 +38,7 @@ UX-11,Resolved in 0.36.0,27 December 2026,0.36.0,Resolved,"Forms start from the 
 ACC-01,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"The old goal form with 46 dp rows is gone. Its replacement, the shared form, uses rows of at least 48 dp.",
 ACC-03,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Restoring says ""Restoring your backup. Keep the app open."" and announces it. Other long waits also say what is happening.",
 ACC-04,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Calendar's view buttons, the Progress tabs and the exercise page's tabs stack when their words do not fit. Text scaling is not limited.",
-ARCH-05,"Outstanding, planned for 0.39",,,,,
+ARCH-05,Resolved in 0.39.0,29 December 2026,0.39.0,Resolved,"The strength/history route and 42 unused declarations are gone, and a check in every build refuses new ones.","46 names stay, each with a written reason. The check compares names, so it can miss an unused function that shares a name."
 COACH-04,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Running inside HYROX workouts starts in week 7 instead of 15 and grows to 1,800 m instead of 1,200. If no part simulation fits, the plan says so and how to add one. Weeks without stations beside a race are explained.",It restarts at 800 m after the last half marathon. No study tests how much is best.
 DATA-01,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Each day counts against the plan in force on that day. Runs before a plan, accepted rest, skipped, moved and duplicate runs are each counted once and correctly.",A run before the plan counts only if the athlete links it.
 DATA-02,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"Goal pages read effort as Progress does, including reps in reserve.",
@@ -48,7 +48,7 @@ NAV-02,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"Every page below And
 NAV-03,Resolved in 0.37.0,27 December 2026,0.37.0,Resolved,"Calendar opens on this week, today first, with a button to next week. Recorded training is behind View activity history on both platforms.",A view chosen earlier is kept.
 NAV-08,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,The Strength tab shows the same unfinished-workout card as Home.,
 PRIV-02,Resolved in 0.35.1,27 December 2026,0.35.1,Resolved,"The message names what goes and what stays, offers a backup and says when it is done.",
-SEC-01,"Outstanding, planned for 0.39",,,,,
+SEC-01,Resolved in 0.39.0,29 December 2026,0.39.0,Resolved,kotlinx.serialization 1.13.0 with Kotlin 2.4.21. A test fails if a version without the correction returns.,A notice about Kotlin's own build tool stays open until Kotlin 2.5. It never reaches a phone.
 UI-02,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,The brackets were removed.,
 UI-03,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,"High Knees shows both legs, Pop Squat shows the jump, and Landmine Press shows the bar and pivot in both positions.",
 UI-04,Resolved in 0.38.0,27 December 2026,0.38.0,Resolved,One date field with a calendar everywhere. No date is typed.,

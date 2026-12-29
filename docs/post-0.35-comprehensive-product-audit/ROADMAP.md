@@ -49,6 +49,8 @@ The phone checks (REL-01, REL-02) can start now, beside any release.
 
 ## 0.39 Technical consolidation
 
+**Published on 29 December 2026.** Four findings are resolved and REL-03 is partly resolved: [FINDINGS.md](FINDINGS.md). Evidence: [publication](../technical-maturity-0.39/PUBLICATION_EVIDENCE.md).
+
 - **Aim:** Less duplicated code.
 - **Findings (5):** ARCH-03, ARCH-04, ARCH-05, SEC-01, REL-03
 - **Needs first:** 0.36. **Size:** L. **Risk:** Medium: storage code.
