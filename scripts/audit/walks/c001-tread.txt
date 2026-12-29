@@ -5,7 +5,8 @@ a tab:Home
 a stap:Run now
 i tapx:Record
 wait:2
-stap:Log an indoor treadmill run
+a stap:Treadmill run
+i stap:Log an indoor treadmill run
 wait:1
 stap:Distance (km)
 type:5.0
@@ -17,7 +18,8 @@ i tapx:Record
 a tab:Home
 a stap:Run now
 wait:2
-maybe:Log an indoor treadmill run
+a stap:Treadmill run
+i maybe:Log an indoor treadmill run
 wait:1
 shot:tread-again
 stap:Distance (km)
