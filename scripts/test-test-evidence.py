@@ -49,7 +49,7 @@ class EvidenceTest(unittest.TestCase):
     def test_documents_and_the_deciding_scripts_affect_nothing(self):
         for path in ('docs/screenshots/home.png', 'docs/screenshots/source.sha256', 'docs/a/B.md', 'CONTINUE_CODEX.md',
                      'scripts/audit/walks/plan.json', '.github/workflows/audit-walks.yml', 'scripts/test-evidence.py',
-                     'scripts/release-gate.py', 'scripts/test-ci-report.py', 'scripts/release-notes.py'):
+                     'scripts/release-gate.py', 'scripts/test-ci-report.py', 'scripts/release-notes.py', '.gitignore'):
             self.assertEqual(set(), self.affected(path), path)
 
     def test_data_kept_under_docs_affects_the_host_tests_that_read_it(self):
