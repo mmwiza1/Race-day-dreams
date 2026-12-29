@@ -69,9 +69,16 @@ def small_seed(v, whole=False):
     for x in db.parent.glob("*-*"): x.unlink()
     sh(f"rm -rf {DATA}/databases"); run("adb", "push", str(f / "databases"), DATA + "/")
     sh(f"chown -R $(stat -c %u:%g {DATA}) {DATA}/databases; restorecon -R {DATA}"); log(f"  {'whole' if whole else 'small'} data in {v}: {sum(kept.values())} rows, {sum(1 for x in kept.values() if x)} tables")
+def installed():
+    """When the app was first installed. An empty answer is asked again: it says nothing about the app."""
+    for _ in range(10):
+        found = [x.strip() for x in run("adb", "shell", "dumpsys", "package", PKG)[1].splitlines() if "firstInstallTime" in x]
+        if found: return found[0]
+        time.sleep(1)
+    raise RuntimeError("no install time")
 def update(v, apk):
-    first = sh(f"dumpsys package {PKG} | grep -m1 firstInstallTime"); code, text = run("adb", "install", "-r", apk); need("Success" in text, f"{v}: update refused: {text[-300:]}")
-    need(sh(f"dumpsys package {PKG} | grep -m1 firstInstallTime") == first, "reinstalled")
+    first = installed(); code, text = run("adb", "install", "-r", apk); need("Success" in text, f"{v}: update refused: {text[-300:]}")
+    now = installed(); need(now == first, f"reinstalled: {first!r} became {now!r}")
 def compare(a, b):
     code, text = run("python3", str(HERE / "scripts/upgrade-snapshot.py"), "compare", str(OUT / (a + ".json")), str(OUT / (b + ".json")), "--mode", "preserved"); return code == 0, text.strip()[-900:]
 def begin(v): run("adb", "uninstall", PKG); need("Success" in run("adb", "install", fetch(v))[1], v + " did not install")

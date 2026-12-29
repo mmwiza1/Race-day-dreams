@@ -1,0 +1,143 @@
+== k-choose-light seed=hybrid audit
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+shot:k-log-light
+stap:Find an exercise
+wait:1
+shot:k-choose-light-open
+type:press
+wait:1
+shot:k-choose-light-keyboard
+hide
+wait:1
+shot:k-choose-light
+== k-choose-dark seed=hybrid theme=DARK
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+shot:k-log-dark
+stap:Find an exercise
+wait:1
+shot:k-choose-dark-open
+type:press
+wait:1
+shot:k-choose-dark-keyboard
+hide
+wait:1
+shot:k-choose-dark
+== k-choose-large seed=hybrid text=huge
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+shot:k-log-large
+stap:Find an exercise
+wait:1
+shot:k-choose-large-open
+type:press
+wait:1
+shot:k-choose-large-keyboard
+hide
+wait:1
+shot:k-choose-large
+== k-choose-small seed=hybrid size=720x1280 android
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+shot:k-log-small
+stap:Find an exercise
+wait:1
+shot:k-choose-small-open
+type:press
+wait:1
+shot:k-choose-small-keyboard
+hide
+wait:1
+shot:k-choose-small
+== k-search seed=hybrid
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+stap:Find an exercise
+type:squat and press
+wait:1
+hide
+shot:k-search-none
+== k-goal-choose seed=hybrid
+tab:Strength
+stap:All goals
+wait:1
+stap:Add goal
+wait:1
+pages:k-goal-form:2
+stap:Choose exercise
+wait:1
+shot:k-goal-choose
+== k-enter seed=hybrid
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+stap:Find an exercise
+type:Weighted Pull-Up
+hide
+stap:Weighted Pull-Up
+wait:1
+shot:k-weighted-pullup
+field:1
+wait:1
+shot:k-weight-keyboard
+type:10
+field:2
+wait:1
+type:6
+wait:1
+shot:k-reps-keyboard
+hide
+tap:Add set
+wait:1
+pages:k-set-added:3
+stap:Save exercise
+wait:1
+pages:k-exercise-saved:3
+relaunch
+wait:3
+pages:k-log-after-close:3
+== k-gymnow seed=hybrid
+tab:Strength
+tap:Gym now
+wait:1
+pages:k-gymnow:5
+stap:Equipment
+wait:1
+pages:k-gymnow-equipment:5
+stap:More choices
+wait:1
+pages:k-gymnow-more:6
+== k-programme seed=hybrid
+tab:Strength
+stap:Gym programme
+wait:1
+stap:Change future workouts
+wait:1
+pages:k-programme-form:6
+== k-library seed=hybrid
+nav:Settings
+pages:k-settings:4
+tab:Strength
+stap:Exercises
+wait:1
+stap:Filters
+wait:1
+pages:k-library:4
