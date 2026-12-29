@@ -6,6 +6,9 @@ plugins {
 
 android {
     namespace 'org.racedaydreams'
+    // The storage code Android used until 0.38, frozen: a second, independent reader and writer
+    // that proves old and new backups still understand each other. Test-only; never edit it.
+    sourceSets.androidTest.java.srcDir 'src/androidTest/storage038'
     compileSdk 36
 
     defaultConfig {

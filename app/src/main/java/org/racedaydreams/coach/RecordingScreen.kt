@@ -31,7 +31,7 @@ import org.racedaydreams.data.RecordingStore
     var treadmillOpen by androidx.compose.runtime.saveable.rememberSaveable{mutableStateOf(false)}
     LaunchedEffect(status==null){if(status==null)model.refresh();unfinished=withContext(Dispatchers.IO){RecordingStore(context).unfinished()};checked=true}
     LaunchedEffect(checked){if(checked&&startWhenPermitted&&!attempted&&unfinished==null&&!RunRecordingService.running.value&&context.checkSelfPermission(Manifest.permission.ACCESS_FINE_LOCATION)==PackageManager.PERMISSION_GRANTED){attempted=true;send(RunRecordingService.START)}}
-    val retainedSummary by produceState<RecordingStore.RecoverySummary?>(null,unfinished) {
+    val retainedSummary by produceState<org.racedaydreams.storage.SqliteRecordingStaging.Recovery?>(null,unfinished) {
         value=withContext(Dispatchers.IO){unfinished?.let{runCatching{RecordingStore(context).recoverySummary(it)}.getOrNull()}}
     }
     val saved by RunRecordingService.savedActivity.collectAsState()
@@ -97,13 +97,13 @@ import org.racedaydreams.data.RecordingStore
             Text("Your recorded portion is safe",style=MaterialTheme.typography.titleLarge)
             retainedSummary?.let { summary ->
                 Text("Time recorded: ${org.racedaydreams.domain.PaceCalculator.formatTime(java.time.Duration.ofMillis(summary.elapsedMillis))}")
-                Text("Active ${org.racedaydreams.domain.PaceCalculator.formatTime(java.time.Duration.ofMillis(summary.activeMillis))} · ${summary.points} GPS observations")
+                Text("Active ${org.racedaydreams.domain.PaceCalculator.formatTime(java.time.Duration.ofMillis(summary.activeMillis))} · ${summary.pointCount} GPS observations")
                 if(summary.paused)Text("The run was paused at the last saved checkpoint.")
                 if(summary.structured)Text("Your workout and completed steps are safe.")
             }
             Text("Recording was interrupted. Save what was recorded; time and movement after that point are unknown. GPS will not restart automatically.")
             // Part 1C: without two GPS positions the retained time can still be kept as time only.
-            val timeOnly=retainedSummary?.let{it.points<2}==true
+            val timeOnly=retainedSummary?.let{it.pointCount<2}==true
             if(timeOnly)Text("No usable GPS route was recorded. Saving keeps the time only; distance and pace stay unavailable.")
             CoachButton(if(timeOnly)"Save as time-only run" else "Recover recorded portion") {
                 scope.launch {

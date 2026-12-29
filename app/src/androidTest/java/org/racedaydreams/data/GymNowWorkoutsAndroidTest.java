@@ -79,9 +79,9 @@ public final class GymNowWorkoutsAndroidTest extends AndroidTestCase {
                     finished.execution().actualSets().get(0).actual().repetitionsInReserve());
         }
         assertFalse(new SqliteUserPreferencesRepository(getContext()).load().isPresent());
-        assertNull(new GymProgrammeStore(getContext()).current());
-        assertTrue(new GymProgrammeStore(getContext()).versions().isEmpty());
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertNull(StorageHandles.GymProgrammeStore(getContext()).current());
+        assertTrue(StorageHandles.GymProgrammeStore(getContext()).versions().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         assertEquals(2, new CoachingStore(getContext()).strength().size());
         assertTrue(repository.unfinished().isEmpty());
     }

@@ -20,7 +20,7 @@ class Release081ReliabilityTest:AndroidTestCase() {
         val origin=JSONObject().put("version",1).put("mode","free").put("at",wall.toString())
         store.start("good",wall,1000,null,origin)
         assertEquals("good",store.unfinished()!!.id)
-        assertEquals("free",Release08Store(context).get("origin","good")!!.getString("mode"))
+        assertEquals("free",Release08StoreV038(context).get("origin","good")!!.getString("mode"))
     }
     fun testCommittedBatchRetryDoesNotDuplicateSamplesEventsOrDistance() {
         val store=RecordingStore(context);val e=trace();store.start("retry",wall,1000)
@@ -44,7 +44,7 @@ class Release081ReliabilityTest:AndroidTestCase() {
         val store=RecordingStore(context);val e=trace();e.pause(22000,wall.plusSeconds(21))
         store.start("pause",wall,1000);store.flush("pause",e.points(),e.events(),0,0,182000,"PAUSED");store.recoverable()
         // A new repository represents process recreation; no current boot clock is used.
-        val after=RecordingStore(context);val s=after.unfinished()!!;assertEquals(182000L,s.last);val retained=after.recoverySummary(s);assertTrue(retained.paused);assertEquals(21,retained.points);assertEquals(21000L,retained.activeMillis)
+        val after=RecordingStore(context);val s=after.unfinished()!!;assertEquals(182000L,s.last);val retained=after.recoverySummary(s);assertTrue(retained.paused);assertEquals(21,retained.pointCount.toInt());assertEquals(21000L,retained.activeMillis)
         val id=after.finish(s,null);val a=requireNotNull(FeatureStore(context).activityDetail(id))
         assertEquals(181000L,a.elapsedTime().toMillis());assertEquals(21000L,a.movingTime()!!.toMillis())
     }

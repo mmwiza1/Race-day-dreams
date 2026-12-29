@@ -115,12 +115,12 @@ fun StorageManagementContent(
             SemanticCard(Tile.Neutral) {
                 Text("Local storage", style = MaterialTheme.typography.titleLarge)
                 Text(
-                    "Database and working files: about ${storageBytes(inventory.usage().databaseFileBytes())}"
+                    "Database and working files: about ${storageBytes(inventory.usage.databaseFileBytes ?: 0)}"
                 )
                 Text(
-                    "Detailed GPS and sensor data: about ${storageBytes(inventory.usage().detailPayloadBytes())}"
+                    "Detailed GPS and sensor data: about ${storageBytes(inventory.usage.detailPayloadBytes)}"
                 )
-                Text("${inventory.usage().activityRows()} activity summaries saved")
+                Text("${inventory.usage.activityRows} activity summaries saved")
                 Text(
                     "This is the size of the stored recording content, not the whole database. Removing detail may not immediately free the same amount of device storage."
                 )
@@ -137,17 +137,17 @@ fun StorageManagementContent(
                 }
                 if (details) {
                     Text(
-                        "${inventory.usage().pointRows()} GPS/sensor points · ${inventory.usage().eventRows()} recording events"
+                        "${inventory.usage.pointRows} GPS/sensor points · ${inventory.usage.eventRows} recording events"
                     )
                     Text(
-                        "Activity-summary data: about ${storageBytes(inventory.usage().activityPayloadBytes())}. Programme, gym and health records take more space than this."
+                        "Activity-summary data: about ${storageBytes(inventory.usage.activityPayloadBytes)}. Programme, gym and health records take more space than this."
                     )
                     Text(
                         "Database file estimate includes the database, write-ahead log and shared-memory files. Cache, bundled artwork and exported files held by other apps are not included."
                     )
                 }
             }
-            if (inventory.unfinishedRecording())
+            if (inventory.unfinishedRecording)
                 Text(
                     "Finish, recover or explicitly discard the unfinished run before cleanup. Active, paused and recoverable recordings are protected."
                 )
@@ -155,7 +155,7 @@ fun StorageManagementContent(
                 onClick = onPreview,
                 enabled =
                     !state.busy &&
-                        !inventory.unfinishedRecording() &&
+                        !inventory.unfinishedRecording &&
                         state.preferences.policy() != DetailRetention.Policy.KEEP_FOREVER &&
                         state.preferences.choice() != DetailRetention.Choice.EXISTING_UNREVIEWED,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),

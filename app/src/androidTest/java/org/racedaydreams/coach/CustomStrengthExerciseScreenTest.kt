@@ -275,8 +275,7 @@ class CustomStrengthExerciseScreenTest {
             0.0,
         )
         io {
-            val backup =
-                org.racedaydreams.portability.BackupManager(app, SqliteBackupRepository(app))
+            val backup = org.racedaydreams.data.BackupManager(app)
             val out = java.io.ByteArrayOutputStream()
             backup.exportTo(out)
             SqliteUserPreferencesRepository(app).clear()

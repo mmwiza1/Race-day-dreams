@@ -63,7 +63,7 @@ class SharedGymExecutionRecordsTest {
             .finish(tick(2000), null, "Original performed note", true)
 
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-    private lateinit var original: SqliteGymExecutionRepository
+    private lateinit var original: SqliteGymExecutionRepositoryV038
     private lateinit var records: SqliteGymExecutionRecords
     private lateinit var db: android.database.sqlite.SQLiteDatabase
 
@@ -71,7 +71,7 @@ class SharedGymExecutionRecordsTest {
     fun prepare() {
         TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
-        original = SqliteGymExecutionRepository(context)
+        original = SqliteGymExecutionRepositoryV038(context)
         records = SqliteGymExecutionRecords(AndroidSqlTestConnection(db))
     }
 
@@ -89,7 +89,7 @@ class SharedGymExecutionRecordsTest {
         val saved = original.save(e.snapshot(), first.revision())!!
         assertEquals(saved, records.load("execution"))
         assertEquals(original.unfinished(), records.unfinished())
-        assertEquals(SqliteGymExecutionRepository.hasUnfinished(db), records.hasUnfinished())
+        assertEquals(SqliteGymExecutionRepositoryV038.hasUnfinished(db), records.hasUnfinished())
         val recovered =
             GymExecutionEngine.recover(saved.execution(), tick(100000, "new")).snapshot()
         val stored = original.save(recovered, saved.revision())!!
@@ -97,7 +97,7 @@ class SharedGymExecutionRecordsTest {
         assertEquals(stored, records.evidence("execution")!!.original)
         assertNull(records.evidence("execution")!!.currentActual)
         assertEquals(GymExecution.Status.RECOVERY_REQUIRED, stored.execution().status())
-        assertTrue(CoachingStore(context).strength().isEmpty())
+        assertTrue(CoachingStoreV038(context).strength().isEmpty())
     }
 
     @Test
@@ -113,7 +113,7 @@ class SharedGymExecutionRecordsTest {
         assertEquals(original.load("execution"), records.load("execution"))
         assertEquals(ended.completedSession(), records.evidence("execution")!!.currentActual)
         val changed = ended.completedSession()!!.copy(notes = "Athlete edited actual note")
-        CoachingStore(context).saveStrength(changed)
+        CoachingStoreV038(context).saveStrength(changed)
         val read = records.evidence("execution")!!
         assertEquals(ended, read.original.execution())
         assertEquals(changed, read.currentActual)

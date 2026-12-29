@@ -364,7 +364,7 @@ class SharedProgrammingArchiveTest {
             (
                 android.database.sqlite.SQLiteDatabase,
                 SqliteStrengthProgrammingRecords,
-                SqliteStrengthProgrammingRepository,
+                SqliteStrengthProgrammingRepositoryV038,
             ) -> Unit
     ) {
         val context =
@@ -377,7 +377,7 @@ class SharedProgrammingArchiveTest {
             block(
                 db,
                 SqliteStrengthProgrammingRecords(AndroidSqlTestConnection(db)),
-                SqliteStrengthProgrammingRepository(context),
+                SqliteStrengthProgrammingRepositoryV038(context),
             )
         } finally {
             TestDatabase.reset(context)
@@ -433,7 +433,7 @@ class SharedProgrammingArchiveTest {
                 )
             db.beginTransaction()
             try {
-                SqliteStrengthProgrammingRepository.restore(db, graph)
+                SqliteStrengthProgrammingRepositoryV038.restore(db, graph)
                 db.setTransactionSuccessful()
             } finally {
                 db.endTransaction()
@@ -447,7 +447,7 @@ class SharedProgrammingArchiveTest {
             assertEquals(original.customExercise(e.id()), shared.customExercise(e.id()))
             assertEquals(original.decisions(), shared.decisions())
             val concrete =
-                SqliteConcreteStrengthProgrammeDraftRepository(
+                SqliteConcreteStrengthProgrammeDraftRepositoryV038(
                     androidx.test.core.app.ApplicationProvider.getApplicationContext()
                 )
             assertEquals(concrete.get("draft"), shared.concreteDraft("draft"))
@@ -466,7 +466,7 @@ class SharedProgrammingArchiveTest {
                 )
             db.beginTransaction()
             try {
-                SqliteStrengthProgrammingRepository.restore(db, graph)
+                SqliteStrengthProgrammingRepositoryV038.restore(db, graph)
                 db.setTransactionSuccessful()
             } finally {
                 db.endTransaction()
@@ -498,7 +498,7 @@ class SharedProgrammingArchiveTest {
                 )
             db.beginTransaction()
             try {
-                SqliteStrengthProgrammingRepository.restore(db, graph)
+                SqliteStrengthProgrammingRepositoryV038.restore(db, graph)
                 db.setTransactionSuccessful()
             } finally {
                 db.endTransaction()
@@ -523,7 +523,7 @@ class SharedProgrammingArchiveTest {
                 )
             db.beginTransaction()
             try {
-                SqliteStrengthProgrammingRepository.restore(db, graph)
+                SqliteStrengthProgrammingRepositoryV038.restore(db, graph)
                 db.setTransactionSuccessful()
             } finally {
                 db.endTransaction()
@@ -544,7 +544,7 @@ class SharedProgrammingArchiveTest {
                         )
                     ),
                 )
-            CoachingStore(androidx.test.core.app.ApplicationProvider.getApplicationContext())
+            CoachingStoreV038(androidx.test.core.app.ApplicationProvider.getApplicationContext())
                 .saveStrength(actual)
             db.execSQL(
                 "INSERT INTO strength_association_targets(actual_id,programme_key,session_id,planned_date) VALUES('recorded','programme:v1','workout-0','2026-11-17')"

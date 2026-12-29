@@ -8,6 +8,10 @@ import kotlinx.serialization.json.*
  * sealed private staging file which the caller must close, never an automatically published file.
  */
 class SqliteRecordingArchive(private val database: SqlDatabase) {
+    companion object {
+        const val VERSION = 3
+    }
+
     fun export(privateDirectory: String): BackupStagingFile {
         val raw = BackupStagingFile.create(privateDirectory, RecordingArchiveRows.MAX_BYTES)
         var output: BackupStagingFile? = null
@@ -134,7 +138,7 @@ class SqliteRecordingArchive(private val database: SqlDatabase) {
             val manifest =
                 buildJsonObject {
                         put("format", "rdd-owned-recordings")
-                        put("version", 3)
+                        put("version", VERSION)
                         put("bytes", raw.size)
                         put("sha256", hash)
                     }

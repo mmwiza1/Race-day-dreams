@@ -46,12 +46,15 @@ class Release08StoreTest : AndroidTestCase() {
         val s = Release08Store(context)
         s.save(workout())
         assertEquals(workout(), s.workouts().single())
-        assertEquals(6, SupportStore.steps(Release08Store.snapshot(workout(), "custom")).size)
+        assertEquals(
+            6,
+            SupportStoreV038.steps(Release08StoreV038.snapshot(workout(), "custom")).size,
+        )
     }
 
     fun testCustomSnapshotHasNoInventedPlanLink() {
-        val j = Release08Store.snapshot(workout(), "custom")
-        SupportStore.validatePayload("execution", j)
+        val j = Release08StoreV038.snapshot(workout(), "custom")
+        SupportStoreV038.validatePayload("execution", j)
         assertFalse(j.has("planVersion"))
         assertFalse(j.has("workoutId"))
         assertTrue(CoachingStore(context).responses().isEmpty())
@@ -60,30 +63,32 @@ class Release08StoreTest : AndroidTestCase() {
     fun testPreferencesDoNotRerollOldAssignment() {
         val s = Release08Store(context)
         val old = SupportStore(context).dream("activity", 5000.0)
-        s.save(
-            "config",
-            "dream",
-            JSONObject()
-                .put("version", 1)
-                .put("type", "dream")
-                .put("enabled", false)
-                .put("cities", JSONArray()),
-        )
+        Release08StoreV038(context)
+            .save(
+                "config",
+                "dream",
+                JSONObject()
+                    .put("version", 1)
+                    .put("type", "dream")
+                    .put("enabled", false)
+                    .put("cities", JSONArray()),
+            )
         assertEquals(old, SupportStore(context).dream("activity", 5000.0))
         assertNull(SupportStore(context).dream("new", 5000.0))
     }
 
     fun testGeographicBerlinAndLegacyAssignmentsSurviveCompleteBackupWithoutReroll() {
         val store = Release08Store(context)
-        store.save(
-            "config",
-            "dream",
-            JSONObject()
-                .put("version", 1)
-                .put("type", "dream")
-                .put("enabled", true)
-                .put("cities", JSONArray().put("berlin-v2")),
-        )
+        Release08StoreV038(context)
+            .save(
+                "config",
+                "dream",
+                JSONObject()
+                    .put("version", 1)
+                    .put("type", "dream")
+                    .put("enabled", true)
+                    .put("cities", JSONArray().put("berlin-v2")),
+            )
         val support = SupportStore(context)
         val fresh = support.dream("fresh-berlin", 5020.0)!!
         assertEquals("berlin-2014-geo-v1", fresh.routeId())
@@ -94,149 +99,158 @@ class Release08StoreTest : AndroidTestCase() {
                 .put("start", 1000.0)
                 .put("distance", 5000.0)
                 .put("assignedAt", Instant.now().toString())
-        support.save("dream", "old-berlin", old)
+        SupportStoreV038(context).save("dream", "old-berlin", old)
         val bytes = ByteArrayOutputStream()
         CompleteBackup(context).exportTo(bytes)
         SqliteUserPreferencesRepository(context).clear()
         CompleteBackup(context).restoreFrom(ByteArrayInputStream(bytes.toByteArray()))
         assertEquals(fresh, SupportStore(context).dream("fresh-berlin", 5020.0))
         assertEquals("berlin-v2", SupportStore(context).dream("old-berlin", 5000.0)!!.routeId())
-        assertEquals(setOf("berlin-v2"), Release08Store(context).dreamPreferences().second)
+        assertEquals(setOf("berlin-v2"), Release08Store(context).dreamPreferences().cities)
     }
 
     fun testGeographicTokyoAndLegacyAssignmentsSurviveCompleteBackup() {
         val store = Release08Store(context)
-        store.save(
-            "config",
-            "dream",
-            JSONObject()
-                .put("version", 1)
-                .put("type", "dream")
-                .put("enabled", true)
-                .put("cities", JSONArray().put("tokyo-v2")),
-        )
+        Release08StoreV038(context)
+            .save(
+                "config",
+                "dream",
+                JSONObject()
+                    .put("version", 1)
+                    .put("type", "dream")
+                    .put("enabled", true)
+                    .put("cities", JSONArray().put("tokyo-v2")),
+            )
         val support = SupportStore(context)
         val fresh = support.dream("fresh-tokyo", 10000.0)!!
         assertEquals("tokyo-2026-geo-v1", fresh.routeId())
-        support.save(
-            "dream",
-            "old-tokyo",
-            JSONObject()
-                .put("version", 1)
-                .put("route", "tokyo-v2")
-                .put("start", 1000.0)
-                .put("distance", 5000.0)
-                .put("assignedAt", Instant.now().toString()),
-        )
+        SupportStoreV038(context)
+            .save(
+                "dream",
+                "old-tokyo",
+                JSONObject()
+                    .put("version", 1)
+                    .put("route", "tokyo-v2")
+                    .put("start", 1000.0)
+                    .put("distance", 5000.0)
+                    .put("assignedAt", Instant.now().toString()),
+            )
         val bytes = ByteArrayOutputStream()
         CompleteBackup(context).exportTo(bytes)
         SqliteUserPreferencesRepository(context).clear()
         CompleteBackup(context).restoreFrom(ByteArrayInputStream(bytes.toByteArray()))
         assertEquals(fresh, SupportStore(context).dream("fresh-tokyo", 10000.0))
         assertEquals("tokyo-v2", SupportStore(context).dream("old-tokyo", 5000.0)!!.routeId())
-        assertEquals(setOf("tokyo-v2"), Release08Store(context).dreamPreferences().second)
+        assertEquals(setOf("tokyo-v2"), Release08Store(context).dreamPreferences().cities)
     }
 
     fun testGeographicLondonAndLegacyAssignmentsSurviveCompleteBackup() {
         val store = Release08Store(context)
-        store.save(
-            "config",
-            "dream",
-            JSONObject()
-                .put("version", 1)
-                .put("type", "dream")
-                .put("enabled", true)
-                .put("cities", JSONArray().put("london-v2")),
-        )
+        Release08StoreV038(context)
+            .save(
+                "config",
+                "dream",
+                JSONObject()
+                    .put("version", 1)
+                    .put("type", "dream")
+                    .put("enabled", true)
+                    .put("cities", JSONArray().put("london-v2")),
+            )
         val support = SupportStore(context)
         val fresh = support.dream("fresh-london", 5020.0)!!
         assertEquals("london-historical-geo-v1", fresh.routeId())
-        support.save(
-            "dream",
-            "old-london",
-            JSONObject()
-                .put("version", 1)
-                .put("route", "london-v2")
-                .put("start", 1000.0)
-                .put("distance", 5000.0)
-                .put("assignedAt", Instant.now().toString()),
-        )
+        SupportStoreV038(context)
+            .save(
+                "dream",
+                "old-london",
+                JSONObject()
+                    .put("version", 1)
+                    .put("route", "london-v2")
+                    .put("start", 1000.0)
+                    .put("distance", 5000.0)
+                    .put("assignedAt", Instant.now().toString()),
+            )
         val bytes = ByteArrayOutputStream()
         CompleteBackup(context).exportTo(bytes)
         SqliteUserPreferencesRepository(context).clear()
         CompleteBackup(context).restoreFrom(ByteArrayInputStream(bytes.toByteArray()))
         assertEquals(fresh, SupportStore(context).dream("fresh-london", 5020.0))
         assertEquals("london-v2", SupportStore(context).dream("old-london", 5000.0)!!.routeId())
-        assertEquals(setOf("london-v2"), Release08Store(context).dreamPreferences().second)
+        assertEquals(setOf("london-v2"), Release08Store(context).dreamPreferences().cities)
     }
 
     fun testGeographicNewYorkAndLegacyAssignmentsSurviveCompleteBackup() {
         val store = Release08Store(context)
-        store.save(
-            "config",
-            "dream",
-            JSONObject()
-                .put("version", 1)
-                .put("type", "dream")
-                .put("enabled", true)
-                .put("cities", JSONArray().put("new-york-v2")),
-        )
+        Release08StoreV038(context)
+            .save(
+                "config",
+                "dream",
+                JSONObject()
+                    .put("version", 1)
+                    .put("type", "dream")
+                    .put("enabled", true)
+                    .put("cities", JSONArray().put("new-york-v2")),
+            )
         val support = SupportStore(context)
         val fresh = support.dream("fresh-nyc", 5020.0)!!
         assertEquals("new-york-2026-geo-v1", fresh.routeId())
-        support.save(
-            "dream",
-            "old-nyc",
-            JSONObject()
-                .put("version", 1)
-                .put("route", "new-york-v2")
-                .put("start", 1000.0)
-                .put("distance", 5000.0)
-                .put("assignedAt", Instant.now().toString()),
-        )
+        SupportStoreV038(context)
+            .save(
+                "dream",
+                "old-nyc",
+                JSONObject()
+                    .put("version", 1)
+                    .put("route", "new-york-v2")
+                    .put("start", 1000.0)
+                    .put("distance", 5000.0)
+                    .put("assignedAt", Instant.now().toString()),
+            )
         val bytes = ByteArrayOutputStream()
         CompleteBackup(context).exportTo(bytes)
         SqliteUserPreferencesRepository(context).clear()
         CompleteBackup(context).restoreFrom(ByteArrayInputStream(bytes.toByteArray()))
         assertEquals(fresh, SupportStore(context).dream("fresh-nyc", 5020.0))
         assertEquals("new-york-v2", SupportStore(context).dream("old-nyc", 5000.0)!!.routeId())
-        assertEquals(setOf("new-york-v2"), Release08Store(context).dreamPreferences().second)
+        assertEquals(setOf("new-york-v2"), Release08Store(context).dreamPreferences().cities)
     }
 
     fun testAnnualParis2026AndBothLegacyAssignmentsSurviveCompleteBackup() {
         val store = Release08Store(context)
-        store.save(
-            "config",
-            "dream",
-            JSONObject()
-                .put("version", 1)
-                .put("type", "dream")
-                .put("enabled", true)
-                .put("cities", JSONArray().put("paris-v2")),
-        )
+        Release08StoreV038(context)
+            .save(
+                "config",
+                "dream",
+                JSONObject()
+                    .put("version", 1)
+                    .put("type", "dream")
+                    .put("enabled", true)
+                    .put("cities", JSONArray().put("paris-v2")),
+            )
         val support = SupportStore(context)
         val fresh = support.dream("fresh-paris", 5020.0)!!
         assertEquals("paris-2026-geo-v1", fresh.routeId())
-        support.save(
-            "dream",
-            "olympic-paris",
-            JSONObject()
-                .put("version", 1)
-                .put("route", "paris-2024-olympic-geo-v1")
-                .put("start", 1000.0)
-                .put("distance", 5000.0)
-                .put("assignedAt", Instant.now().toString()),
-        )
-        support.save(
-            "dream",
-            "old-paris",
-            JSONObject()
-                .put("version", 1)
-                .put("route", "paris-v2")
-                .put("start", 1000.0)
-                .put("distance", 5000.0)
-                .put("assignedAt", Instant.now().toString()),
-        )
+        SupportStoreV038(context)
+            .save(
+                "dream",
+                "olympic-paris",
+                JSONObject()
+                    .put("version", 1)
+                    .put("route", "paris-2024-olympic-geo-v1")
+                    .put("start", 1000.0)
+                    .put("distance", 5000.0)
+                    .put("assignedAt", Instant.now().toString()),
+            )
+        SupportStoreV038(context)
+            .save(
+                "dream",
+                "old-paris",
+                JSONObject()
+                    .put("version", 1)
+                    .put("route", "paris-v2")
+                    .put("start", 1000.0)
+                    .put("distance", 5000.0)
+                    .put("assignedAt", Instant.now().toString()),
+            )
         val bytes = ByteArrayOutputStream()
         CompleteBackup(context).exportTo(bytes)
         SqliteUserPreferencesRepository(context).clear()
@@ -247,11 +261,11 @@ class Release08StoreTest : AndroidTestCase() {
             "paris-2024-olympic-geo-v1",
             SupportStore(context).dream("olympic-paris", 5000.0)!!.routeId(),
         )
-        assertEquals(setOf("paris-v2"), Release08Store(context).dreamPreferences().second)
+        assertEquals(setOf("paris-v2"), Release08Store(context).dreamPreferences().cities)
     }
 
     fun testNoSelectedCityUsesStandardPresentation() {
-        Release08Store(context)
+        Release08StoreV038(context)
             .save(
                 "config",
                 "dream",
@@ -267,23 +281,24 @@ class Release08StoreTest : AndroidTestCase() {
     fun testBackupRestoresWorkoutsAndPreferences() {
         val s = Release08Store(context)
         s.save(workout())
-        s.save(
-            "checklist",
-            "race:kit",
-            JSONObject().put("version", 1).put("label", "Kit").put("checked", true),
-        )
+        Release08StoreV038(context)
+            .save(
+                "checklist",
+                "race:kit",
+                JSONObject().put("version", 1).put("label", "Kit").put("checked", true),
+            )
         val bytes = ByteArrayOutputStream()
         CompleteBackup(context).exportTo(bytes)
         SqliteUserPreferencesRepository(context).clear()
         CompleteBackup(context).restoreFrom(ByteArrayInputStream(bytes.toByteArray()))
         assertEquals(workout(), Release08Store(context).workouts().single())
-        assertTrue(Release08Store(context).get("checklist", "race:kit")!!.getBoolean("checked"))
+        assertTrue(Release08Store(context).checked("race:kit"))
     }
 
     fun testInvalidNewPayloadRollsBack() {
         Release08Store(context).save(workout())
         val store = FeatureStore(context)
-        val before = store.exportUserData()
+        val before = SqliteBackupRepository(context).exportUserData()
         val bad = JSONObject(before.toString())
         bad.getJSONObject("release08")
             .getJSONArray("rows")
@@ -291,18 +306,18 @@ class Release08StoreTest : AndroidTestCase() {
             .getJSONObject("payload")
             .put("groups", JSONArray())
         try {
-            store.restoreUserData(bad, false)
+            SqliteBackupRepository(context).restoreUserData(bad)
             fail("Invalid custom workout")
         } catch (_: Exception) {}
-        assertEquals(before.toString(), store.exportUserData().toString())
+        assertEquals(before.toString(), SqliteBackupRepository(context).exportUserData().toString())
     }
 
     fun testLegacyBackupWithoutNewSectionAccepted() {
         val store = FeatureStore(context)
-        val old = store.exportUserData()
+        val old = SqliteBackupRepository(context).exportUserData()
         old.remove("release08")
         Release08Store(context).save(workout())
-        store.restoreUserData(old, false)
+        SqliteBackupRepository(context).restoreUserData(old)
         assertTrue(Release08Store(context).workouts().isEmpty())
     }
 
@@ -316,7 +331,10 @@ class Release08StoreTest : AndroidTestCase() {
             it.version = 8
         }
         assertEquals(ProfileDatabase.VERSION, h.writableDatabase.version)
-        assertEquals(1, SupportStore.exportData(h.readableDatabase).getJSONArray("rows").length())
+        assertEquals(
+            1,
+            SupportStoreV038.exportData(h.readableDatabase).getJSONArray("rows").length(),
+        )
         assertTrue(Release08Store(context).workouts().isEmpty())
     }
 
@@ -350,17 +368,21 @@ class Release08StoreTest : AndroidTestCase() {
     fun testExplicitDiscardRemovesOnlyUnfinishedOriginAndContext() {
         val s = Release08Store(context)
         s.save(workout())
-        s.save(
-            "origin",
-            "discard",
-            JSONObject().put("version", 1).put("mode", "custom").put("at", Instant.now().toString()),
-        )
-        SupportStore(context)
-            .save("execution", "discard", Release08Store.snapshot(workout(), "custom"))
+        Release08StoreV038(context)
+            .save(
+                "origin",
+                "discard",
+                JSONObject()
+                    .put("version", 1)
+                    .put("mode", "custom")
+                    .put("at", Instant.now().toString()),
+            )
+        SupportStoreV038(context)
+            .save("execution", "discard", Release08StoreV038.snapshot(workout(), "custom"))
         RecordingStore(context).start("discard", Instant.now(), 0)
         RecordingStore(context).discardUnfinished("discard")
-        assertNull(s.get("origin", "discard"))
-        assertNull(SupportStore(context).get("execution", "discard"))
+        assertNull(Release08StoreV038(context).get("origin", "discard"))
+        assertNull(SupportStoreV038(context).get("execution", "discard"))
         assertEquals(workout(), s.workouts().single())
     }
 }

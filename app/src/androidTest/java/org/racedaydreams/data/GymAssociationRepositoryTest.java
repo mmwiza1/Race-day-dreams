@@ -5,7 +5,7 @@ import android.test.AndroidTestCase;
 
 import org.json.JSONObject;
 import org.racedaydreams.domain.strength.*;
-import org.racedaydreams.portability.BackupManager;
+import org.racedaydreams.storage.SqliteLegacyGymProgrammes;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -18,7 +18,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
     private static final Instant NOW = Instant.parse("2025-10-28T12:00:00Z");
     private SqliteGymAssociationRepository associations;
     private SqliteGymExecutionRepository gym;
-    private GymProgrammeStore programmes;
+    private SqliteLegacyGymProgrammes programmes;
     private CoachingStore coaching;
 
     @Override
@@ -27,7 +27,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
         new SqliteUserPreferencesRepository(getContext()).clear();
         associations = new SqliteGymAssociationRepository(getContext());
         gym = new SqliteGymExecutionRepository(getContext());
-        programmes = new GymProgrammeStore(getContext());
+        programmes = StorageHandles.GymProgrammeStore(getContext());
         coaching = new CoachingStore(getContext());
         OlderGymBlocks.save(getContext(), plan(1));
         finish("actual");
@@ -45,21 +45,24 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
         var keep = decision("keep", p, GymWorkoutAssociation.Choice.KEEP_EXTRA);
         associations.decide(keep);
         assertEquals(keep, associations.current("actual"));
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         var count = decision("count", p, GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION);
         associations.decide(count);
         assertEquals(count, associations.decide(count));
         assertEquals(2, count("strength_association_decisions"));
         assertEquals(
                 "programme:v1",
-                new DevelopmentStore(getContext()).gymLinks().get("actual").versionKey());
+                StorageHandles.DevelopmentStore(getContext())
+                        .gymLinks()
+                        .get("actual")
+                        .versionKey());
         assertEquals(original, gym.load("actual"));
         assertEquals(GymExecution.Origin.FREE, gym.load("actual").execution().origin());
         OlderGymBlocks.save(getContext(), plan(2));
         var reverse = decision("reverse", p, GymWorkoutAssociation.Choice.KEEP_EXTRA);
         associations.decide(reverse);
         assertEquals(reverse, associations.current("actual"));
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         reject(() -> associations.decide(count));
         assertEquals(3, count("strength_association_decisions"));
         assertEquals(original, gym.load("actual"));
@@ -90,7 +93,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
                                         "stale",
                                         b,
                                         GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION)));
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
     }
 
     public void testPointerFailureRollsBackDecisionLinkAndRetryTogether() {
@@ -107,7 +110,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
             assertNotNull(expected.getMessage());
         }
         assertEquals(0, count("strength_association_decisions"));
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         assertEquals(1, coaching.strength().size());
         assertEquals(GymExecution.Origin.FREE, gym.load("actual").execution().origin());
         db.execSQL("DROP TRIGGER association_failure");
@@ -135,7 +138,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
         assertEquals(d, associations.current("actual"));
         assertEquals("", d.proposal().actual().notes());
         var backup = new SqliteBackupRepository(getContext());
-        backup.validateSnapshot(backup.exportUserData());
+        backup.validateSnapshot(new SqliteBackupRepository(getContext()).exportUserData());
         var fresh = associations.reviewCurrent("actual", Instant.now());
         assertEquals("Edited actual note", fresh.actual().notes());
         associations.decide(
@@ -144,19 +147,19 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
                         fresh,
                         GymWorkoutAssociation.Choice.KEEP_EXTRA,
                         Instant.now()));
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         assertEquals(d.proposal(), p);
-        backup.validateSnapshot(backup.exportUserData());
+        backup.validateSnapshot(new SqliteBackupRepository(getContext()).exportUserData());
         coaching.deleteStrength("actual");
         assertNull(associations.current("actual"));
         assertEquals(0, count("strength_association_decisions"));
         assertEquals(0, count("strength_association_targets"));
         assertEquals(1, programmes.versions().size());
-        backup.validateSnapshot(backup.exportUserData());
+        backup.validateSnapshot(new SqliteBackupRepository(getContext()).exportUserData());
     }
 
     public void testLegacyMigrationProjectsLinksWithoutInventingDecisionsAndUsesTargetIndex() {
-        var legacy = new DevelopmentStore(getContext());
+        var legacy = StorageHandles.DevelopmentStore(getContext());
         legacy.linkGym("actual", DAY, "programme:v1", "session");
         var helper = ProfileDatabase.get(getContext());
         var db = helper.getWritableDatabase();
@@ -332,10 +335,7 @@ public final class GymAssociationRepositoryTest extends AndroidTestCase {
     }
 
     private BackupManager manager() {
-        return new BackupManager(
-                getContext(),
-                new SqliteBackupRepository(getContext()),
-                Clock.fixed(NOW, ZoneOffset.UTC));
+        return new BackupManager(getContext(), Clock.fixed(NOW, ZoneOffset.UTC));
     }
 
     private byte[] export() throws IOException {

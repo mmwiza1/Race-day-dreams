@@ -3,6 +3,7 @@ package org.racedaydreams.storage
 import kotlinx.serialization.json.*
 import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.execution.WorkoutExecutionEngine.Step
+import org.racedaydreams.domain.polish.CustomWorkout
 import org.racedaydreams.domain.support.DreamRoutes
 import org.racedaydreams.domain.support.RunningRoutines
 import org.racedaydreams.domain.time.Instant
@@ -96,6 +97,35 @@ object SupportArchiveJson {
                     step.fastPace()?.let { put("fast", it) }
                     step.slowPace()?.let { put("slow", it) }
                     step.rpe()?.let { put("rpe", it) }
+                }
+            )
+        }
+    }
+
+    /**
+     * The steps of a structured run, after checking the whole prescription a recorder will follow.
+     */
+    fun executionSteps(payload: String): List<Step> =
+        StoredJson.objectValue(payload).let {
+            evidence(Kind.EXECUTION, it)
+            SupportPayloadJson.steps(it)
+        }
+
+    /** Repeated groups as a form keeps them while the screen is rebuilt. */
+    fun groups(payload: String): List<CustomWorkout.Group> =
+        Json.parseToJsonElement(JsonDepth.check(payload)).jsonArray.map {
+            CustomWorkout.Group(
+                SupportPayloadJson.integer(it.jsonObject, "repeats"),
+                SupportPayloadJson.steps(it.jsonObject),
+            )
+        }
+
+    fun groups(groups: List<CustomWorkout.Group>): JsonArray = buildJsonArray {
+        groups.forEach { group ->
+            add(
+                buildJsonObject {
+                    put("repeats", group.repeats())
+                    put("steps", executionSteps(group.steps()))
                 }
             )
         }

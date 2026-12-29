@@ -61,7 +61,7 @@ class CoachApplicationServices(app: Application, scope: CoroutineScope, savedDra
                         org.racedaydreams.data.SqliteBodyMeasurementsRepository(app)
                     )
                 },
-                AndroidSettingsPlatform(app, store.backupRepository(), profiles, reminders),
+                AndroidSettingsPlatform(app, profiles, reminders),
                 { date ->
                     val at = date.atTime(12, 0).atZone(ZoneId.systemDefault())
                     at.toInstant() to at.offset

@@ -92,7 +92,7 @@ public final class StrengthDraftActivationRepositoryTest extends AndroidTestCase
 
     public void testExclusionAddedAfterPreviewRejectsBeforeAnyProgrammeWrite() {
         var candidate = preview(draft);
-        new StrengthUserStore(getContext())
+        StorageHandles.SqliteExerciseExclusionRepository(getContext())
                 .exclude(
                         new ExerciseExclusionRepository.Exclusion(
                                 "bench-press",

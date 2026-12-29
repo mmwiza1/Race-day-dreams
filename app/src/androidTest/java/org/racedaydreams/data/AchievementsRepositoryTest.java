@@ -5,20 +5,20 @@ import android.test.AndroidTestCase;
 import org.json.*;
 import org.racedaydreams.domain.achievements.TrainingMilestones.*;
 import org.racedaydreams.domain.coaching.Immutable;
-import org.racedaydreams.portability.BackupManager;
+import org.racedaydreams.storage.SqliteTrainingMilestones;
 
 import java.time.*;
 import java.util.*;
 
 @SuppressWarnings("deprecation")
 public final class AchievementsRepositoryTest extends AndroidTestCase {
-    SqliteAchievementsRepository repository;
+    SqliteTrainingMilestones repository;
     final Instant now = Instant.parse("2026-11-05T12:00:00Z");
 
     protected void setUp() throws Exception {
         super.setUp();
         new SqliteUserPreferencesRepository(getContext()).clear();
-        repository = new SqliteAchievementsRepository(getContext());
+        repository = StorageHandles.SqliteAchievementsRepository(getContext());
     }
 
     protected void tearDown() throws Exception {
@@ -38,12 +38,12 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
         assertEquals(1, repository.recognize(Immutable.list(first()), now));
         assertEquals(
                 0,
-                new SqliteAchievementsRepository(getContext())
+                StorageHandles.SqliteAchievementsRepository(getContext())
                         .recognize(Immutable.list(first()), now.plusSeconds(10)));
-        assertEquals(now, repository.awards().get(0).recognizedAt());
+        assertEquals(now, repository.awards().get(0).getRecognizedAt());
         assertFalse(repository.celebrations());
         repository.celebrations(true);
-        assertTrue(new SqliteAchievementsRepository(getContext()).celebrations());
+        assertTrue(StorageHandles.SqliteAchievementsRepository(getContext()).celebrations());
         assertTrue(new CoachingStore(getContext()).strength().isEmpty());
     }
 
@@ -51,7 +51,7 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
         repository.recognize(Immutable.list(first()), now);
         repository.celebrations(true);
         var before = repository.awards();
-        var backup = new BackupManager(getContext(), new SqliteBackupRepository(getContext()));
+        var backup = new BackupManager(getContext());
         var output = new java.io.ByteArrayOutputStream();
         backup.exportTo(output);
         var envelope = new JSONObject(output.toString("UTF-8"));
@@ -75,7 +75,7 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
     public void testMalformedAndFutureAwardDataRejectBeforeReplacement() throws Exception {
         repository.recognize(Immutable.list(first()), now);
         var backup = new SqliteBackupRepository(getContext());
-        var data = backup.exportUserData();
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
         for (int mode = 0; mode < 4; mode++) {
             var bad = copy(data);
             var history = bad.getJSONObject("achievements");
@@ -90,19 +90,19 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
                         .getJSONObject(0)
                         .put("source", "RUN");
             try {
-                backup.restoreUserData(bad, false);
+                new SqliteBackupRepository(getContext()).restoreUserData(bad);
                 fail("Invalid award accepted");
             } catch (IllegalArgumentException expected) {
             }
             assertEquals(1, repository.awards().size());
-            assertEquals(Kind.FIRST_GYM, repository.awards().get(0).award().kind());
+            assertEquals(Kind.FIRST_GYM, repository.awards().get(0).getAward().kind());
         }
     }
 
     public void testRootElevenRequiresAchievementSectionBeforeReplacement() throws Exception {
         repository.recognize(Immutable.list(first()), now);
         repository.celebrations(true);
-        var manager = new BackupManager(getContext(), new SqliteBackupRepository(getContext()));
+        var manager = new BackupManager(getContext());
         var bytes = new java.io.ByteArrayOutputStream();
         manager.exportTo(bytes);
         for (int mode = 0; mode < 3; mode++) {
@@ -130,14 +130,14 @@ public final class AchievementsRepositoryTest extends AndroidTestCase {
     public void testLaterRestoreFailureRollsBackOtherDataAndPreviousAwards() throws Exception {
         repository.recognize(Immutable.list(first()), now);
         var backup = new SqliteBackupRepository(getContext());
-        var data = backup.exportUserData();
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
         var db = ProfileDatabase.get(getContext()).getWritableDatabase();
         db.execSQL("INSERT INTO settings VALUES('keep','original')");
         db.execSQL(
                 "CREATE TRIGGER fail_awards BEFORE INSERT ON training_milestone_sources BEGIN"
                         + " SELECT RAISE(ABORT,'injected'); END");
         try {
-            backup.restoreUserData(data, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(data);
             fail("Injected failure did not occur");
         } catch (android.database.sqlite.SQLiteException expected) {
         }

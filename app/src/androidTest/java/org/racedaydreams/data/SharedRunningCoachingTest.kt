@@ -24,7 +24,7 @@ class SharedRunningCoachingTest {
     private val day = LocalDate.of(2026, 11, 16)
     private val at = Instant.parse("2026-11-15T09:00:00.123456789Z")
     private lateinit var db: SQLiteDatabase
-    private lateinit var original: CoachingStore
+    private lateinit var original: CoachingStoreV038
     private lateinit var shared: SqliteRunningCoaching
     private lateinit var mirror: SqlitePlannedWorkouts
 
@@ -64,7 +64,7 @@ class SharedRunningCoachingTest {
             "INSERT INTO run_feedback(activity_id,plan_version_id,payload) VALUES(?,?,?)",
             arrayOf("run", "v1", feedback),
         )
-        val before = CoachingStore.exportData(db)
+        val before = CoachingStoreV038.exportData(db)
         val snapshot = SqliteCoachingArchive(AndroidSqlTestConnection(db)).snapshot()
         assertEquals(actual, snapshot.sessions["actual"])
         assertEquals("v2", snapshot.currentVersionId)
@@ -75,14 +75,14 @@ class SharedRunningCoachingTest {
         )
         val out = CoachingArchiveJson.element(snapshot)
         assertEquals(Json.parseToJsonElement(before.toString()), out)
-        CoachingStore.validate(JSONObject(out.toString()))
+        CoachingStoreV038.validate(JSONObject(out.toString()))
         assertEquals(
             out,
             CoachingArchiveJson.element(
                 CoachingArchiveJson.decode(Json.parseToJsonElement(before.toString()) as JsonObject)
             ),
         )
-        assertEquals(before.toString(), CoachingStore.exportData(db).toString())
+        assertEquals(before.toString(), CoachingStoreV038.exportData(db).toString())
         assertEquals("v2", original.current()?.id())
     }
 
@@ -90,7 +90,7 @@ class SharedRunningCoachingTest {
     fun corruptCoachingArchiveGraphsFailBothValidatorsBeforeAnyReplacement() {
         original.saveCurrent(version())
         original.saveProposal(proposal())
-        val before = CoachingStore.exportData(db)
+        val before = CoachingStoreV038.exportData(db)
         val row = before.getJSONArray("coach_proposals").getJSONObject(0)
         val corrupt =
             listOf(
@@ -114,7 +114,7 @@ class SharedRunningCoachingTest {
                     ),
             )
         for (bad in corrupt) {
-            assertTrue(runCatching { CoachingStore.validate(bad) }.isFailure)
+            assertTrue(runCatching { CoachingStoreV038.validate(bad) }.isFailure)
             assertTrue(
                 runCatching {
                         CoachingArchiveJson.decode(
@@ -124,7 +124,7 @@ class SharedRunningCoachingTest {
                     .isFailure
             )
         }
-        assertEquals(before.toString(), CoachingStore.exportData(db).toString())
+        assertEquals(before.toString(), CoachingStoreV038.exportData(db).toString())
     }
 
     @Before
@@ -132,7 +132,7 @@ class SharedRunningCoachingTest {
         TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         val bridge = AndroidSqlTestConnection(db)
-        original = CoachingStore(context)
+        original = CoachingStoreV038(context)
         shared = SqliteRunningCoaching(bridge, { at }, { "shared-next" })
         mirror = SqlitePlannedWorkouts(bridge)
     }
@@ -258,7 +258,7 @@ class SharedRunningCoachingTest {
         assertEquals(2L, mirror.plannedWorkoutRevision("future"))
         assertEquals(original.current(), shared.current())
         assertEquals(original.versions(), shared.versions())
-        val legacyMirror = SqlitePlannedWorkoutRepository(context)
+        val legacyMirror = SqlitePlannedWorkoutRepositoryV038(context)
         assertEquals(legacyMirror.plannedWorkouts(), mirror.plannedWorkouts())
         legacyMirror.savePlannedWorkout(workout())
         assertEquals(2L, mirror.plannedWorkoutRevision("done"))

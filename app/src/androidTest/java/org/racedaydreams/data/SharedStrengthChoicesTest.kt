@@ -12,7 +12,7 @@ import org.racedaydreams.storage.*
 @RunWith(AndroidJUnit4::class)
 class SharedStrengthChoicesTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-    private lateinit var original: StrengthUserStore
+    private lateinit var original: StrengthUserStoreV038
     private lateinit var shared: SqliteStrengthChoices
     private lateinit var bridge: AndroidSqlTestConnection
 
@@ -20,7 +20,7 @@ class SharedStrengthChoicesTest {
     fun prepare() {
         TestDatabase.reset(context)
         bridge = AndroidSqlTestConnection(ProfileDatabase.get(context).writableDatabase)
-        original = StrengthUserStore(context)
+        original = StrengthUserStoreV038(context)
         shared = SqliteStrengthChoices(bridge)
     }
 
@@ -31,7 +31,7 @@ class SharedStrengthChoicesTest {
 
     @Test
     fun favouriteAndArchiveChoicesCanBeEditedByEitherStoreWithoutTouchingExclusions() {
-        original.save(StrengthUserStore.Choice("bench", true, false))
+        original.save(StrengthUserStoreV038.Choice("bench", true, false))
         shared.save(SqliteStrengthChoices.Choice("pull-up", false, true))
         shared.save(SqliteStrengthChoices.Choice("bench", false, true))
         assertEquals(
@@ -40,7 +40,7 @@ class SharedStrengthChoicesTest {
             },
             shared.choices(),
         )
-        original.save(StrengthUserStore.Choice("bench", true, false))
+        original.save(StrengthUserStoreV038.Choice("bench", true, false))
         assertEquals(SqliteStrengthChoices.Choice("bench", true, false), shared.choices().first())
         assertTrue(original.exclusions().isEmpty())
         assertTrue(bridge.query("SELECT id FROM strength_sessions").isEmpty())
@@ -66,7 +66,7 @@ class SharedStrengthChoicesTest {
         val db = ProfileDatabase.get(context).writableDatabase
         db.beginTransaction()
         try {
-            original.save(StrengthUserStore.Choice("old", true, false))
+            original.save(StrengthUserStoreV038.Choice("old", true, false))
             shared.save(SqliteStrengthChoices.Choice("new", true, false))
             original.acknowledge("old-record")
             shared.acknowledge("new-record")

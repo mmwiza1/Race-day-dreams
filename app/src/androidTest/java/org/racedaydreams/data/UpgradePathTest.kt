@@ -102,7 +102,7 @@ class UpgradePathTest {
         assertStructuredWorkouts()
         assertDecisionsAndDrafts()
         assertOlderBlockMoved()
-        assertTrue(SupportStore.exportData(ProfileDatabase.get(context).readableDatabase).toString().contains("upgrade-running"))
+        assertTrue(SupportStoreV038.exportData(ProfileDatabase.get(context).readableDatabase).toString().contains("upgrade-running"))
         assertNotNull(SqliteUserPreferencesRepository(context).load())
         assertEquals(
             args.getString("installedVersionCode")?.toLong(),
@@ -600,8 +600,8 @@ class UpgradePathTest {
         recordings.finish(recordings.unfinished()!!)
         val retention = SqliteDetailRetentionRepository(context)
         val policy = DetailRetention.Policy.LAST_24_MONTHS
-        retention.acknowledge(policy, at)
-        assertTrue(retention.cleanOne(retention.approve(retention.preview(policy, at), at), "upgrade-old-recording", at))
+        retention.acknowledgeRetention(policy, at)
+        assertTrue(retention.cleanOne(retention.approveCleanup(retention.previewCleanup(policy, at), at), "upgrade-old-recording", at))
     }
 
     private fun assertDecisionsAndDrafts() {
@@ -617,7 +617,7 @@ class UpgradePathTest {
         assertEquals("Unfinished programme", SqliteStrengthProgrammingRepository(context).draft("upgrade-draft")!!.name())
         val review = SqliteConcreteStrengthProgrammeDraftRepository(context).get("upgrade-review")
         assertEquals("upgrade-review-programme", review!!.programme().id())
-        val award = SqliteAchievementsRepository(context).awards().map { it.award() }
+        val award = SqliteAchievementsRepository(context).awards().map { it.award }
             .single { it.kind() == TrainingMilestones.Kind.FIRST_GYM }
         assertEquals("upgrade-strength", award.evidence().single().recordId())
         val signals = SqliteHealthSignals(AndroidSqlConnection { ProfileDatabase.get(context).writableDatabase })
@@ -628,7 +628,7 @@ class UpgradePathTest {
         assertEquals(SleepStages(30.0, 240.0, 80.0, 100.0, 0.0), night.stages)
         assertEquals("upgrade-marker", signals.state(HealthMeasure.RESTING_HR)!!.cursor)
         assertTrue(RecordingStore(context).points("upgrade-old-recording").isEmpty())
-        assertEquals(3L, SqliteDetailRetentionRepository(context).removal("upgrade-old-recording").points())
+        assertEquals(3L, SqliteDetailRetentionRepository(context).removal("upgrade-old-recording")!!.points())
         assertTrue(store.activities().any { it.id() == "rdd:upgrade-old-recording" })
     }
 
@@ -658,8 +658,8 @@ class UpgradePathTest {
         workouts.savePreference(GymExecutionRepository.Preference("upgrade-saved-workout", 1, true))
         SqliteGymToolsRepository(context).preferences(GymRestTimer.Preferences(75, true, false, true, false))
         val choices = StrengthUserStore(context)
-        choices.save(StrengthUserStore.Choice("romanian-deadlift", true, false))
-        choices.exclude(ExerciseExclusionRepository.Exclusion("back-squat", ExerciseExclusionRepository.Reason.PREFERENCE, start))
+        choices.save(org.racedaydreams.storage.SqliteStrengthChoices.Choice("romanian-deadlift", true, false))
+        SqliteExerciseExclusionRepository(context).exclude(ExerciseExclusionRepository.Exclusion("back-squat", ExerciseExclusionRepository.Reason.PREFERENCE, start))
         choices.acknowledge("upgrade-pb")
         val body = SqliteBodyMeasurementsRepository(context)
         body.saveHeight(BodyHeight("upgrade-height", 1.72, start, ZoneOffset.UTC, "manual", "upgrade-height", null, null))
@@ -686,7 +686,7 @@ class UpgradePathTest {
         assertEquals(75, SqliteGymToolsRepository(context).preferences().defaultSeconds())
         val choices = StrengthUserStore(context)
         assertTrue(choices.choices().single { it.exerciseId() == "romanian-deadlift" }.favourite())
-        assertEquals(listOf("back-squat"), choices.exclusions().map { it.exerciseId() })
+        assertEquals(listOf("back-squat"), SqliteExerciseExclusionRepository(context).exclusions().map { it.exerciseId() })
         assertEquals(setOf("upgrade-pb"), choices.acknowledged())
         val body = SqliteBodyMeasurementsRepository(context)
         assertEquals(1.72, body.heights(10, 0).single().metres(), 0.0)
@@ -948,7 +948,7 @@ class UpgradePathTest {
             """{"version":1,"step":2,"distance":"TEN_K","event":false,"raceName":"","raceDate":null,"goalMode":"FINISH","targetTime":"","strategy":"BALANCED","runningDays":["TUESDAY","THURSDAY","SATURDAY"],"runsPerWeek":3,"longRunDay":"SATURDAY","gymDays":[],"scheduleType":"FLEXIBLE","units":"METRIC"}"""
     }
 
-    private fun seedTrainingHistory(today: LocalDate, store: FeatureStore, development: DevelopmentStore) {
+    private fun seedTrainingHistory(today: LocalDate, store: FeatureStore, development: org.racedaydreams.storage.SqliteCoachingContext) {
         val profile = SqliteUserPreferencesRepository(context).load().orElseThrow()
         val at = today.atTime(12, 0).toInstant(ZoneOffset.UTC)
         val done = PlannedWorkout("upgrade-completed", today.minusDays(3), WorkoutCategory.EASY_RUN, 7.0, null, emptyList(), "Completed prescription")

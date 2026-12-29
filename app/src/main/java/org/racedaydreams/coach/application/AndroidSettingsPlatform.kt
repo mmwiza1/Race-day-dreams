@@ -10,18 +10,16 @@ import java.io.FileNotFoundException
 import java.io.IOException
 import java.util.zip.ZipException
 import org.json.JSONException
-import org.racedaydreams.data.BackupRepository
+import org.racedaydreams.data.BackupManager
 import org.racedaydreams.data.CompleteBackup
 import org.racedaydreams.data.SqliteUserPreferencesRepository
 import org.racedaydreams.domain.reminders.ReminderPreferences
 import org.racedaydreams.domain.reminders.ReminderSettings
-import org.racedaydreams.portability.BackupManager
 import org.racedaydreams.reminders.EveningReminders
 
 /** Original Android document, backup and alarm boundaries; no second restore/reset engine. */
 class AndroidSettingsPlatform(
     private val app: Application,
-    private val backups: BackupRepository,
     private val profiles: SqliteUserPreferencesRepository,
     private val reminders: EveningReminders,
 ) : SettingsPlatform<Uri> {
@@ -31,7 +29,7 @@ class AndroidSettingsPlatform(
     override fun exportBackup(file: Uri) {
         // Prepare before opening an existing document in truncating mode.
         val prepared =
-            ByteArrayOutputStream().also { BackupManager(app, backups).exportTo(it) }.toByteArray()
+            ByteArrayOutputStream().also { BackupManager(app).exportTo(it) }.toByteArray()
         val output =
             app.contentResolver.openOutputStream(file, "wt")
                 ?: throw IllegalArgumentException("The selected document could not be opened.")
@@ -63,8 +61,7 @@ class AndroidSettingsPlatform(
                 it.mark(2)
                 val zip = it.read() == 'P'.code && it.read() == 'K'.code
                 it.reset()
-                if (zip) CompleteBackup(app).restoreFrom(it)
-                else BackupManager(app, backups).restoreFrom(it)
+                if (zip) CompleteBackup(app).restoreFrom(it) else BackupManager(app).restoreFrom(it)
             }
         } catch (failure: Exception) {
             throw explained(failure)

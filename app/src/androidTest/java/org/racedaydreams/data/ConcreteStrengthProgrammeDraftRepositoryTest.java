@@ -94,8 +94,8 @@ public final class ConcreteStrengthProgrammeDraftRepositoryTest extends AndroidT
         assertEquals(before, programmes.currentReference());
         assertEquals(original.programme(), programmes.programme(before.id(), before.revision()));
         var backup = new SqliteBackupRepository(getContext());
-        var archive = backup.exportUserData();
-        backup.restoreUserData(archive, false);
+        var archive = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(archive);
         assertEquals(next, drafts.get(next.id()));
         assertEquals(before, programmes.currentReference());
         var accepted = drafts.activate(next, "athlete-reviewed-lighter-week");
@@ -191,19 +191,19 @@ public final class ConcreteStrengthProgrammeDraftRepositoryTest extends AndroidT
         var value = draft("concrete");
         drafts.save(value, 0);
         var backups = new SqliteBackupRepository(getContext());
-        var data = backups.exportUserData();
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
         assertEquals(2, data.getJSONObject("strengthProgramming").getInt("version"));
         drafts.delete(value.id(), 1);
-        backups.restoreUserData(data, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(data);
         assertEquals(value, drafts.get(value.id()));
         var old = new JSONObject(data.toString());
         old.getJSONObject("strengthProgramming").put("version", 1).remove("concreteDrafts");
-        backups.restoreUserData(old, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(old);
         assertTrue(drafts.list(10, 0).isEmpty());
         drafts.save(value, 0);
         var bad = new JSONObject(data.toString());
         bad.getJSONObject("strengthProgramming").put("version", 3);
-        rejects(() -> backups.restoreUserData(bad, false));
+        rejects(() -> new SqliteBackupRepository(getContext()).restoreUserData(bad));
         assertEquals(value, drafts.get(value.id()));
         var corrupt = new JSONObject(data.toString());
         corrupt.getJSONObject("strengthProgramming")
@@ -211,11 +211,11 @@ public final class ConcreteStrengthProgrammeDraftRepositoryTest extends AndroidT
                 .getJSONObject(0)
                 .getJSONObject("programme")
                 .put("revision", 2);
-        rejects(() -> backups.restoreUserData(corrupt, false));
+        rejects(() -> new SqliteBackupRepository(getContext()).restoreUserData(corrupt));
         assertEquals(value, drafts.get(value.id()));
         var missing = new JSONObject(data.toString());
         missing.getJSONObject("strengthProgramming").remove("concreteDrafts");
-        rejects(() -> backups.restoreUserData(missing, false));
+        rejects(() -> new SqliteBackupRepository(getContext()).restoreUserData(missing));
         assertEquals(value, drafts.get(value.id()));
     }
 
@@ -223,7 +223,7 @@ public final class ConcreteStrengthProgrammeDraftRepositoryTest extends AndroidT
         var value = draft("concrete");
         drafts.save(value, 0);
         var backups = new SqliteBackupRepository(getContext());
-        var data = backups.exportUserData();
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
         var db = ProfileDatabase.get(getContext()).getWritableDatabase();
         db.execSQL(
                 "CREATE TRIGGER reject_concrete_restore BEFORE INSERT ON"
@@ -231,7 +231,7 @@ public final class ConcreteStrengthProgrammeDraftRepositoryTest extends AndroidT
                         + " END");
         try {
             try {
-                backups.restoreUserData(data, false);
+                new SqliteBackupRepository(getContext()).restoreUserData(data);
                 fail("Expected SQL failure");
             } catch (SQLiteException expected) {
             }
@@ -266,10 +266,8 @@ public final class ConcreteStrengthProgrammeDraftRepositoryTest extends AndroidT
         var value = draft("complete");
         drafts.save(value, 0);
         var manager =
-                new org.racedaydreams.portability.BackupManager(
-                        getContext(),
-                        new SqliteBackupRepository(getContext()),
-                        Clock.fixed(NOW, ZoneOffset.UTC));
+                new org.racedaydreams.data.BackupManager(
+                        getContext(), Clock.fixed(NOW, ZoneOffset.UTC));
         var bytes = new java.io.ByteArrayOutputStream();
         manager.exportTo(bytes);
         assertEquals(19, new JSONObject(bytes.toString("UTF-8")).getInt("version"));
@@ -296,13 +294,13 @@ public final class ConcreteStrengthProgrammeDraftRepositoryTest extends AndroidT
         rejects(() -> ConcreteStrengthProgrammeJson.decode(extra));
         drafts.save(value, 0);
         var backups = new SqliteBackupRepository(getContext());
-        var corrupt = backups.exportUserData();
+        var corrupt = new SqliteBackupRepository(getContext()).exportUserData();
         var base = GymJsonSupport.object("owner", "AUTHORED", "id", "missing", "revision", 1);
         corrupt.getJSONObject("strengthProgramming")
                 .getJSONArray("concreteDrafts")
                 .getJSONObject(0)
                 .put("before", base);
-        rejects(() -> backups.restoreUserData(corrupt, false));
+        rejects(() -> new SqliteBackupRepository(getContext()).restoreUserData(corrupt));
         assertEquals(value, drafts.get(value.id()));
     }
 
@@ -343,7 +341,8 @@ public final class ConcreteStrengthProgrammeDraftRepositoryTest extends AndroidT
         drafts.save(b, 0);
         drafts.activate(b, "accept-b");
         var backups = new SqliteBackupRepository(getContext());
-        backups.restoreUserData(backups.exportUserData(), false);
+        new SqliteBackupRepository(getContext())
+                .restoreUserData(new SqliteBackupRepository(getContext()).exportUserData());
         assertEquals(a, drafts.get(a.id()));
         assertEquals(b, drafts.get(b.id()));
         assertEquals(original, programmes.programme(original.id(), 1));

@@ -119,8 +119,8 @@ class SharedCoachingContextTest {
             context.saveReview(review)
             assertEquals(original, coaching.current())
             context.decide(review, "shorter", coaching, emptySet())
-            val exported = DevelopmentStore.exportData(db)
-            DevelopmentStore.validate(exported)
+            val exported = DevelopmentStoreV038.exportData(db)
+            DevelopmentStoreV038.validate(exported)
             val rows = exported.getJSONArray("records")
             assertEquals(2, rows.length())
             val stored =
@@ -152,11 +152,11 @@ class SharedCoachingContextTest {
             assertEquals(2, coaching.current()?.version())
             assertEquals(original, coaching.versions().single { it.id() == original.id() })
             val before = exported.toString()
-            DevelopmentStore.clear(db)
-            DevelopmentStore.restore(db, JSONObject(before))
+            DevelopmentStoreV038.clear(db)
+            DevelopmentStoreV038.restore(db, JSONObject(before))
             assertEquals("shorter", context.reviewDecision("review"))
             assertEquals("shorter", context.decisionForReview(review))
-            assertEquals(before, DevelopmentStore.exportData(db).toString())
+            assertEquals(before, DevelopmentStoreV038.exportData(db).toString())
             assertEquals(2, coaching.versions().size)
         }
 
@@ -181,8 +181,8 @@ class SharedCoachingContextTest {
             }
             assertEquals(setOf("manual", "cached"), context.weights().map { it.id() }.toSet())
             assertEquals(ZoneOffset.of("+05:30:15"), context.weights().first().offset())
-            val exported = DevelopmentStore.exportData(db)
-            DevelopmentStore.validate(exported)
+            val exported = DevelopmentStoreV038.exportData(db)
+            DevelopmentStoreV038.validate(exported)
             assertEquals(1, exported.getJSONArray("records").length())
             assertEquals(
                 "manual",

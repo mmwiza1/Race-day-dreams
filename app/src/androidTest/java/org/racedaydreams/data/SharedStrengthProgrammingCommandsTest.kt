@@ -143,7 +143,7 @@ class SharedStrengthProgrammingCommandsTest {
         )
 
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-    private lateinit var original: SqliteStrengthProgrammingRepository
+    private lateinit var original: SqliteStrengthProgrammingRepositoryV038
     private lateinit var shared: SqliteStrengthProgramming
     private lateinit var concrete: SqliteConcreteStrengthProgrammes
     private lateinit var db: android.database.sqlite.SQLiteDatabase
@@ -153,7 +153,7 @@ class SharedStrengthProgrammingCommandsTest {
         TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         val clock = Clock.fixed(at, ZoneOffset.UTC)
-        original = SqliteStrengthProgrammingRepository(context, clock)
+        original = SqliteStrengthProgrammingRepositoryV038(context, clock)
         val bridge = AndroidSqlTestConnection(db)
         shared = SqliteStrengthProgramming(bridge, { at }, { today })
         concrete = SqliteConcreteStrengthProgrammes(bridge, { at }, { today })
@@ -178,7 +178,7 @@ class SharedStrengthProgrammingCommandsTest {
         original.activate(second, null, "other", emptyList())
         assertEquals(original.versions(100, 0), shared.versions(100, 0))
         assertEquals(second, shared.programme("other", 1))
-        assertTrue(CoachingStore(context).strength().isEmpty())
+        assertTrue(CoachingStoreV038(context).strength().isEmpty())
     }
 
     @Test
@@ -209,7 +209,10 @@ class SharedStrengthProgrammingCommandsTest {
         concrete.save(cp, 0)
         val result = concrete.activate(cp, "concrete")
         val originalConcrete =
-            SqliteConcreteStrengthProgrammeDraftRepository(context, Clock.fixed(at, ZoneOffset.UTC))
+            SqliteConcreteStrengthProgrammeDraftRepositoryV038(
+                context,
+                Clock.fixed(at, ZoneOffset.UTC),
+            )
         assertEquals(result, originalConcrete.activate(cp, "concrete"))
         assertEquals(original.currentReference(), shared.currentReference())
         assertEquals(original.decisions(), shared.decisions())
@@ -235,7 +238,7 @@ class SharedStrengthProgrammingCommandsTest {
                     )
                 ),
             )
-        CoachingStore(context).saveStrength(actual)
+        CoachingStoreV038(context).saveStrength(actual)
         db.execSQL(
             "INSERT INTO strength_association_targets(actual_id,programme_key,session_id,planned_date) VALUES('actual','programme:v1','workout-0','2026-11-17')"
         )
@@ -256,7 +259,7 @@ class SharedStrengthProgrammingCommandsTest {
                 ZoneOffset.UTC,
                 GymExecution.Tick("boot", 1000, at),
             )
-        val gym = SqliteGymExecutionRepository(context)
+        val gym = SqliteGymExecutionRepositoryV038(context)
         val staged = gym.start(engine.snapshot())!!
         assertThrows(IllegalArgumentException::class.java) {
             shared.activate(revised(), ref, "future", emptyList())
@@ -271,7 +274,7 @@ class SharedStrengthProgrammingCommandsTest {
         shared.activate(revised(), ref, "future", emptyList())
         assertEquals(p, original.programme("programme", 1))
         assertEquals(revised(), original.programme("programme", 2))
-        assertEquals(actual, CoachingStore(context).strength().single())
+        assertEquals(actual, CoachingStoreV038(context).strength().single())
     }
 
     @Test
@@ -301,7 +304,7 @@ class SharedStrengthProgrammingCommandsTest {
                 at,
                 emptySet(),
             )
-        val exclusions = SqliteExerciseExclusionRepository(this.context)
+        val exclusions = SqliteExerciseExclusionRepositoryV038(this.context)
         exclusions.exclude(
             ExerciseExclusionRepository.Exclusion(
                 replacement.id(),

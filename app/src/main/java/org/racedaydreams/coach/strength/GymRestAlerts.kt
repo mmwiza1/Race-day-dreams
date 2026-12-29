@@ -14,9 +14,10 @@ import java.io.File
 import java.util.UUID
 import kotlinx.coroutines.*
 import org.racedaydreams.coach.CoachActivity
-import org.racedaydreams.data.SqliteGymToolsRepository
+import org.racedaydreams.data.AndroidSqlConnection
 import org.racedaydreams.domain.strength.GymRestTimer
 import org.racedaydreams.recording.RunRecordingService
+import org.racedaydreams.storage.SqliteGymTools
 
 /**
  * Private identity file plus boot epoch. Backed-up opaque timer anchors cannot adopt another
@@ -96,7 +97,7 @@ class GymRestAlarmReceiver : BroadcastReceiver() {
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
-                val store = SqliteGymToolsRepository(context)
+                val store = SqliteGymTools(AndroidSqlConnection.forApplication(context))
                 if (!store.completeIfDue(execution, trigger, GymRestClock(context).now()))
                     return@launch
                 val prefs = store.preferences()

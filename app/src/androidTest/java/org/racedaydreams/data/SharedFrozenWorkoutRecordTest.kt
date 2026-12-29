@@ -18,15 +18,15 @@ class SharedFrozenWorkoutRecordTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
     private val at = Instant.parse("2026-11-15T09:00:00.123456789Z")
     private lateinit var db: android.database.sqlite.SQLiteDatabase
-    private lateinit var coaching: CoachingStore
-    private lateinit var execution: SqliteGymExecutionRepository
+    private lateinit var coaching: CoachingStoreV038
+    private lateinit var execution: SqliteGymExecutionRepositoryV038
 
     @Before
     fun prepare() {
         TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
-        coaching = CoachingStore(context)
-        execution = SqliteGymExecutionRepository(context)
+        coaching = CoachingStoreV038(context)
+        execution = SqliteGymExecutionRepositoryV038(context)
     }
 
     @After

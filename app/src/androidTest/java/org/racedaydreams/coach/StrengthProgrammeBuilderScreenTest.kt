@@ -83,8 +83,7 @@ class StrengthProgrammeBuilderScreenTest {
         // v9.
         val savedDrafts = io { repository.drafts(20, 0) }
         io {
-            val manager =
-                org.racedaydreams.portability.BackupManager(app, SqliteBackupRepository(app))
+            val manager = org.racedaydreams.data.BackupManager(app)
             val output = java.io.ByteArrayOutputStream()
             manager.exportTo(output)
             assertEquals(19, org.json.JSONObject(output.toString("UTF-8")).getInt("version"))
@@ -132,8 +131,7 @@ class StrengthProgrammeBuilderScreenTest {
         compose.onNodeWithText("Start programme").performClick()
         await { activations == 1 }
         io {
-            val backup =
-                org.racedaydreams.portability.BackupManager(app, SqliteBackupRepository(app))
+            val backup = org.racedaydreams.data.BackupManager(app)
             val bytes = java.io.ByteArrayOutputStream()
             backup.exportTo(bytes)
             SqliteUserPreferencesRepository(app).clear()

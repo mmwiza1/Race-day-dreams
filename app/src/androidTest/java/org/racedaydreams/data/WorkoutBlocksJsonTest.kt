@@ -11,7 +11,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
-import org.racedaydreams.portability.BackupManager
+import org.racedaydreams.data.BackupManager
 import org.racedaydreams.storage.GymExecutionSnapshotJson
 import org.racedaydreams.storage.SqliteStructureTemplates
 import org.racedaydreams.storage.StrengthEvidenceJson
@@ -167,7 +167,7 @@ class WorkoutBlocksJsonTest {
             keep()
             val done = gym.finish(engine.finish(tick(410), null, null, true), stored.revision())!!
 
-            val manager = BackupManager(context, SqliteBackupRepository(context))
+            val manager = BackupManager(context)
             val file = ByteArrayOutputStream()
             manager.exportTo(file)
             templates.delete("t")

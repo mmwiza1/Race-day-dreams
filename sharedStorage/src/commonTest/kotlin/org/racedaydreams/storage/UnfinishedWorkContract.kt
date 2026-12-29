@@ -1,10 +1,13 @@
 package org.racedaydreams.storage
 
 import kotlin.test.*
+import org.racedaydreams.domain.*
 import org.racedaydreams.domain.climbing.*
 import org.racedaydreams.domain.presentation.BackupText
 import org.racedaydreams.domain.presentation.UnfinishedWork
+import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.strength.*
+import org.racedaydreams.domain.support.DreamRoutes
 import org.racedaydreams.domain.time.*
 
 /**
@@ -51,6 +54,113 @@ abstract class UnfinishedWorkContract {
         assertEquals("Unfinished run", item.heading())
         assertTrue(staging.discardRecovery(staging.unfinished()!!))
         assertEquals(emptyList(), read(db))
+    }
+
+    private fun fix(ms: Long, longitude: Double) =
+        RunMetricsEngine.Fix(
+            Instants.ofEpochSecond(at.getEpochSecond() + ms / 1000),
+            ms,
+            0.0,
+            longitude,
+            3.0,
+            null,
+            null,
+            3.0,
+        )
+
+    @Test
+    fun aRecordingReadsBackItsPointsPausesAndSummary() = storage { db ->
+        val engine = RunMetricsEngine(0, at)
+        for (i in 0..5) engine.accept(fix(i * 1000L, i * .00003))
+        val pause = Instants.ofEpochSecond(at.getEpochSecond() + 5)
+        engine.pause(5000, pause, false)
+        engine.resume(8000, Instants.ofEpochSecond(at.getEpochSecond() + 8), false)
+        val staging = SqliteRecordingStaging(db)
+        staging.start("run", at, 0, null, null)
+        staging.append("run", engine.points(), engine.events(), 0, 0, 10_000, "ACTIVE", null)
+
+        assertEquals(engine.points(), staging.points("run"))
+        assertEquals(engine.points().drop(2), staging.points("run", 2))
+        val stop = staging.pauses("run").single()
+        assertEquals(5000L to 3000L, stop.start to stop.duration)
+        val summary = staging.summary(staging.unfinished()!!)
+        assertEquals(engine.points().size.toLong(), summary.pointCount)
+        assertEquals(10_000L to 7_000L, summary.elapsedMillis to summary.activeMillis)
+        assertFalse(summary.paused || summary.structured)
+        assertNull(staging.savedActivity("run"))
+        assertEquals(emptyList(), staging.finished())
+        assertTrue(staging.discardUnfinished("run"))
+        assertFalse(staging.discardUnfinished("run"))
+    }
+
+    @Test
+    fun aRecordingRefusesAPrescriptionItCannotFollowAndKeepsNothingOfThatStep() = storage { db ->
+        val engine = RunMetricsEngine(0, at)
+        engine.accept(fix(0, 0.0))
+        val staging = SqliteRecordingStaging(db)
+        staging.start("run", at, 0, null, null)
+        for (invalid in
+            listOf(
+                """{"version":99}""",
+                """{"version":1,"mode":"quick","steps":[{}]}""",
+            )) assertFails {
+            staging.append("run", engine.points(), engine.events(), 0, 0, 1000, "ACTIVE", invalid)
+        }
+        assertEquals(emptyList(), staging.points("run"))
+        assertEquals(0L, staging.unfinished()!!.lastMono)
+    }
+
+    @Test
+    fun aDreamRouteIsAssignedOnceAndOnlyWhenChosen() = storage { db ->
+        val on = SqliteRunningSupportArchives(db, dreamRoutesByDefault = true)
+        val off = SqliteRunningSupportArchives(db)
+        val route = DreamRoutes.Assignment(DreamRoutes.routes().first().id(), 0.0, 5000.0)
+        var asked = 0
+        val assign = { _: Double, _: Set<String> -> route.also { asked++ } }
+        assertNull(off.dreamAssignment("a", 5000.0, at, assign))
+        assertEquals(route, on.dreamAssignment("a", 5000.0, at, assign))
+        assertEquals(route, off.dreamAssignment("a", 9000.0, at, assign))
+        on.saveDreamPreferences(SqliteRunningSupportArchives.DreamPreferences(false, setOf()))
+        assertNull(on.dreamAssignment("b", 5000.0, at, assign))
+        assertEquals(1, asked)
+    }
+
+    @Test
+    fun aSavedGoalThisVersionDoesNotKnowIsReportedAndKept() = storage { db ->
+        val profiles = SqliteAthleteProfile(db)
+        profiles.save(
+            UserProfile(
+                RaceGoal(RaceDistance.TEN_K, "", null, GoalMode.FINISH, null),
+                TrainingPreferences(
+                    TrainingStrategy.BALANCED,
+                    setOf(DayOfWeek.TUESDAY, DayOfWeek.FRIDAY),
+                    2,
+                    DayOfWeek.FRIDAY,
+                    setOf(),
+                    ScheduleType.FIXED,
+                    UnitSystem.METRIC,
+                ),
+                false,
+            )
+        )
+        db.execute("UPDATE race_goal SET distance='UNKNOWN_DISTANCE'")
+        val error = assertFailsWith<IllegalStateException> { profiles.load() }
+        assertTrue("has not been changed" in error.message!!)
+        assertEquals(
+            SqlValue.Text("UNKNOWN_DISTANCE"),
+            db.query("SELECT distance FROM race_goal").single().single(),
+        )
+    }
+
+    @Test
+    fun aDamagedBackupIsRefusedWithItsOwnReason() = storage { db ->
+        val text = SqliteApplicationBackup(db).encode(at).decodeToString()
+        val changed = text.replaceFirst("\"shoes\":[]", "\"shoes\":[ 1]")
+        assertNotEquals(text, changed)
+        val error =
+            assertFailsWith<RestoreRefusedException> { BackupEnvelopeJson.checkIntegrity(changed) }
+        assertTrue("changed or damaged" in error.message!!)
+        BackupEnvelopeJson.checkIntegrity(text)
     }
 
     @Test

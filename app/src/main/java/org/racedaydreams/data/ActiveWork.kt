@@ -2,6 +2,8 @@ package org.racedaydreams.data
 
 import android.content.Context
 import android.database.sqlite.SQLiteDatabase
+import org.racedaydreams.storage.SqliteClimbing
+import org.racedaydreams.storage.SqliteGymExecutionRecords
 
 /**
  * Work that an app update must never interrupt: the same in-progress states that already block a
@@ -20,8 +22,9 @@ object ActiveWork {
                 null,
             )
             .use { if (it.moveToFirst()) return "A run is being recorded or needs recovery." }
-        if (SqliteGymExecutionRepository.hasUnfinished(db)) return "A gym workout is in progress."
-        if (AndroidClimbingBackup.hasUnsavedSession(db))
+        val shared = AndroidSqlConnection { db }
+        if (SqliteGymExecutionRecords(shared).hasUnfinished()) return "A gym workout is in progress."
+        if (SqliteClimbing(shared).hasDraft())
             return "A bouldering session hasn't been saved yet."
         return null
     }

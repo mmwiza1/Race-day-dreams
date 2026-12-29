@@ -25,7 +25,7 @@ private data class RecordedRouteProjection(
     val xy: List<RoutePresentation.XY>,
     val edges: List<RouteRenderGeometry.Edge>,
     val kilometres: List<RoutePresentation.Section>,
-    val pauses: List<RecordingStore.Pause>,
+    val pauses: List<org.racedaydreams.storage.SqliteRecordingStaging.Pause>,
     val story: List<String>,
     val removed: org.racedaydreams.domain.storage.RemovedRecordingDetail?,
 )
@@ -53,7 +53,7 @@ fun RecordedRouteCard(
                     Triple(
                         store.points(id),
                         store.pauses(id),
-                        org.racedaydreams.data.SqliteDetailRetentionRepository(context).removal(id),
+                        org.racedaydreams.data.AndroidDataLifecycle.of(context).removal(id),
                     )
                 }
             value =

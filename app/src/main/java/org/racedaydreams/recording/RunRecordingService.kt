@@ -46,6 +46,7 @@ import org.racedaydreams.domain.recording.NotificationUpdateGate
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.recording.RunTroubleshooting
 import org.racedaydreams.domain.support.DreamRoutes
+import org.racedaydreams.storage.SupportArchiveJson
 
 /** The service owns the Android recording lifetime; UI sends explicit actions only. */
 class RunRecordingService : Service() {
@@ -298,14 +299,14 @@ class RunRecordingService : Service() {
             intent.getStringExtra("customSnapshot")?.let {
                 require(it.length < 300000)
                 val snapshot = JSONObject(it)
-                SupportStore.validatePayload("execution", snapshot)
+                SupportArchiveJson.executionSteps(it)
                 require(snapshot.getString("mode") in listOf("quick", "custom", "repeat"))
                 executionContext = snapshot
             }
             val preferences = Release08Store(this@RunRecordingService).dreamPreferences()
             dreamRoute.value =
-                if (preferences.first && preferences.second.isNotEmpty()) {
-                    DreamRoutes.assign(42195.0, java.security.SecureRandom(), preferences.second)
+                if (preferences.enabled && preferences.cities.isNotEmpty()) {
+                    DreamRoutes.assign(42195.0, java.security.SecureRandom(), preferences.cities)
                         .routeId()
                 } else null
             val origin =
@@ -316,7 +317,10 @@ class RunRecordingService : Service() {
                     .put("dreamRoute", dreamRoute.value)
             store.start(session.id, wall, now, executionContext, origin)
         }
-        executionContext?.let { execution = WorkoutExecutionCoordinator(SupportStore.steps(it)) }
+        executionContext?.let {
+            execution =
+                WorkoutExecutionCoordinator(SupportArchiveJson.executionSteps(it.toString()))
+        }
         recording =
             RecordingSessionCoordinator(
                 session,

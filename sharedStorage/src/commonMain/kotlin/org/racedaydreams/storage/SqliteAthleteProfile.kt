@@ -29,48 +29,58 @@ class SqliteAthleteProfile(
     fun clearDraft() = database.execute("DELETE FROM onboarding_draft")
 
     fun load(): UserProfile? =
-        database.transaction {
-            val profile =
-                database
-                    .query("SELECT performance_eligible FROM user_profile WHERE id=1")
-                    .singleOrNull()
-            if (profile == null) {
-                for (table in listOf("race_goal", "training_preferences", "availability_day")) {
-                    check(
-                        database.query("SELECT COUNT(*) FROM $table").single().single() ==
-                            SqlValue.Integer(0)
-                    ) {
-                        "Saved profile is incomplete; data was retained."
-                    }
-                }
-                null
-            } else {
-                val eligible = (profile.single() as SqlValue.Integer).value
-                check(eligible == 0L || eligible == 1L) {
-                    "Saved eligibility is invalid; data was retained."
-                }
-                val goal = checkNotNull(savedGoal())
-                val preferences =
-                    database
-                        .query(
-                            "SELECT strategy,runs_per_week,long_run_day,schedule_type,units FROM training_preferences WHERE user_id=1"
-                        )
-                        .single()
-                UserProfile(
-                    goal,
-                    TrainingPreferences(
-                        TrainingStrategy.valueOf(preferences.text(0)),
-                        days("RUN"),
-                        preferences.integer(1).toInt(),
-                        preferences.nullableInteger(2)?.let { day(it) },
-                        days("GYM"),
-                        ScheduleType.valueOf(preferences.text(3)),
-                        UnitSystem.valueOf(preferences.text(4)),
-                    ),
-                    eligible == 1L,
-                )
-            }
+        try {
+            database.transaction { read() }
+        } catch (error: IllegalArgumentException) {
+            // A value this version does not know. It is reported, never replaced or reset.
+            throw IllegalStateException(
+                "Saved preferences could not be read. Your data has not been changed.",
+                error,
+            )
         }
+
+    private fun read(): UserProfile? {
+        val profile =
+            database
+                .query("SELECT performance_eligible FROM user_profile WHERE id=1")
+                .singleOrNull()
+        return if (profile == null) {
+            for (table in listOf("race_goal", "training_preferences", "availability_day")) {
+                check(
+                    database.query("SELECT COUNT(*) FROM $table").single().single() ==
+                        SqlValue.Integer(0)
+                ) {
+                    "Saved profile is incomplete; data was retained."
+                }
+            }
+            null
+        } else {
+            val eligible = (profile.single() as SqlValue.Integer).value
+            check(eligible == 0L || eligible == 1L) {
+                "Saved eligibility is invalid; data was retained."
+            }
+            val goal = checkNotNull(savedGoal())
+            val preferences =
+                database
+                    .query(
+                        "SELECT strategy,runs_per_week,long_run_day,schedule_type,units FROM training_preferences WHERE user_id=1"
+                    )
+                    .single()
+            UserProfile(
+                goal,
+                TrainingPreferences(
+                    TrainingStrategy.valueOf(preferences.text(0)),
+                    days("RUN"),
+                    preferences.integer(1).toInt(),
+                    preferences.nullableInteger(2)?.let { day(it) },
+                    days("GYM"),
+                    ScheduleType.valueOf(preferences.text(3)),
+                    UnitSystem.valueOf(preferences.text(4)),
+                ),
+                eligible == 1L,
+            )
+        }
+    }
 
     private fun savedGoal(): RaceGoal? =
         database

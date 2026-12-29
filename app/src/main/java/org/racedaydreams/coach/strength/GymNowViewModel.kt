@@ -10,12 +10,14 @@ import java.time.ZoneId
 import java.util.UUID
 import org.racedaydreams.data.*
 import org.racedaydreams.domain.strength.*
+import org.racedaydreams.storage.SqliteLegacyGymProgrammes
 
 /** Android lifecycle, saved input and actual OS clock/alert bindings for the shared operations. */
 class GymNowViewModel(application: Application, retained: SavedStateHandle) :
     AndroidViewModel(application) {
     private val repository = SqliteGymExecutionRepository(application)
-    private val programmes = GymProgrammeStore(application)
+    private val programmes =
+        SqliteLegacyGymProgrammes(AndroidSqlConnection.forApplication(application))
     private val restClock = GymRestClock(application)
     private val alerts = GymRestAlerts(application)
     internal val shared =

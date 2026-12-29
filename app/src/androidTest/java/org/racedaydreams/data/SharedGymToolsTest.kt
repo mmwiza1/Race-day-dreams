@@ -16,10 +16,10 @@ import org.racedaydreams.storage.*
 @RunWith(AndroidJUnit4::class)
 class SharedGymToolsTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
-    private lateinit var original: SqliteGymToolsRepository
+    private lateinit var original: SqliteGymToolsRepositoryV038
     private lateinit var shared: SqliteGymTools
     private lateinit var bridge: AndroidSqlTestConnection
-    private lateinit var executions: SqliteGymExecutionRepository
+    private lateinit var executions: SqliteGymExecutionRepositoryV038
 
     private fun clock(ms: Long, epoch: String = "boot") = GymRestTimer.Clock(epoch, ms)
 
@@ -27,9 +27,9 @@ class SharedGymToolsTest {
     fun prepare() {
         TestDatabase.reset(context)
         bridge = AndroidSqlTestConnection(ProfileDatabase.get(context).writableDatabase)
-        original = SqliteGymToolsRepository(context)
+        original = SqliteGymToolsRepositoryV038(context)
         shared = SqliteGymTools(bridge)
-        executions = SqliteGymExecutionRepository(context)
+        executions = SqliteGymExecutionRepositoryV038(context)
     }
 
     @After
@@ -90,13 +90,13 @@ class SharedGymToolsTest {
             )
         }
         val db = ProfileDatabase.get(context).writableDatabase
-        val oldPayload = SqliteGymToolsRepository.exportData(db)
+        val oldPayload = SqliteGymToolsRepositoryV038.exportData(db)
         val snapshot = shared.snapshot()
         assertEquals(snapshot, GymToolsPayloadJson.decode(oldPayload.toString(), setOf("workout")))
         val engine =
-            SqliteBackupRepository(context).exportUserData().getJSONObject("strengthEngine")
+            SqliteBackupRepositoryV038(context).exportUserData().getJSONObject("strengthEngine")
         val parsed =
-            SqliteGymToolsRepository.validate(
+            SqliteGymToolsRepositoryV038.validate(
                 JSONObject(GymToolsPayloadJson.encode(snapshot)),
                 engine,
             )
@@ -115,7 +115,7 @@ class SharedGymToolsTest {
                 GymToolsPayloadJson.decode(bad, setOf("workout"))
             }
             assertThrows(IllegalArgumentException::class.java) {
-                SqliteGymToolsRepository.validate(JSONObject(bad), engine)
+                SqliteGymToolsRepositoryV038.validate(JSONObject(bad), engine)
             }
         }
         assertEquals(snapshot, shared.snapshot())

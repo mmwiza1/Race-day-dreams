@@ -21,7 +21,7 @@ class SharedLegacyGymProgrammeTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
     private val at = Instant.parse("2026-11-16T09:00:00.123456789Z")
     private val start = LocalDate.of(2026, 11, 17)
-    private lateinit var original: GymProgrammeStore
+    private lateinit var original: GymProgrammeStoreV038
     private lateinit var shared: SqliteLegacyGymProgrammes
     private lateinit var bridge: AndroidSqlTestConnection
 
@@ -29,7 +29,7 @@ class SharedLegacyGymProgrammeTest {
     fun prepare() {
         TestDatabase.reset(context)
         bridge = AndroidSqlTestConnection(ProfileDatabase.get(context).writableDatabase)
-        original = GymProgrammeStore(context)
+        original = GymProgrammeStoreV038(context)
         shared = SqliteLegacyGymProgrammes(bridge)
     }
 
@@ -94,8 +94,8 @@ class SharedLegacyGymProgrammeTest {
             "Reviewed evidence",
         )
         val db = ProfileDatabase.get(context).writableDatabase
-        val before = GymProgrammeStore.exportData(db)
-        GymProgrammeStore.validate(before)
+        val before = GymProgrammeStoreV038.exportData(db)
+        GymProgrammeStoreV038.validate(before)
         val snapshot =
             LegacyGymProgrammeArchiveJson.decode(
                 Json.parseToJsonElement(before.toString()) as JsonObject
@@ -106,7 +106,7 @@ class SharedLegacyGymProgrammeTest {
             Json.parseToJsonElement(before.toString()),
             LegacyGymProgrammeArchiveJson.element(snapshot),
         )
-        GymProgrammeStore.validate(
+        GymProgrammeStoreV038.validate(
             JSONObject(LegacyGymProgrammeArchiveJson.element(snapshot).toString())
         )
         assertEquals(
@@ -118,7 +118,7 @@ class SharedLegacyGymProgrammeTest {
                 remove("decisions")
                 put("current", JSONObject.NULL)
             }
-        GymProgrammeStore.validate(old)
+        GymProgrammeStoreV038.validate(old)
         assertEquals(
             Json.parseToJsonElement(old.toString()),
             LegacyGymProgrammeArchiveJson.element(
@@ -138,7 +138,7 @@ class SharedLegacyGymProgrammeTest {
                     getJSONArray("decisions").getJSONObject(0).put("base", "missing:v1")
                 },
             )) {
-            assertTrue(runCatching { GymProgrammeStore.validate(bad) }.isFailure)
+            assertTrue(runCatching { GymProgrammeStoreV038.validate(bad) }.isFailure)
             assertTrue(
                 runCatching {
                         LegacyGymProgrammeArchiveJson.decode(
@@ -148,7 +148,7 @@ class SharedLegacyGymProgrammeTest {
                     .isFailure
             )
         }
-        assertEquals(before.toString(), GymProgrammeStore.exportData(db).toString())
+        assertEquals(before.toString(), GymProgrammeStoreV038.exportData(db).toString())
         assertTrue(bridge.query("SELECT id FROM strength_sessions").isEmpty())
     }
 
@@ -170,10 +170,10 @@ class SharedLegacyGymProgrammeTest {
                     )
                 ),
             )
-        CoachingStore(context).saveStrength(actual)
+        CoachingStoreV038(context).saveStrength(actual)
         val db = ProfileDatabase.get(context).writableDatabase
-        val gym = GymProgrammeStore.exportData(db)
-        val coaching = CoachingStore.exportData(db)
+        val gym = GymProgrammeStoreV038.exportData(db)
+        val coaching = CoachingStoreV038.exportData(db)
         val payload =
             JSONObject()
                 .put("id", "actual")
@@ -194,8 +194,8 @@ class SharedLegacyGymProgrammeTest {
                         ),
                 )
         val development = evidence(payload)
-        DevelopmentStore.validate(development)
-        GymProgrammeStore.validateLinks(development, coaching, gym)
+        DevelopmentStoreV038.validate(development)
+        GymProgrammeStoreV038.validateLinks(development, coaching, gym)
         val snapshot =
             LegacyGymProgrammeArchiveJson.decode(
                 Json.parseToJsonElement(gym.toString()) as JsonObject
@@ -215,16 +215,16 @@ class SharedLegacyGymProgrammeTest {
                 JSONObject(payload.toString()).put("plannedDate", start.plusDays(1).toString()),
             )) {
             val bad = evidence(p)
-            DevelopmentStore.validate(bad)
+            DevelopmentStoreV038.validate(bad)
             assertTrue(
-                runCatching { GymProgrammeStore.validateLinks(bad, coaching, gym) }.isFailure
+                runCatching { GymProgrammeStoreV038.validateLinks(bad, coaching, gym) }.isFailure
             )
             assertTrue(runCatching { sharedCheck(bad) }.isFailure)
         }
-        assertEquals(coaching.toString(), CoachingStore.exportData(db).toString())
+        assertEquals(coaching.toString(), CoachingStoreV038.exportData(db).toString())
         assertEquals(
             50.0,
-            CoachingStore(context)
+            CoachingStoreV038(context)
                 .strength()
                 .single()
                 .exercises()
@@ -241,11 +241,11 @@ class SharedLegacyGymProgrammeTest {
         val first = programme()
         assertEquals(
             first,
-            LegacyGymProgrammePayloadJson.decode(GymProgrammeStore.json(first).toString()),
+            LegacyGymProgrammePayloadJson.decode(GymProgrammeStoreV038.json(first).toString()),
         )
         assertEquals(
             first,
-            GymProgrammeStore.parse(JSONObject(LegacyGymProgrammePayloadJson.encode(first))),
+            GymProgrammeStoreV038.parse(JSONObject(LegacyGymProgrammePayloadJson.encode(first))),
         )
         OlderGymBlocks.save(context, first)
         OlderGymBlocks.save(context, programme(2))

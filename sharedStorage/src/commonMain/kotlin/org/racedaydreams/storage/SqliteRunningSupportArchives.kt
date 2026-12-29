@@ -4,10 +4,15 @@ import kotlinx.serialization.json.*
 import org.racedaydreams.domain.execution.WorkoutExecutionEngine.Step
 import org.racedaydreams.domain.polish.CustomWorkout
 import org.racedaydreams.domain.support.DreamRoutes
+import org.racedaydreams.domain.support.RunningRoutines
 import org.racedaydreams.domain.time.Instant
 
 /** Original running-support records over the existing database. No independent restore owner. */
-class SqliteRunningSupportArchives(private val database: SqlDatabase) {
+class SqliteRunningSupportArchives(
+    private val database: SqlDatabase,
+    /** Until the runner chooses, Android offers Dream Routes and iPhone waits to be asked. */
+    private val dreamRoutesByDefault: Boolean = false,
+) {
     data class SchedulePreferences(
         val maximumMinutes: Int,
         val distribution: String,
@@ -101,7 +106,7 @@ class SqliteRunningSupportArchives(private val database: SqlDatabase) {
                 it.getValue("enabled").jsonPrimitive.boolean,
                 it.getValue("cities").jsonArray.map { city -> city.jsonPrimitive.content }.toSet(),
             )
-        } ?: DreamPreferences(false, DreamRoutes.routes().map { it.id() }.toSet())
+        } ?: DreamPreferences(dreamRoutesByDefault, DreamRoutes.routes().map { it.id() }.toSet())
 
     fun saveDreamPreferences(preferences: DreamPreferences) =
         saveOriginal(
@@ -154,19 +159,7 @@ class SqliteRunningSupportArchives(private val database: SqlDatabase) {
                 put("version", 1)
                 put("id", workout.id())
                 put("title", workout.title())
-                put(
-                    "groups",
-                    buildJsonArray {
-                        workout.groups().forEach { group ->
-                            add(
-                                buildJsonObject {
-                                    put("repeats", group.repeats())
-                                    put("steps", SupportArchiveJson.executionSteps(group.steps()))
-                                }
-                            )
-                        }
-                    },
-                )
+                put("groups", SupportArchiveJson.groups(workout.groups()))
             },
         )
 
@@ -260,16 +253,18 @@ class SqliteRunningSupportArchives(private val database: SqlDatabase) {
     }
 
     fun recordingMode(recordId: String): String? =
+        origin(recordId)
+            ?.let { it["mode"]?.jsonPrimitive?.content }
+            ?.takeIf { it in setOf("free", "quick", "custom", "repeat", "workout", "race") }
+
+    private fun origin(recordId: String): JsonObject? =
         database
             .query(
                 "SELECT payload FROM release08 WHERE kind='origin' AND id=?",
                 listOf(SqlValue.Text(recordId)),
             )
             .singleOrNull()
-            ?.single()
-            ?.sqlText()
-            ?.let { StoredJson.objectValue(it)["mode"]?.jsonPrimitive?.content }
-            ?.takeIf { it in setOf("free", "quick", "custom", "repeat", "workout", "race") }
+            ?.let { StoredJson.objectValue(it.single().sqlText()) }
 
     fun recordingOrigin(mode: String, at: Instant): String {
         require(mode in setOf("free", "quick", "custom", "repeat", "workout", "race"))
@@ -323,12 +318,79 @@ class SqliteRunningSupportArchives(private val database: SqlDatabase) {
         return (archive.records.single().evidence as SupportArchiveJson.Evidence.Dream).assignment
     }
 
-    fun completeRoutine(id: String, routine: String, at: org.racedaydreams.domain.time.Instant) {
-        val payload = buildJsonObject {
-            put("version", 1)
-            put("routine", routine)
-            put("at", at.toString())
+    /**
+     * The assignment an activity keeps for good, or a first one when the runner's choices allow it.
+     * A run recorded without a Dream Route never gains one later.
+     */
+    fun dreamAssignment(
+        activityId: String,
+        metres: Double,
+        at: Instant,
+        assign: (Double, Set<String>) -> DreamRoutes.Assignment,
+    ): DreamRoutes.Assignment? =
+        database.transaction {
+            dreamAssignment(activityId)?.let {
+                return@transaction it
+            }
+            if (activityId.startsWith("rdd:")) {
+                val origin = origin(activityId.removePrefix("rdd:"))
+                if (origin != null && "dreamRoute" !in origin) return@transaction null
+            }
+            val choices = dreamPreferences()
+            if (!choices.enabled || choices.cities.isEmpty()) return@transaction null
+            assign(metres, choices.cities).also {
+                saveSupport(
+                    "dream",
+                    activityId,
+                    buildJsonObject {
+                        put("version", 1)
+                        put("route", it.routeId())
+                        put("start", it.startMetres())
+                        put("distance", it.coveredMetres())
+                        put("assignedAt", at.toString())
+                    },
+                )
+            }
         }
+
+    /** How often a warm-up or mobility routine was completed since [from]. */
+    fun routineCount(
+        from: Instant,
+        routine: String? = null,
+        related: String? = null,
+        mobilityOnly: Boolean = false,
+    ): Int =
+        database
+            .query("SELECT payload FROM coach_support WHERE kind='routine'")
+            .map { StoredJson.objectValue(it.single().sqlText()) }
+            .count {
+                val done = SupportPayloadJson.text(it, "routine")
+                (!mobilityOnly || RunningRoutines.isMobility(done)) &&
+                    !StoredInstant.parse(SupportPayloadJson.text(it, "at")).isBefore(from) &&
+                    (routine == null || done == routine) &&
+                    (related == null || it["related"]?.jsonPrimitive?.contentOrNull == related)
+            }
+
+    /** Race-week checklist: one saved answer for each item. */
+    fun completeRoutine(
+        id: String,
+        routine: String,
+        at: org.racedaydreams.domain.time.Instant,
+        related: String? = null,
+    ) =
+        saveSupport(
+            "routine",
+            id,
+            buildJsonObject {
+                put("version", 1)
+                put("routine", routine)
+                put("at", at.toString())
+                related?.let { put("related", it) }
+            },
+        )
+
+    /** A new support record, checked by the archive's own reader before it is written. */
+    private fun saveSupport(kind: String, id: String, payload: JsonObject) {
         SupportArchiveJson.decode(
             buildJsonObject {
                 put("version", 1)
@@ -337,7 +399,7 @@ class SqliteRunningSupportArchives(private val database: SqlDatabase) {
                     buildJsonArray {
                         add(
                             buildJsonObject {
-                                put("kind", "routine")
+                                put("kind", kind)
                                 put("id", id)
                                 put("payload", payload)
                             }
@@ -347,8 +409,8 @@ class SqliteRunningSupportArchives(private val database: SqlDatabase) {
             }
         )
         database.execute(
-            "INSERT INTO coach_support(kind,id,payload) VALUES('routine',?,?)",
-            listOf(SqlValue.Text(id), SqlValue.Text(payload.toString())),
+            "INSERT INTO coach_support(kind,id,payload) VALUES(?,?,?)",
+            listOf(SqlValue.Text(kind), SqlValue.Text(id), SqlValue.Text(payload.toString())),
         )
     }
 

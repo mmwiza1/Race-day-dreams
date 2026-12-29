@@ -12,10 +12,11 @@ import org.json.JSONArray
 import org.json.JSONObject
 import org.racedaydreams.health.PreferencesHealthSyncStateStore
 import org.racedaydreams.health.SyncReport
-import org.racedaydreams.portability.BackupManager
+import org.racedaydreams.storage.BackupEnvelopeJson
 import org.racedaydreams.storage.DiagnosticReportSections
 import org.racedaydreams.storage.SqliteHealthExports
 import org.racedaydreams.storage.SqliteHealthSignals
+import org.racedaydreams.storage.SqliteRecordingArchive
 
 /**
  * Diagnostic export. Version 3 fields are unchanged; version 4 (0.26.1) adds execution evidence:
@@ -155,8 +156,8 @@ object DiagnosticReport {
             .put("appVersion", info.versionName)
             .put("versionCode", info.longVersionCode)
             .put("schema", ProfileDatabase.VERSION)
-            .put("backupEnvelope", BackupManager.VERSION)
-            .put("recordingArchive", RecordingArchive.VERSION)
+            .put("backupEnvelope", BackupEnvelopeJson.VERSION)
+            .put("recordingArchive", SqliteRecordingArchive.VERSION)
             .put("completePackage", 1)
             .put("androidApi", Build.VERSION.SDK_INT)
             .put("androidVersion", Build.VERSION.RELEASE)

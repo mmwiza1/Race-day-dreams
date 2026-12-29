@@ -6,6 +6,7 @@ import android.test.AndroidTestCase;
 
 import org.json.JSONArray;
 import org.json.JSONObject;
+import org.racedaydreams.data.BackupManager;
 import org.racedaydreams.data.FeatureStore;
 import org.racedaydreams.data.TestDatabase;
 import org.racedaydreams.domain.activity.ActivityRecord;
@@ -14,6 +15,7 @@ import org.racedaydreams.domain.activity.RecordedResult;
 import org.racedaydreams.domain.activity.ResultSource;
 import org.racedaydreams.domain.activity.Shoe;
 import org.racedaydreams.domain.activity.SourceIdentity;
+import org.racedaydreams.storage.BackupEnvelopeJson;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -45,7 +47,6 @@ public final class BackupManagerTest extends AndroidTestCase {
         manager =
                 new BackupManager(
                         getContext(),
-                        store,
                         Clock.fixed(Instant.parse("2030-04-01T12:00:00Z"), ZoneOffset.UTC));
     }
 
@@ -56,7 +57,7 @@ public final class BackupManagerTest extends AndroidTestCase {
         super.tearDown();
     }
 
-    public void testHumanReadableVersionedRoundTrip() throws Exception {
+    public void testVersionedRoundTrip() throws Exception {
         Shoe shoe = shoe("shoe");
         ActivityRecord manual = activity("manual", "manual", 5000.0, "shoe");
         RecordedResult official =
@@ -74,17 +75,11 @@ public final class BackupManagerTest extends AndroidTestCase {
         store.saveResult(official);
         byte[] snapshot = export();
         String text = new String(snapshot, StandardCharsets.UTF_8);
-        assertTrue(text.contains("\n  \"format\""));
         JSONObject envelope = new JSONObject(text);
-        assertEquals(BackupManager.FORMAT, envelope.getString("format"));
+        assertEquals(BackupEnvelopeJson.FORMAT, envelope.getString("format"));
         assertEquals(19, envelope.getInt("version"));
         store.saveShoe(shoe("extra"));
-        BackupManager.RestoreSummary summary =
-                manager.restoreFrom(new ByteArrayInputStream(snapshot));
-        assertEquals(19, summary.version());
-        assertEquals(1, summary.manualActivities());
-        assertEquals(1, summary.manualResults());
-        assertEquals(1, summary.shoes());
+        manager.restoreFrom(new ByteArrayInputStream(snapshot));
         assertEquals(Collections.singletonList(shoe), store.shoes());
         assertEquals(Collections.singletonList(manual), store.activities());
         assertEquals(Collections.singletonList(official), store.results());
@@ -119,11 +114,8 @@ public final class BackupManagerTest extends AndroidTestCase {
         envelope.remove("integrity"); // backups before 0.27 carry no integrity value
         envelope.getJSONObject("data").remove("coaching");
         store.saveShoe(shoe("later"));
-        BackupManager.RestoreSummary summary =
-                manager.restoreFrom(
-                        new ByteArrayInputStream(
-                                envelope.toString().getBytes(StandardCharsets.UTF_8)));
-        assertEquals(1, summary.version());
+        manager.restoreFrom(
+                new ByteArrayInputStream(envelope.toString().getBytes(StandardCharsets.UTF_8)));
         assertEquals(1, store.shoes().size());
         assertEquals("legacy", store.shoes().get(0).id());
     }
@@ -168,11 +160,8 @@ public final class BackupManagerTest extends AndroidTestCase {
         oldSet.remove("rir");
         row.put("payload", payload.toString());
         store.saveShoe(shoe("newer-data"));
-        var result =
-                manager.restoreFrom(
-                        new ByteArrayInputStream(
-                                envelope.toString().getBytes(StandardCharsets.UTF_8)));
-        assertEquals(3, result.version());
+        manager.restoreFrom(
+                new ByteArrayInputStream(envelope.toString().getBytes(StandardCharsets.UTF_8)));
         assertEquals("HEALTH_CONNECT", store.getSetting("provider.preference"));
         assertEquals(1, store.shoes().size());
         assertEquals("legacy-v3", store.shoes().get(0).id());
@@ -261,7 +250,7 @@ public final class BackupManagerTest extends AndroidTestCase {
         rejected(deep.toString());
         InputStream tooLarge =
                 new InputStream() {
-                    private int remaining = BackupManager.MAX_BYTES + 1;
+                    private int remaining = BackupEnvelopeJson.MAX_BYTES + 1;
 
                     @Override
                     public int read() {

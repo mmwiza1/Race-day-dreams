@@ -7,20 +7,21 @@ import org.json.*;
 import org.racedaydreams.domain.body.*;
 import org.racedaydreams.domain.coaching.*;
 import org.racedaydreams.domain.strength.*;
+import org.racedaydreams.storage.SqliteCoachingContext;
 
 import java.time.*;
 import java.util.*;
 
 @SuppressWarnings("deprecation")
 public final class DevelopmentStoreTest extends AndroidTestCase {
-    private DevelopmentStore development;
+    private SqliteCoachingContext development;
     private FeatureStore features;
 
     @Override
     protected void setUp() throws Exception {
         super.setUp();
         new SqliteUserPreferencesRepository(getContext()).clear();
-        development = new DevelopmentStore(getContext());
+        development = StorageHandles.DevelopmentStore(getContext());
         features = new FeatureStore(getContext());
     }
 
@@ -85,8 +86,8 @@ public final class DevelopmentStoreTest extends AndroidTestCase {
                         .findFirst()
                         .get()
                         .date());
-        JSONObject backup = features.exportUserData();
-        features.restoreUserData(backup, false);
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertEquals(2, development.historical().size());
         assertEquals("custom", development.historical().get(0).exercise().id());
     }
@@ -94,24 +95,24 @@ public final class DevelopmentStoreTest extends AndroidTestCase {
     public void testExportIncludesManualWeightButNotRawProviderMeasurements() throws Exception {
         development.saveWeight(weight("manual", "manual", 80));
         development.saveWeight(weight("provider", "health-connect", 81));
-        JSONObject backup = features.exportUserData();
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
         JSONArray rows = backup.getJSONObject("development").getJSONArray("records");
         assertEquals(1, rows.length());
-        features.restoreUserData(backup, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertEquals(1, development.weights().size());
         assertEquals("manual", development.weights().get(0).provider());
     }
 
     public void testInvalidEvidenceBackupDoesNotChangeExistingRecords() throws Exception {
         development.saveWeight(weight("w", "manual", 80));
-        JSONObject backup = features.exportUserData();
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
         backup.getJSONObject("development")
                 .getJSONArray("records")
                 .getJSONObject(0)
                 .getJSONObject("payload")
                 .put("kg", -10);
         try {
-            features.restoreUserData(backup, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(backup);
             fail("Invalid weight accepted");
         } catch (IllegalArgumentException expected) {
         }
@@ -155,7 +156,7 @@ public final class DevelopmentStoreTest extends AndroidTestCase {
             var store = new FeatureStore(getContext());
             store.activities();
             if (old >= 2) assertEquals("yes", store.getSetting("retained"));
-            assertTrue(new DevelopmentStore(getContext()).weights().isEmpty());
+            assertTrue(StorageHandles.DevelopmentStore(getContext()).weights().isEmpty());
             try (var read = getContext().openOrCreateDatabase(ProfileDatabase.NAME, 0, null)) {
                 assertEquals(ProfileDatabase.VERSION, read.getVersion());
                 try (var c = read.rawQuery("SELECT COUNT(*) FROM user_profile", null)) {
@@ -169,8 +170,8 @@ public final class DevelopmentStoreTest extends AndroidTestCase {
     public void testSelectedCalendarViewAndMassPreferenceSurviveBackup() {
         features.putSetting("calendar.view", "Month");
         features.putSetting("mass.unit", "LB");
-        JSONObject b = features.exportUserData();
-        features.restoreUserData(b, false);
+        JSONObject b = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(b);
         assertEquals("Month", features.getSetting("calendar.view"));
         assertEquals("LB", features.getSetting("mass.unit"));
     }
@@ -180,8 +181,8 @@ public final class DevelopmentStoreTest extends AndroidTestCase {
                 new WeeklyCoaching.Interruption(
                         LocalDate.of(2026, 9, 1), LocalDate.of(2026, 10, 1), "Travel"));
         development.linkStrength("session", LocalDate.of(2026, 10, 1));
-        JSONObject b = features.exportUserData();
-        features.restoreUserData(b, false);
+        JSONObject b = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(b);
         assertEquals("Travel", development.interruption().reason());
     }
 
@@ -269,8 +270,8 @@ public final class DevelopmentStoreTest extends AndroidTestCase {
         assertEquals(2, coach.current().version());
         assertEquals(6, coach.current().plan().workouts().get(0).distanceKm(), .00001);
         assertEquals("reduce", development.reviewDecision(r.id()));
-        JSONObject b = features.exportUserData();
-        features.restoreUserData(b, false);
+        JSONObject b = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(b);
         assertEquals(2, coach.versions().size());
         assertEquals("reduce", development.reviewDecision(r.id()));
     }

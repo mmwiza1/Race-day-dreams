@@ -24,7 +24,6 @@ import org.racedaydreams.domain.body.ProteinGuidance
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.support.DreamRoutes
 import org.racedaydreams.domain.support.RunningRoutines
-import org.racedaydreams.portability.BackupManager
 import org.racedaydreams.storage.AchievementsArchiveJson
 import org.racedaydreams.storage.BackupEnvelopeJson
 import org.racedaydreams.storage.BodyMeasurementsArchiveJson
@@ -48,8 +47,8 @@ internal fun sharedBackupZipSource(bytes: ByteArray) =
 class SharedBackupEnvelopeTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
     private val at = Instant.parse("2026-11-16T10:00:00.123456789Z")
-    private lateinit var repository: SqliteBackupRepository
-    private lateinit var original: BackupManager
+    private lateinit var repository: SqliteBackupRepositoryV038
+    private lateinit var original: BackupManagerV038
 
     private fun assertApplicationCaptureMatchesOriginal(source: JSONObject) {
         repository.validateSnapshot(source)
@@ -103,7 +102,7 @@ class SharedBackupEnvelopeTest {
     fun completePackageManifestMatchesRealOriginalPayloadHashesWithoutReplacingAppData() {
         val before = repository.exportUserData().toString()
         val output = ByteArrayOutputStream()
-        CompleteBackup(context).exportTo(output)
+        CompleteBackupV038(context).exportTo(output)
         val entries = linkedMapOf<String, ByteArray>()
         ZipInputStream(ByteArrayInputStream(output.toByteArray())).use { zip ->
             while (true) {
@@ -264,7 +263,7 @@ class SharedBackupEnvelopeTest {
 
     @Test
     fun sharedBodyArchiveMatchesOriginalSourceIdentityAndOptionalGuidancePreferences() {
-        val store = SqliteBodyMeasurementsRepository(context)
+        val store = SqliteBodyMeasurementsRepositoryV038(context)
         val height =
             BodyHeight("manual-height", 1.83, at, null, "manual", "height-source", null, null)
         val imported =
@@ -288,8 +287,8 @@ class SharedBackupEnvelopeTest {
             )
         )
         val db = ProfileDatabase.get(context).writableDatabase
-        val before = SqliteBodyMeasurementsRepository.exportData(db)
-        val original = SqliteBodyMeasurementsRepository.validate(before)
+        val before = SqliteBodyMeasurementsRepositoryV038.exportData(db)
+        val original = SqliteBodyMeasurementsRepositoryV038.validate(before)
         val shared =
             BodyMeasurementsArchiveJson.decode(
                 Json.parseToJsonElement(before.toString()) as JsonObject
@@ -297,7 +296,7 @@ class SharedBackupEnvelopeTest {
         assertEquals(original.heights(), shared.heights)
         assertEquals(original.preferences(), shared.preferences)
         val rechecked =
-            SqliteBodyMeasurementsRepository.validate(
+            SqliteBodyMeasurementsRepositoryV038.validate(
                 JSONObject(BodyMeasurementsArchiveJson.element(shared).toString())
             )
         assertEquals(original.heights(), rechecked.heights())
@@ -314,7 +313,7 @@ class SharedBackupEnvelopeTest {
                     getJSONArray("heights").getJSONObject(0).put("metres", 0)
                 },
             )) {
-            assertTrue(runCatching { SqliteBodyMeasurementsRepository.validate(bad) }.isFailure)
+            assertTrue(runCatching { SqliteBodyMeasurementsRepositoryV038.validate(bad) }.isFailure)
             assertTrue(
                 runCatching {
                         BodyMeasurementsArchiveJson.decode(
@@ -324,9 +323,12 @@ class SharedBackupEnvelopeTest {
                     .isFailure
             )
         }
-        assertEquals(before.toString(), SqliteBodyMeasurementsRepository.exportData(db).toString())
         assertEquals(
-            SqliteBodyMeasurementsRepository.validate(null).preferences(),
+            before.toString(),
+            SqliteBodyMeasurementsRepositoryV038.exportData(db).toString(),
+        )
+        assertEquals(
+            SqliteBodyMeasurementsRepositoryV038.validate(null).preferences(),
             BodyMeasurementsArchiveJson.decode(null).preferences,
         )
         assertApplicationCaptureMatchesOriginal(repository.exportUserData())
@@ -334,7 +336,7 @@ class SharedBackupEnvelopeTest {
 
     @Test
     fun sharedAchievementsArchiveRetainsOriginalProofWithoutReawardingOrChangingCelebrations() {
-        val store = SqliteAchievementsRepository(context)
+        val store = SqliteAchievementsRepositoryV038(context)
         val proof =
             TrainingMilestones.Proof(
                 TrainingMilestones.Source.RUN,
@@ -348,15 +350,15 @@ class SharedBackupEnvelopeTest {
         store.recognize(listOf(award), at)
         store.celebrations(false)
         val db = ProfileDatabase.get(context).writableDatabase
-        val before = SqliteAchievementsRepository.exportData(db)
-        val original = SqliteAchievementsRepository.validate(before)
+        val before = SqliteAchievementsRepositoryV038.exportData(db)
+        val original = SqliteAchievementsRepositoryV038.validate(before)
         val shared =
             AchievementsArchiveJson.decode(Json.parseToJsonElement(before.toString()) as JsonObject)
         assertFalse(shared.celebrations)
         assertEquals(original.awards().single().award(), shared.awards.single().award)
         assertEquals(original.awards().single().recognizedAt(), shared.awards.single().recognizedAt)
         val rechecked =
-            SqliteAchievementsRepository.validate(
+            SqliteAchievementsRepositoryV038.validate(
                 JSONObject(AchievementsArchiveJson.element(shared).toString())
             )
         assertEquals(original.awards(), rechecked.awards())
@@ -373,7 +375,7 @@ class SharedBackupEnvelopeTest {
                         .put("recognizedAt", "2020-01-01T00:00:00Z")
                 },
             )) {
-            assertTrue(runCatching { SqliteAchievementsRepository.validate(bad) }.isFailure)
+            assertTrue(runCatching { SqliteAchievementsRepositoryV038.validate(bad) }.isFailure)
             assertTrue(
                 runCatching {
                         AchievementsArchiveJson.decode(
@@ -383,7 +385,7 @@ class SharedBackupEnvelopeTest {
                     .isFailure
             )
         }
-        assertEquals(before.toString(), SqliteAchievementsRepository.exportData(db).toString())
+        assertEquals(before.toString(), SqliteAchievementsRepositoryV038.exportData(db).toString())
         assertEquals(0, store.recognize(listOf(award), at))
         assertFalse(AchievementsArchiveJson.decode(null).celebrations)
         assertApplicationCaptureMatchesOriginal(repository.exportUserData())
@@ -391,8 +393,8 @@ class SharedBackupEnvelopeTest {
 
     @Test
     fun sharedStrengthChoicesArchivePreservesOriginalFavouritesExclusionsAndAcknowledgements() {
-        val store = StrengthUserStore(context)
-        store.save(StrengthUserStore.Choice("retained-exercise", true, false))
+        val store = StrengthUserStoreV038(context)
+        store.save(StrengthUserStoreV038.Choice("retained-exercise", true, false))
         store.acknowledge("record-1")
         store.exclude(
             ExerciseExclusionRepository.Exclusion(
@@ -402,8 +404,8 @@ class SharedBackupEnvelopeTest {
             )
         )
         val db = ProfileDatabase.get(context).writableDatabase
-        val before = StrengthUserStore.exportData(db)
-        StrengthUserStore.validate(before)
+        val before = StrengthUserStoreV038.exportData(db)
+        StrengthUserStoreV038.validate(before)
         val snapshot =
             StrengthChoicesArchiveJson.decode(
                 Json.parseToJsonElement(before.toString()) as JsonObject
@@ -423,7 +425,7 @@ class SharedBackupEnvelopeTest {
             Json.parseToJsonElement(before.toString()),
             StrengthChoicesArchiveJson.element(snapshot),
         )
-        StrengthUserStore.validate(
+        StrengthUserStoreV038.validate(
             JSONObject(StrengthChoicesArchiveJson.element(snapshot).toString())
         )
         val legacy =
@@ -431,7 +433,7 @@ class SharedBackupEnvelopeTest {
                 remove("exclusions")
                 put("legacyExtra", "preserved")
             }
-        StrengthUserStore.validate(legacy)
+        StrengthUserStoreV038.validate(legacy)
         assertEquals(
             Json.parseToJsonElement(legacy.toString()),
             StrengthChoicesArchiveJson.element(
@@ -455,7 +457,7 @@ class SharedBackupEnvelopeTest {
                     getJSONArray("choices").getJSONObject(0).put("favourite", "true")
                 },
             )) {
-            assertTrue(runCatching { StrengthUserStore.validate(bad) }.isFailure)
+            assertTrue(runCatching { StrengthUserStoreV038.validate(bad) }.isFailure)
             assertTrue(
                 runCatching {
                         StrengthChoicesArchiveJson.decode(
@@ -465,7 +467,7 @@ class SharedBackupEnvelopeTest {
                     .isFailure
             )
         }
-        assertEquals(before.toString(), StrengthUserStore.exportData(db).toString())
+        assertEquals(before.toString(), StrengthUserStoreV038.exportData(db).toString())
         store.restoreExercise("retained-exercise")
         assertTrue(store.exclusions().isEmpty())
         assertEquals("retained-exercise", store.choices().single().exerciseId())
@@ -477,7 +479,7 @@ class SharedBackupEnvelopeTest {
     fun sharedSupportArchiveMatchesOriginalSavedRunningEvidenceWithoutSideEffects() {
         val db = ProfileDatabase.get(context).writableDatabase
         val route = DreamRoutes.routes().first().id()
-        SupportStore.put(
+        SupportStoreV038.put(
             db,
             "dream",
             "actual",
@@ -488,7 +490,7 @@ class SharedBackupEnvelopeTest {
                 .put("distance", 5000)
                 .put("assignedAt", at.toString()),
         )
-        SupportStore.put(
+        SupportStoreV038.put(
             db,
             "routine",
             "routine",
@@ -529,7 +531,7 @@ class SharedBackupEnvelopeTest {
                     )
                     .put("interrupted", true)
                     .put("unrecognisedLegacyField", "retained")
-            SupportStore.put(db, "execution", mode, payload)
+            SupportStoreV038.put(db, "execution", mode, payload)
         }
         val planned =
             org.racedaydreams.domain.PlannedWorkout(
@@ -542,12 +544,12 @@ class SharedBackupEnvelopeTest {
                 "Retained prescription",
             )
         val retained =
-            SupportStore(context)
+            SupportStoreV038(context)
                 .get("execution", "workout")!!
                 .put("workout", FeatureJson.planned(planned))
-        SupportStore.put(db, "execution", "workout", retained)
-        val before = SupportStore.exportData(db)
-        SupportStore.validate(before)
+        SupportStoreV038.put(db, "execution", "workout", retained)
+        val before = SupportStoreV038.exportData(db)
+        SupportStoreV038.validate(before)
         val snapshot =
             SupportArchiveJson.decode(Json.parseToJsonElement(before.toString()) as JsonObject)
         assertEquals(7, snapshot.records.size)
@@ -555,7 +557,7 @@ class SharedBackupEnvelopeTest {
             Json.parseToJsonElement(before.toString()),
             SupportArchiveJson.element(snapshot),
         )
-        SupportStore.validate(JSONObject(SupportArchiveJson.element(snapshot).toString()))
+        SupportStoreV038.validate(JSONObject(SupportArchiveJson.element(snapshot).toString()))
         assertEquals(
             SupportArchiveJson.element(snapshot),
             SupportArchiveJson.element(
@@ -563,7 +565,7 @@ class SharedBackupEnvelopeTest {
             ),
         )
         for (record in snapshot.records.filter { it.kind == SupportArchiveJson.Kind.EXECUTION }) {
-            val originalSteps = SupportStore.steps(JSONObject(record.payload.toString()))
+            val originalSteps = SupportStoreV038.steps(JSONObject(record.payload.toString()))
             assertEquals(
                 originalSteps,
                 (record.evidence as SupportArchiveJson.Evidence.Execution).steps,
@@ -597,15 +599,15 @@ class SharedBackupEnvelopeTest {
                             ),
                     )
             )
-        assertTrue(runCatching { SupportStore.validate(bad) }.isFailure)
+        assertTrue(runCatching { SupportStoreV038.validate(bad) }.isFailure)
         assertTrue(
             runCatching {
                     SupportArchiveJson.decode(Json.parseToJsonElement(bad.toString()) as JsonObject)
                 }
                 .isFailure
         )
-        assertEquals(before.toString(), SupportStore.exportData(db).toString())
-        assertTrue(CoachingStore(context).versions().isEmpty())
+        assertEquals(before.toString(), SupportStoreV038.exportData(db).toString())
+        assertTrue(CoachingStoreV038(context).versions().isEmpty())
     }
 
     @Test
@@ -647,9 +649,9 @@ class SharedBackupEnvelopeTest {
                 ),
                 Triple("config", "start", """{"version":1,"type":"start","path":"hybrid"}"""),
             )
-        for ((kind, id, payload) in rows) Release08Store.put(db, kind, id, JSONObject(payload))
-        val before = Release08Store.exportData(db)
-        Release08Store.validate(before)
+        for ((kind, id, payload) in rows) Release08StoreV038.put(db, kind, id, JSONObject(payload))
+        val before = Release08StoreV038.exportData(db)
+        Release08StoreV038.validate(before)
         val snapshot =
             Release08ArchiveJson.decode(Json.parseToJsonElement(before.toString()) as JsonObject)
         assertEquals(8, snapshot.records.size)
@@ -657,7 +659,7 @@ class SharedBackupEnvelopeTest {
             Json.parseToJsonElement(before.toString()),
             Release08ArchiveJson.element(snapshot),
         )
-        Release08Store.validate(JSONObject(Release08ArchiveJson.element(snapshot).toString()))
+        Release08StoreV038.validate(JSONObject(Release08ArchiveJson.element(snapshot).toString()))
         assertEquals(
             Release08ArchiveJson.element(snapshot),
             Release08ArchiveJson.element(
@@ -665,7 +667,10 @@ class SharedBackupEnvelopeTest {
             ),
         )
         val custom = snapshot.records.single { it.kind == Release08ArchiveJson.Kind.CUSTOM }
-        assertEquals(Release08Store.decode(JSONObject(custom.payload.toString())), custom.custom)
+        assertEquals(
+            Release08StoreV038.decode(JSONObject(custom.payload.toString())),
+            custom.custom,
+        )
         for (bad in
             listOf(
                 JSONObject(before.toString()).put("version", 2),
@@ -694,7 +699,7 @@ class SharedBackupEnvelopeTest {
                             ),
                     ),
             )) {
-            assertTrue(runCatching { Release08Store.validate(bad) }.isFailure)
+            assertTrue(runCatching { Release08StoreV038.validate(bad) }.isFailure)
             assertTrue(
                 runCatching {
                         Release08ArchiveJson.decode(
@@ -704,13 +709,13 @@ class SharedBackupEnvelopeTest {
                     .isFailure
             )
         }
-        assertEquals(before.toString(), Release08Store.exportData(db).toString())
-        assertEquals(2, Release08Store(context).workouts().single().flattened().size)
+        assertEquals(before.toString(), Release08StoreV038.exportData(db).toString())
+        assertEquals(2, Release08StoreV038(context).workouts().single().flattened().size)
     }
 
     @Test
     fun developmentArchiveMatchesOriginalKindsAndManualWeightExportFilter() {
-        val store = DevelopmentStore(context)
+        val store = DevelopmentStoreV038(context)
         store.saveWeight(
             BodyWeight(
                 "manual",
@@ -770,8 +775,8 @@ class SharedBackupEnvelopeTest {
             "INSERT INTO coach_evidence(kind,id,payload) VALUES(?,?,?)",
             arrayOf(kind, kind, payload),
         )
-        val before = DevelopmentStore.exportData(db)
-        DevelopmentStore.validate(before)
+        val before = DevelopmentStoreV038.exportData(db)
+        DevelopmentStoreV038.validate(before)
         val snapshot =
             DevelopmentArchiveJson.decode(Json.parseToJsonElement(before.toString()) as JsonObject)
         assertEquals(7, snapshot.records.size)
@@ -803,7 +808,7 @@ class SharedBackupEnvelopeTest {
                             .put("payload", JSONObject(it.getString(0)))
                     )
             }
-        DevelopmentStore.validate(incoming)
+        DevelopmentStoreV038.validate(incoming)
         val oldSnapshot =
             DevelopmentArchiveJson.decode(
                 Json.parseToJsonElement(incoming.toString()) as JsonObject
@@ -813,11 +818,11 @@ class SharedBackupEnvelopeTest {
             Json.parseToJsonElement(before.toString()),
             DevelopmentArchiveJson.userOwnedElement(oldSnapshot),
         )
-        DevelopmentStore.validate(
+        DevelopmentStoreV038.validate(
             JSONObject(DevelopmentArchiveJson.element(oldSnapshot).toString())
         )
         assertEquals(2, store.weights().size)
-        assertEquals(before.toString(), DevelopmentStore.exportData(db).toString())
+        assertEquals(before.toString(), DevelopmentStoreV038.exportData(db).toString())
         for (i in 0 until 513) {
             val id = "cache-page-$i"
             store.saveWeight(
@@ -833,15 +838,15 @@ class SharedBackupEnvelopeTest {
             DevelopmentArchiveJson.element(paged),
         )
         assertEquals(515, store.weights().size)
-        assertEquals(before.toString(), DevelopmentStore.exportData(db).toString())
+        assertEquals(before.toString(), DevelopmentStoreV038.exportData(db).toString())
     }
 
     @Test
     fun malformedDevelopmentEvidenceFailsBothValidatorsWithoutChangingStoredHistory() {
-        val store = DevelopmentStore(context)
+        val store = DevelopmentStoreV038(context)
         store.saveWeight(BodyWeight("manual", 87.25, at, ZoneOffset.UTC, "manual", "source", null))
         val db = ProfileDatabase.get(context).writableDatabase
-        val before = DevelopmentStore.exportData(db)
+        val before = DevelopmentStoreV038.exportData(db)
         val record = before.getJSONArray("records").getJSONObject(0)
         val malformed =
             listOf(
@@ -872,7 +877,7 @@ class SharedBackupEnvelopeTest {
                     ),
             )
         for (bad in malformed) {
-            assertTrue(runCatching { DevelopmentStore.validate(bad) }.isFailure)
+            assertTrue(runCatching { DevelopmentStoreV038.validate(bad) }.isFailure)
             assertTrue(
                 runCatching {
                         DevelopmentArchiveJson.decode(
@@ -882,7 +887,7 @@ class SharedBackupEnvelopeTest {
                     .isFailure
             )
         }
-        assertEquals(before.toString(), DevelopmentStore.exportData(db).toString())
+        assertEquals(before.toString(), DevelopmentStoreV038.exportData(db).toString())
     }
 
     @Test
@@ -908,7 +913,7 @@ class SharedBackupEnvelopeTest {
                 null,
                 null,
             )
-        SqliteActivityRepository(context).upsertManualActivity(actual)
+        SqliteActivityRepositoryV038(context).upsertManualActivity(actual)
         val result =
             RecordedResult(
                 "race",
@@ -920,7 +925,7 @@ class SharedBackupEnvelopeTest {
                 null,
                 "Recorded",
             )
-        SqliteResultRepository(context).saveResult(result)
+        SqliteResultRepositoryV038(context).saveResult(result)
         val before = repository.exportUserData()
         val snapshot =
             CoreBackupDataJson.decode(Json.parseToJsonElement(before.toString()) as JsonObject)
@@ -998,8 +1003,8 @@ class SharedBackupEnvelopeTest {
     @Before
     fun prepare() {
         TestDatabase.reset(context)
-        repository = SqliteBackupRepository(context)
-        original = BackupManager(context, repository, Clock.fixed(at, ZoneOffset.UTC))
+        repository = SqliteBackupRepositoryV038(context)
+        original = BackupManagerV038(context, repository, Clock.fixed(at, ZoneOffset.UTC))
     }
 
     @After
@@ -1016,7 +1021,7 @@ class SharedBackupEnvelopeTest {
 
     private fun envelope(data: JSONObject, version: Int) =
         JSONObject()
-            .put("format", BackupManager.FORMAT)
+            .put("format", BackupManagerV038.FORMAT)
             .put("version", version)
             .put("createdAt", at.toString())
             .put("data", data)

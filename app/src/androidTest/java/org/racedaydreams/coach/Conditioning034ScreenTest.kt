@@ -382,10 +382,7 @@ class Conditioning034ScreenTest {
                 season.saveRace(race, today)
                 store.saveStrength(workout)
                 val backups =
-                    org.racedaydreams.portability.BackupManager(
-                        context,
-                        org.racedaydreams.data.SqliteBackupRepository(context),
-                    )
+                    org.racedaydreams.data.BackupManager(context)
                 val file = java.io.ByteArrayOutputStream()
                 backups.exportTo(file)
                 assertEquals(
