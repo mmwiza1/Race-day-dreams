@@ -1,0 +1,46 @@
+== c-climb-delete seed=hybrid
+tab:Strength
+stap:Bouldering
+wait:2
+stap:See all
+wait:1
+tap:6 / 8 sent
+wait:2
+pages:c-climb-detail:4
+stap:Delete session
+wait:1
+shot:c-climb-delete
+== c-project seed=hybrid
+tab:Strength
+stap:Bouldering
+wait:2
+stap:Start one
+wait:2
+shot:c-projects
+maybe:New project
+wait:1
+field:1
+type:Audit arete
+hide
+stap:Save
+wait:1
+pages:c-project:3
+maybe:Audit arete
+wait:1
+pages:c-project-open:3
+stap:Delete project
+wait:1
+shot:c-project-delete
+== c-weight seed=hybrid
+tab:Home
+stap:Add weight
+wait:1
+maybe:Record a measurement
+wait:1
+field:1
+clear
+type:900
+hide
+stap:Save
+wait:1
+shot:c-weight-invalid
