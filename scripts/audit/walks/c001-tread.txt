@@ -23,6 +23,7 @@ shot:tread-again
 stap:Distance (km)
 clear
 type:5.0
+a hide
 stap:Duration
 type:32:00
 a hide
@@ -31,6 +32,8 @@ stap:Save treadmill run
 wait:3
 pages:treadmill-saved:3
 host:sql select count(*) from activities
+relaunch
+wait:2
 tab:Calendar
 tapx:List
 wait:1
