@@ -88,7 +88,7 @@ in this campaign several iPhone jobs waited 15 minutes and were cancelled withou
 
 ## Proposals and the owner's decision
 
-**29 December 2026: V-1 approved, as a separate piece after campaign 001. V-2 and V-3 stay in the backlog for the next CI efficiency review.** None is implemented yet.
+**29 December 2026: V-1 approved, as a separate piece after campaign 001. V-2 and V-3 stay in the backlog for the next CI efficiency review.**
 
 | # | Proposal | Gain | Risk |
 | --- | --- | --- | --- |
@@ -105,6 +105,26 @@ Conditions for V-1:
 5. No interactive test, release check or functional check is left out because of it.
 6. Find out whether the same works for Android walks, and write it down. **Do not build it without approval.**
 7. Measure machine time and waiting time afterwards, and keep what was measured apart from what was projected.
+
+## V-1 as built, 29 December 2026
+
+A walk of `branch` now asks `scripts/audit/ios_app.py` first, on Linux. It takes the simulator app of the newest check that still fits, or builds one.
+
+| Condition | How it is met |
+| --- | --- |
+| Source, dependencies, resources, build settings | The rules of `test-evidence.py`, with its list for the iPhone release files. A changed test or Android class needs no new app; anything unknown builds one |
+| Test support | The walk runner is not inside the app. It is built for every walk, as before |
+| Processor and system | Read from the file on Linux; compared with the Mac and its simulator before walking |
+| Origin | Our own pull request run, passed, at most 14 days old; commit, checksum, Xcode build and app version inside the file must match |
+| Missing, expired, damaged, not fitting, GitHub unreachable | Builds the app |
+| Nothing left out | The same walks run. The plan, the gate and the release files never read this choice, and a test says so |
+| Which app was walked | `app.txt` beside the pictures: run, commit, checksum, system |
+
+**Measured before:** building the app took 24.6 Mac minutes (middle of 10 builds, 251 minutes in all). **Measured now:** finding and checking a fitting app took 12 seconds, tried on the real 0.39 app from run 52511149099.
+**Projected, not measured:** about 25 Mac minutes and the same waiting time for each walk that finds a fitting app. It finds none right after an app change, before the checks have run. The 0.40 report gives the real numbers.
+
+**Android: assessed only, not built.** The same would work: the Android 15 job keeps the unsigned release app, and `test-evidence.py` already has the matching rule (`android-files`). The gain is small: 6.4 Linux minutes for each build
+(middle of 13, 90 minutes in all), on machines that are never scarce. Advice: do it with the next CI review, together with V-2 and V-3.
 
 ## Honest note
 
