@@ -1,13 +1,13 @@
 # Findings of campaign 001
 
-34 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
+35 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
 
 | Kind | Critical | High | Medium | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Architectural debt | 0 | 0 | 0 | 3 |
 | Confirmed defect | 0 | 0 | 4 | 5 |
 | Evidence gap | 0 | 0 | 1 | 1 |
-| Usability weakness | 0 | 0 | 6 | 14 |
+| Usability weakness | 0 | 0 | 6 | 15 |
 
 **No finding loses data, leaks it or endangers an athlete.** Size: S small, M medium, L large. Findings of the earlier audit are at the end.
 
@@ -624,6 +624,24 @@
 | Cause | The error while opening the database is not caught |
 | Advice | Catch it and show one plain page |
 | Test | Open with a refused first write |
+| Needs first | None |
+
+## C1-36. Home says nothing is planned above days marked as planned
+
+**Low** · Usability weakness · sure: high · size S · priority low · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Home |
+| Platforms | Both |
+| Evidence | Pictures s-home-2 (iPhone), h-zone-before-2 (Android); WeekAtAGlance.kt:204 |
+| Steps | Choose gym days, make no gym programme, open Home |
+| Expected | One answer: these are gym days without a programme |
+| Seen | 'Nothing else planned', and below it three days with the ring that the key calls 'Planned' |
+| Effect | Two answers to one question. A screen reader does say it well: 'Strength day, no programme yet' |
+| Cause | The sentence leaves such days out, the week does not |
+| Advice | Give these days their own mark, or say '3 gym days, no programme yet' |
+| Test | One test of the sentence and the key |
 | Needs first | None |
 
 ## The 65 findings of the earlier audit

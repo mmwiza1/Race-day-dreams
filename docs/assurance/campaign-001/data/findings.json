@@ -746,5 +746,27 @@
   "priority": "Medium",
   "release": "0.40",
   "related": ""
+ },
+ {
+  "id": "C1-36",
+  "title": "Home says nothing is planned above days marked as planned",
+  "area": "Home",
+  "platforms": "Both",
+  "kind": "Usability weakness",
+  "severity": "Low",
+  "confidence": "High",
+  "evidence": "Pictures s-home-2 (iPhone), h-zone-before-2 (Android); WeekAtAGlance.kt:204",
+  "steps": "Choose gym days, make no gym programme, open Home",
+  "expected": "One answer: these are gym days without a programme",
+  "observed": "'Nothing else planned', and below it three days with the ring that the key calls 'Planned'",
+  "impact": "Two answers to one question. A screen reader does say it well: 'Strength day, no programme yet'",
+  "cause": "The sentence leaves such days out, the week does not",
+  "fix": "Give these days their own mark, or say '3 gym days, no programme yet'",
+  "test": "One test of the sentence and the key",
+  "needs": "None",
+  "size": "S",
+  "priority": "Low",
+  "release": "0.40",
+  "related": ""
  }
 ]
