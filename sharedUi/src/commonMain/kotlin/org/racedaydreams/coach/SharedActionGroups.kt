@@ -102,30 +102,6 @@ fun ActionRow(
 }
 
 /**
- * Two equal secondary actions side by side (stacked at very large text), for spontaneous training
- * that must stay reachable without competing with the day's planned primary action.
- */
-@Composable
-fun QuickStartRow(actions: List<Pair<String, () -> Unit>>) {
-    if (actions.isEmpty()) return
-    val stacked = LocalDensity.current.fontScale >= 1.5f || actions.size == 1
-    if (stacked)
-        Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Related)) {
-            actions.forEach { (label, action) ->
-                FilledTonalButton(action, Modifier.fillMaxWidth().heightIn(min = 56.dp)) {
-                    Text(label)
-                }
-            }
-        }
-    else
-        Row(horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
-            actions.forEach { (label, action) ->
-                FilledTonalButton(action, Modifier.weight(1f).heightIn(min = 56.dp)) { Text(label) }
-            }
-        }
-}
-
-/**
  * A collapsible group of settings or detail. The header states what is inside, so people can find a
  * control without reading every disclosure; content is composed only when expanded.
  */
@@ -230,26 +206,6 @@ internal fun SectionHeaderCard(
             ) {
                 GlyphIcon(Glyph.CHEVRON, MaterialTheme.colorScheme.onSurfaceVariant, 24.dp)
             }
-        }
-    }
-}
-
-/** Short facts on one wrapping line, e.g. "12.8 km · Light effort · 6:10–6:40/km". */
-@Composable
-fun MetaLine(items: List<String>) {
-    if (items.isEmpty()) return
-    FlowRow(
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        items.forEachIndexed { index, item ->
-            if (index > 0)
-                Text(
-                    "·",
-                    style = MaterialTheme.typography.bodyLarge,
-                    modifier = Modifier.clearAndSetSemantics {},
-                )
-            Text(item, style = MaterialTheme.typography.bodyLarge)
         }
     }
 }

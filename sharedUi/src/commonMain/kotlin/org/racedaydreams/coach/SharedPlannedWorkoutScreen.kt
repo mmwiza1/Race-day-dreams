@@ -18,34 +18,6 @@ import org.racedaydreams.domain.activity.PhysicalRunSessions
 import org.racedaydreams.domain.coaching.*
 import org.racedaydreams.domain.time.*
 
-/**
- * Existing workout UI and manual-entry flow. Actual coordinators and OS presentation remain
- * required bindings.
- */
-@Composable
-fun SharedWorkoutCard(
-    state: CoachUiState,
-    workout: PlannedWorkout,
-    completed: Boolean,
-    presentation: HomePresentation,
-    dates: CoachCalendarDates,
-    open: () -> Unit,
-) =
-    SemanticCard(if (completed) Tile.Progress else Tile.Planned) {
-        Text(
-            "${dates.label(workout.date())} · ${if (completed) "Completed" else if (workout.date().toEpochDay() < dates.today().toEpochDay()) "Workout not completed" else "Planned"}"
-        )
-        Text(presentation.workoutName(workout), style = MaterialTheme.typography.titleMedium)
-        Text(
-            workout.distanceKm()?.let { presentation.distance(it * 1000) }
-                ?: workout.duration()?.let { "${it.getSeconds() / 60} min" }
-                ?: "Workout in detail"
-        )
-        TextButton(onClick = open, modifier = Modifier.heightIn(min = 48.dp)) {
-            Text("View workout and purpose")
-        }
-    }
-
 @Composable
 fun SharedPlannedWorkoutScreen(
     state: CoachUiState,

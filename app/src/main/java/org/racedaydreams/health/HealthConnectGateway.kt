@@ -602,9 +602,6 @@ internal constructor(
         )
     }
 
-    /** Snapshot for the diagnostic export; never contains record IDs or provider cursors. */
-    internal fun diagnosticState(): HealthSyncState = stateStore.read()
-
     private suspend fun readSessions(
         start: Instant,
         end: Instant,

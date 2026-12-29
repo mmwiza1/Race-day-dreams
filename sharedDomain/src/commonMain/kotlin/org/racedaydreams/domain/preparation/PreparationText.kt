@@ -5,7 +5,6 @@ import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseConventions
-import org.racedaydreams.domain.support.RunningRoutines
 
 /**
  * The words the shared preparation UI shows (0.26 Part 9E). Kept in the domain so Android and iOS
@@ -224,9 +223,4 @@ object PreparationText {
             else if (item.id in progress.completedItems) "done" else "not done"
         return "${title(item, progress)}, ${dose(item.dose, progress.adjustments[item.id])}, $state"
     }
-
-    /** The movement title for a running-routine movement ID, for guide links. */
-    @JvmStatic
-    fun movementTitle(movementId: String): String? =
-        RunningRoutines.MOVEMENTS.firstOrNull { it.id() == movementId }?.title()
 }

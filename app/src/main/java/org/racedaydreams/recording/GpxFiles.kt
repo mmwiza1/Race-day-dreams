@@ -12,8 +12,6 @@ import java.time.Instant
 import java.util.UUID
 
 interface ActivityFileImporter {fun importFrom(input:InputStream):String}
-/** FIT intentionally has no implementation or SDK dependency in this release. */
-interface FutureFitImporter:ActivityFileImporter
 
 /** Original bounded parser over Android's maintained XML parser. No DTD/entities/network access. */
 class GpxFiles(private val context:Context):ActivityFileImporter {

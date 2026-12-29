@@ -6,13 +6,6 @@ import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.time.temporal.TemporalAdjusters
 import java.util.Locale
-import org.racedaydreams.domain.presentation.CalendarData
-
-fun calendarEntries(
-    state: CoachUiState,
-    date: LocalDate,
-    today: LocalDate = LocalDate.now(),
-): List<CalendarData.Entry> = sharedCalendarEntries(state, date, today)
 
 /** Original system-zone calendar and UK labels; domain dates/history are unchanged. */
 internal object AndroidCoachCalendarDates : CoachCalendarDates {

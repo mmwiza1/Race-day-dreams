@@ -2,6 +2,7 @@ package org.racedaydreams.coach
 
 import java.time.Duration
 import java.time.LocalDate
+import java.time.ZoneId
 import java.time.ZoneOffset
 import org.junit.Assert.*
 import org.junit.Test
@@ -167,4 +168,13 @@ class RunningPerformancePresentationTest {
         assertEquals(listOf("z", "a", "b"), ranked.map { it.id() })
         assertEquals(4, source.size)
     }
+
+    private fun runningTrendPoints(
+        weeks: List<RecordedWeek>,
+        activities: List<ActivityRecord>,
+        metric: RunningTrendMetric,
+        today: LocalDate,
+        zone: ZoneId,
+    ): List<RunningTrendPoint> =
+        sharedRunningTrendPoints(weeks, activities, metric, today) { it.atZone(zone).toLocalDate() }
 }

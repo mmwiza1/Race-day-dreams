@@ -43,12 +43,3 @@ internal fun programmePresentation() =
         ::gymTargetDescription,
         { java.math.BigDecimal.valueOf(it).stripTrailingZeros().toPlainString() },
     )
-
-@Composable
-internal fun ProgrammePreviewContent(programme: StrengthProgramme) =
-    SharedProgrammePreviewContent(
-        programme,
-        ::friendlyDate,
-        ::programmeLabel,
-        ::gymTargetDescription,
-    )

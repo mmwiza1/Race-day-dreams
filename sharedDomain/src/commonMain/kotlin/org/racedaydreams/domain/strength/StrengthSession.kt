@@ -189,8 +189,6 @@ constructor(
 
         fun anyMetres(): Double? = distanceMetres ?: measures?.metres
 
-        fun anyRepetitions(): Int? = reps.takeIf { it > 0 } ?: measures?.repetitions
-
         fun calories(): Int? = measures?.calories
 
         /** Calories when they are what the effort was recorded by, otherwise null. */

@@ -16,11 +16,14 @@ import java.time.Duration
 import java.time.Instant
 import java.time.LocalDate
 import java.time.ZoneOffset
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import org.junit.Assert.*
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
-import org.racedaydreams.coach.strength.GymAssociationCard
+import org.racedaydreams.coach.strength.SharedGymAssociationCard
+import org.racedaydreams.coach.strength.gymTargetDescription
 import org.racedaydreams.domain.strength.*
 
 @RunWith(AndroidJUnit4::class)
@@ -44,7 +47,7 @@ class AuthoredGymAssociationScreenTest {
                     colorScheme = if (largeDark) darkColorScheme() else MaterialTheme.colorScheme
                 ) {
                     Column(Modifier.verticalScroll(rememberScrollState())) {
-                        GymAssociationCard(
+                        SharedGymAssociationCard(
                             GymAssociationCoordinator.View(
                                 "actual",
                                 listOf(proposal),
@@ -58,6 +61,8 @@ class AuthoredGymAssociationScreenTest {
                                 choice = c
                             },
                             {},
+                            { it.format(DateTimeFormatter.ofPattern("d MMM uuuu", Locale.UK)) },
+                            ::gymTargetDescription,
                         )
                     }
                 }

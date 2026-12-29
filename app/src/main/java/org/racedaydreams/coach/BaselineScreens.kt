@@ -107,7 +107,6 @@ fun AssessmentScreen(state: CoachUiState, model: CoachViewModel, onDone: () -> U
     )
 }
 
-
 @Composable
 fun CheckRow(label: String, checked: Boolean, changed: (Boolean) -> Unit) {
     // One toggleable row: the whole row is the touch target and is announced as one checkbox.
@@ -129,7 +128,6 @@ fun optionalNumber(text: String): Double? {
     require(value.isFinite()) { "Values must be finite numbers." }
     return value
 }
-fun optionalDuration(text: String): Duration? = text.trim().takeIf(String::isNotEmpty)?.let(PaceCalculator::parseTime)
 fun decimal(value: Double): String = String.format(Locale.ROOT, "%.1f", value)
 fun formatPaceSeconds(seconds: Double): String { val rounded = kotlin.math.round(seconds).toLong(); return String.format(Locale.ROOT, "%d:%02d", rounded / 60, rounded % 60) }
 fun formatDistance(metres: Double, state: CoachUiState): String = if (state.profile?.preferences()?.units() == UnitSystem.IMPERIAL)

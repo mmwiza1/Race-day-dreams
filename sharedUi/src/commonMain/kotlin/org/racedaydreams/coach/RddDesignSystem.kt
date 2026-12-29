@@ -141,48 +141,6 @@ internal fun Discipline.customAccent(): org.racedaydreams.coach.theme.AccentRole
     return org.racedaydreams.coach.theme.currentAccent(target)
 }
 
-/**
- * The single most important thing on a screen: a discipline-tinted surface with generous padding.
- * One per screen region, so it never competes with another hero.
- */
-@Composable
-fun HeroCard(
-    discipline: Discipline,
-    modifier: Modifier = Modifier,
-    content: @Composable ColumnScope.() -> Unit,
-) {
-    Surface(
-        modifier = modifier.fillMaxWidth(),
-        shape = MaterialTheme.shapes.extraLarge,
-        color = discipline.container(),
-        contentColor = discipline.onContainer(),
-    ) {
-        Column(
-            Modifier.padding(horizontal = 20.dp, vertical = 20.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            content = content,
-        )
-    }
-}
-
-/** A short discipline label with a shape cue, e.g. "● Today's run". */
-@Composable
-fun DisciplineLabel(text: String, modifier: Modifier = Modifier) {
-    Row(
-        modifier,
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        Box(
-            Modifier.size(8.dp)
-                .clip(CircleShape)
-                .background(LocalContentColor.current)
-                .clearAndSetSemantics {}
-        )
-        Text(text, style = MaterialTheme.typography.labelLarge)
-    }
-}
-
 /** One figure: a large value with a smaller unit in the same text, and a label beneath. */
 class Stat(
     val label: String,

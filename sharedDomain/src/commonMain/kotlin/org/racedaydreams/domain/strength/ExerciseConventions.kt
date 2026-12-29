@@ -101,12 +101,4 @@ object ExerciseConventions {
             }
         return if (handHeld) Load.EACH_IMPLEMENT else Load.TOTAL
     }
-
-    internal fun eachSideExceptions(): Set<String> =
-        eachSideWithoutUnilateralRole +
-            CatalogueAdditions024.eachSideWithoutUnilateralRole() +
-            MobilityCatalogue024.eachSideWithoutUnilateralRole()
-
-    internal fun eachDirectionIds(): Set<String> =
-        eachDirection + CatalogueAdditions024.eachDirection()
 }

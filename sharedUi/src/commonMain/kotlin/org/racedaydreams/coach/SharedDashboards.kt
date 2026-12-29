@@ -1200,8 +1200,6 @@ private fun change(metres: Double, distance: (Double) -> String): String =
 
 private val weekdays = listOf("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
 
-private fun weekdaySpan(days: Int) = if (days <= 1) "Mon" else "Mon–${weekdays[days - 1]}"
-
 /**
  * The reporting period. With a [discipline] (Progress and Training trends), the choices are
  * borderless tonal capsules and the selected one takes the discipline's container colour with a
@@ -1318,18 +1316,6 @@ private fun KpiTile(tile: Kpi, modifier: Modifier) {
 }
 
 @Composable
-internal fun SectionHeader(title: String, seeAll: (() -> Unit)?) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        Text(
-            title,
-            style = MaterialTheme.typography.titleLarge,
-            modifier = Modifier.weight(1f).semantics { heading() },
-        )
-        if (seeAll != null) TextButton(onClick = seeAll) { Text("See all") }
-    }
-}
-
-@Composable
 internal fun Explainer(label: String, text: String) {
     var shown by rememberSaveable(label) { mutableStateOf(false) }
     TextButton(
@@ -1433,37 +1419,6 @@ private fun <T> MoreDetail(
                 }
             }
             Spacer(Modifier.height(4.dp))
-        }
-    }
-}
-
-@Composable
-internal fun ExerciseSelector(
-    options: List<Pair<String, String>>,
-    selected: String,
-    select: (String) -> Unit,
-) {
-    var expanded by remember { mutableStateOf(false) }
-    val name = options.firstOrNull { it.first == selected }?.second ?: ""
-    Box {
-        OutlinedButton(
-            onClick = { expanded = true },
-            enabled = options.size > 1,
-            modifier =
-                Modifier.heightIn(min = 48.dp).testTag("exercise-selector").semantics {
-                    contentDescription = "Exercise: $name. Choose exercise"
-                },
-        ) {
-            Text(if (options.size > 1) "$name ▾" else name)
-        }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            for ((id, label) in options) DropdownMenuItem(
-                text = { Text(label) },
-                onClick = {
-                    select(id)
-                    expanded = false
-                },
-            )
         }
     }
 }

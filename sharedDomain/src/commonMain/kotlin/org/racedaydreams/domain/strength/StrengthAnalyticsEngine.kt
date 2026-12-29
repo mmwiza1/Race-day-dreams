@@ -328,16 +328,6 @@ object StrengthAnalyticsEngine {
                 it.key()?.kind() == StrengthRecords.Kind.ESTIMATED_ONE_REP_MAX
             }
 
-        /** Repetition records at one comparable load (same exercise, load and history key). */
-        fun repetitionsAtLoad(exerciseId: String): List<StrengthRecords.Point> =
-            history(exerciseId).filter {
-                it.key()?.kind() == StrengthRecords.Kind.REPETITIONS_AT_LOAD
-            }
-
-        /** Hold-duration records for timed exercises. */
-        fun holdProgression(exerciseId: String): List<StrengthRecords.Point> =
-            history(exerciseId).filter { it.key()?.kind() == StrengthRecords.Kind.DURATION }
-
         /**
          * Settings recorded for an exercise, as labels in date order. Settings are not compared
          * numerically: "Pin 7" on one machine is not a weight, and band colours are not kilograms.

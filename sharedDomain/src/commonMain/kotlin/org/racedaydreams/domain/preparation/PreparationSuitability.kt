@@ -190,11 +190,6 @@ object PreparationSuitability {
     internal fun isRunningDrill(id: String): Boolean =
         id != "rowing-machine" && PreparationCatalogue026.find(id) != null
 
-    /** The curated IDs, for catalogue consistency tests. */
-    internal fun curatedIds(): Set<String> = curated.keys
-
-    internal fun travellingIds(): Set<String> = travelling
-
     internal fun advancedIds(): Set<String> = advanced
 
     /**

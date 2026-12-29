@@ -1,0 +1,51 @@
+# Declarations the app does not use, kept for the reason given. check-unused.py fails when an entry is out of date.
+# Called by Android itself
+onConfigure SQLiteOpenHelper calls it
+onOpen SQLiteOpenHelper calls it
+onUpgrade SQLiteOpenHelper calls it
+# Lets a test control or read what the app does
+drain waits for diagnostics to be written
+InMemoryHealthSyncStateStore stands in for saved sync state
+replaceForTesting replaces the update service
+overrideForTest replaces the set facts
+resetForTest puts the set facts back
+observeNow reads the workout clock once
+encodeAcceptedSession writes accepted workouts for storage tests
+writeProgress the 0.38 reader in the Android tests uses it
+writeLadder the 0.38 reader in the Android tests uses it
+advancedIds checks the preparation catalogue
+exerciseIds checks the technique catalogue
+fromId checks the muscle catalogue
+MuscleTargetPolicy checks the muscle catalogue
+contradictions checks the muscle catalogue
+legacyDifferences checks the muscle catalogue
+wordCount checks exercise instructions
+PlanRegression compares generated plans with recorded ones
+PlanSnapshot compares generated plans with recorded ones
+fullyVerified compares generated plans with recorded ones
+# Java test suites reach shared rules through these
+ShoeMetricsCalculator Java view of the shared shoe rules
+OnboardingValidator Java view of the shared set-up rules
+RaceDates Java view of the shared race date rules
+ActivityAnalytics Java view of the shared weekly totals
+AdaptiveCoachingEngine Java view of the shared coaching rules
+# Small readings of a shared result that only tests ask for. Each has its own test; none holds a rule the app lacks.
+countsDuration recording quality
+hasAnySession climbing summary
+hasAnyWorkout dashboard summary
+classifiedSets dashboard summary
+totalMetres dream route progress
+recordedBlocks workout blocks
+withTotal session plan
+countHeading set details
+settingHistory strength analytics
+exerciseFrequency strength analytics
+durationTrend strength analytics
+holdReason strength goals
+suggestedTrainingGoal strength goals
+goalGuide strength goals
+StartingLoad starting weights
+withMeasures set measurements
+anySeconds set measurements
+anyMetres set measurements
+historicalSetText past workout form
