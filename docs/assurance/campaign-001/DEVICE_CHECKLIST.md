@@ -16,7 +16,7 @@ Do not post pictures or diagnostics with your own health data in this public rep
 | A3 | Import again | No doubles | The two numbers |
 | A4 | Delete one imported run, then import again | It stays away | |
 | A5 | Take the permission away in Health Connect, open the app, allow it again | A clear message; old data still there | Picture of the message |
-| A6 | Progress, Health | Sleep, heart rate and weight match Samsung Health | One day from both apps |
+| A6 | Progress, Health. **Then press Sleep and Resting heart rate**: no test could open these pages on Android | Sleep, heart rate and weight match Samsung Health; each page shows its own chart and list | One day from both apps |
 | A7 | Finish a short gym workout, look in Health Connect | One workout. Correcting or deleting it follows | |
 | A8 | Start a rest timer, lock the phone | Sound and vibration on time, once | Late by how many seconds |
 | A9 | Add each kind of widget, change its style, finish a workout | It follows within a few minutes | Picture of the Home Screen |
