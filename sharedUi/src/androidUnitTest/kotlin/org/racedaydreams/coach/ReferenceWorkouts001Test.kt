@@ -118,7 +118,6 @@ class ReferenceWorkouts001Test {
         fun open(block: WorkoutBlock) = act { model.blocks.startBlock(block.id) }
     }
 
-
     /** One line of a board: the nearest exercise, its amount, and what the app cannot say. */
     private class Line(
         val id: String,
@@ -145,7 +144,14 @@ class ReferenceWorkouts001Test {
             Session(
                 "R3 5 December",
                 30 * 60,
-                Part("Block 1", 420, listOf(Line("incline-dumbbell-press", "10, 8, 6, 4"), Line("rear-delt-fly", "12-14"))),
+                Part(
+                    "Block 1",
+                    420,
+                    listOf(
+                        Line("incline-dumbbell-press", "10, 8, 6, 4"),
+                        Line("rear-delt-fly", "12-14"),
+                    ),
+                ),
                 Part(
                     "Block 2",
                     420,
@@ -155,12 +161,20 @@ class ReferenceWorkouts001Test {
                         Line("seated-rope-pull", "", "20 without a unit; optional exercise"),
                     ),
                 ),
-                Part("Block 3", 420, listOf(Line("zottman-curl", "8-10"), Line("split-squat", "8-10"))),
+                Part(
+                    "Block 3",
+                    420,
+                    listOf(Line("zottman-curl", "8-10"), Line("split-squat", "8-10")),
+                ),
                 Part(
                     "Block 4",
                     420,
                     listOf(
-                        Line("kettlebell-tandem-around-the-body-pass", "10", near = "alias Tightrope Rotation"),
+                        Line(
+                            "kettlebell-tandem-around-the-body-pass",
+                            "10",
+                            near = "alias Tightrope Rotation",
+                        ),
                         Line("tall-kneeling-overhead-press", "8-10"),
                     ),
                 ),
@@ -170,7 +184,11 @@ class ReferenceWorkouts001Test {
                     listOf(
                         Line("single-leg-wall-sit", "60s", "choose one of four"),
                         Line("plank", "", "choose one of four"),
-                        Line("anchored-band-flutter-kick", "60s", "flutter then hold; band set-up not known"),
+                        Line(
+                            "anchored-band-flutter-kick",
+                            "60s",
+                            "flutter then hold; band set-up not known",
+                        ),
                         Line("plate-squat-to-press", "", "minutes, not repetitions; two weights"),
                     ),
                     optional = true,
@@ -179,18 +197,44 @@ class ReferenceWorkouts001Test {
             Session(
                 "R4 11 December",
                 5 * 330 + 60,
-                Part("Block 1", 330, listOf(Line("double-elevated-single-leg-hip-thrust", "10-12"), Line("air-bike", "", "6-8 without a unit"))),
+                Part(
+                    "Block 1",
+                    330,
+                    listOf(
+                        Line("double-elevated-single-leg-hip-thrust", "10-12"),
+                        Line("air-bike", "", "6-8 without a unit"),
+                    ),
+                ),
                 Part(
                     "Block 2",
                     330,
                     listOf(
                         Line("medicine-ball-dead-bug", "16-20", "total or each side"),
-                        Line("incline-dumbbell-press", "3, 8", "warm-up set; retest of the most weight for 8"),
+                        Line(
+                            "incline-dumbbell-press",
+                            "3, 8",
+                            "warm-up set; retest of the most weight for 8",
+                        ),
                     ),
                 ),
-                Part("Block 3", 330, listOf(Line("face-pull", "10-12"), Line("kettlebell-swing", "10-12"))),
-                Part("Block 4", 330, listOf(Line("trap-bar-deadlift", "5-7"), Line("thruster", "10-12"))),
-                Part("Block 5", 330, listOf(Line("dumbbell-row", "6-8"), Line("seated-rope-pull", "", "20 without a unit"))),
+                Part(
+                    "Block 3",
+                    330,
+                    listOf(Line("face-pull", "10-12"), Line("kettlebell-swing", "10-12")),
+                ),
+                Part(
+                    "Block 4",
+                    330,
+                    listOf(Line("trap-bar-deadlift", "5-7"), Line("thruster", "10-12")),
+                ),
+                Part(
+                    "Block 5",
+                    330,
+                    listOf(
+                        Line("dumbbell-row", "6-8"),
+                        Line("seated-rope-pull", "", "20 without a unit"),
+                    ),
+                ),
                 Part(
                     "Finisher",
                     60,
@@ -213,7 +257,15 @@ class ReferenceWorkouts001Test {
                         Line("plate-weighted-dead-bug", "20", "total or each side"),
                     ),
                 ),
-                Part("Block 2", 540, listOf(Line("banded-pause-squat", "10"), Line("standing-dumbbell-arnold-press", "10"), Line("dumbbell-curl", "10"))),
+                Part(
+                    "Block 2",
+                    540,
+                    listOf(
+                        Line("banded-pause-squat", "10"),
+                        Line("standing-dumbbell-arnold-press", "10"),
+                        Line("dumbbell-curl", "10"),
+                    ),
+                ),
                 Part(
                     "Block 3",
                     540,
@@ -223,7 +275,15 @@ class ReferenceWorkouts001Test {
                         Line("ski-erg", "100m", profile = MeasurementProfile.DISTANCE),
                     ),
                 ),
-                Part("Core", 180, listOf(Line("dynamic-plank-leg-raise", "10"), Line("side-v-up", "10"), Line("bicycle-crunch", "10"))),
+                Part(
+                    "Core",
+                    180,
+                    listOf(
+                        Line("dynamic-plank-leg-raise", "10"),
+                        Line("side-v-up", "10"),
+                        Line("bicycle-crunch", "10"),
+                    ),
+                ),
                 Part(
                     "Finisher",
                     120,
@@ -236,13 +296,35 @@ class ReferenceWorkouts001Test {
             Session(
                 "R1 23 December",
                 31 * 60,
-                Part("Block 1", 840, listOf(Line("back-squat", "10, 8, 6, 8, 10"), Line("single-arm-kettlebell-gorilla-row", "8"), Line("medicine-ball-slam", "10"))),
-                Part("Block 2", 420, listOf(Line("stationary-split-squat", "8"), Line("single-arm-dumbbell-bench-press", "8"), Line("kettlebell-swing", "10"))),
-                Part("Block 3", 420, listOf(Line("single-leg-glute-bridge", "10"), Line("arnold-press", "8"))),
+                Part(
+                    "Block 1",
+                    840,
+                    listOf(
+                        Line("back-squat", "10, 8, 6, 8, 10"),
+                        Line("single-arm-kettlebell-gorilla-row", "8"),
+                        Line("medicine-ball-slam", "10"),
+                    ),
+                ),
+                Part(
+                    "Block 2",
+                    420,
+                    listOf(
+                        Line("stationary-split-squat", "8"),
+                        Line("single-arm-dumbbell-bench-press", "8"),
+                        Line("kettlebell-swing", "10"),
+                    ),
+                ),
+                Part(
+                    "Block 3",
+                    420,
+                    listOf(Line("single-leg-glute-bridge", "10"), Line("arnold-press", "8")),
+                ),
                 Part(
                     "Finisher",
                     180,
-                    listOf("plank-shoulder-tap", "jumping-jack", "v-up").map { Line(it, "2, 4, 6, 8, 6, 4, 2") },
+                    listOf("plank-shoulder-tap", "jumping-jack", "v-up").map {
+                        Line(it, "2, 4, 6, 8, 6, 4, 2")
+                    },
                 ),
             ),
             Session(
@@ -252,17 +334,41 @@ class ReferenceWorkouts001Test {
                     "Block 1",
                     540,
                     listOf(
-                        Line("dumbbell-row", "6-8", near = "no row with a hand on a chest-height box"),
+                        Line(
+                            "dumbbell-row",
+                            "6-8",
+                            near = "no row with a hand on a chest-height box",
+                        ),
                         Line("stationary-split-squat", "8"),
                         Line("medicine-ball-slam", "10"),
                     ),
                 ),
-                Part("Block 2", 540, listOf(Line("trap-bar-deadlift", "8, 6, 4, 6, 8"), Line("lateral-raise", "10"), Line("timed-standing-rope-pull", "20s"))),
-                Part("Block 3", 540, listOf(Line("thruster", "10"), Line("pull-up", "6"), Line("dumbbell-bench-press", "8"))),
+                Part(
+                    "Block 2",
+                    540,
+                    listOf(
+                        Line("trap-bar-deadlift", "8, 6, 4, 6, 8"),
+                        Line("lateral-raise", "10"),
+                        Line("timed-standing-rope-pull", "20s"),
+                    ),
+                ),
+                Part(
+                    "Block 3",
+                    540,
+                    listOf(
+                        Line("thruster", "10"),
+                        Line("pull-up", "6"),
+                        Line("dumbbell-bench-press", "8"),
+                    ),
+                ),
                 Part(
                     "Core HIIT",
                     270,
-                    listOf(Line("kettlebell-swing", ""), Line("reverse-lunge-bodyweight", ""), Line("plank", "30s")),
+                    listOf(
+                        Line("kettlebell-swing", ""),
+                        Line("reverse-lunge-bodyweight", ""),
+                        Line("plank", "30s"),
+                    ),
                     Kind.EMOM,
                     30,
                     9,
@@ -284,16 +390,31 @@ class ReferenceWorkouts001Test {
                     "Block 2",
                     420,
                     listOf(
-                        Line("split-squat", "6-8", near = "barbell split squat with both feet down is missing"),
+                        Line(
+                            "split-squat",
+                            "6-8",
+                            near = "barbell split squat with both feet down is missing",
+                        ),
                         Line("dumbbell-row", "10"),
                         Line("ski-erg", "20s", "bike, SkiErg or rope"),
                     ),
                 ),
-                Part("Block 3", 420, listOf(Line("romanian-deadlift", "8"), Line("dumbbell-shoulder-press", "8", near = "variation not stated"))),
+                Part(
+                    "Block 3",
+                    420,
+                    listOf(
+                        Line("romanian-deadlift", "8"),
+                        Line("dumbbell-shoulder-press", "8", near = "variation not stated"),
+                    ),
+                ),
                 Part(
                     "Finisher",
                     120,
-                    listOf(Line("plank", "20s"), Line("bicycle-crunch", ""), Line("heel-touch-crunch", "")),
+                    listOf(
+                        Line("plank", "20s"),
+                        Line("bicycle-crunch", ""),
+                        Line("heel-touch-crunch", ""),
+                    ),
                     Kind.EMOM,
                     20,
                     6,
@@ -333,7 +454,11 @@ class ReferenceWorkouts001Test {
                 val plain = ExerciseCatalog.definition(line.id)!!.exercise()
                 val exercise =
                     line.profile?.let { ExerciseMeasurements.recordedBy(plain, it) } ?: plain
-                layout = layout.put(gymSlotFromInput(null, exercise, input(line), newId = ::id), blocks[i].id)
+                layout =
+                    layout.put(
+                        gymSlotFromInput(null, exercise, input(line), newId = ::id),
+                        blocks[i].id,
+                    )
             }
         }
         val ready = layout.ready()
@@ -342,8 +467,14 @@ class ReferenceWorkouts001Test {
 
     @Test
     fun everyReferenceSessionLivesFromTheBuilderToARestoredBackup() {
-        val out = StringBuilder("session\tblock\tboard line kept as\tshown target\tnot kept\tnearest exercise\n")
-        val facts = StringBuilder("session\tplanned seconds\tboard seconds\tfirst round typed\tladder steps recorded\tbests found\tequal after restore\n")
+        val out =
+            StringBuilder(
+                "session\tblock\tboard line kept as\tshown target\tnot kept\tnearest exercise\n"
+            )
+        val facts =
+            StringBuilder(
+                "session\tplanned seconds\tboard seconds\tfirst round typed\tladder steps recorded\tbests found\tequal after restore\n"
+            )
         var app = App()
         var last = ByteArray(0)
         app.act { app.model.refresh() }
@@ -368,10 +499,33 @@ class ReferenceWorkouts001Test {
                                 row.copy(
                                     form =
                                         f.copy(
-                                            configuration = f.configuration ?: ExerciseConfigurations.of(row.exercise.id()).takeIf { it.size > 1 }?.first()?.id,
-                                            kilograms = if (row.exercise.measurement().usesLoad() && f.kilograms.isBlank()) "12" else f.kilograms,
-                                            repetitions = if (row.exercise.measurement().usesReps() && f.repetitions.isBlank()) "9" else f.repetitions,
-                                            seconds = if (row.exercise.measurement().usesDuration() && f.seconds.isBlank()) "30" else f.seconds,
+                                            configuration =
+                                                f.configuration
+                                                    ?: ExerciseConfigurations.of(row.exercise.id())
+                                                        .takeIf { it.size > 1 }
+                                                        ?.first()
+                                                        ?.id,
+                                            kilograms =
+                                                if (
+                                                    row.exercise.measurement().usesLoad() &&
+                                                        f.kilograms.isBlank()
+                                                )
+                                                    "12"
+                                                else f.kilograms,
+                                            repetitions =
+                                                if (
+                                                    row.exercise.measurement().usesReps() &&
+                                                        f.repetitions.isBlank()
+                                                )
+                                                    "9"
+                                                else f.repetitions,
+                                            seconds =
+                                                if (
+                                                    row.exercise.measurement().usesDuration() &&
+                                                        f.seconds.isBlank()
+                                                )
+                                                    "30"
+                                                else f.seconds,
                                         )
                                 )
                             )
@@ -380,7 +534,13 @@ class ReferenceWorkouts001Test {
                     app.act { app.model.blocks.saveRound() }
                 }
                 if (index < plan.blocks.lastIndex) seconds += block.plannedSeconds()!! - 60
-                app.act { app.model.blocks.endBlock(if (index == plan.blocks.lastIndex) BlockOutcome.PARTIAL else BlockOutcome.COMPLETED, "3") }
+                app.act {
+                    app.model.blocks.endBlock(
+                        if (index == plan.blocks.lastIndex) BlockOutcome.PARTIAL
+                        else BlockOutcome.COMPLETED,
+                        "3",
+                    )
+                }
                 if (index == 0) {
                     // The app is stopped between two blocks and finds the workout again.
                     process = "after-${session.name}"
@@ -404,23 +564,47 @@ class ReferenceWorkouts001Test {
                     val shown =
                         when {
                             t == null -> "no target"
-                            t.ladder().isNotEmpty() -> t.ladder().joinToString("/") { "${it.repetitions}" }
+                            t.ladder().isNotEmpty() ->
+                                t.ladder().joinToString("/") { "${it.repetitions}" }
                             t.seconds() != null -> "${t.seconds()} s"
                             t.metres() != null -> "${t.metres()} m"
-                            else -> "${t.minimumReps()}-${t.maximumReps()} ${ExerciseConventions.count(line.id)}"
+                            else ->
+                                "${t.minimumReps()}-${t.maximumReps()} ${ExerciseConventions.count(line.id)}"
                         }
-                    out.append("${session.name}\t${part.title}\t${slot.exercise().name()}\t$shown\t${line.lost}\t${line.near}\n")
+                    out.append(
+                        "${session.name}\t${part.title}\t${slot.exercise().name()}\t$shown\t${line.lost}\t${line.near}\n"
+                    )
                 }
             }
-            val ladder = stored.blocks()[0].stations.firstOrNull { it.target()?.ladder()?.isNotEmpty() == true }
+            val ladder =
+                stored.blocks()[0].stations.firstOrNull {
+                    it.target()?.ladder()?.isNotEmpty() == true
+                }
             val steps =
                 ladder?.let { l ->
-                    stored.exercises().first { it.exercise().id() == l.exercise().id() }.sets().map { it.reps() }
+                    stored
+                        .exercises()
+                        .first { it.exercise().id() == l.exercise().id() }
+                        .sets()
+                        .map { it.reps() }
                 }
             // Corrected, as the history form does it.
-            val form = HistoricalStrengthForm(stored, today(), ExerciseCatalog.exercises(), MassUnit.KG, false, ::id)
+            val form =
+                HistoricalStrengthForm(
+                    stored,
+                    today(),
+                    ExerciseCatalog.exercises(),
+                    MassUnit.KG,
+                    false,
+                    ::id,
+                )
             val record = form.reconciledBlocks()[0]
-            assertNull(form.saveBlock(record.block.id, HistoricalBlocks.entry(record, form.groups).copy(rounds = "3")))
+            assertNull(
+                form.saveBlock(
+                    record.block.id,
+                    HistoricalBlocks.entry(record, form.groups).copy(rounds = "3"),
+                )
+            )
             app.coaching.saveStrength(form.finish(stored.id(), now(), LocalZone.SYSTEM))
             val corrected = app.gym.recentActual(20).first { it.id() == stored.id() }
             assertEquals(3, corrected.blocks()[0].rounds)
@@ -430,7 +614,11 @@ class ReferenceWorkouts001Test {
             app.act { app.model.refresh() }
             app.act { app.model.repeatPrevious(corrected.id()) {} }
             assertEquals(plan.blocks, app.execution.prescription()!!.structure()!!.blocks)
-            assertEquals(definition.slots().map { it.target() }, app.execution.prescription()!!.slots().map { it.target() }, session.name)
+            assertEquals(
+                definition.slots().map { it.target() },
+                app.execution.prescription()!!.slots().map { it.target() },
+                session.name,
+            )
             assertTrue(app.execution.actualSets().isEmpty())
             app.act { app.model.discard() }
             var bytes = ByteArray(0)
@@ -441,7 +629,9 @@ class ReferenceWorkouts001Test {
             assertEquals(app.gym.recentActual(20), restored.gym.recentActual(20))
             assertEquals(app.gym.favourites(20, 0), restored.gym.favourites(20, 0))
             val bests = StrengthRecords.best(StrengthRecords.progression(listOf(corrected), now()))
-            facts.append("${session.name}\t${plan.blocks.sumOf { it.plannedSeconds()!! }}\t${session.total}\tyes\t$steps\t${bests.size}\tyes\n")
+            facts.append(
+                "${session.name}\t${plan.blocks.sumOf { it.plannedSeconds()!! }}\t${session.total}\tyes\t$steps\t${bests.size}\tyes\n"
+            )
             seconds += 86400
         }
         System.getenv("CAMPAIGN_OUT")?.let {
