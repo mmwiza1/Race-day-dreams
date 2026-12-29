@@ -68,7 +68,7 @@ def small_seed(v, whole=False):
     c.commit(); c.execute("PRAGMA wal_checkpoint(TRUNCATE)"); c.close()
     for x in db.parent.glob("*-*"): x.unlink()
     sh(f"rm -rf {DATA}/databases"); run("adb", "push", str(f / "databases"), DATA + "/")
-    sh(f"chown -R $(stat -c %u:%g {DATA}) {DATA}/databases; restorecon -R {DATA}"); log(f"  {'whole' if whole else 'small'} data in {v}: {sum(kept.values())} rows, {sum(1 for x in kept.values() if x)} tables")
+    sh(f"chown -R $(stat -c %u:%g {DATA}) {DATA}/databases; chcon -R $(ls -Zd {DATA} | cut -d' ' -f1) {DATA}/databases"); log(f"  {'whole' if whole else 'small'} data in {v}: {sum(kept.values())} rows, {sum(1 for x in kept.values() if x)} tables")
 def installed():
     """When the app was first installed. An empty answer is asked again: it says nothing about the app."""
     for _ in range(10):
@@ -81,15 +81,30 @@ def update(v, apk):
     now = installed(); need(now == first, f"reinstalled: {first!r} became {now!r}")
 def compare(a, b):
     code, text = run("python3", str(HERE / "scripts/upgrade-snapshot.py"), "compare", str(OUT / (a + ".json")), str(OUT / (b + ".json")), "--mode", "preserved"); return code == 0, text.strip()[-900:]
-def begin(v): run("adb", "uninstall", PKG); need("Success" in run("adb", "install", fetch(v))[1], v + " did not install")
+def begin(v):
+    run("adb", "uninstall", PKG); text = run("adb", "install", fetch(v))[1]; need("Success" in text, v + " did not install: " + text[-300:])
+def named(v):
+    """Which existing rows differ between the snapshots of one check. The data is invented, so it may be printed."""
+    for work in pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")).glob("rdd-signed-upgrade.*"):
+        files = sorted(work.glob("*.json"), key=lambda p: p.stat().st_mtime); log(f"  snapshots of {v}: {[p.name for p in files]}")
+        for a, b in zip(files, files[1:]):
+            x, y = json.load(open(a))["databases"], json.load(open(b))["databases"]
+            for n in x:
+                for t, rows in x[n]["tables"].items():
+                    if n in y and t in y[n]["tables"] and len(rows["columns"]) == len(y[n]["tables"][t]["columns"]):
+                        for row in rows["rows"]:
+                            if row not in y[n]["tables"][t]["rows"]: log(f"  CHANGED {a.name} to {b.name} {t}: {row[:300]}"); [log(f"       now {z[:300]}") for z in y[n]["tables"][t]["rows"] if z[:30] == row[:30]]
 def version(s): return next(d["user_version"] for n, d in s["databases"].items() if n.endswith(".db"))
 run("adb", "root"); run("adb", "wait-for-device"); results = []
 if MODE == "each":
     for v in VERSIONS:
         t = time.time(); row = {"version": v}
         try:
-            code, text = run("sh", str(HERE / "scripts/verify-signed-upgrade.sh"), fetch(v), "app.apk", SEED, str(HERE / "config/android-signing-certificate.sha256"), t=600)
-            (OUT / f"{v}-full.txt").write_text(text); row["full"] = "passed" if code == 0 else "FAILED: " + " | ".join(x for x in text.splitlines() if "FAILED" in x)[-1500:]
+            # The release's own check, but its snapshots stay, so that a changed row can be named.
+            own = HERE / "scripts/kept-signed-upgrade.sh"; own.write_text("\n".join(l for l in (HERE / "scripts/verify-signed-upgrade.sh").read_text().split("\n") if not l.startswith("trap 'rm")))
+            for x in pathlib.Path(os.environ.get("RUNNER_TEMP", "/tmp")).glob("rdd-signed-upgrade.*"): shutil.rmtree(x, ignore_errors=True)
+            code, text = run("sh", str(own), fetch(v), "app.apk", SEED, str(HERE / "config/android-signing-certificate.sha256"), t=600)
+            (OUT / f"{v}-full.txt").write_text(text); named(v); row["full"] = "passed" if code == 0 else "FAILED: " + " | ".join(x for x in text.splitlines() if "FAILED" in x)[-1500:]
             for size in ("whole", "small") if code else ():  # The release's check waits for a record only 0.26.1 and later write.
                 try:
                     begin(v); small_seed(v, size == "whole"); launch(v + " with data"); picture(f"{v}-{size}-old"); sh(f"am force-stop {PKG}"); s, _ = snap("before"); row["schema"] = version(s)

@@ -8,9 +8,9 @@
  ],
  "android": [
   {
-   "name": "owner2",
+   "name": "named",
    "api": 35,
-   "walks": "seed c001-owner2"
+   "walks": "updates each 0.35.1 0.38.0 0.31.1"
   }
  ]
 }
