@@ -1,6 +1,6 @@
 id,name,platform,before,Functional correctness,Usability,Information hierarchy,Accessibility,Data,Visual consistency,total,reason
 S001,Starting choice,Android,85,86,84,88,84,84,86,85,No difference that changes the score
-S001,Starting choice,iPhone,82,,,,,,,,No picture in this campaign
+S001,Starting choice,iPhone,82,78,82,88,80,84,86,82,No difference that changes the score
 S002,Baseline: running you already do,Android,75,82,70,66,78,74,78,75,No difference that changes the score
 S002,Baseline: running you already do,iPhone,71,72,66,66,76,74,78,71,No difference that changes the score
 S003,Baseline: fill gaps,Android,78,82,74,76,78,80,78,78,No difference that changes the score
@@ -223,11 +223,11 @@ S167,Routine,iPhone,85,86,84,86,80,84,88,85,No difference that changes the score
 S170,Bouldering home,Android,84,84,82,86,82,,88,84,No difference that changes the score
 S170,Bouldering home,iPhone,84,84,82,86,80,84,88,84,No difference that changes the score
 S171,Bouldering session,Android,84,86,84,84,80,86,86,84,No difference that changes the score
-S171,Bouldering session,iPhone,82,,,,,,,,No picture in this campaign
+S171,Bouldering session,iPhone,82,86,82,80,78,86,80,82,No difference that changes the score
 S172,Add or edit problem,Android,82,82,80,86,82,78,88,82,Flash is still chosen beforehand (C1-12)
-S172,Add or edit problem,iPhone,82,,,,,,,,No picture in this campaign
+S172,Add or edit problem,iPhone,82,82,80,86,80,78,88,82,Flash is still chosen beforehand (C1-12)
 S173,Bouldering review,Android,86,88,86,86,82,88,88,86,No difference that changes the score
-S173,Bouldering review,iPhone,86,,,,,,,,No picture in this campaign
+S173,Bouldering review,iPhone,86,88,86,86,80,88,88,86,No difference that changes the score
 S174,Bouldering detail,Android,,,,,,,,,"Seen; not scored before, no fault noticed"
 S174,Bouldering detail,iPhone,84,86,82,84,80,88,86,84,No difference that changes the score
 S175,Bouldering history,Android,83,84,82,84,80,86,86,83,No difference that changes the score

@@ -5,13 +5,13 @@ Same scale and weights as the 0.35 audit. One reviewer's judgement, to about fiv
 | | Pages scored | Mean | Pages also scored in 0.35 | Their mean now | Their mean in 0.35 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Android | 138 | 83 | 130 | 82.8 | 81.4 |
-| iPhone | 115 | 81 | 99 | 80.6 | 78.7 |
+| iPhone | 119 | 81 | 103 | 80.7 | 78.8 |
 
 A dash means: no score. On iPhone accessibility is two points lower on newly scored pages, because the app can close while something reads the screen (C1-34).
 
 | Page | Android 0.35 | Android now | iPhone 0.35 | iPhone now | Why |
 | --- | ---: | ---: | ---: | ---: | --- |
-| S001 Starting choice | 85 | 85 | 82 | – | iPhone: No picture in this campaign |
+| S001 Starting choice | 85 | 85 | 82 | 82 | No difference that changes the score |
 | S002 Baseline: running you already do | 75 | 75 | 71 | 71 | No difference that changes the score |
 | S003 Baseline: fill gaps | 78 | 78 | – | – | iPhone: No picture in this campaign |
 | S004 Baseline: optional assessment | 77 | 77 | – | – | iPhone: No picture in this campaign |
@@ -123,9 +123,9 @@ A dash means: no score. On iPhone accessibility is two points lower on newly sco
 | S166 Routines | 84 | 84 | 84 | 84 | No difference that changes the score |
 | S167 Routine | – | – | 85 | 85 | Android: Seen; not scored before, no fault noticed |
 | S170 Bouldering home | 84 | 84 | 84 | 84 | No difference that changes the score |
-| S171 Bouldering session | 84 | 84 | 82 | – | iPhone: No picture in this campaign |
-| S172 Add or edit problem | 82 | 82 | 82 | – | Android: Flash is still chosen beforehand (C1-12); iPhone: No picture in this campaign |
-| S173 Bouldering review | 86 | 86 | 86 | – | iPhone: No picture in this campaign |
+| S171 Bouldering session | 84 | 84 | 82 | 82 | No difference that changes the score |
+| S172 Add or edit problem | 82 | 82 | 82 | 82 | Android: Flash is still chosen beforehand (C1-12); iPhone: Flash is still chosen beforehand (C1-12) |
+| S173 Bouldering review | 86 | 86 | 86 | 86 | No difference that changes the score |
 | S174 Bouldering detail | – | – | 84 | 84 | Android: Seen; not scored before, no fault noticed |
 | S175 Bouldering history | 83 | 83 | 83 | 83 | No difference that changes the score |
 | S176 Climbing projects | 83 | 83 | 83 | 83 | No difference that changes the score |

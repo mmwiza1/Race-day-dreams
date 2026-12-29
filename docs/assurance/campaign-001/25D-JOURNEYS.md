@@ -32,12 +32,12 @@ iPhone results are added when its walks finish; "tests" there means the shared c
 
 | | Journey | Expected | Android | iPhone |
 | ---: | --- | --- | --- | --- |
-| 1 | New athlete to first workout | Plan made, first run saved | Walked to the plan; a run recorded in another walk | @1 |
+| 1 | New athlete to first workout | Plan made, first run saved | Walked to the plan; a run recorded in another walk | Walked: goal, approach, week, review, plan; kept after a restart. No baseline question first |
 | 2 | Beginner, first race | Safe growth to race day | Walked set-up; 26 weeks simulated. **Sessions stay at 24 minutes or less** (C1-05) | Walked set-up; same coaching code as Android |
 | 3 | Several races | Close races explained, plan follows the main one | Walked: warning, options, dates | Walked: warning, dates, priority, countdown to the main race |
 | 4 | Strength programme and a goal | Programme leads to the goal | Walked: programme, preview, start, goal. **Plan barely changes** (C1-01) | Walked: programme, preview, start, goal paused and archived. Same limit (C1-01) |
 | 5 | Runs and gym together | No hard legs before hard runs | Walked Home, Plan, Calendar; simulated. Strength-first plans break this 16 times (C1-03) | Walked Home, Plan, Calendar with both plans; rest day suggested |
-| 6 | Boulderer | Session, attempts, project | Walked: session, problem, project, gym grades, discard | @6 |
+| 6 | Boulderer | Session, attempts, project | Walked: session, problem, project, gym grades, discard | Walked: session, problem, review, saved; project and gym grades |
 | 7 | HYROX | Stations, pacing, practice, race | Walked all five pages, a practice with run and station | Walked all five pages, a practice reviewed and started |
 | 8 | Little equipment | Nothing impossible | 420 workouts and 14 programmes: nothing impossible except a fixed bar as a low bar (C1-17). **Bands ignored** (C1-16) | Same code |
 | 9 | Back after a long break | Two lighter weeks, explained | Simulated: correct | Same code |
