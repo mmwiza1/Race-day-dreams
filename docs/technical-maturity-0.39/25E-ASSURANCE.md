@@ -38,6 +38,11 @@ These walks therefore do **not** show saving a set, finding a workout again and 
 
 The sixth stopped because a workout found again must be resumed before **Plates** appears. The script now does that.
 
+**Android 15, the release file to be published (52524451265): 6 of 6 journeys completed.** Its 24 pictures show the same as on iPhone, and also:
+
+- the plate calculator and the swap page, reached from a workout found again after the app was closed;
+- the finished workout: 1 exercise, 1 set, 60 kg × 10, 0:02:09, "Finished early. Your sets are saved and your plan is unchanged."
+
 ### Noticed, not changed
 
 Older than 0.39 and cosmetic. For the assurance review:
@@ -46,3 +51,6 @@ Older than 0.39 and cosmetic. For the assurance review:
 - "10 repetitions" on iPhone, "10 reps" on Android, for the last result.
 - The date choices "exact", "approximate" and "unknown" have no capital on iPhone.
 - On Android, "Log a past workout" on the Strength page opens a page where the same words must be pressed again.
+- "1 exercises" and "1 recorded sets" in the builder and on Gym now.
+- On both phones, "60 total" breaks over two lines beside "Remove set 1".
+- The swap page has no title bar on Android; it has its own "Back to workout".
