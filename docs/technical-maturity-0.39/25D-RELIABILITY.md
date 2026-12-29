@@ -20,12 +20,20 @@ A return that takes more than 30 seconds counts as stuck and ends that recording
 | Version | Returns | Stuck | Run |
 | --- | ---: | ---: | --- |
 | Published 0.38.0 | 262 | **3** (returns 19, 37 and 6) | 52476637138 |
-| 0.39 | | | 52476649627, running |
+| 0.39 | 320 | **0** | 52476649627 |
 
-A normal return takes 1 to 4 seconds.
+A normal return takes 1 to 4 seconds. One in 0.39 took 12.8 seconds, on the first recording, and then settled.
 
 **What it means for a person.** The app keeps working: the later steps of the failed tests were still carried out, slowly. The recording is not affected. "Stuck" is what Apple's test tool reports, and nobody has reported it from a phone.
 
 **Suspected mechanism.** The control lives in the system's bar above the tabs. It was removed while it was still answering the tap, as the full-screen recorder covered it. The older banner control never failed.
 
-**What the numbers can prove.** At the 0.38 rate, a version with the same fault would pass 320 returns without one failure about 1 time in 40. So a clean result is good evidence, not certainty.
+**What the numbers can prove.** At the 0.38 rate, a version with the same fault would pass 320 returns without one failure about 1 time in 40.
+The 0.38 rate is itself measured from only three failures. Allowing for that, chance alone would give a result this clear about 1 time in 11.
+The seven earlier release failures at the same tap support the same rate. This is good evidence that the fault is gone, **not certainty**.
+
+**If it returns,** run the `return` walk on the version concerned (`scripts/audit/walks/return.txt`). It gives a count in about 35 minutes, instead of waiting for a release check to fail.
+
+## Status of REL-03
+
+**Substantially resolved, not closed in full.** Two causes are confirmed and one is corrected with measured evidence. The strength set test has a likely cause only, and the 0.34.1 crash has none.
