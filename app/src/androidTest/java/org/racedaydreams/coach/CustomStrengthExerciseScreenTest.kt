@@ -242,7 +242,7 @@ class CustomStrengthExerciseScreenTest {
         compose.runOnIdle {
             val store = ViewModelStore().also { stores.add(it) }
             gym =
-                ViewModelProvider(store, factory { GymNowViewModel(app, SavedStateHandle()) })[
+                ViewModelProvider(store, factory { GymNowViewModel(app, MemoryDrafts()) })[
                     GymNowViewModel::class.java]
         }
         awaitGym { true }
@@ -292,7 +292,7 @@ class CustomStrengthExerciseScreenTest {
             model =
                 ViewModelProvider(
                     store,
-                    factory { StrengthProgrammeViewModel(app, SavedStateHandle()) },
+                    factory { StrengthProgrammeViewModel(app, MemoryDrafts()) },
                 )[StrengthProgrammeViewModel::class.java]
         }
         compose.setContent {

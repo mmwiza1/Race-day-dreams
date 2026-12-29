@@ -25,7 +25,7 @@ internal fun AppleAssessmentScreen(
         state,
         defaultStart.date.toString(),
         defaultStart.time.toString().take(5),
-        save = { input ->
+        save = { input, saved ->
             val time = LocalDateTime(LocalDate.parse(input.date), LocalTime.parse(input.time))
             val start = time.toInstant(zone)
             require(start.toLocalDateTime(zone) == time) {
@@ -58,7 +58,10 @@ internal fun AppleAssessmentScreen(
                 input.bestEffort,
                 input.rpe,
                 input.notes,
-                onDone,
+                {
+                    saved()
+                    onDone()
+                },
             )
         },
         onDone = onDone,

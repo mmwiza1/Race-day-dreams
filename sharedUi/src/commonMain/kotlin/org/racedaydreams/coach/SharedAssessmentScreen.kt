@@ -31,22 +31,24 @@ fun SharedAssessmentScreen(
     state: CoachUiState,
     defaultDate: String,
     defaultTime: String,
-    save: (CompletedAssessmentInput) -> Unit,
+    save: (CompletedAssessmentInput, saved: () -> Unit) -> Unit,
     onDone: () -> Unit,
     saveError: String? = null,
 ) {
     val recommendation = remember(state.baseline) { AssessmentAnalyzer.recommend(state.baseline) }
+    val draft = rememberTypedDraft("assessment")
     var distance by rememberSaveable { mutableIntStateOf(recommendation.distanceKm()) }
     var bestEffort by rememberSaveable { mutableStateOf(false) }
     var date by rememberSaveable { mutableStateOf(defaultDate) }
     var startTime by rememberSaveable { mutableStateOf(defaultTime) }
-    var time by rememberSaveable { mutableStateOf("") }
-    var rpe by rememberSaveable { mutableStateOf("") }
-    var notes by rememberSaveable { mutableStateOf("") }
+    var time by draft.text("time")
+    var rpe by draft.text("effort")
+    var notes by draft.text("notes")
     val form = rememberFormState()
     CoachForm(form) {
         CoachPage {
             CoachHeading("Optional baseline assessment")
+            TypedDraftNotice(draft)
             recommendation.reasons().forEach { Text(it) }
             Text(
                 "Choose a distance and effort that fit your experience. You may stop, shorten it, or skip it. This screen records an assessment you have already completed; it does not record GPS."
@@ -101,7 +103,8 @@ fun SharedAssessmentScreen(
                                 bestEffort,
                                 effort,
                                 notes,
-                            )
+                            ),
+                            draft::clear,
                         )
                     }
                 },

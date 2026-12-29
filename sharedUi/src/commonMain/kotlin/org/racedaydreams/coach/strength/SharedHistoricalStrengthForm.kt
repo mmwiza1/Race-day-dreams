@@ -130,11 +130,18 @@ fun SharedHistoricalStrengthForm(
         AlertDialog(
             onDismissRequest = { confirmLeave = false },
             title = { Text("Discard this workout draft?") },
-            text = { Text("Changes are kept only if you stay here or finish the workout.") },
+            text = {
+                Text(
+                    if (draft == null)
+                        "Changes are kept only if you stay here or finish the workout."
+                    else "Keep it to finish later, or discard what you entered."
+                )
+            },
             confirmButton = {
                 TextButton(
                     onClick = {
                         confirmLeave = false
+                        draft?.clear()
                         onLeave?.invoke()
                     }
                 ) {
@@ -142,7 +149,18 @@ fun SharedHistoricalStrengthForm(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { confirmLeave = false }) { Text("Keep editing") }
+                Row {
+                    if (draft != null)
+                        TextButton(
+                            onClick = {
+                                confirmLeave = false
+                                onLeave?.invoke()
+                            }
+                        ) {
+                            Text("Keep for later")
+                        }
+                    TextButton(onClick = { confirmLeave = false }) { Text("Keep editing") }
+                }
             },
         )
     if (confirmDelete && delete != null) {

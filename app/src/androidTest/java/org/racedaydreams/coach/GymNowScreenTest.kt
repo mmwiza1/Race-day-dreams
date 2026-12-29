@@ -37,7 +37,6 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
@@ -872,7 +871,7 @@ class GymNowScreenTest {
 
     @Test
     fun explicitPausedRecoveryRetainsTimedActualsAndUnsubmittedFormAtLargeTextInDarkMode() {
-        val retained = SavedStateHandle()
+        val retained = MemoryDrafts()
         install(retained, largeDark = true)
         click("Start open workout")
         await { execution()?.origin() == GymExecution.Origin.FREE }
@@ -898,10 +897,7 @@ class GymNowScreenTest {
 
         // A fresh feature ViewModel receives only Android-saveable draft values. It must not
         // silently adopt the old execution clock or count the unfinished stage as training.
-        val nextHandle =
-            compose.runOnIdle {
-                SavedStateHandle(retained.keys().associateWith { retained.get<Any?>(it) })
-            }
+        val nextHandle = compose.runOnIdle { retained.reopened() }
         compose.runOnIdle { shown.value = null }
         compose.waitForIdle()
         awaitReady()
@@ -1035,7 +1031,7 @@ class GymNowScreenTest {
     }
 
     private fun install(
-        retained: SavedStateHandle = SavedStateHandle(),
+        retained: MemoryDrafts = MemoryDrafts(),
         largeDark: Boolean = false,
         darkTheme: Boolean = largeDark,
     ) {
@@ -1081,7 +1077,7 @@ class GymNowScreenTest {
         awaitReady()
     }
 
-    private fun createModel(retained: SavedStateHandle): GymNowViewModel {
+    private fun createModel(retained: MemoryDrafts): GymNowViewModel {
         val store = ViewModelStore()
         stores.add(store)
         val factory =

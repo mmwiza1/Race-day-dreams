@@ -29,6 +29,7 @@ internal object LocalDataDeletion {
             "health_export",
             "health-sync-state",
             "widgets",
+            TypedDraftStore.NAME,
         )
 
     /** [clearDatabase] owns closing and removing the open database. */

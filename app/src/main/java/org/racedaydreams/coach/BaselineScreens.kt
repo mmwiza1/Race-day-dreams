@@ -96,10 +96,10 @@ fun AssessmentScreen(state: CoachUiState, model: CoachViewModel, onDone: () -> U
         state,
         defaultStart.toLocalDate().toString(),
         defaultStart.toLocalTime().withSecond(0).withNano(0).toString(),
-        save = { input ->
+        save = { input, saved ->
             model.baseline.saveAssessment(
                 input.distance, input.duration, LocalDate.parse(input.date), LocalTime.parse(input.time),
-                input.bestEffort, input.rpe, input.notes, onDone,
+                input.bestEffort, input.rpe, input.notes, { saved(); onDone() },
             )
         },
         onDone = onDone,

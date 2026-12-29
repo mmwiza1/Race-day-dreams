@@ -685,7 +685,12 @@ internal fun IosRouteScreen(
             if (route.activityId != null && editing == null) Text("This workout is unavailable.")
             else
                 key(route.activityId) {
-                    val draft = remember { session.gym.historicalLogDraft(route.activityId) }
+                    val draft = remember {
+                        session.gym.historicalLogDraft(
+                            route.activityId,
+                            route.plannedDate?.toString(),
+                        )
+                    }
                     val saved = {
                         draft.clear()
                         nav.back()

@@ -24,14 +24,15 @@ fun SharedResultEditor(
     describeActivity: (ActivityRecord) -> String,
     formatDistance: (Double) -> String,
     newId: () -> String,
-    saveResult: (RecordedResult) -> Unit,
+    saveResult: (RecordedResult, saved: () -> Unit) -> Unit,
 ) {
-    var code by rememberSaveable { mutableStateOf(PerformanceDistance.FIVE_K.code()) }
-    var time by rememberSaveable { mutableStateOf("") }
-    var date by rememberSaveable { mutableStateOf(today.toString()) }
-    var event by rememberSaveable { mutableStateOf("") }
-    var note by rememberSaveable { mutableStateOf("") }
-    var official by rememberSaveable { mutableStateOf(false) }
+    val draft = rememberTypedDraft("result")
+    var code by draft.text("distance", PerformanceDistance.FIVE_K.code())
+    var time by draft.text("time")
+    var date by draft.text("date", today.toString())
+    var event by draft.text("event")
+    var note by draft.text("note")
+    var official by draft.flag("official")
     var activityId by rememberSaveable { mutableStateOf<String?>(null) }
     var chooseActivity by rememberSaveable { mutableStateOf(false) }
     var activitySearch by rememberSaveable { mutableStateOf("") }
@@ -39,6 +40,7 @@ fun SharedResultEditor(
     CoachForm(form) {
         CoachCard {
             Text("Record a result", style = MaterialTheme.typography.titleLarge)
+            TypedDraftNotice(draft)
             PerformanceDistance.CORE.forEach { distance ->
                 Row(
                     Modifier.fillMaxWidth().heightIn(min = 48.dp).selectable(
@@ -134,7 +136,7 @@ fun SharedResultEditor(
                                 activityId,
                                 note.trim().takeIf { it.isNotEmpty() },
                             )
-                        saveResult(result)
+                        saveResult(result, draft::clear)
                     }
                 },
                 enabled = !state.busy,

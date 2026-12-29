@@ -9,11 +9,12 @@ import org.racedaydreams.domain.time.*
 import org.racedaydreams.storage.LargeBackup.use
 
 /**
- * Audit only, for campaign 001: production saving and restoring when a write fails, the phone is
- * full or the app is killed. Afterwards the data must be exactly what it was before, or exactly the
- * new data, and trying again must work. Without CAMPAIGN_OUT it does nothing.
+ * C1-19: production saving and restoring when a write fails, the phone is full or the app is
+ * killed. Afterwards the data must be exactly what it was before, or exactly the new data, and
+ * trying again must work. Every build tries a spread of moments; with CAMPAIGN_OUT set, many more
+ * are tried and the table of campaign 001 is written.
  */
-class Campaign001FullPhoneTest {
+class FullPhoneTest {
     private class Failing(val real: SqlDatabase, var failAt: Int) : SqlDatabase {
         var writes = 0
 
@@ -29,6 +30,9 @@ class Campaign001FullPhoneTest {
         override fun close() = real.close()
     }
 
+    private val campaign = System.getenv("CAMPAIGN_OUT")?.let(::File)
+    private val restorePoints = if (campaign == null) 20 else 200
+    private val killMoments = if (campaign == null) 4 else 24
     private val at = GymEngineArchiveFixtures.at
     private val lines = mutableListOf("case\ttried\tdata whole\tretry works\tnote")
 
@@ -57,7 +61,7 @@ class Campaign001FullPhoneTest {
 
     @Test
     fun nothingIsHalfSaved() {
-        val out = File(System.getenv("CAMPAIGN_OUT") ?: return)
+        val out = campaign ?: kotlin.io.path.createTempDirectory("full-phone").toFile()
         val folder = File(out, "full").apply { mkdirs() }
         val old = File(folder, "old.db").also { unpack("six-sessions", it) }
         val rich = File(folder, "rich.db").also { unpack("hybrid", it) }
@@ -66,8 +70,7 @@ class Campaign001FullPhoneTest {
         val db = File(folder, "now.db")
         old.copyTo(db, true)
         LargeBackup.open(db).use { now ->
-            // Restore: every write in turn is refused. Above 200 writes, 200 spread over all of
-            // them.
+            // Restore: every write in turn is refused. A spread over all of them.
             val before = content(now)
             val count = Failing(now, -1)
             val changed = assertFails {
@@ -79,8 +82,11 @@ class Campaign001FullPhoneTest {
             assertEquals("audit: undo", changed.message)
             assertEquals(before, content(now))
             val points =
-                if (count.writes <= 200) (1..count.writes).toList()
-                else (0 until 200).map { 1 + it * (count.writes - 1) / 199 }.distinct()
+                if (count.writes <= restorePoints) (1..count.writes).toList()
+                else
+                    (0 until restorePoints)
+                        .map { 1 + it * (count.writes - 1) / (restorePoints - 1) }
+                        .distinct()
             var whole = 0
             for (k in points) {
                 assertFails("write $k did not fail") { restore(Failing(now, k), backup) }
@@ -101,9 +107,19 @@ class Campaign001FullPhoneTest {
         }
         workout(old, db)
         killed(old, db, backup)
-        File(out, "failed-writes.tsv").writeText(lines.joinToString("\n") + "\n")
+        if (campaign != null)
+            File(out, "failed-writes.tsv").writeText(lines.joinToString("\n") + "\n")
         folder.deleteRecursively()
-        assertTrue(lines.drop(1).none { "false" in it }, lines.joinToString("\n"))
+        if (campaign == null) out.deleteRecursively()
+        assertTrue(
+            lines.drop(1).all { line ->
+                val (_, _, whole) = line.split("\t")
+                "false" !in line &&
+                    (" of " !in whole ||
+                        whole.substringBefore(" of ") == whole.substringAfter(" of "))
+            },
+            lines.joinToString("\n"),
+        )
     }
 
     /**
@@ -177,7 +193,7 @@ class Campaign001FullPhoneTest {
         }
     }
 
-    /** Another process restores and is stopped without warning, at 24 moments. */
+    /** Another process restores and is stopped without warning, at several moments. */
     private fun killed(old: File, db: File, backup: File) {
         old.copyTo(db, true)
         val before = LargeBackup.open(db).use { content(it) }
@@ -201,11 +217,11 @@ class Campaign001FullPhoneTest {
         var kept = 0
         var replaced = 0
         var other = 0
-        for (k in 1..24) {
+        for (k in 1..killMoments) {
             for (f in listOf("", "-wal", "-shm", "-journal")) File(db.path + f).delete()
             old.copyTo(db, true)
             val p = child()
-            if (!p.waitFor(whole * (8 + k) / 32, TimeUnit.MILLISECONDS))
+            if (!p.waitFor(whole * (8 + k * 24 / killMoments) / 32, TimeUnit.MILLISECONDS))
                 p.destroyForcibly().waitFor()
             when (LargeBackup.open(db).use { content(it) }) {
                 before -> kept++
@@ -214,6 +230,6 @@ class Campaign001FullPhoneTest {
             }
         }
         lines +=
-            "Killed during a restore\t24 moments\t${kept + replaced} of 24\t${other == 0}\told data kept $kept, new data complete $replaced"
+            "Killed during a restore\t$killMoments moments\t${kept + replaced} of $killMoments\t${other == 0}\told data kept $kept, new data complete $replaced"
     }
 }

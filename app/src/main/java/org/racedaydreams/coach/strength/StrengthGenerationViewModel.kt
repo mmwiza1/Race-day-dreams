@@ -2,7 +2,6 @@ package org.racedaydreams.coach.strength
 
 import android.app.Application
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import java.time.*
 import java.util.UUID
@@ -13,7 +12,9 @@ import org.racedaydreams.domain.strength.*
  * Original Android lifecycle and SavedState; generation/review operations and safeguards are
  * shared.
  */
-class StrengthGenerationViewModel(app: Application, private val retained: SavedStateHandle) :
+class StrengthGenerationViewModel
+@JvmOverloads
+constructor(app: Application, private val retained: GymNowRetainedState = TypedDraftStore(app)) :
     AndroidViewModel(app) {
     private val executions = SqliteGymExecutionRepository(app)
     internal val shared =
@@ -25,7 +26,7 @@ class StrengthGenerationViewModel(app: Application, private val retained: SavedS
             executions,
             executions::recentActual,
             viewModelScope,
-            { retained.get<String>("strength.concrete.draft") },
+            { retained["strength.concrete.draft"] as? String },
             { retained["strength.concrete.draft"] = it },
             Instant::now,
             LocalDate::now,

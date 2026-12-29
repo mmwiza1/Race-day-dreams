@@ -741,6 +741,7 @@ private fun IosHostedRoute(
                                     }
                                 CompositionLocalProvider(
                                     LocalHostProvidesNavigation provides true,
+                                    LocalTypedDrafts provides AppleTypedDrafts,
                                     LocalHostScrollToTopRequests provides presenter.scrollRequests,
                                     LocalHostConfirmations provides presentation.first,
                                     LocalHostDateInput provides presentation.second,

@@ -6,11 +6,11 @@ import kotlin.test.*
 import org.racedaydreams.storage.LargeBackup.use
 
 /**
- * Audit only, for campaign 001: the step iPhone takes when a newer app opens an older database. For
- * every schema since the first, a database with that schema is filled with what it can hold of a
- * real history, then opened by today's code. Without CAMPAIGN_OUT it does nothing.
+ * C1-24: the step iPhone takes when a newer app opens an older database. For every schema since the
+ * first, a database with that schema is filled with what it can hold of a real history, then opened
+ * by today's code. With CAMPAIGN_OUT set, the table of campaign 001 is written.
  */
-class Campaign001MigrationTest {
+class OlderSchemaTest {
     private fun SqlDatabase.texts(sql: String) =
         query(sql).map { (it.first() as SqlValue.Text).value }
 
@@ -33,7 +33,8 @@ class Campaign001MigrationTest {
 
     @Test
     fun everyOlderSchemaOpens() {
-        val out = File(System.getenv("CAMPAIGN_OUT") ?: return)
+        val campaign = System.getenv("CAMPAIGN_OUT")?.let(::File)
+        val out = campaign ?: kotlin.io.path.createTempDirectory("migrations").toFile()
         val file = File(out, "migrating.db")
         val seed = File(out, "migration-seed.db")
         GZIPInputStream(File("../scripts/audit/seeds/hybrid.sqlite.gz").inputStream()).use { from ->
@@ -122,12 +123,16 @@ class Campaign001MigrationTest {
                 if (schema != fresh)
                     note +=
                         "differs: " + (fresh.keys + schema.keys).filter { fresh[it] != schema[it] }
+                val whole = changed.isEmpty() && opened == null
+                assertTrue(whole && schema == fresh && twice, "schema $version: $note")
+                assertTrue(db.query("PRAGMA foreign_key_check").isEmpty(), "links of $version")
                 lines +=
-                    "$version\t${old.size}\t${old.values.sumOf { it.second.size }}\t${old.values.count { it.second.isNotEmpty() }}\t${changed.isEmpty() && opened == null}\t${schema == fresh}\t${db.query("PRAGMA foreign_key_check").isEmpty()}\t$twice\t$note"
+                    "$version\t${old.size}\t${old.values.sumOf { it.second.size }}\t${old.values.count { it.second.isNotEmpty() }}\t$whole\t${schema == fresh}\t${db.query("PRAGMA foreign_key_check").isEmpty()}\t$twice\t$note"
             }
         }
-        File(out, "migrations.tsv").writeText(lines.joinToString("\n") + "\n")
+        if (campaign != null) File(out, "migrations.tsv").writeText(lines.joinToString("\n") + "\n")
         file.delete()
         seed.delete()
+        if (campaign == null) out.deleteRecursively()
     }
 }

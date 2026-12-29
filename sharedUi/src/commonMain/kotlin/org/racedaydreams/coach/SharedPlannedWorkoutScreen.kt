@@ -422,21 +422,22 @@ private fun SharedCompletionForm(
     done: (String) -> Unit,
     treadmillOnly: Boolean = false,
 ) {
-    var treadmill by rememberSaveable { mutableStateOf(treadmillOnly) }
-    var details by rememberSaveable { mutableStateOf(!treadmillOnly) }
-    var km by rememberSaveable { mutableStateOf("") }
-    var duration by rememberSaveable { mutableStateOf("") }
-    var rpe by rememberSaveable { mutableStateOf("") }
-    var date by rememberSaveable { mutableStateOf(dates.today().toString()) }
-    var time by rememberSaveable { mutableStateOf("08:00") }
-    var notes by rememberSaveable { mutableStateOf("") }
+    val draft = rememberTypedDraft("run.${workoutId ?: "free"}.$treadmillOnly")
+    var treadmill by draft.flag("treadmill", treadmillOnly)
+    var details by draft.flag("details", !treadmillOnly)
+    var km by draft.text("km")
+    var duration by draft.text("duration")
+    var rpe by draft.text("rpe")
+    var date by draft.text("date", dates.today().toString())
+    var time by draft.text("time", "08:00")
+    var notes by draft.text("notes")
     val form = rememberFormState()
     val distanceLabel =
         if (state.profile?.preferences()?.units() == UnitSystem.IMPERIAL) "Distance (miles)"
         else "Distance (km)"
     val durationLabel = "Duration"
-    var completionAttempt by
-        rememberSaveable(versionId, workoutId) { mutableStateOf<String?>(null) }
+    // Kept with the entries, so an app closed between saving and leaving never saves the run twice.
+    var completionAttempt by draft.text("attempt")
     var submitting by remember(versionId, workoutId) { mutableStateOf(false) }
     CoachForm(form) {
         Panel(contentPadding = PaddingValues(CoachSpace.Inset)) {
@@ -446,6 +447,7 @@ private fun SharedCompletionForm(
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.semantics { heading() },
             )
+            TypedDraftNotice(draft)
             if (!treadmillOnly)
                 FilterChip(
                     selected = treadmill,
@@ -530,7 +532,7 @@ private fun SharedCompletionForm(
                                     if (it !in 0.0..10.0) throw FieldProblem(EFFORT, EFFORT_RANGE)
                                 }
                             val attempt =
-                                completionAttempt
+                                completionAttempt.ifEmpty { null }
                                     ?: runningEvidence.newCompletionAttempt().also {
                                         completionAttempt = it
                                     }
@@ -545,7 +547,10 @@ private fun SharedCompletionForm(
                                 startTime,
                                 effort,
                                 notes,
-                                done,
+                                { id ->
+                                    draft.clear()
+                                    done(id)
+                                },
                                 treadmill = treadmill,
                                 attemptId = attempt,
                                 onFailure = {

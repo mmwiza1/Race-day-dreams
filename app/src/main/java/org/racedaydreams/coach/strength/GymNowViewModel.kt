@@ -3,7 +3,6 @@ package org.racedaydreams.coach.strength
 import android.app.Application
 import android.os.SystemClock
 import androidx.lifecycle.AndroidViewModel
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import java.time.Instant
 import java.time.ZoneId
@@ -13,8 +12,12 @@ import org.racedaydreams.domain.strength.*
 import org.racedaydreams.storage.SqliteLegacyGymProgrammes
 
 /** Android lifecycle, saved input and actual OS clock/alert bindings for the shared operations. */
-class GymNowViewModel(application: Application, retained: SavedStateHandle) :
-    AndroidViewModel(application) {
+class GymNowViewModel
+@JvmOverloads
+constructor(
+    application: Application,
+    retained: GymNowRetainedState = TypedDraftStore(application),
+) : AndroidViewModel(application) {
     private val repository = SqliteGymExecutionRepository(application)
     private val programmes =
         SqliteLegacyGymProgrammes(AndroidSqlConnection.forApplication(application))
@@ -31,20 +34,7 @@ class GymNowViewModel(application: Application, retained: SavedStateHandle) :
             { limit, offset -> repository.favouriteWorkouts(limit, offset) },
             repository::recentActual,
             repository::finishedActualIds,
-            object : GymNowRetainedState {
-                override fun get(key: String): Any? = retained.get<Any>(key)
-
-                override fun set(key: String, value: Any?) {
-                    retained[key] = if (value is List<*>) ArrayList(value) else value
-                }
-
-                override fun remove(key: String) {
-                    retained.remove<Any>(key)
-                }
-
-                override fun strings(key: String): List<String>? =
-                    retained.get<ArrayList<String>>(key)
-            },
+            retained,
             viewModelScope,
             GymWorkoutSessionCoordinator.TickSource {
                 GymExecution.Tick(PROCESS_CLOCK, SystemClock.elapsedRealtime(), Instant.now())

@@ -27,7 +27,6 @@ internal fun appleGymCoordinator(
     val now = AppleRecordingClock::now
     val executions = SqliteGymExecutions(database, now, PortableLegacyStrengthFingerprint)
     val legacy = SqliteLegacyGymProgrammes(database)
-    val defaults = NSUserDefaults.standardUserDefaults
     val epoch = NSUUID().UUIDString
     val alerts = AppleGymRestAlerts()
     return SharedGymNowCoordinator(
@@ -40,26 +39,7 @@ internal fun appleGymCoordinator(
         executions::favourites,
         executions::recentActual,
         executions::finishedActualIds,
-        object : GymNowRetainedState {
-            private fun key(value: String) = "gym.input.$value"
-
-            override fun get(key: String): Any? =
-                when (val stored = defaults.objectForKey(key(key))) {
-                    is platform.Foundation.NSNumber -> stored.intValue
-                    else -> stored
-                }
-
-            override fun set(key: String, value: Any?) {
-                defaults.setObject(value, key(key))
-            }
-
-            override fun remove(key: String) {
-                defaults.removeObjectForKey(key(key))
-            }
-
-            override fun strings(key: String): List<String>? =
-                defaults.arrayForKey(key(key))?.filterIsInstance<String>()
-        },
+        AppleTypedDrafts,
         scope,
         GymWorkoutSessionCoordinator.TickSource {
             GymExecution.Tick(epoch, AppleRecordingClock.monotonicMillis(), now())
@@ -111,4 +91,28 @@ private class AppleGymRestAlerts {
             null,
         )
     }
+}
+
+/** Unfinished input in the app's private defaults; see TypedDraft. */
+internal object AppleTypedDrafts : GymNowRetainedState {
+    private val defaults = NSUserDefaults.standardUserDefaults
+
+    private fun key(value: String) = "gym.input.$value"
+
+    override fun get(key: String): Any? =
+        when (val stored = defaults.objectForKey(key(key))) {
+            is platform.Foundation.NSNumber -> stored.intValue
+            else -> stored
+        }
+
+    override fun set(key: String, value: Any?) {
+        defaults.setObject(value, key(key))
+    }
+
+    override fun remove(key: String) {
+        defaults.removeObjectForKey(key(key))
+    }
+
+    override fun strings(key: String): List<String>? =
+        defaults.arrayForKey(key(key))?.filterIsInstance<String>()
 }

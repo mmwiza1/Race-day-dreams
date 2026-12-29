@@ -22,14 +22,15 @@ fun SharedCustomStrengthExerciseScreen(
     onSaved: (String) -> Unit,
     appBarBack: Boolean = false,
 ) {
-    var name by rememberSaveable { mutableStateOf("") }
+    val draft = org.racedaydreams.coach.rememberTypedDraft("custom-exercise")
+    var name by draft.text("name")
     var area by rememberSaveable { mutableStateOf<String?>(null) }
     var role by rememberSaveable { mutableStateOf<String?>(null) }
     var task by rememberSaveable { mutableStateOf<String?>(null) }
     var equipment by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var equipmentFree by rememberSaveable { mutableStateOf(false) }
     var showEquipment by rememberSaveable { mutableStateOf(false) }
-    var notes by rememberSaveable { mutableStateOf("") }
+    var notes by draft.text("notes")
     var error by rememberSaveable { mutableStateOf<String?>(null) }
     val enabled = !state.loading && !state.busy
     CoachPage {
@@ -48,6 +49,7 @@ fun SharedCustomStrengthExerciseScreen(
                 modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite },
             )
         }
+        org.racedaydreams.coach.TypedDraftNotice(draft)
         CoachTextInput("Exercise name", name, { name = it.take(120) }, enabled = enabled)
         CustomMetadataChoice(
             "Body area",
@@ -135,7 +137,10 @@ fun SharedCustomStrengthExerciseScreen(
                         weightedBodyweight,
                         equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
                         notes,
-                        onSaved,
+                        {
+                            draft.clear()
+                            onSaved(it)
+                        },
                     )
                 } catch (failure: IllegalArgumentException) {
                     error = failure.message ?: "Review the exercise details."
