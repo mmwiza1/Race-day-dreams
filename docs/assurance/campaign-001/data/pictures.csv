@@ -298,23 +298,23 @@ progress-empty-3,Android,S090,start-strength,yes,"None, new athlete",Empty,Light
 restore-ask,Android,S197,seed-hybrid,yes,"None, new athlete",Question before a change,Light,Normal,Phone,52533699874,walk-android-start
 restore-done,Android,S197,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
 restored-home,Android,S010,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-approach-1,Android,S006,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-approach-2,Android,S006,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-approach-1,Android,S006,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-approach-2,Android,S006,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
 setup-baseline-1,Android,S002,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
 setup-baseline-2,Android,S002,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
 setup-baseline-3,Android,S002,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-goal-1,Android,S005,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-goal-2,Android,S005,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-made-1,Android,S010,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-made-2,Android,S010,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-made-3,Android,S010,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-made-4,Android,S010,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-goal-1,Android,S005,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-goal-2,Android,S005,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-made-1,Android,S010,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-made-2,Android,S010,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-made-3,Android,S010,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-made-4,Android,S010,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
 setup-resume-1,Android,S002,start-resume,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
 setup-resume-2,Android,S002,start-resume,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-verdict-1,Android,S008,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-verdict-2,Android,S008,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-week-1,Android,S007,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
-setup-week-2,Android,S007,race-setup,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-verdict-1,Android,S008,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-verdict-2,Android,S008,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-week-1,Android,S007,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
+setup-week-2,Android,S007,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
 start-choice-1,Android,S001,start-choice,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
 start-choice-2,Android,S001,start-choice,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
 start-gym-1,Android,S111,start-strength,yes,"None, new athlete",Populated,Light,Normal,Phone,52533699874,walk-android-start
@@ -562,7 +562,7 @@ dark-strength-1,Android,S110,last-dark,yes,"Hybrid, 26 weeks",Populated,Light,No
 dark-strength-2,Android,S110,last-dark,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-deepother
 dark-strength-3,Android,S110,last-dark,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-deepother
 dark-strength-4,Android,S110,last-dark,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-deepother
-data-delete-ask,Android,S200,deep-delete-data,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52536409972,walk-android-deepother
+data-delete-ask,Android,S200 S234,deep-delete-data,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52536409972,walk-android-deepother
 data-delete-kept,Android,S200,deep-delete-data,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52536409972,walk-android-deepother
 large-calendar-1,Android,S030,deep-large,yes,"Hybrid, 26 weeks",Populated,Light,200%,Phone,52536409972,walk-android-deepother
 large-calendar-2,Android,S030,deep-large,yes,"Hybrid, 26 weeks",Populated,Light,200%,Phone,52536409972,walk-android-deepother
@@ -1353,7 +1353,7 @@ checkin-2-2,Android,S011,run-checkin,yes,"Hybrid, 26 weeks",Populated,Light,Norm
 checkin-3-1,Android,S011 S014,run-checkin,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-run
 choose-run-1,Android,S024,run-choose,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-run
 choose-run-2,Android,S024,run-choose,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-run
-date-picker,Android,S009,run-race-add,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-run
+date-picker,Android,S009,z-date,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-run
 home-planned-1,Android,S010,run-workout,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-run
 home-planned-2,Android,S010,run-workout,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-run
 home-planned-3,Android,S010,run-workout,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-run
@@ -1454,23 +1454,23 @@ progress-empty-3,Android,S090,start-strength,yes,"None, new athlete",Empty,Light
 restore-ask,Android,S197,seed-hybrid,yes,"None, new athlete",Question before a change,Light,Normal,Phone,52536409972,walk-android-start
 restore-done,Android,S197,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
 restored-home,Android,S010,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-approach-1,Android,S006,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-approach-2,Android,S006,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-approach-1,Android,S006,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-approach-2,Android,S006,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
 setup-baseline-1,Android,S002,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
 setup-baseline-2,Android,S002,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
 setup-baseline-3,Android,S002,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-goal-1,Android,S005,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-goal-2,Android,S005,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-made-1,Android,S010,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-made-2,Android,S010,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-made-3,Android,S010,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-made-4,Android,S010,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-goal-1,Android,S005,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-goal-2,Android,S005,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-made-1,Android,S010,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-made-2,Android,S010,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-made-3,Android,S010,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-made-4,Android,S010,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
 setup-resume-1,Android,S002,start-resume,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-start
 setup-resume-2,Android,S002,start-resume,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-verdict-1,Android,S008,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-verdict-2,Android,S008,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-week-1,Android,S007,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
-setup-week-2,Android,S007,race-setup,no,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-verdict-1,Android,S008,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-verdict-2,Android,S008,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-week-1,Android,S007,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
+setup-week-2,Android,S007,start-race,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
 start-choice-1,Android,S001,start-choice,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
 start-choice-2,Android,S001,start-choice,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
 start-climb-1,Android,S010,start-climb,yes,"None, new athlete",Populated,Light,Normal,Phone,52536409972,walk-android-start
@@ -1934,14 +1934,14 @@ six-progress-3,Android,S150,six-progress,yes,The six gym sessions,Populated,Ligh
 six-progress-4,Android,S150,six-progress,yes,The six gym sessions,Populated,Light,Normal,Phone,52540176441,walk-android-api36
 six-progress-5,Android,S150,six-progress,yes,The six gym sessions,Populated,Light,Normal,Phone,52540176441,walk-android-api36
 six-progress-6,Android,S150,six-progress,yes,The six gym sessions,Populated,Light,Normal,Phone,52540176441,walk-android-api36
-setup-approach-1,Android,S006,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-approach-2,Android,S006,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-goal-1,Android,S005,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-goal-2,Android,S005,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-made-1,Android,S010,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-made-2,Android,S010,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-made-3,Android,S010,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-made-4,Android,S010,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-approach-1,Android,S006,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-approach-2,Android,S006,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-goal-1,Android,S005,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-goal-2,Android,S005,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-made-1,Android,S010,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-made-2,Android,S010,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-made-3,Android,S010,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-made-4,Android,S010,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
 setup-plan-1,Android,S020,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
 setup-plan-2,Android,S020,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
 setup-plan-3,Android,S020,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
@@ -1950,10 +1950,10 @@ setup-plan-next-1,Android,S020,race-setup,yes,"None, new athlete",Populated,Ligh
 setup-plan-next-2,Android,S020,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
 setup-plan-next-3,Android,S020,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
 setup-relaunch,Android,S010,race-setup,yes,"None, new athlete",After a restart,Light,Normal,Phone,52540176441,walk-android-race
-setup-verdict-1,Android,S008,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-verdict-2,Android,S008,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-week-1,Android,S007,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
-setup-week-2,Android,S007,race-setup,yes,"None, new athlete",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-verdict-1,Android,S008,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-verdict-2,Android,S008,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-week-1,Android,S007,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
+setup-week-2,Android,S007,start-race,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540176441,walk-android-race
 c-climb-delete,Android,S174,c-climb-delete,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52540987962,walk-android-gaps2
 c-climb-detail-1,Android,S174,c-climb-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540987962,walk-android-gaps2
 c-climb-detail-2,Android,S174,c-climb-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52540987962,walk-android-gaps2
@@ -2472,7 +2472,7 @@ dark-strength-1,iPhone,S110,last-dark,yes,"Hybrid, 26 weeks",Populated,Light,Nor
 dark-strength-2,iPhone,S110,last-dark,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52551191018,walk-ios-long2
 dark-strength-3,iPhone,S110,last-dark,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52551191018,walk-ios-long2
 dark-strength-4,iPhone,S110,last-dark,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52551191018,walk-ios-long2
-data-delete-ask,iPhone,S200,deep-delete-data,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52551191018,walk-ios-long2
+data-delete-ask,iPhone,S200 S234,deep-delete-data,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52551191018,walk-ios-long2
 data-delete-kept,iPhone,S200,deep-delete-data,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52551191018,walk-ios-long2
 design-1,iPhone,S111,gym-design,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52551191018,walk-ios-long2
 design-2,iPhone,S111,gym-design,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52551191018,walk-ios-long2
@@ -3030,3 +3030,6 @@ z-day-gym-1,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,5
 z-day-gym-2,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
 z-day-gym-3,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
 z-day,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+restore-ask,Android,S197,seed-hybrid,yes,"None, new athlete",Question before a change,Light,Normal,Phone,52593004013,walk-android-tread
+restore-done,Android,S197,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52593004013,walk-android-tread
+restored-home,Android,S010,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52593004013,walk-android-tread

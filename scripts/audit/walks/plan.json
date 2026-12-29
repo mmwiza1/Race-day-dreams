@@ -1,4 +1,8 @@
 {
- "ios": [{"name": "tread", "device": "iPhone-17", "walks": "c001-tread"}],
- "android": [{"name": "tread", "api": 35, "walks": "seed c001-tread"}]
+ "ios": [
+  {"name": "part1", "device": "iPhone-17", "walks": "planned c001-iextra c001-six2 race c001-owner3 c001-leave"},
+  {"name": "part2", "device": "iPhone-17", "walks": "planned c001-gaps c001-gaps2 c001-gaps3"},
+  {"name": "part3", "device": "iPhone-17", "walks": "start u38b"}
+ ],
+ "android": []
 }

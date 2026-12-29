@@ -174,7 +174,7 @@ final class AuditWalk: XCTestCase {
             if !focused { throw Stop(why: "nothing has the keyboard") }
             app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: Int(a) ?? 12)); usleep(400_000)
         case "hide": // Leave the keyboard through its own control.
-            for n in ["Done", "Close", "Hide keyboard"] where app.buttons[n].exists && app.keyboards.count > 0 { app.buttons[n].firstMatch.tap(); break }
+            for n in ["Done", "Hide keyboard"] where app.buttons[n].exists && app.keyboards.count > 0 { app.buttons[n].firstMatch.tap(); break }
             usleep(500_000)
         case "back":
             let b = app.navigationBars.firstMatch.buttons.element(boundBy: 0)
