@@ -3,7 +3,14 @@
 The list is [data/coverage.csv](data/coverage.csv): **one row for each feature, page, question and journey on each platform, each with a final disposition.** `scripts/audit/coverage_001.py` makes it from the
 pictures and prints the counts, so the figures below cannot drift from the evidence.
 
-@@COUNTS@@
+<!-- COUNTS -->
+| | Android | iPhone |
+| --- | --- | --- |
+| Features: 51 | opened in this campaign 51 | opened in this campaign 51 |
+| Pages: 150 | opened in this campaign 144; covered by automated tests only 1; read in the source only 1; not on this platform 1; not verified 3 | opened in this campaign 131; covered by automated tests only 1; not on this platform 4; not verified 14 |
+| Questions found new: 28 | opened in this campaign 13; covered by automated tests only 15 | opened in this campaign 8; covered by automated tests only 20 |
+| Journeys: 28 | walked to the end 22; walked in part 4; covered by automated tests only 2 | walked to the end 15; walked in part 4; covered by automated tests only 4; not verified 5 |
+<!-- /COUNTS -->
 
 ## What the dispositions mean
 
@@ -30,9 +37,9 @@ The old list named 38 dialogs. Reading every dialog in the source found **28 que
 
 | Gap at the start | Now |
 | --- | --- |
-| 31 pages never opened on at least one platform | @@G31@@ |
-| 102 pages changed since their last walk | @@G102@@ |
-| 14 journeys unfinished on at least one platform | @@G14@@ |
+| 31 pages never opened on at least one platform | 3 on Android and 14 on iPhone are still not verified; the other rows are opened, or rest on tests |
+| 102 pages changed since their last walk | Opened again on Android except the pages named in [25B](25B-ANDROID.md); on iPhone except those in [25C](25C-IPHONE.md) |
+| 14 journeys unfinished on at least one platform | To the end: 22 of 28 on Android and 15 on iPhone. In part: 4 and 4. By tests only: 2 and 4. Not verified: 0 and 5 |
 | 65 findings of the last audit | 60 confirmed corrected, 2 wait for a phone, 2 are later work, 1 partly corrected: [FINDINGS.md](FINDINGS.md) |
 
 ## The rest of the inventory

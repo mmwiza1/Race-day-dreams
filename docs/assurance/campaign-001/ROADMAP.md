@@ -6,7 +6,7 @@ A recommendation. Nothing starts without the owner. Findings: [FINDINGS.md](FIND
 
 | Release | Aim | Contents | Stored data | Size | Finished when |
 | --- | --- | --- | --- | --- | --- |
-| **0.40 Corrections** | Everyday faults gone, nothing new to learn | **C1-31 first (lost drafts on Android)**, then C1-04, 06, 10 to 14, 17 to 19, 21 to 26, 29, 32, 34 to 36. C1-34 needs a newer Compose version. From 25K: 10 and 15 minutes, a five-minute control, library link in Settings, more equipment in Gym Now | Unchanged | M | Each finding has its test; pictures of each changed page on both platforms; signed update |
+| **0.40 Corrections** | Everyday faults gone, nothing new to learn | **C1-31 first (lost drafts on Android)**, then C1-04, 06, 10 to 14, 17 to 19, 21 to 26, 29, 32, 34 to 39. C1-34 needs a newer Compose version. From 25K: 10 and 15 minutes, a five-minute control, library link in Settings, more equipment in Gym Now | Unchanged | M | Each finding has its test; pictures of each changed page on both platforms; signed update |
 | **0.41 Coaching that develops** | Plans that change on purpose | C1-01, 02, 03, 05, 07, 15, 16 | Unchanged | L | The 14 athletes and the seasons run again. Changes only where intended. Running programmes stay as they are until the athlete asks |
 | **0.42 Places and days** | Gym, home and park; a time for each day | Places, minutes and place for each day, shorten today; C1-08, 09, 27, 28, 30 | New table, new backup version | L | Full update chain, backups both ways, all owner examples of a week |
 | **0.43 Muscles and choice** | Say which muscles matter | Muscle priorities, optional exercises, one of these, assisted variants, missing exercises | Small additions | L | All six boards written without a compromise |

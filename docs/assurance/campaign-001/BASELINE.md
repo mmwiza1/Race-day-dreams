@@ -41,3 +41,50 @@ owner:** the nine pictures, attached to a message.
 
 | Run | What | Result |
 | --- | --- | --- |
+| 52533699874 | android androidrun, android closing, android deepgym, android deepother, android deepprog, android extra, android gym, android last, android lengths,  | 14 cancelled, 1 success |
+| 52535398678 | android chain, android updates1, android updates2, android updates3, android updates4 | 1 failure, 4 success |
+| 52536409972 | android androidrun, android api28, android api36, android chain, android closing, android deepgym, android deepother, android deepprog, android extra, | 20 success |
+| 52537534518 | android api28, android api36six, android six | 3 success |
+| 52538211215 | android chain | 1 failure |
+| 52538341197 | ios closing, ios deepgym, ios deepother, ios extra, ios gaps, ios gym, ios last, ios other, ios plans, ios programme, ios run, ios six, ios start, ios | 12 never got a machine, 1 failure, 1 success |
+| 52538958631 | android old1, android old2, android old3 | 3 failure |
+| 52539205853 | android perf | 1 success |
+| 52540044768 | android hard | 1 success |
+| 52540176441 | android api36, android race | 2 success |
+| 52540987962 | android gaps2 | 1 success |
+| 52541899927 | android owner | 1 success |
+| 52541925334 | ios owner | 1 success |
+| 52543811798 | android gaps4 | 1 success |
+| 52543816168 | ios gapsx, ios six | 1 never got a machine, 1 success |
+| 52544938007 | android owner2 | 1 success |
+| 52544942449 | ios owner2 | 1 success |
+| 52545372492 | ios crash | 1 success |
+| 52546138634 | android named | 1 success |
+| 52546390090 | android hard2 | 1 success |
+| 52546417504 | ios owner3 | 1 never got a machine |
+| 52546550710 | ios closing, ios deepgym, ios deepother, ios extra, ios gaps, ios gym, ios last, ios other, ios plans, ios programme, ios run, ios start | 11 never got a machine, 1 success |
+| 52546739128 | android owner4 | 1 success |
+| 52547024604 | android six2 | 1 success |
+| 52547665557 | android data1, android data2, android data3 | 3 success |
+| 52548468947 | android leave | 1 success |
+| 52548499180 | ios leave | 1 never got a machine |
+| 52548609432 | android full | 1 success |
+| 52551191018 | ios long1, ios long2, ios long3 | 1 failure, 2 success |
+| 52551383859 | android gaps5 | 1 success |
+| 52552803660 | android leave2 | 1 success |
+| 52554532895 | android leave2 | 1 success |
+| 52557257265 | ios sixb | 1 success |
+| 52585885329 | ios last | 1 never got a machine |
+| 52585907544 | android last | 1 success |
+| 52587340343 | ios last | 1 success |
+| 52592977711 | ios tread | 1 success |
+| 52593004013 | android tread | 1 success |
+| 52594114426 | android tread | 1 success |
+| 52594719412 | ios part1, ios part2, ios part3 | 1 success, 1 never got a machine, 1 in_progress |
+| 52595133725 | android tread | 1 success |
+| 52596421973 | android tread | 1 success |
+| 52601541779 | ios tread | 1 queued |
+| 52601737326 | ios backup | 1 success |
+| 52605745481 | ios backup2 | 1 queued |
+
+`success` means the machine finished. Whether each walk passed was read in its own log: [pictures.csv](data/pictures.csv), column `walk_finished`. Minutes: [runs.csv](data/runs.csv).

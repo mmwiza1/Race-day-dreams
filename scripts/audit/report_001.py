@@ -15,7 +15,7 @@ def body(name, title):
     return f"# {title}\n\n" + "\n".join(out).strip()
 def widths(m):
     rows = [[re.sub(r"[*`]|\]\(.*?\)", "", c) for c in l.strip().strip("|").split("|")] for l in m[0].strip().split("\n")]
-    n = max(3, len(rows[0])); size = [min(60, max([max([len(w) for w in r[i].split()] or [1]) + 2 for r in rows if len(r) > i] + [max(len(r[i]) for r in rows if len(r) > i)])) for i in range(len(rows[0]))]
+    n = max(3, len(rows[0])); size = [min(48, max([11 if n > 4 else 9] + [max([len(w) for w in r[i].split()] or [1]) + 2 for r in rows if len(r) > i] + [max(len(r[i]) for r in rows if len(r) > i)])) for i in range(len(rows[0]))]
     L = m[0].split("\n"); a = [c.strip() for c in L[1].strip().strip("|").split("|")]
     L[1] = "|" + "|".join("-" * k + (":" if x.endswith(":") else "") for k, x in zip(size, a)) + "|"; return "\n".join(L)
 F = json.load(open(f"{D}/data/findings.json"))

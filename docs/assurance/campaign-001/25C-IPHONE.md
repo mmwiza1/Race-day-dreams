@@ -5,11 +5,31 @@ the app, and reads what the screen offers to VoiceOver. Nothing here is taken ov
 
 ## Pages
 
-@@IPAGES@@
+<!-- IPAGES -->
+**131 of 150 pages, dialogs and other surfaces were opened**, and 51 of 51 features. 1,232 pictures were taken and looked at; 47 are dark and 111 use the largest text. Of the 28 newly found questions, 8 were opened. The other pages:
+<!-- /IPAGES -->
 
 | Page | Why not |
 | --- | --- |
-@@IMISSING@@
+| Starting choice (S001) | **Not verified.** |
+| Baseline: fill gaps (S003) | **Not verified.** iPhone has one baseline page |
+| Baseline: optional assessment (S004) | **Not verified.** Not linked from the iPhone set-up |
+| Preview plan change (S013) | **Not verified.** Appears only when the week's review suggests a change; none arose with this data | Appears only when the week's review suggests a change; none arose with this data |
+| Rebuild remaining programme (S022) | **Not verified.** Appears only after a plan's inputs change | Appears only after a plan's inputs change |
+| Rebuild for the season (S042) | **Not verified.** Appears only when a change of season needs a new plan | Appears only when a change of season needs a new plan |
+| Run Now: step editor (S061) | Not on iPhone. |
+| End block and round editing (S116) | **Not verified.** Shared page, seen on Android; the iPhone block was started but not finished |
+| Write failed: reload (S122) | Tests only. Same shared code; failed writes in tests |
+| Bouldering session (S171) | **Not verified.** |
+| Add or edit problem (S172) | **Not verified.** |
+| Bouldering review (S173) | **Not verified.** |
+| Widget set-up from the launcher (S204) | **Not verified.** Needs a signed build |
+| Widget: Stride (S210) | **Not verified.** Needs a signed build; drawn by the release's widget tests |
+| Lock Screen widget (S213) | **Not verified.** Needs a signed build |
+| Health permission rationale (S220) | Not on iPhone. |
+| Recording notification (S221) | Not on iPhone. |
+| Rest and reminder notifications (S222) | **Not verified.** Needs waiting with the screen off; phone check 7 | Needs waiting with the screen off; phone check 7 |
+| Old main activity (S223) | Not on iPhone. |
 
 ## What was operated, not only opened
 
