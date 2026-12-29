@@ -1,0 +1,32 @@
+id,platform,disposition,evidence
+J01,Android,Walked to the end,"Walk start: set-up, plan"
+J02,Android,Walked to the end,"Walk start: start-gym, strength home without running questions"
+J03,Android,Walked to the end,"Walk start: start-climb, first session"
+J04,Android,Walked to the end,Every part restores a 26-week history first; plan built after it
+J05,Android,Walked to the end,"Walk run: recorded, paused, saved, detail, corrected. Simulated positions"
+J06,Android,Walked in part,Form filled; the saved result waits for the last walks
+J07,Android,Walked to the end,"Walks q-gen, r39: made, started, finished, seen in Progress"
+J08,Android,Walked to the end,"Walk conditioning: built, timed block, end, favourite"
+J09,Android,Walked in part,Logged and opened on screen; the deletion's effect by storage test
+J10,Android,Walked to the end,"Walk programme: made, previewed, started"
+J11,Android,Walked to the end,"Walk goals: added, paused, archived, delete asked. The plan hardly changes (C1-01)"
+J12,Android,Walked to the end,"Walk season: races, dates, warning"
+J13,Android,Walked to the end,"Set-up, overview, stations, pacing, practice with a run and a station"
+J14,Android,Covered by automated tests only,Needs a race in the past; storage tests
+J15,Android,Walked to the end,"Walk check-in: tired, change taken, undone"
+J16,Android,Walked to the end,"Weekly review and note, kept and undone"
+J17,Android,Walked to the end,"Search, filters, guide, progress, exclude"
+J18,Android,Walked to the end,"Session, problem, project, review, history"
+J19,Android,Walked to the end,"Moved, same day refused, skipped"
+J20,Android,Walked to the end,Run and gym workout offered again after the app was stopped
+J21,Android,Walked in part,"Back up and restore walked in every part; erase: question opened, kept. Erasing by tests"
+J22,Android,Walked to the end,"Set up, placed on the launcher, opened a page"
+J23,Android,Walked to the end,Signed updates on an emulator: 25G-DATA.md
+J24,Android,Walked in part,Invented readings and permission page. Real Health Connect needs a phone
+J25,Android,Covered by automated tests only,Simulated seasons: 25E-COACHING.md
+J26,Android,Walked to the end,"Largest text, dark and small phone on the main pages"
+J27,Android,Walked in part,Report opened and clearing asked; nothing sent anywhere
+J28,Android,Walked to the end,"Five years of data: start, history, month, Progress"
+S122,Android,Covered by automated tests only,Failed writes: 200 of 200 handled in tests
+S122,iPhone,Covered by automated tests only,Same shared code; failed writes in tests
+S223,Android,Read in the source only,No athlete can reach it

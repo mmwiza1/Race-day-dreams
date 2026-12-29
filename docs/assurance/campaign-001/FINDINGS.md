@@ -111,11 +111,11 @@
 | --- | --- |
 | Part of the app | Strength |
 | Platforms | Both |
-| Evidence | Pictures k-choose-light, -dark, -large; ExercisePicker.kt:86; 25K-STRENGTH-REQUIREMENTS.md, the owner's report |
+| Evidence | Pictures k-choose-light, -dark, -large, o-choose-small-keyboard, on Android and iPhone; ExercisePicker.kt:86; 25K-STRENGTH-REQUIREMENTS.md, the owner's report |
 | Steps | Progress, log a past workout, choose an exercise |
 | Expected | Pictures and names start on one line |
-| Seen | Each row sits in the middle, so the left edge is ragged |
-| Effect | Slow to scan a list of 516 |
+| Seen | Each row sits in the middle, so the left edge is ragged. On a small phone the open keyboard leaves room for one result |
+| Effect | Slow to scan a list of over 500 |
 | Cause | The row's text column does not take the full width |
 | Advice | Let the column fill the row; the other lists are right |
 | Test | A layout test: equal left edges at both text sizes |

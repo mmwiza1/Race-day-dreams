@@ -1,10 +1,16 @@
 {
- "ios": [],
+ "ios": [
+  {
+   "name": "six",
+   "device": "iPhone-17",
+   "walks": "c001-six2 return r39 c001-six"
+  }
+ ],
  "android": [
   {
-   "name": "owner4",
+   "name": "six2",
    "api": 35,
-   "walks": "seed c001-owner4"
+   "walks": "c001-six2"
   }
  ]
 }

@@ -1,0 +1,62 @@
+# Campaign 001: one of the six sessions done to its end, with the names the app really uses, then read in history.
+== seed-six seed=empty android
+host:push six-sessions.zip /sdcard/Download/six-sessions.zip
+stap:Record my runs
+relaunch
+nav:Settings
+stap:Data and storage
+stap:Choose backup to restore
+wait:4
+a host:picker
+tapx:six-sessions.zip
+wait:4
+maybe:Validate and replace
+maybe:Check and replace
+wait:15
+maybe:OK
+relaunch
+maybe:Record my runs
+tab:Home
+shot:six-home
+host:save six-sessions
+== six-done seed=six-sessions audit
+maybe:Record my runs
+tab:Strength
+tap:Gym now
+stap:Favourite workouts
+wait:1
+stap:Start favourite
+wait:3
+stap:Start Block 1
+wait:3
+stap:Record round 1
+wait:2
+pages:six-round:3
+stap:Save round
+wait:2
+top
+pages:six-round-saved:2
+relaunch
+wait:3
+shot:six-after-restart
+tab:Strength
+tap:Gym now
+wait:1
+maybe:Review unfinished workout
+maybe:Review workout
+wait:2
+pages:six-recovered:3
+stap:Finish and save workout
+wait:2
+shot:six-early-ask
+maybe:Finish early and save
+wait:3
+pages:six-finished:4
+== six-read seed=six-sessions audit
+maybe:Record my runs
+tab:Calendar
+tapx:List
+wait:1
+stap:28 min
+wait:2
+pages:six-detail:7
