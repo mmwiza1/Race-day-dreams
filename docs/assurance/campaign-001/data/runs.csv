@@ -1,0 +1,120 @@
+run,started,job,machine,result,minutes
+52533699874,2026-12-29T13:45,"android (androidrun, 35, seed planned androidrun r351)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (closing, 35, seed closing finish)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (deepgym, 35, seed live deep-gym)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (deepother, 35, seed planned seed-years deep-other)",Linux,success,4.3
+52533699874,2026-12-29T13:45,"android (deepprog, 35, seed planned programme deep-prog close)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (extra, 35, seed extra)",Linux,cancelled,10.7
+52533699874,2026-12-29T13:45,"android (gym, 35, seed gym programme)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (last, 35, seed planned last)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (lengths, 35, seed lengths lengths-gym)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (other, 35, seed other)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (r36, 35, seed seed36 r36 r37)",Linux,cancelled,10.7
+52533699874,2026-12-29T13:45,"android (run, 35, seed planned run)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (start, 35, seed planned start race)",Linux,cancelled,10.6
+52533699874,2026-12-29T13:45,"android (u38, 35, seed u38)",Linux,cancelled,10.8
+52533699874,2026-12-29T13:45,"android (u38b, 35, seed u38b small)",Linux,cancelled,10.8
+52535398678,2026-12-29T13:55,"android (chain, 35, updates chain 0.12.2 0.12.3 0.13.0 0.13.1 0.14.0 0.15.1 0.15.2 0.15.3 0.15.4 ...",Linux,failure,2.2
+52535398678,2026-12-29T13:55,"android (updates1, 35, updates each 0.12.2 0.14.0 0.15.4 0.18.0 0.22.0 0.26.0 0.28.0 0.31.1 0.34....",Linux,success,16.8
+52535398678,2026-12-29T13:55,"android (updates2, 35, updates each 0.12.3 0.15.1 0.15.5 0.19.0 0.23.0 0.26.1 0.29.0 0.32.0 0.35.0)",Linux,success,20.7
+52535398678,2026-12-29T13:55,"android (updates3, 35, updates each 0.13.0 0.15.2 0.16.0 0.20.0 0.24.0 0.26.2 0.30.0 0.33.0 0.35.1)",Linux,success,16.9
+52535398678,2026-12-29T13:55,"android (updates4, 35, updates each 0.13.1 0.15.3 0.17.0 0.21.0 0.25.0 0.27.0 0.31.0 0.34.0 0.36.0)",Linux,success,18.2
+52536409972,2026-12-29T14:00,"android (androidrun, 35, seed planned androidrun r351)",Linux,success,31.6
+52536409972,2026-12-29T14:00,"android (api28, 28, seed r39 c001-six)",Linux,success,4.4
+52536409972,2026-12-29T14:00,"android (api36, 36, seed r39 c001-six)",Linux,success,16.4
+52536409972,2026-12-29T14:00,"android (chain, 35, updates chain 0.12.2 0.12.3 0.13.0 0.13.1 0.14.0 0.15.1 0.15.2 0.15.3 0.15.4 ...",Linux,success,3.6
+52536409972,2026-12-29T14:00,"android (closing, 35, seed closing finish)",Linux,success,31.9
+52536409972,2026-12-29T14:00,"android (deepgym, 35, seed live deep-gym)",Linux,success,32.2
+52536409972,2026-12-29T14:00,"android (deepother, 35, seed planned seed-years deep-other)",Linux,success,24.8
+52536409972,2026-12-29T14:00,"android (deepprog, 35, seed planned programme deep-prog close)",Linux,success,29.5
+52536409972,2026-12-29T14:00,"android (extra, 35, seed extra)",Linux,success,26.9
+52536409972,2026-12-29T14:00,"android (gaps, 35, seed planned c001-gaps)",Linux,success,18.8
+52536409972,2026-12-29T14:00,"android (gym, 35, seed gym programme)",Linux,success,36.4
+52536409972,2026-12-29T14:00,"android (last, 35, seed planned last)",Linux,success,28.6
+52536409972,2026-12-29T14:00,"android (lengths, 35, seed lengths lengths-gym)",Linux,success,13.0
+52536409972,2026-12-29T14:00,"android (other, 35, seed other)",Linux,success,33.2
+52536409972,2026-12-29T14:00,"android (r36, 35, seed seed36 r36 r37)",Linux,success,47.2
+52536409972,2026-12-29T14:00,"android (run, 35, seed planned run)",Linux,success,38.0
+52536409972,2026-12-29T14:00,"android (six, 35, c001-six)",Linux,success,4.2
+52536409972,2026-12-29T14:00,"android (start, 35, seed planned start race)",Linux,success,19.1
+52536409972,2026-12-29T14:00,"android (u38, 35, seed u38)",Linux,success,32.1
+52536409972,2026-12-29T14:00,"android (u38b, 35, seed u38b small)",Linux,success,28.4
+52537534518,2026-12-29T14:06,"android (api28, 28, seed r39 c001-six)",Linux,success,36.8
+52537534518,2026-12-29T14:06,"android (api36six, 36, c001-six)",Linux,success,5.3
+52537534518,2026-12-29T14:06,"android (six, 35, c001-six)",Linux,success,18.6
+52538211215,2026-12-29T14:10,"android (chain, 35, updates chain 0.15.1 0.15.2 0.15.3 0.15.4 0.15.5 0.16.0 0.17.0 0.18.0 0.19.0 ...",Linux,failure,7.3
+52538341197,2026-12-29T14:11,"ios (closing, iPhone-17, closing)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (deepgym, iPhone-17, live deep-gym lengths)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (deepother, iPhone-17, planned deep-other finish)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (extra, iPhone-17, planned extra r351)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (gaps, iPhone-17, planned c001-gaps race)",Mac,failure,11.8
+52538341197,2026-12-29T14:11,"ios (gym, iPhone-17, gym live lengths-gym)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (last, iPhone-17, planned last)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (other, iPhone-17, other)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (plans, iPhone-17, r36 r37)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (programme, iPhone-17, planned programme deep-prog close)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (run, iPhone-17, planned run)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (six, iPhone-17, r39 c001-six return)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (start, iPhone-17, start planned u38b)",Mac,never got a machine,0
+52538341197,2026-12-29T14:11,"ios (u38, iPhone-17, u38 small)",Mac,success,27.7
+52538958631,2026-12-29T14:14,"android (old1, 35, updates each 0.15.1 0.15.4 0.17.0 0.20.0 0.23.0 0.26.0 0.29.0 0.31.1 0.34.0 0....",Linux,failure,29.4
+52538958631,2026-12-29T14:14,"android (old2, 35, updates each 0.15.2 0.15.5 0.18.0 0.21.0 0.24.0 0.26.1 0.30.0 0.32.0 0.34.1 0....",Linux,failure,35.0
+52538958631,2026-12-29T14:14,"android (old3, 35, updates each 0.15.3 0.16.0 0.19.0 0.22.0 0.25.0 0.27.0 0.31.0 0.33.0 0.35.0 0....",Linux,failure,32.0
+52539205853,2026-12-29T14:16,"android (perf, 35, seed seed-years perf)",Linux,success,10.8
+52540044768,2026-12-29T14:20,"android (hard, 35, seed c001-hard)",Linux,success,26.5
+52540176441,2026-12-29T14:21,"android (api36, 36, seed r39 c001-six)",Linux,success,28.8
+52540176441,2026-12-29T14:21,"android (race, 35, race)",Linux,success,6.4
+52540987962,2026-12-29T14:25,"android (gaps2, 35, seed c001-gaps2 c001-gaps3)",Linux,success,20.4
+52541899927,2026-12-29T14:30,"android (owner, 35, seed c001-owner)",Linux,success,11.8
+52541925334,2026-12-29T14:31,"ios (owner, iPhone-17, c001-owner)",Mac,success,15.8
+52543811798,2026-12-29T14:41,"android (gaps4, 35, seed planned programme live c001-gaps4)",Linux,success,37.8
+52543816168,2026-12-29T14:41,"ios (gapsx, iPhone-17, planned programme c001-gaps2 c001-gaps3 c001-gaps4)",Mac,never got a machine,0
+52543816168,2026-12-29T14:41,"ios (six, iPhone-17, r39 c001-six return)",Mac,success,52.8
+52544938007,2026-12-29T14:47,"android (owner2, 35, seed c001-owner2)",Linux,success,8.5
+52544942449,2026-12-29T14:47,"ios (owner2, iPhone-17, c001-owner2)",Mac,success,12.2
+52545372492,2026-12-29T14:50,"ios (crash, iPhone-17, c001-crash)",Mac,success,18.2
+52546138634,2026-12-29T14:54,"android (named, 35, updates each 0.35.1 0.38.0 0.31.1)",Linux,success,5.8
+52546390090,2026-12-29T14:55,"android (hard2, 35, seed c001-hard)",Linux,success,10.6
+52546417504,2026-12-29T14:55,"ios (owner3, iPhone-17, c001-owner3)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (closing, iPhone-17, closing)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (deepgym, iPhone-17, live deep-gym lengths)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (deepother, iPhone-17, planned deep-other finish)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (extra, iPhone-17, planned extra r351)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (gaps, iPhone-17, planned c001-gaps race)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (gym, iPhone-17, gym live lengths-gym)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (last, iPhone-17, planned last)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (other, iPhone-17, other)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (plans, iPhone-17, r36 r37)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (programme, iPhone-17, planned programme deep-prog close)",Mac,success,32.1
+52546550710,2026-12-29T14:56,"ios (run, iPhone-17, planned run)",Mac,never got a machine,0
+52546550710,2026-12-29T14:56,"ios (start, iPhone-17, start planned u38b)",Mac,never got a machine,0
+52546739128,2026-12-29T14:57,"android (owner4, 35, seed c001-owner4)",Linux,success,7.3
+52547024604,2026-12-29T14:59,"android (six2, 35, c001-six2)",Linux,success,7.9
+52547665557,2026-12-29T15:02,"android (data1, 35, updates data 0.15.1 0.15.4 0.17.0 0.20.0 0.23.0 0.26.0 0.31.1 0.34.0 0.35.1)",Linux,success,8.3
+52547665557,2026-12-29T15:02,"android (data2, 35, updates data 0.15.2 0.15.5 0.18.0 0.21.0 0.24.0 0.30.0 0.32.0 0.34.1 0.36.0)",Linux,success,9.2
+52547665557,2026-12-29T15:02,"android (data3, 35, updates data 0.15.3 0.16.0 0.19.0 0.22.0 0.25.0 0.31.0 0.33.0 0.35.0 0.37.0)",Linux,success,8.0
+52548468947,2026-12-29T15:06,"android (leave, 35, seed c001-leave)",Linux,success,20.8
+52548499180,2026-12-29T15:06,"ios (leave, iPhone-17, c001-leave)",Mac,never got a machine,0
+52548609432,2026-12-29T15:07,"android (full, 35, seed c001-full)",Linux,success,6.2
+52551191018,2026-12-29T15:21,"ios (long1, iPhone-17, planned c001-owner3 c001-leave c001-six2 c001-gaps c001-gaps2 c001-gaps3 r...",Mac,failure,49.2
+52551191018,2026-12-29T15:21,"ios (long2, iPhone-17, planned gym live lengths-gym run other closing c001-gaps4 deep-other finish)",Mac,success,118.4
+52551191018,2026-12-29T15:21,"ios (long3, iPhone-17, planned last extra r351 r36 r37 deep-gym lengths)",Mac,success,71.5
+52551383859,2026-12-29T15:22,"android (gaps5, 35, seed programme live c001-gaps5)",Linux,success,32.7
+52552803660,2026-12-29T15:29,"android (leave2, 35, seed c001-leave2)",Linux,success,7.6
+52554532895,2026-12-29T15:38,"android (leave2, 35, seed c001-leave2)",Linux,success,8.4
+52557257265,2026-12-29T15:53,"ios (sixb, iPhone-17, c001-six)",Mac,success,14.1
+52585885329,2026-12-29T18:28,"ios (last, iPhone-17, c001-last)",Mac,never got a machine,0
+52585907544,2026-12-29T18:28,"android (last, 35, seed c001-last)",Linux,success,5.2
+52587340343,2026-12-29T18:36,"ios (last, iPhone-17, c001-last)",Mac,success,14.5
+52592977711,2026-12-29T19:07,"ios (tread, iPhone-17, c001-tread)",Mac,success,6.6
+52593004013,2026-12-29T19:08,"android (tread, 35, seed c001-tread)",Linux,success,4.9
+52594114426,2026-12-29T19:14,"android (tread, 35, seed c001-tread)",Linux,success,4.6
+52594719412,2026-12-29T19:17,"ios (part1, iPhone-17, planned c001-iextra c001-six2 race c001-owner3 c001-leave)",Mac,success,24.6
+52594719412,2026-12-29T19:17,"ios (part2, iPhone-17, planned c001-gaps c001-gaps2 c001-gaps3)",Mac,success,24.8
+52594719412,2026-12-29T19:17,"ios (part3, iPhone-17, start u38b)",Mac,success,31.8
+52595133725,2026-12-29T19:20,"android (tread, 35, seed c001-tread)",Linux,success,5.5
+52596421973,2026-12-29T19:27,"android (tread, 35, seed c001-tread)",Linux,success,5.8
+52601541779,2026-12-29T19:56,"ios (tread, iPhone-17, c001-tread)",Mac,success,9.8
+52601737326,2026-12-29T19:57,"ios (backup, iPhone-17, c001-backup)",Mac,success,10.9
+52605745481,2026-12-29T20:20,"ios (backup2, iPhone-17, c001-backup c001-iextra)",Mac,success,13.3
+52615544388,2026-12-29T21:16,"ios (backup3, iPhone-17, c001-backup)",Mac,success,11.2

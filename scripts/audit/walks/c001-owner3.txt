@@ -1,0 +1,113 @@
+# Campaign 001: the owner's logging journey on iPhone, where the search box must be pressed first, and the same list with words typed.
+== o-log seed=hybrid audit
+tab:Strength
+tap:Log a past workout
+wait:1
+a stap:Log a past workout
+wait:1
+stap:Change exercise
+wait:1
+i tap:Search
+type:Weighted Pull
+hide
+wait:1
+tap:Weighted Pull-Up
+wait:1
+shot:o-chosen
+field:1
+type:10
+wait:1
+shot:o-weight-keyboard
+field:2
+type:6
+wait:1
+shot:o-reps-keyboard
+hide
+stap:Add set
+wait:1
+shot:o-set-two
+stap:Save exercise
+wait:1
+pages:o-exercise-saved:3
+relaunch
+wait:3
+shot:o-after-close-home
+tab:Strength
+tap:Log a past workout
+wait:1
+pages:o-after-close-form:3
+up
+up
+maybe:Log a past workout
+wait:1
+pages:o-after-close-draft:3
+== o-date seed=hybrid
+tab:Strength
+tap:Log a past workout
+wait:1
+a stap:Log a past workout
+wait:1
+stap:29 December 2026
+wait:1
+shot:o-date-picker
+host:picker
+maybe:Cancel
+wait:1
+stap:Fill in last working weight and reps
+stap:Save exercise
+wait:1
+stap:Remove
+wait:1
+shot:o-remove-ask
+== o-small seed=hybrid size=720x1280 android
+tab:Strength
+tap:Log a past workout
+wait:1
+down
+stap:Log a past workout
+wait:1
+stap:Change exercise
+wait:1
+shot:o-choose-small-open
+type:press
+wait:1
+shot:o-choose-small-keyboard
+hide
+wait:1
+shot:o-choose-small
+== o-goal seed=hybrid
+tab:Strength
+stap:All goals
+wait:1
+stap:Add a goal
+wait:1
+pages:o-goal-form:3
+== k-choose-large seed=hybrid text=huge
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+shot:k-log-large
+stap:Change exercise
+wait:1
+shot:k-choose-large-open
+i tap:Search
+type:press
+wait:1
+shot:k-choose-large-keyboard
+hide
+wait:1
+shot:k-choose-large
+== k-search seed=hybrid
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+stap:Change exercise
+i tap:Search
+type:squat and press
+wait:1
+hide
+shot:k-search-none

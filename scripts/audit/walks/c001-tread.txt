@@ -1,0 +1,40 @@
+# Campaign 001: a treadmill run, closed half-way, then entered and saved.
+== t-treadmill seed=hybrid audit
+host:sql select count(*) from activities
+a tab:Home
+a stap:Run now
+i tapx:Record
+wait:2
+a stap:Treadmill run
+i stap:Log an indoor treadmill run
+wait:1
+stap:Distance (km)
+type:5.0
+i tapx:Close
+a back
+a back
+wait:2
+i tapx:Record
+wait:2
+a stap:Treadmill run
+i maybe:Log an indoor treadmill run
+wait:1
+shot:tread-again
+stap:Distance (km)
+clear
+type:5.0
+hide
+stap:Duration
+type:32:00
+hide
+shot:tread-filled
+stap:Save treadmill run
+wait:3
+pages:treadmill-saved:3
+host:sql select count(*) from activities
+relaunch
+wait:2
+tab:Calendar
+tapx:List
+wait:1
+shot:tread-list

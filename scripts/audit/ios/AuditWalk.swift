@@ -60,7 +60,9 @@ final class AuditWalk: XCTestCase {
     private func at(_ x: CGFloat, _ y: CGFloat) -> XCUICoordinate {
         app.coordinate(withNormalizedOffset: .zero).withOffset(CGVector(dx: x, dy: y))
     }
+    private var gone: Bool { app.state == .notRunning }
     private func scroll(down: Bool, by part: CGFloat = 0.45) {
+        if gone { return }  // Touching an app that has closed ends every later walk as well.
         let s = size, a = s.height * (down ? 0.72 : 0.72 - part), b = s.height * (down ? 0.72 - part : 0.72)
         at(s.width * 0.5, a).press(forDuration: 0.03, thenDragTo: at(s.width * 0.5, b), withVelocity: 900, thenHoldForDuration: 0.15)
         usleep(500_000)
@@ -77,6 +79,7 @@ final class AuditWalk: XCTestCase {
     private func tap(_ name: String, exact: Bool, index: Int = 0, seek: Bool, hold: Double = 0) throws {
         let s = size; var down = true, last = "", ended = ""
         for _ in 0..<(seek ? 24 : 3) {
+            if gone { throw Stop(why: "THE APP CLOSED BY ITSELF") }
             let all = nodes(), now = dump(all)
             if seek, now == last { if !down && ended == now { break }; if !down { ended = now }; down = false }  // The end of the page: look upwards.
             last = now
@@ -171,7 +174,7 @@ final class AuditWalk: XCTestCase {
             if !focused { throw Stop(why: "nothing has the keyboard") }
             app.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: Int(a) ?? 12)); usleep(400_000)
         case "hide": // Leave the keyboard through its own control.
-            for n in ["Done", "Close", "Hide keyboard"] where app.buttons[n].exists && app.keyboards.count > 0 { app.buttons[n].firstMatch.tap(); break }
+            for n in ["Done", "Hide keyboard"] where app.buttons[n].exists && app.keyboards.count > 0 { app.buttons[n].firstMatch.tap(); break }
             usleep(500_000)
         case "back":
             let b = app.navigationBars.firstMatch.buttons.element(boundBy: 0)
@@ -195,6 +198,7 @@ final class AuditWalk: XCTestCase {
         case "pages": // name:count — the whole page, one picture for each screenful.
             let p = a.split(separator: ":").map(String.init); var last = ""
             for i in 1...(Int(p.last!) ?? 3) {
+                if gone { throw Stop(why: "THE APP CLOSED BY ITSELF") }
                 let now = dump(nodes()); if now == last { break }; last = now
                 shot("\(p[0])-\(i)"); if i < (Int(p.last!) ?? 3) { scroll(down: true, by: 0.5) }
             }
@@ -249,9 +253,12 @@ final class AuditWalk: XCTestCase {
             }
             if bad { continue }
             n += 1
-            do { try run(line) } catch {
+            do {
+                if gone && !line.hasPrefix("relaunch") && !line.hasPrefix("open") && !line.hasPrefix("host") { throw Stop(why: "THE APP CLOSED BY ITSELF") }
+                try run(line)
+            } catch {
                 log("FAILED \(walk) step \(n) [\(line)] \((error as? Stop)?.why ?? "\(error)")")
-                shot("fail-\(walk)"); log(dump(nodes())); bad = true; failed.append(walk)
+                if !gone { shot("fail-\(walk)"); log(dump(nodes())) }; bad = true; failed.append(walk)
                 if app.state != .runningForeground { log("APP STATE \(app.state.rawValue)") }
             }
         }

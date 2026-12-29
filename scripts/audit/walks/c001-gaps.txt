@@ -1,0 +1,79 @@
+# Campaign 001: questions and small pages that no earlier walk opened. Every one is opened and then left again.
+== c-rebuild seed=planned
+tab:Plan
+stap:Programme details
+wait:1
+stap:Rebuild remaining programme
+wait:1
+shot:c-rebuild
+== c-draft seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Workout name
+type:Audit legs
+hide
+stap:Add exercise
+stap:Back Squat
+wait:1
+stap:Minimum repetitions
+type:6
+hide
+stap:Maximum repetitions
+type:8
+hide
+stap:Save exercise
+wait:1
+stap:New workout
+wait:1
+shot:c-draft-new
+== c-log seed=hybrid
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+stap:Copy all sets from last time
+wait:1
+shot:c-log-copy
+maybe:Replace draft sets
+wait:1
+pages:c-log-copied:4
+back
+wait:1
+shot:c-log-leave
+== c-climb seed=hybrid
+nav:Settings
+back
+tab:Strength
+stap:Bouldering
+wait:2
+stap:Start bouldering session
+wait:2
+stap:Add problem
+wait:1
+pages:c-climb-problem:2
+maybe:Cancel
+top
+stap:Discard
+wait:1
+shot:c-climb-discard
+== c-widget seed=hybrid
+nav:Settings
+stap:Widgets
+wait:1
+pages:c-widgets:2
+stap:Restore standard settings
+wait:1
+shot:c-widget-standard
+== c-words seed=hybrid
+nav:Settings
+stap:Privacy, safety
+wait:1
+pages:c-licences:6
+== c-raw seed=hybrid
+a nav:Settings
+a stap:Data and storage
+a stap:Storage & recording detail
+a wait:1
+a pages:c-raw:3

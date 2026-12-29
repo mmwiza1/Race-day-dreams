@@ -119,6 +119,7 @@ table missing from a new installation; a database closed while saving; a wrongly
 - **Modules are separate jobs.** One failure stops nobody else. Walks stay split into groups of under 90 minutes.
 - **It continues where it stopped.** A small record holds, for each item: version, commit, run, result, kind of evidence, date. A finished item is not repeated.
 - **Reuse** follows the CI evidence rules, and only for automated modules. A walk is reused only if nothing its page depends on has changed, and is then marked **E**, not **I**.
+- **Pictures** are taken in sessions that walk anyway. A page that was only looked at counts as **V** or **E**, never **I**: [the four levels](../TESTING_AND_ASSURANCE.md#looking-and-using-four-levels).
 - **Order:** M1, M5, M6 first, because lost data matters most; then M4, M3, M2; then the rest. M16 can run beside them.
 - **Keeping:** pictures and logs 90 days in GitHub. The report, tables and chosen pictures go into the repository.
 - **Second look:** someone who did not make a finding or picture checks a sample. Here that can be the other development agent.

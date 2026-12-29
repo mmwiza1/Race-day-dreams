@@ -1,0 +1,85 @@
+== g-run-discard seed=hybrid android allow=1
+host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Run now
+stap:Free run
+wait:8
+stap:Discard run
+wait:1
+shot:g-run-discard
+tap:Keep recording
+wait:1
+shot:g-run-kept
+stap:Discard run
+wait:1
+tapn:2:Discard run
+wait:3
+shot:g-run-gone
+== g-weight-delete seed=hybrid
+tab:Home
+stap:Add weight
+wait:1
+maybe:Record a measurement
+wait:1
+field:1
+clear
+type:71.5
+hide
+stap:Save
+wait:2
+pages:g-weight-list:3
+stap:Delete
+wait:1
+shot:g-weight-delete
+== g-pb-delete seed=hybrid
+tab:Strength
+stap:PBs
+stap:Historical
+stap:Add historical PB
+wait:1
+pages:g-pb-form:3
+== g-diagnostics seed=hybrid
+nav:Settings
+stap:Data and storage
+stap:Clear diagnostic history
+wait:1
+shot:g-diagnostics-clear
+== g-preview-delete seed=hybrid
+tab:Strength
+stap:Gym programme
+wait:2
+pages:g-programme:4
+maybe:Change future workouts
+wait:2
+pages:g-change:3
+== g-block-remove seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build a workout
+wait:1
+stap:Plan by time or blocks
+wait:1
+stap:Add block
+wait:1
+stap:Save block
+wait:1
+pages:g-block:3
+stap:Remove block
+wait:1
+shot:g-block-remove
+== g-scale seed=hybrid
+tab:Strength
+stap:Bouldering
+wait:2
+stap:Add a gym's grades or colours
+wait:1
+pages:g-scale:3
+stap:Save grades
+wait:1
+shot:g-scale-invalid
+== g-early seed=hybrid
+tab:Strength
+tap:Gym now
+wait:1
+pages:g-gymnow:4

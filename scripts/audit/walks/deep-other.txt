@@ -49,6 +49,7 @@ nav:Settings
 stap:Data and storage
 stap:Choose backup to restore
 wait:3
+a host:picker
 i sysdump
 shot:restore-picker
 == deep-routine seed=hybrid

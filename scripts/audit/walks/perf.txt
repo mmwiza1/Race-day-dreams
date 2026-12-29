@@ -1,0 +1,12 @@
+== perf-small seed=empty android
+stap:Record my runs
+relaunch
+perf:small
+
+== perf-medium seed=hybrid android
+open
+perf:medium
+
+== perf-large seed=years android
+open
+perf:large

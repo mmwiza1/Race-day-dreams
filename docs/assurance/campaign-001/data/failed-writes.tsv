@@ -1,0 +1,10 @@
+case	tried	data whole	retry works	note
+Restore, a write refused	200 of 1040 writes	200 of 200	true	
+Restore, SQLite says full	1	true	true	SQLiteException: [SQLITE_ERROR] SQL error or missing database (cannot rollback - no transaction is active)
+Start a workout	2 writes	2 of 2	true	
+Add an exercise	2 writes	2 of 2	true	
+Save set 1	3 writes	3 of 3	true	
+Save set 2	3 writes	3 of 3	true	
+Save set 3	3 writes	3 of 3	true	
+Finish the workout	3 writes	3 of 3	true	
+Killed during a restore	24 moments	24 of 24	true	old data kept 17, new data complete 7

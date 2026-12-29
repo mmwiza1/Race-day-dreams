@@ -6,7 +6,8 @@ nav:Settings
 stap:Data and storage
 stap:Choose backup to restore
 wait:4
-tap:hybrid-5-years
+a host:picker
+tapx:hybrid-5-years.zip
 wait:4
 shot:restore-ask-five
 maybe:Validate and replace

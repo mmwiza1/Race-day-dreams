@@ -1,0 +1,74 @@
+session	block	board line kept as	shown target	not kept	nearest exercise
+R3 5 December	Block 1	Incline Dumbbell Press	10/8/6/4		
+R3 5 December	Block 1	Rear-Delt Fly	12-14 STANDARD		
+R3 5 December	Block 2	Slider Lateral Lunge	6-8 EACH_SIDE		alias Adductor Slider
+R3 5 December	Block 2	Clamshell	12-12 EACH_SIDE		
+R3 5 December	Block 2	Seated Rope Pull	no target	20 without a unit; optional exercise	
+R3 5 December	Block 3	Zottman Curl	8-10 STANDARD		
+R3 5 December	Block 3	Bulgarian Split Squat	8-10 EACH_SIDE		
+R3 5 December	Block 4	Kettlebell Tandem-Stance Around-the-Body Pass	10-10 EACH_DIRECTION		alias Tightrope Rotation
+R3 5 December	Block 4	Tall-Kneeling Overhead Press	8-10 STANDARD		
+R3 5 December	Trial by Fire	Single-Leg Wall Sit	60 s	choose one of four	
+R3 5 December	Trial by Fire	Plank	no target	choose one of four	
+R3 5 December	Trial by Fire	Anchored Band Flutter Kick	60 s	flutter then hold; band set-up not known	
+R3 5 December	Trial by Fire	Plate Squat to Overhead Press	no target	minutes, not repetitions; two weights	
+R4 11 December	Block 1	Double-Elevated Single-Leg Hip Thrust	10-12 EACH_SIDE		
+R4 11 December	Block 1	Air Bike	no target	6-8 without a unit	
+R4 11 December	Block 2	Medicine Ball Dead Bug	16-20 EACH_SIDE	total or each side	
+R4 11 December	Block 2	Incline Dumbbell Press	3/8	warm-up set; retest of the most weight for 8	
+R4 11 December	Block 3	Face Pull	10-12 STANDARD		
+R4 11 December	Block 3	Kettlebell Swing	10-12 STANDARD		
+R4 11 December	Block 4	Trap-Bar Deadlift	5-7 STANDARD		
+R4 11 December	Block 4	Dumbbell Thruster	10-12 STANDARD		
+R4 11 December	Block 5	Dumbbell Row	6-8 EACH_SIDE		
+R4 11 December	Block 5	Seated Rope Pull	no target	20 without a unit	
+R4 11 December	Finisher	Overhead March	no target	one or the other	
+R4 11 December	Finisher	Jump Squat to Alternating Jump Lunge	no target	one or the other	
+R5 21 December	Block 1	Bench Bird Dog Row	8-8 EACH_SIDE		on a bench
+R5 21 December	Block 1	Kettlebell Sumo Deadlift	8-8 STANDARD		
+R5 21 December	Block 1	Plate-Weighted Dead Bug	20-20 EACH_SIDE	total or each side	
+R5 21 December	Block 2	Banded Pause Squat	10-10 STANDARD		
+R5 21 December	Block 2	Standing Dumbbell Arnold Press	10-10 STANDARD		
+R5 21 December	Block 2	Dumbbell Curl	10-10 STANDARD		
+R5 21 December	Block 3	Single-Arm Dumbbell Bench Press	8-8 EACH_SIDE		
+R5 21 December	Block 3	Reverse Lunge	8-8 EACH_SIDE	16 alternating becomes 8 each side	
+R5 21 December	Block 3	Ski Ergometer	100.0 m		
+R5 21 December	Core	Dynamic Plank Leg Raise	10-10 EACH_SIDE		
+R5 21 December	Core	Side V-Up	10-10 EACH_SIDE		
+R5 21 December	Core	Bicycle Crunch	10-10 EACH_SIDE		
+R5 21 December	Finisher	Kettlebell Swing	no target		
+R5 21 December	Finisher	Medicine-Ball Slam	no target		
+R1 23 December	Block 1	Back Squat	10/8/6/8/10		
+R1 23 December	Block 1	Single-Arm Kettlebell Gorilla Row	8-8 EACH_SIDE		
+R1 23 December	Block 1	Medicine-Ball Slam	10-10 STANDARD		
+R1 23 December	Block 2	Dumbbell Split Squat	8-8 EACH_SIDE		
+R1 23 December	Block 2	Single-Arm Dumbbell Bench Press	8-8 EACH_SIDE		
+R1 23 December	Block 2	Kettlebell Swing	10-10 STANDARD		
+R1 23 December	Block 3	Single-Leg Glute Bridge	10-10 EACH_SIDE		
+R1 23 December	Block 3	Arnold Press	8-8 STANDARD		
+R1 23 December	Finisher	Plank Shoulder Tap	2/4/6/8/6/4/2		
+R1 23 December	Finisher	Jumping Jack	2/4/6/8/6/4/2		
+R1 23 December	Finisher	V-Up	2/4/6/8/6/4/2		
+R2 28 December	Block 1	Dumbbell Row	6-8 EACH_SIDE		no row with a hand on a chest-height box
+R2 28 December	Block 1	Dumbbell Split Squat	8-8 EACH_SIDE		
+R2 28 December	Block 1	Medicine-Ball Slam	10-10 STANDARD		
+R2 28 December	Block 2	Trap-Bar Deadlift	8/6/4/6/8		
+R2 28 December	Block 2	Lateral Raise	10-10 STANDARD		
+R2 28 December	Block 2	Timed Standing Rope Pull	20 s		
+R2 28 December	Block 3	Dumbbell Thruster	10-10 STANDARD		
+R2 28 December	Block 3	Pull-Up	6-6 STANDARD		
+R2 28 December	Block 3	Dumbbell Bench Press	8-8 STANDARD		
+R2 28 December	Core HIIT	Kettlebell Swing	no target		
+R2 28 December	Core HIIT	Bodyweight Reverse Lunge	no target		
+R2 28 December	Core HIIT	Plank	30 s		
+R6 29 December	Block 1	Bench Press	10/8/6/8/10		
+R6 29 December	Block 1	Kettlebell Goblet Squat	15-15 STANDARD		no band around the knees
+R6 29 December	Block 1	Medicine-Ball Slam	6-6 STANDARD	optional exercise	
+R6 29 December	Block 2	Bulgarian Split Squat	6-8 EACH_SIDE		barbell split squat with both feet down is missing
+R6 29 December	Block 2	Dumbbell Row	10-10 EACH_SIDE		
+R6 29 December	Block 2	Ski Ergometer	20 s	bike, SkiErg or rope	
+R6 29 December	Block 3	Romanian Deadlift	8-8 STANDARD		
+R6 29 December	Block 3	Dumbbell Shoulder Press	8-8 STANDARD		variation not stated
+R6 29 December	Finisher	Plank	20 s		
+R6 29 December	Finisher	Bicycle Crunch	no target		
+R6 29 December	Finisher	Heel-Touch Crunch	no target		

@@ -1,0 +1,55 @@
+# Campaign 001: the app closed by itself on iPhone while the new plan was scrolled (run 52538341197). The same steps, with and without Apple's page check.
+== crash-1 seed=hybrid audit
+tab:Plan
+pages:crash-1-before:5
+top
+stap:Generate my programme
+wait:12
+pages:crash-1-plan:6
+top
+pages:crash-1-again:6
+== crash-2 seed=hybrid
+tab:Plan
+pages:crash-2-before:5
+top
+stap:Generate my programme
+wait:12
+pages:crash-2-plan:6
+top
+pages:crash-2-again:6
+== crash-3 seed=hybrid audit
+tab:Plan
+pages:crash-3-before:5
+top
+stap:Generate my programme
+wait:12
+pages:crash-3-plan:6
+top
+pages:crash-3-again:6
+== crash-4 seed=hybrid
+tab:Plan
+pages:crash-4-before:5
+top
+stap:Generate my programme
+wait:12
+pages:crash-4-plan:6
+top
+pages:crash-4-again:6
+== crash-5 seed=hybrid audit
+tab:Plan
+pages:crash-5-before:5
+top
+stap:Generate my programme
+wait:12
+pages:crash-5-plan:6
+top
+pages:crash-5-again:6
+== crash-6 seed=hybrid
+tab:Plan
+pages:crash-6-before:5
+top
+stap:Generate my programme
+wait:12
+pages:crash-6-plan:6
+top
+pages:crash-6-again:6

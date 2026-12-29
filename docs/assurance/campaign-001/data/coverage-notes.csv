@@ -1,0 +1,62 @@
+id,platform,disposition,evidence
+J01,Android,Walked to the end,"Walk start: set-up, plan"
+J02,Android,Walked to the end,"Walk start: start-gym, strength home without running questions"
+J03,Android,Walked to the end,"Walk start: start-climb, first session"
+J04,Android,Walked to the end,Every part restores a 26-week history first; plan built after it
+J05,Android,Walked to the end,"Walk run: recorded, paused, saved, detail, corrected. Simulated positions"
+J06,Android,Walked to the end,"5.0 km in 32:00 saved: 102 runs became 103, pace right, there after a restart (run 52596421973)"
+J07,Android,Walked to the end,"Walks q-gen, r39: made, started, finished, seen in Progress"
+J08,Android,Walked to the end,"Walk conditioning: built, timed block, end, favourite"
+J09,Android,Walked in part,Logged and opened on screen; the deletion's effect by storage test
+J10,Android,Walked to the end,"Walk programme: made, previewed, started"
+J11,Android,Walked to the end,"Walk goals: added, paused, archived, delete asked. The plan hardly changes (C1-01)"
+J12,Android,Walked to the end,"Walk season: races, dates, warning"
+J13,Android,Walked to the end,"Set-up, overview, stations, pacing, practice with a run and a station"
+J14,Android,Covered by automated tests only,Needs a race in the past; storage tests
+J15,Android,Walked to the end,"Walk check-in: tired, change taken, undone"
+J16,Android,Walked to the end,"Weekly review and note, kept and undone"
+J17,Android,Walked to the end,"Search, filters, guide, progress, exclude"
+J18,Android,Walked to the end,"Session, problem, project, review, history"
+J19,Android,Walked to the end,"Moved, same day refused, skipped"
+J20,Android,Walked to the end,Run and gym workout offered again after the app was stopped
+J21,Android,Walked in part,"Back up and restore walked in every part; erase: question opened, kept. Erasing by tests"
+J22,Android,Walked to the end,"Set up, placed on the launcher, opened a page"
+J23,Android,Walked to the end,Signed updates on an emulator: 25G-DATA.md
+J24,Android,Walked in part,Invented readings and permission page. Real Health Connect needs a phone
+J25,Android,Covered by automated tests only,Simulated seasons: 25E-COACHING.md
+J26,Android,Walked to the end,"Largest text, dark and small phone on the main pages"
+J27,Android,Walked in part,Report opened and clearing asked; nothing sent anywhere
+J28,Android,Walked to the end,"Five years of data: start, history, month, Progress"
+S122,Android,Covered by automated tests only,Failed writes: 200 of 200 handled in tests
+S122,iPhone,Covered by automated tests only,Same shared code; failed writes in tests
+S223,Android,Read in the source only,No athlete can reach it
+S103,Android,Not verified,"Needs sleep or heart readings, which backups leave out; check on a phone"
+J04,iPhone,Walked to the end,The walks start with a 26-week history placed in the app; run plan and strength programme built after it
+J05,iPhone,Walked to the end,"Recorded, paused, away to the Home Screen and back, saved, corrected. Simulated positions"
+J07,iPhone,Walked to the end,"Made, started, set saved, finished early, seen again after a restart"
+J08,iPhone,Walked in part,"Built with blocks, started, first block; end of the block not reached by the walk"
+J09,iPhone,Walked to the end,"Form and draft; a recorded workout edited; one deleted, 78 to 77 workouts, still 77 after a restart"
+J10,iPhone,Walked to the end,"Made, previewed, started, seen in Plan and Calendar"
+J11,iPhone,Walked to the end,"Added, paused, archived, delete asked. The plan hardly changes (C1-01)"
+J12,iPhone,Walked to the end,"Races, warning, priority, countdown to the main race"
+J13,iPhone,Walked to the end,"All five pages, practice reviewed and started"
+J14,iPhone,Covered by automated tests only,Needs a race in the past; storage tests
+J15,iPhone,Walked to the end,"Very tired: rest taken for the run, shown on Home, undo offered"
+J16,iPhone,Walked to the end,"Review opened from Home and Progress, with and without a plan"
+J17,iPhone,Walked to the end,"Search, filters, guide, progress, exclude and restore"
+J19,iPhone,Walked to the end,"Moved, same day refused, skipped, seen in Plan"
+J20,iPhone,Walked to the end,Run and gym workout offered again after a restart
+J22,iPhone,Covered by automated tests only,Widgets need a signed build; the set-up page in the app was walked
+J23,iPhone,Covered by automated tests only,No signed iPhone build exists; every change of the database by tests
+J24,iPhone,Walked in part,Invented readings on all health pages; Apple's permission question needs a phone
+J25,iPhone,Covered by automated tests only,Simulated seasons: 25E-COACHING.md
+J26,iPhone,Walked to the end,"Largest text, dark and small phone on the main pages (C1-37)"
+J27,iPhone,Walked in part,Report opened and clearing asked; nothing sent anywhere
+J28,iPhone,Walked to the end,"Five years of data: Home, Calendar, Progress"
+J01,iPhone,Walked to the end,"Goal, approach, week, review, plan of 13 weeks for a half marathon; still there after a restart"
+J02,iPhone,Walked to the end,"Start without a running question; Home, Plan, Calendar, Progress and Strength as they are when empty; programme made in another walk"
+J03,iPhone,Walked to the end,"Session started, problem added, reviewed and saved: one in the storage"
+J18,iPhone,Walked to the end,"Session saved in one walk, project and grades in others"
+J06,iPhone,Walked to the end,"5.0 km in 32:00 saved: 102 runs became 103, 6:24 a kilometre, in the history after a restart (run 52601541779)"
+J21,iPhone,Walked in part,"Complete backup saved to the phone and the app erased, on screen. A small test file restored and a damaged one refused, on screen, by the release tests (run 52511149099). A full history through Apple's file window: not verified"
+S197,iPhone,Covered by automated tests only,"Question, result and refusal passed on screen in the release tests (run 52511149099) with a small file; not reached by the walks"

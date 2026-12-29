@@ -19,7 +19,7 @@ pages:q-gym-create:2
 stap:Train for a race
 a stap:Looks right
 i wait:1
-stapx:Half Marathon
+stap:Half Marathon
 stap:Continue
 wait:1
 stap:Continue

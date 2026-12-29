@@ -12,3 +12,13 @@ local.properties
 .env
 
 __pycache__/
+
+# Raw output of walks and downloads. Keep it outside the repository: docs/DEVELOPMENT_WORKFLOW.md, "Raw test output"
+/walks/
+/*.zip
+/*.log
+walk-android-*/
+walk-ios-*/
+*.xcresult/
+*.ipa
+*.hprof

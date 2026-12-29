@@ -1,0 +1,124 @@
+# Campaign 001: the last pages without a picture, with the wording of earlier walks corrected.
+== g-discard seed=hybrid allow=1
+host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Run now
+a stap:Free run
+i maybe:Start recording
+wait:8
+stap:Finish & save
+wait:1
+shot:z-run-finish-ask
+tap:Discard run
+wait:1
+shot:z-run-discard
+tap:Keep recording
+wait:1
+stap:Finish & save
+wait:1
+tap:Discard run
+wait:1
+tap:Discard run
+wait:3
+pages:z-run-gone:2
+tab:Calendar
+tap:List
+wait:1
+shot:z-run-not-in-list
+== g-extra seed=active
+tab:Strength
+tap:Gym now
+stap:Generate a workout
+stap:Review suggested workout
+wait:4
+stap:Start this workout
+wait:4
+top
+stap:Actual load
+type:60
+hide
+stap:Actual repetitions
+type:10
+hide
+stap:Save actual set
+wait:2
+stap:Finish and save workout
+wait:1
+tap:Finish early and save
+wait:3
+pages:z-extra-summary:6
+stap:Keep as extra
+wait:1
+shot:z-extra-ask
+== g-timer seed=live android allow=1
+tab:Strength
+stap:Review workout
+wait:2
+maybe:Review unfinished workout
+wait:2
+stap:Resume workout
+wait:2
+stap:Start rest timer
+wait:2
+shot:z-rest-running
+home
+shell:sleep 1; cmd statusbar expand-notifications; sleep 2
+shot:z-rest-notification
+shell:cmd statusbar collapse
+== g-blocks1477 seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Ready-made structures
+wait:1
+pages:z-structures:3
+top
+stap:14, 7, 7
+wait:1
+pages:z-blocks:4
+== g-measure seed=hybrid
+tab:Progress
+stap:Health and recovery
+wait:2
+stap:Details ›
+wait:2
+pages:z-measure:4
+== g-weight900 seed=hybrid
+tab:Home
+stap:Add weight
+wait:1
+maybe:Record or view history
+stap:Body weight (kg)
+type:900
+hide
+stap:Save body-weight measurement
+wait:1
+shot:z-weight-ask
+tap:Change it
+wait:1
+shot:z-weight-changed
+== g-rest seed=hybrid
+tab:Plan
+stap:Generate my programme
+wait:12
+tab:Home
+stapx:Not feeling 100%
+wait:1
+stap:Very tired
+stap:See suggestions
+wait:3
+top
+stap:Rest instead
+wait:2
+pages:z-rested:3
+maybe:Undo
+wait:2
+shot:z-rest-undone
+== g-close-races seed=hybrid
+tab:Home
+stap:Your races
+wait:2
+stap:Your options
+wait:1
+pages:z-races-options:3

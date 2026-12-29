@@ -7,9 +7,10 @@ nav:Settings
 stap:Data and storage
 stap:Choose backup to restore
 wait:4
+a host:picker
 shot:picker
 dump
-tap:hybrid-26-weeks
+tapx:hybrid-26-weeks.zip
 wait:4
 shot:restore-ask
 maybe:Validate and replace

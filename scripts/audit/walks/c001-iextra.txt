@@ -1,0 +1,17 @@
+# Campaign 001: baseline pages on iPhone, which are reached from Settings there.
+== baseline-fill seed=hybrid ios
+nav:Settings
+stap:Training
+stap:Review running baseline
+wait:1
+stap:Fill gaps
+wait:1
+pages:baseline-fill:4
+== baseline-assess seed=hybrid ios
+nav:Settings
+stap:Training
+stap:Review running baseline
+wait:1
+stap:Optional baseline assessment
+wait:1
+pages:baseline-assess:4

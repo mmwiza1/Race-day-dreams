@@ -1,0 +1,20 @@
+# Missing-exercise backlog
+
+Exercises an athlete asked for that the catalogue does not have. **They are added together once seven or more are confirmed.** Before adding a line here, search names, other names, equipment versions
+and movement descriptions, so that nothing is added twice.
+
+| Exercise | Asked for in | Nearest in the catalogue | What differs | State |
+| --- | --- | --- | --- | --- |
+| Spartan Rotation | Owner | None under that name | From the owner: dumbbell lifted across the body, alternating sides, with the weight moving from foot to foot, a hip hinge and a controlled turn | **Not confirmed**: the exact technique must be checked first. Close movements exist (woodchops, rotational cleans) and may be the same |
+| Banded kettlebell goblet squat, band just below the knees | R6 | `kettlebell-goblet-squat`, `banded-pause-squat` | Neither has a kettlebell and a band together | Confirmed missing |
+| Three-point row, both feet on the floor, hand on a chest-height box | R2 | `dumbbell-row` (hand and knee on a bench), `standing-single-arm-staggered-stance-dumbbell-row` (no support) | The support | Confirmed missing |
+| Barbell split squat, both feet on the floor | R6 | `stationary-split-squat` (dumbbells), `split-squat` (Bulgarian, rear foot raised) | The barbell | Confirmed missing |
+| Band-assisted pull-up; machine-assisted pull-up and dip | Owner's supplementary brief | `pull-up`, `dip` and their weighted forms | The assistance | **For the owner to decide**: [the proposal](campaign-001/25K-STRENGTH-REQUIREMENTS.md) is one exercise for each kind of help |
+
+**Three confirmed and one waiting for a description. The limit of seven has not been reached.** If the owner agrees to the three assisted exercises, six are confirmed.
+
+The bird dog row in R5 was on a bench with the opposite leg extended, so the catalogue has it (`bench-bird-dog-row`). **Still unknown:** the resistance band flutter in R3. Nobody guesses it.
+
+Searched for and **found**: foot-elevated single-leg hip thrust (`double-elevated-single-leg-hip-thrust`), kettlebell tightrope rotation (`kettlebell-tandem-around-the-body-pass`), adductor sliders
+(`slider-lateral-lunge`), weighted dead bug (`plate-weighted-dead-bug`, `medicine-ball-dead-bug`), standing Arnold press (`standing-dumbbell-arnold-press`), kneeling overhead press
+(`tall-kneeling-overhead-press`), Q-Rope work (`timed-standing-rope-pull`, `seated-rope-pull` and the `q-rope-*` exercises).

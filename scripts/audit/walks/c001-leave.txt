@@ -1,0 +1,188 @@
+# Campaign 001: what is left of unfinished typing after leaving the app. away = the phone needed the memory; swipe = the athlete swiped the app away; closed = stopped and opened.
+== x-log-away seed=hybrid allow=1 android
+tab:Strength
+tap:Log a past workout
+wait:1
+a stap:Log a past workout
+wait:1
+stap:Fill in last
+wait:1
+stap:Save exercise
+wait:2
+pages:x-log-away-before:3
+home
+shell:sleep 2; am kill org.racedaydreams; sleep 1; echo running as $(pidof org.racedaydreams)
+open
+wait:3
+shot:x-log-away-opened
+pages:x-log-away-after:3
+== x-log-swipe seed=hybrid allow=1 android
+tab:Strength
+tap:Log a past workout
+wait:1
+a stap:Log a past workout
+wait:1
+stap:Fill in last
+wait:1
+stap:Save exercise
+wait:2
+pages:x-log-swipe-before:3
+home
+shell:input keyevent KEYCODE_APP_SWITCH; sleep 2; input swipe 540 900 540 60 150; sleep 2; echo running as $(pidof org.racedaydreams); dumpsys activity recents | grep -c 'Recent #.*racedaydreams'
+shot:x-log-swipe-recents
+home
+open
+wait:3
+shot:x-log-swipe-opened
+tab:Strength
+tap:Log a past workout
+wait:1
+a maybe:Log a past workout
+wait:2
+pages:x-log-swipe-after:3
+== x-log-closed seed=hybrid allow=1
+tab:Strength
+tap:Log a past workout
+wait:1
+a stap:Log a past workout
+wait:1
+stap:Fill in last
+wait:1
+stap:Save exercise
+wait:2
+pages:x-log-closed-before:3
+relaunch
+wait:3
+tab:Strength
+tap:Log a past workout
+wait:1
+a maybe:Log a past workout
+wait:2
+pages:x-log-closed-after:3
+== x-build-away seed=hybrid allow=1 android
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Workout name
+type:Audit legs
+hide
+stap:Add exercise
+stap:Back Squat
+wait:1
+stap:Save exercise
+wait:2
+top
+pages:x-build-away-before:3
+home
+shell:sleep 2; am kill org.racedaydreams; sleep 1; echo running as $(pidof org.racedaydreams)
+open
+wait:3
+shot:x-build-away-opened
+pages:x-build-away-after:3
+== x-build-swipe seed=hybrid allow=1 android
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Workout name
+type:Audit legs
+hide
+stap:Add exercise
+stap:Back Squat
+wait:1
+stap:Save exercise
+wait:2
+top
+pages:x-build-swipe-before:3
+home
+shell:input keyevent KEYCODE_APP_SWITCH; sleep 2; input swipe 540 900 540 60 150; sleep 2; echo running as $(pidof org.racedaydreams); dumpsys activity recents | grep -c 'Recent #.*racedaydreams'
+shot:x-build-swipe-recents
+home
+open
+wait:3
+shot:x-build-swipe-opened
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+wait:2
+pages:x-build-swipe-after:3
+== x-build-closed seed=hybrid allow=1
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Workout name
+type:Audit legs
+hide
+stap:Add exercise
+stap:Back Squat
+wait:1
+stap:Save exercise
+wait:2
+top
+pages:x-build-closed-before:3
+relaunch
+wait:3
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+wait:2
+pages:x-build-closed-after:3
+== x-climb-away seed=hybrid allow=1 android
+tab:Strength
+stap:Bouldering
+wait:2
+stap:Start bouldering session
+wait:2
+stap:Add problem
+wait:1
+stap:Save problem
+wait:2
+pages:x-climb-away-before:2
+home
+shell:sleep 2; am kill org.racedaydreams; sleep 1; echo running as $(pidof org.racedaydreams)
+open
+wait:3
+shot:x-climb-away-opened
+pages:x-climb-away-after:3
+== x-climb-swipe seed=hybrid allow=1 android
+tab:Strength
+stap:Bouldering
+wait:2
+stap:Start bouldering session
+wait:2
+stap:Add problem
+wait:1
+stap:Save problem
+wait:2
+pages:x-climb-swipe-before:2
+home
+shell:input keyevent KEYCODE_APP_SWITCH; sleep 2; input swipe 540 900 540 60 150; sleep 2; echo running as $(pidof org.racedaydreams); dumpsys activity recents | grep -c 'Recent #.*racedaydreams'
+shot:x-climb-swipe-recents
+home
+open
+wait:3
+shot:x-climb-swipe-opened
+tab:Strength
+stap:Bouldering
+wait:2
+maybe:Continue
+maybe:Resume
+pages:x-climb-swipe-after:3
+== x-climb-closed seed=hybrid allow=1
+tab:Strength
+stap:Bouldering
+wait:2
+stap:Start bouldering session
+wait:2
+stap:Add problem
+wait:1
+stap:Save problem
+wait:2
+pages:x-climb-closed-before:2
+relaunch
+wait:3
+tab:Strength
+stap:Bouldering
+wait:2
+maybe:Continue
+maybe:Resume
+pages:x-climb-closed-after:3

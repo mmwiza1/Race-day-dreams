@@ -1,16 +1,4 @@
 {
- "ios": [
-  {
-   "name": "r39",
-   "device": "iPhone-17",
-   "walks": "r39"
-  }
- ],
- "android": [
-  {
-   "name": "r39",
-   "api": 35,
-   "walks": "seed r39"
-  }
- ]
+ "ios": [{"name": "backup3", "device": "iPhone-17", "walks": "c001-backup"}],
+ "android": []
 }

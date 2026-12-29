@@ -1,0 +1,60 @@
+# Campaign 001: the rest of the owner's logging journey on Android, by the names the boxes have.
+== o-log seed=hybrid audit
+tab:Strength
+tap:Log a past workout
+wait:1
+a stap:Log a past workout
+wait:1
+stap:Change exercise
+type:Weighted Pull
+hide
+wait:1
+tap:Weighted Pull-Up
+wait:1
+shot:o-chosen
+stap:Weight (kg)
+type:10
+wait:1
+shot:o-weight-keyboard
+stap:Reps
+type:6
+wait:1
+shot:o-reps-keyboard
+hide
+stap:Add set
+wait:1
+shot:o-set-two
+stap:Save exercise
+wait:1
+pages:o-exercise-saved:3
+relaunch
+wait:3
+shot:o-after-close-home
+tab:Strength
+tap:Log a past workout
+wait:1
+pages:o-after-close-form:3
+up
+up
+maybe:Log a past workout
+wait:1
+pages:o-after-close-draft:3
+== o-date seed=hybrid
+tab:Strength
+tap:Log a past workout
+wait:1
+a stap:Log a past workout
+wait:1
+stap:29 December 2026
+wait:1
+shot:o-date-picker
+host:picker
+maybe:Cancel
+wait:1
+stap:Fill in last working weight and reps
+stap:Save exercise
+wait:1
+tap:Set 1 options
+wait:1
+shot:o-set-options
+back

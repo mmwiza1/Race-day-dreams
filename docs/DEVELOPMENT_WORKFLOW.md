@@ -39,10 +39,16 @@ How to meet the standard "Assurance of screens, routes and data" in AGENTS.md at
 | --- | --- |
 | Data-changing journey | `CriticalJourneysTest` with real storage; an iPhone storage test when Apple code writes |
 | Route | A test that opens it with each kind of data it can meet: planned, finished, unfinished, old programme, missing record |
-| Screen | A render on each affected platform at normal and largest text, looked at. Include the platform's own page frame |
+| Screen | A fresh render on each affected platform at normal and largest text, looked at. Include the platform's own page frame. Take it from the ordinary checks first: [the four levels](TESTING_AND_ASSURANCE.md#looking-and-using-four-levels) |
 | Whole journey | A text file for the walkers in `scripts/audit/walks/`, only for affected journeys. `scripts/audit/walks/plan.json` chooses what runs |
 
 Record in the handover which kind of evidence each check is. The walkers start with `audit-walks.yml` and are not a release gate.
+
+### Raw test output
+
+Walk pictures, logs, downloads and build files stay **outside the repository**, for example in the session's scratch folder. GitHub keeps them 90 days. Only three things are committed: the index of the pictures with their
+origin, the pictures a report shows, and the results. `.gitignore` stops the usual names. `test-test-evidence.py` refuses the rest, and any file over 5 MB. Run it before a push with `[skip ci]`, because then nothing
+else will. Look at `git status` before `git add -A`.
 
 ## Which workflow does what
 

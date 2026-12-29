@@ -1,0 +1,17 @@
+id	deliberate fault	domain and storage tests	all unit tests	verdict
+PB-1	A personal best counts a set that is not eligible	Caught (4)		Protected
+UNIT-1	A pound is 0.45 kg	Caught (6)		Protected
+REC-1	GPS points of 90 m accuracy count	Caught (1)		Protected
+REC-2	GPS points saved while paused count twice	Caught (1)		Protected
+COACH-1	A half marathon needs one easy day	Caught (3)		Protected
+STORE-1	A deleted imported run comes back	Caught (2)		Protected
+STORE-2	A programme can change under an open workout	Caught (1)		Protected
+STORE-3	Restoring replaces an open workout	Caught (2)		Protected
+STORE-4	Strength goals are lost on restore	Missed	Caught (2)	Protected
+STORE-5	A second open workout can start	Missed	Missed	The database refuses it as well (one_unfinished_gym_execution)
+STORE-6	A restore with broken links is accepted	Missed	Missed	The database refuses broken links as well (foreign_keys on)
+PB-2	The estimated maximum also uses drop sets	Missed	Missed	Gap
+PB-3	Any odd distance earns a fastest-distance best	Missed	Missed	Gap
+COACH-2	A very hard workout (8 of 10) is not demanding	Missed	Missed	Gap
+COACH-3	Irregular bedtimes are noticed at any size	Missed	Missed	Gap
+MIG-1	The last database step is left out	Missed	Missed	Gap; seen by the new audit test of all older schemas

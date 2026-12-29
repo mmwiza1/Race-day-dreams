@@ -36,11 +36,13 @@ DOCUMENTS = PAPERS + (
     # Walks finished apps and keeps pictures. No build, test or release job reads these files.
     re.compile(r'scripts/audit/.+'),
     re.compile(r'\.github/workflows/audit-walks\.yml'),
+    # Tells git which new files to leave out. Every job starts from a clean copy of what is already in the repository.
+    re.compile(r'\.gitignore'),
 )
 # Every part of the repository somebody has thought about. Anything else is "unclassified" and is never reused past.
 KNOWN = DOCUMENTS + tuple(re.compile(p) for p in (
     r'(app|domain|iosApp|sharedDomain|sharedHealth|sharedStorage|sharedUi|scripts|config|gradle|\.github|artwork|third_party|tools)/.+',
-    r'(build|settings)\.gradle|gradle\.properties|gradlew(\.bat)?|THIRD_PARTY\.md|LICENSE|\.gitignore|\.gitattributes|\.editorconfig',
+    r'(build|settings)\.gradle|gradle\.properties|gradlew(\.bat)?|THIRD_PARTY\.md|LICENSE|\.gitattributes|\.editorconfig',
 ))
 ANDROID, MULTIPLATFORM = '.github/workflows/android.yml', '.github/workflows/multiplatform.yml'
 

@@ -2,7 +2,7 @@
 """Audit only, runs on the Mac: answers the walk runner. Usage: host.py SIMULATOR FOLDER SEEDS
 Commands: reset [seed=empty|keep|NAME] [theme=dark] [text=SIZE] [audit];  url LINK;  location X,Y | route FILE;
 privacy grant|revoke|reset SERVICE;  theme T;  text SIZE;  lock;  memory;  background SECONDS."""
-import os, pathlib, shutil, subprocess, sys, time
+import gzip, os, pathlib, shutil, subprocess, sys, time
 dev, folder, seeds = sys.argv[1], pathlib.Path(sys.argv[2]), pathlib.Path(sys.argv[3])
 APP = "org.racedaydreams.ios"
 
@@ -25,6 +25,9 @@ def reset(opts):
         sim("spawn", dev, "defaults", "delete", APP, ok=True)
         if seed != "empty":
             t = d / "Library/Application Support"; t.mkdir(parents=True, exist_ok=True)
+            if not (seeds / f"{seed}.sqlite").exists():  # A start the workflow did not unpack.
+                packed = pathlib.Path(__file__).resolve().parents[1] / "seeds" / f"{seed}.sqlite.gz"
+                (seeds / f"{seed}.sqlite").write_bytes(gzip.decompress(packed.read_bytes()))
             shutil.copy(seeds / f"{seed}.sqlite", t / "racedaydreams.sqlite")
     sim("ui", dev, "appearance", o.get("theme", "light")); sim("ui", dev, "content_size", {"big": "extra-extra-extra-large", "huge": "accessibility-extra-large"}.get(o.get("text", ""), o.get("text", "large")))
 
