@@ -3010,9 +3010,9 @@ six2-block-1,iPhone,S115,six-live-2,yes,The six gym sessions,Populated,Light,Nor
 six2-block-2,iPhone,S115,six-live-2,yes,The six gym sessions,Populated,Light,Normal,Phone,52557257265,walk-ios-sixb
 six2-block-3,iPhone,S115,six-live-2,yes,The six gym sessions,Populated,Light,Normal,Phone,52557257265,walk-ios-sixb
 six2-block-4,iPhone,S115,six-live-2,yes,The six gym sessions,Populated,Light,Normal,Phone,52557257265,walk-ios-sixb
-health-measure-1,Android,S100 S103,m-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52585907544,walk-android-last
-health-measure-2,Android,S100 S103,m-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52585907544,walk-android-last
-health-measure-3,Android,S100 S103,m-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52585907544,walk-android-last
+health-measure-1,Android,S100,m-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52585907544,walk-android-last
+health-measure-2,Android,S100,m-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52585907544,walk-android-last
+health-measure-3,Android,S100,m-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52585907544,walk-android-last
 restore-ask,Android,S197,seed-hybrid,yes,"None, new athlete",Question before a change,Light,Normal,Phone,52585907544,walk-android-last
 restore-done,Android,S197,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52585907544,walk-android-last
 restored-home,Android,S010,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52585907544,walk-android-last

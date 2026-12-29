@@ -73,7 +73,7 @@ F36,feature,Climbing projects,,Android,Opened in this campaign,3 of its 3 pages 
 F36,feature,Climbing projects,,iPhone,Opened in this campaign,3 of its 3 pages opened,
 F37,feature,Gym colour grades,,Android,Opened in this campaign,1 of its 1 pages opened,
 F37,feature,Gym colour grades,,iPhone,Opened in this campaign,1 of its 1 pages opened,
-F38,feature,Health data,,Android,Opened in this campaign,3 of its 3 pages opened,
+F38,feature,Health data,,Android,Opened in this campaign,2 of its 3 pages opened,
 F38,feature,Health data,,iPhone,Opened in this campaign,2 of its 3 pages opened,
 F39,feature,Weight and height,,Android,Opened in this campaign,3 of its 3 pages opened,
 F39,feature,Weight and height,,iPhone,Opened in this campaign,3 of its 3 pages opened,
@@ -223,7 +223,7 @@ S101,form,Height and healthy-range settings,F39,Android,Opened in this campaign,
 S101,form,Height and healthy-range settings,F39,iPhone,Opened in this campaign,"6 pictures, such as u-body-1",Populated; Saved
 S102,screen,Health,F38,Android,Opened in this campaign,"5 pictures, such as health-1",Populated
 S102,screen,Health,F38,iPhone,Opened in this campaign,"9 pictures, such as health-1",Populated
-S103,screen,Health measure detail,F38,Android,Opened in this campaign,"3 pictures, such as health-measure-1",Populated
+S103,screen,Health measure detail,F38,Android,Not verified,"Needs sleep or heart readings, which backups leave out; check on a phone",
 S103,screen,Health measure detail,F38,iPhone,Not verified,One reading's own page was not opened | One reading's own page was not opened,
 S110,tab,Strength,F19,Android,Opened in this campaign,"74 pictures, such as strength-1",Empty; Interrupted; Largest text; Phone full; Populated; Small phone
 S110,tab,Strength,F19,iPhone,Opened in this campaign,"27 pictures, such as s-strength-1",Interrupted; Largest text; Populated; Small phone

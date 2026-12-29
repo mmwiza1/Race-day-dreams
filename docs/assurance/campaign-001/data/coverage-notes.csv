@@ -30,3 +30,4 @@ J28,Android,Walked to the end,"Five years of data: start, history, month, Progre
 S122,Android,Covered by automated tests only,Failed writes: 200 of 200 handled in tests
 S122,iPhone,Covered by automated tests only,Same shared code; failed writes in tests
 S223,Android,Read in the source only,No athlete can reach it
+S103,Android,Not verified,"Needs sleep or heart readings, which backups leave out; check on a phone"

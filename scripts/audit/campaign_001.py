@@ -40,6 +40,7 @@ PAGE = collections.defaultdict(set)
 for source in (MAP, NEW):
     for s, names in source.items():
         for n in names.split(): PAGE[n].add(s)
+PAGE["health-measure"] = {"S100"}  # the tile of body weight opens the weight page, not a health reading
 def pages(n): return PAGE.get(n) or PAGE.get(stem(n)) or set()
 def state(n):
     for w, t in (("invalid", "Invalid input"), ("wrong", "Invalid input"), ("error", "Invalid input"), ("missing", "Invalid input"), ("full", "Phone full"), ("empty", "Empty"), ("ask", "Question before a change"), ("discard", "Question before a change"), ("delete", "Question before a change"), ("saved", "Saved"), ("paused", "Paused"), ("recover", "Interrupted"), ("restart", "After a restart"), ("relaunch", "After a restart"), ("killed", "Interrupted"), ("live", "Active workout"), ("years", "Five years of data")):
