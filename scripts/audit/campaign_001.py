@@ -74,6 +74,6 @@ if __name__ == "__main__":
         w = csv.DictWriter(f, [k for k in rows[0] if k != "file"], lineterminator="\n", extrasaction="ignore"); w.writeheader(); w.writerows(rows)
     seen = collections.defaultdict(set)
     for r in rows: [seen[r["platform"]].add(s) for s in r["screens"].split()]
-    cover = [r for r in csv.DictReader(open(f"{ROOT}/docs/assurance/coverage.csv")) if r["type"] not in ("feature", "journey")]
+    cover = [r for r in csv.DictReader(open(f"{ROOT}/docs/assurance/coverage.csv")) if r["type"] not in ("feature", "journey") and r["id"][0] != "D"]
     for p in ("Android", "iPhone"):
         k = p.lower() + "_last_evidence"; print(p, "not opened yet:", " ".join(r["id"] for r in cover if r["id"] not in seen[p] and r[k] != "Not applicable"))

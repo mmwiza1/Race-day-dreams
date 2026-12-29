@@ -42,7 +42,7 @@ def main():
         stem = r["picture"].rsplit("-", 1)[0] if r["picture"].rsplit("-", 1)[-1].isdigit() else r["picture"]
         names[r["platform"]].add(stem)
         for s in r["screens"].split(): seen[r["platform"]][s].append(r)
-    rows = []; base = list(csv.DictReader(open(ROOT / "docs/assurance/coverage.csv"))); notes = HERE / "data/coverage-notes.csv"
+    rows = []; base = [r for r in csv.DictReader(open(ROOT / "docs/assurance/coverage.csv")) if r["id"][0] != "D"]; notes = HERE / "data/coverage-notes.csv"
     note = {(r["id"], r["platform"]): r for r in csv.DictReader(open(notes))} if notes.exists() else {}
     where = collections.defaultdict(list)
     for r in base:

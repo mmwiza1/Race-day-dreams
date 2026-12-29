@@ -2,7 +2,7 @@ id,name,platform,before,Functional correctness,Usability,Information hierarchy,A
 S001,Starting choice,Android,85,86,84,88,84,84,86,85,No difference that changes the score
 S001,Starting choice,iPhone,82,,,,,,,,No picture in this campaign
 S002,Baseline: running you already do,Android,75,82,70,66,78,74,78,75,No difference that changes the score
-S002,Baseline: running you already do,iPhone,71,,,,,,,,No picture in this campaign
+S002,Baseline: running you already do,iPhone,71,72,66,66,76,74,78,71,No difference that changes the score
 S003,Baseline: fill gaps,Android,78,82,74,76,78,80,78,78,No difference that changes the score
 S003,Baseline: fill gaps,iPhone,,,,,,,,,No picture in this campaign
 S004,Baseline: optional assessment,Android,77,82,72,74,74,84,76,77,No difference that changes the score
@@ -16,7 +16,7 @@ S007,Goal setup 3: week,iPhone,,86,82,80,80,82,84,83,Shared form
 S008,Goal setup 4: review and verdict,Android,81,88,82,84,82,88,84,85,Shared form
 S008,Goal setup 4: review and verdict,iPhone,,88,82,84,80,88,84,84,Shared form
 S009,Date picker,Android,84,86,84,86,84,,84,85,One date field everywhere (UI-04)
-S009,Date picker,iPhone,,,,,,,,,No picture in this campaign
+S009,Date picker,iPhone,,86,84,86,82,,84,85,One date field everywhere (UI-04)
 S010,Home (Today),Android,83,86,84,86,82,82,88,85,Finished work and unfinished work are shown (NAV-08)
 S010,Home (Today),iPhone,81,86,84,86,78,82,84,84,Finished and unfinished work are shown (NAV-08); day number cut with the largest text (C1-37)
 S011,How am I doing (check-in),Android,85,86,86,86,82,,86,85,No difference that changes the score
@@ -289,7 +289,7 @@ S230,Unusual value: check before saving,iPhone,,86,84,84,78,88,84,84,New page
 S231,"Rest instead, and undo",Android,,86,84,84,80,86,84,84,New page
 S231,"Rest instead, and undo",iPhone,,86,84,84,78,86,84,84,New page
 S232,Races too close: options,Android,,86,82,82,80,86,84,83,New page
-S232,Races too close: options,iPhone,,,,,,,,,No picture in this campaign
+S232,Races too close: options,iPhone,,86,82,82,78,86,84,83,New page
 S233,Weekly note with an offered change,Android,,86,82,82,80,84,84,83,New page
 S233,Weekly note with an offered change,iPhone,,86,82,82,78,84,84,83,New page
 S234,"Delete data: what goes, what stays, result",Android,,88,86,86,82,88,84,86,New page

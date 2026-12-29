@@ -5,21 +5,21 @@ Same scale and weights as the 0.35 audit. One reviewer's judgement, to about fiv
 | | Pages scored | Mean | Pages also scored in 0.35 | Their mean now | Their mean in 0.35 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Android | 138 | 83 | 130 | 82.8 | 81.4 |
-| iPhone | 112 | 81 | 98 | 80.7 | 78.7 |
+| iPhone | 115 | 81 | 99 | 80.6 | 78.7 |
 
 A dash means: no score. On iPhone accessibility is two points lower on newly scored pages, because the app can close while something reads the screen (C1-34).
 
 | Page | Android 0.35 | Android now | iPhone 0.35 | iPhone now | Why |
 | --- | ---: | ---: | ---: | ---: | --- |
 | S001 Starting choice | 85 | 85 | 82 | – | iPhone: No picture in this campaign |
-| S002 Baseline: running you already do | 75 | 75 | 71 | – | iPhone: No picture in this campaign |
+| S002 Baseline: running you already do | 75 | 75 | 71 | 71 | No difference that changes the score |
 | S003 Baseline: fill gaps | 78 | 78 | – | – | iPhone: No picture in this campaign |
 | S004 Baseline: optional assessment | 77 | 77 | – | – | iPhone: No picture in this campaign |
 | S005 Goal setup 1: goal | 78 | 85 | 65 | 85 | Android: The shared form replaced the old one (ARCH-01, ACC-01, FUNC-01); iPhone: The shared form replaced the old one (ARCH-01, ACC-01, FUNC-01) |
 | S006 Goal setup 2: approach | 77 | 83 | – | 82 | Android: Shared form; iPhone: Shared form |
 | S007 Goal setup 3: week | 76 | 83 | – | 83 | Android: Shared form; iPhone: Shared form |
 | S008 Goal setup 4: review and verdict | 81 | 85 | – | 84 | Android: Shared form; iPhone: Shared form |
-| S009 Date picker | 84 | 85 | – | – | Android: One date field everywhere (UI-04); iPhone: No picture in this campaign |
+| S009 Date picker | 84 | 85 | – | 85 | Android: One date field everywhere (UI-04); iPhone: One date field everywhere (UI-04) |
 | S010 Home (Today) | 83 | 85 | 81 | 84 | Android: Finished work and unfinished work are shown (NAV-08); iPhone: Finished and unfinished work are shown (NAV-08); day number cut with the largest text (C1-37) |
 | S011 How am I doing (check-in) | 85 | 85 | 84 | 84 | No difference that changes the score |
 | S012 Weekly coaching review | 73 | 82 | 73 | 81 | Android: Knows the history (UX-02); iPhone: Knows the history (UX-02) |
@@ -158,6 +158,6 @@ A dash means: no score. On iPhone accessibility is two points lower on newly sco
 | S223 Old main activity | – | – | – | – | Android: No picture in this campaign |
 | S230 Unusual value: check before saving | – | 84 | – | 84 | Android: New page; iPhone: New page |
 | S231 Rest instead, and undo | – | 84 | – | 84 | Android: New page; iPhone: New page |
-| S232 Races too close: options | – | 83 | – | – | Android: New page; iPhone: No picture in this campaign |
+| S232 Races too close: options | – | 83 | – | 83 | Android: New page; iPhone: New page |
 | S233 Weekly note with an offered change | – | 83 | – | 83 | Android: New page; iPhone: New page |
 | S234 Delete data: what goes, what stays, result | – | 86 | – | 86 | Android: New page; iPhone: New page |

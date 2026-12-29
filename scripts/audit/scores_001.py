@@ -39,7 +39,7 @@ def main():
     num = lambda x: int(x) if x not in ("", "-", None) else None
     out = []
     for r in csv.DictReader(open("docs/assurance/coverage.csv")):
-        if r["type"] != "screen": continue
+        if r["type"] != "screen" or r["id"][0] == "D": continue
         for p, new in (("Android", A), ("iPhone", I)):
             if r[p.lower() + "_last_evidence"] == "Not applicable": continue
             o = old.get((r["id"], p), {}); before = num(o.get("total")); why = ""; got = (r["id"], p) in seen
