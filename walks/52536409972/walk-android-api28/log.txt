@@ -1,0 +1,58 @@
+restarting adbd as root
+
+== seed-hybrid seed=empty android @1798553020
+  g.racedaydreams/.coach.CoachActivity } Status: ok Activity: org.racedaydreams/.coach.CoachActivity ThisTime: 835 TotalTime: 835 WaitTime: 855 Complete
+  .racedaydreams/.coach.CoachActivity } Status: ok Activity: org.racedaydreams/.coach.CoachActivity ThisTime: 755 TotalTime: 755 WaitTime: 1108 Complete
+0,63 147x147 ImageButton C '' desc='Show roots'
+189,101 164x71 TextView 'Recent'
+849,73 126x126 TextView C '' desc='Grid view'
+975,73 105x126 ImageButton C '' desc='More options'
+661,226 250x126 TextView C 'Modified'
+922,226 126x126 ImageView C '' desc='Descending'
+455,1413 169x57 TextView 'No items'
+FAILED seed-hybrid step 11 [tap:hybrid-26-weeks] not found: hybrid-26-weeks
+0,63 147x147 ImageButton C '' desc='Show roots'
+189,101 164x71 TextView 'Recent'
+849,73 126x126 TextView C '' desc='Grid view'
+975,73 105x126 ImageButton C '' desc='More options'
+661,226 250x126 TextView C 'Modified'
+922,226 126x126 ImageView C '' desc='Descending'
+455,1413 169x57 TextView 'No items'
+== r39-live seed=hybrid audit @1798553071
+FAILED r39-live reset no saved data hybrid
+== r39-recover seed=r39 @1798553075
+FAILED r39-recover reset no saved data r39
+== r39-plates seed=r39 @1798553077
+FAILED r39-plates reset no saved data r39
+== r39-discard seed=r39 @1798553079
+FAILED r39-discard reset no saved data r39
+== r39-blocks seed=hybrid audit @1798553083
+FAILED r39-blocks reset no saved data hybrid
+== r39-draft seed=hybrid @1798553086
+FAILED r39-draft reset no saved data hybrid
+== seed-six seed=empty android @1798553088
+  g.racedaydreams/.coach.CoachActivity } Status: ok Activity: org.racedaydreams/.coach.CoachActivity ThisTime: 764 TotalTime: 764 WaitTime: 893 Complete
+  g.racedaydreams/.coach.CoachActivity } Status: ok Activity: org.racedaydreams/.coach.CoachActivity ThisTime: 688 TotalTime: 688 WaitTime: 941 Complete
+FAILED seed-six step 8 [tap:six-sessions] not found: six-sessions
+0,63 147x147 ImageButton C '' desc='Show roots'
+189,101 164x71 TextView 'Recent'
+849,73 126x126 TextView C '' desc='Grid view'
+975,73 105x126 ImageButton C '' desc='More options'
+661,226 250x126 TextView C 'Modified'
+922,226 126x126 ImageView C '' desc='Descending'
+455,1413 169x57 TextView 'No items'
+== six-favourites seed=six-sessions audit @1798553124
+FAILED six-favourites reset no saved data six-sessions
+== six-history seed=six-sessions audit @1798553128
+FAILED six-history reset no saved data six-sessions
+== six-live seed=six-sessions audit @1798553130
+FAILED six-live reset no saved data six-sessions
+== six-live-2 seed=six-sessions @1798553132
+FAILED six-live-2 reset no saved data six-sessions
+== six-edit seed=six-sessions @1798553134
+FAILED six-edit reset no saved data six-sessions
+== six-progress seed=six-sessions @1798553136
+FAILED six-progress reset no saved data six-sessions
+== six-large seed=six-sessions text=huge theme=dark @1798553139
+FAILED six-large reset no saved data six-sessions
+WALKS DONE failed=seed-hybrid,r39-live,r39-recover,r39-plates,r39-discard,r39-blocks,r39-draft,seed-six,six-favourites,six-history,six-live,six-live-2,six-edit,six-progress,six-large

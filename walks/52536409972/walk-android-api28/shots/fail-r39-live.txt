@@ -1,0 +1,7 @@
+508,1345 63x63 View C '' desc='Apps list'
+287,84 506x258 TextView C 'Tuesday, Dec 29' desc='Tuesday, Dec 29'
+35,1408 202x184 TextView C 'Phone' desc='Phone'
+237,1408 202x184 TextView C 'Messages' desc='Messages'
+641,1408 202x184 TextView C 'Chrome' desc='Chrome'
+53,1642 973x147 FrameLayout C '' desc='Search'
+864,1642 147x147 View C '' desc='Voice search'

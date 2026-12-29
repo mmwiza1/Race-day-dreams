@@ -1,0 +1,33 @@
+restarting adbd as root
+
+== seed-six seed=empty android @1798552993
+  daydreams/.coach.CoachActivity } Status: ok LaunchState: COLD Activity: org.racedaydreams/.coach.CoachActivity TotalTime: 1684 WaitTime: 1693 Complete
+  daydreams/.coach.CoachActivity } Status: ok LaunchState: COLD Activity: org.racedaydreams/.coach.CoachActivity TotalTime: 1438 WaitTime: 1440 Complete
+  cedaydreams/.coach.CoachActivity } Status: ok LaunchState: COLD Activity: org.racedaydreams/.coach.CoachActivity TotalTime: 895 WaitTime: 896 Complete
+FAILED seed-six step 15 [tab:Home] no tab Home
+42,273 500x84 TextView 'Make today yours'
+42,389 996x126 TextView 'Choose where to start. You can change it in Settings, and every feature stays available.'
+84,589 390x74 TextView 'Train for a race'
+84,674 861x106 TextView '5K to marathon. A plan built around your goal and your week.'
+84,896 402x74 TextView 'Record my runs'
+84,981 861x106 TextView 'Run when you like. No plan, race or health access needed.'
+84,1203 460x74 TextView 'Focus on strength'
+84,1288 861x159 TextView 'Set up optional strength programming or log your own workouts. No race goal or running profile required.'
+84,1563 359x74 TextView 'Go bouldering'
+84,1648 861x106 TextView 'Time a session, log problems and grades, and see your progress. No running or gym plan needed.'
+43,110 451x74 View '' desc='Race Day Dreams'
+== six-favourites seed=six-sessions audit @1798553107
+FAILED six-favourites reset no saved data six-sessions
+== six-history seed=six-sessions audit @1798553111
+FAILED six-history reset no saved data six-sessions
+== six-live seed=six-sessions audit @1798553114
+FAILED six-live reset no saved data six-sessions
+== six-live-2 seed=six-sessions @1798553117
+FAILED six-live-2 reset no saved data six-sessions
+== six-edit seed=six-sessions @1798553120
+FAILED six-edit reset no saved data six-sessions
+== six-progress seed=six-sessions @1798553123
+FAILED six-progress reset no saved data six-sessions
+== six-large seed=six-sessions text=huge theme=dark @1798553126
+FAILED six-large reset no saved data six-sessions
+WALKS DONE failed=seed-six,six-favourites,six-history,six-live,six-live-2,six-edit,six-progress,six-large

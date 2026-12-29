@@ -1,0 +1,7 @@
+0,63 147x147 ImageButton C '' desc='Show roots'
+189,101 164x71 TextView 'Recent'
+849,73 126x126 TextView C '' desc='Grid view'
+975,73 105x126 ImageButton C '' desc='More options'
+661,226 250x126 TextView C 'Modified'
+922,226 126x126 ImageView C '' desc='Descending'
+455,1413 169x57 TextView 'No items'
