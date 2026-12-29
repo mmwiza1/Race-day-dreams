@@ -5,7 +5,7 @@ wait:1
 stap:Log a past workout
 wait:1
 shot:k-log-light
-stap:Find an exercise
+stap:Change exercise
 wait:1
 shot:k-choose-light-open
 type:press
@@ -14,14 +14,14 @@ shot:k-choose-light-keyboard
 hide
 wait:1
 shot:k-choose-light
-== k-choose-dark seed=hybrid theme=DARK
+== k-choose-dark seed=hybrid theme=dark
 tab:Strength
 tap:Log a past workout
 wait:1
 stap:Log a past workout
 wait:1
 shot:k-log-dark
-stap:Find an exercise
+stap:Change exercise
 wait:1
 shot:k-choose-dark-open
 type:press
@@ -37,7 +37,7 @@ wait:1
 stap:Log a past workout
 wait:1
 shot:k-log-large
-stap:Find an exercise
+stap:Change exercise
 wait:1
 shot:k-choose-large-open
 type:press
@@ -53,7 +53,7 @@ wait:1
 stap:Log a past workout
 wait:1
 shot:k-log-small
-stap:Find an exercise
+stap:Change exercise
 wait:1
 shot:k-choose-small-open
 type:press
@@ -68,7 +68,7 @@ tap:Log a past workout
 wait:1
 stap:Log a past workout
 wait:1
-stap:Find an exercise
+stap:Change exercise
 type:squat and press
 wait:1
 hide
@@ -89,7 +89,7 @@ tap:Log a past workout
 wait:1
 stap:Log a past workout
 wait:1
-stap:Find an exercise
+stap:Change exercise
 type:Weighted Pull-Up
 hide
 stap:Weighted Pull-Up
