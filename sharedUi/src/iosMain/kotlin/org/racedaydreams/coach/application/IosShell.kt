@@ -43,6 +43,7 @@ import org.racedaydreams.coach.theme.roles
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.settings.AccentColour
 import org.racedaydreams.domain.settings.ColourDiscipline
+import org.racedaydreams.domain.strength.TechniqueIllustrations
 import org.racedaydreams.recording.RecordingFinalisation
 import platform.CoreGraphics.CGRectMake
 import platform.Foundation.NSProcessInfo

@@ -123,6 +123,7 @@ internal fun IosRouteScreen(
                 onRestoreFailed = { services.restoreOutcome(BackupText.restoreFailed(it)) },
                 lastOpened = services.settingsSection,
                 openWidgets = { nav.open(IosRoute.Widgets) },
+                openExercises = { nav.open(IosRoute.Exercises) },
                 deleteData = services.deleteData,
                 training = {
                     ActionGroup(null) {

@@ -61,7 +61,7 @@ class Parity0351Test {
         ClimbingSession(id, start, utc, 3600, "", "", emptyList())
 
     @Test
-    fun settingsHasTheNineCategoriesInOrder() {
+    fun settingsHasTheTenCategoriesInOrder() {
         assertEquals(
             listOf(
                 "Training",
@@ -70,16 +70,21 @@ class Parity0351Test {
                 "Appearance",
                 "Widgets",
                 "Training words",
+                "Exercise Library",
                 "Data and storage",
                 "Privacy, safety and licences",
                 "App updates",
             ),
             SettingsCategory.entries.map { it.title },
         )
-        assertEquals(9, SettingsCategory.entries.map { it.tag }.toSet().size)
-        assertEquals(9, SettingsCategory.entries.map { it.glyph }.toSet().size)
+        assertEquals(10, SettingsCategory.entries.map { it.tag }.toSet().size)
+        assertEquals(10, SettingsCategory.entries.map { it.glyph }.toSet().size)
         assertEquals(
-            listOf(SettingsCategory.WIDGETS, SettingsCategory.TRAINING_WORDS),
+            listOf(
+                SettingsCategory.WIDGETS,
+                SettingsCategory.TRAINING_WORDS,
+                SettingsCategory.EXERCISES,
+            ),
             SettingsCategory.entries.filter { it.opensPage },
         )
     }

@@ -32,6 +32,12 @@ enum class SettingsCategory(
         Glyph.BOOK,
         opensPage = true,
     ),
+    EXERCISES(
+        "Exercise Library",
+        "Search exercises, with pictures, guides and muscle maps",
+        Glyph.DUMBBELL,
+        opensPage = true,
+    ),
     DATA("Data and storage", "Backup, restore, recording storage and diagnostics", Glyph.LIST),
     PRIVACY(
         "Privacy, safety and licences",
