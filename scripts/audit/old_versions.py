@@ -2,6 +2,7 @@
 """Audit only: real updates from published versions to the audited one, on a rootable emulator.
 
 Usage: old_versions.py OUT SEED.tar.gz each VERSION...   every version straight to app.apk
+       old_versions.py OUT SEED.tar.gz data VERSION...   the same with invented data, naming each changed row
        old_versions.py OUT SEED.tar.gz chain VERSION...  one phone, updated through every version
 
 `each` first runs the release's own check (verify-signed-upgrade.sh: invented data in every table that
@@ -96,7 +97,32 @@ def named(v):
                             if row not in y[n]["tables"][t]["rows"]: log(f"  CHANGED {a.name} to {b.name} {t}: {row[:300]}"); [log(f"       now {z[:300]}") for z in y[n]["tables"][t]["rows"] if z[:30] == row[:30]]
 def version(s): return next(d["user_version"] for n, d in s["databases"].items() if n.endswith(".db"))
 run("adb", "root"); run("adb", "wait-for-device"); results = []
-if MODE == "each":
+def differs(a, b):
+    """Every existing row that is no longer there word for word. The data is invented, so it may be printed."""
+    x, y = (json.load(open(OUT / (n + ".json")))["databases"] for n in (a, b)); out = []
+    for n in x:
+        for t, rows in x[n]["tables"].items():
+            there = y.get(n, {"tables": {}})["tables"].get(t)
+            if there is None: out.append(f"{t}: table gone"); continue
+            wide = len(rows["columns"]); now = {json.dumps(json.loads(r)[:wide], ensure_ascii=False) for r in there["rows"]}
+            for r in rows["rows"]:
+                if json.dumps(json.loads(r), ensure_ascii=False) in now: continue
+                k = json.loads(r); same = [json.loads(z) for z in now if json.loads(z)[:1] == k[:1]]
+                grew = t == "settings" and k[0] == "coaching.seen.notes" and any(str(z[1]).startswith(k[1]) for z in same)
+                out.append(f"{t}: {'notes list grew, old entry kept' if grew else 'CHANGED ' + r[:200] + ' NOW ' + str(same)[:300]}")
+    return out
+if MODE == "data":  # The invented data in the old version, then the update. The changed rows are named instead of counted.
+    for v in VERSIONS:
+        row = {"version": v}
+        for size in ("whole", "small"):
+            try:
+                begin(v); small_seed(v, size == "whole"); launch(v + " with data"); picture(f"{v}-{size}-old"); sh(f"am force-stop {PKG}"); s, _ = snap("before"); row["schema"] = version(s)
+                update(v, "app.apk"); launch("updated from " + v); picture(f"{v}-{size}-new"); sh(f"am force-stop {PKG}"); snap("after"); ok, text = compare("before", "after")
+                row[size + "_rows"] = sum(len(t["rows"]) for d in s["databases"].values() for t in d["tables"].values()); row[size + "_differs"] = differs("before", "after"); row[size] = "passed" if ok else "DIFFERS: " + text
+                break
+            except Exception as e: row[size] = "FAILED: " + str(e)[:1500]
+        results.append(row); log(json.dumps(row))
+elif MODE == "each":
     for v in VERSIONS:
         t = time.time(); row = {"version": v}
         try:
