@@ -42,7 +42,7 @@ jobs:
       ios: ${{ steps.promote.outputs.ios }}
       provenance: ${{ steps.promote.outputs.provenance }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # The real pull request commit, not GitHub's temporary merge commit: evidence names a commit that stays findable.
           ref: ${{ github.event.pull_request.head.sha }}
@@ -85,7 +85,7 @@ jobs:
             --run "$GITHUB_RUN_ID" --promoted "$PROMOTED"
       - name: Keep the promoted Android app in this run
         if: steps.promote.outputs.android == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Race-Day-Dreams-release-api-35
           path: build/promoted/Race-Day-Dreams-release-api-35/
@@ -93,7 +93,7 @@ jobs:
           overwrite: true
       - name: Keep the promoted upgrade test data in this run
         if: steps.promote.outputs.android == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: upgrade-seed-api-35
           path: build/promoted/upgrade-seed-api-35/
@@ -101,7 +101,7 @@ jobs:
           overwrite: true
       - name: Keep the promoted R8 mapping in this run
         if: steps.promote.outputs.android == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Race-Day-Dreams-release-mapping-api-35
           path: build/promoted/Race-Day-Dreams-release-mapping-api-35/
@@ -109,7 +109,7 @@ jobs:
           overwrite: true
       - name: Keep the promoted iPhone files in this run
         if: steps.promote.outputs.ios == 'true'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: experimental-ios-device-unsigned
           path: build/promoted/experimental-ios-device-unsigned/
@@ -123,19 +123,19 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # The real pull request commit, not GitHub's temporary merge commit: evidence names a commit that stays findable.
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
         with:
           packages: platform-tools
           log-accepted-android-sdk-licenses: false
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       - name: Fetch Gradle
         run: sh scripts/retry.sh 3 ./gradlew --version
       - name: Install compile SDK
@@ -159,7 +159,7 @@ jobs:
         run: ./gradlew --continue :sharedDomain:jvmTest :sharedStorage:jvmTest :sharedHealth:jvmTest :sharedUi:testDebugUnitTest
       - name: Upload host test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: host-test-reports
           path: shared*/build/test-results/
@@ -172,26 +172,26 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # The real pull request commit, not GitHub's temporary merge commit: evidence names a commit that stays findable.
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
         with:
           packages: platform-tools
           log-accepted-android-sdk-licenses: false
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       - name: Fetch Gradle
         run: sh scripts/retry.sh 3 ./gradlew --version
       - name: Install compile SDK
         run: sh scripts/retry.sh 3 sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
       - name: Compile the Android app and every Android test
         run: ./gradlew :app:compileDebugAndroidTestKotlin :app:compileDebugAndroidTestJavaWithJavac :app:lintDebug
-      - uses: actions/cache@v4
+      - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
         with:
           path: ~/.konan
           key: konan-linux-${{ hashFiles('scripts/check-ios-kotlin.sh') }}
@@ -215,20 +215,20 @@ jobs:
       matrix:
         api-level: ${{ fromJSON(needs.release-ready.outputs.levels) }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # The real pull request commit, not GitHub's temporary merge commit: these files may be
           # promoted after the merge, and the commit recorded inside them must stay findable.
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
         with:
           packages: platform-tools
           log-accepted-android-sdk-licenses: false
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       - name: Fetch Gradle
         shell: bash
         run: sh scripts/retry.sh 3 ./gradlew --version
@@ -271,7 +271,7 @@ jobs:
         # canonical capture set grew). Bound a stalled emulator/test so failure logs remain
         # actionable rather than waiting for the six-hour job limit. Owner-approved 45 minutes.
         timeout-minutes: 45
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           #37.2.13 fixes leaked GLES contexts/surfaces/framebuffers on process exit.
           # Pin the official stable patch rather than a moving latest binary.
@@ -295,7 +295,7 @@ jobs:
         # Never reused: it runs on this commit's own build and writes the data for the signed check.
         if: matrix.api-level == 35 && !contains(fromJSON(needs.release-ready.outputs.test_levels), matrix.api-level)
         timeout-minutes: 30
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           emulator-build: 16740729
           emulator-options: -no-window -gpu software -no-snapshot -noaudio -no-boot-anim
@@ -314,7 +314,7 @@ jobs:
         # manual run 47671201424.
         if: matrix.api-level == 35 && contains(fromJSON(needs.release-ready.outputs.test_levels), matrix.api-level)
         timeout-minutes: 40
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           emulator-build: 16740729
           emulator-options: -no-window -gpu software -no-snapshot -noaudio -no-boot-anim
@@ -334,21 +334,21 @@ jobs:
             stat --format='RELEASE_APK_BYTES=%s' app/build/outputs/apk/release/app-release-unsigned.apk
           fi
       - name: Upload verified debug APK
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Race-Day-Dreams-debug-api-${{ matrix.api-level }}
           path: build/distributions/app-debug.apk
       - name: Upload non-debuggable distribution APK
         # Built from the same checkout as the gated debug APK in this job; only API 35's is published.
         if: matrix.api-level == 35
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Race-Day-Dreams-release-api-35
           path: build/distributions/app-release-unsigned.apk
           if-no-files-found: error
       - name: Upload the seeded user data for the signed upgrade check
         if: matrix.api-level == 35
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: upgrade-seed-api-35
           path: build/upgrade-seed/upgrade-seed.tar.gz
@@ -356,14 +356,14 @@ jobs:
       - name: Upload R8 mapping for the distribution APK
         # Needed to read stack traces from the optimised release build.
         if: matrix.api-level == 35
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: Race-Day-Dreams-release-mapping-api-35
           path: app/build/outputs/mapping/release/mapping.txt
           if-no-files-found: error
       - name: Upload actual-build screenshots
         if: contains(fromJSON(needs.release-ready.outputs.test_levels), matrix.api-level)
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: actual-build-screenshots-api-${{ matrix.api-level }}
           path: build/canonical-screenshots/*.png
@@ -382,7 +382,7 @@ jobs:
           PY
       - name: Upload device test reports
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: android-test-reports-api-${{ matrix.api-level }}
           path: |
@@ -393,11 +393,11 @@ jobs:
   formatting:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # The real pull request commit, not GitHub's temporary merge commit: evidence names a commit that stays findable.
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '17'
@@ -412,7 +412,7 @@ jobs:
           python3 scripts/check-unused.py
       - name: Upload actionable formatting patch
         if: failure()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: formatting-patch
           path: build/formatting.patch
@@ -442,7 +442,7 @@ jobs:
       contents: write
       actions: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           ref: ${{ github.head_ref }}
           fetch-depth: 1
@@ -452,7 +452,7 @@ jobs:
           current=true
           test "$(python3 scripts/screenshot-source.py)" = "$(cat docs/screenshots/source.sha256 2>/dev/null)" || current=false
           echo "current=$current" >> "$GITHUB_OUTPUT"
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         if: steps.source.outputs.current == 'false'
         with:
           name: actual-build-screenshots-api-35
@@ -513,7 +513,7 @@ jobs:
       contents: read
       actions: read
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # The real pull request commit, not GitHub's temporary merge commit: evidence names a commit that stays findable.
           ref: ${{ github.event.pull_request.head.sha }}
@@ -555,8 +555,8 @@ jobs:
       group: release-publication
       cancel-in-progress: false
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '17'
@@ -565,18 +565,18 @@ jobs:
           # host-tests, required above, checked every guide and picture of this commit.
           test "$(python3 scripts/screenshot-source.py)" = "$(cat docs/screenshots/source.sha256)"
           python3 scripts/verify-dream-screenshots.py docs/screenshots
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           # The non-debuggable release build from a gated API 35 job (audit D-3), never the debug APK.
           # release-ready puts promoted files in this run under the same names.
           name: Race-Day-Dreams-release-api-35
           path: build/verified-apk
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           # Representative user data written by the gated API 35 job's upgrade-path seeding test.
           name: upgrade-seed-api-35
           path: build/upgrade-seed
-      - uses: actions/download-artifact@v4
+      - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:
           name: experimental-ios-device-unsigned
           path: build/verified-ios/iphoneos-unsigned
@@ -649,7 +649,7 @@ jobs:
         # build), then update in place to the exact signed file below and check data, settings and launch.
         # A failure fails this job before the publish step, so nothing is published or replaced.
         timeout-minutes: 30
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           emulator-build: 16740729
           emulator-options: -no-window -gpu software -no-snapshot -noaudio -no-boot-anim

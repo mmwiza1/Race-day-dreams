@@ -55,15 +55,15 @@ jobs:
     if: "!inputs.called && ((github.event_name == 'pull_request' && github.event.pull_request.draft == true) || (github.event_name == 'workflow_dispatch' && !inputs.rehearse_promotion))"
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '17'
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
         with:
           packages: platform-tools
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       - name: Fetch Gradle
         shell: bash
         run: sh scripts/retry.sh 3 ./gradlew --version
@@ -88,7 +88,7 @@ jobs:
         # main run 45243713104, so allow 20 minutes. This bounds only this draft job. A manual
         # optimised run also builds the R8 optimisedTest APK inside this step.
         timeout-minutes: ${{ inputs.optimised_android && 35 || 20 }}
-        uses: reactivecircus/android-emulator-runner@v2
+        uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         env:
           RDD_OPTIMISED_TESTS: ${{ inputs.optimised_android && 'true' || 'false' }}
           RDD_FOCUSED_CLASSES: org.racedaydreams.coach.Hyrox035ScreenTest,org.racedaydreams.coach.HybridCoaching037ScreenTest,org.racedaydreams.coach.Conditioning034ScreenTest,org.racedaydreams.data.WorkoutBlocksJsonTest,org.racedaydreams.widgets.TrainingWidgetIntegrationTest,org.racedaydreams.coach.QualityOfLife031Test,org.racedaydreams.coach.UserExperience029Test,org.racedaydreams.coach.UserExperience029LayoutTest,org.racedaydreams.coach.HybridCoaching030Test,org.racedaydreams.coach.HybridCoaching030LayoutTest,org.racedaydreams.coach.RaceSeason030Test,org.racedaydreams.data.TestDatabaseTest,org.racedaydreams.data.SharedBackupEnvelopeTest,org.racedaydreams.data.SharedDetailRetentionArchiveTest,org.racedaydreams.data.SharedLegacyFingerprintTest,org.racedaydreams.data.SharedGymExecutionCommandsTest,org.racedaydreams.data.SharedGymAssociationCommandsTest,org.racedaydreams.data.SharedGymExecutionRecordsTest,org.racedaydreams.data.SharedStrengthProgrammingCommandsTest,org.racedaydreams.data.SharedFrozenWorkoutRecordTest,org.racedaydreams.data.SharedStrengthDraftCommandsTest,org.racedaydreams.data.SharedProgrammingArchiveTest,org.racedaydreams.data.SharedGymToolsTest,org.racedaydreams.data.SharedConcreteDraftCodecTest,org.racedaydreams.data.SharedLegacyGymProgrammeTest,org.racedaydreams.data.SharedGymAssociationCodecTest,org.racedaydreams.data.SharedStrengthProgrammingCodecTest,org.racedaydreams.data.SharedGymExecutionCodecTest,org.racedaydreams.data.SharedFrozenGymWorkoutCodecTest,org.racedaydreams.data.SharedStrengthChoicesTest,org.racedaydreams.data.SharedStrengthEvidenceCodecTest,org.racedaydreams.data.SharedRunningCoachingTest,org.racedaydreams.data.SharedActivityRepositoryTest,org.racedaydreams.data.SharedActivityCodecTest,org.racedaydreams.data.SharedShoeCodecTest,org.racedaydreams.coach.DreamBasemapAssetTest,org.racedaydreams.coach.DreamArtworkReadinessTest,org.racedaydreams.coach.DreamArtworkPublicationTest,org.racedaydreams.coach.DreamRoutePresentationTest,org.racedaydreams.reminders.EveningRemindersTest,org.racedaydreams.coach.TrainingRecoveryScreenTest,org.racedaydreams.coach.StorageManagementScreenTest,org.racedaydreams.data.DetailRetentionRepositoryTest,org.racedaydreams.coach.SharedMilestoneContentTest,org.racedaydreams.coach.AchievementsScreenTest,org.racedaydreams.data.AchievementsRepositoryTest,org.racedaydreams.coach.Release08UiTest,org.racedaydreams.data.Release08StoreTest,org.racedaydreams.coach.MaterialThemeTest,org.racedaydreams.coach.PlainEnglishUiTest,org.racedaydreams.coach.StrengthAnalyticsScreenTest,org.racedaydreams.coach.SharedDashboardScreenTest,org.racedaydreams.coach.SharedBoulderingScreenTest,org.racedaydreams.update.AppUpdateTest,org.racedaydreams.update.AppUpdatesCardTest,org.racedaydreams.data.UpgradePathTest,org.racedaydreams.portability.BackupManagerTest,org.racedaydreams.health.HealthConnectGatewayTest,org.racedaydreams.data.DiagnosticExportContractTest,org.racedaydreams.data.BodyMeasurementsRepositoryTest,org.racedaydreams.coach.BodyMeasurementsScreenTest,org.racedaydreams.coach.GymNowScreenTest,org.racedaydreams.coach.ExerciseConfigurationPickerTest,org.racedaydreams.data.GymToolsRepositoryTest,org.racedaydreams.coach.CoachOnboardingTest,org.racedaydreams.coach.CoachingInteractionTest,org.racedaydreams.coach.CoachCompletionStateTest,org.racedaydreams.data.SqliteUserPreferencesRepositoryTest,org.racedaydreams.data.CoachingStoreTest,org.racedaydreams.data.AndroidSqlConnectionTest,org.racedaydreams.data.SharedCoachingContextTest,org.racedaydreams.data.FeatureStoreTest,org.racedaydreams.data.ScopedRepositoriesTest,org.racedaydreams.coach.RunSummaryPresentationTest,org.racedaydreams.coach.ActivityHistoryReadinessTest,org.racedaydreams.coach.SharedShoeHistoryCardTest,org.racedaydreams.coach.ProgrammeProgressionClarityTest,org.racedaydreams.coach.StrengthProgrammeBuilderScreenTest,org.racedaydreams.coach.CustomStrengthExerciseScreenTest,org.racedaydreams.data.StrengthProgrammingRepositoryTest,org.racedaydreams.data.StrengthProgrammingJsonTest,org.racedaydreams.data.ExerciseExclusionRepositoryTest,org.racedaydreams.coach.StrengthRecordsScreenTest,org.racedaydreams.coach.WeeklyUxTest,org.racedaydreams.data.GymExecutionRepositoryTest,org.racedaydreams.data.GymExecutionJsonTest,org.racedaydreams.data.GymSetDetailsJsonTest,org.racedaydreams.data.GymExecutionBackupTest,org.racedaydreams.data.GymWorkoutCoordinatorAndroidTest,org.racedaydreams.data.GymExecutionAndroidTest,org.racedaydreams.data.GymWorkoutSourceAndroidTest,org.racedaydreams.coach.GymSubstitutionScreenTest,org.racedaydreams.coach.AuthoredGymNowScreenTest,org.racedaydreams.data.GymAssociationRepositoryTest,org.racedaydreams.data.AuthoredGymAssociationRepositoryTest,org.racedaydreams.data.GymAssociationJsonTest,org.racedaydreams.coach.GymAssociationScreenTest,org.racedaydreams.coach.AuthoredGymAssociationScreenTest,org.racedaydreams.coach.StrengthGenerationScreenTest,org.racedaydreams.data.ConcreteStrengthProgrammeDraftRepositoryTest,org.racedaydreams.coach.GuidanceArtworkTest,org.racedaydreams.coach.SharedTechniqueContentTest,org.racedaydreams.coach.SharedRunningRoutineScreenTest,org.racedaydreams.coach.ActiveRunPanelTest,org.racedaydreams.coach.LiveRunningRefinementTest,org.racedaydreams.coach.SharedActiveRunPanelTest,org.racedaydreams.coach.SharedRunComparisonTest,org.racedaydreams.coach.SharedRunDurabilityCardTest,org.racedaydreams.coach.HistoricalStrengthForm031Test,org.racedaydreams.coach.SharedBaselineSummaryCardTest,org.racedaydreams.coach.SharedRunFeedbackCardTest,org.racedaydreams.coach.SharedWeeklyReviewContentTest,org.racedaydreams.coach.SharedHomeAndStrengthTodayTest,org.racedaydreams.coach.SharedHealthContextTest,org.racedaydreams.coach.SharedCoachShellTest,org.racedaydreams.coach.SharedCoachStateBindingsTest,org.racedaydreams.coach.CoachSnapshotReaderTest,org.racedaydreams.coach.SharedProfileOperationsTest,org.racedaydreams.coach.SharedBaselineCoordinatorTest,org.racedaydreams.coach.SharedRunningPlanCoordinatorTest,org.racedaydreams.coach.SharedStrengthCoordinatorTest,org.racedaydreams.coach.SharedRunningEvidenceCoordinatorTest,org.racedaydreams.coach.SharedHealthCoordinatorTest,org.racedaydreams.coach.SharedSettingsCoordinatorTest,org.racedaydreams.coach.SharedCoachApplicationServicesTest,org.racedaydreams.coach.SharedAppleHealthGatewayTest,org.racedaydreams.coach.SharedHomeScreenTest,org.racedaydreams.coach.SharedStartingPathTest,org.racedaydreams.coach.SharedRunningWorkoutEditorTest,org.racedaydreams.coach.SharedTrainingPlanScreenTest,org.racedaydreams.coach.SharedAchievementsCoordinatorTest,org.racedaydreams.coach.SharedStrengthProgrammeCoordinatorTest,org.racedaydreams.coach.SharedStrengthGenerationCoordinatorTest,org.racedaydreams.coach.SharedTrainingRecoveryCoordinatorTest,org.racedaydreams.coach.SharedBodyMeasurementsCoordinatorTest,org.racedaydreams.coach.SharedGymNowCoordinatorTest,org.racedaydreams.coach.ExerciseBrowseScreenTest,org.racedaydreams.coach.SharedExerciseBrowseScreenTest,org.racedaydreams.coach.SharedExerciseDetailTest,org.racedaydreams.coach.CalendarAccessibilityTest,org.racedaydreams.coach.SharedCalendarScreenTest,org.racedaydreams.coach.ProgrammeExperience036Test,org.racedaydreams.coach.ExerciseExclusionControlTest,org.racedaydreams.coach.CoachOperationRunnerTest,org.racedaydreams.coach.FeatureNavigationTest,org.racedaydreams.recording.RecordingSessionCoordinatorTest,org.racedaydreams.recording.RecordingSensorCoordinatorTest,org.racedaydreams.data.RunRecordingStoreTest,org.racedaydreams.data.RecordingCoordinationStoreTest,org.racedaydreams.data.LiveCoachStoreTest,org.racedaydreams.AppPrivacyTest,org.racedaydreams.LauncherIconTest,org.racedaydreams.RefinementCompatibilityTest,org.racedaydreams.coach.NavigationBackStackTest,org.racedaydreams.coach.PrimaryFocusOnboardingTest,org.racedaydreams.data.PrimaryFocusRepositoryTest,org.racedaydreams.coach.StrengthTodayScreenTest,org.racedaydreams.coach.TrainingTrendsScreenTest,org.racedaydreams.coach.RunningPerformancePresentationTest,org.racedaydreams.coach.RecordedWorkoutPresentationTest,org.racedaydreams.coach.RecordingAvailabilityTest,org.racedaydreams.coach.ExerciseLibraryDesignTest,org.racedaydreams.coach.RefinementUiTest,org.racedaydreams.coach.Release05UiTest,org.racedaydreams.coach.SettingsRefinementTest,org.racedaydreams.data.DevelopmentStoreTest,org.racedaydreams.data.ExerciseMetadataAndroidTest,org.racedaydreams.data.GymNowWorkoutsAndroidTest,org.racedaydreams.data.RecordingInventoryRepositoryTest,org.racedaydreams.data.Release081ReliabilityTest,org.racedaydreams.data.StrengthDraftActivationRepositoryTest,org.racedaydreams.data.StrengthReleaseStoreTest,org.racedaydreams.coach.Part4AppearanceTest,org.racedaydreams.coach.RunComparisonTest,org.racedaydreams.coach.TreadmillEntryTest,org.racedaydreams.data.RecordingDiagnosticsTest,org.racedaydreams.data.RecordingQualityAndroidTest,org.racedaydreams.reminders.ReminderRoutingTest,org.racedaydreams.update.UpdateNotificationRoutingTest,org.racedaydreams.coach.RunManagementTest,org.racedaydreams.coach.CoreCorrectness027ScreenshotTest,org.racedaydreams.coach.MoveDate028Test,org.racedaydreams.coach.StrengthIntelligence028ScreenshotTest,org.racedaydreams.coach.BackupRestoreFeedbackTest,org.racedaydreams.data.GoalDraftCoordinatorTest,org.racedaydreams.coach.GpsRunDetailTest,org.racedaydreams.coach.GpsRunCorrectionTest,org.racedaydreams.data.PublishedBackupCompatibilityTest,org.racedaydreams.coach.HealthRecovery032Test,org.racedaydreams.coach.StrengthGoals033ScreenTest,org.racedaydreams.coach.Reliability0351ScreenTest,org.racedaydreams.coach.Parity0351ScreenTest,org.racedaydreams.coach.Usability038ScreenTest
@@ -101,7 +101,7 @@ jobs:
           target: default
           disable-animations: true
           script: sh scripts/run-android-gate.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: experimental-kmp-android-apk
           path: app/build/outputs/apk/debug/app-debug.apk
@@ -119,7 +119,7 @@ jobs:
     env:
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: Decide, download and check
         id: promote
         env:
@@ -156,17 +156,17 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # The real pull request commit, not GitHub's temporary merge commit: evidence names a commit that stays findable.
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '17'
       # R-3: this restore takes 38-82 s on macos-26-intel (main run 45243713104); one attempt
       # once stalled for 45 minutes with no log. Fail such a hung runner in minutes instead.
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
         timeout-minutes: 10
       - name: Fetch Gradle
         shell: bash
@@ -219,7 +219,7 @@ jobs:
             ./gradlew --max-workers=2 --no-parallel --info :sharedDomain:iosX64Test :sharedHealth:iosX64Test :sharedStorage:iosX64Test
           fi
       # Preserve completed XML evidence before starting the separately observable framework stage.
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: shared-apple-test-results
@@ -236,7 +236,7 @@ jobs:
           else
             ./gradlew --max-workers=2 --no-parallel --info :sharedUi:linkDebugFrameworkIosX64
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: experimental-shared-ios-framework
           path: sharedUi/build/bin/ios*/debugFramework/
@@ -251,7 +251,7 @@ jobs:
           else
             ./gradlew --max-workers=2 --no-parallel :sharedUi:iosX64Test
           fi
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: shared-apple-ui-test-results
@@ -429,13 +429,13 @@ jobs:
             shasum -a 256 RaceDayDreams-simulator.zip > simulator-app.sha256
             shasum -a 256 startup.png > startup.sha256
           )
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ steps.ios_scope.outputs.ui == 'true' && (failure()) }}
         with:
           name: experimental-ios-startup-diagnostics
           path: iosApp/build/startup-diagnostics/
           if-no-files-found: ignore
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: steps.ios_scope.outputs.ui == 'true'
         with:
           name: experimental-ios-simulator-app
@@ -444,7 +444,7 @@ jobs:
             iosApp/build/simulator-app.sha256
             iosApp/build/source-commit.txt
           if-no-files-found: error
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: steps.ios_scope.outputs.ui == 'true'
         with:
           name: experimental-ios-startup-screenshot
@@ -536,7 +536,7 @@ jobs:
           run_suite shell 300 "-only-testing:$shell" "-skip-testing:$lifecycle" || result=$?
           run_suite lifecycle 600 "-only-testing:$lifecycle" || result=$?
           exit "$result"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ steps.ios_scope.outputs.ui == 'true' && (always()) }}
         with:
           name: experimental-ios-workout-ui-results
@@ -569,7 +569,7 @@ jobs:
           xcrun xcresulttool export attachments --path "$RUNNER_TEMP/rdd-ios-lifecycle.xcresult" --output-path "$out/lifecycle"
           ls -la "$out" "$out/shell" "$out/lifecycle"
           test -s "$out/manifest.json" && test -s "$out/favourite/manifest.json" && test -s "$out/shell/manifest.json" && test -s "$out/lifecycle/manifest.json"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ steps.ios_review_screenshots.outcome == 'success' }}
         with:
           name: ios-review-screenshots
@@ -591,7 +591,7 @@ jobs:
               --path "$result" --output-path "$evidence/$name" ||
               echo "XCTest attachments unavailable; inspect the full result bundle."
           done
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: ${{ steps.ios_scope.outputs.ui == 'true' && (!cancelled() && steps.ios_workout_ui.outcome == 'failure') }}
         with:
           name: experimental-ios-workout-ui-failures
@@ -615,18 +615,18 @@ jobs:
     steps:
       - name: Verify the pinned Xcode
         run: xcodebuild -version | tee /dev/stderr | grep -qx 'Build version 17F113'
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
         with:
           # The real pull request commit, not GitHub's temporary merge commit: these files may be
           # promoted after the merge, and the commit recorded inside them must stay findable.
           ref: ${{ github.event.pull_request.head.sha }}
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with:
           distribution: temurin
           java-version: '17'
       # R-3: this restore takes 38-82 s on macos-26-intel (main run 45243713104); one attempt
       # once stalled for 45 minutes with no log. Fail such a hung runner in minutes instead.
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
         timeout-minutes: 10
       - name: Fetch Gradle
         shell: bash
@@ -716,7 +716,7 @@ jobs:
           stat -f 'WIDGET_IPA_BYTES=%z' "$ipa"
           stat -f 'IPA_BYTES=%z' iosApp/build/device/RaceDayDreams-unsigned.ipa
           echo "WIDGET_PACKAGING $sdk $version/$build: optional extension embedded; standard app-only bundle preserved"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with:
           name: experimental-ios-device-unsigned
           path: |

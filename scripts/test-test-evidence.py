@@ -265,8 +265,12 @@ class WalkAppTest(unittest.TestCase):
         walks = (ROOT / '.github/workflows/audit-walks.yml').read_text()
         self.assertNotIn('secrets.', walks)
         self.assertNotIn('write', re.search(r'\npermissions:\n(  .*\n)+', walks)[0])
-        for used in re.findall(r'uses: (.+)', walks):
-            self.assertRegex(used, r'^[\w./-]+@[0-9a-f]{40} # v[\d.]+$')
+
+    def test_every_outside_step_is_fixed_to_one_commit(self):
+        for path in (ROOT / '.github/workflows').glob('*.y*ml'):
+            for used in re.findall(r'uses: (.+)', path.read_text()):
+                if not used.startswith('./'):
+                    self.assertRegex(used, r'^[\w./-]+@[0-9a-f]{40} # v[\d.]+$', path.name)
 
 
 if __name__ == '__main__':
