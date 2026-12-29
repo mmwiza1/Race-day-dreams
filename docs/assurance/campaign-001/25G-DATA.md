@@ -1,0 +1,63 @@
+# 25G. Data integrity, resilience and lifecycle
+
+Production storage code throughout, on real SQLite files. "Desktop" results prove behaviour and compare sizes. They say nothing about the speed of a phone.
+
+## Saving, failing and trying again
+
+New tests of this campaign, audit only ([failed-writes.tsv](data/failed-writes.tsv)). After each failure the whole database was compared with what it was before, with SQLite's own integrity and link checks.
+
+| What went wrong | Tried | Data whole afterwards | Trying again works |
+| --- | ---: | --- | --- |
+| Restore, one write refused | 200 places spread over its 1,040 writes | 200 of 200 | Yes |
+| Restore, SQLite itself says the disk is full | 1 | Yes | Yes |
+| Starting a workout, adding an exercise, saving three sets, finishing: every write refused in turn | 16 | 16 of 16 | Yes, every time |
+| The app killed during a restore | 24 moments | 24 of 24: 17 kept the old data, 7 had all the new | Yes |
+
+Nothing was ever half saved. **Until now no test covered a full phone.** These should become permanent (finding C1-13).
+
+@@DEVICE@@
+
+## Every required area
+
+| Area | Evidence | Kind |
+| --- | --- | --- |
+| Shared storage correct | 788 storage tests, passed on the released commit | Reused, same code |
+| Interrupted and failed writes, termination, restart | The table above; recovery journeys in [25D](25D-JOURNEYS.md) | New |
+| Unfinished workout survives | Six sessions restarted in the middle and continued ([25F](25F-REFERENCE_WORKOUTS.md)) | New |
+| Deleting and correcting | Same six sessions corrected and compared; a deleted import stays deleted | New and reused |
+| Duplicates | 30 named tests; a planted fault that brings a deleted run back is caught | Reused, checked by a planted fault |
+| Migration run twice, or from any older schema | Migration tests for schema 1 to 26 | Reused |
+| Damaged or incomplete files | 22 named tests refuse them before touching the database | Reused |
+| Low memory | Growth table below | New |
+| Dates, time zones, clock changes | Existing tests in 13 files; the app opened in Auckland and Honolulu | Reused and new |
+| Units and rounding | Pound round-trip tests; a planted wrong pound is caught by six tests | Reused, checked by a planted fault |
+| Backups between Android and iPhone | One shared implementation reads and writes both since 0.39. The iPhone walks restore a backup made by the Android side | Reused and new |
+
+## Growing backups, and the 15.6 MB question
+
+Extreme data on purpose: each workout has a note of 9,500 letters. Normal training makes about 0.8 MB a year. A hybrid athlete's five years are 3.8 MB.
+
+| Workouts | Backup | Memory for export | Memory for restore | Time, export and restore, desktop |
+| ---: | ---: | ---: | ---: | --- |
+| 225 | 7.8 MB | 64 MB | 64 MB | 3.5 s and 2.5 s |
+| 450 | 15.7 MB | 96 MB | 96 MB | 4.0 s and 3.2 s |
+| 900 | 31.3 MB | 192 MB | 192 MB | 8.2 s and 6.4 s |
+| 1,800 | Refused | – | – | – |
+
+- The 0.39 correction holds: what failed at 224 MB now works at 96 MB.
+- **Finding C1-14, low.** Above 32 MB the app refuses to make a backup and says so. The data stays safe on the phone, but there is no way to copy it out. Normal use would take about 40 years to get there.
+- Memory still grows with the file: roughly six times its size. The 32 MB limit is what keeps that safe.
+
+## The four tables the 0.39 upgrade data leaves empty
+
+| Table | Can it hold data? | Where it is tested |
+| --- | --- | --- |
+| `preserved_best_efforts` | Yes, but only a restore writes it: bests whose run is no longer there | Restore tests |
+| `strength_programme_current` | Yes. The upgrade data has a programme in another state; a second set of data fills this one | Storage tests |
+| `plan_adjustments`, `training_plans` | Only from old versions. Nothing writes them today | Restore of old backups |
+
+None hides a risk. Fill `strength_programme_current` in the next upgrade data; the others cannot be filled by using the app.
+
+## Updating from every published version
+
+@@UPDATES@@
