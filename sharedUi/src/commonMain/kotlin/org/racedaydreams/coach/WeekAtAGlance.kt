@@ -206,6 +206,9 @@ object WeekAtAGlance {
         val runs = planned.count { it.discipline == Discipline.RUNNING }
         val strength = planned.count { it.discipline == Discipline.STRENGTH }
         return when {
+            // The days shown above are still ahead, so "nothing planned" would contradict them.
+            planned.isEmpty() && sessions.any { it.intended } ->
+                "${plural(sessions.count { it.intended }, "strength day")}, no programme yet"
             planned.isEmpty() -> "Nothing else planned"
             planned.size > runs + strength ->
                 "${planned.size} planned: " +

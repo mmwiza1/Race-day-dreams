@@ -531,10 +531,11 @@ class Hybrid030Test {
     }
 
     @Test
-    fun oneSuccessfulTryAtANewProblemIsAFlashUnlessTheClimberSaysOtherwise() {
-        assertEquals(ClimbOutcome.FLASH, climbOutcome(null, 1, false))
-        assertEquals(ClimbOutcome.SEND, climbOutcome(null, 2, false))
-        assertEquals(ClimbOutcome.SEND, climbOutcome(null, 1, true))
+    fun aResultIsTheClimbersToChooseAndALaterTryIsNeverAFlash() {
+        // 0.40 (C1-12): a problem somebody never sent used to be saved as a flash.
+        assertNull(climbOutcome(null, 1, false))
+        assertNull(climbOutcome(null, 2, false))
+        assertEquals(ClimbOutcome.FLASH, climbOutcome(ClimbOutcome.FLASH, 1, false))
         assertEquals(ClimbOutcome.SEND, climbOutcome(ClimbOutcome.SEND, 1, false))
         assertEquals(ClimbOutcome.NOT_SENT, climbOutcome(ClimbOutcome.NOT_SENT, 1, false))
         assertEquals(ClimbOutcome.SEND, climbOutcome(ClimbOutcome.FLASH, 1, true))

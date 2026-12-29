@@ -425,6 +425,10 @@ class PresentationProjectionContractTest {
                 "Imported Health Connect records are not copied; reading them again depends on the provider and your permissions."
             )
         )
-        assertTrue(AthleteLanguage.BACKUP.endsWith("Keep your backup somewhere you trust."))
+        assertTrue(
+            AthleteLanguage.BACKUP.endsWith(
+                "does not encrypt backups, so keep them somewhere you trust."
+            )
+        )
     }
 }

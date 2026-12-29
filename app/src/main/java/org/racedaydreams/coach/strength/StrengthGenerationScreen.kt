@@ -14,6 +14,7 @@ fun StrengthGenerationScreen(
     onActivated: () -> Unit,
     initialDraftId: String? = null,
     buildOwn: (() -> Unit)? = null,
+    changeFuture: Boolean = false,
 ) {
     val state by model.state.collectAsStateWithLifecycle()
     SharedStrengthGenerationScreen(
@@ -27,5 +28,6 @@ fun StrengthGenerationScreen(
         onActivated,
         initialDraftId,
         buildOwn,
+        changeFuture,
     )
 }

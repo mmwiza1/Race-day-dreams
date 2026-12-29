@@ -24,9 +24,12 @@ fun SharedAuthoredProgrammeOverview(
     author: (() -> Unit)? = null,
     /** Six-week blocks from before 0.36, for reading only. */
     older: List<GymProgramme> = emptyList(),
+    /** Reviews the workouts still to come (C1-25). */
+    change: (() -> Unit)? = null,
 ) {
     CoachPage {
         ScreenHeader(Discipline.STRENGTH, Glyph.CALENDAR, "Gym programme", programme.name())
+        if (change != null) GymRowAction("Change future workouts", true, change)
         if (author != null) GymRowAction("Build my own programme", true, author)
         Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
             Text(

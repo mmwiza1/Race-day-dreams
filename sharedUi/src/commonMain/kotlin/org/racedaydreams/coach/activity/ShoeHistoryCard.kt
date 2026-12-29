@@ -38,7 +38,7 @@ fun ShoeHistoryCard(
             style = MaterialTheme.typography.headlineMedium,
         )
         Text(
-            "${summary.runCount()} runs" +
+            (if (summary.runCount() == 1) "1 run" else "${summary.runCount()} runs") +
                 (summary.ageDays()?.let { " · ${if(it<60)"$it days"else"${it/30} months"}" } ?: "")
         )
         summary.wearGuidance()?.let { Text(it) }

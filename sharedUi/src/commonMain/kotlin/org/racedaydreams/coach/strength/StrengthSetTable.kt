@@ -23,11 +23,14 @@ import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import org.racedaydreams.coach.ClockKeyboard
 import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
 import org.racedaydreams.coach.LocalHostProvidesNavigation
 import org.racedaydreams.coach.activityNumberStyle
+import org.racedaydreams.coach.rememberFieldValue
+import org.racedaydreams.coach.shown
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.presentation.EntryNumbers
 import org.racedaydreams.domain.presentation.MassText
@@ -682,12 +685,13 @@ fun StrengthEntryField(
 ) {
     val colours = MaterialTheme.colorScheme
     var focused by remember { mutableStateOf(false) }
+    val (entry, edit) = rememberFieldValue(value, keyboard == ClockKeyboard, onValue)
     BasicTextField(
-        value = value,
-        onValueChange = onValue,
+        value = entry,
+        onValueChange = edit,
         singleLine = true,
         enabled = enabled,
-        keyboardOptions = KeyboardOptions(keyboardType = keyboard),
+        keyboardOptions = KeyboardOptions(keyboardType = keyboard.shown()),
         cursorBrush = SolidColor(colours.primary),
         textStyle =
             activityNumberStyle()

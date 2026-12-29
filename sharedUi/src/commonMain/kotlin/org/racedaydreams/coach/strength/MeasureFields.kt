@@ -7,6 +7,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.input.KeyboardType
+import org.racedaydreams.coach.ClockKeyboard
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.domain.presentation.EntryNumbers
@@ -182,10 +183,10 @@ internal fun MeasureFields(
             if (Extra.TIME in offered)
                 { modifier ->
                     StrengthEntryField(
-                        "Time · seconds or m:ss",
+                        "Time · minutes:seconds",
                         draft.time,
                         { update(draft.copy(time = it)) },
-                        KeyboardType.Text,
+                        ClockKeyboard,
                         modifier.testTag("measure-time"),
                         enabled,
                     )

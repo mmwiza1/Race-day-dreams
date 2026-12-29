@@ -614,23 +614,39 @@ internal fun RoundDialog(model: SharedGymNowCoordinator, state: GymNowState) {
     val rows = state.round ?: return
     val enabled = !state.busy && state.view?.pending() == null
     val round = (state.view?.observed()?.openBlock()?.rounds ?: 0) + 1
+    val scroll = rememberScrollState()
     AlertDialog(
         onDismissRequest = model.blocks::closeRound,
         title = { Text("Round $round: what did you do?") },
         text = {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).testTag("round-dialog"),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-            ) {
-                state.error?.let { SemanticCard(Tile.Warning) { Text(it) } }
-                rows.forEach { row ->
-                    val name = row.exercise.name()
-                    Text(name, style = MaterialTheme.typography.titleMedium)
-                    BlockCheck("Left out this round", row.skipped, enabled) {
-                        model.blocks.changeRound(row.copy(skipped = it))
+            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                // Above the list, not in it: with several exercises the reason a round was not
+                // saved used to be off the screen (C1-32).
+                state.error?.let {
+                    SemanticCard(Tile.Warning) {
+                        Text(
+                            it,
+                            Modifier.testTag("round-error").semantics {
+                                liveRegion = LiveRegionMode.Assertive
+                            },
+                        )
                     }
-                    if (!row.skipped) {
-                        EntryFields(row, state, enabled) { model.blocks.changeRound(it) }
+                }
+                Column(
+                    Modifier.weight(1f, fill = false)
+                        .verticalScroll(scroll)
+                        .testTag("round-dialog"),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    rows.forEach { row ->
+                        val name = row.exercise.name()
+                        Text(name, style = MaterialTheme.typography.titleMedium)
+                        BlockCheck("Left out this round", row.skipped, enabled) {
+                            model.blocks.changeRound(row.copy(skipped = it))
+                        }
+                        if (!row.skipped) {
+                            EntryFields(row, state, enabled) { model.blocks.changeRound(it) }
+                        }
                     }
                 }
             }

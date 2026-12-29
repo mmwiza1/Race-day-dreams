@@ -203,7 +203,7 @@ fun SharedProgrammeSwapDialog(
                                 }
                             } else {
                                 Text(
-                                    "This changes the measurement task. Review a fresh target for this dated workout; no weight reference transfers."
+                                    "This exercise is counted differently, so start with a new target. The old weight does not carry over."
                                 )
                                 Button(
                                     onClick = { targetEditor = true },

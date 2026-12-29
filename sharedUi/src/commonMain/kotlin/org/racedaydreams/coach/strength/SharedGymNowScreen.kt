@@ -68,6 +68,7 @@ import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
+import org.racedaydreams.coach.plural
 import org.racedaydreams.domain.presentation.WorkoutBlockText
 import org.racedaydreams.domain.strength.ConditioningCoach
 import org.racedaydreams.domain.strength.EquipmentChoices
@@ -165,7 +166,7 @@ fun SharedGymNowScreen(
                     style = MaterialTheme.typography.titleLarge,
                 )
                 Text(
-                    "${saved.actualSetCount()} recorded sets · ${requireNotNull(saved.status()).name.lowercase().replace('_', ' ')}"
+                    "${plural(saved.actualSetCount(), "recorded set")} · ${requireNotNull(saved.status()).name.lowercase().replace('_', ' ')}"
                 )
                 Text(
                     if (attached)
@@ -543,7 +544,7 @@ fun SharedGymNowScreen(
                         GymSessionRow(
                             formatRecordedDate(actual.startedAt()),
                             actual.exercises().joinToString(" · ") { it.exercise().name() },
-                            "${actual.exercises().sumOf { it.sets().size }} recorded sets in the original workout",
+                            "${plural(actual.exercises().sumOf { it.sets().size }, "recorded set")} in the original workout",
                         )
                         GymRowAction("Repeat workout", mayStart) {
                             model.repeatPrevious(actual.id(), onWorkout)

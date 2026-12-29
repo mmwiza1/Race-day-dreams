@@ -114,10 +114,7 @@ object WorkoutContext {
                 out.add(
                     "A programmed lower-body strength session neighbours this date. It has not necessarily been completed; consider the trade-off before moving."
                 )
-        if (out.isEmpty())
-            out.add(
-                "No neighbouring conflict was found in the available evidence. This is not medical readiness advice."
-            )
+        if (out.isEmpty()) out.add("Nothing else hard is planned next to this day.")
         out.add(
             "Only this workout will move. Your normal training days and other workouts stay unchanged."
         )

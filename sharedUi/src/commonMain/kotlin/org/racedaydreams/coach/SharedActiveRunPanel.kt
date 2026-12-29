@@ -65,7 +65,7 @@ fun SharedActiveRunPanel(
     val pace =
         s.secondsPerKm()
             ?.takeIf { s.hasReliablePace() }
-            ?.let { "${formatPace(it*if(imperial)1.609344 else 1.0)} /$unit" } ?: "Pace unavailable"
+            ?.let { "${formatPace(it*if(imperial)1.609344 else 1.0)} /$unit" } ?: NO_PACE
     val distance = formatDistance(s.metres())
     val elapsed = formatTime(s.elapsedMillis())
     Column(
@@ -490,6 +490,9 @@ internal fun RunSplitFigures(
     }
 }
 
+/** Shown for a pace that cannot be worked out: a dash, read aloud as words. */
+internal const val NO_PACE = "–"
+
 @Composable
 private fun LiveSplitFigure(glyph: Glyph, label: String, value: String, modifier: Modifier) {
     val colours = MaterialTheme.colorScheme
@@ -508,7 +511,7 @@ private fun LiveSplitFigure(glyph: Glyph, label: String, value: String, modifier
                 color = colours.onSurfaceVariant,
             )
         }
-        // A figure gets the display size; a word such as "Pace unavailable" reads as a status.
+        // A figure gets the display size; a word reads as a status.
         val numeric = value.any { it.isDigit() }
         Text(
             figure(value, 0.5f, colours.onSurfaceVariant),
@@ -522,7 +525,15 @@ private fun LiveSplitFigure(glyph: Glyph, label: String, value: String, modifier
             color = if (numeric) colours.onSurface else colours.onSurfaceVariant,
             maxLines = if (numeric) 1 else 2,
             overflow = TextOverflow.Ellipsis,
+            modifier = if (value == NO_PACE) Modifier.clearAndSetSemantics {} else Modifier,
         )
+        // Half a phone is too narrow for words at figure size, which broke mid-word (C1-21).
+        if (value == NO_PACE)
+            Text(
+                "Not available",
+                style = MaterialTheme.typography.bodySmall,
+                color = colours.onSurfaceVariant,
+            )
     }
 }
 

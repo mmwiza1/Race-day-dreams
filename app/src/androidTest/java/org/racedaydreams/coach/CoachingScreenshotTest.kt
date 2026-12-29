@@ -949,8 +949,6 @@ class CoachingScreenshotTest {
         back()
         compose.onNodeWithText("Log a past workout").performScrollTo().performClick()
         compose.waitForIdle()
-        await("Log a past workout")
-        click("Log a past workout")
         compose.onNodeWithText("Copy all sets from last time").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Last time").assertIsDisplayed()
         compose.onNode(hasText("Log a past workout") and isHeading()).assertIsDisplayed()
@@ -959,7 +957,7 @@ class CoachingScreenshotTest {
         compose.onNodeWithTag("exercise-search").performTextReplacement("Plank")
         compose.onNode(hasText("Plank") and hasClickAction() and !hasSetTextAction()).performClick()
         compose
-            .onNodeWithText("Duration (seconds or m:ss)")
+            .onNodeWithText("Duration (minutes:seconds)")
             .performScrollTo()
             .performTextReplacement("1:30")
         compose.waitForIdle()

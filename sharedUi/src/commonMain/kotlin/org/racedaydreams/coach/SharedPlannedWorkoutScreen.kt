@@ -407,6 +407,10 @@ fun SharedTreadmillEntry(
         )
 }
 
+/** "9:05", as the clock field writes it, is five past nine; the day's parser needs "09:05". */
+internal fun startClock(text: String): String =
+    text.trim().let { if (it.substringBefore(':').length == 1 && ':' in it) "0$it" else it }
+
 private const val START_TIME = "Start time (24-hour, HH:MM)"
 private const val EFFORT = "Effort 0–10 (optional)"
 private const val EFFORT_RANGE = "Enter effort as a number from 0 to 10, or leave it empty."
@@ -468,6 +472,7 @@ private fun SharedCompletionForm(
                 duration,
                 { duration = it },
                 supporting = "For example, 33:30 or 1:05:00",
+                keyboard = ClockKeyboard,
             )
             if (treadmillOnly) {
                 Text(
@@ -488,7 +493,7 @@ private fun SharedCompletionForm(
             }
             if (details) {
                 CoachDateField("Start date", date, { date = it }, latest = dates.today())
-                CoachTextInput(START_TIME, time, { time = it }, false)
+                CoachTextInput(START_TIME, time, { time = it }, keyboard = ClockKeyboard)
                 CoachTextInput(EFFORT, rpe, { rpe = it }, decimal = true)
                 CoachTextInput("Notes (optional)", notes, { notes = it }, false)
             }
@@ -519,7 +524,7 @@ private fun SharedCompletionForm(
                                 if (details)
                                     inField(START_TIME) {
                                         try {
-                                            canonicalTime(time)
+                                            canonicalTime(startClock(time))
                                         } catch (_: Exception) {
                                             throw IllegalArgumentException(
                                                 "Enter the time as hours and minutes, for example 08:00."

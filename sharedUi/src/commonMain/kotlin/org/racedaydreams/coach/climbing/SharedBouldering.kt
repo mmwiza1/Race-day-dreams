@@ -781,7 +781,7 @@ fun SharedBoulderingSession(
         }
         DestructiveConfirmation(
             "Discard this session?",
-            "Its ${plural(target.problems.size, "problem")} will not be saved.",
+            discardText(target.problems.size),
             "Discard",
             "Keep",
             discard,
@@ -790,9 +790,7 @@ fun SharedBoulderingSession(
             AlertDialog(
                 onDismissRequest = { confirmDiscard = false },
                 title = { Text("Discard this session?") },
-                text = {
-                    Text("Its ${plural(target.problems.size, "problem")} will not be saved.")
-                },
+                text = { Text(discardText(target.problems.size)) },
                 confirmButton = { TextButton(onClick = discard) { Text("Discard") } },
                 dismissButton = {
                     TextButton(onClick = { confirmDiscard = false }) { Text("Keep") }
@@ -853,7 +851,6 @@ private fun ProblemEditor(
     val pick = GradePick(source, value)
     val choices = remember(scales) { GradePick.choices(scales, initial?.gym) }
     var attempts by rememberSaveable { mutableStateOf(initial?.attempts ?: 1) }
-    // UX26-025: null until chosen, so one successful try at a new problem starts as a flash.
     var chosen by rememberSaveable { mutableStateOf(initial?.outcome) }
     var project by rememberSaveable { mutableStateOf(initialProject) }
     val known = project?.let(triedBefore) == true
@@ -964,6 +961,7 @@ private fun ProblemEditor(
                 }
                 val hint =
                     when {
+                        outcome == null -> "Choose how it went to save it."
                         known -> "You have tried this project before, so a send is not a flash."
                         attempts > 1 -> "A flash is a send on the first attempt."
                         outcome == ClimbOutcome.FLASH -> "Tried it before today? Choose Sent."
@@ -1005,13 +1003,14 @@ private fun ProblemEditor(
         },
         confirmButton = {
             Button(
+                enabled = outcome != null,
                 onClick = {
                     save(
                         ClimbingProblem(
                             initial?.id ?: newId(),
                             pick.grade(),
                             attempts,
-                            outcome,
+                            requireNotNull(outcome),
                             name.trim(),
                             pick.gym(choices),
                         ),
@@ -1037,13 +1036,16 @@ private fun ProblemEditor(
 }
 
 /**
- * One successful attempt at a problem not known from earlier is a flash unless the climber says
- * otherwise. More attempts, or a project already tried, can only be a send.
+ * What the climber chose. A flash is only possible on the first try of a new problem, so with more
+ * attempts it becomes a send. Nothing is chosen for them (C1-12).
  */
-internal fun climbOutcome(chosen: ClimbOutcome?, attempts: Int, known: Boolean): ClimbOutcome =
-    (chosen ?: ClimbOutcome.FLASH).let {
-        if (it == ClimbOutcome.FLASH && (attempts > 1 || known)) ClimbOutcome.SEND else it
-    }
+internal fun climbOutcome(chosen: ClimbOutcome?, attempts: Int, known: Boolean): ClimbOutcome? =
+    if (chosen == ClimbOutcome.FLASH && (attempts > 1 || known)) ClimbOutcome.SEND else chosen
+
+/** What discarding loses, without counting problems that were never there. */
+internal fun discardText(problems: Int): String =
+    if (problems == 0) "Its time and notes will not be saved."
+    else "Its ${plural(problems, "problem")} will not be saved."
 
 /** Review and correct date, time, location and notes before saving. */
 @Composable

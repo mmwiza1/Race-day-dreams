@@ -55,7 +55,7 @@ fun SharedRecordedRunSummary(
         if (moving != null)
             RunSplitFigures(
                 LiveFigure(Glyph.TIMER, "Moving time", PaceCalculator.formatTime(moving)),
-                LiveFigure(Glyph.GAUGE, "Average moving pace", movingPace ?: "Pace unavailable"),
+                LiveFigure(Glyph.GAUGE, "Average moving pace", movingPace ?: NO_PACE),
                 dim = false,
                 largeText = largeText,
             )
@@ -66,7 +66,7 @@ fun SharedRecordedRunSummary(
                     "Elapsed time",
                     PaceCalculator.formatTime(activity.elapsedTime()),
                 ),
-                LiveFigure(Glyph.GAUGE, "Elapsed average pace", elapsedPace ?: "Pace unavailable"),
+                LiveFigure(Glyph.GAUGE, "Elapsed average pace", elapsedPace ?: NO_PACE),
                 dim = false,
                 largeText = largeText,
             )

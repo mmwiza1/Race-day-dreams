@@ -566,9 +566,11 @@ private fun SessionDot(session: DaySession) {
 @Composable
 fun DateBadge(weekday: String, day: Int, discipline: Discipline) {
     Column(
-        Modifier.size(48.dp)
+        // Grows with the text size, so the weekday is never cut off (C1-37).
+        Modifier.sizeIn(minWidth = 48.dp, minHeight = 48.dp)
             .clip(MaterialTheme.shapes.small)
             .background(discipline.container())
+            .padding(horizontal = 4.dp)
             .clearAndSetSemantics {},
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center,

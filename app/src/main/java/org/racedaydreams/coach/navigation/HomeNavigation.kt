@@ -17,7 +17,7 @@ fun NavGraphBuilder.homeGraph(
             nav.navigate(it) {
                 // UX26-034: Back from the first setup step returns to the choice, not out of
                 // the app. Finishing a choice that needs no setup still leaves Home alone.
-                if (it != "baseline") popUpTo(nav.graph.id) { inclusive = true }
+                if (it != "baseline" && it != "settings") popUpTo(nav.graph.id) { inclusive = true }
             }
         }
     }

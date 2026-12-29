@@ -178,6 +178,7 @@ private fun RaceResult(
             error = null
         },
         error = error,
+        keyboard = ClockKeyboard,
     )
     TextButton(
         enabled = !state.busy,

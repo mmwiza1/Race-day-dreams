@@ -58,6 +58,7 @@ import org.racedaydreams.coach.SectionLabel
 import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.hostDialogKeyboard
+import org.racedaydreams.coach.plural
 import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.hyrox.RunSegment
@@ -223,7 +224,7 @@ fun SharedGymWorkoutBuilderScreen(
             val openCount = draft.slots.count { it.target() == null }
             SectionLabel(
                 title =
-                    "${draft.slots.size} exercises · $prescribedSets planned sets" +
+                    "${plural(draft.slots.size, "exercise")} · ${plural(prescribedSets, "planned set")}" +
                         if (openCount > 0) " · $openCount open" else "",
                 glyph = Glyph.LIST,
                 hue = ChartHue.PLUM,

@@ -75,5 +75,5 @@ object AthleteLanguage {
     const val GYM_TERMS =
         "One repetition is one complete movement. A set is a group of repetitions, or one timed hold or distance-based effort. Warm-up sets are practice before the main work. Record only what you actually complete."
     const val BACKUP =
-        "A local backup saves your app history, goals, programmes, gym sets, results, shoes and settings. It does not include detailed GPS routes or sensor samples. Complete backup adds the detailed recordings still on this device. Imported Health Connect records are not copied; reading them again depends on the provider and your permissions. Keep your backup somewhere you trust."
+        "A local backup saves your app history, goals, programmes, gym sets, results, shoes and settings. It does not include detailed GPS routes or sensor samples. Complete backup adds the detailed recordings still on this device. Imported Health Connect records are not copied; reading them again depends on the provider and your permissions. The app does not encrypt backups, so keep them somewhere you trust."
 }

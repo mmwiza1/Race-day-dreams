@@ -2,11 +2,11 @@ package org.racedaydreams.domain.strength
 
 import kotlin.test.Test
 import kotlin.test.assertTrue
-import org.racedaydreams.domain.time.Instant
+import org.racedaydreams.domain.time.Instants
 
 /** 0.40: the time asked for is the most a generated workout may take, whoever makes it. */
 class RequestedTime040Test {
-    private val at = Instant.ofEpochSecond(1_800_000_000)
+    private val at = Instants.ofEpochSecond(1_800_000_000)
     private val kits =
         listOf(
             setOf("bodyweight"),

@@ -30,6 +30,7 @@ class SharedStartingPathTest {
                         { actions.add("strength") },
                         { actions.add("hybrid") },
                         { actions.add("bouldering") },
+                        { actions.add("backup") },
                     )
                 }
             }

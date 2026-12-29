@@ -235,7 +235,7 @@ class LiveRunningRefinementTest {
         compose.onNodeWithText("Pause").assertIsDisplayed()
         compose.onNodeWithText("Finish & save").assertIsDisplayed()
         compose.onNodeWithText("Heart rate").assertDoesNotExist()
-        compose.onNodeWithText("Pace unavailable").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Not available").performScrollTo().assertIsDisplayed()
         compose.onNodeWithTag("live-route-tab").performScrollTo().performClick()
         compose.waitUntil(20000) {
             compose

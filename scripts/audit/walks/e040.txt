@@ -1,0 +1,96 @@
+# 0.40 Checkpoint E: the chooser with and without its keyboard, and the corrected screens.
+== e-choose seed=hybrid audit
+tab:Strength
+tap:Log a past workout
+wait:1
+shot:e-log-one-press
+stap:Change exercise
+wait:1
+shot:e-choose-open
+tap:Search exercises
+type:dumbbell thruster
+wait:2
+shot:e-choose-keyboard
+a hide
+wait:1
+pages:e-choose-found:2
+== e-choose-dark seed=hybrid theme=dark android
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Change exercise
+wait:1
+shot:e-dark-open
+tap:Search exercises
+type:press up
+wait:2
+shot:e-dark-keyboard
+== e-choose-large seed=hybrid text=huge android
+tab:Strength
+stap:Log a past workout
+wait:1
+stap:Change exercise
+wait:1
+shot:e-large-open
+tap:Search exercises
+type:row
+wait:2
+shot:e-large-keyboard
+== e-choose-small seed=hybrid size=720x1280 android
+tab:Strength
+stap:Log a past workout
+wait:1
+stap:Change exercise
+wait:1
+shot:e-small-open
+tap:Search exercises
+type:squat
+wait:2
+shot:e-small-keyboard
+== e-build seed=hybrid android
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Add exercise
+wait:1
+shot:e-build-choose
+stap:Back Squat
+wait:1
+pages:e-build-target:2
+== e-clock seed=hybrid android
+tab:Home
+stap:Run now
+stap:Treadmill run
+wait:1
+stap:Distance (km)
+type:5.0
+stap:Duration
+type:3200
+wait:1
+shot:e-clock-keyboard
+== e-programme seed=hybrid android
+tab:Strength
+stap:Gym programme
+wait:2
+shot:e-programme
+stap:Change future workouts
+wait:4
+pages:e-change-future:2
+== e-start seed=empty audit
+pages:e-start:3
+stap:I have a backup
+wait:2
+shot:e-start-settings
+== e-large-home seed=hybrid text=huge android
+pages:e-large-home:4
+== e-after-race seed=hybrid android
+host:sql delete from season_races where rowid<>(select min(rowid) from season_races); update season_races set race_date=date('now','-3 days'),state='COMPLETED'; select id,distance,race_date,state from season_races
+relaunch
+wait:3
+pages:e-after-home:3
+stap:Choose what comes next
+wait:2
+shot:e-after-choices
+stap:Keep my running where it is
+wait:1
+pages:e-after-keep:2

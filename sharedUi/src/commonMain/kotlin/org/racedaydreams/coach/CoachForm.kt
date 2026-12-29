@@ -195,12 +195,14 @@ fun CoachTextInput(
     val problem = error ?: form?.message?.takeIf { form.field == label }
     val focus = LocalFocusManager.current
     val requester = remember { FocusRequester() }
-    OutlinedTextField(
-        value,
-        {
+    val (field, edit) =
+        rememberFieldValue(value, keyboard == ClockKeyboard) {
             change(it)
             form?.edited(label)
-        },
+        }
+    OutlinedTextField(
+        field,
+        edit,
         label = { Text(label) },
         modifier =
             modifier
@@ -222,7 +224,7 @@ fun CoachTextInput(
         keyboardOptions =
             KeyboardOptions(
                 capitalization = KeyboardCapitalization.Sentences,
-                keyboardType = keyboard,
+                keyboardType = keyboard.shown(),
                 imeAction = if (lines > 1) ImeAction.Default else ImeAction.Next,
             ),
         keyboardActions =

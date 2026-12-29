@@ -300,7 +300,7 @@ fun SharedHistoricalStrengthForm(
                         (SetDetailsPolicy.repetitionsQualifier(exercise.id())
                             ?.let { " $it" }
                             .orEmpty())
-                profile.usesDuration() -> "Duration (seconds or m:ss)"
+                profile.usesDuration() -> "Duration (minutes:seconds)"
                 profile.usesCalories() -> "Machine calories"
                 else -> distanceLabel
             }
@@ -338,7 +338,7 @@ fun SharedHistoricalStrengthForm(
                                 measureLabel,
                                 form.measure,
                                 form::enterMeasure,
-                                if (profile.usesDuration()) KeyboardType.Text
+                                if (profile.usesDuration()) ClockKeyboard
                                 else if (profile.usesReps() || profile.usesCalories())
                                     KeyboardType.Number
                                 else KeyboardType.Decimal,

@@ -135,7 +135,7 @@ class RunSummaryPresentationTest {
             }
         }
         compose.onNodeWithText("Distance unavailable").assertExists()
-        compose.onNodeWithText("Pace unavailable").assertExists()
+        compose.onNodeWithText("Not available").assertExists()
         // 0.29 UX26-006: nothing was recorded, so there is no empty heart-rate section.
         compose.onNodeWithText("Recorded heart rate").assertDoesNotExist()
         compose.onNodeWithText("0 bpm").assertDoesNotExist()

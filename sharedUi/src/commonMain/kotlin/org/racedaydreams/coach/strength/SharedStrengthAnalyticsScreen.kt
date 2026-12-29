@@ -95,7 +95,7 @@ fun SharedStrengthAnalyticsScreen(
                 val max = rows.maxOf { it.workingSets() }.coerceAtLeast(1)
                 rows.forEach { week ->
                     val label =
-                        "Week of ${formatDate(requireNotNull(week.monday()))} · ${week.workingSets()} working sets · ${week.workouts()} workouts"
+                        "Week of ${formatDate(requireNotNull(week.monday()))} · ${plural(week.workingSets(), "working set")} · ${plural(week.workouts(), "workout")}"
                     Column(
                         Modifier.fillMaxWidth().semantics(mergeDescendants = true) {
                             contentDescription = label
@@ -103,7 +103,7 @@ fun SharedStrengthAnalyticsScreen(
                         verticalArrangement = Arrangement.spacedBy(4.dp),
                     ) {
                         Text(
-                            "${formatDate(requireNotNull(week.monday()))} · ${week.workingSets()} sets",
+                            "${formatDate(requireNotNull(week.monday()))} · ${plural(week.workingSets(), "set")}",
                             style = MaterialTheme.typography.bodyMedium,
                         )
                         LinearProgressIndicator(
@@ -172,7 +172,7 @@ fun SharedStrengthAnalyticsScreen(
                             style = MaterialTheme.typography.titleMedium,
                         )
                         Text(
-                            "${exercise.workingSets()} working sets across ${exercise.workouts()} workouts"
+                            "${plural(exercise.workingSets(), "working set")} across ${plural(exercise.workouts(), "workout")}"
                         )
                         if (exercise.exercise()!!.measurement().usesReps())
                             Text("${exercise.repetitions()} recorded repetitions")

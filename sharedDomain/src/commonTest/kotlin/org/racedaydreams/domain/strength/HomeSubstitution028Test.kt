@@ -37,7 +37,7 @@ class HomeSubstitution028Test {
                 )
                 if (option.measurementChanged()) {
                     changed++
-                    assertTrue("Measurement changes" in option.explanation())
+                    assertTrue("Counted differently" in option.explanation())
                 }
             }
         }

@@ -99,7 +99,7 @@ class ActiveRunPanelTest {
         }
         compose.onNodeWithText("Resume").assertIsDisplayed()
         compose.onNodeWithText("Finish & save").assertIsDisplayed()
-        compose.onNodeWithText("Pace unavailable").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Not available").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Active average pace").assertDoesNotExist()
         compose.onNodeWithText("GPS signal weak").performScrollTo().assertIsDisplayed()
     }

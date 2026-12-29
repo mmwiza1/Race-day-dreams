@@ -361,7 +361,7 @@ object ExerciseSubstitutionEngine {
         }
         if (candidate.measurementCost != 0)
             append(
-                " Measurement changes: review a fresh target; previous targets and loads do not transfer."
+                " Counted differently, so start with a new target; previous loads do not transfer."
             )
         else append(" Previous loads do not transfer; choose and record the actual load or task.")
         if (candidate.exercise.id() in context.favouriteIds()) append(" Also saved as a favourite.")

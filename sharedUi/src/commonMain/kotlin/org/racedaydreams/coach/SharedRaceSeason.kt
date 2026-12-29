@@ -517,6 +517,7 @@ private fun RaceForm(
                         target,
                         { target = it },
                         supporting = "For example, 1:55:00",
+                        keyboard = ClockKeyboard,
                     )
             }
             if (isHyrox) {

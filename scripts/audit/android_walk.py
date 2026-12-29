@@ -177,7 +177,7 @@ for a,b in zip(p,p[1:]):
     else: raise Stop("unknown host " + c)
 def main():
     global H
-    log(adb("root")); time.sleep(3); adb("wait-for-device"); failed = []; walk = ""; bad = False; n = 0
+    log(adb("root")); time.sleep(3); adb("wait-for-device"); failed = []; walk = ""; bad = False; n = 0; walked = 0
     for f in sys.argv[3:]:
         for raw in open(f):
             l = raw.strip()
@@ -186,7 +186,7 @@ def main():
             if l.startswith("== "):
                 p = l[3:].split(); walk, bad, n = p[0], "ios" in p, 0
                 if bad: continue
-                log(f"== {l[3:]} @{int(time.time())}")
+                log(f"== {l[3:]} @{int(time.time())}"); walked += 1
                 try: H = int(dict(x.split("=", 1) for x in p if "=" in x).get("size", "0x1920").split("x")[1]); reset(p[1:]); launch()
                 except Exception as e: log(f"FAILED {walk} reset {e}"); shot("fail-" + walk); bad = True; failed.append(walk)
                 continue
@@ -196,4 +196,6 @@ def main():
             except Exception as e:
                 log(f"FAILED {walk} step {n} [{l}] {e}"); shot("fail-" + walk); log(dump(nodes())); bad = True; failed.append(walk)
     log("WALKS DONE failed=" + ",".join(failed))
+    # One failed walk is a finding; every walk failing means nothing was looked at.
+    if walked and len(failed) == walked: sys.exit("No walk finished, so this run is no evidence.")
 main()

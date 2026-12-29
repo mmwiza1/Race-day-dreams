@@ -14,6 +14,7 @@ fun GymProgrammeScreen(
     state: CoachUiState,
     create: () -> Unit,
     author: (() -> Unit)? = null,
+    change: (() -> Unit)? = null,
     open: (String) -> Unit,
 ) {
     val programme = state.gymProgramme
@@ -26,6 +27,7 @@ fun GymProgrammeScreen(
             ::friendlyDate,
             author,
             state.olderGymVersions,
+            change,
         )
 }
 

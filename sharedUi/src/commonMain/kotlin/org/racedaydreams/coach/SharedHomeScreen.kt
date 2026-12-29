@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.datetime.TimeZone
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.activity.ActivityRecord
+import org.racedaydreams.domain.race.AfterRace
 import org.racedaydreams.domain.time.LocalDate
 
 /** Real locale/zone/route presentation, supplied by the platform without changing stored data. */
@@ -386,6 +387,11 @@ private fun RunningTodayScreen(
                 }
             }
         }
+
+    // C1-04: after the last race nothing is planned, so ask rather than fall silent.
+    AfterRace.of(state.season, state.profile?.raceGoal()?.distance(), currentDate)?.let {
+        AfterRaceCard(it, presentation.friendlyDate) { quick("goals") }
+    }
 
     // 3. The race the plan builds towards: a milestone, high enough to motivate.
     state.profile?.raceGoal()?.let { goal ->

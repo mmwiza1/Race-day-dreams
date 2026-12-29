@@ -613,7 +613,7 @@ private fun BlockEditor(
                             WorkoutBlock.Kind.FOR_TIME -> "Time cap · minutes:seconds, optional"
                             else -> "Time set aside · minutes:seconds, optional"
                         },
-                        KeyboardType.Text,
+                        ClockKeyboard,
                     )
                 if (
                     intervals ||
@@ -632,7 +632,7 @@ private fun BlockEditor(
                         { work = it },
                         if (kind == WorkoutBlock.Kind.EMOM) "Each interval · minutes:seconds"
                         else "Work · minutes:seconds",
-                        KeyboardType.Text,
+                        ClockKeyboard,
                     )
                 if (kind == WorkoutBlock.Kind.INTERVALS || kind == WorkoutBlock.Kind.ROUNDS)
                     BlockField(
@@ -640,14 +640,14 @@ private fun BlockEditor(
                         { rest = it },
                         if (kind == WorkoutBlock.Kind.ROUNDS) "Rest after each round · optional"
                         else "Easy time between · optional",
-                        KeyboardType.Text,
+                        ClockKeyboard,
                     )
                 if (kind == WorkoutBlock.Kind.ROUNDS)
                     BlockField(
                         between,
                         { between = it },
                         "Rest between exercises · optional",
-                        KeyboardType.Text,
+                        ClockKeyboard,
                     )
                 if (kind == WorkoutBlock.Kind.EMOM)
                     BlockCheck("One exercise each interval, in turn", alternating) {
@@ -657,7 +657,7 @@ private fun BlockEditor(
                     setUp,
                     { setUp = it },
                     "Set-up before the next block · optional",
-                    KeyboardType.Text,
+                    ClockKeyboard,
                 )
                 Text("Purpose", style = MaterialTheme.typography.titleSmall)
                 FlowRow(

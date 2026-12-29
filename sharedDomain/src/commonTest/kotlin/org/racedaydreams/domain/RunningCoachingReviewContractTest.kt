@@ -624,7 +624,7 @@ class RunningCoachingReviewContractTest {
         assertTrue(warnings.any { it.contains("recorded hard lower-body") })
         assertTrue(warnings.last().contains("Only this workout will move"))
         val clear = WorkoutContext.moveWarnings(w, today.plusDays(5), listOf(w), emptyList())
-        assertTrue(clear.first().contains("not medical readiness advice"))
+        assertEquals("Nothing else hard is planned next to this day.", clear.first())
         assertEquals(today, w.date())
     }
 

@@ -47,6 +47,7 @@ private val pageTitles =
         "gym" to "Strength programmes",
         "gym-programme-builder" to "Build a programme",
         "gym-programme-templates" to "Programme templates",
+        "gym-programme-change" to "Change future workouts",
         "gym-programme-review/{draftId}" to "Programme preview",
         "gym-now" to "Gym now",
         "gym-workout" to "Workout",

@@ -20,7 +20,7 @@ import org.racedaydreams.domain.strength.*
 @Composable fun StrengthScreen(state:CoachUiState,model:CoachViewModel,planned:String?=null, section:String="log", sourceId:String?=null, onLeave:(()->Unit)?=null, openExercise:((String)->Unit)?=null){
     var routineDate by rememberSaveable(planned){mutableStateOf(planned)}
     val plannedDate=routineDate?.let{runCatching{LocalDate.parse(it)}.getOrNull()}
-    var logging by rememberSaveable(planned){mutableStateOf(plannedDate!=null)};var historical by rememberSaveable{mutableStateOf(false)}
+    var logging by rememberSaveable(planned){mutableStateOf(section=="log")};var historical by rememberSaveable{mutableStateOf(false)}
 
     val draftState = rememberSaveableStateHolder()
     var draftPending by rememberSaveable { mutableStateOf(false) }
@@ -55,9 +55,6 @@ import org.racedaydreams.domain.strength.*
                     routineDate = null
                     savedWorkout = true
                 }
-            }
-            TextButton(onClick = { logging = false }, enabled = !state.busy, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
-                Text("Hide workout form")
             }
         } else {
             if (savedWorkout) StrengthSavedNotice()
@@ -119,7 +116,7 @@ import org.racedaydreams.domain.strength.*
             SectionTitle("Recorded sets")
             s.exercises().forEach{b->
                 Text(b.exercise().name(),style=MaterialTheme.typography.titleMedium)
-                Text("${b.sets().size} sets",style=MaterialTheme.typography.labelMedium)
+                Text(if (b.sets().size == 1) "1 set" else "${b.sets().size} sets",style=MaterialTheme.typography.labelMedium)
                 // 0.25 Part 8F.4: the exercise's performance history from the workout it was in.
                 if(openExercise!=null&&state.exercises.any{it.id()==b.exercise().id()})
                     TextButton(onClick={openExercise(b.exercise().id())},modifier=Modifier.heightIn(min=48.dp)){Text("${b.exercise().name()} progress ›")}

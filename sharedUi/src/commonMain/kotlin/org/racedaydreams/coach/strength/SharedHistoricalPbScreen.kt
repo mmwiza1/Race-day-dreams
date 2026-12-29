@@ -127,7 +127,7 @@ fun SharedHistoricalPbScreen(
 
 private const val PB_DATE = "PB date"
 private const val REPS = "Reps"
-private const val DURATION = "Duration (seconds or m:ss)"
+private const val DURATION = "Duration (minutes:seconds)"
 private const val DISTANCE = "Distance (metres)"
 
 private fun loadLabel(unit: MassUnit) = "Load (${unit.name.lowercase()})"
@@ -226,7 +226,8 @@ fun HistoricalPbForm(
                         supporting = "For weighted bodyweight exercises, the added load.",
                     )
                 if (profile.usesReps()) CoachTextInput(REPS, measure, { measure = it }, true)
-                if (profile.usesDuration()) CoachTextInput(DURATION, measure, { measure = it })
+                if (profile.usesDuration())
+                    CoachTextInput(DURATION, measure, { measure = it }, keyboard = ClockKeyboard)
                 if (profile.usesDistance())
                     CoachTextInput(DISTANCE, measure, { measure = it }, true)
                 if (needsWorkoutForConfiguration(selected, existing))

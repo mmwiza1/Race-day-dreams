@@ -786,6 +786,7 @@ private fun IosHome(
                     nav.open(IosRoute.Bouldering)
                 }
             },
+            restore = { nav.open(IosRoute.Settings) },
         )
     } else if (state.primaryFocus == PrimaryFocus.STRENGTH && state.strengthToday != null) {
         val today = AppleCalendarDates.today()
