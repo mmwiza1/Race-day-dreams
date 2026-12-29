@@ -12,7 +12,7 @@ def adb(*a, binary=False, timeout=90):
 def sh(*a): return adb("shell", *a)
 def tree():
     for _ in range(5):
-        x = adb("exec-out", "sh", "-c", "uiautomator dump /sdcard/u.xml >/dev/null 2>&1; cat /sdcard/u.xml; rm -f /sdcard/u.xml")
+        x = adb("exec-out", "sh", "-c", "f=/dev/u.xml; touch $f 2>/dev/null || f=/sdcard/u.xml; uiautomator dump $f >/dev/null 2>&1; cat $f; rm -f $f")
         if "<hierarchy" in x: return x[x.index("<hierarchy"):x.rindex(">") + 1]
         time.sleep(1)
     return ""
@@ -70,7 +70,7 @@ def load(name):
     if "No such" in sh("ls", f"/data/local/tmp/{name}.tar"): raise Stop("no saved data " + name)
     print(sh(f"cd /data/data/{PKG} && tar -xf /data/local/tmp/{name}.tar && chown -R $(stat -c %u:%g .) databases shared_prefs files no_backup; restorecon -R /data/data/{PKG}"))
 def reset(o):
-    o = dict(x.split("=", 1) for x in o if "=" in x); sh("am", "force-stop", PKG); s = o.get("seed", "keep")
+    o = dict(x.split("=", 1) for x in o if "=" in x); sh("am", "force-stop", PKG); s = o.get("seed", "keep"); sh("rm", "-f", "/data/local/tmp/fill", "/data/local/tmp/fill2")
     if s != "keep":
         sh("pm", "clear", PKG)
         for g in ("ACCESS_FINE_LOCATION", "ACCESS_COARSE_LOCATION", "POST_NOTIFICATIONS") if o.get("allow") else (): sh("pm", "grant", PKG, "android.permission." + g)

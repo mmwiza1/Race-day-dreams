@@ -1,16 +1,16 @@
 {
  "ios": [
   {
-   "name": "crash",
+   "name": "owner3",
    "device": "iPhone-17",
-   "walks": "c001-crash"
+   "walks": "c001-owner3"
   }
  ],
  "android": [
   {
-   "name": "named",
+   "name": "hard2",
    "api": 35,
-   "walks": "updates each 0.35.1 0.38.0 0.31.1"
+   "walks": "seed c001-hard"
   }
  ]
 }
