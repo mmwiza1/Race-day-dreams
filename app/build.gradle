@@ -190,6 +190,7 @@ if (project.hasProperty('rddOptimisedTests')) {
         }
         doLast {
             Map<String, List<String>> supertypes = [:]
+            Set<String> packagePrivate = [] as Set
             def read = { File jar, Set<String> names ->
                 new java.util.zip.ZipFile(jar).withCloseable { zip ->
                     zip.entries().each { entry ->
@@ -197,6 +198,7 @@ if (project.hasProperty('rddOptimisedTests')) {
                         def reader = new org.objectweb.asm.ClassReader(zip.getInputStream(entry).bytes)
                         supertypes[reader.className] = ([reader.superName] + (reader.interfaces as List)).findAll { it }
                         names << reader.className
+                        if (!(reader.access & org.objectweb.asm.Opcodes.ACC_PUBLIC)) packagePrivate << reader.className
                     }
                 }
             }
@@ -213,6 +215,20 @@ if (project.hasProperty('rddOptimisedTests')) {
                 }
             }
             (sources - targets).each { walk(it) }
+            // R8 9 moves a class it may rename to another package. A package-private class above a kept
+            // one must stay beside it, or the app cannot start (0.39: Kotlin's CollectionsKt parts).
+            Set<String> beside = new TreeSet<String>()
+            def walkKept
+            walkKept = { String name ->
+                supertypes[name]?.each { parent ->
+                    if (parent in targets && (parent in packagePrivate || name in packagePrivate)) beside << parent
+                    walkKept(parent)
+                }
+            }
+            (output.get().asFile.text =~ /(?m)^-keep (?:class|interface|enum|@interface) ([\w.$]+)/)
+                .each { walkKept(it[1].replace('.', '/')) }
+            output.get().asFile << '\n# Package-private neighbours of kept classes.\n' +
+                beside.collect { "-keep class ${it.replace('/', '.')}\n" }.join('')
             output.get().asFile << '\n# App-side supertypes of test-side classes.\n' +
                 inherited.collect { "-keep class ${it.replace('/', '.')} { <methods>; }\n" }.join('')
         }

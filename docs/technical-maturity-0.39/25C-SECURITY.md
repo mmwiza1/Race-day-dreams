@@ -26,6 +26,16 @@ The build passed with the old lint, but it printed 46 "cannot read this version 
 
 No finding is an error in any of them.
 
+## The new shrinker broke the optimised test app
+
+In the second full run (52501147169, Android 15) the optimised **test** version stopped as soon as it opened: `IllegalAccessError … CollectionsKt__IterablesKt`.
+
+- **Cause, confirmed and reproduced here with the same build fingerprint.** R8 9 moves renamed classes to another package. The rules for this version keep the classes that tests name, but not the private class between two of them. Those two no longer shared a package.
+- **The release file does not have the fault.** Every class, method and field use in it was read (557,680): none would be refused. The test version had exactly one.
+- **Corrected** where the test rules are generated, for every such class and not only this one. Now none is refused, with the tests' own code included. The release build never sees these rules and is unchanged.
+
+This check needs an emulator, so it could not be found earlier on this computer.
+
 ## The notices one by one
 
 | Notice | In 0.38 | In 0.39 |

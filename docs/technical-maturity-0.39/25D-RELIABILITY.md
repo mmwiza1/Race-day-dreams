@@ -56,6 +56,8 @@ The lost 20 minutes also pushed Android 9 and 15 over their 45-minute limit, so 
 | Export | Failed at 224 MB | Works at 96 MB |
 | Restore | Failed at 128 MB, worked at 160 MB | Works at 96 MB |
 
+On the Android 16 emulator, a 15.8 MB backup was then exported and restored within the 192 MB limit (119 MB in use after the export, 52501147169). The two run page tests took 2 seconds each.
+
 The file is byte for byte the same, and every check is still made. `LargeBackupMemoryTest` now does both with 128 MB, on every host test run. It fails with the old code.
 
 ## Status of REL-03
