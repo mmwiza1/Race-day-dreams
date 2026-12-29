@@ -1,0 +1,20 @@
+# Campaign 001, iPhone: save a backup to the phone's own files, erase the app, restore the file.
+# Apple's file window is not in the app's own tree, so it is pressed by position.
+== b-roundtrip seed=hybrid ios
+host:sql select (select count(*) from activities), (select count(*) from strength_sessions), (select count(*) from races)
+nav:Settings
+stap:Data and storage
+stap:Export complete backup
+wait:6
+shot:b-export
+dump
+xy:364,110
+wait:5
+shot:b-exported
+stap:Choose backup to restore
+wait:6
+shot:b-recents
+xy:70,220
+wait:6
+shot:b-chosen
+dump

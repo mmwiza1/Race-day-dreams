@@ -42,7 +42,7 @@ The tests left 0 to 100 MB according to Android, but it keeps the last part for 
 | Low memory | Growth table below | New |
 | Dates, time zones, clock changes | Existing tests in 13 files; the app opened in Auckland and Honolulu | Reused and new |
 | Units and rounding | Pound round-trip tests; a planted wrong pound is caught by six tests | Reused, checked by a planted fault |
-| Backups between Android and iPhone | One shared implementation reads and writes both since 0.39. The iPhone walks restore a backup made by the Android side | Reused and new |
+| Backups between Android and iPhone | One shared implementation reads and writes both since 0.39. The shared tests run on both platforms. **The iPhone walks did not restore a file on screen**: they start from a ready database | Reused |
 
 ## Growing backups, and the 15.6 MB question
 
