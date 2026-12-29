@@ -5,7 +5,7 @@ import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
 import org.racedaydreams.coach.strength.GymSetDraft
-import org.racedaydreams.coach.strength.SharedGymNowCoordinator
+import org.racedaydreams.coach.strength.gymDraftSet
 import org.racedaydreams.coach.strength.historicalSetText
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.strength.ExerciseCatalog
@@ -23,7 +23,7 @@ class HistoricalStrengthLogTest {
     @Test
     fun draftSetMatchesGymNowRulesAndStampsDetails() {
         val set =
-            SharedGymNowCoordinator.gymDraftSet(
+            gymDraftSet(
                 perSide,
                 GymSetDraft("a", kilograms = "12.5", repetitions = "8", dropSet = true),
                 MassUnit.KG,
@@ -44,26 +44,14 @@ class HistoricalStrengthLogTest {
                 repetitions = "8",
                 configuration = "double-kettlebell",
             )
-        val set = SharedGymNowCoordinator.gymDraftSet(march, draft, MassUnit.KG)
-        val revised =
-            SharedGymNowCoordinator.gymDraftSet(
-                march,
-                draft.copy(repetitions = "9"),
-                MassUnit.KG,
-                set,
-            )
+        val set = gymDraftSet(march, draft, MassUnit.KG)
+        val revised = gymDraftSet(march, draft.copy(repetitions = "9"), MassUnit.KG, set)
         assertEquals("double-kettlebell", revised.configuration())
         assertEquals(set.id(), revised.id())
         assertEquals(9, revised.reps())
         assertEquals(ExerciseConventions.Load.EACH_IMPLEMENT, revised.loadBasis())
         val old = set.withConfiguration(null)
-        val legacyEdit =
-            SharedGymNowCoordinator.gymDraftSet(
-                march,
-                draft.copy(configuration = null),
-                MassUnit.KG,
-                old,
-            )
+        val legacyEdit = gymDraftSet(march, draft.copy(configuration = null), MassUnit.KG, old)
         assertNull(legacyEdit.configuration())
         assertEquals(
             "12.0 kg each × 8 reps/side · Configuration not recorded",
@@ -74,11 +62,7 @@ class HistoricalStrengthLogTest {
     @Test
     fun invalidNumbersAreRejected() {
         assertFailsWith<IllegalArgumentException> {
-            SharedGymNowCoordinator.gymDraftSet(
-                perSide,
-                GymSetDraft("a", kilograms = "x", repetitions = "8"),
-                MassUnit.KG,
-            )
+            gymDraftSet(perSide, GymSetDraft("a", kilograms = "x", repetitions = "8"), MassUnit.KG)
         }
     }
 

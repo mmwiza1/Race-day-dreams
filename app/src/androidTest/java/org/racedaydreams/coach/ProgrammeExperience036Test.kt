@@ -237,7 +237,7 @@ class ProgrammeExperience036Test {
 
     private fun record() {
         act {
-            model.generate(
+            model.suggestions.generate(
                 GymNowWorkouts.Request(
                     45,
                     setOf("dumbbells", "bench"),
@@ -249,7 +249,7 @@ class ProgrammeExperience036Test {
                 )
             )
         }
-        act { model.startGenerated {} }
+        act { model.suggestions.startGenerated {} }
         act { model.updateForm { it.copy(kilograms = "12", repetitions = "10") } }
         act { model.saveSet() }
         seconds += 2700

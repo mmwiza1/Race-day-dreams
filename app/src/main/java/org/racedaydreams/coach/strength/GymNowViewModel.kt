@@ -87,19 +87,20 @@ class GymNowViewModel(application: Application, retained: SavedStateHandle) :
     fun addExercise(exercise: StrengthExercise) = shared.addExercise(exercise)
 
     fun openSubstitutions(reason: ExerciseSubstitutionEngine.Reason) =
-        shared.openSubstitutions(reason)
+        shared.substitutions.openSubstitutions(reason)
 
     fun changeSubstitutionReason(reason: ExerciseSubstitutionEngine.Reason) =
-        shared.changeSubstitutionReason(reason)
+        shared.substitutions.changeSubstitutionReason(reason)
 
     fun changeSubstitutionEquipment(equipment: Set<ExerciseMetadata.Equipment>) =
-        shared.changeSubstitutionEquipment(equipment)
+        shared.substitutions.changeSubstitutionEquipment(equipment)
 
-    fun showMoreSubstitutions() = shared.showMoreSubstitutions()
+    fun showMoreSubstitutions() = shared.substitutions.showMoreSubstitutions()
 
-    fun closeSubstitutions() = shared.closeSubstitutions()
+    fun closeSubstitutions() = shared.substitutions.closeSubstitutions()
 
-    fun replaceForToday(replacement: StrengthExercise) = shared.replaceForToday(replacement)
+    fun replaceForToday(replacement: StrengthExercise) =
+        shared.substitutions.replaceForToday(replacement)
 
     fun pause() = shared.pause()
 
@@ -142,39 +143,40 @@ class GymNowViewModel(application: Application, retained: SavedStateHandle) :
 
     internal suspend fun observeWorkoutTime() = shared.observeWorkoutTime()
 
-    fun generate(request: GymNowWorkouts.Request) = shared.generate(request)
+    fun generate(request: GymNowWorkouts.Request) = shared.suggestions.generate(request)
 
-    fun startGenerated(onReady: () -> Unit) = shared.startGenerated(onReady)
+    fun startGenerated(onReady: () -> Unit) = shared.suggestions.startGenerated(onReady)
 
-    fun newBuilder() = shared.newBuilder()
+    fun newBuilder() = shared.builder.newBuilder()
 
-    fun editFavourite(definition: GymWorkoutDefinition) = shared.editFavourite(definition)
+    fun editFavourite(definition: GymWorkoutDefinition) = shared.builder.editFavourite(definition)
 
-    fun builderPair(slotId: String) = shared.builderPair(slotId)
+    fun builderPair(slotId: String) = shared.builder.builderPair(slotId)
 
-    fun builderExtend(slotId: String) = shared.builderExtend(slotId)
+    fun builderExtend(slotId: String) = shared.builder.builderExtend(slotId)
 
-    fun builderUngroup(group: String) = shared.builderUngroup(group)
+    fun builderUngroup(group: String) = shared.builder.builderUngroup(group)
 
-    fun builderTitle(title: String) = shared.builderTitle(title)
+    fun builderTitle(title: String) = shared.builder.builderTitle(title)
 
-    fun builderRemove(slotId: String) = shared.builderRemove(slotId)
+    fun builderRemove(slotId: String) = shared.builder.builderRemove(slotId)
 
-    fun builderMove(slotId: String, delta: Int) = shared.builderMove(slotId, delta)
+    fun builderMove(slotId: String, delta: Int) = shared.builder.builderMove(slotId, delta)
 
-    fun builderDuplicate(slotId: String) = shared.builderDuplicate(slotId)
+    fun builderDuplicate(slotId: String) = shared.builder.builderDuplicate(slotId)
 
     fun builderPutSlot(slotId: String?, exercise: StrengthExercise, input: GymSlotInput) =
-        shared.builderPutSlot(slotId, exercise, input)
+        shared.builder.builderPutSlot(slotId, exercise, input)
 
-    fun saveBuilderFavourite() = shared.saveBuilderFavourite()
+    fun saveBuilderFavourite() = shared.builder.saveBuilderFavourite()
 
-    fun removeFavourite(definition: GymWorkoutDefinition) = shared.removeFavourite(definition)
+    fun removeFavourite(definition: GymWorkoutDefinition) =
+        shared.builder.removeFavourite(definition)
 
     fun review(definition: GymWorkoutDefinition, refused: (String) -> Unit, opened: () -> Unit) =
-        shared.review(definition, refused, opened)
+        shared.suggestions.review(definition, refused, opened)
 
-    fun startBuilder(onReady: () -> Unit) = shared.startBuilder(onReady)
+    fun startBuilder(onReady: () -> Unit) = shared.builder.startBuilder(onReady)
 
     companion object {
         private val PROCESS_CLOCK = UUID.randomUUID().toString()

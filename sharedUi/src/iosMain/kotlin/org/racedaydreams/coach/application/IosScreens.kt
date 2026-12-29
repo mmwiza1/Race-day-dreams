@@ -607,7 +607,7 @@ internal fun IosRouteScreen(
                 hyrox =
                     org.racedaydreams.coach.hyrox.HyroxActions(
                         review = { workout, refused ->
-                            session.gym.review(workout, refused) {
+                            session.gym.suggestions.review(workout, refused) {
                                 nav.open(IosRoute.Gym(builder = true))
                             }
                         },

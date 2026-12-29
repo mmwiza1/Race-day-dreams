@@ -16,11 +16,11 @@
 
 | Ref | Debt | Practical cost | Proposal |
 | --- | --- | --- | --- |
-| TD-01 | Strength programme (869 lines), older dated programme (500) and draft (317) repositories in Java, beside shared versions | Same as the live-workout case | Not done in 14B: no defect required it. When strength programme storage is next changed, one repository at a time |
-| TD-02 | Android validates and restores backups in Java; the shared code has its own reader | A format change must be made twice. Parity tests catch differences | Move one section per release. Not all at once: backups are the riskiest code |
-| TD-03 | Smaller Java repositories with their own SQL: retention, body, preferences, gym tools, achievements, exercise choices, recording inventory | Low; rarely changed | When next touched |
+| TD-01 | **Done in 0.39.** Android uses the shared programme and draft storage | None known | `docs/technical-maturity-0.39/25B-ARCHITECTURE.md` |
+| TD-02 | **Done in 0.39.** One backup and restore implementation | None known | `docs/technical-maturity-0.39/25B-ARCHITECTURE.md` |
+| TD-03 | **Done in 0.39.** The smaller Java stores are gone too | The 0.38 code stays in the Android tests as a witness | `docs/technical-maturity-0.39/25B-ARCHITECTURE.md` |
 | TD-04 | Migrations exist in `ProfileDatabase.java` and `SchemaStatements.kt` | Two edits per migration; `test-schema.py` fails if they differ | Keep the check |
-| TD-07 | About 40 functions no production code calls, for example `FutureFitImporter`, `ProgrammeSwapSheet`, `HeroCard`, `SectionHeader` | Reading cost only; R8 already leaves them out of the APK. Found by a text search, so each needs checking | Remove in small groups when a file is open |
+| TD-07 | **Done in 0.39.** Unused code removed; `scripts/check-unused.py` stops it returning | 46 names kept, each with a reason | `docs/technical-maturity-0.39/25B-ARCHITECTURE.md` |
 | TD-08 | Two display enums called `MuscleGroup` (dashboard, Gym Now) | Confusing name; different jobs | Rename when next touched |
 | TD-09 | The `race_goal` compatibility row | None today | After backups before format 15 are dropped |
 | TD-10 | Widget status words repeated in Kotlin (Android), shared Kotlin and Swift | Wording could drift | 14C |

@@ -210,10 +210,10 @@ class SharedGymNowCoordinatorTest {
         val exercises =
             ExerciseCatalog.exercises().filter { it.id() in setOf("bench-press", "dumbbell-row") }
         assertEquals(2, exercises.size)
-        command(f) { f.model.builderTitle("Original grouped workout") }
+        command(f) { f.model.builder.builderTitle("Original grouped workout") }
         for (exercise in exercises) command(f) {
             assertTrue(
-                f.model.builderPutSlot(
+                f.model.builder.builderPutSlot(
                     null,
                     exercise,
                     GymSlotInput(
@@ -227,15 +227,15 @@ class SharedGymNowCoordinatorTest {
         }
         val id = f.model.state.value.builder.id
         val first = f.model.state.value.builder.slots.first().id()
-        command(f) { f.model.builderPair(first) }
+        command(f) { f.model.builder.builderPair(first) }
         val grouped = f.model.state.value.builder.slots
         assertNotNull(grouped.first().supersetGroup())
         assertEquals(grouped[0].supersetGroup(), grouped[1].supersetGroup())
-        command(f) { f.model.saveBuilderFavourite() }
+        command(f) { f.model.builder.saveBuilderFavourite() }
         f.model = f.construct()
         assertEquals(id, f.model.state.value.builder.id)
         assertEquals(grouped, f.model.state.value.builder.slots)
-        command(f) { f.model.startBuilder {} }
+        command(f) { f.model.builder.startBuilder {} }
         val running = command(f) { f.model.restAction("start") }
         assertEquals(90000L, running.restTimer!!.remainingMillis())
         f.millis.addAndGet(30000)
@@ -361,7 +361,7 @@ class SharedGymNowCoordinatorTest {
         command(f) { f.model.refresh() }
         val made =
             command(f) {
-                f.model.generate(
+                f.model.suggestions.generate(
                     GymNowWorkouts.Request(
                         45,
                         setOf("full gym"),
@@ -382,7 +382,7 @@ class SharedGymNowCoordinatorTest {
         command(f) { f.model.refresh() }
         val made =
             command(f) {
-                f.model.generateConditioning(
+                f.model.suggestions.generateConditioning(
                     ConditioningCoach.Request(
                         45,
                         setOf("dumbbells", "bench"),
@@ -395,15 +395,15 @@ class SharedGymNowCoordinatorTest {
         val blocks = before.structure()!!.blocks
         assertTrue(made.generatedEstimateMinutes!! in 20..45)
         val slot = before.slots().first()
-        val open = command(f) { f.model.openGeneratedAlternatives(slot.id()) }
+        val open = command(f) { f.model.suggestions.openGeneratedAlternatives(slot.id()) }
         val other = open.generatedSwap!!.choices.first().exercise()
-        val swapped = command(f) { f.model.replaceGenerated(slot.id(), other) }
+        val swapped = command(f) { f.model.suggestions.replaceGenerated(slot.id(), other) }
         val after = swapped.generated!!.definition()
         assertEquals(other, after.slots().first().exercise())
         assertEquals(blocks, after.structure()!!.blocks)
-        f.model.editGenerated()
+        f.model.suggestions.editGenerated()
         assertEquals(blocks, f.model.state.value.builder.structure!!.blocks)
-        val live = command(f) { f.model.startGenerated {} }
+        val live = command(f) { f.model.suggestions.startGenerated {} }
         assertEquals(
             blocks.map { it.id },
             live.view!!.observed()!!.prescription()!!.structure()!!.blocks.map { it.id },
@@ -415,7 +415,7 @@ class SharedGymNowCoordinatorTest {
         command(f) { f.model.refresh() }
         val generated =
             command(f) {
-                f.model.generate(
+                f.model.suggestions.generate(
                     GymNowWorkouts.Request(
                         30,
                         setOf("bodyweight", "dumbbells"),
@@ -428,7 +428,7 @@ class SharedGymNowCoordinatorTest {
                 )
             }
         assertNotNull(generated.error, generated.generated)
-        val live = command(f) { f.model.startGenerated {} }
+        val live = command(f) { f.model.suggestions.startGenerated {} }
         // A workout finishes only with recorded evidence, so log one set on the first exercise.
         val observed = live.view!!.observed()!!
         val first = observed.slots().first { it.id() == observed.selectedSlotId() }.exercise()

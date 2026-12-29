@@ -212,13 +212,13 @@ fun SharedGymWorkoutScreen(
                         options = preparation.options,
                         preference = preparation.preference,
                         progress = preparation.progress,
-                        onProgress = model::preparationProgress,
+                        onProgress = model.preparation::preparationProgress,
                         tile = Tile.Strength,
                         recordedWarmUpExercises = preparation.recordedWarmUps,
                         massUnit = state.massUnit,
                         enabled = enabled,
                         onGuide = onGuide,
-                        onUseWarmUpStep = if (active) model::useWarmUpStep else null,
+                        onUseWarmUpStep = if (active) model.preparation::useWarmUpStep else null,
                         // Once training has begun it steps back; it can still be opened.
                         quiet =
                             execution.blocks().isNotEmpty() || execution.actualSets().isNotEmpty(),
@@ -357,7 +357,7 @@ fun SharedGymWorkoutScreen(
                                 "Swap exercise",
                                 Glyph.SWAP,
                                 onClick = {
-                                    model.openSubstitutions(
+                                    model.substitutions.openSubstitutions(
                                         ExerciseSubstitutionEngine.Reason.ALTERNATIVES
                                     )
                                 },
@@ -365,7 +365,7 @@ fun SharedGymWorkoutScreen(
                             )
                             TextButton(
                                 onClick = {
-                                    model.openSubstitutions(
+                                    model.substitutions.openSubstitutions(
                                         ExerciseSubstitutionEngine.Reason.EQUIPMENT_BUSY
                                     )
                                 },
@@ -850,7 +850,7 @@ fun SharedGymWorkoutScreen(
                         recorded = currentSets.any { it.actual().warmUp() },
                         enabled = canEdit,
                         massUnit = state.massUnit,
-                        onUse = model::useWarmUpStep,
+                        onUse = model.preparation::useWarmUpStep,
                         onOwn = { model.updateForm { it.copy(warmUp = true, dropSet = false) } },
                     )
 
@@ -976,11 +976,11 @@ fun SharedGymWorkoutScreen(
             busy = state.busy,
             error = state.error,
             enabled = !state.busy && state.view?.pending() == null,
-            onClose = model::closeSubstitutions,
-            onReasonChange = model::changeSubstitutionReason,
-            onEquipmentChange = model::changeSubstitutionEquipment,
-            onShowMore = model::showMoreSubstitutions,
-            onReplace = model::replaceForToday,
+            onClose = model.substitutions::closeSubstitutions,
+            onReasonChange = model.substitutions::changeSubstitutionReason,
+            onEquipmentChange = model.substitutions::changeSubstitutionEquipment,
+            onShowMore = model.substitutions::showMoreSubstitutions,
+            onReplace = model.substitutions::replaceForToday,
             exerciseContext = formatExercise,
         )
     }

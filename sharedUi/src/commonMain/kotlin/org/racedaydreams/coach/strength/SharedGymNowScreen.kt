@@ -244,7 +244,7 @@ fun SharedGymNowScreen(
                         Glyph.LIST,
                         mutable,
                     ) {
-                        model.newBuilder()
+                        model.builder.newBuilder()
                         onBuild()
                     }
                     GymOptionTile(
@@ -461,7 +461,7 @@ fun SharedGymNowScreen(
                     Text("No favourite workouts on this page yet.")
                     OutlinedButton(
                         onClick = {
-                            model.newBuilder()
+                            model.builder.newBuilder()
                             onBuild()
                         },
                         enabled = mutable,
@@ -494,7 +494,7 @@ fun SharedGymNowScreen(
                         }
                         TextButton(
                             onClick = {
-                                model.editFavourite(definition)
+                                model.builder.editFavourite(definition)
                                 onBuild()
                             },
                             enabled = mutable,
@@ -503,7 +503,7 @@ fun SharedGymNowScreen(
                         }
                         TextButton(
                             onClick = {
-                                model.duplicateFavourite(definition)
+                                model.builder.duplicateFavourite(definition)
                                 onBuild()
                             },
                             enabled = mutable,
@@ -511,7 +511,7 @@ fun SharedGymNowScreen(
                             Text("Duplicate workout")
                         }
                         TextButton(
-                            onClick = { model.removeFavourite(definition) },
+                            onClick = { model.builder.removeFavourite(definition) },
                             enabled = mutable,
                         ) {
                             Text("Remove from favourites")
@@ -677,7 +677,7 @@ private fun OneOffWorkoutPicker(
                 variant++
                 error = null
                 showPreview = true
-                model.generateConditioning(request, recoveryCaution)
+                model.suggestions.generateConditioning(request, recoveryCaution)
             } else {
                 val request =
                     GymNowWorkouts.Request(
@@ -694,7 +694,7 @@ private fun OneOffWorkoutPicker(
                 variant++
                 error = null
                 showPreview = true
-                model.generate(request)
+                model.suggestions.generate(request)
             }
         } catch (invalid: IllegalArgumentException) {
             error = invalid.message ?: "Review the workout choices."
@@ -1016,7 +1016,7 @@ private fun OneOffWorkoutPicker(
             // A start within reach at the top of a long workout; the full start action stays
             // after the cards, once the person has reviewed them.
             NamedChipAction("Start", "Start this workout now", Glyph.PLAY, mayStart) {
-                model.startGenerated(onWorkout)
+                model.suggestions.startGenerated(onWorkout)
             }
             StrengthChipAction("Edit workout choices", Glyph.TUNE, { showPreview = false }, enabled)
             if (conditioning)
@@ -1024,7 +1024,7 @@ private fun OneOffWorkoutPicker(
                     "Change in the builder",
                     Glyph.TUNE,
                     {
-                        model.editGenerated()
+                        model.suggestions.editGenerated()
                         onBuild()
                     },
                     enabled,
@@ -1060,7 +1060,7 @@ private fun OneOffWorkoutPicker(
                     structure?.blockOf(slot.id())?.kind?.let { it != WorkoutBlock.Kind.SETS } ==
                         true,
                 ) {
-                    model.openGeneratedAlternatives(slot.id())
+                    model.suggestions.openGeneratedAlternatives(slot.id())
                 }
                 state.generatedSwap
                     ?.takeIf { it.slotId == slot.id() }
@@ -1078,7 +1078,10 @@ private fun OneOffWorkoutPicker(
                             review.choices.forEach { alternative ->
                                 TextButton(
                                     onClick = {
-                                        model.replaceGenerated(slot.id(), alternative.exercise())
+                                        model.suggestions.replaceGenerated(
+                                            slot.id(),
+                                            alternative.exercise(),
+                                        )
                                     },
                                     enabled = enabled,
                                 ) {
@@ -1094,7 +1097,7 @@ private fun OneOffWorkoutPicker(
                                     style = MaterialTheme.typography.bodySmall,
                                 )
                             }
-                            TextButton(onClick = model::closeGeneratedAlternatives) {
+                            TextButton(onClick = model.suggestions::closeGeneratedAlternatives) {
                                 Text("Keep original exercise")
                             }
                         }
@@ -1104,7 +1107,9 @@ private fun OneOffWorkoutPicker(
         suggestion.limitations().forEach { limitation ->
             Text(limitation, style = MaterialTheme.typography.bodySmall)
         }
-        GymStartAction("Start this workout", mayStart) { model.startGenerated(onWorkout) }
+        GymStartAction("Start this workout", mayStart) {
+            model.suggestions.startGenerated(onWorkout)
+        }
         // 0.26 Part 9E: preparation is offered after Start, never before it.
         state.generatedPreparation?.let {
             Text(

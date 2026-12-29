@@ -41,7 +41,7 @@ internal fun GymRestCard(
     GymRestControls(
         prefs = prefs,
         timer = timer,
-        prescribedRestSeconds = model.shared.restSuggestion(slot),
+        prescribedRestSeconds = model.shared.preparation.restSuggestion(slot),
         enabled = enabled,
         notificationExplanation =
             "Remaining time uses the device's monotonic clock. Android may delay notifications while locked or saving battery. Rest never blocks your next set. Alerts stay quiet during run recording; Android notification and audio settings also apply.",

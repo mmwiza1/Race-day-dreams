@@ -19,7 +19,14 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — CI rationalisation, Stage 1 complete
+## Current checkpoint — 0.39 Technical Maturity and Reliability, in progress
+
+- Approved by the owner through publication of 0.39.0-test1 / 57. Branch `feature/0.39-technical-maturity`, draft PR #122. Plan and evidence: `docs/technical-maturity-0.39/`.
+- Done: 25A baseline; 25B ARCH-03, ARCH-04, ARCH-05. Next: 25C SEC-01 (Kotlin 2.4.21, serialization 1.13.0, R8 9.1.57), 25D unreliable tests, 25E assurance, 25F Stage 2 observation and
+  release rehearsal, 25G release, 25H five-cycle assessment.
+- Do not activate Stage 2, touch PR #114, or begin 0.40.
+
+## Previous checkpoint — CI rationalisation, Stage 1 complete
 
 - PR #121 (28 December 2026) applies option C, Stage 1. Rules: `docs/TESTING_AND_ASSURANCE.md`. Proof and limits: `docs/testing-strategy/15-STAGE_1_VALIDATION.md`. **Do not begin 0.39 without the
   owner's approval.** No app code or version changed; 0.38.0-test1 / 56 stays the published build.

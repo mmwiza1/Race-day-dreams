@@ -63,14 +63,14 @@ internal fun LiveBlocks(
                 style = MaterialTheme.typography.bodyMedium,
             )
             Button(
-                onClick = { model.startBlock(next.id) },
+                onClick = { model.blocks.startBlock(next.id) },
                 enabled = enabled,
                 modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("live-start-block"),
             ) {
                 Text("Start ${next.title}")
             }
             TextButton(
-                onClick = { model.skipBlock(next.id) },
+                onClick = { model.blocks.skipBlock(next.id) },
                 enabled = enabled,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
@@ -235,11 +235,11 @@ private fun OpenBlock(
             // One tap for a round done as shown; the form is for anything else.
             val ready =
                 remember(block.id, progress.rounds, execution.actualSets(), state.massUnit) {
-                    model.readyRound()
+                    model.blocks.readyRound()
                 }
             if (!allRounds && ready != null) {
                 Button(
-                    onClick = { model.confirmRound(ready) },
+                    onClick = { model.blocks.confirmRound(ready) },
                     enabled = enabled,
                     modifier =
                         Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("live-confirm-round"),
@@ -262,11 +262,15 @@ private fun OpenBlock(
             val wide = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("live-record-round")
             if (!allRounds)
                 if (ready == null)
-                    Button(onClick = model::openRound, enabled = enabled, modifier = wide) {
+                    Button(onClick = model.blocks::openRound, enabled = enabled, modifier = wide) {
                         record()
                     }
                 else
-                    OutlinedButton(onClick = model::openRound, enabled = enabled, modifier = wide) {
+                    OutlinedButton(
+                        onClick = model.blocks::openRound,
+                        enabled = enabled,
+                        modifier = wide,
+                    ) {
                         record()
                     }
             FlowRow(
@@ -275,7 +279,7 @@ private fun OpenBlock(
             ) {
                 if (!allRounds)
                     TextButton(
-                        onClick = { model.countRound(1) },
+                        onClick = { model.blocks.countRound(1) },
                         enabled = enabled,
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
@@ -283,7 +287,7 @@ private fun OpenBlock(
                     }
                 if (progress.rounds > WorkoutBlocks.recordedRounds(block, execution.actualSets()))
                     TextButton(
-                        onClick = { model.countRound(-1) },
+                        onClick = { model.blocks.countRound(-1) },
                         enabled = enabled,
                         modifier = Modifier.heightIn(min = 48.dp),
                     ) {
@@ -307,7 +311,7 @@ private fun OpenBlock(
             if (finishable)
                 FilledTonalButton(
                     onClick = {
-                        if (direct) model.endBlock(BlockOutcome.COMPLETED) else ending = true
+                        if (direct) model.blocks.endBlock(BlockOutcome.COMPLETED) else ending = true
                     },
                     enabled = enabled,
                     modifier = Modifier.heightIn(min = 56.dp).testTag("live-finish-block"),
@@ -341,7 +345,7 @@ private fun OpenBlock(
                 }
             if (step != null)
                 OutlinedButton(
-                    onClick = { model.adjustBlock(step) },
+                    onClick = { model.blocks.adjustBlock(step) },
                     enabled = enabled,
                     modifier = Modifier.heightIn(min = 56.dp),
                 ) {
@@ -376,7 +380,7 @@ private fun OpenBlock(
     if (ending)
         EndBlockDialog(block, timeUp, { ending = false }) { outcome, repetitions ->
             ending = false
-            model.endBlock(outcome, repetitions)
+            model.blocks.endBlock(outcome, repetitions)
         }
 }
 
@@ -422,7 +426,9 @@ private fun IntervalAnswers(
     val earlier = if (timeUp) open else open.filter { it < started }
     if (earlier.size > 1)
         TextButton(
-            onClick = { model.markIntervals(block.id, earlier, IntervalResult.Outcome.COMPLETED) },
+            onClick = {
+                model.blocks.markIntervals(block.id, earlier, IntervalResult.Outcome.COMPLETED)
+            },
             enabled = enabled,
             modifier = Modifier.heightIn(min = 48.dp),
         ) {
@@ -455,7 +461,13 @@ private fun IntervalRow(
         IntervalResult.Outcome.entries.forEach { option ->
             CoachFilterChip(
                 option == answer,
-                { model.markIntervals(blockId, listOf(index), option.takeIf { it != answer }) },
+                {
+                    model.blocks.markIntervals(
+                        blockId,
+                        listOf(index),
+                        option.takeIf { it != answer },
+                    )
+                },
                 { Text(option.label) },
                 Modifier.semantics {
                     contentDescription = "Interval ${index + 1}: ${option.label}"
@@ -603,7 +615,7 @@ internal fun RoundDialog(model: SharedGymNowCoordinator, state: GymNowState) {
     val enabled = !state.busy && state.view?.pending() == null
     val round = (state.view?.observed()?.openBlock()?.rounds ?: 0) + 1
     AlertDialog(
-        onDismissRequest = model::closeRound,
+        onDismissRequest = model.blocks::closeRound,
         title = { Text("Round $round: what did you do?") },
         text = {
             Column(
@@ -615,24 +627,24 @@ internal fun RoundDialog(model: SharedGymNowCoordinator, state: GymNowState) {
                     val name = row.exercise.name()
                     Text(name, style = MaterialTheme.typography.titleMedium)
                     BlockCheck("Left out this round", row.skipped, enabled) {
-                        model.changeRound(row.copy(skipped = it))
+                        model.blocks.changeRound(row.copy(skipped = it))
                     }
                     if (!row.skipped) {
-                        EntryFields(row, state, enabled) { model.changeRound(it) }
+                        EntryFields(row, state, enabled) { model.blocks.changeRound(it) }
                     }
                 }
             }
         },
         confirmButton = {
             TextButton(
-                onClick = model::saveRound,
+                onClick = model.blocks::saveRound,
                 enabled = enabled,
                 modifier = Modifier.testTag("round-save"),
             ) {
                 Text("Save round")
             }
         },
-        dismissButton = { TextButton(onClick = model::closeRound) { Text("Cancel") } },
+        dismissButton = { TextButton(onClick = model.blocks::closeRound) { Text("Cancel") } },
     )
 }
 
