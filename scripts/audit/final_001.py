@@ -29,10 +29,9 @@ open(f"{D}/25A-INVENTORY.md", "w").write(s)
 # 25C
 ip = [r for r in pics if r["platform"] == "iPhone"]
 block("25C-IPHONE.md", "IPAGES", f"**{g('Pages', 'iPhone', OP)} of {tot('Pages')} pages, dialogs and other surfaces were opened**, and {g('Features', 'iPhone', OP)} of 51 features. {len(ip):,} pictures were taken and looked at; {sum(r['theme'] == 'Dark' for r in ip)} are dark and {sum(r['text'] == 'Largest' for r in ip)} use the largest text. Of the 28 newly found questions, {g('Questions found new', 'iPhone', OP)} were opened. The other pages:")
-block("25C-IPHONE.md", "IMISSING", "@x@")
-s = open(f"{D}/25C-IPHONE.md").read(); a, b = s.index("| Page | Why not |"), s.index("<!-- /IMISSING -->")
+s = open(f"{D}/25C-IPHONE.md").read(); a = s.index("| Page | Why not |"); b = s.index("\n\n", a)
 rest = [r for r in cov if kind(r) == "Pages" and r["platform"] == "iPhone" and r["disposition"] != OP]
-s = s[:a] + "| Page | Why not |\n| --- | --- |\n" + "\n".join(f"| {r['name']} ({r['id']}) | " + ({NV: "**Not verified.** ", TE: "Tests only. ", NO: "Not on iPhone. "}.get(r["disposition"], "") + (r["evidence"] or "").split(" | ")[0]).strip() + " |" for r in rest) + s[b + len("<!-- /IMISSING -->"):]
+s = s[:a] + "| Page | Why not |\n| --- | --- |\n" + "\n".join(f"| {r['name']} ({r['id']}) | " + ({NV: "**Not verified.** ", TE: "Tests only. ", NO: "Not on iPhone. "}.get(r["disposition"], "") + (r["evidence"] or "").split(" | ")[0]).strip() + " |" for r in rest) + s[b:]
 open(f"{D}/25C-IPHONE.md", "w").write(s)
 # machine runs
 R = subprocess.run(["python3", "scripts/audit/runs_001.py"], capture_output=True, text=True).stdout.strip(); runs = rows("runs.csv")
@@ -192,5 +191,19 @@ for (p, name, run, job), (r, ids) in want.items():
     if not src: continue
     im = Image.open(src).convert("RGB"); im = im.resize((540, round(im.height * 540 / im.width))); fn = f"{p.lower()}-{name}.webp"; im.save(f"{D}/screenshots/{fn}", quality=78, method=6)
     out.append(dict(file=f"screenshots/{fn}", platform=p, screen=r["screens"], state=r["state"], theme=r["theme"], text=r["text"], size=r["size"], build="0.39.0-test1 / 57" + ("" if p == "Android" else ", simulator build of the same commit"), findings=" ".join(sorted(set(ids))), run=run, walk=r["walk"]))
+def sheet(fn, names):  # Android above, iPhone below, for the report.
+    H = 520; top = []
+    for p in ("Android", "iPhone"):
+        L = []
+        for n_ in names:
+            hit = [r for r in pics if r["platform"] == p and r["picture"] == n_ and r["theme"] == "Light" and r["text"] == "Normal" and r["size"] == "Phone"]; r = hit[-1]
+            im = Image.open(f"{W}/{r['run']}/{r['job']}/shots/{n_}.png").convert("RGB"); im = im.resize((270, round(im.height * 270 / im.width))); L.append(im.crop((0, 0, 270, min(H, im.height))))
+        top.append(L)
+    o = Image.new("RGB", (len(names) * 284 - 14, sum(max(i.height for i in L) for L in top) + 14), "white"); y = 0
+    for L in top:
+        for k, i in enumerate(L): o.paste(i, (k * 284, y))
+        y += max(i.height for i in L) + 14
+    o.save(f"{D}/screenshots/{fn}", quality=85)
+sheet("both-phones.jpg", ["s-home-1", "s-calendar-1", "s-progress-1", "s-strength-1", "length-45-1"])
 with open(f"{D}/data/screenshots.csv", "w", newline="") as f: x = csv.DictWriter(f, list(out[0]), lineterminator="\n"); x.writeheader(); x.writerows(out)
 print(len(out), "pictures", sum(os.path.getsize(x) for x in glob.glob(f"{D}/screenshots/*.webp")) // 1024, "KB;", R, f"; score {o} {w}")

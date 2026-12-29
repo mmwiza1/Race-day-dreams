@@ -14,9 +14,9 @@ the app, and reads what the screen offers to VoiceOver. Nothing here is taken ov
 | Starting choice (S001) | **Not verified.** |
 | Baseline: fill gaps (S003) | **Not verified.** iPhone has one baseline page |
 | Baseline: optional assessment (S004) | **Not verified.** Not linked from the iPhone set-up |
-| Preview plan change (S013) | **Not verified.** Appears only when the week's review suggests a change; none arose with this data | Appears only when the week's review suggests a change; none arose with this data |
-| Rebuild remaining programme (S022) | **Not verified.** Appears only after a plan's inputs change | Appears only after a plan's inputs change |
-| Rebuild for the season (S042) | **Not verified.** Appears only when a change of season needs a new plan | Appears only when a change of season needs a new plan |
+| Preview plan change (S013) | **Not verified.** Appears only when the week's review suggests a change; none arose with this data |
+| Rebuild remaining programme (S022) | **Not verified.** Appears only after a plan's inputs change |
+| Rebuild for the season (S042) | **Not verified.** Appears only when a change of season needs a new plan |
 | Run Now: step editor (S061) | Not on iPhone. |
 | End block and round editing (S116) | **Not verified.** Shared page, seen on Android; the iPhone block was started but not finished |
 | Write failed: reload (S122) | Tests only. Same shared code; failed writes in tests |
@@ -28,7 +28,7 @@ the app, and reads what the screen offers to VoiceOver. Nothing here is taken ov
 | Lock Screen widget (S213) | **Not verified.** Needs a signed build |
 | Health permission rationale (S220) | Not on iPhone. |
 | Recording notification (S221) | Not on iPhone. |
-| Rest and reminder notifications (S222) | **Not verified.** Needs waiting with the screen off; phone check 7 | Needs waiting with the screen off; phone check 7 |
+| Rest and reminder notifications (S222) | **Not verified.** Needs waiting with the screen off; phone check 7 |
 | Old main activity (S223) | Not on iPhone. |
 
 ## What was operated, not only opened
@@ -70,14 +70,18 @@ Looking for it led to something else: **the app closed by itself once in six rep
 
 ## Android and iPhone side by side
 
-Rules, storage and nearly all pages are one shared code, and the walks show it: navigation, Home, plans, races, HYROX, goals, bests, history filters, calendar, live workout, recovery, check-in and settings do the same. **28 points differ or are open**; all are in [parity.csv](data/parity.csv).
+Rules, storage and nearly all pages are one shared code, and the walks show it: navigation, Home, plans, races, HYROX, goals, bests, history filters, calendar, live workout, recovery, check-in and settings do the same. **30 points differ or are open**; all are in [parity.csv](data/parity.csv).
+
+Above Android, below iPhone, with the same invented athlete: Home, Calendar, Progress, Strength, a 45-minute workout.
+
+![Five pages on Android above and on iPhone below](screenshots/both-phones.jpg)
 
 | Kind | Points | Which |
 | --- | ---: | --- |
 | Intentional platform convention | 4 | Settings sheet, Record button, going back, date choice |
-| Equivalent, shown differently | 9 | Names and headings, warm-up minutes, colour of the mobility card |
+| Equivalent, shown differently | 10 | When the running baseline is asked, names and headings, warm-up minutes, colour of the mobility card |
 | Missing on one platform | 0 | |
-| Confirmed defect | 6 | C1-11, C1-26, C1-31 (Android); C1-34, C1-37 (iPhone); C1-38 (both) |
+| Confirmed defect | 7 | C1-11, C1-26, C1-31 (Android); C1-34, C1-37, C1-40 (iPhone); C1-38 (both) |
 | External restriction | 5 | Widgets and Lock Screen need a signed build; health source; recording sign; app updates |
 | Unverified | 4 | Restoring a file on the iPhone screen, heart and sleep readings on Android, screen readers as heard, full phone on iPhone |
 

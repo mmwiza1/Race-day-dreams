@@ -1,13 +1,13 @@
 # Findings of campaign 001
 
-39 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
+40 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
 
 | Kind | Critical | High | Medium | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Architectural debt | 0 | 0 | 0 | 3 |
 | Confirmed defect | 0 | 0 | 5 | 6 |
 | Evidence gap | 0 | 0 | 1 | 1 |
-| Usability weakness | 0 | 0 | 6 | 17 |
+| Usability weakness | 0 | 0 | 6 | 18 |
 
 **No finding loses saved training, leaks data or endangers an athlete.** One loses a draft that was not finished yet: C1-31. Size: S small, M medium, L large. Findings of the earlier audit are at the end.
 
@@ -715,6 +715,24 @@
 | Cause | A number keyboard has no colon, so the text keyboard is used |
 | Advice | Offer separate boxes for hours, minutes and seconds, or add the colon by itself |
 | Test | Touch the field, expect digits |
+| Needs first | None |
+
+## C1-40. On iPhone a generated workout shows numbers instead of exercise pictures
+
+**Low** · Usability weakness · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Strength |
+| Platforms | iPhone |
+| Evidence | Picture length-45-1 on both platforms; AppleGymScreen.kt:56, SharedGymNowScreen.kt:1161 |
+| Steps | Strength, Gym now, generate a 45-minute workout |
+| Expected | A small picture beside each exercise, as on Android and as in the iPhone's own live workout |
+| Seen | 1, 2, 3 in grey boxes |
+| Effect | Exercises are harder to recognise before starting |
+| Cause | The iPhone never hands its pictures to this page; the shared page then falls back to a number |
+| Advice | Pass the same pictures as in the live workout |
+| Test | A picture of the page on both platforms |
 | Needs first | None |
 
 ## The 65 findings of the earlier audit

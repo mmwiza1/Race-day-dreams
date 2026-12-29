@@ -30,7 +30,7 @@
 | C1-31 | On Android, closing the app loses a workout you are typing in or building | Android | 0.40 |
 | C1-34 | On iPhone the app can close by itself while something reads the screen for the user | iPhone | 0.40 |
 
-There are 0 critical, 0 high and 27 low ones.
+There are 0 critical, 0 high and 28 low ones.
 
 ## The count
 
@@ -50,7 +50,7 @@ There are 0 critical, 0 high and 27 low ones.
 | Coaching | 20 athletes over 4 to 52 weeks, 618 gym sessions, 56 planned programmes, 2,268 single workouts |
 | Real storage | 25 migrations, 80 tables through a backup, 9 kinds of refused write (200 in all), 24 stops, 8 linked changes |
 | Updates | 33 older versions updated in place to 0.39.0, back to 0.15.1; 0.14.0 and older cannot be updated |
-| Findings | 39: 0 critical, 0 high, 12 medium, 27 low. By kind: 23 usability weakness, 11 confirmed defect, 3 architectural debt, 2 evidence gap |
+| Findings | 40: 0 critical, 0 high, 12 medium, 28 low. By kind: 24 usability weakness, 11 confirmed defect, 3 architectural debt, 2 evidence gap |
 | Findings of the 0.35 audit, checked again | 65: 60 corrected, 1 partly, 2 wait for a phone, 2 planned for later |
 | Machines | 1,204 Linux and 480 Mac minutes: [what was reused](RESOURCES.md) |
 

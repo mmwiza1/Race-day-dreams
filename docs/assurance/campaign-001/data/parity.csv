@@ -27,3 +27,5 @@ Accessibility,App closes while something reads the screen,Not seen in about 500 
 Accessibility,TalkBack and VoiceOver as heard,Not heard,Not heard,Unverified,DEVICE_CHECKLIST.md,Check on phones
 Reliability,Opening on a completely full phone,Closes without a message,Not tried,Unverified,C1-35,Try on a phone
 Coaching,"Plans, lengths, advice",Same rules,Same rules,"Equivalent, shown differently",length-20 to length-90: same exercises and sets,Keep
+Strength,Generated workout,Exercise pictures,Numbers in grey boxes,Confirmed defect,"C1-40; length-45-1","Follow Android"
+First use,Running baseline at set-up,"Shown first, with Looks right",Reached later under Settings > Training,"Equivalent, shown differently","setup pictures; i-race walk",Offer it at set-up on iPhone too

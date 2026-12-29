@@ -856,5 +856,27 @@
   "priority": "Low",
   "release": "0.40",
   "related": ""
+ },
+ {
+  "id": "C1-40",
+  "title": "On iPhone a generated workout shows numbers instead of exercise pictures",
+  "area": "Strength",
+  "platforms": "iPhone",
+  "kind": "Usability weakness",
+  "severity": "Low",
+  "confidence": "High",
+  "evidence": "Picture length-45-1 on both platforms; AppleGymScreen.kt:56, SharedGymNowScreen.kt:1161",
+  "steps": "Strength, Gym now, generate a 45-minute workout",
+  "expected": "A small picture beside each exercise, as on Android and as in the iPhone's own live workout",
+  "observed": "1, 2, 3 in grey boxes",
+  "impact": "Exercises are harder to recognise before starting",
+  "cause": "The iPhone never hands its pictures to this page; the shared page then falls back to a number",
+  "fix": "Pass the same pictures as in the live workout",
+  "test": "A picture of the page on both platforms",
+  "needs": "None",
+  "size": "S",
+  "priority": "Medium",
+  "release": "0.40",
+  "related": ""
  }
 ]
