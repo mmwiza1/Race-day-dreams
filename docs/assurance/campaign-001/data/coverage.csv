@@ -42,13 +42,13 @@ F20,feature,Live strength workout,,iPhone,Opened in this campaign,5 of its 7 pag
 F21,feature,Workout builder and templates,,Android,Opened in this campaign,5 of its 5 pages opened,
 F21,feature,Workout builder and templates,,iPhone,Opened in this campaign,4 of its 5 pages opened,
 F22,feature,Structured conditioning,,Android,Opened in this campaign,3 of its 3 pages opened,
-F22,feature,Structured conditioning,,iPhone,Opened in this campaign,1 of its 3 pages opened,
+F22,feature,Structured conditioning,,iPhone,Opened in this campaign,2 of its 3 pages opened,
 F23,feature,Mixed running and station workouts,,Android,Opened in this campaign,1 of its 1 pages opened,
 F23,feature,Mixed running and station workouts,,iPhone,Covered by automated tests only,0 of its 1 pages opened,
 F24,feature,Multi-metric logging,,Android,Opened in this campaign,2 of its 2 pages opened,
 F24,feature,Multi-metric logging,,iPhone,Opened in this campaign,2 of its 2 pages opened,
 F25,feature,Past workout logging,,Android,Opened in this campaign,5 of its 5 pages opened,
-F25,feature,Past workout logging,,iPhone,Opened in this campaign,2 of its 5 pages opened,
+F25,feature,Past workout logging,,iPhone,Opened in this campaign,3 of its 5 pages opened,
 F26,feature,Strength programme,,Android,Opened in this campaign,8 of its 8 pages opened,
 F26,feature,Strength programme,,iPhone,Opened in this campaign,6 of its 8 pages opened,
 F27,feature,Build my own programme,,Android,Opened in this campaign,1 of its 1 pages opened,
@@ -56,7 +56,7 @@ F27,feature,Build my own programme,,iPhone,Opened in this campaign,1 of its 1 pa
 F28,feature,Strength goals,,Android,Opened in this campaign,4 of its 4 pages opened,
 F28,feature,Strength goals,,iPhone,Opened in this campaign,1 of its 4 pages opened,
 F29,feature,Strength progress,,Android,Opened in this campaign,2 of its 2 pages opened,
-F29,feature,Strength progress,,iPhone,Covered by automated tests only,0 of its 2 pages opened,
+F29,feature,Strength progress,,iPhone,Opened in this campaign,1 of its 2 pages opened,
 F30,feature,Strength and conditioning personal bests,,Android,Opened in this campaign,2 of its 2 pages opened,
 F30,feature,Strength and conditioning personal bests,,iPhone,Covered by automated tests only,0 of its 2 pages opened,
 F31,feature,Recovery and muscle work,,Android,Opened in this campaign,1 of its 1 pages opened,
@@ -234,9 +234,9 @@ S112,screen,Gym Now: preview,F19,iPhone,Not verified,,
 S113,sheet,Replace an exercise,F19,Android,Opened in this campaign,"8 pictures, such as replace-1",Populated
 S113,sheet,Replace an exercise,F19,iPhone,Opened in this campaign,"1 pictures, such as r39-swap",Populated
 S114,screen,Live strength workout,F20 F24,Android,Opened in this campaign,"103 pictures, such as live-1",Active workout; Empty; Interrupted; Paused; Phone full; Saved
-S114,screen,Live strength workout,F20 F24,iPhone,Opened in this campaign,"9 pictures, such as r39-draft-live-1",Active workout; Interrupted; Paused
+S114,screen,Live strength workout,F20 F24,iPhone,Opened in this campaign,"14 pictures, such as r39-draft-live-1",Active workout; Interrupted; Paused
 S115,screen,Live timed block,F22,Android,Opened in this campaign,"30 pictures, such as cond-block-1",Active workout; After a restart; Interrupted; Populated
-S115,screen,Live timed block,F22,iPhone,Not verified,,
+S115,screen,Live timed block,F22,iPhone,Opened in this campaign,"8 pictures, such as six-block-1",Populated
 S116,dialog,End block and round editing,F22,Android,Opened in this campaign,"4 pictures, such as cond-end-1",Populated
 S116,dialog,End block and round editing,F22,iPhone,Not verified,"Shared page, seen on Android; the iPhone block was started but not finished",
 S117,screen,"Runs and stations, one part at a time",F23,Android,Opened in this campaign,"13 pictures, such as hx-live-1",Active workout; Populated
@@ -260,7 +260,7 @@ S125,form,Build a workout: blocks,F21 F22,iPhone,Opened in this campaign,"10 pic
 S126,dialog,Build a workout: exercise target,F21,Android,Opened in this campaign,"11 pictures, such as builder-exercise-1",Populated
 S126,dialog,Build a workout: exercise target,F21,iPhone,Not verified,,
 S127,screen,Saved templates,F21,Android,Opened in this campaign,"20 pictures, such as r39-favourite",Populated
-S127,screen,Saved templates,F21,iPhone,Opened in this campaign,"2 pictures, such as r39-favourite",Populated
+S127,screen,Saved templates,F21,iPhone,Opened in this campaign,"10 pictures, such as r39-favourite",Populated
 S128,dialog,Choose exercise,F21,Android,Opened in this campaign,"19 pictures, such as choose-exercise-1",Dark; Largest text; Populated; Small phone
 S128,dialog,Choose exercise,F21,iPhone,Opened in this campaign,"3 pictures, such as k-choose-dark-open",Dark; Largest text; Populated
 S130,form,Log a past workout,F24 F25,Android,Opened in this campaign,"38 pictures, such as log-1",After a restart; Dark; Invalid input; Largest text; Populated; Saved; Small phone
@@ -270,9 +270,9 @@ S131,dialog,Past workout: conditioning block,F25,iPhone,Not verified,"Shared pag
 S132,dialog,Past workout: guard dialogs,F25,Android,Opened in this campaign,"3 pictures, such as log-leave",Populated
 S132,dialog,Past workout: guard dialogs,F25,iPhone,Not verified,,
 S133,screen,Strength workout detail,F25,Android,Opened in this campaign,"50 pictures, such as gym-detail-1",Dark; Largest text; Populated
-S133,screen,Strength workout detail,F25,iPhone,Not verified,"Shared page, seen on Android; the iPhone run of this walk got no Mac",
+S133,screen,Strength workout detail,F25,iPhone,Opened in this campaign,"19 pictures, such as six-edit-1",Dark; Largest text; Populated
 S134,screen,Strength workout list,,Android,Opened in this campaign,"9 pictures, such as gym-history-1",Populated
-S134,screen,Strength workout list,,iPhone,Not verified,"Shared list, seen on Android",
+S134,screen,Strength workout list,,iPhone,Opened in this campaign,"3 pictures, such as six-list-1",Populated
 S140,screen,Strength programme,F26,Android,Opened in this campaign,"79 pictures, such as prog-active",Populated
 S140,screen,Strength programme,F26,iPhone,Opened in this campaign,"14 pictures, such as prog-active",Populated
 S141,form,Programme wizard,F26,Android,Opened in this campaign,"54 pictures, such as gen-form-1",Populated
@@ -292,7 +292,7 @@ S147,dialog,Move or skip a session,F26,iPhone,Opened in this campaign,"4 picture
 S148,dialog,Keep as extra workout,F26,Android,Opened in this campaign,"1 pictures, such as z-extra-ask",Question before a change
 S148,dialog,Keep as extra workout,F26,iPhone,Not verified,,
 S150,screen,Strength progress,F29,Android,Opened in this campaign,"28 pictures, such as strength-progress-1",Dark; Populated
-S150,screen,Strength progress,F29,iPhone,Not verified,,
+S150,screen,Strength progress,F29,iPhone,Opened in this campaign,"6 pictures, such as six-progress-1",Populated
 S151,screen,Strength personal bests,F30,Android,Opened in this campaign,"4 pictures, such as pbs-1",Populated
 S151,screen,Strength personal bests,F30,iPhone,Not verified,,
 S152,form,Earlier personal bests (typed in),F30,Android,Opened in this campaign,"10 pictures, such as pb-form-1",Invalid input; Populated

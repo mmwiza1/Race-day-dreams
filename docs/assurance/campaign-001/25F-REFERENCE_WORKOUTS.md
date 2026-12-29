@@ -56,9 +56,9 @@ The six sessions, with the invented results, were put into the published app fro
 
 | | Android | iPhone |
 | --- | --- | --- |
-| All six listed as favourites, every block and exercise readable | Yes, also at the largest text in the dark | @@F1@@ |
-| Edit: block lengths, kinds and targets as on the board | Yes | @@F2@@ |
-| Start; clock, targets and next block | Yes | @@F3@@ |
+| All six listed as favourites, every block and exercise readable | Yes, also at the largest text in the dark | Yes. At the largest text in the dark, the three looked at also read well |
+| Edit: block lengths, kinds and targets as on the board | Yes | Yes, on the one session opened (R5) |
+| Start; clock, targets and next block | Yes | Yes |
 | Record a round | Works. **A refused round hides its reason** (C1-32) | @@F4@@ |
 | App closed in the middle | "Unfinished workout" on Today; the time away is not counted | @@F5@@ |
 | Read an old session | Complete, but sets first and blocks last (C1-33) | @@F6@@ |

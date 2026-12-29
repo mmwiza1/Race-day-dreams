@@ -97,9 +97,9 @@ run,started,job,machine,result,minutes
 52548499180,2026-12-29T15:06,"ios (leave, iPhone-17, c001-leave)",Mac,never got a machine,0
 52548609432,2026-12-29T15:07,"android (full, 35, seed c001-full)",Linux,success,6.2
 52551191018,2026-12-29T15:21,"ios (long1, iPhone-17, planned c001-owner3 c001-leave c001-six2 c001-gaps c001-gaps2 c001-gaps3 r...",Mac,never got a machine,0
-52551191018,2026-12-29T15:21,"ios (long2, iPhone-17, planned gym live lengths-gym run other closing c001-gaps4 deep-other finish)",Mac,never got a machine,0
+52551191018,2026-12-29T15:21,"ios (long2, iPhone-17, planned gym live lengths-gym run other closing c001-gaps4 deep-other finish)",Mac,in_progress,0
 52551191018,2026-12-29T15:21,"ios (long3, iPhone-17, planned last extra r351 r36 r37 deep-gym lengths)",Mac,queued,0
 52551383859,2026-12-29T15:22,"android (gaps5, 35, seed programme live c001-gaps5)",Linux,success,32.7
 52552803660,2026-12-29T15:29,"android (leave2, 35, seed c001-leave2)",Linux,success,7.6
 52554532895,2026-12-29T15:38,"android (leave2, 35, seed c001-leave2)",Linux,success,8.4
-52557257265,2026-12-29T15:53,"ios (sixb, iPhone-17, c001-six)",Mac,queued,0
+52557257265,2026-12-29T15:53,"ios (sixb, iPhone-17, c001-six)",Mac,success,14.1
