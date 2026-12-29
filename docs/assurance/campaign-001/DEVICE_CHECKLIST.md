@@ -1,0 +1,76 @@
+# Checks only a phone can do
+
+For 0.39.0-test1 / 57. **Before you start:** make a complete backup (Settings, Data and storage) and keep it outside the app. If something goes wrong, export diagnostics straight away and note the time.
+Do not post pictures or diagnostics with your own health data in this public repository.
+
+**Tell me for each line:** worked, did not work, or not tried; phone and system version; and what the last column asks for. Order: most valuable first.
+
+## The owner's Android phone and watch
+
+### A. At home, about half an hour
+
+| # | Do | Expect | Keep |
+| ---: | --- | --- | --- |
+| A1 | Install 0.39.0-test1 over the version you have | Same workouts, runs, plan and settings | Version before and after, the number of workouts before and after |
+| A2 | Settings, Health: allow runs only, then import | Recent runs once each | A picture of the result; diagnostics if none appear |
+| A3 | Import again | No doubles | The two numbers |
+| A4 | Delete one imported run, then import again | It stays away | |
+| A5 | Take the permission away in Health Connect, open the app, allow it again | A clear message; old data still there | Picture of the message |
+| A6 | Progress, Health | Sleep, heart rate and weight match Samsung Health | One day from both apps |
+| A7 | Finish a short gym workout, look in Health Connect | One workout. Correcting or deleting it follows | |
+| A8 | Start a rest timer, lock the phone | Sound and vibration on time, once | Late by how many seconds |
+| A9 | Add each kind of widget, change its style, finish a workout | It follows within a few minutes | Picture of the Home Screen |
+| A10 | Largest text in the phone's settings; the five tabs and a workout | Everything can be read and reached | Picture of anything cut off |
+| A11 | TalkBack: start a workout, log a set, finish, read a chart | Sensible order, every button has a name, the end of a timer is spoken | The page and button that fail |
+| A12 | A Bluetooth keyboard: fill in a set, move with Tab, press Enter | The next box each time; nothing hidden behind the keyboard | |
+| A13 | Open the app after a day without it; scroll History and the calendar | Opens in about two seconds, scrolls without stops | A short screen video if not |
+
+### B. In the gym
+
+| # | Do | Expect | Keep |
+| ---: | --- | --- | --- |
+| B1 | A whole workout from Gym Now; lock the phone between sets | Nothing lost, timers on time | |
+| B2 | Close the app halfway, open it again | It offers the workout with your sets | |
+| B3 | A timed block; let the time run out | It asks what you did and adds nothing itself | |
+| B4 | HYROX, Practice, Review this workout | The first press works (repaired since 0.35) | |
+| B5 | Log one old workout from a photograph | Every line fits. **Compare the crooked list with your picture (C1-13)** | What you could not write down, and the minutes it took |
+
+### C. Outdoors
+
+| # | Do | Expect | Keep |
+| ---: | --- | --- | --- |
+| C1 | An easy run of 20 to 30 minutes, the watch recording too | Distance within 2 to 3 % | Both distances |
+| C2 | More than 90 minutes with the screen locked | No gaps in the route | Battery at start and end; picture of the route |
+| C3 | Music, a call and another app during a run | Recording carries on | |
+| C4 | Pause for five minutes, then go on | The pause adds no distance | |
+| C5 | A mixed run and station workout | One part at a time; times right after unlocking | |
+
+### D. Over weeks
+
+| # | Watch | Expect |
+| ---: | --- | --- |
+| D1 | Battery on training days; evening reminders | Little extra use; one reminder each evening |
+| D2 | Imports after a restart and after a Health Connect update | Correct, no doubles |
+| D3 | A strength goal for three or four weeks | Steps up only after complete sets |
+| D4 | The plan after a missed week | An easier return, offered and not forced |
+
+## Friends with an iPhone
+
+The published iPhone files are **unsigned**. An iPhone opens them only after someone signs them. A free Apple Account can sign for seven days; Apple Health and widgets that read the app's data may not work that way. A
+paid developer membership is not assumed. If signing does not work, note where it stopped: that is useful too.
+
+| # | Do | Expect | Keep |
+| ---: | --- | --- | --- |
+| I1 | Install and open | First page, no crash | iPhone model, iOS version |
+| I2 | First set-up with a race | A plan | The word or page that was unclear |
+| I3 | One gym workout with the phone locked between sets | Nothing lost; timers sound on time | Late by how many seconds |
+| I4 | A 30-minute run, screen locked, with music | No gaps | Distance against a watch or a known route; battery at start and end |
+| I5 | During a run, go to another app and back, ten times | The page stays alive (REL-03) | Which time it stopped, if it did |
+| I6 | Make a backup, delete the app, install, restore | Everything returns | |
+| I7 | Largest text; then VoiceOver through one workout | Readable; every button has a name | Page and button that fail |
+| I8 | With a paid membership only: Apple Health, Home and Lock Screen widgets, an update over an older signed copy | Import once, no doubles; widget follows; data kept | |
+
+## What does not need a phone
+
+These were done in emulators and simulators and need not be repeated by hand: every page in light, dark, large text and on a small screen; wrong input; backup and restore; signed updates on Android; time zones; interrupted
+saving; low storage. Their results are in [25B](25B-ANDROID.md), [25C](25C-IPHONE.md) and [25G](25G-DATA.md).
