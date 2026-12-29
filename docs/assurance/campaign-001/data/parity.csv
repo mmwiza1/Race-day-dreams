@@ -29,3 +29,4 @@ Reliability,Opening on a completely full phone,Closes without a message,Not trie
 Coaching,"Plans, lengths, advice",Same rules,Same rules,"Equivalent, shown differently",length-20 to length-90: same exercises and sets,Keep
 Strength,Generated workout,Exercise pictures,Numbers in grey boxes,Confirmed defect,"C1-40; length-45-1","Follow Android"
 First use,Running baseline at set-up,"Shown first, with Looks right",Reached later under Settings > Training,"Equivalent, shown differently","setup pictures; i-race walk",Offer it at set-up on iPhone too
+First use,Restore a backup on a new phone,Not offered on the first page,Not offered on the first page,"Confirmed defect",C1-41,"Fix once, in shared code"

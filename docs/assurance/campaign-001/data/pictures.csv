@@ -3483,6 +3483,46 @@ x-climb-closed-before-2,iPhone,,x-climb-closed,yes,"Hybrid, 26 weeks",Populated,
 z-races-options-1,iPhone,S232,g-close-races,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part1
 z-races-options-2,iPhone,S232,g-close-races,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part1
 z-races-options-3,iPhone,S232,g-close-races,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part1
+c-climb-delete,iPhone,S174,c-climb-delete,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52594719412,walk-ios-part2
+c-climb-detail-1,iPhone,S174,c-climb-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-climb-detail-2,iPhone,S174,c-climb-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-climb-detail-3,iPhone,S174,c-climb-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-climb-discard,iPhone,S171,c-climb,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52594719412,walk-ios-part2
+c-climb-problem-1,iPhone,S172,c-climb,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-climb-problem-2,iPhone,S172,c-climb,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-draft-new,iPhone,S124,c-draft,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-licences-1,iPhone,S201,c-words,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-licences-2,iPhone,S201,c-words,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-log-copied-1,iPhone,S130,c-log,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-log-copied-2,iPhone,S130,c-log,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-log-copy,iPhone,S130,c-log,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-log-leave,iPhone,S132,c-log,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-project-1,iPhone,S177,c-project,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-project-delete,iPhone,S177,c-project,yes,"Hybrid, 26 weeks",Question before a change,Light,Normal,Phone,52594719412,walk-ios-part2
+c-project-open-1,iPhone,S177,c-project,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-projects,iPhone,S176,c-project,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-rebuild,iPhone,S022,c-rebuild,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-widget-standard,iPhone,S203,c-widget,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-widgets-1,iPhone,S202,c-widget,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+c-widgets-2,iPhone,S202,c-widget,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-change-1,iPhone,S140,g-preview-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-change-2,iPhone,S140,g-preview-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-change-3,iPhone,S140,g-preview-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-diagnostics-clear,iPhone,S198,g-diagnostics,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-gymnow-1,iPhone,S111,g-early,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-gymnow-2,iPhone,S111,g-early,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-pb-form-1,iPhone,S152,g-pb-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-programme-1,iPhone,S140,g-preview-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-programme-2,iPhone,S140,g-preview-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-programme-3,iPhone,S140,g-preview-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-programme-4,iPhone,S140,g-preview-delete,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-scale-1,iPhone,S180,g-scale,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+g-scale-invalid,iPhone,S180,g-scale,yes,"Hybrid, 26 weeks",Invalid input,Light,Normal,Phone,52594719412,walk-ios-part2
+plan-made-1,iPhone,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+plan-made-2,iPhone,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+plan-made-3,iPhone,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+plan-made-4,iPhone,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
+plan-seed-1,iPhone,S020,run-plan,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52594719412,walk-ios-part2
 baseline-summary-1,iPhone,S002,baseline,yes,"None, new athlete",Populated,Light,Normal,Phone,52594719412,walk-ios-part3
 calendar-empty-1,iPhone,S030,start-strength,yes,"None, new athlete",Empty,Light,Normal,Phone,52594719412,walk-ios-part3
 calendar-empty-2,iPhone,S030,start-strength,yes,"None, new athlete",Empty,Light,Normal,Phone,52594719412,walk-ios-part3
@@ -3617,3 +3657,12 @@ b-chosen,iPhone,,,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,5260173732
 b-export,iPhone,,b-roundtrip,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52601737326,walk-ios-backup
 b-exported,iPhone,,b-roundtrip,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52601737326,walk-ios-backup
 b-recents,iPhone,,b-roundtrip,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52601737326,walk-ios-backup
+b-erased,iPhone,,b-roundtrip,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
+b-export-place,iPhone,,b-roundtrip,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
+b-export,iPhone,,b-roundtrip,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
+b-exported,iPhone,,b-roundtrip,no,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
+baseline-assess-1,iPhone,S004,baseline-assess,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
+baseline-assess-2,iPhone,S004,baseline-assess,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
+baseline-assess-3,iPhone,S004,baseline-assess,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
+baseline-assess-4,iPhone,S004,baseline-assess,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2
+baseline-fill-1,iPhone,S003,baseline-fill,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52605745481,walk-ios-backup2

@@ -13,9 +13,9 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 | Features | 51 |
 | — changed since 0.39.0 | 0 |
 | Pages, dialogs and other surfaces | 178 |
-| — never walked on at least one platform | 34 |
+| — never walked on at least one platform | 26 |
 | — walked, but their feature has changed since that walk | 0 |
-| — evidence may still count, if unchanged code is proved | 144 |
+| — evidence may still count, if unchanged code is proved | 152 |
 | Journeys | 28 |
 | — not yet finished on both platforms | 10 |
 
@@ -28,18 +28,15 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 
 | Page | Platform | Reason recorded |
 | --- | --- | --- |
-| S003 Baseline: fill gaps | iPhone | iPhone: iPhone: iPhone has one baseline page |
-| S004 Baseline: optional assessment | iPhone | iPhone: iPhone: Not linked from the iPhone set-up |
-| S013 Preview plan change | Android and iPhone | Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data |
-| S022 Rebuild remaining programme | iPhone | iPhone: iPhone: Appears only after a plan's inputs change |
-| S042 Rebuild for the season | Android and iPhone | Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan |
+| S013 Preview plan change | Android and iPhone | Android: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data |
+| S042 Rebuild for the season | Android and iPhone | Android: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan |
 | S103 Health measure detail | Android | Android: Needs sleep or heart readings, which backups leave out; check on a phone |
-| S116 End block and round editing | iPhone | iPhone: iPhone: Shared page, seen on Android; the iPhone block was started but not finished |
+| S116 End block and round editing | iPhone | iPhone: iPhone: iPhone: Shared page, seen on Android; the iPhone block was started but not finished |
 | S122 Write failed: reload | Android and iPhone | Android: Failed writes: 200 of 200 handled in tests; iPhone: Same shared code; failed writes in tests |
-| S204 Widget set-up from the launcher | iPhone | iPhone: iPhone: Needs a signed build |
-| S210 Widget: Stride | iPhone | iPhone: iPhone: Needs a signed build; drawn by the release's widget tests |
-| S213 Lock Screen widget | iPhone | iPhone: iPhone: Needs a signed build |
-| S222 Rest and reminder notifications | iPhone | iPhone: iPhone: Needs waiting with the screen off; phone check 7 |
+| S204 Widget set-up from the launcher | iPhone | iPhone: iPhone: iPhone: Needs a signed build |
+| S210 Widget: Stride | iPhone | iPhone: iPhone: iPhone: Needs a signed build; drawn by the release's widget tests |
+| S213 Lock Screen widget | iPhone | iPhone: iPhone: iPhone: Needs a signed build |
+| S222 Rest and reminder notifications | iPhone | iPhone: iPhone: iPhone: Needs waiting with the screen off; phone check 7 |
 | S223 Old main activity | Android | Android: No athlete can reach it |
 | D01 Delete a body measurement | Android | Android: tests only |
 | D02 Run Now: repeat a group | Android and iPhone | Android: tests only; iPhone: tests only |
@@ -48,20 +45,15 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 | D06 Remove a local recording | Android and iPhone | Android: tests only; iPhone: tests only |
 | D07 Choose easy instead of the planned run | Android and iPhone | Android: tests only; iPhone: tests only |
 | D09 Delete own gym grades | Android and iPhone | Android: tests only; iPhone: tests only |
-| D11 Delete a climbing session | iPhone | iPhone: tests only |
-| D12 Delete a climbing project | iPhone | iPhone: tests only |
 | D13 Remove exported data from the health app | Android and iPhone | Android: tests only; iPhone: tests only |
 | D14 Remove a block from a workout | Android and iPhone | Android: tests only; iPhone: tests only |
 | D18 Remove one set | iPhone | iPhone: tests only |
 | D19 Reload the saved workout after a conflict | Android and iPhone | Android: tests only; iPhone: tests only |
-| D20 Replace draft sets with last time's | iPhone | iPhone: tests only |
-| D21 Keep changes before switching exercise | iPhone | iPhone: tests only |
 | D22 Delete a programme preview | Android and iPhone | Android: tests only; iPhone: tests only |
 | D24 Delete an older personal best | Android and iPhone | Android: tests only; iPhone: tests only |
 | D25 Remove an entered race result | Android and iPhone | Android: tests only; iPhone: tests only |
 | D26 Discard an interrupted recording | Android and iPhone | Android: tests only; iPhone: tests only |
 | D27 Choose how long recordings are kept | Android and iPhone | Android: tests only; iPhone: tests only |
-| D28 Open-source notices | iPhone | iPhone: tests only |
 
 ## Journeys not finished on both platforms
 

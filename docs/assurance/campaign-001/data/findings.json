@@ -878,5 +878,27 @@
   "priority": "Medium",
   "release": "0.40",
   "related": ""
+ },
+ {
+  "id": "C1-41",
+  "title": "The first page does not say how to bring back a backup",
+  "area": "First use",
+  "platforms": "Both",
+  "kind": "Usability weakness",
+  "severity": "Low",
+  "confidence": "High",
+  "evidence": "Pictures start-choice-1 and -2 on both platforms, b-erased (iPhone run 52605745481); SharedStartingPath.kt",
+  "steps": "Install on a new phone, or erase everything, and open the app",
+  "expected": "Restore a backup, as one of the choices",
+  "observed": "Five ways to start, no word about a backup and no Settings button on the page. After choosing any start, Settings, Data and storage offers it",
+  "impact": "Someone with a new phone has to choose a start they do not need, and may think the history is gone",
+  "cause": "Restoring exists only inside Settings",
+  "fix": "One line under the choices: I have a backup. It opens the existing restore",
+  "test": "A walk: erase, restore from the first page",
+  "needs": "None",
+  "size": "S",
+  "priority": "Medium",
+  "release": "0.40",
+  "related": ""
  }
 ]

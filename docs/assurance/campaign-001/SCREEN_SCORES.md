@@ -5,7 +5,7 @@ Same scale and weights as the 0.35 audit. One reviewer's judgement, to about fiv
 | | Pages scored | Mean | Pages also scored in 0.35 | Their mean now | Their mean in 0.35 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Android | 138 | 83 | 130 | 82.8 | 81.4 |
-| iPhone | 119 | 81 | 103 | 80.7 | 78.8 |
+| iPhone | 120 | 81 | 103 | 80.7 | 78.8 |
 
 A dash means: no score. On iPhone accessibility is two points lower on newly scored pages, because the app can close while something reads the screen (C1-34).
 
@@ -13,8 +13,8 @@ A dash means: no score. On iPhone accessibility is two points lower on newly sco
 | --- | ---: | ---: | ---: | ---: | --- |
 | S001 Starting choice | 85 | 85 | 82 | 82 | No difference that changes the score |
 | S002 Baseline: running you already do | 75 | 75 | 71 | 71 | No difference that changes the score |
-| S003 Baseline: fill gaps | 78 | 78 | – | – | iPhone: No picture in this campaign |
-| S004 Baseline: optional assessment | 77 | 77 | – | – | iPhone: No picture in this campaign |
+| S003 Baseline: fill gaps | 78 | 78 | – | – | iPhone: Seen; not scored before, no fault noticed |
+| S004 Baseline: optional assessment | 77 | 77 | – | – | iPhone: Seen; not scored before, no fault noticed |
 | S005 Goal setup 1: goal | 78 | 85 | 65 | 85 | Android: The shared form replaced the old one (ARCH-01, ACC-01, FUNC-01); iPhone: The shared form replaced the old one (ARCH-01, ACC-01, FUNC-01) |
 | S006 Goal setup 2: approach | 77 | 83 | – | 82 | Android: Shared form; iPhone: Shared form |
 | S007 Goal setup 3: week | 76 | 83 | – | 83 | Android: Shared form; iPhone: Shared form |
@@ -27,7 +27,7 @@ A dash means: no score. On iPhone accessibility is two points lower on newly sco
 | S014 Easier alternative after recovery | 83 | 83 | 83 | 83 | No difference that changes the score |
 | S020 Plan (this week) | 78 | 84 | 68 | 83 | Android: Runs and gym together; links open the right page (NAV-05, NAV-06); iPhone: Runs and gym together; warm-up without minutes |
 | S021 Whole running plan | 82 | 82 | 81 | 81 | No difference that changes the score |
-| S022 Rebuild remaining programme | – | 84 | – | – | Android: First time scored: says what is replaced and what stays; iPhone: No picture in this campaign |
+| S022 Rebuild remaining programme | – | 84 | – | 84 | Android: First time scored: says what is replaced and what stays; iPhone: First time scored: says what is replaced and what stays |
 | S023 Planned workout | 80 | 83 | 71 | 82 | Android: Move and skip work; one sentence is not plain (C1-29); iPhone: Move and skip work; one sentence is not plain (C1-29) |
 | S024 Choose recorded run | 81 | 81 | – | – | iPhone: Seen; not scored before, no fault noticed |
 | S030 Calendar: list | 73 | 83 | 71 | 83 | Android: One order by day (NAV-07); iPhone: One order by day (NAV-07) |

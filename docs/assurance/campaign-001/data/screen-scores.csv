@@ -4,9 +4,9 @@ S001,Starting choice,iPhone,82,78,82,88,80,84,86,82,No difference that changes t
 S002,Baseline: running you already do,Android,75,82,70,66,78,74,78,75,No difference that changes the score
 S002,Baseline: running you already do,iPhone,71,72,66,66,76,74,78,71,No difference that changes the score
 S003,Baseline: fill gaps,Android,78,82,74,76,78,80,78,78,No difference that changes the score
-S003,Baseline: fill gaps,iPhone,,,,,,,,,No picture in this campaign
+S003,Baseline: fill gaps,iPhone,,,,,,,,,"Seen; not scored before, no fault noticed"
 S004,Baseline: optional assessment,Android,77,82,72,74,74,84,76,77,No difference that changes the score
-S004,Baseline: optional assessment,iPhone,,,,,,,,,No picture in this campaign
+S004,Baseline: optional assessment,iPhone,,,,,,,,,"Seen; not scored before, no fault noticed"
 S005,Goal setup 1: goal,Android,78,88,84,84,82,84,86,85,"The shared form replaced the old one (ARCH-01, ACC-01, FUNC-01)"
 S005,Goal setup 1: goal,iPhone,65,88,84,84,80,84,86,85,"The shared form replaced the old one (ARCH-01, ACC-01, FUNC-01)"
 S006,Goal setup 2: approach,Android,77,86,82,82,80,80,84,83,Shared form
@@ -32,7 +32,7 @@ S020,Plan (this week),iPhone,68,86,80,82,80,84,86,83,Runs and gym together; warm
 S021,Whole running plan,Android,82,84,78,80,80,84,86,82,No difference that changes the score
 S021,Whole running plan,iPhone,81,84,78,78,80,84,86,81,No difference that changes the score
 S022,Rebuild remaining programme,Android,,86,82,84,82,86,84,84,First time scored: says what is replaced and what stays
-S022,Rebuild remaining programme,iPhone,,,,,,,,,No picture in this campaign
+S022,Rebuild remaining programme,iPhone,,86,82,84,80,86,84,84,First time scored: says what is replaced and what stays
 S023,Planned workout,Android,80,86,80,80,80,84,86,83,Move and skip work; one sentence is not plain (C1-29)
 S023,Planned workout,iPhone,71,86,80,80,78,84,86,82,Move and skip work; one sentence is not plain (C1-29)
 S024,Choose recorded run,Android,81,82,80,82,80,84,82,81,No difference that changes the score

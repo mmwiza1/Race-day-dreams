@@ -1,13 +1,13 @@
 # Findings of campaign 001
 
-40 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
+41 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
 
 | Kind | Critical | High | Medium | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Architectural debt | 0 | 0 | 0 | 3 |
 | Confirmed defect | 0 | 0 | 5 | 6 |
 | Evidence gap | 0 | 0 | 1 | 1 |
-| Usability weakness | 0 | 0 | 6 | 18 |
+| Usability weakness | 0 | 0 | 6 | 19 |
 
 **No finding loses saved training, leaks data or endangers an athlete.** One loses a draft that was not finished yet: C1-31. Size: S small, M medium, L large. Findings of the earlier audit are at the end.
 
@@ -733,6 +733,24 @@
 | Cause | The iPhone never hands its pictures to this page; the shared page then falls back to a number |
 | Advice | Pass the same pictures as in the live workout |
 | Test | A picture of the page on both platforms |
+| Needs first | None |
+
+## C1-41. The first page does not say how to bring back a backup
+
+**Low** · Usability weakness · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | First use |
+| Platforms | Both |
+| Evidence | Pictures start-choice-1 and -2 on both platforms, b-erased (iPhone run 52605745481); SharedStartingPath.kt |
+| Steps | Install on a new phone, or erase everything, and open the app |
+| Expected | Restore a backup, as one of the choices |
+| Seen | Five ways to start, no word about a backup and no Settings button on the page. After choosing any start, Settings, Data and storage offers it |
+| Effect | Someone with a new phone has to choose a start they do not need, and may think the history is gone |
+| Cause | Restoring exists only inside Settings |
+| Advice | One line under the choices: I have a backup. It opens the existing restore |
+| Test | A walk: erase, restore from the first page |
 | Needs first | None |
 
 ## The 65 findings of the earlier audit

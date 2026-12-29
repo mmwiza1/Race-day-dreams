@@ -70,7 +70,7 @@ Looking for it led to something else: **the app closed by itself once in six rep
 
 ## Android and iPhone side by side
 
-Rules, storage and nearly all pages are one shared code, and the walks show it: navigation, Home, plans, races, HYROX, goals, bests, history filters, calendar, live workout, recovery, check-in and settings do the same. **30 points differ or are open**; all are in [parity.csv](data/parity.csv).
+Rules, storage and nearly all pages are one shared code, and the walks show it: navigation, Home, plans, races, HYROX, goals, bests, history filters, calendar, live workout, recovery, check-in and settings do the same. **31 points differ or are open**; all are in [parity.csv](data/parity.csv).
 
 Above Android, below iPhone, with the same invented athlete: Home, Calendar, Progress, Strength, a 45-minute workout.
 
@@ -81,7 +81,7 @@ Above Android, below iPhone, with the same invented athlete: Home, Calendar, Pro
 | Intentional platform convention | 4 | Settings sheet, Record button, going back, date choice |
 | Equivalent, shown differently | 10 | When the running baseline is asked, names and headings, warm-up minutes, colour of the mobility card |
 | Missing on one platform | 0 | |
-| Confirmed defect | 7 | C1-11, C1-26, C1-31 (Android); C1-34, C1-37, C1-40 (iPhone); C1-38 (both) |
+| Confirmed defect | 8 | C1-11, C1-26, C1-31 (Android); C1-34, C1-37, C1-40 (iPhone); C1-38, C1-41 (both) |
 | External restriction | 5 | Widgets and Lock Screen need a signed build; health source; recording sign; app updates |
 | Unverified | 4 | Restoring a file on the iPhone screen, heart and sleep readings on Android, screen readers as heard, full phone on iPhone |
 
