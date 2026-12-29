@@ -79,3 +79,33 @@ One release cannot show a trend. These are job minutes from GitHub's own start a
 - **Largest remaining waste:** runs that stop halfway. 0.38 had six cancelled and four failed check runs, 0.39 two and three. Failing sooner on the computer saves more than any rule about machines.
 - **Unreliable:** the emulator (vanishing, its launcher hanging) and Mac machines that never start.
 - **Advice:** keep Stage 2 off and keep the review after five releases. Nothing here justifies an earlier one.
+
+## Do the tests catch real faults?
+
+Sixteen faults were put into a throwaway copy, one at a time, and the unit tests run each time ([list](data/deliberate-faults.tsv)). The copy has been removed; nothing reached a branch.
+
+| Result | Count | Which |
+| --- | ---: | --- |
+| Caught | 9 | Eligible bests, pounds, poor GPS, GPS while paused, recovery days, deleted runs, open workouts (2), goals in a restore |
+| Missed, but harmless | 2 | A second open workout and broken links: the database refuses both on its own |
+| **Missed: a real gap** | **5** | Drop sets in the estimated maximum; odd distances as a best; effort 8 as "demanding"; the one-hour limit for irregular bedtimes; a forgotten database step |
+
+**Finding C1-24, medium, test gap.** The five behave correctly today, but a later change could break them and every unit test would stay green. The first already has a test, with numbers that cannot fail: the drop set in it is too light to
+become a best. Five small tests close it. The tests that run on an Android device were read, not run against these faults.
+
+The eleven faults put into the release checks were all caught.
+
+## Performance
+
+The published app on the Android 15 emulator. **These are not phone speeds.** They show whether more data makes the app slower.
+
+| | Empty | 26 weeks | About 5 years |
+| --- | ---: | ---: | ---: |
+| Database | Small | 2.7 MB | 5.0 MB |
+| Cold start, middle of five | 755 ms | 827 ms | 814 ms |
+| Today ready, last measured | | 860 ms | 771 ms |
+| Memory | | 61 MB | 60 MB |
+
+- **No slowdown with years of data.** The differences are ordinary variation.
+- Smoothness could not be judged: an emulator without graphics hardware draws every frame late, with or without data.
+- Battery was not measured. It needs a phone.
