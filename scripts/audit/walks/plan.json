@@ -1,16 +1,80 @@
 {
- "ios": [
-  {
-   "name": "r39",
-   "device": "iPhone-17",
-   "walks": "r39"
-  }
- ],
+ "ios": [],
  "android": [
   {
-   "name": "r39",
+   "name": "start",
    "api": 35,
-   "walks": "seed r39"
+   "walks": "seed planned start race"
+  },
+  {
+   "name": "run",
+   "api": 35,
+   "walks": "seed planned run"
+  },
+  {
+   "name": "gym",
+   "api": 35,
+   "walks": "seed gym programme"
+  },
+  {
+   "name": "other",
+   "api": 35,
+   "walks": "seed other"
+  },
+  {
+   "name": "last",
+   "api": 35,
+   "walks": "seed planned last"
+  },
+  {
+   "name": "deepgym",
+   "api": 35,
+   "walks": "seed live deep-gym"
+  },
+  {
+   "name": "deepprog",
+   "api": 35,
+   "walks": "seed planned programme deep-prog close"
+  },
+  {
+   "name": "deepother",
+   "api": 35,
+   "walks": "seed planned seed-years deep-other"
+  },
+  {
+   "name": "extra",
+   "api": 35,
+   "walks": "seed extra"
+  },
+  {
+   "name": "closing",
+   "api": 35,
+   "walks": "seed closing finish"
+  },
+  {
+   "name": "r36",
+   "api": 35,
+   "walks": "seed seed36 r36 r37"
+  },
+  {
+   "name": "u38",
+   "api": 35,
+   "walks": "seed u38"
+  },
+  {
+   "name": "u38b",
+   "api": 35,
+   "walks": "seed u38b small"
+  },
+  {
+   "name": "androidrun",
+   "api": 35,
+   "walks": "seed planned androidrun r351"
+  },
+  {
+   "name": "lengths",
+   "api": 35,
+   "walks": "seed lengths lengths-gym"
   }
  ]
 }
