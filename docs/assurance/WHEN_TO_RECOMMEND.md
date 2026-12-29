@@ -1,6 +1,6 @@
-# 10. When to recommend a campaign, and what if it waits
+# When to recommend a campaign, and what if it waits
 
-**Proposed. It applies only after the owner approves it.** The agent assesses and recommends. The owner decides. A campaign never starts by itself.
+**In force since 28 December 2026.** The agent assesses and recommends. The owner decides. A campaign never starts by itself.
 
 ## What counts as one cycle
 
@@ -48,17 +48,20 @@ chooses:
 | Distribution | First store release, first outside testers, a signed iPhone version, 1.0 |
 | Time | Six months |
 
-The numbers are starting points. Change them after the first campaign.
+The numbers are starting points. Propose changes after the first campaign.
+
+An early recommendation names the sign and the modules it concerns. A targeted check is often enough.
 
 ## If the owner defers
 
-Write in `docs/testing-strategy/DEFERRALS.md` (created at the first deferral):
+Write in [RECORD.md](RECORD.md):
 
 - date, version and cycles since the last campaign;
 - the decision and the reasons, in the owner's words;
 - what stays unverified, and what that could cause;
 - the checks that must still happen meanwhile;
-- when to look again: a version, a date or an event.
+- when to look again: a version, a date or an event;
+- what would make it sensible to ask earlier.
 
 Then:
 
@@ -67,26 +70,6 @@ Then:
 - **A deferral never relaxes category 0 or category 3.** A release still needs its full suites, signed upgrade and signing checks.
 - An unverified high risk in the area being changed gets a targeted check in that release.
 
-## Section for every release report
+## In every release report
 
-```text
-Product assurance
-- Last comprehensive assurance: <version, date>
-- Cycles since: <n of 5>
-- Important changes since: <one line>
-- Gaps built up: <pages, journeys, phone checks>
-- Risk signs: <none, or which>
-- Recommended now? <yes / no / targeted: which modules>
-- Why:
-- When:
-- If it waits: <consequence>
-- Meanwhile: <checks>
-```
-
-The agent fills this in without being asked. If the answer is "yes", it goes near the top of the report.
-
-## Text for AGENTS.md, after approval
-
-> **Product assurance.** Keep `docs/testing-strategy/data/coverage.csv` true in every pull request that adds, removes or renames a page, feature or journey. End every release report
-> with the Product assurance section. After five published app versions since the last campaign, or earlier when a listed sign appears, assess and recommend. Never start a campaign
-> without the owner. Record a deferral and do not repeat the request without something new. Never call a check comprehensive while material gaps remain.
+Use the [template](RELEASE_REPORT_TEMPLATE.md) without being asked. If the answer is "yes", it goes near the top of the report.

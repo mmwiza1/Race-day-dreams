@@ -1,0 +1,19 @@
+// Used only by scripts/check-ios-kotlin.sh: lists the published iPhone libraries that the build itself would use,
+// so the Linux check can never drift to other versions.
+allprojects {
+    if (name in ['sharedHealth', 'sharedUi']) {
+        afterEvaluate {
+            tasks.register('listIosLibraries') {
+                doLast {
+                    def test = kotlin.targets.getByName('iosSimulatorArm64').compilations.test
+                    def main = kotlin.targets.getByName('iosSimulatorArm64').compilations.main
+                    def found = [main, test].collectMany { compilation ->
+                        configurations.getByName(compilation.compileDependencyConfigurationName).incoming
+                            .artifactView { lenient(true) }.files.files.toList()
+                    }.findAll { it.name.endsWith('.klib') && !it.path.startsWith(rootDir.path) }.unique()
+                    new File(System.getenv('IOS_LIBRARY_LIST'), project.name + '.txt').text = found.collect { it.path }.join('\n') + '\n'
+                }
+            }
+        }
+    }
+}

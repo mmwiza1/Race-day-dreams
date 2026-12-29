@@ -60,29 +60,10 @@ class DevelopmentAssetsTest(unittest.TestCase):
         self.assertEqual(assets.ALIAS, names[2])
         self.assertEqual('Race-Day-Dreams-0.13.0-test2.apk', names[0])
 
-    def test_bootstrap_rejects_failing_or_unrelated_sources(self):
-        import copy
-        source = 'a' * 40
-        body = f'## Build information\n- Version: 0.12.2-test1 / versionCode 18\n- Commit: `{source}`\nhttps://github.com/mmwiza1/Race-day-dreams/actions/runs/123'
-        release = {'body': body, 'tag_name': 'development', 'draft': False, 'prerelease': True}
-        run = {'head_sha': source, 'id': 123, 'status': 'completed', 'conclusion': 'success', 'event': 'push', 'head_branch': 'main'}
-        tag = {'object': {'sha': source}}
-        spec = importlib.util.spec_from_file_location('bootstrap', ROOT / 'scripts/bootstrap-development-alias.py')
-        module = importlib.util.module_from_spec(spec)
-        spec.loader.exec_module(module)
-        self.assertEqual(('0.12.2-test1', source, 123), module.identity(release, run, tag, 'mmwiza1/Race-day-dreams'))
-        release['body'] = 'Earlier PR evidence: https://github.com/mmwiza1/Race-day-dreams/actions/runs/999\n\n' + release['body']
-        self.assertEqual(('0.12.2-test1', source, 123), module.identity(release, run, tag, 'mmwiza1/Race-day-dreams'))
-        for field, value in [('conclusion','failure'), ('status','in_progress'), ('event','pull_request'), ('head_branch','feature'), ('head_sha','b'*40)]:
-            bad = copy.deepcopy(run)
-            bad[field] = value
-            with self.subTest(field=field), self.assertRaises(ValueError):
-                module.identity(release, bad, tag, 'mmwiza1/Race-day-dreams')
-
     def test_publisher_keeps_gate_serialisation_and_verifies_downloaded_pairs(self):
         workflow = (ROOT / '.github/workflows/android.yml').read_text()
         publisher = workflow.split('  publish-test-release:', 1)[1]
-        self.assertIn('needs: [release-ready, build, guidance-completeness, formatting, apple]', publisher)
+        self.assertIn('needs: [release-ready, formatting, host-tests, code-check, build, apple, release-gate]', publisher)
         self.assertIn('group: release-publication', publisher)
         self.assertIn('cancel-in-progress: false', publisher)
         self.assertIn('live', publisher)
@@ -90,8 +71,7 @@ class DevelopmentAssetsTest(unittest.TestCase):
         self.assertIn('development-assets.py --verify', publisher)
         self.assertIn('gh release download development', publisher)
         self.assertNotIn('--method DELETE', publisher)
-        for flag in ('--prepare-ios', '--verify-ios', 'experimental-ios-device-unsigned',
-                     'ios-simulator-universal-unsigned', 'latest-build-info'):
+        for flag in ('--prepare-ios', '--verify-ios', 'experimental-ios-device-unsigned', 'latest-build-info'):
             self.assertIn(flag, publisher)
         apple = workflow.split('\n  apple:', 1)[1].split('\n  publish-test-release:', 1)[0]
         self.assertIn('uses: ./.github/workflows/multiplatform.yml', apple)
@@ -139,10 +119,10 @@ class DevelopmentAssetsTest(unittest.TestCase):
             with self.subTest(label=label), self.assertRaises(ValueError):
                 assets.prepare_ios(self.ios_source('iphoneos-unsigned', **override), '0.13.0-test1', 20,
                                    'a' * 40, 'iphoneos-unsigned', self.output)
-        source = self.ios_source('ios-simulator')
-        (source / 'RaceDayDreams-simulator-universal.zip').write_bytes(b'tampered')
+        source = self.ios_source('iphoneos-unsigned')
+        (source / 'RaceDayDreams-iphoneos-unsigned.zip').write_bytes(b'tampered')
         with self.assertRaises(ValueError):
-            assets.prepare_ios(source, '0.13.0-test1', 20, 'a' * 40, 'ios-simulator', self.output)
+            assets.prepare_ios(source, '0.13.0-test1', 20, 'a' * 40, 'iphoneos-unsigned', self.output)
 
     def test_ipa_must_contain_only_the_app_in_payload(self):
         import zipfile
@@ -177,23 +157,23 @@ class DevelopmentAssetsTest(unittest.TestCase):
                 assets.verify_sizes(bad, self.output)
 
     def test_corrupt_published_ios_alias_is_rejected(self):
-        expected = assets.prepare_ios(self.ios_source('ios-simulator'), '0.13.0-test1', 20, 'a' * 40,
-                                      'ios-simulator', self.output)
-        (self.output / 'Race-Day-Dreams-latest-ios-simulator.zip').write_bytes(b'older build')
+        expected = assets.prepare_ios(self.ios_source('iphoneos-unsigned'), '0.13.0-test1', 20, 'a' * 40,
+                                      'iphoneos-unsigned', self.output)
+        (self.output / 'Race-Day-Dreams-latest-iphoneos-unsigned.zip').write_bytes(b'older build')
         with self.assertRaises(ValueError):
-            assets.verify_ios(self.output, '0.13.0-test1', 'ios-simulator', expected)
+            assets.verify_ios(self.output, '0.13.0-test1', 'iphoneos-unsigned', expected)
 
     def test_build_info_ties_every_binary_to_one_commit_and_labels_unsigned(self):
         text = assets.build_info('0.13.0-test1', 20, 'c' * 40,
                                  'https://github.com/mmwiza1/Race-day-dreams/actions/runs/7',
-                                 {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64})
+                                 {'android-apk': '1' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64})
         self.assertIn('Release commit: ' + 'c' * 40, text)
         self.assertIn('iOS 0.13.0 / build 20', text)
-        self.assertEqual(text.count('UNSIGNED'), 4)
+        self.assertEqual(text.count('UNSIGNED'), 3)
         self.assertIn('EXPERIMENTAL', text)
         with self.assertRaises(ValueError):
             assets.build_info('0.13.0-test1', 20, 'c' * 40, 'https://example.com/run',
-                              {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64})
+                              {'android-apk': '1' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64})
 
 
 SIGNED_OUTPUT = """Verifies
@@ -394,7 +374,7 @@ class AndroidSigningAndUpdateManifestTest(unittest.TestCase):
         self.assertIn(f'<string>{code}</string>', plist)
 
     def test_build_info_names_the_release_certificate_when_signed(self):
-        digests = {'android-apk': '1' * 64, 'ios-simulator': '2' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64}
+        digests = {'android-apk': '1' * 64, 'iphoneos-unsigned': '3' * 64, 'ipa': '4' * 64, 'ipa-widgets': '5' * 64}
         run = 'https://github.com/mmwiza1/Race-day-dreams/actions/runs/7'
         self.assertIn('no in-place updates', assets.build_info('0.14.0-test1', 22, 'c' * 40, run, digests))
         signed = assets.build_info('0.14.0-test1', 22, 'c' * 40, run, digests, self.cert)

@@ -1,28 +1,30 @@
-# 9. Coverage inventory
+# Coverage inventory
 
-The complete list is [data/coverage.csv](data/coverage.csv): one row for each feature, page and journey, with the last evidence on each platform, the version it was seen in, what
+The complete list is [coverage.csv](coverage.csv): one row for each feature, page and journey, with the last evidence on each platform, the version it was seen in, what
 changed since, the states to cover, what needs a phone, and the reason for each gap.
 
 It continues the audit's lists ([features](../post-0.35-comprehensive-product-audit/INVENTORY.md), [pages](../post-0.35-comprehensive-product-audit/SCREENS.md),
 [journeys](../post-0.35-comprehensive-product-audit/JOURNEYS_20I.md)), with the same numbers.
 
-## State for the next campaign
+## State after 0.38
 
 | | Count |
 | --- | ---: |
 | Features | 51 |
 | — changed since 0.35.0 | 29 |
-| Pages, dialogs and other surfaces | 145 |
-| — never walked on at least one platform | 41 |
-| — walked, but their feature has changed since | 74 |
-| — evidence may still count, if unchanged code is proved | 30 |
+| Pages, dialogs and other surfaces | 150 |
+| — never walked on at least one platform | 33 |
+| — walked, but their feature has changed since that walk | 65 |
+| — evidence may still count, if unchanged code is proved | 52 |
 | Journeys | 28 |
 | — not yet finished on both platforms | 14 |
 
-"Changed since" was filled in by hand from the release documents, feature by feature. It is careful rather than exact: a page is marked when anything in its feature changed.
+`python3 scripts/audit/coverage.py` prints these figures and refuses a wrong list. After editing a row, run it with `--write`.
 
-**Later evidence is not yet in these rows.** 0.35.1 to 0.38 walked many changed pages; see [0.35.1](../reliability-parity-0.35.1/SCREEN_EVIDENCE.md) and
-[0.38](../usability-0.38/24G-ASSURANCE.md). Pages added since 0.35.0, such as the goal steps, need their own rows. Both are the first job of the next campaign.
+**Walks of 0.35.1, 0.36, 0.37 and 0.38 are now included**, in the columns `android_later_walk` and `iphone_later_walk`. They name the last version in which the page was really opened. Only pages named in
+those releases' evidence were counted, and a walk does not mean every state was seen. Five surfaces added since 0.35.0 have rows S230 to S234.
+
+"Changed since" was filled in by hand from the release documents, feature by feature. It is careful rather than exact: a page is marked when anything in its feature changed.
 
 ## Pages never walked on at least one platform
 
@@ -30,38 +32,30 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 | --- | --- | --- |
 | S003 Baseline: fill gaps | iPhone | iPhone has one baseline page |
 | S004 Baseline: optional assessment | iPhone | Not linked from the iPhone set-up |
-| S006 Goal setup 2: approach | iPhone | iPhone has one long form instead (S005) |
-| S007 Goal setup 3: week | iPhone | iPhone has one long form instead (S005) |
-| S008 Goal setup 4: review and verdict | iPhone | iPhone has one long form instead (S005) |
 | S009 Date picker | iPhone | The race date uses Apple's picker; seen in other forms only |
 | S013 Preview plan change | Android and iPhone | Appears only when the week's review suggests a change; none arose with this data |
 | S022 Rebuild remaining programme | Android and iPhone | Appears only after a plan's inputs change |
 | S024 Choose recorded run | iPhone | No way in on iPhone (FUNC-07) |
-| S033 Calendar: day details | iPhone | The day page did not open from the walker's press |
 | S042 Rebuild for the season | Android and iPhone | Appears only when a change of season needs a new plan |
 | S051 HYROX: Result | Android and iPhone | Needs a race in the past, which the made-up athlete does not have |
 | S063 Location permission notice | iPhone | The simulator's own settings page opened empty, so access could not be refused |
 | S066 Discard this run | Android | Finish was tried on Android, discard on iPhone |
-| S086 Workout and run history | iPhone | iPhone has no combined history page; Calendar lists the same |
 | S093 Recorded milestones | iPhone | The walker opened Trends instead |
 | S103 Health measure detail | Android and iPhone | One reading's own page was not opened |
 | S113 Replace an exercise | iPhone | Shared page, seen on Android |
 | S116 End block and round editing | iPhone | Shared page, seen on Android; the iPhone block was started but not finished |
-| S117 Runs and stations, one part at a time | iPhone | Cannot be reached from practice on iPhone (FUNC-04) |
 | S119 Finish early | iPhone | Shared question, seen on Android; the iPhone run of this walk got no Mac |
 | S120 Discard unfinished workout | iPhone | Shared question, seen on Android |
 | S122 Write failed: reload | Android and iPhone | Needs a failing disk; storage tests cover it |
 | S131 Past workout: conditioning block | iPhone | Shared page, seen on Android |
 | S133 Strength workout detail | iPhone | Shared page, seen on Android; the iPhone run of this walk got no Mac |
 | S134 Strength workout list | iPhone | Shared list, seen on Android |
-| S147 Move or skip a session | iPhone | No way in for runs on iPhone (FUNC-07); gym days offered no move here |
 | S155 Strength goal form | iPhone | Shared form, seen on Android |
 | S167 Routine | Android | Shared page, seen on iPhone |
 | S174 Bouldering detail | Android | Shared page, seen on iPhone |
 | S193 Settings: reminders | iPhone | iPhone has no reminders |
 | S197 Restore confirmation and result | iPhone | Only Apple's file page was reached; Apple's picker cannot be driven here. The release tests restore on the simulator |
 | S199 Storage and recording detail | iPhone | A part of Settings on iPhone, not opened |
-| S200 Delete local data | iPhone | Does not exist on iPhone (PRIV-01) |
 | S204 Widget set-up from the launcher | iPhone | Needs a signed build |
 | S210 Widget: Stride | iPhone | Needs a signed build; drawn by the release's widget tests |
 | S211 Widget: Clear | Android and iPhone | Style shown in the app's preview; only Stride was placed on a launcher |
@@ -89,7 +83,7 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 | J25 Returning after a break | Earlier evidence only | Earlier evidence only |
 | J27 Diagnostics exported and reviewed | Partly walked | Partly walked |
 
-Some of these faults were corrected in 0.35.1. The rows change only when the journey is walked again.
+Some of these faults were corrected in 0.35.1. The rows change only when the whole journey is walked again.
 
 ## Features that need a phone
 
@@ -127,5 +121,11 @@ Some of these faults were corrected in 0.35.1. The rows change only when the jou
 
 ## Keeping it true
 
-A pull request that adds, removes or renames a page, feature or journey changes `coverage.csv` in the same pull request. Stage 3 of the plan proposes a check that compares the
-app's routes with this list and fails when one is missing.
+A pull request that adds, removes, renames or changes a feature, page, state or journey changes [the list](coverage.csv) **in the same pull request**:
+
+1. Add or change the row. In `changed_since`, add the version to the feature and to its pages.
+2. After a walk, write the version in `android_later_walk` or `iphone_later_walk`. Reading code or a passing test is not a walk.
+3. Run `python3 scripts/audit/coverage.py --write` and correct the table above.
+
+CI checks that the list is consistent. It cannot know that a page is missing from it: that is the author's duty, and part of every review.
+**At the end of 0.39:** add its changes, then make the assessment in [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEND.md).

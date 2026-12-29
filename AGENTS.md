@@ -30,17 +30,21 @@ Small repository-maintenance/documentation updates may be made directly by the r
 
 When `CONTINUE_CODEX.md` is present, treat its generic continuation rules as permanent and its active-release section as the authoritative current scope. Always inspect live repository state before following checkpoint SHAs or version numbers recorded there.
 
-## Risk-based validation and evidence reuse — permanent owner policy (23 December 2026)
+## Testing and assurance — permanent owner policy (28 December 2026)
 
-**Test the code, not the branch.** Applies to all platforms, shared modules, coaching simulations, database, accessibility and screenshot checks, and all future work. This supersedes earlier blanket full-matrix and repeated post-merge testing instructions.
+**[docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md) is the only authority**, for Claude, Codex and every future agent. Read it before choosing, running, reusing or removing a check, and before
+every release. It replaces the policy of 23 December and keeps its principles: *test intelligently, not repetitively; test the code, not the branch; build once, verify and promote.* In short:
 
-- Assess affected functionality and dependencies before choosing tests; document required, reused and not-applicable checks with reasons. Run native iOS simulator tests only when iOS functionality changes, including shared behaviour or relevant native/build/resource changes. Android-only, documentation and artwork-only changes do not require iOS simulator tests if impact assessment establishes no iOS behavioural change. Catalogue changes using unchanged supported functionality need relevant catalogue/rendering checks, not an automatic simulator suite.
-- Run applicable final regression gates once before merge. Reuse successful evidence across commits and merges only after verifying equivalence of relevant source, resources, dependencies/lockfiles, build and test configuration, test inputs and relevant environment assumptions. Record tested SHA, run/job links, scope, outcomes and equivalence comparison against the release SHA. A different SHA alone is not a reason to repeat tests. Missing, incomplete, stale or incompatible evidence requires affected checks to run.
-- Retry only failed or infrastructure-cancelled jobs where possible; preserve unaffected successful evidence. Investigate genuine failures and retest fixes; never hide failures, weaken assertions, mislabel skipped checks as passed or bypass branch protection.
-- Keep release-specific checks: actual merged source identity, version and artifact provenance, required platform builds, production signing/non-debuggable checks, applicable signed upgrade/migration/backup checks, checksums, release notes and published asset/alias verification. Reuse the release files a pull request built when `scripts/release-artifacts.py` proves they are equivalent. Physical-device acceptance remains distinct.
-- Maintain an evidence ledger in release handovers: check, applicability, tested SHA/run, result, reuse justification, remaining checks and limitations. Use Linux for suitable platform-independent checks. Do not trigger redundant full CI solely because a merge occurred.
-- Existing workflow gates remain enforced until a separately validated workflow change implements this policy safely. Do not disable required checks or claim automation has changed merely because documentation has changed.
-
+- Every app release has every suite, on Android 9, 15 and 16 and on iPhone, **run or proved** by an earlier job that nothing relevant has changed since. Reuse is decided by the scripts, one job at a time.
+- iPhone simulator tests run when a change can affect the iPhone app. Otherwise the last iPhone result is reused, never simply omitted.
+- **Keep validation in proportion.** Documents never start app tests. A change to scripts or workflows runs only the checks that use them. Before using emulators or Macs for such a change, tell the owner why.
+- `Release gate` must pass. **A skipped job is never a passed test.** Never merge around it, and never use `[skip ci]` to avoid a check that the change needs.
+- Before pushing shared code or tests: `bash scripts/check-ios-kotlin.sh`. It finds iPhone compile errors on Linux. It runs no test and replaces none.
+- Signing, the signed upgrade, checksums and the download check always run on `main`. Physical-device acceptance stays separate.
+- A pull request that changes a feature, page, state or journey updates [docs/assurance/coverage.csv](docs/assurance/coverage.csv) in the same pull request.
+- Every release report has the CI efficiency and Product assurance sections of the [template](docs/assurance/RELEASE_REPORT_TEMPLATE.md). After five published versions, or earlier when a listed sign appears,
+  assess and recommend a campaign. Never start one without the owner. Record a deferral, and do not repeat the request without something new.
+- Stage 2 (Android 15 first, checks chosen by risk) is **observation only** until the owner approves it. So is any further reduction.
 
 ## Efficient implementation and validation — standing owner policy
 
@@ -48,9 +52,9 @@ When `CONTINUE_CODEX.md` is present, treat its generic continuation rules as per
 
 - **Small** (copy, labels, README, narrowly scoped spacing): inspect affected files and nearby tests, make one focused change, run relevant fast validation. Do not expand into an app-wide audit, version bump, new APK release, screenshot regeneration or exhaustive device matrix unless the requested deliverable, code impact or final release gate genuinely requires it.
 - **Medium** (one screen or contained feature): test the affected flow and dependencies first; review changed screens and accessibility. Expand scope only for discovered coupling or failures.
-- **Major/risky** (GPS, training rules, Health Connect, persistence/migration, backup/retention, permissions, concurrent operations, iOS architecture): use checkpoints, targeted regression suites and the applicable release matrix under the risk-based policy above.
+- **Major/risky** (GPS, training rules, Health Connect, persistence/migration, backup/retention, permissions, concurrent operations, iOS architecture): use checkpoints, targeted regression suites and the release checks of the policy above.
 - Avoid repeatedly rereading the entire codebase, rerunning unchanged successful tests, or pushing frequent intermediate commits that each start expensive CI. Prefer one coherent implementation pass and focused local fixes. After an expensive failure, reproduce the specific failing tests before launching the matrix again.
-- **Never trade away safety or source integrity:** exact-head required CI, schema/backup checks where applicable, real screenshot/source validation for modified UI, and release-specific post-merge verification remain mandatory for owner-authorised releases. The existing CI workflow may still run on every PR push until its separate optimization is safely implemented; wording alone does not change GitHub Actions.
+- **Never trade away safety or source integrity:** a passed `Release gate` on the exact head, schema/backup checks where applicable, real screenshot/source validation for modified UI, and release-specific post-merge verification remain mandatory for owner-authorised releases.
 - **Do not bundle unrelated tasks** simply to fill out a release. An ordinary small change is not automatically a new test APK release. Group small fixes into an explicitly requested patch when practical. Preserve the established owner-authorised PR merge/publish policy when a release is requested.
 
 ## Mandatory CI batching — permanent owner policy (9 December 2026)
@@ -59,18 +63,14 @@ Applies to all AI development agents, all release plans and resumed sessions. Th
 
 - During implementation checkpoints, run focused local tests and relevant regression checks only. Major scope does not by itself justify a full matrix at each checkpoint.
 - Save coherent checkpoint commits and handover documentation to the existing draft PR using the established CI-skip mechanism where applicable. Do not change workflows to bypass checks.
-- Consolidate applicable platform and shared checks into one final integration batch before merge, subject to the risk-based policy above.
+- Consolidate applicable platform and shared checks into one final integration batch before merge, subject to the policy above.
 - If earlier remote CI is genuinely necessary because targeted validation cannot be performed locally, explain the reason and obtain explicit owner approval first.
 - Fix failures with targeted reproduction before rerunning affected required gates. Never weaken tests, bypass required checks or merge red/pending CI.
 - Preserve source-bound pre-merge evidence, post-merge equivalence and outstanding release checks, production-signed pre-publication upgrade verification and artifact checks. These are release gates, not intermediate checkpoint tests.
 - Every implementation plan and handover must reflect this policy. A checkpoint is not a release. Only an explicit owner instruction may override this batching rule.
-- **Test evidence survives a merge (permanent, 0.31):** a merge alone never invalidates a passed test. Reuse the result when the source, dependencies, build and test configuration and resources it depends on are unchanged, and record the tested commit, run and comparison. If something relevant changed, run the tests that cover it. Never reuse a failed, skipped, partial or expired result. For the Android and iOS suites, `scripts/test-evidence.py` enforces this on `main`; see [docs/DEVELOPMENT_WORKFLOW.md](docs/DEVELOPMENT_WORKFLOW.md#reusing-test-evidence).
-- **Build once, verify and promote (permanent, December 2026):** a merge alone is not a reason to rebuild an equivalent file.
-  `main` reuses the Android APK, both iPhone IPAs and the Simulator app that the pull request built and tested, one
-  platform at a time, and rebuilds only what it cannot prove. Never loosen the checks to get a reuse, never rewrite the
-  commit recorded inside a file, and never give a pull request the signing key. Signing, the signed upgrade, checksums and
-  the live download check always run on `main`. Before a release merge, bring the branch up to date with `main` and run the
-  rehearsal. See [docs/DEVELOPMENT_WORKFLOW.md](docs/DEVELOPMENT_WORKFLOW.md#reusing-release-files).
+- **Reused evidence and release files:** the scripts decide, on pull requests and on `main`. Never loosen their checks to get a reuse, never rewrite the commit recorded inside a file, and never give a
+  pull request the signing key. Before a release merge, bring the branch up to date with `main` and run the
+  [rehearsal](docs/DEVELOPMENT_WORKFLOW.md#reusing-release-files).
 - **Merges that change no app version** (workflow, script or document work): keep `[skip ci]` in the merge title. Without it
   `main` starts a publishing run for a version that is already out, and the signed upgrade check stops it.
 - **Release merges (permanent, 0.28):** when merging a release PR, always supply an explicit, clean merge commit title and body with no CI-skip marker. Never accept the default squash message, which inherits `[skip ci]` from checkpoint commits and stops the `main` publication pipeline (this happened in 0.26.2 and 0.27). After merging, confirm that the `main` push run of the Android workflow has started before reporting the merge.

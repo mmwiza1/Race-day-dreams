@@ -154,9 +154,6 @@ checksum. The checksum file can be used to verify download integrity.
 These are **unsigned engineering builds, not installable consumer apps**. There is no App Store
 or TestFlight version. **Build information** below names the commit they were built from.
 
-- **[iOS Simulator app]({assets_url}/Race-Day-Dreams-{name}-ios-simulator.zip)** — universal
-  arm64 + x86_64, for Xcode's iOS Simulator on a Mac
-  ([SHA-256]({assets_url}/Race-Day-Dreams-{name}-ios-simulator.zip.sha256))
 - **[Unsigned iPhone arm64 app]({assets_url}/Race-Day-Dreams-{name}-iphoneos-unsigned.zip)** — for
   developers who can sign and provision it with their own Apple developer account
   ([SHA-256]({assets_url}/Race-Day-Dreams-{name}-iphoneos-unsigned.zip.sha256))
@@ -171,9 +168,7 @@ or TestFlight version. **Build information** below names the commit they were bu
 - **[Build information]({assets_url}/Race-Day-Dreams-{name}-build-info.txt)** — version, commits,
   CI runs and SHA-256 of every binary
 
-Simulator: unzip, boot a simulator in Xcode, then run
-`xcrun simctl install booted RaceDayDreams.app`. The iPhone build cannot be installed on a phone
-until you re-sign it; see TEST_BUILD.md.
+None of these can be installed on a phone until you re-sign it; see TEST_BUILD.md.
 '''
 
     if signing_certificate is None:

@@ -106,7 +106,7 @@ adb logcat -v raw -s RddGate:I '*:S' &
 rdd_test_log_pid=$!
 
 # Explicit development-only filter. Mandatory release jobs never set this variable and
-# continue through both the original guards and the complete unfiltered suite below.
+# run both parts below, which together are the complete suite.
 if [ -n "${RDD_FOCUSED_CLASSES:-}" ]; then
     # On demand (0.22 Part 5D), drive the same classes against the R8-optimised release code
     # (optimisedTest build type) instead of the debug build.
@@ -122,19 +122,79 @@ if [ -n "${RDD_FOCUSED_CLASSES:-}" ]; then
     exit 0
 fi
 
-# Fail fast on native interaction, disclosures and the actual multi-window capture lifecycle.
-# A passing guard never substitutes for the complete unfiltered suite below.
-./gradlew :app:connectedDebugAndroidTest \
-    -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 \
-    -Pandroid.testInstrumentationRunnerArguments.listener=org.racedaydreams.coach.GateProgressListener \
-    '-Pandroid.testInstrumentationRunnerArguments.class=org.racedaydreams.coach.CoachOnboardingTest#canContinueWithoutHealthAndSaveGoalThroughExistingForm,org.racedaydreams.coach.Usability038ScreenTest,org.racedaydreams.coach.StrengthAnalyticsScreenTest,org.racedaydreams.coach.CoachingScreenshotTest#capturesMaterialDeviceAndBrandColoursWithAccessibleLiveControls,org.racedaydreams.coach.CoachingScreenshotTest#capturesWideWindowNavigationAndBoundedContent,org.racedaydreams.coach.CoachingScreenshotTest#capturesPublicPermissionRationaleInLightDarkAndLargeText,org.racedaydreams.coach.ExerciseLibraryDesignTest,org.racedaydreams.coach.PlainEnglishUiTest,org.racedaydreams.coach.CoachingScreenshotTest#capturesPlainBackupExplanationInAllModes,org.racedaydreams.coach.CoachingScreenshotTest#capturesCompactLibraryFiltersAndRealDetailTabsInAllModes,org.racedaydreams.coach.AuthoredGymNowScreenTest#authoredTodayAndDetailsExposeExactPreservedTargets,org.racedaydreams.coach.AuthoredGymNowScreenTest#authoredTodayAndDetailsAreUsableInDarkModeAtTwoHundredPercent,org.racedaydreams.coach.StorageManagementScreenTest,org.racedaydreams.coach.CoachingScreenshotTest#capturesOptionalProgressionInLightDarkAndLargeText,org.racedaydreams.coach.CoachingScreenshotTest#capturesPlainHealthAndRunningInstructionsInAllModes'
+rdd_join() {
+    printf '%s' "$1"
+    shift
+    [ "$#" -eq 0 ] || printf ',%s' "$@"
+}
 
-./gradlew :app:connectedDebugAndroidTest \
-    -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 \
-    -Pandroid.testInstrumentationRunnerArguments.listener=org.racedaydreams.coach.GateProgressListener
+# These run first, so a fault in native interaction, disclosures or the multi-window captures shows early.
+# They are then left out of the second part: every test runs exactly once.
+rdd_first=$(rdd_join \
+    org.racedaydreams.coach.CoachOnboardingTest#canContinueWithoutHealthAndSaveGoalThroughExistingForm \
+    org.racedaydreams.coach.Usability038ScreenTest \
+    org.racedaydreams.coach.StrengthAnalyticsScreenTest \
+    org.racedaydreams.coach.ExerciseLibraryDesignTest \
+    org.racedaydreams.coach.PlainEnglishUiTest \
+    org.racedaydreams.coach.AuthoredGymNowScreenTest#authoredTodayAndDetailsExposeExactPreservedTargets \
+    org.racedaydreams.coach.AuthoredGymNowScreenTest#authoredTodayAndDetailsAreUsableInDarkModeAtTwoHundredPercent \
+    org.racedaydreams.coach.StorageManagementScreenTest)
+rdd_pictures=org.racedaydreams.coach.CoachingScreenshotTest
+if [ "${RDD_PICTURE_TOUR:-true}" = false ]; then
+    # Owner decision (December 2026): the picture tour runs on Android 15 only. Android 9 and 16 keep the parts that
+    # depend on the version: colours taken from the phone, window sizes, permission and installer pages, very large text
+    # and one walk through the real app.
+    rdd_first=$rdd_first,$(rdd_join \
+        "$rdd_pictures#capturesMaterialDeviceAndBrandColoursWithAccessibleLiveControls" \
+        "$rdd_pictures#capturesWideWindowNavigationAndBoundedContent" \
+        "$rdd_pictures#capturesPublicPermissionRationaleInLightDarkAndLargeText" \
+        "$rdd_pictures#restoresUnsetFontAfterLargeTextBeforeNormalNavigation" \
+        "$rdd_pictures#capturesNarrowLongElapsedAtDoubleTextWithCompleteControlsAndParagraph" \
+        "$rdd_pictures#capturesAppUpdatesInSettingsInAllModes" \
+        "$rdd_pictures#capturesCurrentBuildScreensAndVerifiesCoachingNavigation")
+    rdd_rest_excludes=$rdd_first,$rdd_pictures
+else
+    rdd_first=$rdd_first,$(rdd_join \
+        "$rdd_pictures#capturesMaterialDeviceAndBrandColoursWithAccessibleLiveControls" \
+        "$rdd_pictures#capturesWideWindowNavigationAndBoundedContent" \
+        "$rdd_pictures#capturesPublicPermissionRationaleInLightDarkAndLargeText" \
+        "$rdd_pictures#capturesPlainBackupExplanationInAllModes" \
+        "$rdd_pictures#capturesCompactLibraryFiltersAndRealDetailTabsInAllModes" \
+        "$rdd_pictures#capturesOptionalProgressionInLightDarkAndLargeText" \
+        "$rdd_pictures#capturesPlainHealthAndRunningInstructionsInAllModes")
+    rdd_rest_excludes=$rdd_first
+fi
+
+rdd_run_tests() { # class filter
+    ./gradlew :app:connectedDebugAndroidTest \
+        -Pandroid.testInstrumentationRunnerArguments.timeout_msec=600000 \
+        -Pandroid.testInstrumentationRunnerArguments.listener=org.racedaydreams.coach.GateProgressListener \
+        "-Pandroid.testInstrumentationRunnerArguments.$1"
+}
+
+# The second part replaces the reports of the first, so keep those next to them.
+rdd_first_status=0
+rdd_run_tests "class=$rdd_first" || rdd_first_status=$?
+for rdd_kept in outputs/androidTest-results reports/androidTests; do
+    if [ -d "app/build/$rdd_kept/connected" ]; then
+        rm -rf "app/build/$rdd_kept/first"
+        cp -R "app/build/$rdd_kept/connected" "app/build/$rdd_kept/first"
+    fi
+done
+# A failure above fails the job, but the rest still runs: one try then shows every outdated or broken test.
+rdd_rest_status=0
+rdd_run_tests "notClass=$rdd_rest_excludes" || rdd_rest_status=$?
+if [ "$rdd_first_status" -ne 0 ]; then
+    exit "$rdd_first_status"
+fi
+if [ "$rdd_rest_status" -ne 0 ]; then
+    exit "$rdd_rest_status"
+fi
 
 # Only the named instrumentation fixture reports bounded resource measurements.
 adb logcat -d -s GymBackupFixture:I '*:S'
 mkdir -p build/canonical-screenshots
 adb pull /data/local/tmp/racedaydreams-screenshots/. build/canonical-screenshots/
-python3 scripts/verify-dream-screenshots.py build/canonical-screenshots
+if [ "${RDD_PICTURE_TOUR:-true}" != false ]; then
+    python3 scripts/verify-dream-screenshots.py build/canonical-screenshots
+fi

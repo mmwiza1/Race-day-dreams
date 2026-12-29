@@ -1,4 +1,6 @@
-# 8. Comprehensive Product Assurance Programme
+# Comprehensive Product Assurance Programme
+
+**In force since 28 December 2026**, approved by the owner. A campaign itself still needs the owner's word every time. Policy: [TESTING_AND_ASSURANCE.md](../TESTING_AND_ASSURANCE.md).
 
 A campaign asks one question: **does the whole app, as published, work as one product?** CI asks a smaller one: did this change break something we already test?
 
@@ -84,6 +86,9 @@ Every campaign covers each of these at least once. [SYNTHETIC_ATHLETES.md](../po
 
 New features add a row when they are built.
 
+These also cross every discipline and are tried in each campaign: a run, a gym day, a climbing day and a HYROX session in one week; two accepted changes to the same day; a race inside a strength block; one
+long-term athlete who has all of them.
+
 ### M9: coaching scenarios that must always be included
 
 - **Three half marathons and a HYROX in one season**, with a strength goal (`AuditSeason035Test`, `SeasonAssurance037Test`).
@@ -109,7 +114,7 @@ table missing from a new installation; a database closed while saving; a wrongly
 
 ## Running a campaign
 
-- **One manual workflow, `assurance.yml` (proposed).** It asks for the version, the modules, the platform and the features. "All" is one of the choices. It grows out of `audit-walks.yml`.
+- **One manual workflow, `assurance.yml` (to be built for the first campaign).** It asks for the version, the modules, the platform and the features. "All" is one of the choices. It grows out of `audit-walks.yml`.
 - **Modules are separate jobs.** One failure stops nobody else. Walks stay split into groups of under 90 minutes.
 - **It continues where it stopped.** A small record holds, for each item: version, commit, run, result, kind of evidence, date. A finished item is not repeated.
 - **Reuse** follows the CI evidence rules, and only for automated modules. A walk is reused only if nothing its page depends on has changed, and is then marked **E**, not **I**.
