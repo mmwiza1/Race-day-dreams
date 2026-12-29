@@ -6,8 +6,8 @@ pictures with page, state, theme, text size and walk: [pictures.csv](data/pictur
 | Android | Why | Walked |
 | --- | --- | --- |
 | **15** | Main version | Everything below |
-| 16 | New edge-to-edge and permission rules | @@API36@@ |
-| 9 | Oldest supported | @@API28@@ |
+| 16 | New edge-to-edge and permission rules | 77 pictures: live workout, pause, stop the app and recover, plates, swap, finish early, draft, blocks, and the six gym sessions. All correct, no part under the system bars |
+| 9 | Oldest supported | 60 pictures: the same six sessions, the block builder, a live block, backup and restore. All correct. The recovery walk could not run: the test tool cannot read a page with a running clock there, so **recovery on Android 9 rests on the release's own tests** |
 
 ## Pages
 

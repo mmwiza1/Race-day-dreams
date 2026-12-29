@@ -18,7 +18,7 @@ Based on more than 1,200 new pictures of the published 0.39.0, reviewed one part
 | Finding | Severity | Evidence |
 | --- | --- | --- |
 | **C1-25. Changing a programme that has started is hidden.** "My strength programme" offers only "Build my own programme". "Change future workouts" is two pages behind it | Medium | [Source](../../../sharedUi/src/commonMain/kotlin/org/racedaydreams/coach/strength/SharedAuthoredProgrammeScreens.kt); three walks looked for it on the programme page and failed |
-| **C1-26. The same button twice.** "Log a past workout" opens a page whose only content is another "Log a past workout" | Low | Walks `log-1`, `k-choose` |
+| **C1-26. The same button twice.** "Log a past workout" opens a page whose only content is another "Log a past workout". Android only: the iPhone opens the form at once | Low | Walks `log-1`, `k-choose` |
 | **C1-23. Empty charts early in the week.** Progress opens on "This week". On Monday and Tuesday that is a large blank frame and "Highest 0.0 km", above 26 weeks of data | Low | `progress-running-2`, `progress-strength-3` |
 | **C1-08. Tablets.** Pages stretch across the whole width | Low | [25H](25H-TECHNICAL.md) |
 | **C1-27. The workout preview is long.** About one and a half exercises fit on a screen; seven exercises need five screens | Low | `length-*` |

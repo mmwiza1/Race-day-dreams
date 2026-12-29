@@ -470,13 +470,13 @@
 | | |
 | --- | --- |
 | Part of the app | Strength |
-| Platforms | Both |
+| Platforms | Android |
 | Evidence | Picture log-1 |
 | Steps | Progress, Log a past workout |
 | Expected | The form |
 | Seen | A page with the same button |
 | Effect | One step more each time |
-| Cause | The list and the form share a page |
+| Cause | On Android the list and the form share a page; the iPhone opens the form at once |
 | Advice | Open the form |
 | Test | A walk |
 | Needs first | None |

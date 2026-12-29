@@ -16,3 +16,9 @@ Ideas for later. **None is a defect, and none is authorised work.** Each starts 
 | O-09 | **Progress inside a plan**: "week 9: this is what changes now" | The reason to keep going | Findings C1-01 and C1-07 first, since the change must be real | S | Add it when C1-01 is corrected |
 | O-10 | **Strava connection** | One place for all runs | A server or a key inside the app, against today's "no account" promise | L | Not recommended |
 | O-11 | **Rower, ski and bike results typed as average watts or read from the machine** | Less typing | Bluetooth standards differ by maker | M | Low need |
+| O-12 | **Places and days** (owner): gym, home and park, each with its equipment; a time and place for each training day; "today I have 25 minutes" | A week that fits real life | A new table and backup version | L | Yes, 0.42 |
+| O-13 | **Muscles for a whole programme** (owner): up to three to favour, some to spare | A plan with the athlete's own aim | O-12, and the weekly set budget that exists | L | Yes, 0.43 |
+| O-14 | **"Optional" and "one of these"** inside a block | Four of the owner's six gym boards can then be written exactly | A small change to stored workouts | M | Yes, 0.43 |
+| O-15 | **Assisted pull-up and dip** as their own exercises | A first step towards the first pull-up | Catalogue only. Never as a negative weight | S | Yes, with the next exercises |
+| O-16 | **Ladder on the main lift, and a test set** ("warm up, then your heaviest for 8") | Sessions closer to good gym boards | C1-01 first | M | After 0.41 |
+| O-17 | **Rounds to beat** from the last visit | A clear aim in timed blocks | C1-07 | S | Part of 0.41 |
