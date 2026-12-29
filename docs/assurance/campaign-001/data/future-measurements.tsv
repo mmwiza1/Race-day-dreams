@@ -1,0 +1,517 @@
+id	name	category	equipment	usual measurement	other measurements	also recordable	setting	main muscles	kit options
+back-squat	Back Squat	Squat / quad	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK
+front-squat	Front Squat	Squat / quad	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK
+high-bar-squat	High-Bar Squat	Squat / quad	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK
+low-bar-squat	Low-Bar Squat	Squat / quad	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK
+pause-squat	Pause Squat	Squat / quad	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK
+box-squat	Box Squat	Squat / quad	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK+STABLE_STEP
+goblet-squat	Goblet Squat	Squat / quad	dumbbells or kettlebell	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS or KETTLEBELLS
+hack-squat	Hack Squat	Squat / quad	machines	LOAD_REPS		TIME	yes	Quads	HACK_SQUAT_MACHINE
+pendulum-squat	Pendulum Squat	Squat / quad	machines	LOAD_REPS		TIME	yes	Quads	PENDULUM_SQUAT_MACHINE
+belt-squat	Belt Squat	Squat / quad	machines	LOAD_REPS		TIME	yes	Quads, Glutes	BELT_SQUAT_MACHINE
+zercher-squat	Zercher Squat	Squat / quad	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK
+smith-machine-squat	Smith Machine Squat	Squat / quad	machines	LOAD_REPS		TIME		Quads, Glutes	SMITH_MACHINE
+leg-press	Leg Press	Squat / quad	machines	LOAD_REPS		TIME	yes	Quads, Glutes	LEG_PRESS_MACHINE
+single-leg-press	Single-Leg Press	Squat / quad	machines	LOAD_REPS		TIME	yes	Quads, Glutes	LEG_PRESS_MACHINE
+leg-extension	Leg Extension	Squat / quad	machines	LOAD_REPS		TIME	yes	Quads	LEG_EXTENSION_MACHINE
+sissy-squat	Sissy Squat	Squat / quad	bodyweight	REPS_ONLY		TIME		Quads	
+deadlift	Deadlift	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Hamstrings, Glutes	BARBELL
+sumo-deadlift	Sumo Deadlift	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Quads, Glutes, Inner thigh	BARBELL
+trap-bar-deadlift	Trap-Bar Deadlift	Hinge / posterior chain	trap bar	LOAD_REPS		TIME		Quads, Glutes	TRAP_BAR
+romanian-deadlift	Romanian Deadlift	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Hamstrings, Glutes	BARBELL
+stiff-leg-deadlift	Stiff-Leg Deadlift	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Hamstrings, Glutes	BARBELL
+deficit-deadlift	Deficit Deadlift	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Quads, Hamstrings, Glutes	BARBELL+DEFICIT_PLATFORM
+rack-pull	Rack Pull	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Upper back, Glutes	BARBELL+SQUAT_RACK
+block-pull	Block Pull	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Upper back, Glutes	BARBELL+LIFTING_BLOCKS
+snatch-grip-deadlift	Snatch-Grip Deadlift	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Upper back, Hamstrings, Glutes	BARBELL
+single-leg-rdl	Single-Leg RDL	Hinge / posterior chain	dumbbells	LOAD_REPS		TIME		Hamstrings, Glutes	DUMBBELLS
+good-morning	Good Morning	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Hamstrings, Glutes	BARBELL+SQUAT_RACK
+cable-pull-through	Cable Pull-Through	Hinge / posterior chain	cables	LOAD_REPS		TIME	yes	Hamstrings, Glutes	CABLE_STATION+CABLE_ROPE
+hip-thrust	Hip Thrust	Hinge / posterior chain	barbell or dumbbells / bench	LOAD_REPS		TIME		Glutes	BARBELL+BENCH or DUMBBELLS+BENCH
+barbell-glute-bridge	Barbell Glute Bridge	Hinge / posterior chain	barbell	LOAD_REPS		TIME		Glutes	BARBELL
+forward-lunge	Forward Lunge	Unilateral	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL
+reverse-lunge	Reverse Lunge	Unilateral	dumbbells or kettlebells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS or KETTLEBELLS
+walking-lunge	Walking Lunge	Unilateral	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL
+barbell-lunge	Barbell Lunge	Unilateral	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL
+dumbbell-lunge	Dumbbell Lunge	Unilateral	dumbbells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS
+lateral-lunge	Lateral Lunge	Unilateral	dumbbells or kettlebells	LOAD_REPS		TIME		Quads, Glutes, Inner thigh	DUMBBELLS or KETTLEBELLS
+curtsy-lunge	Curtsy Lunge	Unilateral	dumbbells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS
+deficit-reverse-lunge	Deficit Reverse Lunge	Unilateral	dumbbells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS+STABLE_STEP
+split-squat	Bulgarian Split Squat	Unilateral	barbell, dumbbells or kettlebells / bench	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK+BENCH or DUMBBELLS+BENCH or KETTLEBELLS+BENCH
+front-foot-elevated-split-squat	Front-Foot Elevated Split Squat	Unilateral	dumbbells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS+STABLE_STEP
+step-up	Step-Up	Unilateral	dumbbells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS+STABLE_STEP
+high-step-up	High Step-Up	Unilateral	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK+STABLE_STEP
+box-step-up	Box Step-Up	Unilateral	dumbbells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS+STABLE_STEP
+cossack-squat	Cossack Squat	Unilateral	barbell	LOAD_REPS		TIME		Quads, Glutes, Inner thigh	BARBELL+SQUAT_RACK
+pistol-squat	Pistol Squat	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+lunge	Lunge	Unilateral	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL
+lying-leg-curl	Lying Leg Curl	Hamstrings	machines	LOAD_REPS		TIME	yes	Hamstrings	LYING_LEG_CURL_MACHINE
+seated-leg-curl	Seated Leg Curl	Hamstrings	machines	LOAD_REPS		TIME	yes	Hamstrings	SEATED_LEG_CURL_MACHINE
+standing-leg-curl	Standing Leg Curl	Hamstrings	machines	LOAD_REPS		TIME	yes	Hamstrings	STANDING_LEG_CURL_MACHINE
+nordic-hamstring-curl	Nordic Hamstring Curl	Hamstrings	bodyweight	REPS_ONLY		TIME		Hamstrings	SECURE_FOOT_ANCHOR
+glute-ham-raise	Glute-Ham Raise	Hamstrings	glute-ham developer	REPS_ONLY		TIME	yes	Hamstrings	GLUTE_HAM_DEVELOPER
+swiss-ball-leg-curl	Swiss-Ball Leg Curl	Hamstrings	exercise ball	REPS_ONLY		TIME		Hamstrings	EXERCISE_BALL
+sliding-leg-curl	Sliding Leg Curl	Hamstrings	sliders	REPS_ONLY		TIME		Hamstrings	SLIDERS+SLIDING_SURFACE
+calf-raise	Calf Raise	Calves / lower leg	machines	LOAD_REPS		TIME	yes	Calves	STANDING_CALF_MACHINE
+standing-calf-raise	Standing Calf Raise	Calves / lower leg	machines	LOAD_REPS		TIME	yes	Calves	STANDING_CALF_MACHINE
+seated-calf-raise	Seated Calf Raise	Calves / lower leg	machines	LOAD_REPS		TIME	yes	Calves	SEATED_CALF_MACHINE
+leg-press-calf-raise	Leg Press Calf Raise	Calves / lower leg	machines	LOAD_REPS		TIME	yes	Calves	LEG_PRESS_MACHINE
+single-leg-calf-raise	Single-Leg Calf Raise	Calves / lower leg	machines	LOAD_REPS		TIME	yes	Calves	STANDING_CALF_MACHINE
+donkey-calf-raise	Donkey Calf Raise	Calves / lower leg	machines	LOAD_REPS		TIME	yes	Calves	DONKEY_CALF_MACHINE
+tibialis-raise	Tibialis Raise	Calves / lower leg	bodyweight	LOAD_REPS		TIME		Lower leg	WALL
+bench-press	Bench Press	Chest	barbell	LOAD_REPS		TIME		Chest	BARBELL+SQUAT_RACK+BENCH
+close-grip-bench-press	Close-Grip Bench Press	Chest	barbell	LOAD_REPS		TIME		Chest, Triceps	BARBELL+SQUAT_RACK+BENCH
+wide-grip-bench-press	Wide-Grip Bench Press	Chest	barbell	LOAD_REPS		TIME		Chest	BARBELL+SQUAT_RACK+BENCH
+incline-bench-press	Incline Bench Press	Chest	barbell	LOAD_REPS		TIME		Chest, Shoulders	BARBELL+SQUAT_RACK+ADJUSTABLE_BENCH
+decline-bench-press	Decline Bench Press	Chest	barbell	LOAD_REPS		TIME		Chest	BARBELL+SQUAT_RACK+DECLINE_BENCH
+dumbbell-bench-press	Dumbbell Bench Press	Chest	dumbbells	LOAD_REPS		TIME		Chest	DUMBBELLS+BENCH
+incline-dumbbell-press	Incline Dumbbell Press	Chest	dumbbells	LOAD_REPS		TIME		Chest, Shoulders	DUMBBELLS+ADJUSTABLE_BENCH
+decline-dumbbell-press	Decline Dumbbell Press	Chest	dumbbells	LOAD_REPS		TIME		Chest	DUMBBELLS+DECLINE_BENCH
+machine-chest-press	Machine Chest Press	Chest	machines	LOAD_REPS		TIME	yes	Chest	CHEST_PRESS_MACHINE
+smith-machine-bench-press	Smith Machine Bench Press	Chest	machines	LOAD_REPS		TIME		Chest	BENCH+SMITH_MACHINE
+push-up	Push-Up	Chest	bodyweight	REPS_ONLY		TIME		Chest	
+weighted-push-up	Weighted Push-Up	Chest	weighted vest	LOAD_REPS		TIME		Chest	WEIGHTED_VEST
+dip	Dip	Chest	bodyweight	REPS_ONLY		TIME		Chest, Triceps	PARALLEL_BARS
+weighted-dip	Weighted Dip	Chest	dip belt and parallel bars	LOAD_REPS		TIME		Chest, Triceps	PARALLEL_BARS+DIP_BELT+WEIGHT_PLATE
+cable-fly	Cable Fly	Chest	cables	LOAD_REPS		TIME	yes	Chest	CABLE_STATION+CABLE_HANDLE
+pec-deck	Pec Deck	Chest	machines	LOAD_REPS		TIME	yes	Chest	PEC_DECK_MACHINE
+dumbbell-fly	Dumbbell Fly	Chest	dumbbells	LOAD_REPS		TIME		Chest	DUMBBELLS+BENCH
+row	Row	Back	barbell	LOAD_REPS		TIME		Upper back, Lats	BARBELL
+barbell-row	Barbell Row	Back	barbell	LOAD_REPS		TIME		Upper back, Lats	BARBELL
+pendlay-row	Pendlay Row	Back	barbell	LOAD_REPS		TIME		Upper back, Lats	BARBELL
+dumbbell-row	Dumbbell Row	Back	dumbbells	LOAD_REPS		TIME		Upper back, Lats	DUMBBELLS+BENCH or KETTLEBELLS+BENCH or DUMBBELLS+STABLE_CHAIR or KETTLEBELLS+STABLE_CHAIR
+chest-supported-row	Chest-Supported Row	Back	dumbbells	LOAD_REPS		TIME		Upper back, Lats	DUMBBELLS+ADJUSTABLE_BENCH or BARBELL+ADJUSTABLE_BENCH
+t-bar-row	T-Bar Row	Back	barbell	LOAD_REPS		TIME	yes	Upper back, Lats	BARBELL+LANDMINE_ANCHOR+CABLE_HANDLE
+machine-row	Machine Row	Back	machines	LOAD_REPS		TIME	yes	Upper back, Lats	ROW_MACHINE
+seated-cable-row	Seated Cable Row	Back	cables	LOAD_REPS		TIME	yes	Upper back, Lats	CABLE_STATION+CABLE_HANDLE
+meadows-row	Meadows Row	Back	barbell	LOAD_REPS		TIME		Upper back, Lats	BARBELL+LANDMINE_ANCHOR
+inverted-row	Inverted Row	Back	bodyweight	REPS_ONLY		TIME		Upper back, Lats	SECURE_LOW_BAR
+pull-up	Pull-Up	Back	bodyweight	REPS_ONLY		TIME		Upper back, Lats	PULL_UP_BAR
+weighted-pull-up	Weighted Pull-Up	Back	dip belt and pull-up bar	LOAD_REPS		TIME		Upper back, Lats	PULL_UP_BAR+DIP_BELT+WEIGHT_PLATE
+chin-up	Chin-Up	Back	bodyweight	REPS_ONLY		TIME		Upper back, Lats, Biceps	PULL_UP_BAR
+weighted-chin-up	Weighted Chin-Up	Back	dip belt and pull-up bar	LOAD_REPS		TIME		Upper back, Lats, Biceps	PULL_UP_BAR+DIP_BELT+WEIGHT_PLATE
+neutral-grip-pull-up	Neutral-Grip Pull-Up	Back	bodyweight	REPS_ONLY		TIME		Upper back, Lats	NEUTRAL_GRIP_BAR
+lat-pulldown	Lat Pulldown	Back	cables	LOAD_REPS		TIME	yes	Upper back, Lats	CABLE_STATION+CABLE_HANDLE+PULLDOWN_SEAT_AND_PAD
+close-grip-pulldown	Close-Grip Pulldown	Back	cables	LOAD_REPS		TIME	yes	Upper back, Lats	CABLE_STATION+CABLE_HANDLE+PULLDOWN_SEAT_AND_PAD
+straight-arm-pulldown	Straight-Arm Pulldown	Back	cables	LOAD_REPS		TIME	yes	Lats	CABLE_STATION+CABLE_HANDLE
+face-pull	Face Pull	Back	cables	LOAD_REPS		TIME	yes	Upper back, Shoulders	CABLE_STATION+CABLE_ROPE
+overhead-press	Overhead Press	Shoulders	barbell	LOAD_REPS		TIME		Shoulders	BARBELL+SQUAT_RACK
+push-press	Push Press	Shoulders	barbell	LOAD_REPS		TIME		Shoulders, Quads, Glutes	BARBELL+SQUAT_RACK
+seated-barbell-press	Seated Barbell Press	Shoulders	barbell	LOAD_REPS		TIME		Shoulders	BARBELL+SQUAT_RACK+ADJUSTABLE_BENCH
+dumbbell-shoulder-press	Dumbbell Shoulder Press	Shoulders	dumbbells	LOAD_REPS		TIME		Shoulders	DUMBBELLS+ADJUSTABLE_BENCH
+arnold-press	Arnold Press	Shoulders	dumbbells	LOAD_REPS		TIME		Shoulders	DUMBBELLS+ADJUSTABLE_BENCH
+machine-shoulder-press	Machine Shoulder Press	Shoulders	machines	LOAD_REPS		TIME	yes	Shoulders	SHOULDER_PRESS_MACHINE
+landmine-press	Landmine Press	Shoulders	barbell	LOAD_REPS		TIME		Chest, Shoulders	BARBELL+LANDMINE_ANCHOR
+lateral-raise	Lateral Raise	Shoulders	dumbbells	LOAD_REPS		TIME		Shoulders	DUMBBELLS
+cable-lateral-raise	Cable Lateral Raise	Shoulders	cables	LOAD_REPS		TIME	yes	Shoulders	CABLE_STATION+CABLE_HANDLE
+front-raise	Front Raise	Shoulders	dumbbells	LOAD_REPS		TIME		Shoulders	DUMBBELLS
+rear-delt-fly	Rear-Delt Fly	Shoulders	dumbbells	LOAD_REPS		TIME		Shoulders	DUMBBELLS
+reverse-pec-deck	Reverse Pec Deck	Shoulders	machines	LOAD_REPS		TIME	yes	Shoulders	REVERSE_PEC_DECK_MACHINE
+upright-row	Upright Row	Shoulders	dumbbells	LOAD_REPS		TIME		Upper back, Shoulders	DUMBBELLS
+barbell-curl	Barbell Curl	Biceps	barbell	LOAD_REPS		TIME		Biceps	BARBELL
+ez-bar-curl	EZ-Bar Curl	Biceps	barbell	LOAD_REPS		TIME		Biceps	EZ_BAR
+dumbbell-curl	Dumbbell Curl	Biceps	dumbbells	LOAD_REPS		TIME		Biceps	DUMBBELLS
+hammer-curl	Hammer Curl	Biceps	dumbbells	LOAD_REPS		TIME		Biceps, Forearms / grip	DUMBBELLS
+incline-dumbbell-curl	Incline Dumbbell Curl	Biceps	dumbbells	LOAD_REPS		TIME		Biceps	DUMBBELLS+ADJUSTABLE_BENCH
+preacher-curl	Preacher Curl	Biceps	barbell	LOAD_REPS		TIME		Biceps	BARBELL+PREACHER_PAD or EZ_BAR+PREACHER_PAD
+cable-curl	Cable Curl	Biceps	cables	LOAD_REPS		TIME	yes	Biceps	CABLE_STATION+CABLE_HANDLE
+concentration-curl	Concentration Curl	Biceps	dumbbells	LOAD_REPS		TIME		Biceps	DUMBBELLS+BENCH
+spider-curl	Spider Curl	Biceps	dumbbells	LOAD_REPS		TIME		Biceps	DUMBBELLS+ADJUSTABLE_BENCH
+triceps-pressdown	Triceps Pressdown	Triceps	cables	LOAD_REPS		TIME	yes	Triceps	CABLE_STATION+CABLE_HANDLE
+rope-pressdown	Rope Pressdown	Triceps	cables	LOAD_REPS		TIME	yes	Triceps	CABLE_STATION+CABLE_ROPE
+overhead-cable-extension	Overhead Cable Extension	Triceps	cables	LOAD_REPS		TIME	yes	Triceps	CABLE_STATION+CABLE_HANDLE
+skull-crusher	Skull Crusher	Triceps	barbell	LOAD_REPS		TIME		Triceps	BARBELL+BENCH
+dumbbell-overhead-extension	Dumbbell Overhead Extension	Triceps	dumbbells	LOAD_REPS		TIME		Triceps	DUMBBELLS
+bench-dip	Bench Dip	Triceps	bodyweight	REPS_ONLY		TIME		Triceps	BENCH
+jm-press	JM Press	Triceps	barbell	LOAD_REPS		TIME		Triceps	BARBELL+SQUAT_RACK+BENCH
+power-clean	Power Clean	Power	barbell	LOAD_REPS		TIME		Upper back, Quads, Hamstrings, Glutes	BARBELL
+clean	Clean	Power	barbell	LOAD_REPS		TIME		Upper back, Quads, Hamstrings, Glutes	BARBELL
+hang-clean	Hang Clean	Power	barbell	LOAD_REPS		TIME		Upper back, Quads, Hamstrings, Glutes	BARBELL
+clean-jerk	Clean & Jerk	Power	barbell	LOAD_REPS		TIME		Upper back, Shoulders, Quads, Hamstrings, Glutes	BARBELL
+power-snatch	Power Snatch	Power	barbell	LOAD_REPS		TIME		Upper back, Quads, Hamstrings, Glutes	BARBELL
+snatch	Snatch	Power	barbell	LOAD_REPS		TIME		Upper back, Quads, Hamstrings, Glutes	BARBELL
+hang-snatch	Hang Snatch	Power	barbell	LOAD_REPS		TIME		Upper back, Quads, Hamstrings, Glutes	BARBELL
+high-pull	High Pull	Power	barbell	LOAD_REPS		TIME		Upper back, Quads, Glutes	BARBELL
+push-jerk	Push Jerk	Power	barbell	LOAD_REPS		TIME		Shoulders, Quads, Glutes	BARBELL+SQUAT_RACK
+split-jerk	Split Jerk	Power	barbell	LOAD_REPS		TIME		Shoulders, Quads, Glutes	BARBELL+SQUAT_RACK
+kettlebell-swing	Kettlebell Swing	Functional	kettlebells	LOAD_REPS		TIME		Hamstrings, Glutes	KETTLEBELLS
+american-kettlebell-swing	American Kettlebell Swing	Functional	kettlebells	LOAD_REPS		TIME		Hamstrings, Glutes	KETTLEBELLS
+kettlebell-clean	Kettlebell Clean	Functional	kettlebells	LOAD_REPS		TIME		Hamstrings, Glutes	KETTLEBELLS
+kettlebell-snatch	Kettlebell Snatch	Functional	kettlebells	LOAD_REPS		TIME		Hamstrings, Glutes	KETTLEBELLS
+kettlebell-goblet-squat	Kettlebell Goblet Squat	Functional	kettlebells	LOAD_REPS		TIME		Quads, Glutes	KETTLEBELLS
+thruster	Dumbbell Thruster	Functional	dumbbells	LOAD_REPS		TIME		Shoulders, Quads, Glutes	DUMBBELLS
+wall-ball	Wall Ball	Functional	medicine ball	LOAD_REPS		TIME, TARGET_HEIGHT		Shoulders, Quads, Glutes	MEDICINE_BALL+WALL
+devil-press	Devil Press	Functional	dumbbells	LOAD_REPS		TIME		Shoulders, Hamstrings, Glutes	DUMBBELLS
+dumbbell-snatch	Dumbbell Snatch	Functional	dumbbells	LOAD_REPS		TIME		Shoulders, Quads, Glutes	DUMBBELLS
+dumbbell-clean-jerk	Dumbbell Clean & Jerk	Functional	dumbbells	LOAD_REPS		TIME		Shoulders, Quads, Glutes	DUMBBELLS
+farmers-carry	Farmer’s Carry	Functional	dumbbells	LOAD_DISTANCE		TIME		Upper back, Trunk, Forearms / grip	DUMBBELLS
+suitcase-carry	Suitcase Carry	Functional	dumbbells	LOAD_DISTANCE		TIME		Trunk, Forearms / grip	DUMBBELLS
+front-rack-carry	Front Rack Carry	Functional	kettlebells	LOAD_DISTANCE		TIME		Upper back, Trunk	KETTLEBELLS
+sled-push	Sled Push	Functional	sled	LOAD_DISTANCE		TIME, SLED_INCLUDED		Quads, Glutes	SLED
+sled-pull	Sled Pull	Functional	sled	LOAD_DISTANCE		TIME, SLED_INCLUDED		Quads, Glutes	SLED+SLED_PULL_STRAP
+sandbag-carry	Sandbag Carry	Functional	sandbag	LOAD_DISTANCE		TIME		Upper back, Trunk	SANDBAG
+sandbag-clean	Sandbag Clean	Functional	sandbag	LOAD_REPS		TIME		Upper back, Quads, Glutes	SANDBAG
+plank	Plank	Core	bodyweight	DURATION				Trunk	
+weighted-plank	Weighted Plank	Core	weight plate or weighted vest	LOAD_DURATION				Trunk	WEIGHT_PLATE or WEIGHTED_VEST
+side-plank	Side Plank	Core	bodyweight	DURATION				Trunk	
+weighted-side-plank	Weighted Side Plank	Core	weight plate	LOAD_DURATION				Trunk	WEIGHT_PLATE
+dead-bug	Dead Bug	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+bird-dog	Bird Dog	Core	bodyweight	REPS_ONLY		TIME		Glutes, Trunk	
+hanging-knee-raise	Hanging Knee Raise	Core	bodyweight	REPS_ONLY		TIME		Trunk, Hip flexors	PULL_UP_BAR
+hanging-leg-raise	Hanging Leg Raise	Core	bodyweight	REPS_ONLY		TIME		Trunk, Hip flexors	PULL_UP_BAR
+toes-to-bar	Toes-to-Bar	Core	bodyweight	REPS_ONLY		TIME		Trunk, Hip flexors	PULL_UP_BAR
+ab-wheel	Ab Wheel	Core	ab wheel	REPS_ONLY		TIME		Trunk	AB_WHEEL
+cable-crunch	Cable Crunch	Core	cables	LOAD_REPS		TIME	yes	Trunk	CABLE_STATION+CABLE_HANDLE
+pallof-press	Pallof Press	Core	cables	LOAD_REPS		TIME	yes	Trunk	CABLE_STATION+CABLE_HANDLE
+russian-twist	Russian Twist	Core	medicine ball	LOAD_REPS		TIME		Trunk	MEDICINE_BALL
+weighted-sit-up	Weighted Sit-Up	Core	weight plate	LOAD_REPS		TIME		Trunk	WEIGHT_PLATE
+ghd-sit-up	GHD Sit-Up	Core	glute-ham developer	REPS_ONLY		TIME	yes	Trunk, Hip flexors	GLUTE_HAM_DEVELOPER
+dead-hang	Dead Hang	Core	bodyweight	DURATION				Forearms / grip	PULL_UP_BAR
+wall-sit	Wall Sit	Core	bodyweight	DURATION				Quads	WALL
+weighted-wall-sit	Weighted Wall Sit	Core	weight plate, weighted vest or dumbbells	LOAD_DURATION				Quads	WEIGHT_PLATE+WALL or WEIGHTED_VEST+WALL or DUMBBELLS+WALL
+bodyweight-squat	Bodyweight Squat	Squat / quad	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+reverse-lunge-bodyweight	Bodyweight Reverse Lunge	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+glute-bridge	Glute Bridge	Hinge / posterior chain	bodyweight	REPS_ONLY		TIME		Glutes	
+single-leg-calf-raise-bodyweight	Bodyweight Single-Leg Calf Raise	Calves / lower leg	bodyweight	REPS_ONLY		TIME		Calves	
+hip-abductor-machine	Hip Abductor Machine	Hips / glutes	machines	LOAD_REPS		TIME	yes	Glutes	HIP_ABDUCTOR_MACHINE
+hip-adductor-machine	Hip Adductor Machine	Hips / inner thigh	machines	LOAD_REPS		TIME	yes	Inner thigh	HIP_ADDUCTOR_MACHINE
+wall-push-up	Wall Push-Up	Chest	wall	REPS_ONLY		TIME		Chest	WALL
+knee-push-up	Knee Push-Up	Chest	bodyweight	REPS_ONLY		TIME		Chest	
+side-lying-hip-abduction	Side-Lying Hip Abduction	Hips / glutes	bodyweight	REPS_ONLY		TIME		Glutes	
+chair-sit-to-stand	Chair Sit-to-Stand	Squat / quad	chair	REPS_ONLY		TIME		Quads, Glutes	STABLE_CHAIR
+cable-hip-abduction	Cable Hip Abduction	Hips / glutes	cables	LOAD_REPS		TIME	yes	Glutes	CABLE_STATION+CABLE_ANKLE_CUFF
+cable-hip-adduction	Cable Hip Adduction	Hips / inner thigh	cables	LOAD_REPS		TIME	yes	Inner thigh	CABLE_STATION+CABLE_ANKLE_CUFF
+cable-glute-kickback	Cable Glute Kickback	Hips / glutes	cables	LOAD_REPS		TIME	yes	Glutes	CABLE_STATION+CABLE_ANKLE_CUFF
+seated-dumbbell-calf-raise	Seated Dumbbell Calf Raise	Calves / lower leg	dumbbells / bench / step	LOAD_REPS		TIME		Calves	DUMBBELLS+BENCH+STABLE_STEP
+bear-plank	Bear Plank	Core	bodyweight	DURATION				Trunk	
+scapular-push-up	Scapular Push-Up	Shoulders	bodyweight	REPS_ONLY		TIME		Shoulders	
+copenhagen-plank-short-lever	Copenhagen Plank (Short Lever)	Hips / inner thigh	bench	DURATION				Trunk, Inner thigh	BENCH
+copenhagen-plank-long-lever	Copenhagen Plank (Long Lever)	Hips / inner thigh	bench	DURATION				Trunk, Inner thigh	BENCH
+dead-bug-heel-tap	Dead Bug Heel Tap	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+single-leg-glute-bridge	Single-Leg Glute Bridge	Hinge / posterior chain	bodyweight	REPS_ONLY		TIME		Glutes	
+standing-pallof-hold	Standing Pallof Hold	Core	cables	LOAD_DURATION			yes	Trunk	CABLE_STATION+CABLE_HANDLE
+overhead-dumbbell-carry	Overhead Dumbbell Carry	Loaded carries	dumbbells	LOAD_DISTANCE		TIME		Shoulders, Trunk	DUMBBELLS
+side-lying-hip-adduction	Side-Lying Hip Adduction	Hips / inner thigh	bodyweight	REPS_ONLY		TIME		Inner thigh	
+scapular-pull-up	Scapular Pull-Up	Back	pull-up bar	REPS_ONLY		TIME		Upper back, Lats	PULL_UP_BAR
+prone-y-raise	Prone Y Raise	Shoulders	bodyweight	REPS_ONLY		TIME		Upper back, Shoulders	
+cable-external-rotation	Cable External Rotation	Shoulders	cables	LOAD_REPS		TIME	yes	Shoulders	CABLE_STATION+CABLE_HANDLE
+smith-romanian-deadlift	Smith Romanian Deadlift	Hinge / posterior chain	machines	LOAD_REPS		TIME		Hamstrings, Glutes	SMITH_MACHINE
+smith-split-squat	Smith Split Squat	Unilateral	machines	LOAD_REPS		TIME		Quads, Glutes	SMITH_MACHINE
+smith-incline-bench-press	Smith Incline Bench Press	Chest	machines	LOAD_REPS		TIME		Chest, Shoulders	ADJUSTABLE_BENCH+SMITH_MACHINE
+smith-standing-calf-raise	Smith Standing Calf Raise	Calves / lower leg	machines	LOAD_REPS		TIME		Calves	STABLE_STEP+SMITH_MACHINE
+dumbbell-floor-press	Dumbbell Floor Press	Chest	dumbbells	LOAD_REPS		TIME		Chest, Triceps	DUMBBELLS
+kettlebell-floor-press	Kettlebell Floor Press	Chest	kettlebells	LOAD_REPS		TIME		Chest, Triceps	KETTLEBELLS
+single-leg-hip-thrust	Single-Leg Hip Thrust	Hinge / posterior chain	bench	REPS_ONLY		TIME		Glutes	BENCH
+lateral-step-down	Lateral Step-Down	Unilateral	stable step	REPS_ONLY		TIME		Quads, Glutes	STABLE_STEP
+plank-shoulder-tap	Plank Shoulder Tap	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+side-plank-hip-lift	Side Plank Hip Lift	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+single-arm-overhead-carry	Single-Arm Overhead Carry	Loaded carries	dumbbells	LOAD_DISTANCE		TIME		Shoulders, Trunk	DUMBBELLS
+single-leg-seated-leg-curl	Single-Leg Seated Leg Curl	Hamstrings	machines	LOAD_REPS		TIME	yes	Hamstrings	SEATED_LEG_CURL_MACHINE
+single-leg-leg-extension	Single-Leg Leg Extension	Squat / quad	machines	LOAD_REPS		TIME	yes	Quads	LEG_EXTENSION_MACHINE
+reverse-hyperextension	Reverse Hyperextension	Hinge / posterior chain	machines	LOAD_REPS		TIME	yes	Hamstrings, Glutes	REVERSE_HYPER_MACHINE
+supported-single-leg-squat	Supported Single-Leg Squat	Squat / quad	squat rack or suspension trainer	REPS_ONLY		TIME		Quads, Glutes	SQUAT_RACK or SUSPENSION_TRAINER
+supported-hip-airplane	Supported Hip Airplane	Hips / glutes	squat rack	REPS_ONLY		TIME		Glutes	SQUAT_RACK
+reverse-nordic	Reverse Nordic Curl	Squat / quad	bodyweight	REPS_ONLY		TIME		Quads	
+bear-crawl	Bear Crawl	Core	bodyweight	DISTANCE		TIME		Shoulders, Trunk	
+glute-kickback-machine	Glute Kickback Machine	Hips / glutes	machines	LOAD_REPS		TIME	yes	Glutes	GLUTE_KICKBACK_MACHINE
+back-extension-forty-five-degree	45-Degree Back Extension	Hinge / posterior chain	back-extension bench	REPS_ONLY		TIME	yes	Hamstrings, Glutes	BACK_EXTENSION_BENCH
+incline-push-up	Incline Push-Up	Chest	bench	REPS_ONLY		TIME		Chest	BENCH
+cable-y-raise	Cable Y Raise	Shoulders	cables	LOAD_REPS		TIME	yes	Upper back, Shoulders	CABLE_STATION+CABLE_HANDLE
+side-lying-dumbbell-external-rotation	Side-Lying Dumbbell External Rotation	Shoulders	dumbbells	LOAD_REPS		TIME		Shoulders	DUMBBELLS
+cable-internal-rotation	Cable Internal Rotation	Shoulders	cables	LOAD_REPS		TIME	yes	Shoulders	CABLE_STATION+CABLE_HANDLE
+squat-pulse	Squat Pulse	Squat / quad	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+static-squat-hold	Static Squat Hold	Squat / quad	bodyweight	DURATION				Quads, Glutes	
+banded-row	Banded Row	Upper-body pull	resistance bands	REPS_ONLY		TIME	yes	Upper back, Lats	RESISTANCE_BAND+SECURE_BAND_ANCHOR
+banded-curl	Banded Curl	Arms	resistance bands	REPS_ONLY		TIME	yes	Biceps	RESISTANCE_BAND
+band-pull-apart	Band Pull-Apart	Shoulder-blade control	resistance bands	REPS_ONLY		TIME	yes	Upper back, Shoulders	RESISTANCE_BAND
+lateral-band-walk	Lateral Band Walk	Hip stability	resistance bands	REPS_ONLY		TIME	yes	Glutes	RESISTANCE_BAND
+banded-glute-bridge	Banded Glute Bridge	Hip extension	resistance bands	REPS_ONLY		TIME	yes	Glutes	RESISTANCE_BAND
+banded-pallof-press	Banded Pallof Press	Core	resistance bands	REPS_ONLY		TIME	yes	Trunk	RESISTANCE_BAND+SECURE_BAND_ANCHOR
+pop-squat	Pop Squat	Squat / quad	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+squat-jump	Squat Jump	Power	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+box-jump	Box Jump	Power	plyometric box	REPS_ONLY		TIME		Quads, Glutes	PLYOMETRIC_BOX
+reverse-crunch	Reverse Crunch	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+bicycle-crunch	Bicycle Crunch	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+heel-touch-crunch	Heel-Touch Crunch	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+medicine-ball-slam	Medicine-Ball Slam	Conditioning	slam ball	LOAD_REPS		TIME		Lats, Trunk	SLAM_BALL
+high-knees	High Knees	Conditioning	bodyweight	DURATION		REPETITIONS		Quads, Hip flexors	
+air-bike	Air Bike	Conditioning	air bike	DURATION	DISTANCE, CALORIES	DISTANCE, CALORIES	yes	Quads, Glutes	AIR_BIKE
+spiderman-crunch	Spiderman Crunch	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+plank-hip-dip	Plank Hip Dip	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+floor-crunch	Floor Crunch	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+oblique-crunch	Oblique Crunch	Core	bodyweight	REPS_ONLY		TIME		Trunk	
+diamond-push-up	Diamond Push-Up	Chest	bodyweight	REPS_ONLY		TIME		Chest, Triceps	
+decline-push-up	Decline Push-Up	Chest	stable step	REPS_ONLY		TIME		Chest, Shoulders	STABLE_STEP
+wide-grip-push-up	Wide-Grip Push-Up	Chest	bodyweight	REPS_ONLY		TIME		Chest	
+ski-erg	Ski Ergometer	Conditioning	ski ergometer	DURATION	DISTANCE, CALORIES	DISTANCE, CALORIES	yes	Lats, Trunk	SKI_ERG
+forward-step-down	Forward Step-Down	Unilateral	stable step	REPS_ONLY		TIME		Quads	STABLE_STEP
+bodyweight-bulgarian-split-squat	Bodyweight Bulgarian Split Squat	Unilateral	bench	REPS_ONLY		TIME		Quads, Glutes	BENCH
+bodyweight-walking-lunge	Bodyweight Walking Lunge	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+zottman-curl	Zottman Curl	Biceps	dumbbells	LOAD_REPS		TIME		Biceps, Forearms / grip	DUMBBELLS
+tall-kneeling-overhead-press	Tall-Kneeling Overhead Press	Shoulders	dumbbells or kettlebells	LOAD_REPS		TIME		Shoulders	DUMBBELLS or KETTLEBELLS
+half-kneeling-single-arm-press	Half-Kneeling Single-Arm Press	Shoulders	dumbbell or kettlebell	LOAD_REPS		TIME		Shoulders	DUMBBELLS or KETTLEBELLS
+kettlebell-thruster	Kettlebell Thruster	Functional	kettlebells	LOAD_REPS		TIME		Shoulders, Quads, Glutes	KETTLEBELLS
+barbell-thruster	Barbell Thruster	Functional	barbell	LOAD_REPS		TIME		Shoulders, Quads, Glutes	BARBELL+SQUAT_RACK
+kettlebell-tandem-around-the-body-pass	Kettlebell Tandem-Stance Around-the-Body Pass	Core	kettlebell	LOAD_REPS		TIME		Trunk	KETTLEBELLS
+plate-squat-to-press	Plate Squat to Overhead Press	Functional	weight plate	LOAD_REPS		TIME		Shoulders, Quads	WEIGHT_PLATE
+high-plank	High Plank	Core	bodyweight	DURATION				Trunk	
+single-leg-plank	Single-Leg Plank	Core	bodyweight	DURATION				Trunk	
+single-leg-wall-sit	Single-Leg Wall Sit	Squat / quad	wall	DURATION				Quads	WALL
+clamshell	Clamshell	Hip stability	bodyweight	REPS_ONLY		TIME		Glutes	
+banded-clamshell	Banded Clamshell	Hip stability	resistance bands	REPS_ONLY		TIME	yes	Glutes	RESISTANCE_BAND
+reverse-clamshell	Reverse Clamshell	Hip stability	bodyweight	REPS_ONLY		TIME		Glutes	
+anchored-band-flutter-kick	Anchored Band Flutter Kick	Core	resistance bands	DURATION			yes	Trunk, Hip flexors	RESISTANCE_BAND+SECURE_BAND_ANCHOR
+anchored-band-straight-leg-hold	Anchored Band Straight-Leg Hold	Core	resistance bands	DURATION			yes	Trunk, Hip flexors	RESISTANCE_BAND+SECURE_BAND_ANCHOR
+cable-rear-delt-fly	Cable Rear-Delt Fly	Shoulders	cables	LOAD_REPS		TIME	yes	Shoulders	CABLE_STATION
+incline-machine-chest-press	Incline Machine Chest Press	Chest	machines	LOAD_REPS		TIME	yes	Chest, Shoulders	INCLINE_CHEST_PRESS_MACHINE
+seated-rope-pull	Seated Rope Pull	Back	endless rope machine	REPS_ONLY		TIME	yes	Upper back, Lats	ENDLESS_ROPE_MACHINE or Q_ROPE
+standing-rope-pull	Standing Rope Pull	Back	endless rope machine	REPS_ONLY		TIME	yes	Upper back, Lats	ENDLESS_ROPE_MACHINE or Q_ROPE
+seated-incline-rope-pull	Seated Incline Rope Pull	Back	endless rope machine	REPS_ONLY		TIME	yes	Upper back, Lats	ENDLESS_ROPE_MACHINE
+standing-incline-rope-pull	Standing Incline Rope Pull	Back	endless rope machine	REPS_ONLY		TIME	yes	Upper back, Lats	ENDLESS_ROPE_MACHINE or Q_ROPE
+standing-horizontal-rope-pull	Standing Horizontal Rope Pull	Back	endless rope machine	REPS_ONLY		TIME	yes	Upper back, Lats	ENDLESS_ROPE_MACHINE or Q_ROPE
+side-on-rope-pull	Side-On Rope Pull	Back	endless rope machine	REPS_ONLY		TIME	yes	Lats, Trunk	ENDLESS_ROPE_MACHINE
+timed-seated-rope-pull	Timed Seated Rope Pull	Conditioning	endless rope machine	DURATION		REPETITIONS	yes	Upper back, Lats	ENDLESS_ROPE_MACHINE or Q_ROPE
+timed-standing-rope-pull	Timed Standing Rope Pull	Conditioning	endless rope machine	DURATION		REPETITIONS	yes	Upper back, Lats	ENDLESS_ROPE_MACHINE or Q_ROPE
+bodyweight-forward-lunge	Bodyweight Forward Lunge	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+dumbbell-forward-lunge	Dumbbell Forward Lunge	Unilateral	dumbbells or kettlebells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS or KETTLEBELLS
+barbell-reverse-lunge	Barbell Reverse Lunge	Unilateral	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK
+dumbbell-walking-lunge	Dumbbell Walking Lunge	Unilateral	dumbbells or kettlebells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS or KETTLEBELLS
+bodyweight-lateral-lunge	Bodyweight Lateral Lunge	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes, Inner thigh	
+bodyweight-curtsy-lunge	Bodyweight Curtsy Lunge	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+bodyweight-deficit-reverse-lunge	Bodyweight Deficit Reverse Lunge	Unilateral	stable step	REPS_ONLY		TIME		Quads, Glutes	STABLE_STEP or DEFICIT_PLATFORM
+overhead-dumbbell-lunge	Overhead Dumbbell Lunge	Unilateral	dumbbell or kettlebell	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS or KETTLEBELLS
+overhead-plate-lunge	Overhead Plate Lunge	Unilateral	weight plate	LOAD_REPS		TIME		Quads, Glutes	WEIGHT_PLATE
+overhead-barbell-lunge	Overhead Barbell Lunge	Unilateral	barbell	LOAD_REPS		TIME		Quads, Glutes	BARBELL+SQUAT_RACK
+jumping-lunge	Jumping Lunge	Power	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+slider-reverse-lunge	Slider Reverse Lunge	Unilateral	sliders	REPS_ONLY		TIME		Quads, Glutes	SLIDERS or SLIDING_SURFACE
+slider-lateral-lunge	Slider Lateral Lunge	Hips / inner thigh	sliders	REPS_ONLY		TIME		Glutes, Inner thigh	SLIDERS or SLIDING_SURFACE
+lunge-with-rotation	Lunge with Rotation	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+medicine-ball-rotational-lunge	Medicine Ball Rotational Lunge	Unilateral	medicine ball	LOAD_REPS		TIME		Quads, Glutes	MEDICINE_BALL
+stationary-split-squat	Dumbbell Split Squat	Unilateral	dumbbells or kettlebells	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS or KETTLEBELLS
+bodyweight-split-squat	Bodyweight Split Squat	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+clock-lunge	Clock Lunge	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes, Inner thigh	
+lateral-squat-walk	Lateral Squat Walk	Hip stability	bodyweight	REPS_ONLY		TIME		Glutes	
+box-pistol-squat	Box Pistol Squat	Unilateral	bench	REPS_ONLY		TIME		Quads, Glutes	PLYOMETRIC_BOX or BENCH
+elevated-pistol-squat	Elevated Pistol Squat	Unilateral	stable step	REPS_ONLY		TIME		Quads, Glutes	PLYOMETRIC_BOX or STABLE_STEP
+counterbalance-pistol-squat	Counterbalance Pistol Squat	Unilateral	weight plate	REPS_ONLY		TIME	yes	Quads, Glutes	WEIGHT_PLATE or KETTLEBELLS or DUMBBELLS
+eccentric-pistol-squat	Eccentric Pistol Squat	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+weighted-pistol-squat	Weighted Pistol Squat	Unilateral	dumbbell or kettlebell	LOAD_REPS		TIME		Quads, Glutes	DUMBBELLS or KETTLEBELLS
+shrimp-squat	Shrimp Squat	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+skater-squat	Skater Squat	Unilateral	bodyweight	REPS_ONLY		TIME		Quads, Glutes	
+wall-supported-dumbbell-curl	Wall-Supported Dumbbell Curl	Biceps	dumbbells + wall	LOAD_REPS		TIME		Biceps	DUMBBELLS+WALL
+wall-supported-hammer-curl	Wall-Supported Hammer Curl	Biceps	dumbbells + wall	LOAD_REPS		TIME		Biceps, Forearms / grip	DUMBBELLS+WALL
+wall-supported-alternating-dumbbell-curl	Wall-Supported Alternating Dumbbell Curl	Biceps	dumbbells + wall	LOAD_REPS		TIME		Biceps	DUMBBELLS+WALL
+half-kneeling-hip-flexor-stretch	Half-Kneeling Hip Flexor Stretch	Mobility	bodyweight (mat or pad)	DURATION				Quads, Hip flexors	
+seated-figure-four-stretch	Seated Figure-Four Stretch	Mobility	stable chair	DURATION				Glutes	STABLE_CHAIR
+standing-quad-stretch	Standing Quad Stretch	Mobility	bodyweight (wall or rail for balance)	DURATION				Quads, Hip flexors	
+ankle-circles	Ankle Circles	Mobility	bodyweight (wall or rail for balance)	REPS_ONLY		TIME		Calves, Lower leg	
+half-kneeling-ankle-rock	Half-Kneeling Ankle Rock	Mobility	bodyweight (mat; optional wall)	REPS_ONLY		TIME		Calves	
+straight-knee-calf-stretch	Straight-Knee Calf Stretch	Mobility	wall	DURATION				Calves	WALL
+forward-leg-swing	Forward Leg Swing	Mobility	bodyweight (wall or rail for balance)	REPS_ONLY		TIME		Hamstrings, Hip flexors	
+bodyweight-cossack-squat	Bodyweight Cossack Squat	Mobility	bodyweight	REPS_ONLY		TIME		Quads, Glutes, Inner thigh	
+bodyweight-tibialis-raise	Bodyweight Tibialis Raise	Calves	wall	REPS_ONLY		TIME		Lower leg	WALL
+ninety-ninety-hip-switch	90/90 Hip Switch	Mobility	bodyweight (mat)	REPS_ONLY		TIME		Glutes, Hip flexors	
+standing-hip-cars	Standing Hip CARs	Mobility	bodyweight (+support)	REPS_ONLY		TIME		Glutes, Hip flexors	
+pigeon-stretch	Pigeon Stretch	Mobility	bodyweight (mat)	DURATION				Glutes	
+butterfly-stretch	Butterfly Stretch	Mobility	bodyweight	DURATION				Inner thigh	
+supine-figure-four-stretch	Supine Figure-Four Stretch	Mobility	bodyweight (mat)	DURATION				Glutes	
+lying-windshield-wipers	Lying Windshield Wipers	Mobility	bodyweight (mat)	REPS_ONLY		TIME		Glutes, Trunk	
+bodyweight-good-morning	Bodyweight Good Morning	Mobility	bodyweight	REPS_ONLY		TIME		Hamstrings, Glutes	
+standing-hamstring-stretch	Standing Hamstring Stretch	Mobility	low step (optional)	DURATION				Hamstrings	
+seated-hamstring-stretch	Seated Hamstring Stretch	Mobility	bodyweight (mat)	DURATION				Hamstrings	
+hamstring-sweep	Hamstring Sweep	Mobility	bodyweight	REPS_ONLY		TIME		Hamstrings, Glutes	
+couch-stretch	Couch Stretch	Mobility	wall or bench + mat	DURATION				Quads, Hip flexors	WALL or BENCH
+adductor-rockback	Adductor Rockback	Mobility	bodyweight (mat)	REPS_ONLY		TIME		Glutes, Inner thigh	
+frog-stretch	Frog Stretch	Mobility	bodyweight (mat)	DURATION				Inner thigh	
+cat-cow	Cat-Cow	Mobility	bodyweight (mat)	REPS_ONLY		TIME		Trunk	
+quadruped-thoracic-rotation	Quadruped Thoracic Rotation	Mobility	bodyweight (mat)	REPS_ONLY		TIME		Trunk	
+open-book-rotation	Open Book Rotation	Mobility	bodyweight (mat)	REPS_ONLY		TIME		Trunk	
+childs-pose	Child's Pose	Mobility	bodyweight (mat)	DURATION				Lats, Trunk	
+supine-spinal-twist	Supine Spinal Twist	Mobility	bodyweight (mat)	DURATION				Glutes, Trunk	
+kneeling-thoracic-extension	Kneeling Thoracic Extension	Mobility	bench + mat	DURATION				Lats	BENCH
+deep-squat-rotation	Deep Squat Rotation	Mobility	bodyweight	REPS_ONLY		TIME		Trunk	
+deep-squat-hold	Deep Squat Hold	Mobility	Bodyweight	DURATION				Calves, Inner thigh	
+worlds-greatest-stretch	World's Greatest Stretch	Mobility	bodyweight	REPS_ONLY		TIME		Glutes, Trunk, Hip flexors	
+inchworm	Inchworm	Mobility	bodyweight	REPS_ONLY		TIME		Shoulders, Hamstrings, Trunk	
+downward-facing-dog	Downward-Facing Dog	Mobility	bodyweight (mat)	DURATION				Lats, Hamstrings, Calves	
+bent-knee-calf-stretch	Bent-Knee Calf Stretch	Mobility	wall	DURATION				Calves	WALL
+toe-yoga	Toe Yoga	Mobility	bodyweight	REPS_ONLY		TIME		Lower leg	
+short-foot-exercise	Short Foot Exercise	Mobility	Bodyweight, barefoot on a stable floor	DURATION				Lower leg	
+plantar-fascia-stretch	Plantar Fascia Stretch	Mobility	Stable chair or bench	DURATION				Lower leg	STABLE_CHAIR or BENCH
+ankle-inversion-eversion	Ankle Inversion and Eversion	Mobility	bodyweight (seated)	REPS_ONLY		TIME		Lower leg	
+arm-circles	Arm Circles	Mobility	bodyweight	REPS_ONLY		TIME		Shoulders	
+wall-slide	Wall Slide	Mobility	wall	REPS_ONLY		TIME		Upper back, Shoulders	WALL
+shoulder-pass-through	Shoulder Pass-Through	Mobility	resistance band (or dowel)	REPS_ONLY		TIME	yes	Shoulders	RESISTANCE_BAND or DOWEL
+doorway-chest-stretch	Doorway Chest Stretch	Mobility	doorway or upright	DURATION				Chest	WALL
+overhead-lat-stretch	Overhead Lat Stretch	Mobility	Bench and optional mat	DURATION				Lats	BENCH
+shoulder-cars	Shoulder CARs	Mobility	bodyweight	REPS_ONLY		TIME		Shoulders	
+cross-body-shoulder-stretch	Cross-Body Shoulder Stretch	Mobility	bodyweight	DURATION				Shoulders	
+sleeper-stretch	Sleeper Stretch	Mobility	bodyweight (mat)	DURATION				Shoulders	
+wrist-circles	Wrist Circles	Mobility	bodyweight	REPS_ONLY		TIME		Forearms / grip	
+wrist-flexor-stretch	Wrist Flexor Stretch	Mobility	bodyweight	DURATION				Forearms / grip	
+wrist-extensor-stretch	Wrist Extensor Stretch	Mobility	bodyweight	DURATION				Forearms / grip	
+neck-rotation	Neck Rotation	Mobility	Stable chair or bench	REPS_ONLY		TIME		Neck	STABLE_CHAIR or BENCH
+neck-side-bend	Neck Side Bend	Mobility	bodyweight	REPS_ONLY		TIME		Neck	
+chin-tuck	Chin Tuck	Mobility	bodyweight	REPS_ONLY		TIME		Neck	
+upper-trapezius-stretch	Upper Trapezius Stretch	Mobility	Stable chair or bench	DURATION				Upper back	STABLE_CHAIR or BENCH
+levator-scapulae-stretch	Levator Scapulae Stretch	Mobility	Stable chair or bench	DURATION				Neck	STABLE_CHAIR or BENCH
+lateral-leg-swing	Lateral Leg Swing	Mobility	rail or wall	REPS_ONLY		TIME		Glutes, Inner thigh	WALL
+walking-knee-hug	Walking Knee Hug	Mobility	bodyweight	REPS_ONLY		TIME		Calves, Hip flexors	
+walking-quad-stretch	Walking Quad Stretch	Mobility	bodyweight	REPS_ONLY		TIME		Quads	
+standing-pelvic-circle	Standing Pelvic Circles	Mobility	Bodyweight	REPS_ONLY		TIME		Glutes, Trunk	
+double-elevated-single-leg-hip-thrust	Double-Elevated Single-Leg Hip Thrust	Strength	Stable tall bench and separate low step	LOAD_REPS		TIME		Glutes	BENCH+STABLE_STEP
+foot-elevated-single-leg-glute-bridge	Foot-Elevated Single-Leg Glute Bridge	Strength	Stable low step and optional mat	LOAD_REPS		TIME		Glutes	STABLE_STEP
+medicine-ball-dead-bug	Medicine Ball Dead Bug	Strength	Light medicine ball and mat	REPS_ONLY		TIME		Trunk	MEDICINE_BALL
+standing-single-arm-staggered-stance-dumbbell-row	Standing Single-Arm Staggered-Stance Dumbbell Row	Strength	One dumbbell and clear floor	LOAD_REPS		TIME		Upper back, Lats	DUMBBELLS
+standing-bilateral-staggered-stance-dumbbell-row	Standing Bilateral Staggered-Stance Dumbbell Row	Strength	Two matched dumbbells and clear floor	LOAD_REPS		TIME		Upper back, Lats	DUMBBELLS
+overhead-march	Overhead March	Strength	One compatible overhead equipment configuration and clear floor and ceiling space	LOAD_REPS		TIME		Hip flexors	DUMBBELLS or KETTLEBELLS or WEIGHT_PLATE
+jumping-lunge-jump-squat-combination	Jump Squat to Alternating Jump Lunge	Strength	Bodyweight, clear nonslip floor	REPS_ONLY		TIME		Quads, Glutes	
+q-rope-tall-kneeling-pull	Q-Rope Tall-Kneeling Pull	Q-Rope	Q-Rope, load-rated mount and clear return-strand space, kneeling pad	REPS_ONLY		TIME	yes	Lats	Q_ROPE
+q-rope-half-kneeling-diagonal-pull	Q-Rope Half-Kneeling Diagonal Pull	Q-Rope	Q-Rope, load-rated mount and clear return-strand space, kneeling pad	REPS_ONLY		TIME	yes	Upper back, Lats	Q_ROPE
+q-rope-alternating-hammer-curl	Q-Rope Alternating Hammer Curl	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	REPS_ONLY		TIME	yes	Biceps, Forearms / grip	Q_ROPE
+q-rope-alternating-triceps-pressdown	Q-Rope Alternating Triceps Pressdown	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	REPS_ONLY		TIME	yes	Triceps	Q_ROPE
+q-rope-split-stance-chest-press	Q-Rope Split-Stance Chest Press	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	REPS_ONLY		TIME	yes	Chest, Triceps	Q_ROPE
+q-rope-low-anchor-squat	Q-Rope Low-Anchor Squat	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	REPS_ONLY		TIME	yes	Quads, Glutes	Q_ROPE
+q-rope-seated-horizontal-row	Q-Rope Seated Horizontal Row	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	REPS_ONLY		TIME	yes	Upper back, Lats	Q_ROPE
+q-rope-squat-hold-row	Q-Rope Squat-Hold Row	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	REPS_ONLY		TIME	yes	Upper back, Lats, Quads	Q_ROPE
+a-march	A-march	Mobility	No equipment	DURATION		REPETITIONS		Calves, Hip flexors	
+a-skip	A-skip	Mobility	No equipment	DISTANCE		TIME		Calves, Hip flexors	
+b-skip	B-skip	Mobility	No equipment	DISTANCE		TIME		Hamstrings, Hip flexors	
+butt-kicks	Butt kicks	Mobility	No equipment	DURATION		REPETITIONS		Quads, Hamstrings	
+carioca	Carioca	Mobility	No equipment	DISTANCE		TIME		Glutes, Inner thigh	
+ankling	Ankling	Mobility	No equipment	DISTANCE		TIME		Calves, Lower leg	
+rowing-machine	Rowing machine	Conditioning	Indoor rowing ergometer with a sliding seat, foot straps and a handle	DURATION	DISTANCE, CALORIES	DISTANCE, CALORIES	yes	Quads, Glutes	ROWER
+bench-bird-dog-row	Bench Bird Dog Row	Strength	Stable flat bench and one dumbbell	LOAD_REPS		TIME		Upper back, Lats	DUMBBELLS+BENCH
+kettlebell-sumo-deadlift	Kettlebell Sumo Deadlift	Strength	One kettlebell	LOAD_REPS		TIME		Quads, Glutes, Inner thigh	KETTLEBELLS
+banded-pause-squat	Banded Pause Squat	Strength	Mini resistance band	REPS_ONLY		TIME	yes	Quads, Glutes	RESISTANCE_BAND
+single-arm-dumbbell-bench-press	Single-Arm Dumbbell Bench Press	Strength	Flat bench and one dumbbell	LOAD_REPS		TIME		Chest, Triceps	DUMBBELLS+BENCH
+dynamic-plank-leg-raise	Dynamic Plank Leg Raise	Core	Optional mat	REPS_ONLY		TIME		Trunk	
+side-v-up	Side V-Up	Core	Optional mat	REPS_ONLY		TIME		Trunk	
+standing-dumbbell-arnold-press	Standing Dumbbell Arnold Press	Strength	Two dumbbells	LOAD_REPS		TIME		Shoulders, Triceps	DUMBBELLS
+plate-weighted-dead-bug	Plate-Weighted Dead Bug	Core	Light weight plate and mat	LOAD_REPS		TIME		Trunk	WEIGHT_PLATE
+hollow-body-rock	Hollow Body Rock	Core	Optional mat	REPS_ONLY		TIME		Trunk	
+standing-ab-wheel-rollout	Standing Ab Wheel Rollout	Core	Ab wheel	REPS_ONLY		TIME		Trunk	AB_WHEEL
+long-lever-plank	Long-Lever Plank	Core	Optional mat	DURATION				Trunk	
+body-saw-plank	Body Saw Plank	Core	Two sliders, a smooth floor and a mat for the forearms	REPS_ONLY		TIME		Trunk	SLIDERS+SLIDING_SURFACE
+stability-ball-stir-the-pot	Stability Ball Stir-the-Pot	Core	Exercise ball	REPS_ONLY		TIME		Trunk	EXERCISE_BALL
+stability-ball-rollout	Stability Ball Rollout	Core	Exercise ball and mat	REPS_ONLY		TIME		Trunk	EXERCISE_BALL
+plank-walkout	Plank Walkout	Core	Optional mat	REPS_ONLY		TIME		Shoulders, Trunk	
+plank-dumbbell-pull-through	Plank Dumbbell Pull-Through	Core	One flat-sided dumbbell	LOAD_REPS		TIME		Trunk	DUMBBELLS
+bear-plank-shoulder-tap	Bear Plank Shoulder Tap	Core	Optional mat	REPS_ONLY		TIME		Trunk	
+lateral-bear-crawl	Lateral Bear Crawl	Core	Optional mat	DISTANCE		TIME		Shoulders, Trunk	
+half-kneeling-pallof-press	Half-Kneeling Pallof Press	Core	Cable station with a single handle, and a pad for the knee	LOAD_REPS		TIME	yes	Trunk	CABLE_STATION+CABLE_HANDLE
+pallof-press-overhead-reach	Pallof Press with Overhead Reach	Core	Cable station with a single handle	LOAD_REPS		TIME	yes	Trunk	CABLE_STATION+CABLE_HANDLE
+stability-ball-plank-knee-tuck	Stability Ball Plank Knee Tuck	Core	Exercise ball	REPS_ONLY		TIME		Trunk, Hip flexors	EXERCISE_BALL
+medicine-ball-squeeze-bear-plank	Medicine Ball Squeeze Bear Plank	Core	Medicine ball	DURATION				Trunk, Inner thigh	MEDICINE_BALL
+side-plank-reach-through	Side Plank Reach-Through	Core	Optional mat	REPS_ONLY		TIME		Trunk	
+side-plank-leg-raise	Side Plank Leg Raise	Core	Optional mat	REPS_ONLY		TIME		Glutes, Trunk	
+star-side-plank	Star Side Plank	Core	Optional mat	DURATION				Glutes, Trunk	
+kneeling-cable-woodchop	Kneeling Cable Woodchop	Core	Cable station with a single handle, and a pad for the knees	LOAD_REPS		TIME	yes	Trunk	CABLE_STATION+CABLE_HANDLE
+low-to-high-cable-lift	Low-to-High Cable Lift	Core	Cable station with a single handle	LOAD_REPS		TIME	yes	Trunk	CABLE_STATION+CABLE_HANDLE
+dumbbell-side-bend	Dumbbell Side Bend	Core	One dumbbell	LOAD_REPS		TIME		Trunk	DUMBBELLS
+supine-windshield-wiper-strength	Supine Windshield Wiper	Core	Optional mat	REPS_ONLY		TIME		Trunk	
+supine-single-leg-raise	Supine Single-Leg Raise	Core	Optional mat	REPS_ONLY		TIME		Hip flexors	
+flutter-kick	Flutter Kick	Core	Optional mat	REPS_ONLY		TIME		Trunk, Hip flexors	
+scissor-kick	Scissor Kick	Core	Optional mat	REPS_ONLY		TIME		Trunk, Inner thigh, Hip flexors	
+seated-knee-tuck	Seated Knee Tuck	Core	Optional mat	REPS_ONLY		TIME		Trunk, Hip flexors	
+toe-touch-crunch	Toe-Touch Crunch	Core	Optional mat	REPS_ONLY		TIME		Trunk	
+hanging-rotational-knee-raise	Hanging Rotational Knee Raise	Core	Pull-up bar	REPS_ONLY		TIME		Trunk, Hip flexors	PULL_UP_BAR
+l-sit	L-Sit	Core	Parallel bars	DURATION				Trunk, Hip flexors	PARALLEL_BARS
+tuck-l-sit	Tuck L-Sit	Core	Parallel bars	DURATION				Trunk, Hip flexors	PARALLEL_BARS
+alternating-cross-body-medicine-ball-hollow-press	Alternating Cross-Body Medicine Ball Hollow Press	Core	Light medicine ball and mat	REPS_ONLY		TIME		Trunk	MEDICINE_BALL
+prone-trunk-extension	Prone Trunk Extension	Core	Optional mat	REPS_ONLY		TIME		Trunk	
+alternating-superman	Alternating Superman	Core	Optional mat	REPS_ONLY		TIME		Glutes, Trunk	
+sorensen-hold	Sorensen Hold	Core	Bench with secure ankle support	DURATION				Trunk	BENCH+SECURE_FOOT_ANCHOR
+banded-bird-dog	Banded Bird Dog	Core	Long resistance band and mat	REPS_ONLY		TIME	yes	Glutes, Trunk	RESISTANCE_BAND
+prone-swimmer	Prone Swimmer	Strength	Optional mat	REPS_ONLY		TIME		Upper back, Shoulders	
+pike-push-up	Pike Push-Up	Strength	No equipment	REPS_ONLY		TIME		Shoulders, Triceps	
+doorframe-row	Doorframe Row	Strength	Fixed wall-mounted handhold rated for your bodyweight	REPS_ONLY		TIME		Upper back, Lats	FIXED_HANDHOLD
+bodyweight-triceps-extension	Bodyweight Triceps Extension	Strength	Fixed counter or solid waist-high support	REPS_ONLY		TIME		Triceps	FIXED_COUNTER
+isometric-towel-curl	Isometric Towel Curl	Strength	Strong towel	DURATION				Biceps	TOWEL
+single-arm-kettlebell-gorilla-row	Single-Arm Kettlebell Gorilla Row	Strength	One kettlebell	LOAD_REPS		TIME		Upper back, Lats	KETTLEBELLS
+v-up	V-Up	Core	Optional mat	REPS_ONLY		TIME		Trunk, Hip flexors	
+sled-rope-pull	Hand-over-Hand Sled Pull	Functional	Weighted sled and a long rope	LOAD_DISTANCE		TIME, SLED_INCLUDED		Upper back, Lats	SLED+SLED_PULL_STRAP
+harness-sled-drag	Forward Harness Sled Drag	Functional	Weighted sled, strap and waist harness	LOAD_DISTANCE		TIME, SLED_INCLUDED		Quads, Glutes	SLED+SLED_PULL_STRAP
+lateral-sled-drag	Lateral Sled Drag	Functional	Weighted sled, strap and waist belt	LOAD_DISTANCE		TIME, SLED_INCLUDED		Quads, Glutes	SLED+SLED_PULL_STRAP
+sled-sprint	Sled Sprint	Power	Light sled, strap and harness	LOAD_DISTANCE		TIME, SLED_INCLUDED		Quads, Glutes, Calves	SLED+SLED_PULL_STRAP
+seated-sled-rope-pull	Seated Sled Rope Pull	Functional	Weighted sled, long rope and mat	LOAD_DISTANCE		TIME, SLED_INCLUDED		Upper back, Lats	SLED+SLED_PULL_STRAP
+single-arm-front-rack-carry	Single-Arm Front-Rack Carry	Loaded carries	One kettlebell	LOAD_DISTANCE		TIME		Upper back, Trunk	KETTLEBELLS
+sandbag-shoulder-carry	Sandbag Shoulder Carry	Loaded carries	Sandbag	LOAD_DISTANCE		TIME		Upper back, Trunk	SANDBAG
+sandbag-front-rack-carry	Sandbag Front-Rack Carry	Loaded carries	Sandbag with handles	LOAD_DISTANCE		TIME		Upper back, Trunk	SANDBAG
+zercher-carry	Zercher Carry	Loaded carries	Barbell with pad and a rack	LOAD_DISTANCE		TIME		Upper back, Biceps	BARBELL+SQUAT_RACK
+plate-pinch-carry	Weight Plate Pinch Carry	Loaded carries	Two smooth weight plates	LOAD_DISTANCE		TIME		Trunk, Forearms / grip	WEIGHT_PLATE
+yoke-carry	Yoke Carry	Loaded carries	Adjustable yoke	LOAD_DISTANCE		TIME		Upper back, Trunk	YOKE
+sandbag-walking-lunge	Sandbag Walking Lunge	Functional	Sandbag with handles	LOAD_DISTANCE		TIME, REPETITIONS		Quads, Glutes	SANDBAG
+sandbag-front-squat	Sandbag Front Squat	Functional	Sandbag with handles	LOAD_REPS		TIME		Quads, Glutes	SANDBAG
+sandbag-shoulder-squat	Sandbag Shoulder Squat	Functional	Sandbag with handles	LOAD_REPS		TIME		Quads, Glutes	SANDBAG
+sandbag-to-shoulder	Sandbag to Shoulder	Functional	Sandbag with handles	LOAD_REPS		TIME		Hamstrings, Glutes	SANDBAG
+sandbag-clean-press	Sandbag Clean and Press	Functional	Sandbag with handles	LOAD_REPS		TIME		Shoulders, Triceps, Quads	SANDBAG
+sandbag-deadlift	Sandbag Deadlift	Functional	Sandbag with handles	LOAD_REPS		TIME		Hamstrings, Glutes	SANDBAG
+sandbag-row	Sandbag Bent-over Row	Functional	Sandbag with handles	LOAD_REPS		TIME		Upper back, Lats	SANDBAG
+sandbag-over-shoulder	Sandbag over Shoulder	Power	Sandbag made to be dropped	LOAD_REPS		TIME		Hamstrings, Glutes	SANDBAG
+rotational-sandbag-clean	Rotational Sandbag Clean	Power	Sandbag with handles	LOAD_REPS		TIME		Glutes, Trunk	SANDBAG
+burpee-broad-jump	Burpee Broad Jump	Conditioning	No equipment, just clear space	DISTANCE		TIME, REPETITIONS		Chest, Quads, Glutes	
+standing-broad-jump	Standing Broad Jump	Power	No equipment, just clear space	DISTANCE		TIME, REPETITIONS		Quads, Glutes, Calves	
+line-burpee	Burpee over Line	Conditioning	A line on the floor	REPS_ONLY		TIME		Chest, Quads, Glutes	
+box-burpee	Burpee Box Jump-Over	Conditioning	Low, stable plyometric box	REPS_ONLY		TIME		Chest, Quads, Glutes	PLYOMETRIC_BOX
+burpee	Burpee	Conditioning	No equipment, just clear space	REPS_ONLY		TIME		Chest, Quads, Glutes	
+lateral-bound	Lateral Bound	Power	No equipment, just clear space	REPS_ONLY		TIME		Quads, Glutes	
+tuck-jump	Tuck Jump	Power	No equipment, just clear space	REPS_ONLY		TIME		Quads, Glutes, Calves	
+medicine-ball-thruster	Medicine Ball Thruster	Functional	Medicine ball	LOAD_REPS		TIME		Shoulders, Triceps, Quads	MEDICINE_BALL
+single-arm-dumbbell-thruster	Single-Arm Dumbbell Thruster	Functional	One dumbbell	LOAD_REPS		TIME		Shoulders, Triceps, Quads	DUMBBELLS
+rotational-wall-throw	Rotational Wall Throw	Power	Medicine ball and a solid wall	LOAD_REPS		TIME		Glutes, Trunk	MEDICINE_BALL+WALL
+medicine-ball-overhead-throw	Medicine Ball Overhead Throw	Power	Medicine ball with a clear lane or solid wall	LOAD_REPS		TIME		Lats, Shoulders, Triceps	MEDICINE_BALL
+medicine-ball-chest-pass	Medicine Ball Chest Pass	Power	Medicine ball with a clear lane or solid wall	LOAD_REPS		TIME		Chest, Triceps	MEDICINE_BALL
+medicine-ball-scoop-toss	Medicine Ball Scoop Toss	Power	Medicine ball and a clear lane	LOAD_REPS		TIME		Hamstrings, Glutes	MEDICINE_BALL
+rotational-ball-slam	Rotational Medicine Ball Slam	Power	Slam ball that does not bounce	LOAD_REPS		TIME		Glutes, Trunk	SLAM_BALL
+kettlebell-clean-press	Kettlebell Clean and Press	Functional	One kettlebell	LOAD_REPS		TIME		Shoulders, Triceps, Quads	KETTLEBELLS
+kettlebell-high-pull	Kettlebell High Pull	Power	One kettlebell	LOAD_REPS		TIME		Hamstrings, Glutes	KETTLEBELLS
+kettlebell-clean-jerk	Kettlebell Clean and Jerk	Power	One kettlebell	LOAD_REPS		TIME		Shoulders, Quads, Glutes	KETTLEBELLS
+dumbbell-hang-clean	Dumbbell Hang Clean	Power	Two dumbbells	LOAD_REPS		TIME		Hamstrings, Glutes	DUMBBELLS
+dumbbell-clean-press	Dumbbell Clean and Press	Functional	Two dumbbells	LOAD_REPS		TIME		Shoulders, Triceps, Quads	DUMBBELLS
+dumbbell-push-jerk	Dumbbell Push Jerk	Power	Two dumbbells	LOAD_REPS		TIME		Shoulders, Quads, Glutes	DUMBBELLS
+dumbbell-man-maker	Dumbbell Man Maker	Conditioning	Two flat-sided dumbbells	LOAD_REPS		TIME		Chest, Quads, Glutes	DUMBBELLS
+stationary-bike	Stationary Exercise Bike	Conditioning	Exercise bike	DURATION	DISTANCE, CALORIES	DISTANCE, CALORIES	yes	Quads, Glutes	STATIONARY_BIKE
+stair-climber	Stair Climber	Conditioning	Stair climbing machine	DURATION	CALORIES	CALORIES	yes	Quads, Glutes	STAIR_CLIMBER
+curved-treadmill	Curved Manual Treadmill	Conditioning	Curved manual treadmill	DURATION	DISTANCE, CALORIES	DISTANCE, CALORIES	yes	Quads, Glutes, Calves	CURVED_TREADMILL
+vertical-climber	Vertical Climbing Machine	Conditioning	Vertical climbing machine	DURATION	CALORIES	CALORIES	yes	Lats, Quads	VERTICAL_CLIMBER
+arm-ergometer	Arm Ergometer	Conditioning	Arm crank machine and a chair	DURATION	CALORIES	CALORIES	yes	Chest, Triceps	ARM_ERGOMETER
+shuttle-run	Shuttle Run	Conditioning	Two markers and a clear lane	DISTANCE		TIME		Quads, Glutes, Calves	
+lateral-shuttle	Lateral Shuttle Run	Conditioning	Two markers and a clear lane	DISTANCE		TIME		Quads, Glutes	
+forward-backward-shuttle	Forward-Backward Shuttle	Conditioning	Two markers and a clear lane	DISTANCE		TIME		Quads, Glutes, Calves	
+band-sprint	Band-Resisted Sprint	Conditioning	Sprint band, belt and solid anchor	DISTANCE		TIME	yes	Quads, Glutes, Calves	RESISTANCE_BAND+SECURE_BAND_ANCHOR
+band-shuffle	Band-Resisted Lateral Shuffle	Conditioning	Resistance band, waist belt and solid anchor	DISTANCE		TIME	yes	Quads, Glutes	RESISTANCE_BAND+SECURE_BAND_ANCHOR
+battle-rope-alternating-waves	Battle Rope Alternating Waves	Conditioning	Battle rope on a low anchor	DURATION		REPETITIONS		Shoulders	BATTLE_ROPE
+battle-rope-double-waves	Battle Rope Double Waves	Conditioning	Battle rope on a low anchor	DURATION		REPETITIONS		Shoulders	BATTLE_ROPE
+battle-rope-slam	Battle Rope Slam	Conditioning	Battle rope on a low anchor	DURATION		REPETITIONS		Lats, Trunk	BATTLE_ROPE
+battle-rope-lateral-waves	Battle Rope Lateral Waves	Conditioning	Battle rope on a low anchor	DURATION		REPETITIONS		Shoulders, Trunk	BATTLE_ROPE
+battle-rope-jacks	Battle Rope Jumping Jacks	Conditioning	Battle rope on a low anchor	DURATION		REPETITIONS		Shoulders, Quads	BATTLE_ROPE
+battle-rope-circles	Battle Rope Circles	Conditioning	Battle rope on a low anchor	DURATION		REPETITIONS		Shoulders	BATTLE_ROPE
+lateral-box-step-over	Lateral Box Step-over	Functional	Low, stable step or box	REPS_ONLY		TIME		Quads, Glutes	STABLE_STEP
+squat-thrust	Squat Thrust	Conditioning	No equipment, just clear space	REPS_ONLY		TIME		Trunk, Hip flexors	
+mountain-climber	Mountain Climber	Conditioning	No equipment, just clear space	REPS_ONLY		TIME		Trunk, Hip flexors	
+cross-body-mountain-climber	Cross-Body Mountain Climber	Conditioning	No equipment, just clear space	REPS_ONLY		TIME		Trunk, Hip flexors	
+standing-cross-knee-drive	Standing Cross-Body Knee Drive	Conditioning	No equipment, just clear space	REPS_ONLY		TIME		Trunk, Hip flexors	
+jumping-jack	Jumping Jack	Conditioning	No equipment, just clear space	REPS_ONLY		TIME		Glutes, Calves	
+step-jack	Step Jack	Conditioning	No equipment, just clear space	REPS_ONLY		TIME		Glutes, Calves	
+forward-hop	Single-Leg Forward Hop	Power	No equipment, just clear space	REPS_ONLY		TIME		Quads, Glutes, Calves	
+lateral-hop	Single-Leg Lateral Hop	Power	A line on the floor	REPS_ONLY		TIME		Quads, Glutes	
+single-leg-broad-jump	Single-Leg Broad Jump	Power	No equipment, just clear space	DISTANCE		TIME, REPETITIONS		Quads, Glutes, Calves	
+depth-jump	Depth Jump	Power	Low, stable plyometric box	REPS_ONLY		TIME		Quads, Glutes, Calves	PLYOMETRIC_BOX
+hurdle-hop	Hurdle Hop	Power	Low hurdles that fall over easily	REPS_ONLY		TIME		Quads, Glutes, Calves	HURDLES
+pogo-jump	Pogo Jump	Power	No equipment, just clear space	REPS_ONLY		TIME		Calves	
+landmine-thruster	Landmine Thruster	Functional	Barbell and landmine base	LOAD_REPS		TIME		Shoulders, Triceps, Quads	BARBELL+LANDMINE_ANCHOR
+landmine-rotational-press	Landmine Rotational Press	Functional	Barbell and landmine base	LOAD_REPS		TIME		Glutes, Trunk	BARBELL+LANDMINE_ANCHOR
+rotational-kettlebell-swing	Rotational Kettlebell Swing	Power	One kettlebell	LOAD_REPS		TIME		Glutes, Trunk	KETTLEBELLS
+tactical-lunge	Kettlebell Tactical Lunge	Functional	One kettlebell	LOAD_REPS		TIME		Quads, Glutes	KETTLEBELLS
+jump-rope-single-under	Jump Rope Single-Under	Conditioning	Skipping rope	REPS_ONLY		TIME		Calves	JUMP_ROPE
+jump-rope-double-under	Jump Rope Double-Under	Conditioning	Skipping rope	REPS_ONLY		TIME		Calves	JUMP_ROPE
+alternating-rope-skip	Alternating-Foot Rope Skip	Conditioning	Skipping rope	REPS_ONLY		TIME		Calves	JUMP_ROPE
+rope-climb	Rope Climb	Conditioning	Climbing rope on a rated anchor, with a mat	DISTANCE		TIME		Lats, Biceps	CLIMBING_ROPE
+seated-start-fixed-rope-climb	Seated-Start Fixed Rope Climb	Conditioning	Climbing rope on a rated anchor, with a mat	DISTANCE		TIME		Lats, Biceps	CLIMBING_ROPE
+suspension-sprinter-start	Suspension Sprinter Start	Conditioning	Suspension trainer	REPS_ONLY		TIME		Quads, Glutes, Calves	SUSPENSION_TRAINER
+band-thruster	Band Thruster	Functional	Long resistance band	REPS_ONLY		TIME	yes	Shoulders, Triceps, Quads	RESISTANCE_BAND
+farmers-hold	Farmer's Hold	Functional	Two dumbbells	LOAD_DURATION				Forearms / grip	DUMBBELLS
+seated-shadow-boxing	Seated Shadow Boxing	Conditioning	Stable chair without arms	DURATION		REPETITIONS		Chest, Triceps	STABLE_CHAIR
+suitcase-march	Suitcase March	Loaded carries	One dumbbell	LOAD_DURATION				Trunk, Forearms / grip	DUMBBELLS
+suspension-fallout	Suspension Fallout	Conditioning	Suspension trainer	REPS_ONLY		TIME		Trunk	SUSPENSION_TRAINER
