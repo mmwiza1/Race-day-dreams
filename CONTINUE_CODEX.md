@@ -22,10 +22,9 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 ## Current checkpoint — 0.39 Technical Maturity and Reliability, in progress
 
 - Approved by the owner through publication of 0.39.0-test1 / 57. Branch `feature/0.39-technical-maturity`, draft PR #122. Plan and evidence: `docs/technical-maturity-0.39/`.
-- Done: 25A baseline; 25B ARCH-03, ARCH-04, ARCH-05; 25C SEC-01. Written, being proved: 25D, the iPhone return to a recording (`IosShell.restoreRecording`) and two Android tests. Version, notes, upgrade data,
-  inventory and the workout reference library are ready.
-- 25D proof: the workflow "Product audit walks" taps Return 320 times on the published 0.38 and on this branch (`scripts/audit/walks/return.txt`); compare the number of STUCK lines.
-- Next: 25E walks of Gym Now, the ready run, 25F Stage 2 table and rehearsal, 25G release, 25H assessment.
+- Done: 25A to 25D, and the 25F Stage 2 table and rehearsal. Full check 52511149099 passed on `05baa9acd`; rehearsal 52525902920 accepted its files. Only documents and pictures may change before the merge.
+- Next: read the Android walk (run 52524451265, `r39.txt`), then 25G: merge PR #122 with a clean title and no CI-skip marker, watch `main`, verify every published file, add the register entries, and write
+  `docs/technical-maturity-0.39/PUBLICATION_EVIDENCE.md`. Then the 25H assessment and the final report.
 - Do not activate Stage 2, touch PR #114, or begin 0.40.
 
 ## Previous checkpoint — CI rationalisation, Stage 1 complete
