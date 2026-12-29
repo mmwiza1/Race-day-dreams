@@ -1,13 +1,13 @@
 # Findings of campaign 001
 
-36 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
+38 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
 
 | Kind | Critical | High | Medium | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Architectural debt | 0 | 0 | 0 | 3 |
-| Confirmed defect | 0 | 0 | 5 | 5 |
+| Confirmed defect | 0 | 0 | 5 | 6 |
 | Evidence gap | 0 | 0 | 1 | 1 |
-| Usability weakness | 0 | 0 | 6 | 15 |
+| Usability weakness | 0 | 0 | 6 | 16 |
 
 **No finding loses saved training, leaks data or endangers an athlete.** One loses a draft that was not finished yet: C1-31. Size: S small, M medium, L large. Findings of the earlier audit are at the end.
 
@@ -661,6 +661,43 @@
 | Advice | Give these days their own mark, or say '3 gym days, no programme yet' |
 | Test | One test of the sentence and the key |
 | Needs first | None |
+
+## C1-37. The day number under Coming up is cut in half with the largest text
+
+**Low** · Confirmed defect · sure: high · size S · priority low · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Accessibility |
+| Platforms | iPhone seen |
+| Evidence | Picture s-huge-home-6 (iPhone, run 52551191018); RddDesignSystem.kt:567 |
+| Steps | Choose the largest text, open Home with runs planned, scroll to Coming up |
+| Expected | Weekday and day number in full |
+| Seen | The lower half of 31 and 2 is missing. The same date is written in full beside it |
+| Effect | Looks broken for people who need large text; nothing is unknown to them |
+| Cause | The coloured square keeps a fixed size of 48 while its text grows. Android uses the same code, but its pictures stop above this part |
+| Advice | Let the square grow with its text |
+| Test | A picture test of the row at the largest text |
+| Needs first | None |
+
+## C1-38. A treadmill form that is half filled in is lost on the way back
+
+**Low** · Usability weakness · sure: high · size S · priority low · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Running |
+| Platforms | Android seen |
+| Evidence | Run 52595133725, picture tread-again; run 52596421973 |
+| Steps | Run now, Treadmill run, type a distance, go back, open the form again |
+| Expected | The distance is still there, or a question before it is dropped |
+| Seen | Both boxes are empty and nothing was asked |
+| Effect | Two numbers to type again; only notes would hurt |
+| Cause | The form lives only as long as its page |
+| Advice | Keep the values until the run is saved or discarded |
+| Test | Type, go back, open again, expect the value |
+| Needs first | None |
+| Related | C1-31 |
 
 ## The 65 findings of the earlier audit
 
