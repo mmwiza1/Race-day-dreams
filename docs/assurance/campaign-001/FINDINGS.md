@@ -111,7 +111,7 @@
 | --- | --- |
 | Part of the app | Strength |
 | Platforms | Both |
-| Evidence | ExercisePicker.kt:86, 25K-STRENGTH-REQUIREMENTS.md, the owner's report |
+| Evidence | Pictures k-choose-light, -dark, -large; ExercisePicker.kt:86; 25K-STRENGTH-REQUIREMENTS.md, the owner's report |
 | Steps | Progress, log a past workout, choose an exercise |
 | Expected | Pictures and names start on one line |
 | Seen | Each row sits in the middle, so the left edge is ragged |
@@ -231,13 +231,13 @@
 
 ## C1-08. Pages stretch across a tablet, and some screen files are very large
 
-**Low** · Architectural debt · sure: high · size M · priority low · suggested for 0.42
+**Low** · Architectural debt · sure: medium · size M · priority low · suggested for 0.42
 
 | | |
 | --- | --- |
 | Part of the app | Screens |
 | Platforms | Both |
-| Evidence | 25H-TECHNICAL.md |
+| Evidence | Source, 25H-TECHNICAL.md. Not seen on a tablet |
 | Steps | Open the app at tablet size |
 | Expected | A readable column |
 | Seen | Full-width text and buttons; page files of up to 1,790 lines |
@@ -427,7 +427,7 @@
 | Test | Layout test with the longest value |
 | Needs first | None |
 
-## C1-22. Wrong plurals
+## C1-22. Wrong plurals and a repeated sentence
 
 **Low** · Confirmed defect · sure: high · size S · priority low · suggested for 0.40
 
@@ -440,7 +440,7 @@
 | Expected | 1 exercise |
 | Seen | 1 exercises, 1 recorded sets, Its 0 problems |
 | Effect | Looks unfinished |
-| Cause | Fixed text beside a number |
+| Cause | Fixed text beside a number. A skipped day in the calendar also says Skipped by choice twice |
 | Advice | One shared plural helper |
 | Test | The three texts |
 | Needs first | None |
@@ -528,7 +528,7 @@
 | Evidence | 25I-PRODUCT.md |
 | Steps | Move a run; open Recovery; close the past workout form |
 | Expected | Plain words |
-| Seen | No neighbouring conflict was found in the available evidence |
+| Seen | No neighbouring conflict was found in the available evidence; Measurement changes: review a fresh target |
 | Effect | The meaning is lost |
 | Cause | Older pages |
 | Advice | The wording in 25I |

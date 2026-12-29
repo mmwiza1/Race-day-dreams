@@ -5,6 +5,7 @@ Same scale and weights as the 0.35 audit. One reviewer's judgement, to about fiv
 | | Pages scored | Mean | Pages also scored in 0.35 | Their mean now | Their mean in 0.35 |
 | --- | ---: | ---: | ---: | ---: | ---: |
 | Android | 130 | 83 | 126 | 82.8 | 81.3 |
+| iPhone | 1 | 68 | 1 | 68.0 | 68.0 |
 
 A dash means: no score.
 
@@ -24,7 +25,7 @@ A dash means: no score.
 | S012 Weekly coaching review | 73 | 82 | 73 | – | Android: Knows the history (UX-02); iPhone: No picture in this campaign |
 | S013 Preview plan change | – | – | – | – | Android: No picture in this campaign; iPhone: No picture in this campaign |
 | S014 Easier alternative after recovery | 83 | 83 | 83 | – | iPhone: No picture in this campaign |
-| S020 Plan (this week) | 78 | 84 | 68 | – | Android: Runs and gym together; links open the right page (NAV-05, NAV-06); iPhone: No picture in this campaign |
+| S020 Plan (this week) | 78 | 84 | 68 | 68 | Android: Runs and gym together; links open the right page (NAV-05, NAV-06) |
 | S021 Whole running plan | 82 | 82 | 81 | – | iPhone: No picture in this campaign |
 | S022 Rebuild remaining programme | – | 84 | – | – | Android: First time scored: says what is replaced and what stays; iPhone: No picture in this campaign |
 | S023 Planned workout | 80 | 83 | 71 | – | Android: Move and skip work; one sentence is not plain (C1-29); iPhone: No picture in this campaign |

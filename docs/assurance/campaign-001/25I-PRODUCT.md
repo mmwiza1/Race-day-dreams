@@ -31,6 +31,8 @@ Based on more than 1,200 new pictures of the published 0.39.0, reviewed one part
 | **C1-22.** "1 exercises", "1 recorded sets", "Its 0 problems will not be saved" | Workout builder, unfinished workout, bouldering |
 | **C1-29.** "No neighbouring conflict was found in the available evidence. This is not medical readiness advice." Better: "Nothing else hard is planned next to this day." | Moving a run |
 | **C1-29.** "The available records do not establish a reason to reduce your programme" | Recovery |
+| **C1-22.** "Skipped by choice · Skipped by choice" | Calendar, a skipped day |
+| **C1-29.** "Measurement changes: review a fresh target; previous targets and loads do not transfer." Better: "Counted differently, so start with a new target." | Replacing an exercise |
 | **C1-29.** "Hide workout form" leads to a question about discarding | Logging a past workout |
 
 Elsewhere the wording is plain. These read like the older pages they come from.

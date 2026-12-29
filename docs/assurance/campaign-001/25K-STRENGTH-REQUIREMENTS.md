@@ -53,7 +53,19 @@ two start at the same place. The same list during a workout, and the one in the 
 
 The owner's screenshots did not reach this session. The pictures below are from the walks.
 
-@@SCREENS@@
+**Android 15, published app.** Walks `k-*` and `o-*`, a 26-week history.
+
+| Step | What the pictures show |
+| --- | --- |
+| Open the form | Two presses of "Log a past workout" (C1-26) |
+| Choose exercise, light and dark | **The list is crooked, as reported** (C1-13): Back Squat, Dumbbell Row and Push-Up each start at a different place |
+| Largest text | Crooked too. Names are complete; about three fit |
+| Keyboard open | It does not cover the search box or the results. Four results stay visible at normal text, two at the largest. "Cancel" is behind it; the phone's own back works |
+| "squat and press" | **0 matching exercises**, and no hint (C1-14) |
+| "Weighted Pull-Up" | Found, with its equipment |
+| Settings | No row for the exercise library, as reported |
+
+@@REST@@
 
 ## Equipment the coach forgets
 
