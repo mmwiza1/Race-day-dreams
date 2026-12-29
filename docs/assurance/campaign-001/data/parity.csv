@@ -1,0 +1,29 @@
+area,what,android,iphone,class,evidence,advice
+App frame,Settings,A page,A sheet over the page,Intentional platform convention,r-settings pictures,Keep
+App frame,Record button,"Run now, on Home",Also a Record button at the top of the main pages,Intentional platform convention,home pictures,Keep
+App frame,Going back,System back and arrow,Arrow and swipe,Intentional platform convention,All walks,Keep
+App frame,Date choice,Material calendar,Apple's calendar,Intentional platform convention,date-picker,Keep
+Home,Date heading,"Tuesday, 29 December",29 Dec 2026,"Equivalent, shown differently","s-huge-home-1, both",Choose one form
+Home,Large text: date square,Same code; pictures stop above it,Day number cut in half,Confirmed defect,C1-37,"Fix once, in shared code"
+Plan,Warm-up line,Warm-up · 8 min,"View warm-up, no minutes","Equivalent, shown differently",plan-made,Show the minutes on both
+Plan,Mobility card,Pink,Green,"Equivalent, shown differently","r-own-programme, s-races",One colour for one kind of training
+Running,Treadmill entry,"Run now, Treadmill run","Record, Log an indoor treadmill run","Equivalent, shown differently",c001-tread,One name
+Running,Half-filled treadmill form,Lost on the way back,Lost on closing,Confirmed defect,C1-38,Keep the values
+Running,Step editor of Run now,Own dialog,Inside the page,"Equivalent, shown differently",S061,Keep
+Running,Recording while away,Notification with Pause,iPhone's location sign,External restriction,S221,Keep; check on a phone
+Running,Return to recording,Works,"320 of 320 settled, slowest 2.2 s","Equivalent, shown differently",Run 52543816168,Watch; see REL-03
+Strength,Log a past workout,The same button twice,Form at once,Confirmed defect,C1-26,Follow iPhone
+Strength,Draft after the app is swiped away,Lost,Kept in lasting storage by its code; restored after a restart in the walks,Confirmed defect,C1-31,Follow iPhone
+Strength,Opening a recorded workout's editor,Workout options,Edit or delete workout,"Equivalent, shown differently",done-delete,One name
+Calendar,List heading,Activity calendar,Activity history,"Equivalent, shown differently","x-history, tread-list",One name
+Data,Backup is readable text: said beside the button,Only under Privacy,Yes,Confirmed defect,C1-11,Follow iPhone
+Data,Looking for a new version,Asks the release page,"Not offered, and says so",External restriction,settings-updates,Keep
+Data,Restoring a file on screen,Walked in every part,Being walked; until then by tests,Unverified,25G,Finish the walk
+Health,Source,Health Connect,Apple Health,External restriction,health,Keep
+Health,Sleep and heart readings,"Not in a backup, so not seen in the walks",Opened with invented readings,Unverified,S103,Check on a phone
+Widgets,Home Screen widgets,"Set up, placed and touched",Need a signed build; only the set-up page in the app was seen,External restriction,S204 S210 S213,Needs a signed build
+Widgets,Lock Screen widget,Not offered,Offered in a signed build,External restriction,S213,Keep
+Accessibility,App closes while something reads the screen,Not seen in about 500 walks,"1 of 6 repeats, and once before",Confirmed defect,C1-34,"Report upstream, update the library"
+Accessibility,TalkBack and VoiceOver as heard,Not heard,Not heard,Unverified,DEVICE_CHECKLIST.md,Check on phones
+Reliability,Opening on a completely full phone,Closes without a message,Not tried,Unverified,C1-35,Try on a phone
+Coaching,"Plans, lengths, advice",Same rules,Same rules,"Equivalent, shown differently",length-20 to length-90: same exercises and sets,Keep
