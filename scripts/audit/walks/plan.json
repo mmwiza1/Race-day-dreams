@@ -1,10 +1,20 @@
 {
- "ios": [],
- "android": [
+ "ios": [
   {
-   "name": "full",
-   "api": 35,
-   "walks": "seed c001-full"
+   "name": "long1",
+   "device": "iPhone-17",
+   "walks": "planned c001-owner3 c001-leave c001-six2 c001-gaps c001-gaps2 c001-gaps3 race start u38b"
+  },
+  {
+   "name": "long2",
+   "device": "iPhone-17",
+   "walks": "planned gym live lengths-gym run other closing c001-gaps4 deep-other finish"
+  },
+  {
+   "name": "long3",
+   "device": "iPhone-17",
+   "walks": "planned last extra r351 r36 r37 deep-gym lengths"
   }
- ]
+ ],
+ "android": []
 }

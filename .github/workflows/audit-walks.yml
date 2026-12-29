@@ -88,7 +88,7 @@ jobs:
       matrix:
         part: ${{ fromJSON(needs.plan.outputs.ios) }}
     runs-on: macos-26
-    timeout-minutes: 90
+    timeout-minutes: 170
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
       TEST_RUNNER_AUDIT_DIR: /tmp/rdd-audit
@@ -131,7 +131,7 @@ jobs:
           # Why the app stopped, if it did.
           mkdir -p /tmp/rdd-audit/crash
           find "$HOME/Library/Logs/DiagnosticReports" -name 'RaceDayDreams*' -exec cp {} /tmp/rdd-audit/crash/ \; || true
-          xcrun simctl spawn "$device" log show --last 60m --style compact --predicate 'eventMessage CONTAINS "org.racedaydreams.ios" AND (eventMessage CONTAINS[c] "exited" OR eventMessage CONTAINS[c] "terminat" OR eventMessage CONTAINS[c] "jetsam" OR eventMessage CONTAINS[c] "watchdog")' 2>/dev/null | tail -400 > /tmp/rdd-audit/crash/system.txt || true
+          xcrun simctl spawn "$device" log show --last 170m --style compact --predicate 'eventMessage CONTAINS "org.racedaydreams.ios" AND (eventMessage CONTAINS[c] "exited" OR eventMessage CONTAINS[c] "terminat" OR eventMessage CONTAINS[c] "jetsam" OR eventMessage CONTAINS[c] "watchdog")' 2>/dev/null | tail -400 > /tmp/rdd-audit/crash/system.txt || true
           touch /tmp/rdd-audit/stop; tail -30 /tmp/rdd-audit/xcode.txt; grep -E "^==|FAILED|DONE" /tmp/rdd-audit/log.txt
           # A walker that stopped early must not look like a finished one.
           grep -q "WALKS DONE" /tmp/rdd-audit/log.txt
