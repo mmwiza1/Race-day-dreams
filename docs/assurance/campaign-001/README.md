@@ -12,14 +12,15 @@ The brief calls them 25A to 25J. Release 0.39 also used 25A to 25H; here they al
 | | Checkpoint | State | Evidence |
 | --- | --- | --- | --- |
 | 25A | Baseline, inventory, plan | In progress | [BASELINE.md](BASELINE.md) |
-| 25B | Android | Started | |
-| 25C | iPhone and parity | Not started | |
-| 25D | Journeys and links | Not started | |
-| 25E | Coaching | Not started | |
-| 25F | Workout reference library | Not started | |
-| 25G | Data | Not started | |
-| 25H | Architecture, reliability, security, performance | Not started | |
-| 25I | Product, accessibility, artwork, competitors | Not started | |
+| 25B | Android | In progress |  |
+| 25C | iPhone and parity | In progress: waiting for Macs |  |
+| 25D | Journeys and links | Android done | [25D](25D-JOURNEYS.md) |
+| 25E | Coaching | Done | [25E](25E-COACHING.md) |
+| 25F | Workout reference library | Screens left | [25F](25F-REFERENCE_WORKOUTS.md) |
+| 25G | Data | Phone results left | [25G](25G-DATA.md) |
+| 25H | Architecture, reliability, security, performance | Return to recording left | [25H](25H-TECHNICAL.md) |
+| 25I | Product, accessibility, artwork, competitors | Done | [25I](25I-PRODUCT.md), [competitors](COMPETITORS.md) |
+| 25K | The owner's strength requirements ([brief](BRIEF_SUPPLEMENT.md)) | Pictures left | [25K](25K-STRENGTH-REQUIREMENTS.md) |
 | 25J | Report, scores, roadmap | Not started | |
 
 ## To resume
