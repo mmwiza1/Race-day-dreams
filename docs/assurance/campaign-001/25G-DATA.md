@@ -13,7 +13,7 @@ New tests of this campaign, audit only ([failed-writes.tsv](data/failed-writes.t
 | Starting a workout, adding an exercise, saving three sets, finishing: every write refused in turn | 16 | 16 of 16 | Yes, every time |
 | The app killed during a restore | 24 moments | 24 of 24: 17 kept the old data, 7 had all the new | Yes |
 
-Nothing was ever half saved. **Until now no test covered a full phone.** These should become permanent (finding C1-13).
+Nothing was ever half saved. **Until now no test covered a full phone.** These should become permanent (finding C1-19).
 
 @@DEVICE@@
 
@@ -26,7 +26,7 @@ Nothing was ever half saved. **Until now no test covered a full phone.** These s
 | Unfinished workout survives | Six sessions restarted in the middle and continued ([25F](25F-REFERENCE_WORKOUTS.md)) | New |
 | Deleting and correcting | Same six sessions corrected and compared; a deleted import stays deleted | New and reused |
 | Duplicates | 30 named tests; a planted fault that brings a deleted run back is caught | Reused, checked by a planted fault |
-| Migration run twice, or from any older schema | Migration tests for schema 1 to 26 | Reused |
+| Migration run twice, or from any older schema | All 25 older schemas, filled with up to 1,318 rows, opened by today's shared code: every row kept, the same structure as a new installation, links whole, a second opening changes nothing ([migrations.tsv](data/migrations.tsv)) | New |
 | Damaged or incomplete files | 22 named tests refuse them before touching the database | Reused |
 | Low memory | Growth table below | New |
 | Dates, time zones, clock changes | Existing tests in 13 files; the app opened in Auckland and Honolulu | Reused and new |
@@ -45,7 +45,7 @@ Extreme data on purpose: each workout has a note of 9,500 letters. Normal traini
 | 1,800 | Refused | – | – | – |
 
 - The 0.39 correction holds: what failed at 224 MB now works at 96 MB.
-- **Finding C1-14, low.** Above 32 MB the app refuses to make a backup and says so. The data stays safe on the phone, but there is no way to copy it out. Normal use would take about 40 years to get there.
+- **Finding C1-20, low.** Above 32 MB the app refuses to make a backup and says so. The data stays safe on the phone, but there is no way to copy it out. Normal use would take about 40 years to get there.
 - Memory still grows with the file: roughly six times its size. The 32 MB limit is what keeps that safe.
 
 ## The four tables the 0.39 upgrade data leaves empty
