@@ -1,9 +1,9 @@
 {
  "ios": [
   {
-   "name": "owner2",
+   "name": "crash",
    "device": "iPhone-17",
-   "walks": "c001-owner2"
+   "walks": "c001-crash"
   }
  ],
  "android": [
