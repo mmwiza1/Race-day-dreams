@@ -36,8 +36,8 @@ vulnerability exists**.
 | Item | Finding | Action |
 | --- | --- | --- |
 | Guava, CVE-2026-102554 | Already constrained to the fixed 33.7.2 | None |
-| kotlinx.serialization 1.7.3, [CVE-2026-135271](https://cveinfo.dev/cve/CVE-2026-135271) (deeply nested JSON; low, 3.7) | Affected. Fixed in 1.12.0, which needs Kotlin 2.4 (we use 2.1.21) | **Mitigated, upgrade deferred.** 14E adds a limit of 64 levels before parsing stored records, widget setups and the update file (`JsonDepth`); backups and recordings already had 32. Upgrade with Kotlin |
-| Kotlin 2.1.21, CVE-2026-53914 and CVE-2026-135284 | Affect the build machine through a poisoned cache or dependency, not the app. CVE-2026-135282 needs KAPT, which is not used | A Kotlin upgrade is a separate decision, not 0.31 |
+| kotlinx.serialization 1.7.3, [CVE-2026-135271](https://cveinfo.dev/cve/CVE-2026-135271) (deeply nested JSON; low, 3.7) | Affected until 0.38 | **Fixed in 0.39** with 1.13.0. The depth limits from 14E stay. See [25C](../technical-maturity-0.39/25C-SECURITY.md) |
+| Kotlin, CVE-2026-53914 and CVE-2026-135284 | Affect the build machine, not the app. CVE-2026-135282 needs KAPT, which is not used | CVE-2026-53914 **fixed in 0.39** (Kotlin 2.4.21). CVE-2026-135284 is **open** until Kotlin 2.5.0: next toolchain update |
 | SQLite inside sqlite-jdbc 3.46, CVE-2025-6965 | Tests only; not shipped | None |
 | Unused or duplicate libraries | None found. One version of each library is resolved; preview tooling is debug only | None |
 

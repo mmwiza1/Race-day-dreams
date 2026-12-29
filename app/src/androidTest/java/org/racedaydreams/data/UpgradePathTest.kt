@@ -25,6 +25,7 @@ import org.racedaydreams.domain.health.*
 import org.racedaydreams.storage.SqliteHealthSignals
 import org.racedaydreams.domain.hyrox.*
 import org.racedaydreams.domain.recovery.HybridCoordination
+import org.racedaydreams.domain.recovery.NoteLifecycle
 import org.racedaydreams.domain.race.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.storage.DetailRetention
@@ -35,6 +36,7 @@ import org.racedaydreams.health.HealthSyncState
 import org.racedaydreams.health.PreferencesHealthSyncStateStore
 import org.racedaydreams.storage.SqliteActivities
 import org.racedaydreams.storage.SqliteClimbing
+import org.racedaydreams.storage.SqliteGymTools
 import org.racedaydreams.storage.SqliteRaceChecklist
 import org.racedaydreams.storage.SqliteSeason
 import org.racedaydreams.update.ApkVerifier
@@ -355,6 +357,11 @@ class UpgradePathTest {
         unfinished.addExercises(slot, tick(11))
         unfinished.saveSet("bench", set("upgrade-unfinished-set", 6), tick(12))
         executions.save(unfinished.snapshot(), open!!.revision())
+        // A paused rest has no end time, so unlike a running one it can still be waiting after an update.
+        SqliteGymTools(database).change("upgrade-unfinished-workout") {
+            GymRestTimer.start("upgrade-unfinished-workout", "upgrade-unfinished-set", 90, GymRestTimer.Clock("upgrade-boot", 1_000))
+                .pause(GymRestTimer.Clock("upgrade-boot", 31_000))
+        }
 
         SqliteUserPreferencesRepository(context).saveDraft(ONBOARDING_DRAFT)
         val attempt = Instant.now().minusSeconds(7200)
@@ -437,6 +444,11 @@ class UpgradePathTest {
             )
         )
         FeatureStore(context).putSetting(CheckInCoordinator.KEPT_NOTES, KEPT_NOTE)
+        // 0.38 remembers when a note was read and in which circumstances it was answered.
+        FeatureStore(context).putSetting(
+            CheckInCoordinator.SEEN_NOTES,
+            NoteLifecycle.encode(NoteLifecycle.keep(KEPT_NOTE, emptyList(), setOf("feeling TIRED"), today)),
+        )
     }
 
     /**
@@ -918,6 +930,8 @@ class UpgradePathTest {
         assertTrue(fromCheckIn.all { it.checkInId == "upgrade-check-in" && it.advice == null })
         assertEquals(null to HybridCoordination.Kind.NO_REST_DAY, fromNote.single().let { it.checkInId to it.advice })
         assertEquals(KEPT_NOTE, FeatureStore(context).getSetting(CheckInCoordinator.KEPT_NOTES))
+        val read = NoteLifecycle.decode(FeatureStore(context).getSetting(CheckInCoordinator.SEEN_NOTES))
+        assertEquals(setOf("feeling TIRED"), read.single { it.key == KEPT_NOTE }.keptBasis)
         assertEquals(Feeling.MILD, season.checkIns().single().feeling)
     }
 
@@ -934,6 +948,8 @@ class UpgradePathTest {
         val events = workout.events().map { it.type() }
         assertTrue("$events", GymExecution.EventType.SET_EDITED in events && GymExecution.EventType.SET_REMOVED in events)
         assertEquals(listOf("upgrade-unfinished-workout"), executions.unfinished().map { it.id() })
+        val rest = SqliteGymTools(AndroidSqlConnection.forApplication(context)).timer("upgrade-unfinished-workout")!!
+        assertEquals(GymRestTimer.Phase.PAUSED to 60L, rest.phase() to rest.secondsRemaining())
         assertEquals(ONBOARDING_DRAFT, SqliteUserPreferencesRepository(context).loadDraft().orElse(null))
         val state = PreferencesHealthSyncStateStore.read(context)
         assertEquals("upgrade-fixture" to 2, state.lastTrigger to state.consecutiveFailures)
