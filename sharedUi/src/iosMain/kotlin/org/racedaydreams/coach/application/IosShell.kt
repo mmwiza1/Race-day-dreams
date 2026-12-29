@@ -742,6 +742,14 @@ private fun IosHostedRoute(
                                 CompositionLocalProvider(
                                     LocalHostProvidesNavigation provides true,
                                     LocalTypedDrafts provides AppleTypedDrafts,
+                                    org.racedaydreams.coach.LocalExerciseThumbnail provides
+                                        { exercise ->
+                                            AppleGuidanceImage(
+                                                TechniqueIllustrations.forExercise(exercise),
+                                                Modifier.size(56.dp),
+                                                decorative = true,
+                                            ) {}
+                                        },
                                     LocalHostScrollToTopRequests provides presenter.scrollRequests,
                                     LocalHostConfirmations provides presentation.first,
                                     LocalHostDateInput provides presentation.second,

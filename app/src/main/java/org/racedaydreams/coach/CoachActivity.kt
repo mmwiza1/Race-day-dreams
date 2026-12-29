@@ -96,7 +96,10 @@ class CoachActivity : ComponentActivity() {
         setContent {
             org.racedaydreams.coach.theme.RaceDayTheme {
                 Surface(Modifier.fillMaxSize()) {
-                    CompositionLocalProvider(LocalTypedDrafts provides typedDrafts) {
+                    CompositionLocalProvider(
+                        LocalTypedDrafts provides typedDrafts,
+                        LocalExerciseThumbnail provides { ExerciseLibraryThumbnail(it) },
+                    ) {
                         CoachApp(
                             model,
                             { gymModel },

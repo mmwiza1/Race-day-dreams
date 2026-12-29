@@ -405,10 +405,7 @@ object ConditioningCoach {
     ): Boolean {
         val metadata = ExerciseMetadataCatalog.find(id) ?: return false
         return metadata.suitability().appropriateFor(experience) &&
-            (metadata.equipment().availableWith(kit) ||
-                // A rack or fixed bar can be set low enough, as in the programme planner.
-                id == "inverted-row" &&
-                    (Equipment.PULL_UP_BAR in kit || Equipment.SQUAT_RACK in kit))
+            metadata.equipment().availableWith(kit)
     }
 
     /** What suits this movement today, best first. */
@@ -567,7 +564,8 @@ object ConditioningCoach {
             minutes < 25 -> Plan(180, 120, 1)
             minutes < 40 -> Plan(300, 180, 2)
             minutes < 55 -> Plan(360, 240, 2)
-            minutes < 70 -> Plan(480, 300, 3)
+            // Below 75 minutes there are no strength sets, so it takes three blocks (0.40, C1-18).
+            minutes < 75 -> Plan(480, 300, 3)
             minutes < 85 -> Plan(600, 300, 2)
             else -> Plan(600, 300, 3)
         }

@@ -1158,7 +1158,9 @@ private fun GeneratedExerciseCard(
                         .clearAndSetSemantics {},
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (thumbnail != null) thumbnail(slot.exercise().id())
+                    val picture =
+                        thumbnail ?: org.racedaydreams.coach.LocalExerciseThumbnail.current
+                    if (picture != null) picture(slot.exercise().id())
                     else
                         Text(
                             "$number",

@@ -1,10 +1,8 @@
 package org.racedaydreams.coach
 
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
-import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.coach.strength.StrengthChipAction
@@ -46,7 +44,6 @@ fun ExercisePicker(
     eligible: (StrengthExercise) -> Boolean = { true },
 ) {
     var menu by remember { mutableStateOf(false) }
-    var query by rememberSaveable { mutableStateOf("") }
     val label =
         buttonLabel
             ?: state.exercises.firstOrNull { it.id() == selected }?.name()
@@ -63,50 +60,22 @@ fun ExercisePicker(
             style = MaterialTheme.typography.bodySmall,
         )
     }
-    val keyboard = rememberHostDialogKeyboard()
     if (menu)
-        AlertDialog(
-            onDismissRequest = { menu = false },
-            title = { HostDialogTitle("Choose exercise", keyboard) },
-            text = {
-                Column(Modifier.hostDialogKeyboard(keyboard)) {
-                    CoachExerciseSearch(query, { query = it })
-                    val rows = exerciseMatches(state, query).filter(eligible)
-                    Text("${rows.size} matching exercises")
-                    LazyColumn(Modifier.heightIn(max = 320.dp)) {
-                        items(rows.size) { index ->
-                            val exercise = rows[index]
-                            TextButton(
-                                onClick = {
-                                    onSelect(exercise.id())
-                                    menu = false
-                                },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                            ) {
-                                Column {
-                                    Text(exercise.name())
-                                    Text(
-                                        gymExerciseContext(exercise),
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                    if (
-                                        state.exerciseExclusions.any {
-                                            it.exerciseId() == exercise.id()
-                                        }
-                                    ) {
-                                        Text(
-                                            "Excluded from recommendations · explicit selection",
-                                            style = MaterialTheme.typography.bodySmall,
-                                        )
-                                    }
-                                }
-                            }
-                        }
-                    }
-                }
+        ExerciseChooserDialog(
+            "Choose exercise",
+            { query ->
+                ExerciseFindings(
+                    exerciseMatches(state, query).filter(eligible),
+                    ExerciseSearch.approximate(state.exercises, query),
+                )
             },
-            confirmButton = { TextButton(onClick = { menu = false }) { Text("Cancel") } },
-        )
+            state.exerciseExclusions.map { it.exerciseId() }.toSet(),
+            { menu = false },
+            key = state.exercises,
+        ) {
+            menu = false
+            onSelect(it.id())
+        }
 }
 
 /** Muscle group and equipment, shown under an exercise's name wherever one is chosen. */

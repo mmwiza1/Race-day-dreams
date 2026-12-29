@@ -156,7 +156,7 @@ class GymNowScreenTest {
         assertTrue(io { CoachingStore(application).strength().isEmpty() })
 
         click("Add exercise")
-        compose.onNodeWithText("Exercise name or alias").performTextInput("bench press")
+        compose.onNodeWithTag("exercise-search").performTextInput("bench press")
         click(requireNotNull(ExerciseCatalog.definition("bench-press")).exercise().name())
         await { execution()?.slots()?.size == 1 }
         val originalInputId = model.state.value.form.id
@@ -227,7 +227,7 @@ class GymNowScreenTest {
         click("Start open workout")
         await { execution()?.origin() == GymExecution.Origin.FREE }
         click("Add exercise")
-        compose.onNodeWithText("Exercise name or alias").performTextInput("rowing machine")
+        compose.onNodeWithTag("exercise-search").performTextInput("rowing machine")
         click("Rowing machine")
         await { execution()?.slots()?.size == 1 }
         compose.onNodeWithText("Actual duration · seconds").performScrollTo().assertIsDisplayed()
@@ -237,7 +237,7 @@ class GymNowScreenTest {
         click("Save actual set")
         await { execution()?.actualSets()?.size == 1 }
         click("Add exercise")
-        compose.onNodeWithText("Exercise name or alias").performTextInput("carioca")
+        compose.onNodeWithTag("exercise-search").performTextInput("carioca")
         click("Carioca")
         await { execution()?.slots()?.size == 2 }
         compose.runOnIdle { model.shared.select(execution()!!.slots().last().id()) }
@@ -714,7 +714,7 @@ class GymNowScreenTest {
         click("Build my own workout")
         enter("Workout name", "Bench practice")
         click("Add exercise")
-        enter("Search by name or alias", "bench press")
+        compose.onNodeWithTag("exercise-search").performTextInput("bench press")
         click(requireNotNull(ExerciseCatalog.definition("bench-press")).exercise().name())
         // Keep the editor's three-set default. Targets remain separate from entered actuals.
         enter("Minimum repetitions", "5")
@@ -953,7 +953,7 @@ class GymNowScreenTest {
         click("Start open workout")
         await { execution() != null }
         click("Add exercise")
-        compose.onNodeWithText("Exercise name or alias").performTextInput("bench press")
+        compose.onNodeWithTag("exercise-search").performTextInput("bench press")
         click(requireNotNull(ExerciseCatalog.definition("bench-press")).exercise().name())
         await { execution()?.slots()?.size == 1 }
         assertTrue(execution()!!.actualSets().isEmpty())

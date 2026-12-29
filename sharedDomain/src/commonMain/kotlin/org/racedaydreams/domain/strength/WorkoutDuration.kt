@@ -21,8 +21,8 @@ object WorkoutDuration {
         requestedMinutes: Int? = null,
         preparationSeconds: Int? = null,
     ): Int {
-        val minutes = requestedMinutes ?: 45
         val work = slots.sumOf(::slotSeconds)
+        val minutes = requestedMinutes ?: lengthOf(work)
         val generalWarmUp = ProgrammeTime.warmUpSeconds(minutes)
         if (preparationSeconds == null) return generalWarmUp + work
         val reservedRampUps =
@@ -32,6 +32,17 @@ object WorkoutDuration {
             ) - generalWarmUp
         return maxOf(0, work - reservedRampUps) + preparationSeconds
     }
+
+    /**
+     * The length [work] was planned for, when a saved workout does not say. A short session has a
+     * short warm-up, so a 20-minute workout is not shown as 22 (0.40).
+     */
+    private fun lengthOf(work: Int): Int =
+        when {
+            work + ProgrammeTime.warmUpSeconds(20) <= 20 * 60 -> 20
+            work + ProgrammeTime.warmUpSeconds(45) <= 60 * 60 -> 45
+            else -> 75
+        }
 
     /** Estimated whole minutes, rounded to the nearest minute and never below one. */
     @JvmStatic

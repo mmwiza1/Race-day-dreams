@@ -49,9 +49,11 @@ object ExerciseSearch {
     ): List<StrengthExercise> {
         val wanted = words(query)
         if (wanted.isEmpty()) return emptyList()
+        val close =
+            exercises.mapNotNull { exercise -> slips(exercise, wanted)?.let { exercise to it } }
         return Immutable.copyList(
-            exercises
-                .mapNotNull { exercise -> slips(exercise, wanted)?.let { exercise to it } }
+            close
+                .ifEmpty { nearest(exercises, wanted) }
                 .sortedWith(
                     compareBy<Pair<StrengthExercise, Int>> { it.second }
                         .thenBy { if (it.first.id() in favourites) 0 else 1 }
@@ -63,11 +65,35 @@ object ExerciseSearch {
         )
     }
 
+    /**
+     * When no name has every word: those that share the most, and more than half of them, so
+     * "assisted pull up" still leads to the pull-ups (0.40, C1-14).
+     */
+    private fun nearest(
+        exercises: List<StrengthExercise>,
+        query: List<String>,
+    ): List<Pair<StrengthExercise, Int>> {
+        val wanted = query.filter { it !in JOINING }
+        if (wanted.size < 2) return emptyList()
+        val missing =
+            exercises.map { exercise ->
+                exercise to
+                    names(exercise).minOf { name ->
+                        val present = words(normal(name))
+                        wanted.count { word -> present.none { it.startsWith(word) } }
+                    }
+            }
+        val fewest = missing.minOfOrNull { it.second } ?: return emptyList()
+        return if (fewest * 2 >= wanted.size) emptyList()
+        else missing.filter { it.second == fewest }
+    }
+
+    private fun names(exercise: StrengthExercise): List<String> =
+        listOf(exercise.name()) + ExerciseCatalog.definition(exercise.id())?.aliases().orEmpty()
+
     /** Fewest slips needed for any one of the exercise's names, or null when none is close. */
     private fun slips(exercise: StrengthExercise, wanted: List<String>): Int? {
-        val names =
-            listOf(exercise.name()) + ExerciseCatalog.definition(exercise.id())?.aliases().orEmpty()
-        return names
+        return names(exercise)
             .mapNotNull { name ->
                 val present = words(normal(name))
                 var total = 0
@@ -114,7 +140,26 @@ object ExerciseSearch {
     }
 
     private fun normal(value: String?): String =
-        value?.trim { it <= ' ' }?.lowercase()?.replace('’', '\'') ?: ""
+        value
+            ?.trim { it <= ' ' }
+            ?.lowercase()
+            ?.replace('’', '\'')
+            // "push up", "push-up" and "press-up" are one name (0.40, C1-14).
+            ?.replace('-', ' ')
+            ?.replace(PRESS_UP, "push up") ?: ""
+
+    private val PRESS_UP = Regex("\\b(press ups?|pushups?|push ups)\\b")
+    private val JOINING = setOf("and", "to", "with", "the", "a", "of", "&", "+")
+
+    /** Every word typed starts a word of one of the exercise's names, in any order. */
+    private fun wordsFound(names: List<String>, query: String): Boolean {
+        val wanted = words(query).filter { it !in JOINING }
+        return wanted.size > 1 &&
+            names.any { name ->
+                val present = words(normal(name))
+                wanted.all { word -> present.any { it.startsWith(word) } }
+            }
+    }
 
     private fun rank(exercise: StrengthExercise, query: String): Int {
         val name = normal(exercise.name())
@@ -127,13 +172,14 @@ object ExerciseSearch {
         val definition = ExerciseCatalog.definition(exercise.id())
         if (definition != null) {
             if (
-                query in setOf("q-rope", "qrope", "q rope") &&
+                query in setOf("qrope", "q rope") &&
                     exercise.id() in RopeEquipment.compatibleGenericIds
             )
                 return 6
             // An exact alias outranks one that merely contains the query (0.24).
             if (definition.aliases().any { normal(it) == query }) return 4
             if (definition.aliases().any { normal(it).contains(query) }) return 5
+            if (wordsFound(definition.aliases() + exercise.name(), query)) return 5
             if (normal(definition.category()).contains(query)) return 6
             // A24-07: equipment and main body-area words, below every name and alias match.
             if (query.length >= 3 && normal(definition.equipment()).contains(query)) return 6

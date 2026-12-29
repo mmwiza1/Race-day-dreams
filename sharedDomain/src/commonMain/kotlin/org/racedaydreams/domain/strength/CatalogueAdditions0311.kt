@@ -66,5 +66,8 @@ internal object CatalogueAdditions0311 {
             "floor-crunch" to listOf("Plate Crunch"),
             "air-bike" to listOf("Fan Bike Arms-Only", "Fan Bike Legs-Only"),
             "ski-erg" to listOf("Seated SkiErg", "Single-Arm SkiErg"),
+            // 0.40, C1-14: the same movement by its everyday name. A squat, then a press from the
+            // shoulders; the plate and landmine versions keep their own entries.
+            "thruster" to listOf("Dumbbell Squat and Press", "Dumbbell Squat to Press"),
         )
 }

@@ -32,7 +32,6 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -63,9 +62,7 @@ import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.hyrox.RunSegment
 import org.racedaydreams.domain.presentation.MassText
-import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMeasurements
-import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
@@ -398,7 +395,6 @@ fun SharedGymSlotEditor(
     val identity = slot?.id() ?: "new"
     val target = slot?.target()
     var selectedId by rememberSaveable(identity) { mutableStateOf(slot?.exercise()?.id()) }
-    var query by rememberSaveable(identity) { mutableStateOf("") }
     var open by
         rememberSaveable(identity) { mutableStateOf(allowOpen && slot != null && target == null) }
     var sets by rememberSaveable(identity) { mutableStateOf(target?.sets()?.toString() ?: "3") }
@@ -441,29 +437,6 @@ fun SharedGymSlotEditor(
                     .firstOrNull { it.name == measuredBy }
                     ?.let { ExerciseMeasurements.recordedBy(exercise, it) } ?: exercise
             }
-    val results =
-        remember(exercises, query, favourites, recent, archived, excluded) {
-            ExerciseSearch.search(
-                    ExerciseCatalog.selectable(
-                        exercises,
-                        favourites + recent + listOfNotNull(slot?.exercise()?.id()),
-                    ),
-                    query,
-                    favourites,
-                    recent,
-                    archived,
-                )
-                .filter { query.isNotBlank() || it.id() !in excluded }
-                .take(12)
-                .plus(
-                    listOfNotNull(
-                        RunSegment.exercise.takeIf {
-                            allowExerciseChange && it.name().contains(query.trim(), true)
-                        }
-                    )
-                )
-        }
-
     val keyboard = rememberHostDialogKeyboard()
     Dialog(
         onDismissRequest = onDismiss,
@@ -474,290 +447,273 @@ fun SharedGymSlotEditor(
             Modifier.fillMaxSize().hostDialogKeyboard(keyboard),
             color = MaterialTheme.colorScheme.background,
         ) {
-            Box(Modifier.fillMaxSize()) {
-                Column(
-                    Modifier.fillMaxSize()
-                        .verticalScroll(rememberScrollState())
-                        .imePadding()
-                        .padding(20.dp),
-                    verticalArrangement = Arrangement.spacedBy(12.dp),
-                ) {
-                    Text(
-                        if (slot == null) "Add exercise" else "Edit exercise",
-                        style = MaterialTheme.typography.headlineSmall,
-                        modifier = Modifier.semantics { heading() },
-                    )
-                    if (allowExerciseChange || slot == null) {
-                        Text("Choose an exercise", style = MaterialTheme.typography.titleMedium)
-                        CoachTextInput("Search by name or alias", query, { query = it })
+            if (selected == null)
+                org.racedaydreams.coach.ExerciseChooser(
+                    if (slot == null) "Add exercise" else "Choose another exercise",
+                    { query ->
+                        chooserFindings(
+                            exercises,
+                            query,
+                            favourites,
+                            recent,
+                            archived,
+                            excluded,
+                            listOfNotNull(slot?.exercise()?.id()),
+                            run = allowExerciseChange,
+                        )
+                    },
+                    excluded,
+                    onDismiss,
+                    key = exercises,
+                ) { exercise ->
+                    // Different exercises have different loading relationships. No target or
+                    // reference moves over merely because they share an equipment type.
+                    if (exercise.id() != slot?.exercise()?.id()) {
+                        open = false
+                        sets = "3"
+                        minimumReps = ""
+                        maximumReps = ""
+                        seconds = ""
+                        metres = ""
+                        minimumEffort = ""
+                        maximumEffort = ""
+                        rir = false
+                        rest = ""
+                        reference = ""
+                        calories = ""
+                        ladder = ""
+                        measuredBy = null
                     }
-                    selected?.let {
-                        SemanticCard(Tile.Strength) {
-                            Text(it.name(), style = MaterialTheme.typography.titleLarge)
-                            Text(formatExercise(it))
-                            if (allowExerciseChange)
-                                TextButton(
-                                    onClick = {
-                                        selectedId = null
-                                        query = ""
-                                    },
-                                    modifier = Modifier.heightIn(min = 48.dp),
-                                ) {
-                                    Text("Choose another exercise")
-                                }
-                        }
-                    }
-                    if (selected == null) {
-                        if (results.isEmpty())
-                            Text("No matching exercises. Try another name or alias.")
-                        results.forEach { exercise ->
-                            OutlinedButton(
-                                onClick = {
-                                    if (
-                                        exercise.id() != selectedId &&
-                                            exercise.id() != slot?.exercise()?.id()
-                                    ) {
-                                        // Different exercises have different loading relationships.
-                                        // No
-                                        // target or
-                                        // reference is transferred merely because they share an
-                                        // equipment type.
-                                        open = false
-                                        sets = "3"
-                                        minimumReps = ""
-                                        maximumReps = ""
-                                        seconds = ""
-                                        metres = ""
-                                        minimumEffort = ""
-                                        maximumEffort = ""
-                                        rir = false
-                                        rest = ""
-                                        reference = ""
-                                        calories = ""
-                                        ladder = ""
-                                        measuredBy = null
-                                    }
-                                    selectedId = exercise.id()
-                                },
-                                modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                            ) {
-                                Column(Modifier.fillMaxWidth()) {
-                                    Text(exercise.name())
-                                    Text(
-                                        formatExercise(exercise),
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                    if (exercise.id() in excluded)
-                                        Text(
-                                            "Excluded from recommendations · choose explicitly if wanted"
-                                        )
-                                }
-                            }
-                        }
-                        if (query.isBlank())
-                            Text(
-                                "Relevant recent and favourite exercises appear first. Search to see them all.",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                    }
-                    if (selected != null) {
-                        HorizontalDivider()
-                        if (allowOpen)
-                            Row(Modifier.fillMaxWidth()) {
-                                Checkbox(
-                                    checked = open,
-                                    onCheckedChange = { open = it },
-                                    modifier =
-                                        Modifier.semantics {
-                                            contentDescription = "Open exercise without targets"
-                                        },
-                                )
-                                Column(Modifier.weight(1f).padding(top = 12.dp)) {
-                                    Text("Open exercise")
-                                    Text(
-                                        "Choose sets and measurements while training.",
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                                }
-                            }
-                        if (!open) {
-                            MeasuredByChoice(selected, true) { measuredBy = it.name }
-                            if (inBlock)
-                                Text(
-                                    "Enter what one round of this exercise is. The block sets the rounds and rest.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            else if (ladder.isBlank())
-                                GymBuilderField(
-                                    sets,
-                                    { sets = it },
-                                    if (selected.id() == "rowing-machine") "Rowing bouts"
-                                    else "Working sets",
-                                    KeyboardType.Number,
-                                )
-                            val measurement = selected.measurement()
-                            if (measurement.usesReps() && ladder.isBlank()) {
-                                GymBuilderField(
-                                    minimumReps,
-                                    { minimumReps = it },
-                                    "Minimum repetitions",
-                                    KeyboardType.Number,
-                                )
-                                GymBuilderField(
-                                    maximumReps,
-                                    { maximumReps = it },
-                                    "Maximum repetitions",
-                                    KeyboardType.Number,
-                                )
-                            }
-                            if (measurement.usesReps()) {
-                                GymBuilderField(
-                                    ladder,
-                                    { ladder = it },
-                                    "Ladder · optional",
-                                    KeyboardType.Text,
-                                )
-                                Text(
-                                    if (
-                                        measurement.usesLoad() &&
-                                            selected.mode() != StrengthExercise.Mode.BODYWEIGHT
-                                    )
-                                        "For repetitions that change from set to set, such as 10, 8, 6. Add a load with x: 10x60, 8x65."
-                                    else
-                                        "For repetitions that change from set to set, such as 10, 8, 6.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
-                            if (measurement.usesCalories())
-                                GymBuilderField(
-                                    calories,
-                                    { calories = it },
-                                    "Machine calories",
-                                    KeyboardType.Number,
-                                )
-                            if (measurement.usesDuration())
-                                GymBuilderField(
-                                    seconds,
-                                    { seconds = it },
-                                    "Duration per set · seconds",
-                                    KeyboardType.Number,
-                                )
-                            if (measurement.usesDistance())
-                                GymBuilderField(
-                                    metres,
-                                    { metres = it },
-                                    if (SetDetailsPolicy.distancePerDirection(selected.id()))
-                                        "Distance per direction · metres"
-                                    else "Distance per set · metres",
-                                    KeyboardType.Decimal,
-                                )
-                            Text(
-                                "Intensity guidance · optional",
-                                style = MaterialTheme.typography.titleMedium,
-                            )
-                            Text(
-                                "Leave both effort fields blank to train without an effort target.",
-                                style = MaterialTheme.typography.bodySmall,
-                            )
-                            if (measurement.usesReps()) {
-                                Row(
-                                    Modifier.fillMaxWidth(),
-                                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                                ) {
-                                    OutlinedButton(
-                                        onClick = { rir = false },
-                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                        enabled = rir,
-                                    ) {
-                                        Text(if (!rir) "RPE selected" else "Use RPE")
-                                    }
-                                    OutlinedButton(
-                                        onClick = { rir = true },
-                                        modifier = Modifier.weight(1f).heightIn(min = 48.dp),
-                                        enabled = !rir,
-                                    ) {
-                                        Text(if (rir) "RIR selected" else "Use RIR")
-                                    }
-                                }
-                            }
-                            val effortLabel = if (rir && measurement.usesReps()) "RIR" else "RPE"
-                            GymBuilderField(
-                                minimumEffort,
-                                { minimumEffort = it },
-                                "Minimum $effortLabel · optional",
-                                KeyboardType.Decimal,
-                            )
-                            GymBuilderField(
-                                maximumEffort,
-                                { maximumEffort = it },
-                                "Maximum $effortLabel · optional",
-                                KeyboardType.Decimal,
-                            )
-                            if (!inBlock)
-                                GymBuilderField(
-                                    rest,
-                                    { rest = it },
-                                    "Rest between sets · seconds, optional",
-                                    KeyboardType.Number,
-                                )
-                            if (
-                                allowReferenceLoad &&
-                                    measurement.usesLoad() &&
-                                    selected.mode() != StrengthExercise.Mode.BODYWEIGHT
-                            ) {
-                                GymBuilderField(
-                                    reference,
-                                    { reference = it },
-                                    "Reference load · ${MassText.symbol(massUnit)}, optional",
-                                    KeyboardType.Decimal,
-                                )
-                                Text(
-                                    "A reference is guidance only. You will enter the actual load when training.",
-                                    style = MaterialTheme.typography.bodySmall,
-                                )
-                            }
-                        }
-                        error?.let { SemanticCard(Tile.Warning) { Text(it) } }
-                        Button(
-                            onClick = {
-                                onSave(
-                                    selected,
-                                    GymSlotInput(
-                                        open,
-                                        sets,
-                                        minimumReps,
-                                        maximumReps,
-                                        seconds,
-                                        metres,
-                                        minimumEffort,
-                                        maximumEffort,
-                                        rir && selected.measurement().usesReps(),
-                                        rest,
-                                        referenceKilogramsText(reference, massUnit),
-                                        calories,
-                                        ladder,
-                                    ),
-                                )
-                            },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
-                        ) {
-                            Text("Save exercise")
-                        }
-                    }
-                    OutlinedButton(
-                        onClick = onDismiss,
-                        modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                    ) {
-                        Text("Cancel")
-                    }
+                    selectedId = exercise.id()
                 }
-                HostDialogKeyboardDone(
-                    keyboard,
-                    Modifier.align(Alignment.TopEnd)
-                        .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Top))
-                        .padding(8.dp),
-                )
-            }
+            else
+                Box(Modifier.fillMaxSize()) {
+                    Column(
+                        Modifier.fillMaxSize()
+                            .verticalScroll(rememberScrollState())
+                            .imePadding()
+                            .padding(20.dp),
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                    ) {
+                        Text(
+                            if (slot == null) "Add exercise" else "Edit exercise",
+                            style = MaterialTheme.typography.headlineSmall,
+                            modifier = Modifier.semantics { heading() },
+                        )
+                        selected?.let {
+                            SemanticCard(Tile.Strength) {
+                                Text(it.name(), style = MaterialTheme.typography.titleLarge)
+                                Text(formatExercise(it))
+                                if (allowExerciseChange)
+                                    TextButton(
+                                        onClick = { selectedId = null },
+                                        modifier = Modifier.heightIn(min = 48.dp),
+                                    ) {
+                                        Text("Choose another exercise")
+                                    }
+                            }
+                        }
+                        if (selected != null) {
+                            HorizontalDivider()
+                            if (allowOpen)
+                                Row(Modifier.fillMaxWidth()) {
+                                    Checkbox(
+                                        checked = open,
+                                        onCheckedChange = { open = it },
+                                        modifier =
+                                            Modifier.semantics {
+                                                contentDescription = "Open exercise without targets"
+                                            },
+                                    )
+                                    Column(Modifier.weight(1f).padding(top = 12.dp)) {
+                                        Text("Open exercise")
+                                        Text(
+                                            "Choose sets and measurements while training.",
+                                            style = MaterialTheme.typography.bodySmall,
+                                        )
+                                    }
+                                }
+                            if (!open) {
+                                MeasuredByChoice(selected, true) { measuredBy = it.name }
+                                if (inBlock)
+                                    Text(
+                                        "Enter what one round of this exercise is. The block sets the rounds and rest.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                else if (ladder.isBlank())
+                                    GymBuilderField(
+                                        sets,
+                                        { sets = it },
+                                        if (selected.id() == "rowing-machine") "Rowing bouts"
+                                        else "Working sets",
+                                        KeyboardType.Number,
+                                    )
+                                val measurement = selected.measurement()
+                                if (measurement.usesReps() && ladder.isBlank()) {
+                                    GymBuilderField(
+                                        minimumReps,
+                                        { minimumReps = it },
+                                        "Minimum repetitions",
+                                        KeyboardType.Number,
+                                    )
+                                    GymBuilderField(
+                                        maximumReps,
+                                        { maximumReps = it },
+                                        "Maximum repetitions",
+                                        KeyboardType.Number,
+                                    )
+                                }
+                                if (measurement.usesReps()) {
+                                    GymBuilderField(
+                                        ladder,
+                                        { ladder = it },
+                                        "Ladder · optional",
+                                        KeyboardType.Text,
+                                    )
+                                    Text(
+                                        if (
+                                            measurement.usesLoad() &&
+                                                selected.mode() != StrengthExercise.Mode.BODYWEIGHT
+                                        )
+                                            "For repetitions that change from set to set, such as 10, 8, 6. Add a load with x: 10x60, 8x65."
+                                        else
+                                            "For repetitions that change from set to set, such as 10, 8, 6.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                }
+                                if (measurement.usesCalories())
+                                    GymBuilderField(
+                                        calories,
+                                        { calories = it },
+                                        "Machine calories",
+                                        KeyboardType.Number,
+                                    )
+                                if (measurement.usesDuration())
+                                    GymBuilderField(
+                                        seconds,
+                                        { seconds = it },
+                                        "Duration per set · seconds",
+                                        KeyboardType.Number,
+                                    )
+                                if (measurement.usesDistance())
+                                    GymBuilderField(
+                                        metres,
+                                        { metres = it },
+                                        if (SetDetailsPolicy.distancePerDirection(selected.id()))
+                                            "Distance per direction · metres"
+                                        else "Distance per set · metres",
+                                        KeyboardType.Decimal,
+                                    )
+                                Text(
+                                    "Intensity guidance · optional",
+                                    style = MaterialTheme.typography.titleMedium,
+                                )
+                                Text(
+                                    "Leave both effort fields blank to train without an effort target.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                if (measurement.usesReps()) {
+                                    Row(
+                                        Modifier.fillMaxWidth(),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        OutlinedButton(
+                                            onClick = { rir = false },
+                                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                            enabled = rir,
+                                        ) {
+                                            Text(if (!rir) "RPE selected" else "Use RPE")
+                                        }
+                                        OutlinedButton(
+                                            onClick = { rir = true },
+                                            modifier = Modifier.weight(1f).heightIn(min = 48.dp),
+                                            enabled = !rir,
+                                        ) {
+                                            Text(if (rir) "RIR selected" else "Use RIR")
+                                        }
+                                    }
+                                }
+                                val effortLabel =
+                                    if (rir && measurement.usesReps()) "RIR" else "RPE"
+                                GymBuilderField(
+                                    minimumEffort,
+                                    { minimumEffort = it },
+                                    "Minimum $effortLabel · optional",
+                                    KeyboardType.Decimal,
+                                )
+                                GymBuilderField(
+                                    maximumEffort,
+                                    { maximumEffort = it },
+                                    "Maximum $effortLabel · optional",
+                                    KeyboardType.Decimal,
+                                )
+                                if (!inBlock)
+                                    GymBuilderField(
+                                        rest,
+                                        { rest = it },
+                                        "Rest between sets · seconds, optional",
+                                        KeyboardType.Number,
+                                    )
+                                if (
+                                    allowReferenceLoad &&
+                                        measurement.usesLoad() &&
+                                        selected.mode() != StrengthExercise.Mode.BODYWEIGHT
+                                ) {
+                                    GymBuilderField(
+                                        reference,
+                                        { reference = it },
+                                        "Reference load · ${MassText.symbol(massUnit)}, optional",
+                                        KeyboardType.Decimal,
+                                    )
+                                    Text(
+                                        "A reference is guidance only. You will enter the actual load when training.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                }
+                            }
+                            error?.let { SemanticCard(Tile.Warning) { Text(it) } }
+                            Button(
+                                onClick = {
+                                    onSave(
+                                        selected,
+                                        GymSlotInput(
+                                            open,
+                                            sets,
+                                            minimumReps,
+                                            maximumReps,
+                                            seconds,
+                                            metres,
+                                            minimumEffort,
+                                            maximumEffort,
+                                            rir && selected.measurement().usesReps(),
+                                            rest,
+                                            referenceKilogramsText(reference, massUnit),
+                                            calories,
+                                            ladder,
+                                        ),
+                                    )
+                                },
+                                modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
+                            ) {
+                                Text("Save exercise")
+                            }
+                        }
+                        OutlinedButton(
+                            onClick = onDismiss,
+                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
+                        ) {
+                            Text("Cancel")
+                        }
+                    }
+                    HostDialogKeyboardDone(
+                        keyboard,
+                        Modifier.align(Alignment.TopEnd)
+                            .windowInsetsPadding(
+                                WindowInsets.safeDrawing.only(WindowInsetsSides.Top)
+                            )
+                            .padding(8.dp),
+                    )
+                }
         }
     }
 }
