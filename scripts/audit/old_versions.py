@@ -95,3 +95,4 @@ else:
         results.append(row); log(json.dumps(row))
 (OUT / "results.json").write_text(json.dumps(results, indent=1))
 for d in ("empty", "fixture", "before", "after", "now", "start"): shutil.rmtree(OUT / d, ignore_errors=True)
+if any("FAILED" in str(r.get("small", r.get("full", ""))) or MODE == "chain" and r.get("kept") != "every first row" for r in results): sys.exit("not every update passed")
