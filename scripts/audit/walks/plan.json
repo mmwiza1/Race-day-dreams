@@ -1,14 +1,9 @@
 {
  "ios": [
   {
-   "name": "u38",
+   "name": "return",
    "device": "iPhone-17",
-   "walks": "u38"
-  },
-  {
-   "name": "u38b",
-   "device": "iPhone-17",
-   "walks": "u38b"
+   "walks": "return"
   }
  ],
  "android": [
@@ -16,11 +11,6 @@
    "name": "u38",
    "api": 35,
    "walks": "seed u38"
-  },
-  {
-   "name": "u38b",
-   "api": 35,
-   "walks": "seed u38b"
   }
  ]
 }

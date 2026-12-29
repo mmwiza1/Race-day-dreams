@@ -4,19 +4,14 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import java.time.Duration
-import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.racedaydreams.data.*
 
-/**
- * The page loads the run and its splits on background threads. As in the app, their results come
- * back on the main thread here; the default test dispatcher would carry on in the background thread.
- * Scrolls run one step late with this dispatcher, so tests that scroll stay in GpsRunDetailTest.
- */
+/** A corrected run shows only its new figures. */
 @RunWith(AndroidJUnit4::class)
-class GpsRunCorrectionTest : GpsRunDetailFixture(StandardTestDispatcher()) {
+class GpsRunCorrectionTest : GpsRunDetailFixture() {
     @Test
     fun aCorrectedRunShowsItsNewFiguresWithoutTheOldSplits() {
         val id = record()

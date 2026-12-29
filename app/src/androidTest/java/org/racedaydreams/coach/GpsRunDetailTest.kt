@@ -24,8 +24,7 @@ import androidx.test.platform.app.InstrumentationRegistry
 import java.io.File
 import java.time.Duration
 import java.time.Instant
-import kotlin.coroutines.CoroutineContext
-import kotlin.coroutines.EmptyCoroutineContext
+import kotlinx.coroutines.test.StandardTestDispatcher
 import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
@@ -33,11 +32,17 @@ import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.data.*
 import org.racedaydreams.domain.recording.RunMetricsEngine
 
-/** A GPS-recorded run with a synthetic route, through the real recording store and detail screen. */
-abstract class GpsRunDetailFixture(effects: CoroutineContext) {
+/**
+ * A GPS-recorded run with a synthetic route, through the real recording store and detail screen.
+ *
+ * The page loads the run and its splits on background threads. As in the app, their results come
+ * back on the main thread here. The default test dispatcher carries on in the background thread
+ * instead, which now and then failed with "multithreaded access to SnapshotStateObserver" (REL-03).
+ */
+abstract class GpsRunDetailFixture {
     @OptIn(ExperimentalTestApi::class)
     @get:Rule
-    val compose = createComposeRule(effectContext = effects)
+    val compose = createComposeRule(effectContext = StandardTestDispatcher())
     protected val application = ApplicationProvider.getApplicationContext<Application>()
     protected val instrumentation = InstrumentationRegistry.getInstrumentation()
     protected val models = ViewModelStore()
@@ -114,6 +119,18 @@ abstract class GpsRunDetailFixture(effects: CoroutineContext) {
             compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
         }
 
+    /** Runs a scroll that was asked for: with this dispatcher it only starts when the clock moves. */
+    protected fun settle() {
+        compose.mainClock.advanceTimeBy(1_000)
+        compose.waitForIdle()
+    }
+
+    protected fun SemanticsNodeInteraction.reach(): SemanticsNodeInteraction {
+        performScrollTo()
+        settle()
+        return this
+    }
+
     protected fun top(text: String): Float =
         compose
             .onAllNodesWithText(text, substring = true)
@@ -152,16 +169,16 @@ abstract class GpsRunDetailFixture(effects: CoroutineContext) {
                     .compress(Bitmap.CompressFormat.PNG, 100, it)
             }
             page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, screen.toFloat()) }
-            compose.waitForIdle()
+            settle()
         }
         page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, -1_000_000f) }
-        compose.waitForIdle()
+        settle()
     }
 }
 
 /** UX26-006 on a GPS-recorded run with a route, splits, heart rate and one pause. */
 @RunWith(AndroidJUnit4::class)
-class GpsRunDetailTest : GpsRunDetailFixture(EmptyCoroutineContext) {
+class GpsRunDetailTest : GpsRunDetailFixture() {
     @Test
     fun representativeRunIsCaptured() {
         show(record())
@@ -200,11 +217,12 @@ class GpsRunDetailTest : GpsRunDetailFixture(EmptyCoroutineContext) {
             )
             section.assert(SemanticsMatcher.expectValue(SemanticsProperties.Role, Role.Button))
             compose.onAllNodesWithText(content).assertCountEquals(0)
-            section.performScrollTo().assertHeightIsAtLeast(48.dp).performClick()
+            section.reach().assertHeightIsAtLeast(48.dp).performClick()
+            settle()
             section.assert(
                 SemanticsMatcher.expectValue(SemanticsProperties.StateDescription, "Expanded")
             )
-            compose.onNodeWithText(content).performScrollTo().assertIsDisplayed()
+            compose.onNodeWithText(content).reach().assertIsDisplayed()
         }
     }
 
@@ -214,8 +232,8 @@ class GpsRunDetailTest : GpsRunDetailFixture(EmptyCoroutineContext) {
         dark = true
         show(record())
         capture("21-gps-run-detail-200-dark")
-        compose.onNodeWithTag("run-detail-manage").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithTag("run-detail-manage").reach().assertIsDisplayed()
         compose.onNodeWithText("Manage and source").assertIsDisplayed()
-        compose.onNodeWithText("Moving time").performScrollTo().assertIsDisplayed()
+        compose.onNodeWithText("Moving time").reach().assertIsDisplayed()
     }
 }

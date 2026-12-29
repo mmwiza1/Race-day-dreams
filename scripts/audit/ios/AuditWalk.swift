@@ -207,6 +207,18 @@ final class AuditWalk: XCTestCase {
         case "open": app.activate(); sleep(3)
         case "relaunch": app.terminate(); app.launch(); sleep(4)
         case "rotate": XCUIDevice.shared.orientation = a == "left" ? .landscapeLeft : .portrait; sleep(2)
+        case "cycle": // Minimise and return to a recording this many times. A tap that takes 30 s never saw the app settle.
+            let back = app.buttons["Return to recording"].firstMatch, minimise = app.navigationBars.buttons["Minimise recording"].firstMatch
+            var slowest = 0.0
+            for i in 1...Int(a)! {
+                for (name, button) in [("minimise", minimise), ("return", back)] {
+                    if !button.waitForExistence(timeout: 20) { throw Stop(why: "cycle \(i): no \(name) control") }
+                    let started = Date(); button.tap(); let took = Date().timeIntervalSince(started)
+                    slowest = max(slowest, took)
+                    if took > 30 { log("  STUCK cycle \(i) \(name) \(Int(took)) s"); return }
+                }
+            }
+            log("  CYCLES \(a) slowest \(String(format: "%.1f", slowest)) s")
         case "url": try host("url \(a)"); sleep(3)
         case "host": try host(a); if a.hasPrefix("save") { app.launch(); sleep(4) }
         default: throw Stop(why: "unknown step \(c)")

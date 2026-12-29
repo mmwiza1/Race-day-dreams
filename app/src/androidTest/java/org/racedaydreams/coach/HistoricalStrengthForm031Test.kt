@@ -7,6 +7,7 @@ import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.unit.Density
+import androidx.test.espresso.Espresso.closeSoftKeyboard
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import org.junit.Assert.*
 import org.junit.Rule
@@ -51,11 +52,22 @@ class HistoricalStrengthForm031Test {
         }
     }
 
-    private fun enter(label: String, value: String) =
+    /** Types and closes the keyboard, which would otherwise move the page under the next press. */
+    private fun enter(label: String, value: String) {
         compose
             .onNode(hasSetTextAction() and hasText(label, substring = true))
             .performScrollTo()
             .performTextReplacement(value)
+        closeSoftKeyboard()
+        compose.waitForIdle()
+    }
+
+    /** What the page says, for a failure that cannot be repeated at will (REL-03). */
+    private fun page() =
+        compose
+            .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.Text))
+            .fetchSemanticsNodes()
+            .joinToString { "${it.config[SemanticsProperties.Text]}@${it.boundsInRoot.top.toInt()}" }
 
     @Test
     fun anIncompleteSetIsExplainedAloudAndNothingIsSaved() {
@@ -68,7 +80,7 @@ class HistoricalStrengthForm031Test {
         compose
             .onAllNodes(SemanticsMatcher.keyIsDefined(SemanticsProperties.LiveRegion))
             .fetchSemanticsNodes()
-            .let { assertTrue("the message must be announced", it.isNotEmpty()) }
+            .let { assertTrue("the message must be announced: ${page()}", it.isNotEmpty()) }
         assertNull(saved)
     }
 

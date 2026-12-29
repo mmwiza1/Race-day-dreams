@@ -53,7 +53,7 @@ class Release081ReliabilityTest:AndroidTestCase() {
         db.beginTransaction();try {
             repeat(2000) { i -> val start=wall.minusSeconds(i*86400L);val id="history-$i"
                 val a=ActivityRecord(id,SourceIdentity("manual",id,null),start,start.plusSeconds(1800),ZoneOffset.UTC,ZoneOffset.UTC,5000.0,null,null,null,null,null,null,null,emptyList(),emptyList(),null,null)
-                db.execSQL("INSERT INTO activities VALUES(?,?,?,?,?,?,?)",arrayOf(id,"manual",id,null,start.toEpochMilli(),start.plusSeconds(1800).toEpochMilli(),FeatureJson.activity(a).toString()))
+                db.execSQL("INSERT INTO activities VALUES(?,?,?,?,?,?,?)",arrayOf<Any?>(id,"manual",id,null,start.toEpochMilli(),start.plusSeconds(1800).toEpochMilli(),FeatureJson.activity(a).toString()))
             }
             db.execSQL("INSERT INTO recording_sessions VALUES('large','FINISHED',?,0,100000,'history-0')",arrayOf(wall.toString()))
             // Deliberately unreadable raw points prove list paging does not parse/hydrate them.
