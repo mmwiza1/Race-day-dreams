@@ -50,6 +50,20 @@ Also missing: an amount without a unit ("6–8" on the air bike, "20" on the rop
 
 No genuine defect was found in this storage test. Results on real screens are in [the next section](#on-the-screens).
 
+## On the screens
+
+The six sessions, with the invented results, were put into the published app from a backup, then used by hand on Android 15, and looked at again on 9 and 16.
+
+| | Android | iPhone |
+| --- | --- | --- |
+| All six listed as favourites, every block and exercise readable | Yes, also at the largest text in the dark | @@F1@@ |
+| Edit: block lengths, kinds and targets as on the board | Yes | @@F2@@ |
+| Start; clock, targets and next block | Yes | @@F3@@ |
+| Record a round | Works. **A refused round hides its reason** (C1-32) | @@F4@@ |
+| App closed in the middle | "Unfinished workout" on Today; the time away is not counted | @@F5@@ |
+| Read an old session | Complete, but sets first and blocks last (C1-33) | @@F6@@ |
+| Progress | Volume, bests and muscles include them | @@F7@@ |
+
 ## Exercises checked against the catalogue
 
 | On the board | Catalogue | Result |

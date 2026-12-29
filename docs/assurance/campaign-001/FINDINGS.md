@@ -1,13 +1,13 @@
 # Findings of campaign 001
 
-30 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
+32 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
 
 | Kind | Critical | High | Medium | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Architectural debt | 0 | 0 | 0 | 3 |
 | Confirmed defect | 0 | 0 | 3 | 5 |
 | Evidence gap | 0 | 0 | 1 | 1 |
-| Usability weakness | 0 | 0 | 6 | 11 |
+| Usability weakness | 0 | 0 | 6 | 13 |
 
 **No finding loses data, leaks it or endangers an athlete.** Size: S small, M medium, L large. Findings of the earlier audit are at the end.
 
@@ -438,7 +438,7 @@
 | Evidence | Pictures builder-exercise-1, recover-live-1 |
 | Steps | Build a workout with one exercise |
 | Expected | 1 exercise |
-| Seen | 1 exercises, 1 recorded sets, Its 0 problems |
+| Seen | 1 exercises, 1 recorded sets, 1 sets, Its 0 problems |
 | Effect | Looks unfinished |
 | Cause | Fixed text beside a number. A skipped day in the calendar also says Skipped by choice twice |
 | Advice | One shared plural helper |
@@ -553,6 +553,42 @@
 | Advice | Correct the picture |
 | Test | A second look at the picture |
 | Needs first | Artwork |
+
+## C1-32. A round that is refused does not say why where you can see it
+
+**Low** · Usability weakness · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Conditioning |
+| Platforms | Both |
+| Evidence | Pictures six-round-2, six-round-saved-1; SharedGymBlockLive.kt, RoundDialog |
+| Steps | Start one of the timed boards, record a round, scroll down, leave a weight empty, press Save round |
+| Expected | The empty box is marked, or the message is beside the button |
+| Seen | Nothing seems to happen. The message is at the top of the question, which has been scrolled away |
+| Effect | The athlete presses again while the clock runs |
+| Cause | The error is the first line of a scrolling list |
+| Advice | Mark the box and scroll to it |
+| Test | Refuse a round with three exercises at the largest text |
+| Needs first | None |
+
+## C1-33. A workout made of blocks is hard to read back
+
+**Low** · Usability weakness · sure: high · size M · priority medium · suggested for 0.43
+
+| | |
+| --- | --- |
+| Part of the app | Strength |
+| Platforms | Android seen |
+| Evidence | Pictures six-detail-1 to -7; StrengthScreens.kt:132 |
+| Steps | Calendar, list, open a workout with blocks and eleven exercises |
+| Expected | Block by block, as it was done |
+| Seen | Every set first, one exercise after another; the blocks come after more than seven screens |
+| Effect | The session cannot be recognised |
+| Cause | The page was made before blocks existed |
+| Advice | Show the blocks first, with their exercises inside |
+| Test | Picture of one of the six boards |
+| Needs first | None |
 
 ## The 65 findings of the earlier audit
 
