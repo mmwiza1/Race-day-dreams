@@ -13,3 +13,28 @@ Five faults were put in on purpose, in a scratch copy, all in shared code that A
 | A recording's saved time may go backwards | **No.** The only test was in the removed Android code. **Added:** `aRecordingCannotGoBackInTime`, on Android's and iPhone's storage. It fails with the fault |
 | A restore forgets to clear old rest timers | Not a fault an athlete could meet: the database removes a timer together with its workout |
 | Gym Now accepts a second tap while it saves | Not a fault an athlete could meet: two more safeguards remain. Even with two of the three removed, one set is saved |
+
+## Walks through Gym now
+
+Invented data only. Walk pictures are kept by GitHub for 90 days.
+
+| Walk | Version | Result |
+| --- | --- | --- |
+| 14 journeys through the Gym now pages, Android 15 (52478507613) | 0.39 | All completed |
+| Workout, builder, goals, past PBs, excluding an exercise, Android 15 | 0.39 | Stopped at 10 places |
+| The same, Android 15 (52482861153) | Published 0.38 | Stopped at **the same 10 places** |
+| The same, iPhone 17 (52478507613) | 0.39 | Stopped at the same places, and in one journey a step later |
+
+The stops come from the walk scripts, written for 0.35. For example, one number was typed where a set now needs a weight and repetitions. The app explained that and saved nothing.
+The words on all 38 saved Android pages are the same in 0.38 and 0.39, apart from the scroll position and the clock.
+
+These walks therefore do **not** show saving a set, finding a workout again and finishing it. `scripts/audit/walks/r39.txt` does, and runs on the release files.
+
+### Noticed, not changed
+
+Older than 0.39 and cosmetic. For the assurance review:
+
+- iPhone shows "Gym now" above every workout page. Android names the page.
+- "10 repetitions" on iPhone, "10 reps" on Android, for the last result.
+- The date choices "exact", "approximate" and "unknown" have no capital on iPhone.
+- On Android, "Log a past workout" on the Strength page opens a page where the same words must be pressed again.
