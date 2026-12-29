@@ -6,16 +6,16 @@ changed since, the states to cover, what needs a phone, and the reason for each 
 It continues the audit's lists ([features](../post-0.35-comprehensive-product-audit/INVENTORY.md), [pages](../post-0.35-comprehensive-product-audit/SCREENS.md),
 [journeys](../post-0.35-comprehensive-product-audit/JOURNEYS_20I.md)), with the same numbers.
 
-## State after 0.38
+## State after 0.39
 
 | | Count |
 | --- | ---: |
 | Features | 51 |
-| — changed since 0.35.0 | 29 |
+| — changed since 0.35.0 | 42 |
 | Pages, dialogs and other surfaces | 150 |
 | — never walked on at least one platform | 33 |
-| — walked, but their feature has changed since that walk | 65 |
-| — evidence may still count, if unchanged code is proved | 52 |
+| — walked, but their feature has changed since that walk | 110 |
+| — evidence may still count, if unchanged code is proved | 7 |
 | Journeys | 28 |
 | — not yet finished on both platforms | 14 |
 
@@ -23,6 +23,9 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 
 **Walks of 0.35.1, 0.36, 0.37 and 0.38 are now included**, in the columns `android_later_walk` and `iphone_later_walk`. They name the last version in which the page was really opened. Only pages named in
 those releases' evidence were counted, and a walk does not mean every state was seen. Five surfaces added since 0.35.0 have rows S230 to S234.
+
+**Why 0.39 marks so many pages.** 0.39 replaced Android's way of saving and restoring, so every feature that saves something on Android counts as changed, although its pages look the same. The list has one
+"changed" column for both platforms. On iPhone only Gym Now, recording a run and the shared libraries changed, so for other iPhone pages the mark is stricter than needed.
 
 "Changed since" was filled in by hand from the release documents, feature by feature. It is careful rather than exact: a page is marked when anything in its feature changed.
 

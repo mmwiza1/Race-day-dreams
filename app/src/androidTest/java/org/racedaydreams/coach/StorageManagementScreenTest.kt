@@ -12,7 +12,6 @@ import java.time.Instant
 import org.junit.*
 import org.junit.runner.RunWith
 import org.racedaydreams.coach.storage.*
-import org.racedaydreams.data.SqliteRecordingInventoryRepository
 import org.racedaydreams.domain.storage.DetailRetention
 
 @RunWith(AndroidJUnit4::class)
@@ -60,10 +59,10 @@ class StorageManagementScreenTest {
                                 now,
                                 "choice",
                             ),
-                            SqliteRecordingInventoryRepository.Inventory(
+                            org.racedaydreams.storage.SqliteRecordingInventory.Inventory(
                                 listOf(row),
                                 false,
-                                SqliteRecordingInventoryRepository.Usage(
+                                org.racedaydreams.storage.SqliteRecordingInventory.Usage(
                                     4000,
                                     25,
                                     1000000,
@@ -138,10 +137,17 @@ class StorageManagementScreenTest {
                     StorageManagementState(
                         false,
                         DetailRetention.Preferences.existing(),
-                        SqliteRecordingInventoryRepository.Inventory(
+                        org.racedaydreams.storage.SqliteRecordingInventory.Inventory(
                             emptyList(),
                             true,
-                            SqliteRecordingInventoryRepository.Usage(0, 0, 0, 0, 0, 0),
+                            org.racedaydreams.storage.SqliteRecordingInventory.Usage(
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                                0,
+                            ),
                         ),
                     ),
                     {},

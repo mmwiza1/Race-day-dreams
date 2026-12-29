@@ -12,8 +12,6 @@ import java.time.Instant
 import java.util.UUID
 
 interface ActivityFileImporter {fun importFrom(input:InputStream):String}
-/** FIT intentionally has no implementation or SDK dependency in this release. */
-interface FutureFitImporter:ActivityFileImporter
 
 /** Original bounded parser over Android's maintained XML parser. No DTD/entities/network access. */
 class GpxFiles(private val context:Context):ActivityFileImporter {
@@ -56,11 +54,11 @@ class GpxFiles(private val context:Context):ActivityFileImporter {
         require(store.unfinished()==null){"Finish or recover the active recording before importing GPX"}
         val last=java.time.Duration.between(start,route.last().time).toMillis()
         store.importRecording(id,start,last,engine.points(),engine.events())
-        return store.finish(RecordingStore.Session(id,"ACTIVE",start,0,last),last,"gpx")
+        return store.finish(RecordingStore.Session(id,"ACTIVE",start,0,last),last)
     }
     fun exportTo(id:String,output:OutputStream){
         val points=RecordingStore(context).points(id)
-        if(points.isEmpty() && org.racedaydreams.data.SqliteDetailRetentionRepository(context).removal(id)!=null)
+        if(points.isEmpty() && org.racedaydreams.data.AndroidDataLifecycle.of(context).removal(id)!=null)
             error("This run's raw route was removed through storage cleanup. Restore a compatible earlier raw backup before exporting GPX; the summary remains available.")
         val writer = output.bufferedWriter(Charsets.UTF_8)
         RecordedGpxWriter.write(points, writer::write)

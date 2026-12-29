@@ -20,38 +20,6 @@ fun GymWorkoutBuilderScreen(model: GymNowViewModel, onWorkout: () -> Unit, onBac
     )
 }
 
-@Composable
-internal fun GymSlotEditor(
-    slot: GymWorkoutDefinition.Slot?,
-    exercises: List<StrengthExercise>,
-    favourites: Set<String>,
-    recent: List<String>,
-    archived: Set<String>,
-    excluded: Set<String>,
-    error: String?,
-    allowOpen: Boolean = true,
-    allowExerciseChange: Boolean = true,
-    allowReferenceLoad: Boolean = true,
-    onDismiss: () -> Unit,
-    onSave: (StrengthExercise, GymSlotInput) -> Unit,
-) =
-    SharedGymSlotEditor(
-        slot,
-        exercises,
-        favourites,
-        recent,
-        archived,
-        excluded,
-        error,
-        ::gymExerciseContext,
-        ::gymNumber,
-        allowOpen,
-        allowExerciseChange,
-        allowReferenceLoad,
-        onDismiss,
-        onSave,
-    )
-
 @JvmOverloads
 internal fun gymTargetDescription(
     slot: GymWorkoutDefinition.Slot,

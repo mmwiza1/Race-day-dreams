@@ -30,6 +30,7 @@
     "gym_plan_versions": "The versions of that older block",
     "gym_progression_decisions": "A progression choice in the older kind of programme",
     "gym_rest_preferences": "Gym rest preferences",
+    "gym_rest_timers": "A paused rest in the unfinished workout",
     "health_exports": "A run written to Health Connect",
     "health_import_state": "How far resting heart rate and sleep were imported",
     "health_observation_details": "The time zone, device and stages of a night",
@@ -77,15 +78,14 @@
     "training_milestones": "A reached milestone",
     "training_preferences": "Training preferences",
     "user_profile": "User profile",
-    "wellbeing_adjustments": "An accepted fatigue change, one that was undone and one accepted from a weekly note; a declined note is in settings",
+    "wellbeing_adjustments": "An accepted fatigue change, one that was undone and one accepted from a weekly note; a declined note and when it was read are in settings",
     "wellbeing_check_ins": "A check-in",
     "workout_structures": "A saved session structure"
   },
   "notSeeded": {
-    "preserved_best_efforts": "Only a restore of an older backup writes it.",
-    "gym_rest_timers": "A running rest timer lasts minutes; an update restarts the app and ends it.",
+    "preserved_best_efforts": "Current legacy data: only restoring a backup writes it. Backup tests fill it.",
     "strength_programme_current": "Only one kind of programme can be current. The seed keeps the older kind, so a second, smaller seed in verify-android-upgrade.sh covers this one.",
-    "plan_adjustments": "No current code writes it; kept for old databases.",
-    "training_plans": "No current code writes it; kept for old databases."
+    "plan_adjustments": "Legacy: no app code creates it; only restoring an old backup does. Backup tests fill it.",
+    "training_plans": "Legacy: no app code creates it; only restoring an old backup does. Backup tests fill it."
   }
 }

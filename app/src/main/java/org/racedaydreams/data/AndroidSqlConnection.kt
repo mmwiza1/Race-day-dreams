@@ -21,7 +21,7 @@ class AndroidSqlConnection(private val source: () -> SQLiteDatabase) : SqlDataba
             val app = context.applicationContext
             return AndroidSqlConnection {
                 check(Looper.myLooper() != Looper.getMainLooper()) {
-                    "Coaching storage requires IO."
+                    "Local storage requires an IO thread."
                 }
                 ProfileDatabase.get(app).writableDatabase
             }

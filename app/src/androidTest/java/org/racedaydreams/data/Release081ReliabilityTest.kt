@@ -20,7 +20,7 @@ class Release081ReliabilityTest:AndroidTestCase() {
         val origin=JSONObject().put("version",1).put("mode","free").put("at",wall.toString())
         store.start("good",wall,1000,null,origin)
         assertEquals("good",store.unfinished()!!.id)
-        assertEquals("free",Release08Store(context).get("origin","good")!!.getString("mode"))
+        assertEquals("free",Release08StoreV038(context).get("origin","good")!!.getString("mode"))
     }
     fun testCommittedBatchRetryDoesNotDuplicateSamplesEventsOrDistance() {
         val store=RecordingStore(context);val e=trace();store.start("retry",wall,1000)
@@ -44,7 +44,7 @@ class Release081ReliabilityTest:AndroidTestCase() {
         val store=RecordingStore(context);val e=trace();e.pause(22000,wall.plusSeconds(21))
         store.start("pause",wall,1000);store.flush("pause",e.points(),e.events(),0,0,182000,"PAUSED");store.recoverable()
         // A new repository represents process recreation; no current boot clock is used.
-        val after=RecordingStore(context);val s=after.unfinished()!!;assertEquals(182000L,s.last);val retained=after.recoverySummary(s);assertTrue(retained.paused);assertEquals(21,retained.points);assertEquals(21000L,retained.activeMillis)
+        val after=RecordingStore(context);val s=after.unfinished()!!;assertEquals(182000L,s.last);val retained=after.recoverySummary(s);assertTrue(retained.paused);assertEquals(21,retained.pointCount.toInt());assertEquals(21000L,retained.activeMillis)
         val id=after.finish(s,null);val a=requireNotNull(FeatureStore(context).activityDetail(id))
         assertEquals(181000L,a.elapsedTime().toMillis());assertEquals(21000L,a.movingTime()!!.toMillis())
     }
@@ -53,7 +53,7 @@ class Release081ReliabilityTest:AndroidTestCase() {
         db.beginTransaction();try {
             repeat(2000) { i -> val start=wall.minusSeconds(i*86400L);val id="history-$i"
                 val a=ActivityRecord(id,SourceIdentity("manual",id,null),start,start.plusSeconds(1800),ZoneOffset.UTC,ZoneOffset.UTC,5000.0,null,null,null,null,null,null,null,emptyList(),emptyList(),null,null)
-                db.execSQL("INSERT INTO activities VALUES(?,?,?,?,?,?,?)",arrayOf(id,"manual",id,null,start.toEpochMilli(),start.plusSeconds(1800).toEpochMilli(),FeatureJson.activity(a).toString()))
+                db.execSQL("INSERT INTO activities VALUES(?,?,?,?,?,?,?)",arrayOf<Any?>(id,"manual",id,null,start.toEpochMilli(),start.plusSeconds(1800).toEpochMilli(),FeatureJson.activity(a).toString()))
             }
             db.execSQL("INSERT INTO recording_sessions VALUES('large','FINISHED',?,0,100000,'history-0')",arrayOf(wall.toString()))
             // Deliberately unreadable raw points prove list paging does not parse/hydrate them.

@@ -135,10 +135,12 @@ internal fun OpenParts(
         val wide = Modifier.fillMaxWidth().heightIn(min = 64.dp)
         if (current != null) {
             val ready =
-                remember(progress, execution.actualSets(), state.massUnit) { model.readyPart() }
+                remember(progress, execution.actualSets(), state.massUnit) {
+                    model.blocks.readyPart()
+                }
             if (ready != null) {
                 Button(
-                    onClick = { model.confirmPart(ready) },
+                    onClick = { model.blocks.confirmPart(ready) },
                     enabled = enabled,
                     modifier = wide.testTag("live-part-done"),
                 ) {
@@ -150,7 +152,7 @@ internal fun OpenParts(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
                 OutlinedButton(
-                    onClick = model::openPart,
+                    onClick = model.blocks::openPart,
                     enabled = enabled,
                     modifier = wide.testTag("live-part-other"),
                 ) {
@@ -158,14 +160,14 @@ internal fun OpenParts(
                 }
             } else
                 Button(
-                    onClick = model::openPart,
+                    onClick = model.blocks::openPart,
                     enabled = enabled,
                     modifier = wide.testTag("live-part-other"),
                 ) {
                     Text("Stop and enter the result")
                 }
             TextButton(
-                onClick = { model.undoPart(current) },
+                onClick = { model.blocks.undoPart(current) },
                 enabled = enabled,
                 modifier = Modifier.heightIn(min = 48.dp),
             ) {
@@ -173,7 +175,7 @@ internal fun OpenParts(
             }
         } else if (next != null) {
             Button(
-                onClick = { model.startPart(next) },
+                onClick = { model.blocks.startPart(next) },
                 enabled = enabled,
                 modifier = wide.testTag("live-part-start"),
             ) {
@@ -185,14 +187,14 @@ internal fun OpenParts(
             ) {
                 if (open == null)
                     OutlinedButton(
-                        onClick = model::restBetweenParts,
+                        onClick = model.blocks::restBetweenParts,
                         enabled = enabled,
                         modifier = Modifier.heightIn(min = 56.dp).testTag("live-part-rest"),
                     ) {
                         Text("Rest")
                     }
                 TextButton(
-                    onClick = { model.skipPart(next) },
+                    onClick = { model.blocks.skipPart(next) },
                     enabled = enabled,
                     modifier = Modifier.heightIn(min = 56.dp).testTag("live-part-skip"),
                 ) {
@@ -210,7 +212,7 @@ internal fun OpenParts(
         if (working == null) {
             val whole = next == null && progress.rounds >= (block.rounds ?: 1) && !capped
             val finish: () -> Unit = {
-                if (whole) model.endBlock(BlockOutcome.COMPLETED) else ending = true
+                if (whole) model.blocks.endBlock(BlockOutcome.COMPLETED) else ending = true
             }
             val size = Modifier.fillMaxWidth().heightIn(min = 56.dp).testTag("live-finish-block")
             if (next == null)
@@ -231,7 +233,7 @@ internal fun OpenParts(
     if (ending)
         EndBlockDialog(block, capped, { ending = false }, partial = false) { outcome, _ ->
             ending = false
-            model.endBlock(outcome)
+            model.blocks.endBlock(outcome)
         }
 }
 
@@ -261,7 +263,7 @@ internal fun DoneParts(
             if (part.outcome == BlockPart.Outcome.SKIPPED) {
                 if (progress.endedAtMillis == null)
                     TextButton(
-                        onClick = { model.undoPart(step) },
+                        onClick = { model.blocks.undoPart(step) },
                         enabled = enabled,
                         modifier =
                             Modifier.heightIn(min = 48.dp).semantics {
@@ -272,7 +274,7 @@ internal fun DoneParts(
                     }
             } else
                 TextButton(
-                    onClick = { model.correctPart(block.id, step) },
+                    onClick = { model.blocks.correctPart(block.id, step) },
                     enabled = enabled,
                     modifier =
                         Modifier.heightIn(min = 48.dp).semantics {
@@ -308,7 +310,7 @@ internal fun PartDialog(model: SharedGymNowCoordinator, state: GymNowState) {
     val enabled = !state.busy && state.view?.pending() == null
     val correcting = entry.endedMillis == null
     AlertDialog(
-        onDismissRequest = model::closePart,
+        onDismissRequest = model.blocks::closePart,
         title = { Text("${entry.row.exercise.name()}: what did you do?") },
         text = {
             Column(
@@ -326,7 +328,7 @@ internal fun PartDialog(model: SharedGymNowCoordinator, state: GymNowState) {
                         CoachFilterChip(
                             option == entry.outcome,
                             {
-                                model.changePart(
+                                model.blocks.changePart(
                                     entry.copy(
                                         outcome = option,
                                         row =
@@ -347,17 +349,17 @@ internal fun PartDialog(model: SharedGymNowCoordinator, state: GymNowState) {
                 }
                 if (entry.outcome == BlockPart.Outcome.PARTIAL && !correcting)
                     BlockCheck("I don't know how much", entry.row.skipped, enabled) {
-                        model.changePart(entry.copy(row = entry.row.copy(skipped = it)))
+                        model.blocks.changePart(entry.copy(row = entry.row.copy(skipped = it)))
                     }
                 if (!entry.row.skipped)
                     EntryFields(entry.row, state, enabled, everything = true) {
-                        model.changePart(entry.copy(row = it))
+                        model.blocks.changePart(entry.copy(row = it))
                     }
             }
         },
         confirmButton = {
             TextButton(
-                onClick = model::savePart,
+                onClick = model.blocks::savePart,
                 enabled = enabled,
                 modifier = Modifier.testTag("part-save"),
             ) {
@@ -365,7 +367,7 @@ internal fun PartDialog(model: SharedGymNowCoordinator, state: GymNowState) {
             }
         },
         dismissButton = {
-            TextButton(onClick = model::closePart) {
+            TextButton(onClick = model.blocks::closePart) {
                 Text(if (correcting) "Cancel" else "Keep going")
             }
         },

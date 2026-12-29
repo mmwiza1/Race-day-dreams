@@ -1,0 +1,81 @@
+# REL-03: does the app settle every time a person returns to a recording? Each block starts a new recording.
+== return-1 seed=empty theme=light ios
+host:privacy grant location
+relaunch
+tap:Record my runs
+wait:2
+maybe:Allow location access
+wait:1
+stap:Start recording
+wait:3
+cycle:40
+== return-2 seed=empty theme=dark ios
+host:privacy grant location
+relaunch
+tap:Record my runs
+wait:2
+maybe:Allow location access
+wait:1
+stap:Start recording
+wait:3
+cycle:40
+== return-3 seed=empty theme=light ios
+host:privacy grant location
+relaunch
+tap:Record my runs
+wait:2
+maybe:Allow location access
+wait:1
+stap:Start recording
+wait:3
+cycle:40
+== return-4 seed=empty theme=dark ios
+host:privacy grant location
+relaunch
+tap:Record my runs
+wait:2
+maybe:Allow location access
+wait:1
+stap:Start recording
+wait:3
+cycle:40
+== return-5 seed=empty theme=light ios
+host:privacy grant location
+relaunch
+tap:Record my runs
+wait:2
+maybe:Allow location access
+wait:1
+stap:Start recording
+wait:3
+cycle:40
+== return-6 seed=empty theme=dark ios
+host:privacy grant location
+relaunch
+tap:Record my runs
+wait:2
+maybe:Allow location access
+wait:1
+stap:Start recording
+wait:3
+cycle:40
+== return-7 seed=empty theme=light ios
+host:privacy grant location
+relaunch
+tap:Record my runs
+wait:2
+maybe:Allow location access
+wait:1
+stap:Start recording
+wait:3
+cycle:40
+== return-8 seed=empty theme=dark ios
+host:privacy grant location
+relaunch
+tap:Record my runs
+wait:2
+maybe:Allow location access
+wait:1
+stap:Start recording
+wait:3
+cycle:40

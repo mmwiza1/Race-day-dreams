@@ -6,7 +6,6 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.*
-import org.json.*
 import org.racedaydreams.data.*
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.settings.PrimaryFocus
@@ -17,12 +16,12 @@ import java.time.*
 fun SpontaneousAssociation(state: CoachUiState, model: CoachViewModel, activity: ActivityRecord) {
     if (activity.source().provider() != "rdd") return
     val context = LocalContext.current
-    val origin by produceState<JSONObject?>(null, activity.id()) {
+    val recorded by produceState<String?>(null, activity.id()) {
         value = withContext(Dispatchers.IO) {
-            Release08Store(context).get("origin", activity.source().recordId())
+            SupportStore(context).recordingMode(activity.source().recordId())
         }
     }
-    val mode = origin?.optString("mode") ?: return
+    val mode = recorded ?: return
     SharedSpontaneousAssociation(
         state,
         activity,
@@ -37,8 +36,8 @@ fun SpontaneousAssociation(state: CoachUiState, model: CoachViewModel, activity:
 
 @Composable fun DreamPreferences(){
     val context=LocalContext.current;val scope=rememberCoroutineScope();var loaded by remember{mutableStateOf(false)};var enabled by remember{mutableStateOf(true)};var cities by remember{mutableStateOf<Set<String>>(emptySet())};var error by remember{mutableStateOf<String?>(null)}
-    LaunchedEffect(Unit){val p=withContext(Dispatchers.IO){Release08Store(context).dreamPreferences()};enabled=p.first;cities=p.second;loaded=true}
-    SemanticCard(Tile.Race){Text("Dream Routes",style=MaterialTheme.typography.titleLarge);if(loaded){CheckRow("Dream Routes",enabled){enabled=it};DreamRoutes.routes().forEach{r->CheckRow(r.name(),r.id() in cities){checked->cities=if(checked)cities+r.id()else cities-r.id()}};Text("Future assignments only. Existing run assignments never reroll. No city selected uses standard activity presentation.");CoachButton("Save Dream Route choices"){scope.launch{try{withContext(Dispatchers.IO){Release08Store(context).save("config","dream",JSONObject().put("version",1).put("type","dream").put("enabled",enabled).put("cities",JSONArray(cities.sorted())))};error="Choices saved."}catch(_:Exception){error="Choices could not be saved."}}};error?.let{Text(it)}}}
+    LaunchedEffect(Unit){val p=withContext(Dispatchers.IO){Release08Store(context).dreamPreferences()};enabled=p.enabled;cities=p.cities;loaded=true}
+    SemanticCard(Tile.Race){Text("Dream Routes",style=MaterialTheme.typography.titleLarge);if(loaded){CheckRow("Dream Routes",enabled){enabled=it};DreamRoutes.routes().forEach{r->CheckRow(r.name(),r.id() in cities){checked->cities=if(checked)cities+r.id()else cities-r.id()}};Text("Future assignments only. Existing run assignments never reroll. No city selected uses standard activity presentation.");CoachButton("Save Dream Route choices"){scope.launch{try{withContext(Dispatchers.IO){Release08Store(context).saveDreamPreferences(enabled,cities)};error="Choices saved."}catch(_:Exception){error="Choices could not be saved."}}};error?.let{Text(it)}}}
 }
 
 @Composable fun StartingPath(model:CoachViewModel,choose:(String)->Unit)=SharedStartingPath(
@@ -57,10 +56,10 @@ fun RaceWeekChecklist(goal: org.racedaydreams.domain.RaceGoal) {
     val store = remember(context) { Release08Store(context) }
     SharedRaceChecklist(
         goal,
-        load = { id -> withContext(Dispatchers.IO) { store.get("checklist", id)?.optBoolean("checked") ?: false } },
+        load = { id -> withContext(Dispatchers.IO) { store.checked(id) } },
         save = { id, label, checked ->
             withContext(Dispatchers.IO) {
-                store.save("checklist", id, JSONObject().put("version", 1).put("label", label).put("checked", checked))
+                store.saveChecked(id, label, checked)
             }
         },
     )
@@ -69,6 +68,6 @@ fun RaceWeekChecklist(goal: org.racedaydreams.domain.RaceGoal) {
 @Composable fun SchedulePreferences(){
     val form=rememberFormState()
     val context=LocalContext.current;val scope=rememberCoroutineScope();var minutes by remember{mutableStateOf("60")};var distribution by remember{mutableStateOf("BALANCED")};var unavailable by remember{mutableStateOf<List<String>>(emptyList())};var date by remember{mutableStateOf(LocalDate.now().toString())};var message by remember{mutableStateOf<String?>(null)}
-    LaunchedEffect(Unit){val j=withContext(Dispatchers.IO){Release08Store(context).get("config","schedule")};j?.let{minutes=it.getInt("maximumMinutes").toString();distribution=it.getString("distribution");val a=it.getJSONArray("unavailable");unavailable=(0 until a.length()).map{a.getString(it)}}}
-    SemanticCard(Tile.Planned){Text("Session preferences",style=MaterialTheme.typography.titleLarge);Text("Normal run days, preferred long run and gym days remain in Edit goals. These preferences apply only when you explicitly generate/rebuild a programme.");CoachForm(form){CoachTextInput("Usual session budget (minutes)",minutes,{minutes=it},true)};listOf("FEWER_LONGER" to "Fewer, longer sessions","BALANCED" to "Balanced","MORE_SHORTER" to "More, shorter sessions").forEach{(value,label)->CoachFilterChip(selected=distribution==value,onClick={distribution=value},label={Text(label)})};CoachDateField("One-off unavailable date",date,{date=it});TextButton(onClick={if(date !in unavailable)unavailable=unavailable+date}){Text("Add unavailable date")};unavailable.forEach{d->TextButton(onClick={unavailable=unavailable-d}){Text("${friendlyDate(LocalDate.parse(d))} · Remove")}};Text("Race day ignores normal training weekdays, but an explicit unavailable race date is a genuine conflict. Distance-only sessions cannot promise an exact duration without knowing your pace; the plan explains this trade-off.");FormMessage(form);CoachButton("Save future planning preferences"){message=null;form.submit("Check the minutes."){val budget=wholeIn("Usual session budget (minutes)",minutes,"Enter 15 to 360 minutes.");if(budget !in 15..360)throw FieldProblem("Usual session budget (minutes)","Enter 15 to 360 minutes.");scope.launch{message=try{withContext(Dispatchers.IO){Release08Store(context).save("config","schedule",JSONObject().put("version",1).put("type","schedule").put("maximumMinutes",budget).put("distribution",distribution).put("unavailable",JSONArray(unavailable)))};"Saved. Existing programme is unchanged; review and rebuild explicitly from Plan."}catch(_:Exception){"These preferences could not be saved."}}}};message?.let{Text(it)}}
+    LaunchedEffect(Unit){val saved=withContext(Dispatchers.IO){Release08Store(context).schedule()};saved?.let{minutes=it.maximumMinutes.toString();distribution=it.distribution;unavailable=it.unavailable.sorted().map{date->date.toString()}}}
+    SemanticCard(Tile.Planned){Text("Session preferences",style=MaterialTheme.typography.titleLarge);Text("Normal run days, preferred long run and gym days remain in Edit goals. These preferences apply only when you explicitly generate/rebuild a programme.");CoachForm(form){CoachTextInput("Usual session budget (minutes)",minutes,{minutes=it},true)};listOf("FEWER_LONGER" to "Fewer, longer sessions","BALANCED" to "Balanced","MORE_SHORTER" to "More, shorter sessions").forEach{(value,label)->CoachFilterChip(selected=distribution==value,onClick={distribution=value},label={Text(label)})};CoachDateField("One-off unavailable date",date,{date=it});TextButton(onClick={if(date !in unavailable)unavailable=unavailable+date}){Text("Add unavailable date")};unavailable.forEach{d->TextButton(onClick={unavailable=unavailable-d}){Text("${friendlyDate(LocalDate.parse(d))} · Remove")}};Text("Race day ignores normal training weekdays, but an explicit unavailable race date is a genuine conflict. Distance-only sessions cannot promise an exact duration without knowing your pace; the plan explains this trade-off.");FormMessage(form);CoachButton("Save future planning preferences"){message=null;form.submit("Check the minutes."){val budget=wholeIn("Usual session budget (minutes)",minutes,"Enter 15 to 360 minutes.");if(budget !in 15..360)throw FieldProblem("Usual session budget (minutes)","Enter 15 to 360 minutes.");scope.launch{message=try{withContext(Dispatchers.IO){Release08Store(context).saveSchedule(org.racedaydreams.storage.SqliteRunningSupportArchives.SchedulePreferences(budget,distribution,unavailable.map(LocalDate::parse).toSet()))};"Saved. Existing programme is unchanged; review and rebuild explicitly from Plan."}catch(_:Exception){"These preferences could not be saved."}}}};message?.let{Text(it)}}
 }

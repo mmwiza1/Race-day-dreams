@@ -130,7 +130,7 @@ class CriticalJourneysTest {
 
         fun suggest(pattern: SessionPlan.Preset?, minutes: Int = 45) {
             act {
-                model.generateConditioning(
+                model.suggestions.generateConditioning(
                     ConditioningCoach.Request(
                         minutes,
                         setOf("dumbbells", "bench"),
@@ -149,17 +149,17 @@ class CriticalJourneysTest {
          * Weights are the athlete's to choose, so a first round is typed and later ones confirmed.
          */
         fun round() {
-            val ready = model.readyRound()
-            if (ready != null) return act { model.confirmRound(ready) }
-            act { model.openRound() }
+            val ready = model.blocks.readyRound()
+            if (ready != null) return act { model.blocks.confirmRound(ready) }
+            act { model.blocks.openRound() }
             for (row in state.round!!) if (
                 row.exercise.measurement().usesLoad() && row.form.kilograms.isBlank()
             )
-                act { model.changeRound(row.copy(form = row.form.copy(kilograms = "12"))) }
-            act { model.saveRound() }
+                act { model.blocks.changeRound(row.copy(form = row.form.copy(kilograms = "12"))) }
+            act { model.blocks.saveRound() }
         }
 
-        fun open(block: WorkoutBlock) = act { model.startBlock(block.id) }
+        fun open(block: WorkoutBlock) = act { model.blocks.startBlock(block.id) }
     }
 
     /** 0.36 (UX-05): a goal the plan cannot train is part of what the preview shows. */
@@ -180,7 +180,7 @@ class CriticalJourneysTest {
 
         fun design(equipment: String) =
             app.act {
-                app.model.generate(
+                app.model.suggestions.generate(
                     GymNowWorkouts.Request(
                         45,
                         setOf(equipment),
@@ -206,7 +206,7 @@ class CriticalJourneysTest {
         assertEquals(SuggestedSetup(), app.state.suggested)
         repeat(3) {
             app.act {
-                app.model.generate(
+                app.model.suggestions.generate(
                     GymNowWorkouts.Request(
                         30,
                         setOf("dumbbells", "bench"),
@@ -218,7 +218,7 @@ class CriticalJourneysTest {
                     )
                 )
             }
-            app.act { app.model.startGenerated {} }
+            app.act { app.model.suggestions.startGenerated {} }
             assertEquals(GymExecution.Origin.GENERATED, app.execution.origin())
             // 0.38 ACC-02: an empty set says why it was not saved, until it is corrected.
             app.model.saveSet()
@@ -249,7 +249,7 @@ class CriticalJourneysTest {
         assertTrue("kettlebells" in app.state.suggested.labels())
         // A workout for other equipment today leaves the programme's own choices alone.
         app.act {
-            app.model.generate(
+            app.model.suggestions.generate(
                 GymNowWorkouts.Request(
                     20,
                     setOf("full gym"),
@@ -606,7 +606,7 @@ class CriticalJourneysTest {
             seconds += 400
             app.round()
         }
-        app.act { app.model.endBlock(BlockOutcome.COMPLETED) }
+        app.act { app.model.blocks.endBlock(BlockOutcome.COMPLETED) }
         app.act { app.model.finish() }
         assertFalse(app.state.finishEarlyRequired)
 
@@ -670,7 +670,7 @@ class CriticalJourneysTest {
         assertTrue(app.state.loading)
         fun review(): String? {
             var answer: String? = "Nothing happened"
-            app.act { app.model.review(definition, { answer = it }) { answer = null } }
+            app.act { app.model.suggestions.review(definition, { answer = it }) { answer = null } }
             return answer
         }
         assertNull(review())
@@ -680,16 +680,18 @@ class CriticalJourneysTest {
         val waiting = app.state.builder
         assertNotNull(review())
         assertEquals(waiting, app.state.builder)
-        app.act { app.model.startBuilder {} }
+        app.act { app.model.builder.startBuilder {} }
         val block = app.execution.prescription()!!.structure()!!.blocks.single { it.purpose.hyrox }
         app.open(block)
         assertNotNull(review(), "A live workout is never replaced")
         repeat(4) {
-            app.act { app.model.startPart(BlockParts.next(block, app.execution.openBlock()!!)!!) }
+            app.act {
+                app.model.blocks.startPart(BlockParts.next(block, app.execution.openBlock()!!)!!)
+            }
             seconds += 150
-            app.act { app.model.confirmPart(app.model.readyPart()!!) }
+            app.act { app.model.blocks.confirmPart(app.model.blocks.readyPart()!!) }
         }
-        app.act { app.model.endBlock(BlockOutcome.COMPLETED) }
+        app.act { app.model.blocks.endBlock(BlockOutcome.COMPLETED) }
         app.act { app.model.finish() }
         val stored = app.gym.recentActual(5).single()
         val simulation = HyroxSimulations.completed(stored, race.hyrox!!)!!
@@ -755,15 +757,17 @@ class CriticalJourneysTest {
                 )
                 .definition
         var refused: String? = null
-        app.act { app.model.review(definition, { refused = it }) {} }
+        app.act { app.model.suggestions.review(definition, { refused = it }) {} }
         assertNull(refused)
-        app.act { app.model.startBuilder {} }
+        app.act { app.model.builder.startBuilder {} }
         val block = app.execution.prescription()!!.structure()!!.blocks.single { it.purpose.hyrox }
         app.open(block)
         repeat(2) {
-            app.act { app.model.startPart(BlockParts.next(block, app.execution.openBlock()!!)!!) }
+            app.act {
+                app.model.blocks.startPart(BlockParts.next(block, app.execution.openBlock()!!)!!)
+            }
             seconds += 150
-            app.act { app.model.confirmPart(app.model.readyPart()!!) }
+            app.act { app.model.blocks.confirmPart(app.model.blocks.readyPart()!!) }
         }
 
         process = "after-restart"
@@ -773,7 +777,7 @@ class CriticalJourneysTest {
         again.act { again.model.recover(again.gym.unfinished().single().id()!!) {} }
         again.act { again.model.resume() }
         assertEquals(2, again.execution.openBlock()!!.segments.size)
-        again.act { again.model.endBlock(BlockOutcome.PARTIAL) }
+        again.act { again.model.blocks.endBlock(BlockOutcome.PARTIAL) }
         again.act { again.model.finish(true) }
         val stored = again.gym.recentActual(5).single()
         assertEquals(
@@ -787,7 +791,7 @@ class CriticalJourneysTest {
             HyroxSimulations.Outcome.UNFINISHED,
             HyroxSimulations.completed(stored, race.hyrox!!)!!.outcome,
         )
-        again.act { again.model.review(definition, { refused = it }) {} }
+        again.act { again.model.suggestions.review(definition, { refused = it }) {} }
         assertNull(refused)
     }
 
@@ -820,17 +824,20 @@ class CriticalJourneysTest {
     fun runsAndStationsAreRecordedOneAtATime() {
         val app = App()
         app.act { app.model.refresh() }
-        app.act { app.model.newBuilder() }
+        app.act { app.model.builder.newBuilder() }
         app.act {
-            app.model.builderAddBlock(WorkoutBlock.Kind.FOR_TIME, WorkoutBlock.Purpose.CONDITIONING)
+            app.model.builder.builderAddBlock(
+                WorkoutBlock.Kind.FOR_TIME,
+                WorkoutBlock.Purpose.CONDITIONING,
+            )
         }
-        app.act { app.model.builderTitle("Run and carry") }
+        app.act { app.model.builder.builderTitle("Run and carry") }
         val made = app.state.builder.structure!!.blocks.single()
-        app.act { app.model.builderChangeBlock(made.copy(rounds = 2, seconds = null)) }
+        app.act { app.model.builder.builderChangeBlock(made.copy(rounds = 2, seconds = null)) }
         fun put(exercise: StrengthExercise, input: GymSlotInput) =
             app.act {
                 assertTrue(
-                    app.model.builderPutSlot(null, exercise, input, made.id),
+                    app.model.builder.builderPutSlot(null, exercise, input, made.id),
                     app.state.error,
                 )
             }
@@ -840,7 +847,7 @@ class CriticalJourneysTest {
             GymSlotInput(sets = "1", metres = "50", referenceKilograms = "16"),
         )
         put(RunSegment.timed, GymSlotInput(sets = "1", seconds = "60"))
-        app.act { app.model.saveBuilderFavourite() }
+        app.act { app.model.builder.saveBuilderFavourite() }
         app.act { app.model.startFavourite(app.gym.favourites(10, 0).single()) {} }
         val block = app.execution.prescription()!!.structure()!!.blocks.single()
         assertTrue(BlockParts.applies(block, app.execution.slots()))
@@ -848,30 +855,30 @@ class CriticalJourneysTest {
         val steps = BlockParts.steps(block)
         fun next(on: App) = BlockParts.next(block, on.execution.openBlock()!!)!!
 
-        assertNull(app.model.readyPart(), "Nothing is in progress yet")
-        app.act { app.model.startPart(next(app)) }
+        assertNull(app.model.blocks.readyPart(), "Nothing is in progress yet")
+        app.act { app.model.blocks.startPart(next(app)) }
         seconds += 120
-        app.act { app.model.confirmPart(app.model.readyPart()!!) }
+        app.act { app.model.blocks.confirmPart(app.model.blocks.readyPart()!!) }
         val ran = app.execution.actualSets().single().actual()
         assertEquals(400.0 to 120L, ran.distanceMetres() to ran.measures()!!.seconds)
         seconds += 15
-        app.act { app.model.startPart(next(app)) }
+        app.act { app.model.blocks.startPart(next(app)) }
         seconds += 45
-        app.act { app.model.observeNow() }
-        app.model.openPart()
+        app.act { app.model.blocks.observeNow() }
+        app.model.blocks.openPart()
         val typed = app.state.part!!
         seconds += 9
-        app.model.changePart(
+        app.model.blocks.changePart(
             typed.copy(
                 outcome = BlockPart.Outcome.PARTIAL,
                 row = typed.row.copy(form = typed.row.form.copy(metres = "30")),
             )
         )
-        app.act { app.model.savePart() }
+        app.act { app.model.blocks.savePart() }
         assertNull(app.state.part)
-        app.act { app.model.restBetweenParts() }
+        app.act { app.model.blocks.restBetweenParts() }
         seconds += 60
-        app.act { app.model.startPart(next(app)) }
+        app.act { app.model.blocks.startPart(next(app)) }
         seconds += 20
 
         // The phone restarts: another process, an unknown amount of time, nothing completed by it.
@@ -887,26 +894,26 @@ class CriticalJourneysTest {
         assertEquals(4, kept.size)
         assertNull(kept.last().endMillis)
         seconds += 40
-        again.act { again.model.confirmPart(again.model.readyPart()!!) }
+        again.act { again.model.blocks.confirmPart(again.model.blocks.readyPart()!!) }
         val timed = again.execution.actualSets().last().actual()
         assertTrue(timed.durationSeconds()!! in 40..60, "Time away is not training time: $timed")
-        again.act { again.model.correctPart(block.id, steps[1]) }
+        again.act { again.model.blocks.correctPart(block.id, steps[1]) }
         val row = again.state.part!!
         assertEquals("30", row.row.form.metres)
-        again.model.changePart(
+        again.model.blocks.changePart(
             row.copy(
                 outcome = BlockPart.Outcome.COMPLETED,
                 row = row.row.copy(form = row.row.form.copy(metres = "50")),
             )
         )
-        again.act { again.model.savePart() }
+        again.act { again.model.blocks.savePart() }
         assertEquals(1, again.execution.openBlock()!!.rounds)
         repeat(3) {
-            again.act { again.model.startPart(next(again)) }
+            again.act { again.model.blocks.startPart(next(again)) }
             seconds += 100
-            again.act { again.model.confirmPart(again.model.readyPart()!!) }
+            again.act { again.model.blocks.confirmPart(again.model.blocks.readyPart()!!) }
         }
-        again.act { again.model.endBlock(BlockOutcome.COMPLETED) }
+        again.act { again.model.blocks.endBlock(BlockOutcome.COMPLETED) }
         again.act { again.model.finish() }
         assertFalse(again.state.finishEarlyRequired)
 
@@ -1140,7 +1147,7 @@ class CriticalJourneysTest {
         repeat(120) { app.gym.saveActual(bench(it)) }
         app.act { app.model.refresh() }
         app.act {
-            app.model.generate(
+            app.model.suggestions.generate(
                 GymNowWorkouts.Request(
                     45,
                     setOf("full gym"),
@@ -1171,7 +1178,7 @@ class CriticalJourneysTest {
                 .filter { it.kind == WorkoutBlock.Kind.TIMED && it.seconds!! >= 600 }
                 .map { it.seconds },
         )
-        app.act { app.model.startGenerated {} }
+        app.act { app.model.suggestions.startGenerated {} }
 
         // Whole rounds, one counted only, and part of a round when the time is up.
         app.open(planned.blocks[0])
@@ -1180,10 +1187,10 @@ class CriticalJourneysTest {
             app.round()
         }
         val recorded = app.execution.actualSets().size
-        app.act { app.model.countRound(1) }
+        app.act { app.model.blocks.countRound(1) }
         assertEquals(recorded, app.execution.actualSets().size, "A counted round invents no result")
         seconds += 150
-        app.act { app.model.endBlock(BlockOutcome.COMPLETED, "7") }
+        app.act { app.model.blocks.endBlock(BlockOutcome.COMPLETED, "7") }
         // A real gap between blocks, and a pause that is not part of the workout.
         seconds += 40
         app.act { app.model.pause() }
@@ -1194,7 +1201,7 @@ class CriticalJourneysTest {
         app.open(planned.blocks[1])
         seconds += 240
         app.round()
-        app.act { app.model.endBlock(BlockOutcome.COMPLETED) }
+        app.act { app.model.blocks.endBlock(BlockOutcome.COMPLETED) }
         app.act { app.model.finish() }
         assertTrue(app.state.finishEarlyRequired)
         app.act { app.model.finish(early = true) }
@@ -1272,15 +1279,18 @@ class CriticalJourneysTest {
     fun aTemplateIsReusedAndABetterResultIsRecognised() {
         val app = App()
         app.act { app.model.refresh() }
-        app.act { app.model.newBuilder() }
+        app.act { app.model.builder.newBuilder() }
         app.act {
-            app.model.builderAddBlock(WorkoutBlock.Kind.AMRAP, WorkoutBlock.Purpose.CONDITIONING)
+            app.model.builder.builderAddBlock(
+                WorkoutBlock.Kind.AMRAP,
+                WorkoutBlock.Purpose.CONDITIONING,
+            )
         }
-        app.act { app.model.builderTitle("Benchmark") }
+        app.act { app.model.builder.builderTitle("Benchmark") }
         val block = app.state.builder.structure!!.blocks.single()
         for (exercise in listOf("push-up", "bodyweight-squat")) app.act {
             assertTrue(
-                app.model.builderPutSlot(
+                app.model.builder.builderPutSlot(
                     null,
                     ExerciseCatalog.definition(exercise)!!.exercise(),
                     GymSlotInput(sets = "1", minimumReps = "10", maximumReps = "10"),
@@ -1288,8 +1298,8 @@ class CriticalJourneysTest {
                 )
             )
         }
-        app.act { app.model.saveStructure("Benchmark structure") }
-        app.act { app.model.saveBuilderFavourite() }
+        app.act { app.model.builder.saveStructure("Benchmark structure") }
+        app.act { app.model.builder.saveBuilderFavourite() }
         val saved = app.gym.favourites(10, 0).single()
 
         fun attempt(rounds: Int, part: String?, whole: Boolean = true) {
@@ -1300,11 +1310,11 @@ class CriticalJourneysTest {
             app.open(open)
             repeat(rounds) {
                 seconds += 30
-                assertNotNull(app.model.readyRound(), "Bodyweight rounds need no typing")
+                assertNotNull(app.model.blocks.readyRound(), "Bodyweight rounds need no typing")
                 app.round()
             }
             seconds += if (whole) open.seconds!! - rounds * 30L else 10
-            app.act { app.model.endBlock(BlockOutcome.COMPLETED, part.orEmpty()) }
+            app.act { app.model.blocks.endBlock(BlockOutcome.COMPLETED, part.orEmpty()) }
             app.act { app.model.finish(early = !whole) }
         }
         attempt(4, "5")
@@ -1317,8 +1327,8 @@ class CriticalJourneysTest {
         assertNull(benchmark.attempts.last().value)
         assertEquals(12, benchmark.best!!.record.partialRepetitions)
 
-        app.act { app.model.newBuilder() }
-        app.act { app.model.builderTemplate(app.state.structures.single()) }
+        app.act { app.model.builder.newBuilder() }
+        app.act { app.model.builder.builderTemplate(app.state.structures.single()) }
         val again = app.state.builder.structure!!.blocks.single()
         assertEquals(block.kind to block.seconds, again.kind to again.seconds)
         assertTrue(again.slotIds.isEmpty())

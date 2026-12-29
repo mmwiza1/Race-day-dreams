@@ -63,7 +63,7 @@ internal fun SessionTimeSection(
         remember(plan, state.builder.slots) { SessionPlan.budget(plan, state.builder.slots) }
     ExpressiveSection("Your time", Glyph.TIMER, ChartHue.PLUM) {
         MinuteChoice(plan.totalSeconds?.let { it / 60 }, enabled) {
-            model.builderTimes(it?.times(60), plan.preparationSeconds, plan.cooldownSeconds)
+            model.builder.builderTimes(it?.times(60), plan.preparationSeconds, plan.cooldownSeconds)
         }
         SessionTimeline(plan, budget)
         val remaining = budget.remaining
@@ -85,10 +85,10 @@ internal fun SessionTimeSection(
                 )
             }
         TimeStepper("Preparation", plan.preparationSeconds, 60, 0..3600, enabled) {
-            model.builderTimes(plan.totalSeconds, it, plan.cooldownSeconds)
+            model.builder.builderTimes(plan.totalSeconds, it, plan.cooldownSeconds)
         }
         TimeStepper("Cooldown", plan.cooldownSeconds, 60, 0..3600, enabled) {
-            model.builderTimes(plan.totalSeconds, plan.preparationSeconds, it)
+            model.builder.builderTimes(plan.totalSeconds, plan.preparationSeconds, it)
         }
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(8.dp),
@@ -98,7 +98,7 @@ internal fun SessionTimeSection(
                 StrengthChipAction(
                     "Share time equally",
                     Glyph.SWAP,
-                    onClick = { model.builderShareTime() },
+                    onClick = { model.builder.builderShareTime() },
                     enabled = enabled,
                 )
             StrengthChipAction(
@@ -129,7 +129,7 @@ internal fun SessionTimeSection(
             }
             TextButton(
                 onClick = {
-                    model.builderStructure(null)
+                    model.builder.builderStructure(null)
                     choosing = false
                 },
                 enabled = enabled,
@@ -142,7 +142,7 @@ internal fun SessionTimeSection(
     if (naming)
         NameDialog("Save this structure", "Structure name", state.builder.title, "Save") { name ->
             naming = false
-            if (name != null) model.saveStructure(name)
+            if (name != null) model.builder.saveStructure(name)
         }
 }
 
@@ -213,7 +213,7 @@ private fun StructureChoice(
     ) {
         SessionPlan.Preset.entries.forEach { preset ->
             ChoiceRow(preset.label, preset.explanation, enabled) {
-                if (model.builderPreset(preset, minutes?.times(60))) onChosen()
+                if (model.builder.builderPreset(preset, minutes?.times(60))) onChosen()
             }
         }
     }
@@ -228,7 +228,7 @@ private fun StructureChoice(
                 },
             enabled,
         ) {
-            if (model.builderTemplate(saved)) onChosen()
+            if (model.builder.builderTemplate(saved)) onChosen()
         }
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             TextButton(
@@ -242,7 +242,7 @@ private fun StructureChoice(
                 Text("Rename")
             }
             TextButton(
-                onClick = { model.removeStructure(saved) },
+                onClick = { model.builder.removeStructure(saved) },
                 enabled = enabled,
                 modifier =
                     Modifier.heightIn(min = 48.dp).semantics {
@@ -258,7 +258,7 @@ private fun StructureChoice(
         ?.let { saved ->
             NameDialog("Rename this structure", "Structure name", saved.name, "Rename") { name ->
                 renaming = null
-                if (name != null) model.renameStructure(saved, name)
+                if (name != null) model.builder.renameStructure(saved, name)
             }
         }
 }
@@ -418,7 +418,9 @@ internal fun BuilderBlocks(
                             else -> if (seconds < 180) 30 else 60
                         }
                     TimeStepper(block.title, seconds, step, 30..14400, enabled) {
-                        model.builderStructure(SessionPlan.withBlockSeconds(plan, block.id, it))
+                        model.builder.builderStructure(
+                            SessionPlan.withBlockSeconds(plan, block.id, it)
+                        )
                     }
                 } else if (own.isNotEmpty())
                     Text(
@@ -439,12 +441,14 @@ internal fun BuilderBlocks(
                         Glyph.PLUS,
                         enabled && plan.blocks.size < 20,
                     ) {
-                        model.builderDuplicateBlock(block.id)
+                        model.builder.builderDuplicateBlock(block.id)
                     }
                     if (block.plannedSeconds() != null)
                         CoachFilterChip(
                             block.locked,
-                            { model.builderChangeBlock(block.copy(locked = !block.locked)) },
+                            {
+                                model.builder.builderChangeBlock(block.copy(locked = !block.locked))
+                            },
                             { Text(if (block.locked) "Time locked" else "Lock time") },
                             enabled = enabled,
                         )
@@ -452,13 +456,13 @@ internal fun BuilderBlocks(
                         block.title,
                         enabled,
                         if (index > 0) {
-                            { model.builderMoveBlock(block.id, -1) }
+                            { model.builder.builderMoveBlock(block.id, -1) }
                         } else null,
                         if (index < plan.blocks.lastIndex) {
-                            { model.builderMoveBlock(block.id, 1) }
+                            { model.builder.builderMoveBlock(block.id, 1) }
                         } else null,
                         {
-                            if (own.isEmpty()) model.builderRemoveBlock(block.id)
+                            if (own.isEmpty()) model.builder.builderRemoveBlock(block.id)
                             else removing = block.id
                         },
                     )
@@ -495,11 +499,17 @@ internal fun BuilderBlocks(
         ExpressiveSection("Add a block", Glyph.PLUS, ChartHue.PLUM) {
             WorkoutBlock.Kind.entries.forEach { kind ->
                 ChoiceRow(kind.label, WorkoutBlockText.explanation(kind), enabled) {
-                    if (model.builderAddBlock(kind, WorkoutBlock.Purpose.MAIN)) adding = false
+                    if (model.builder.builderAddBlock(kind, WorkoutBlock.Purpose.MAIN))
+                        adding = false
                 }
             }
             ChoiceRow("Finisher", "A short optional block at the end.", enabled) {
-                if (model.builderAddBlock(WorkoutBlock.Kind.TIMED, WorkoutBlock.Purpose.FINISHER))
+                if (
+                    model.builder.builderAddBlock(
+                        WorkoutBlock.Kind.TIMED,
+                        WorkoutBlock.Purpose.FINISHER,
+                    )
+                )
                     adding = false
             }
             TextButton(onClick = { adding = false }, modifier = Modifier.heightIn(min = 48.dp)) {
@@ -508,7 +518,7 @@ internal fun BuilderBlocks(
         }
     plan.block(editing)?.let { block ->
         BlockEditor(block, state.error, { editing = null }) {
-            if (model.builderChangeBlock(it)) editing = null
+            if (model.builder.builderChangeBlock(it)) editing = null
         }
     }
     plan.block(removing)?.let { block ->
@@ -520,7 +530,7 @@ internal fun BuilderBlocks(
                 TextButton(
                     onClick = {
                         removing = null
-                        model.builderRemoveBlock(block.id)
+                        model.builder.builderRemoveBlock(block.id)
                     }
                 ) {
                     Text("Remove block")

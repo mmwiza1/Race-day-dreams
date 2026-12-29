@@ -195,13 +195,7 @@ object GymExecutionArchiveJson {
                         authored,
                     )
                 }
-        return Snapshot(
-            workouts,
-            preferences,
-            executions,
-            associations,
-            Json.parseToJsonElement(root.toString()).jsonObject,
-        )
+        return Snapshot(workouts, preferences, executions, associations, JsonText.copy(root))
     }
 
     /**

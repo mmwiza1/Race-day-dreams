@@ -1,6 +1,7 @@
 @file:OptIn(androidx.compose.foundation.layout.ExperimentalLayoutApi::class)
 package org.racedaydreams.coach
 
+import org.racedaydreams.storage.SupportArchiveJson
 import androidx.compose.foundation.layout.*
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.verticalScroll
@@ -19,7 +20,6 @@ import org.racedaydreams.data.*
 import org.racedaydreams.domain.polish.CustomWorkout
 import org.racedaydreams.domain.execution.WorkoutExecutionEngine.Step
 import org.racedaydreams.domain.WorkoutSegment
-import org.json.*
 
 @Composable fun RunNowScreen(
     state: CoachUiState? = null,
@@ -37,8 +37,8 @@ import org.json.*
     var encoded by rememberSaveable{mutableStateOf("[]")};var message by remember{mutableStateOf<String?>(null)}
     var repeatGroupEdit by rememberSaveable{mutableIntStateOf(-1)};var editGroup by rememberSaveable{mutableIntStateOf(-1)};var editStep by rememberSaveable{mutableIntStateOf(0)};var showEditor by rememberSaveable{mutableStateOf(false)}
     var kind by rememberSaveable{mutableStateOf("RUN")};var target by rememberSaveable{mutableStateOf("Distance")};var amount by rememberSaveable{mutableStateOf("800")};var intensity by rememberSaveable{mutableStateOf("None")};var fast by rememberSaveable{mutableStateOf("4:40")};var slow by rememberSaveable{mutableStateOf("4:50")};var rpe by rememberSaveable{mutableStateOf("7")};var repeat by rememberSaveable{mutableStateOf("6")};var quick by rememberSaveable{mutableStateOf("5")};var duration by rememberSaveable{mutableStateOf("30")}
-    val groups=remember(encoded){val a=JSONArray(encoded);(0 until a.length()).map{val j=a.getJSONObject(it);CustomWorkout.Group(j.getInt("repeats"),SupportStore.steps(j))}}
-    fun setGroups(g:List<CustomWorkout.Group>){val a=JSONArray();g.forEach{group->a.put(JSONObject().put("repeats",group.repeats()).put("steps",JSONArray().also{b->group.steps().forEach{b.put(SupportStore.step(it))}}))};encoded=a.toString()}
+    val groups=remember(encoded){SupportArchiveJson.groups(encoded)}
+    fun setGroups(g:List<CustomWorkout.Group>){encoded=SupportArchiveJson.groups(g).toString()}
     fun build()=CustomWorkout(java.util.UUID.randomUUID().toString(),title.trim(),groups)
     fun begin(w:CustomWorkout,mode:String){start(Release08Store.snapshot(w,mode).toString())}
     LaunchedEffect(Unit){saved=withContext(Dispatchers.IO){Release08Store(context).workouts()};previous=withContext(Dispatchers.IO){Release08Store(context).previous()}}

@@ -198,21 +198,21 @@ public final class FeatureStoreTest extends AndroidTestCase {
         store.applyImport(
                 "health-connect", Collections.singletonList(run), Collections.emptyList(), "two");
         assertEquals("Updated provider note", find(run.id()).notes());
-        JSONObject withoutOverride = store.exportUserData();
+        JSONObject withoutOverride = new SqliteBackupRepository(getContext()).exportUserData();
         assertTrue(withoutOverride.getJSONArray("annotations").getJSONObject(0).isNull("notes"));
         assertFalse(withoutOverride.toString().contains("Updated provider note"));
-        store.restoreUserData(withoutOverride, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(withoutOverride);
         run = withNotes(run, "Reimported provider note");
         store.applyImport(
                 "health-connect", Collections.singletonList(run), Collections.emptyList(), "three");
         assertEquals("Reimported provider note", find(run.id()).notes());
         store.saveActivityNotes(run.id(), "", null);
         store.assignShoe(run.id(), "trainer");
-        JSONObject explicitlyCleared = store.exportUserData();
+        JSONObject explicitlyCleared = new SqliteBackupRepository(getContext()).exportUserData();
         assertEquals(
                 "",
                 explicitlyCleared.getJSONArray("annotations").getJSONObject(0).getString("notes"));
-        store.restoreUserData(explicitlyCleared, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(explicitlyCleared);
         run = withNotes(run, "Another provider note");
         store.applyImport(
                 "health-connect", Collections.singletonList(run), Collections.emptyList(), "four");
@@ -256,8 +256,8 @@ public final class FeatureStoreTest extends AndroidTestCase {
                         false);
         profiles.save(saved);
         assertEquals(saved, profiles.load().get());
-        JSONObject backup = store.exportUserData();
-        store.restoreUserData(backup, false);
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertEquals(saved, profiles.load().get());
         assertFalse(profiles.load().get().performanceEligible());
     }
@@ -332,9 +332,9 @@ public final class FeatureStoreTest extends AndroidTestCase {
                 new ManualBaselineInput(20d, 3d, 10d, Duration.ofMinutes(28), null, null, 390d, 8);
         store.saveManualBaseline(baseline);
         Instant recorded = store.manualBaselineRecordedAt();
-        JSONObject backup = store.exportUserData();
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
         store.saveManualBaseline(ManualBaselineInput.empty());
-        store.restoreUserData(backup, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertEquals(baseline, store.savedManualBaseline());
         assertEquals(recorded, store.manualBaselineRecordedAt());
     }
@@ -346,10 +346,10 @@ public final class FeatureStoreTest extends AndroidTestCase {
                 "health-connect", Collections.singletonList(run), Collections.emptyList(), "one");
         List<RecordedResult> before = store.results();
         assertFalse(before.isEmpty());
-        JSONObject backup = store.exportUserData();
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
         assertEquals(0, backup.getJSONArray("activities").length());
         assertTrue(backup.getJSONArray("bestEfforts").length() > 0);
-        store.restoreUserData(backup, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertTrue(store.activities().isEmpty());
         assertEquals(before, store.results());
         // A source deletion must invalidate archived PBs even before its activity is re-imported.
@@ -366,8 +366,8 @@ public final class FeatureStoreTest extends AndroidTestCase {
         ActivityRecord run = sampledActivity("external", "health-connect", "source-id");
         store.applyImport(
                 "health-connect", Collections.singletonList(run), Collections.emptyList(), "one");
-        JSONObject backup = store.exportUserData();
-        store.restoreUserData(backup, false);
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertFalse(store.results().isEmpty());
         ActivityRecord withoutSamples = activity(run.id(), "health-connect", "source-id", 5000d);
         store.applyImport(
@@ -412,10 +412,10 @@ public final class FeatureStoreTest extends AndroidTestCase {
                         Instant.parse("2030-01-01T12:00:00Z"),
                         manual.id());
         store.saveAssessment(assessment);
-        JSONObject backup = store.exportUserData();
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
         assertEquals(1, backup.getJSONArray("activities").length());
         assertFalse(backup.toString().contains("private-checkpoint"));
-        store.restoreUserData(backup, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertEquals(profile(), profiles.load().get());
         assertEquals("{\"step\":1}", profiles.loadDraft().get());
         assertEquals(1, store.activities().size());
@@ -433,11 +433,11 @@ public final class FeatureStoreTest extends AndroidTestCase {
 
     public void testInvalidRestoreLeavesExistingDataUntouched() throws Exception {
         store.upsertManualActivity(activity("keep", "manual", "keep", 3000d));
-        JSONObject backup = store.exportUserData();
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
         JSONArray rows = backup.getJSONArray("activities");
         rows.put(rows.getJSONObject(0));
         try {
-            store.restoreUserData(backup, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(backup);
             fail("Duplicate identities should fail before deletion.");
         } catch (IllegalArgumentException expected) {
             assertEquals("keep", store.activities().get(0).id());
@@ -447,14 +447,14 @@ public final class FeatureStoreTest extends AndroidTestCase {
     public void testRestoreWriteFailureRollsBackProfileAndFeatures() throws Exception {
         profiles.save(profile());
         store.saveShoe(shoe("existing", true));
-        JSONObject backup = store.exportUserData();
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
         try (SQLiteDatabase db = getContext().openOrCreateDatabase(ProfileDatabase.NAME, 0, null)) {
             db.execSQL(
                     "CREATE TRIGGER fail_restore BEFORE INSERT ON shoes BEGIN SELECT RAISE(ABORT,"
                             + " 'test failure'); END");
         }
         try {
-            store.restoreUserData(backup, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(backup);
             fail("Injected write failure should abort restore.");
         } catch (SQLiteException expected) {
             assertEquals(profile(), profiles.load().get());
@@ -462,17 +462,12 @@ public final class FeatureStoreTest extends AndroidTestCase {
         }
     }
 
-    public void testMergeAndIncompatibleVersionAreRejectedWithoutWrites() throws Exception {
+    public void testIncompatibleVersionAreRejectedWithoutWrites() throws Exception {
         store.putSetting("keep", "value");
-        JSONObject backup = store.exportUserData();
-        try {
-            store.restoreUserData(backup, true);
-            fail("Undefined merge semantics must not mutate data.");
-        } catch (IllegalArgumentException expected) {
-        }
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
         backup.put("storeVersion", 999);
         try {
-            store.restoreUserData(backup, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(backup);
             fail("Unknown versions require a migration.");
         } catch (IllegalArgumentException expected) {
         }
@@ -530,7 +525,7 @@ public final class FeatureStoreTest extends AndroidTestCase {
                         Collections.emptyList(),
                         null);
         store.savePlannedWorkout(plan);
-        JSONObject data = store.exportUserData();
+        JSONObject data = new SqliteBackupRepository(getContext()).exportUserData();
         data.put("storeVersion", 1.5);
         rejectedRestore(data);
         data.put("storeVersion", 1);
@@ -570,7 +565,7 @@ public final class FeatureStoreTest extends AndroidTestCase {
         } catch (IllegalArgumentException expected) {
         }
         assertEquals(Collections.singletonList(original), store.results());
-        JSONObject data = store.exportUserData();
+        JSONObject data = new SqliteBackupRepository(getContext()).exportUserData();
         data.getJSONArray("results").put(FeatureJson.result(conflict));
         rejectedRestore(data);
         assertEquals(Collections.singletonList(original), store.results());
@@ -598,7 +593,7 @@ public final class FeatureStoreTest extends AndroidTestCase {
         store.upsertManualActivity(activity);
         List<RecordedResult> before = store.results();
         assertFalse(before.isEmpty());
-        JSONObject data = store.exportUserData();
+        JSONObject data = new SqliteBackupRepository(getContext()).exportUserData();
         data.getJSONArray("bestEfforts")
                 .getJSONObject(0)
                 .getJSONObject("source")
@@ -611,16 +606,16 @@ public final class FeatureStoreTest extends AndroidTestCase {
     public void testBackupDoesNotCoerceNullIdentitiesOrNumericAndBooleanText() throws Exception {
         store.upsertManualActivity(activity("keep", "manual", "keep", 3000d));
         store.saveShoe(shoe("shoe", false));
-        JSONObject data = store.exportUserData();
+        JSONObject data = new SqliteBackupRepository(getContext()).exportUserData();
         data.getJSONArray("activities")
                 .getJSONObject(0)
                 .getJSONObject("source")
                 .put("recordId", JSONObject.NULL);
         rejectedRestore(data);
-        data = store.exportUserData();
+        data = new SqliteBackupRepository(getContext()).exportUserData();
         data.getJSONArray("activities").getJSONObject(0).put("distanceMetres", "3000");
         rejectedRestore(data);
-        data = store.exportUserData();
+        data = new SqliteBackupRepository(getContext()).exportUserData();
         data.getJSONArray("shoes").getJSONObject(0).put("defaultShoe", "false");
         rejectedRestore(data);
         assertEquals("keep", store.activities().get(0).id());
@@ -628,11 +623,6 @@ public final class FeatureStoreTest extends AndroidTestCase {
     }
 
     public void testAssessmentJsonUsesTheSameTypedValidationAsOtherSavePaths() throws Exception {
-        try {
-            store.recordAssessment(new JSONObject().put("id", "invalid"));
-            fail("An incomplete assessment cannot be persisted.");
-        } catch (IllegalArgumentException expected) {
-        }
         assertTrue(store.assessments().isEmpty());
         try {
             FeatureJson.object("{} trailing-data");
@@ -643,7 +633,7 @@ public final class FeatureStoreTest extends AndroidTestCase {
 
     private void rejectedRestore(JSONObject data) {
         try {
-            store.restoreUserData(data, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(data);
             fail("Invalid data must be rejected before replacement.");
         } catch (IllegalArgumentException expected) {
         }

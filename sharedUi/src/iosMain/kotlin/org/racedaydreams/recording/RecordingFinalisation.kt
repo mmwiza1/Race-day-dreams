@@ -100,11 +100,6 @@ class RecordingFinalisation(private val scope: CoroutineScope) {
             mutableState.value = State.Idle
     }
 
-    /** The person read a failure message; the staged run stays recoverable either way. */
-    fun dismissFailure() {
-        if (mutableState.value is State.Failed) mutableState.value = State.Idle
-    }
-
     /** Waits for an accepted finish to produce its result (used before closing a session). */
     suspend fun join() {
         job?.join()

@@ -4,7 +4,7 @@ import android.test.AndroidTestCase;
 
 import org.json.*;
 import org.racedaydreams.domain.strength.*;
-import org.racedaydreams.portability.BackupManager;
+import org.racedaydreams.storage.SqliteGymTools;
 
 import java.time.*;
 import java.util.*;
@@ -12,7 +12,7 @@ import java.util.*;
 /** Actual SQLite/JSON/migration/rollback and interrupted monotonic advisory state. */
 @SuppressWarnings("deprecation")
 public final class GymToolsRepositoryTest extends AndroidTestCase {
-    private SqliteGymToolsRepository tools;
+    private SqliteGymTools tools;
     private SqliteGymExecutionRepository executions;
     private final Instant now = Instant.parse("2026-11-05T12:00:00Z");
 
@@ -20,7 +20,7 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
     protected void setUp() throws Exception {
         super.setUp();
         new SqliteUserPreferencesRepository(getContext()).clear();
-        tools = new SqliteGymToolsRepository(getContext());
+        tools = StorageHandles.SqliteGymToolsRepository(getContext());
         executions = new SqliteGymExecutionRepository(getContext());
     }
 
@@ -55,7 +55,7 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
                                         "manual",
                                         180,
                                         new GymRestTimer.Clock("boot", 1000)));
-        assertEquals(t, new SqliteGymToolsRepository(getContext()).timer("workout"));
+        assertEquals(t, StorageHandles.SqliteGymToolsRepository(getContext()).timer("workout"));
         assertEquals(120L, t.observe(new GymRestTimer.Clock("boot", 61000)).secondsRemaining());
         assertEquals(
                 GymRestTimer.Phase.INTERRUPTED,
@@ -94,7 +94,7 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
                                         180,
                                         new GymRestTimer.Clock("boot", 1000)));
         var store = new SqliteBackupRepository(getContext());
-        var data = store.exportUserData();
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
         store.validateSnapshot(data);
         var bad = new JSONObject(data.toString());
         bad.getJSONObject("gymTools")
@@ -107,17 +107,17 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
         } catch (IllegalArgumentException expected) {
         }
         try {
-            store.restoreUserData(bad, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(bad);
             fail("Orphan timer accepted");
         } catch (IllegalArgumentException expected) {
         }
         assertEquals(t, tools.timer("workout"));
         assertEquals(p, tools.preferences());
         new SqliteUserPreferencesRepository(getContext()).clear();
-        tools = new SqliteGymToolsRepository(getContext());
+        tools = StorageHandles.SqliteGymToolsRepository(getContext());
         executions = new SqliteGymExecutionRepository(getContext());
         store = new SqliteBackupRepository(getContext());
-        store.restoreUserData(data, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(data);
         assertEquals(t, tools.timer("workout"));
         assertEquals(p, tools.preferences());
         assertEquals(original, executions.load("workout").execution());
@@ -125,7 +125,7 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
 
     public void testPreviousNineRestoresWithDefaultToolsAndTenRequiresTools() throws Exception {
         var store = new SqliteBackupRepository(getContext());
-        var manager = new BackupManager(getContext(), store);
+        var manager = new BackupManager(getContext());
         var out = new java.io.ByteArrayOutputStream();
         manager.exportTo(out);
         var envelope = new JSONObject(out.toString("UTF-8"));
@@ -172,7 +172,7 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
 
     public void testTransactionalPreferenceRestoreFailureRollsBackOtherTables() {
         var store = new SqliteBackupRepository(getContext());
-        var before = store.exportUserData();
+        var before = new SqliteBackupRepository(getContext()).exportUserData();
         var db = ProfileDatabase.get(getContext()).getWritableDatabase();
         db.execSQL("INSERT INTO settings VALUES('keep','value')");
         db.execSQL(
@@ -180,7 +180,7 @@ public final class GymToolsRepositoryTest extends AndroidTestCase {
                         + " RAISE(ABORT,'injected'); END");
         try {
             try {
-                store.restoreUserData(before, false);
+                new SqliteBackupRepository(getContext()).restoreUserData(before);
                 fail("Injected failure ignored");
             } catch (android.database.sqlite.SQLiteException expected) {
             }

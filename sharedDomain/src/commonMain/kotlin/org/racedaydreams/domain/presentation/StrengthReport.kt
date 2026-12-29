@@ -164,8 +164,6 @@ object StrengthReport {
 
         fun comparable(): Boolean = previousStart != null
 
-        fun hasWorkouts(): Boolean = workouts > 0
-
         /** Workouts per week over the period; unavailable for an empty period. */
         fun perWeek(): Metric<Double> =
             if (weeks == 0) Metric.unavailable("No weeks in the period.")
@@ -200,8 +198,6 @@ object StrengthReport {
             ExerciseMetadata.Role.CARRY to "Carry",
             ExerciseMetadata.Role.POWER to "Power",
         )
-
-    @JvmStatic fun roleLabel(role: ExerciseMetadata.Role): String? = roleLabels[role]
 
     private fun monday(date: LocalDate): LocalDate =
         date.minusDays((date.getDayOfWeek().getValue() - 1).toLong())

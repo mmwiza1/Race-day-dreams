@@ -62,7 +62,7 @@ class SharedDetailRetentionArchiveTest {
 
     private fun rawArchive(): Pair<ByteArray, List<String>> {
         val out = ByteArrayOutputStream()
-        RecordingArchive(context).exportTo(out)
+        RecordingArchiveV038(context).exportTo(out)
         val archive = out.toByteArray()
         var manifest: JSONObject? = null
         var raw: ByteArray? = null
@@ -140,7 +140,7 @@ class SharedDetailRetentionArchiveTest {
 
     @Test
     fun sharedRawRowsAcceptOriginalGpsGapsAndRecoveryWithoutChangingCoordinatesOrTotals() {
-        val store = RecordingStore(context)
+        val store = RecordingStoreV038(context)
         val engine = org.racedaydreams.domain.recording.RunMetricsEngine(0, at)
         for (i in 0..70) engine.accept(
             org.racedaydreams.domain.recording.RunMetricsEngine.Fix(
@@ -172,7 +172,7 @@ class SharedDetailRetentionArchiveTest {
         val actualId = store.finish(requireNotNull(store.unfinished()), null)
         val points = store.points("raw-shared")
         assertTrue(points.any { it.discontinuity() })
-        val summary = FeatureStore(context).activities().first { it.id() == actualId }
+        val summary = FeatureStoreV038(context).activities().first { it.id() == actualId }
         val db = ProfileDatabase.get(context).writableDatabase
         val receipt =
             RemovedRecordingDetail(
@@ -188,11 +188,19 @@ class SharedDetailRetentionArchiveTest {
                 110000,
                 points.size.toLong(),
                 engine.events().size.toLong(),
-                SqliteDetailRetentionRepository.evidenceHash(db, "recording_points", "raw-shared"),
-                SqliteDetailRetentionRepository.evidenceHash(db, "recording_events", "raw-shared"),
+                SqliteDetailRetentionRepositoryV038.evidenceHash(
+                    db,
+                    "recording_points",
+                    "raw-shared",
+                ),
+                SqliteDetailRetentionRepositoryV038.evidenceHash(
+                    db,
+                    "recording_events",
+                    "raw-shared",
+                ),
             )
         val beforeHash = bridge.query("SELECT total_changes()")
-        SqliteDetailRetentionRepository.requireMatches(db, receipt)
+        SqliteDetailRetentionRepositoryV038.requireMatches(db, receipt)
         SqliteRecordingEvidence(bridge).requireMatches(receipt)
         assertEquals(beforeHash, bridge.query("SELECT total_changes()"))
         // Hash receipts describe ORIGINAL stored bytes, even when alternate JSON is equivalent.
@@ -202,7 +210,7 @@ class SharedDetailRetentionArchiveTest {
                 "UPDATE recording_points SET payload=payload||' ' WHERE session_id='raw-shared' AND sequence=0"
             )
             assertThrows(IllegalArgumentException::class.java) {
-                SqliteDetailRetentionRepository.requireMatches(db, receipt)
+                SqliteDetailRetentionRepositoryV038.requireMatches(db, receipt)
             }
             assertThrows(IllegalArgumentException::class.java) {
                 SqliteRecordingEvidence(bridge).requireMatches(receipt)
@@ -222,9 +230,9 @@ class SharedDetailRetentionArchiveTest {
             assertTrue(kept.hasActivity)
             assertNull(kept.removal)
         }
-        RecordingArchive(context).restoreFrom(ByteArrayInputStream(archive))
+        RecordingArchiveV038(context).restoreFrom(ByteArrayInputStream(archive))
         assertEquals(points, store.points("raw-shared"))
-        assertEquals(summary, FeatureStore(context).activities().first { it.id() == actualId })
+        assertEquals(summary, FeatureStoreV038(context).activities().first { it.id() == actualId })
     }
 
     @Test
@@ -249,25 +257,25 @@ class SharedDetailRetentionArchiveTest {
         assertEquals(0L, kept.events)
         assertTrue(kept.hasActivity)
         val before = SqliteActivities(bridge) { at }.activitySummaries()
-        RecordingArchive(context).restoreFrom(ByteArrayInputStream(archive))
+        RecordingArchiveV038(context).restoreFrom(ByteArrayInputStream(archive))
         assertEquals(proof, SqliteRecordingDetailReceipts(bridge).removal(proof.sessionId()))
         assertEquals(before, SqliteActivities(bridge) { at }.activitySummaries())
-        assertTrue(RecordingStore(context).points(proof.sessionId()).isEmpty())
+        assertTrue(RecordingStoreV038(context).points(proof.sessionId()).isEmpty())
     }
 
     @Test
     fun actualOriginalCleanupUpperBoundRemainsReadableBySharedArchiveInspection() {
         val id = "original-cleanup-bound"
         val actualId = recordOriginal(id)
-        val store = RecordingStore(context)
-        val summary = FeatureStore(context).activities().single { it.id() == actualId }
+        val store = RecordingStoreV038(context)
+        val summary = FeatureStoreV038(context).activities().single { it.id() == actualId }
         val before =
             bridge.query(
                 "SELECT payload FROM activities WHERE id=?",
                 listOf(SqlValue.Text(actualId)),
             )
         val now = at.plusSeconds(3 * 365 * 86400L)
-        val original = SqliteDetailRetentionRepository(context)
+        val original = SqliteDetailRetentionRepositoryV038(context)
         original.acknowledge(DetailRetention.Policy.LAST_24_MONTHS, now)
         val approval =
             original.approve(original.preview(DetailRetention.Policy.LAST_24_MONTHS, now), now)
@@ -316,7 +324,7 @@ class SharedDetailRetentionArchiveTest {
                 3.0,
             )
         )
-        val store = RecordingStore(context)
+        val store = RecordingStoreV038(context)
         store.start(id, at, 0)
         store.appendBatch(id, engine.points(), engine.events(), 0, 0, 60000, "ACTIVE")
         return store.finish(requireNotNull(store.unfinished()), null, "rdd", false)
@@ -326,7 +334,7 @@ class SharedDetailRetentionArchiveTest {
     fun sharedInventoryMatchesActualOriginalSqlCountsClocksAndSourceWithoutLoadingRoutes() {
         recordOriginal("original-inventory")
         val before = bridge.query("SELECT total_changes()")
-        val original = SqliteRecordingInventoryRepository(context).inspect()
+        val original = SqliteRecordingInventoryRepositoryV038(context).inspect()
         val shared =
             SqliteRecordingInventory(bridge) { original.usage().databaseFileBytes() }.inspect()
         assertEquals(original.recordings(), shared.recordings)
@@ -410,30 +418,30 @@ class SharedDetailRetentionArchiveTest {
     fun originalAndSharedArchivesPreserveEveryChoiceAndExactRemovedEvidence() {
         val proof = retainReceipt()
         val db = ProfileDatabase.get(context).writableDatabase
-        val original = SqliteDetailRetentionRepository(context)
+        val original = SqliteDetailRetentionRepositoryV038(context)
         val shared = SqliteRecordingDetailReceipts(bridge)
         for (policy in DetailRetention.Policy.entries) {
             original.acknowledge(policy, at)
-            val before = SqliteDetailRetentionRepository.exportData(db)
+            val before = SqliteDetailRetentionRepositoryV038.exportData(db)
             val decoded = DetailRetentionArchiveJson.decode(element(before))
             assertEquals(original.preferences(), decoded.preferences)
             assertEquals(listOf(proof), decoded.removals)
             assertEquals(element(before), DetailRetentionArchiveJson.element(shared.snapshot()))
             val old =
-                SqliteDetailRetentionRepository.validate(
+                SqliteDetailRetentionRepositoryV038.validate(
                     JSONObject(DetailRetentionArchiveJson.element(decoded).toString())
                 )
             assertEquals(decoded.preferences, old.preferences())
             assertEquals(decoded.removals, old.removals())
             assertEquals(
                 before.toString(),
-                SqliteDetailRetentionRepository.exportData(db).toString(),
+                SqliteDetailRetentionRepositoryV038.exportData(db).toString(),
             )
         }
         bridge.execute(
             "UPDATE detail_retention_preferences SET policy='KEEP_FOREVER',choice='EXISTING_UNREVIEWED',chosen_at=NULL,choice_id=NULL"
         )
-        val old = SqliteDetailRetentionRepository.validate(null)
+        val old = SqliteDetailRetentionRepositoryV038.validate(null)
         assertEquals(old.preferences(), DetailRetentionArchiveJson.decode(null).preferences)
         assertEquals(DetailRetention.Preferences.existing(), shared.snapshot().preferences)
         assertEquals(listOf(proof), shared.snapshot().removals)
@@ -443,7 +451,7 @@ class SharedDetailRetentionArchiveTest {
     fun corruptMetadataIsRejectedByBothValidatorsWithoutChangingSummariesOrConsent() {
         retainReceipt()
         val db = ProfileDatabase.get(context).writableDatabase
-        val original = SqliteDetailRetentionRepository.exportData(db)
+        val original = SqliteDetailRetentionRepositoryV038.exportData(db)
         val row = original.getJSONArray("removals").getJSONObject(0)
         val invalid =
             listOf(
@@ -461,10 +469,13 @@ class SharedDetailRetentionArchiveTest {
             )
         val summaries = SqliteActivities(bridge) { at }.activitySummaries()
         for (bad in invalid) {
-            assertTrue(runCatching { SqliteDetailRetentionRepository.validate(bad) }.isFailure)
+            assertTrue(runCatching { SqliteDetailRetentionRepositoryV038.validate(bad) }.isFailure)
             assertTrue(runCatching { DetailRetentionArchiveJson.decode(element(bad)) }.isFailure)
         }
-        assertEquals(original.toString(), SqliteDetailRetentionRepository.exportData(db).toString())
+        assertEquals(
+            original.toString(),
+            SqliteDetailRetentionRepositoryV038.exportData(db).toString(),
+        )
         assertEquals(summaries, SqliteActivities(bridge) { at }.activitySummaries())
     }
 
@@ -499,7 +510,7 @@ class SharedDetailRetentionArchiveTest {
             }
         val before = rows()
         val oldZip = ByteArrayOutputStream()
-        RecordingArchive(context).exportTo(oldZip)
+        RecordingArchiveV038(context).exportTo(oldZip)
         var epoch = 0
         val lifecycle =
             SqliteDataLifecycle(
@@ -519,7 +530,7 @@ class SharedDetailRetentionArchiveTest {
                 offset += bytes.size
             }
         }
-        RecordingArchive(context).restoreFrom(ByteArrayInputStream(sharedZip.toByteArray()))
+        RecordingArchiveV038(context).restoreFrom(ByteArrayInputStream(sharedZip.toByteArray()))
         assertEquals(before, rows())
     }
 }

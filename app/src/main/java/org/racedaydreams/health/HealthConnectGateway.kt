@@ -23,7 +23,6 @@ import androidx.health.connect.client.time.TimeRangeFilter
 import java.time.Clock
 import java.time.Duration
 import java.time.Instant
-import java.time.ZoneOffset
 import kotlin.reflect.KClass
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -33,13 +32,11 @@ import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import kotlinx.datetime.toKotlinInstant
-import org.racedaydreams.data.DevelopmentStore
 import org.racedaydreams.data.SqliteBodyMeasurementsRepository
 import org.racedaydreams.domain.activity.ActivityLap
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.RunEnvironment
 import org.racedaydreams.domain.activity.SourceIdentity
-import org.racedaydreams.domain.body.BodyWeight
 import org.racedaydreams.domain.diagnostics.DiagnosticOutcome
 import org.racedaydreams.domain.health.HealthImportPolicy
 import org.racedaydreams.domain.health.HealthImportRepository
@@ -124,50 +121,6 @@ internal constructor(
         )
 
     fun settingsIntent(): Intent = Intent(HealthConnectClient.ACTION_HEALTH_CONNECT_SETTINGS)
-
-    /** Optional measurement feature; a completed bounded read replaces only its provider window. */
-    suspend fun syncWeights(store: DevelopmentStore) =
-        withContext(Dispatchers.IO) {
-            if (WEIGHT_PERMISSION !in grantedPermissions()) return@withContext
-            val end = clock.instant()
-            val start =
-                end.minus(
-                    Duration.ofDays(if (HISTORY_PERMISSION in grantedPermissions()) 84 else 29)
-                )
-            val weights = mutableListOf<BodyWeight>()
-            var page: String? = null
-            var pages = 0
-            do {
-                check(++pages <= MAX_PAGES) { "Weight history exceeds this import limit." }
-                val response =
-                    client.readRecords(
-                        ReadRecordsRequest(
-                            recordType = WeightRecord::class,
-                            timeRangeFilter = TimeRangeFilter.between(start, end),
-                            pageSize = 500,
-                            pageToken = page,
-                        )
-                    )
-                response.records.forEach { r ->
-                    weights.add(
-                        BodyWeight(
-                            "hc-weight:${r.metadata.id}",
-                            r.weight.inKilograms,
-                            r.time,
-                            r.zoneOffset ?: ZoneOffset.UTC,
-                            PROVIDER,
-                            r.metadata.id,
-                            r.metadata.dataOrigin.packageName,
-                        )
-                    )
-                }
-                page = response.pageToken
-            } while (page != null)
-            check(WEIGHT_PERMISSION in grantedPermissions()) {
-                "Weight permission changed; no measurements were replaced."
-            }
-            store.replaceWeightWindow(PROVIDER, start, end, weights)
-        }
 
     /** Body permissions are independent of exercise access. Stage every authorized page first. */
     suspend fun syncBodyMeasurements(store: SqliteBodyMeasurementsRepository): String =
@@ -648,9 +601,6 @@ internal constructor(
             state.lastSuccessAt,
         )
     }
-
-    /** Snapshot for the diagnostic export; never contains record IDs or provider cursors. */
-    internal fun diagnosticState(): HealthSyncState = stateStore.read()
 
     private suspend fun readSessions(
         start: Instant,

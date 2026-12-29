@@ -119,14 +119,6 @@ object StrengthVolume {
     fun attribution(): String =
         "One recorded working set is shared equally between its documented primary areas. Secondary involvement is shown separately as exposure, not added full sets. These are broad exercise classifications, not exact muscle stimulus or training stress. Warm-ups and drop-set stages are not counted as extra working sets. Unknown or changed exercise metadata remains unclassified."
 
-    /**
-     * How the direct and indirect region counts are made (0.25 decision 3.5), for the redesigned
-     * dashboards.
-     */
-    @JvmStatic
-    fun regionAttribution(): String =
-        "Each working set counts once for every muscle it trains directly, so one set of a squat counts for the glutes and the quadriceps. Muscle counts overlap and are not added together; your total is the number of working sets. Muscles that only assist are shown separately and are not treated as directly trained. Stretches and mobility work are not counted. These are exercise classifications, not measured muscle activity."
-
     @JvmStatic
     fun weekly(
         sessions: List<StrengthSession>,

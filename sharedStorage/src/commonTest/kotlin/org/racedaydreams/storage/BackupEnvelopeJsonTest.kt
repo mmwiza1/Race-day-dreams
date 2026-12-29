@@ -72,7 +72,10 @@ class BackupEnvelopeJsonTest {
     fun fullValidatorFailurePropagatesWithoutReturningInspectionOrExport() {
         val error = IllegalArgumentException("Invalid retained graph")
         assertSame(error, assertFails { BackupEnvelopeJson.inspect(bytes()) { throw error } })
-        assertSame(error, assertFails { BackupEnvelopeJson.encode(data(19), at) { throw error } })
+        assertSame(
+            error,
+            assertFails { BackupEnvelopeJson.encode({ data(19) }, at) { throw error } },
+        )
     }
 
     @Test
@@ -88,7 +91,7 @@ class BackupEnvelopeJsonTest {
             )
         var calls = 0
         val encoded =
-            BackupEnvelopeJson.encode(data, at) {
+            BackupEnvelopeJson.encode({ data }, at) {
                 calls++
                 assertEquals(data, it)
             }
@@ -206,7 +209,7 @@ class BackupEnvelopeJsonTest {
     @Test
     fun exportCarriesIntegrityAndAChangedOrRenamedFieldRejectsTheWholeFile() {
         val data = JsonObject(data(19) + mapOf("note" to JsonPrimitive("kept")))
-        val encoded = BackupEnvelopeJson.encode(data, at) {}.decodeToString()
+        val encoded = BackupEnvelopeJson.encode({ data }, at) {}.decodeToString()
         assertTrue(encoded.contains("\"integrity\":\"sha256:"))
         val renamed = encoded.replace("\"note\"", "\"notes\"")
         val error =
@@ -228,7 +231,7 @@ class BackupEnvelopeJsonTest {
         val pretty = data.toString().replace(",", ",\n  ")
         val doc =
             """{"format":"race-day-dreams-backup","version":19,"createdAt":"$at","data":$pretty,""" +
-                """"integrity":"${BackupEnvelopeJson.integrityOf(pretty)}"}"""
+                """"integrity":"${BackupEnvelopeJson.integrityOf(Json.parseToJsonElement(pretty))}"}"""
         assertEquals(19, inspect(doc.encodeToByteArray()).version)
     }
 
@@ -245,7 +248,7 @@ class BackupEnvelopeJsonTest {
                 }
             }
         try {
-            val encoded = BackupEnvelopeJson.encode(data(19), at) {}.decodeToString()
+            val encoded = BackupEnvelopeJson.encode({ data(19) }, at) {}.decodeToString()
             val edited = encoded.replace("\"climbing\":{}", "\"climbing\":{\"x\":1}")
             assertFailsWith<IllegalArgumentException> { inspect(edited.encodeToByteArray()) }
         } finally {

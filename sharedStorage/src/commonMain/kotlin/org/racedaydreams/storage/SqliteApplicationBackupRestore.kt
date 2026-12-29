@@ -18,27 +18,30 @@ internal class SqliteApplicationBackupRestore(
     /** Only a complete UserBackupDataJson inspection may supply this internal transaction step. */
     internal fun replaceValidated(parent: UserBackupDataJson.Snapshot) {
         database.transaction {
-            require(
+            if (
                 database
                     .query(
                         "SELECT 1 FROM recording_sessions WHERE state IN ('ACTIVE','PAUSED','RECOVERABLE') LIMIT 1"
                     )
-                    .isEmpty()
-            ) {
-                "Finish or recover the active recording before replacing app data."
-            }
-            require(
+                    .isNotEmpty()
+            )
+                throw RestoreRefusedException(
+                    "Finish or recover the active recording before replacing app data."
+                )
+            if (
                 database
                     .query(
                         "SELECT 1 FROM strength_executions WHERE state IN ('ACTIVE','PAUSED','RECOVERY_REQUIRED') LIMIT 1"
                     )
-                    .isEmpty()
-            ) {
-                "Finish or discard the unfinished gym workout before replacing app data."
-            }
-            require(!SqliteClimbing(database).hasDraft()) {
-                "Save or discard the unsaved bouldering session before replacing app data."
-            }
+                    .isNotEmpty()
+            )
+                throw RestoreRefusedException(
+                    "Finish or discard the unfinished gym workout before replacing app data."
+                )
+            if (SqliteClimbing(database).hasDraft())
+                throw RestoreRefusedException(
+                    "Save or discard the unsaved bouldering session before replacing app data."
+                )
             SqliteOwnedActivityRestore(database).requirePreserved(parent.core)
             val contextRestore = SqliteRecordedContextRestore(database)
             val contexts = contextRestore.preserve(parent.support)

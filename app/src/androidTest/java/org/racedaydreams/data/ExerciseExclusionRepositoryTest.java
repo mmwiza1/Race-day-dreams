@@ -3,21 +3,23 @@ package org.racedaydreams.data;
 import android.test.AndroidTestCase;
 
 import org.json.*;
+import org.racedaydreams.domain.strength.ExerciseExclusionRepository;
 import org.racedaydreams.domain.strength.ExerciseExclusionRepository.*;
+import org.racedaydreams.storage.SqliteStrengthChoices;
 
 import java.time.Instant;
 
 /** The actual shared database and backup section, including old reads and invalid-input safety. */
 @SuppressWarnings("deprecation")
 public final class ExerciseExclusionRepositoryTest extends AndroidTestCase {
-    private SqliteExerciseExclusionRepository repository;
-    private StrengthUserStore choices;
+    private ExerciseExclusionRepository repository;
+    private SqliteStrengthChoices choices;
 
     protected void setUp() throws Exception {
         super.setUp();
         new SqliteUserPreferencesRepository(getContext()).clear();
-        repository = new SqliteExerciseExclusionRepository(getContext());
-        choices = new StrengthUserStore(getContext());
+        repository = StorageHandles.SqliteExerciseExclusionRepository(getContext());
+        choices = StorageHandles.StrengthUserStore(getContext());
     }
 
     protected void tearDown() throws Exception {
@@ -31,7 +33,7 @@ public final class ExerciseExclusionRepositoryTest extends AndroidTestCase {
     }
 
     public void testExplicitExclusionIsReversibleWithoutChangingExistingChoicesOrEvidence() {
-        choices.save(new StrengthUserStore.Choice("bench-press", true, true));
+        choices.save(new SqliteStrengthChoices.Choice("bench-press", true, true));
         assertTrue(repository.exclusions().isEmpty());
         repository.exclude(bench());
         repository.exclude(bench());
@@ -46,20 +48,20 @@ public final class ExerciseExclusionRepositoryTest extends AndroidTestCase {
     }
 
     public void testCurrentChoicesSectionRoundTripAndOldVersionOneRead() throws Exception {
-        choices.save(new StrengthUserStore.Choice("bench-press", true, false));
+        choices.save(new SqliteStrengthChoices.Choice("bench-press", true, false));
         repository.exclude(bench());
         var db = ProfileDatabase.get(getContext()).getWritableDatabase();
-        var data = StrengthUserStore.exportData(db);
+        var data = StrengthUserStoreV038.exportData(db);
         assertEquals(2, data.getInt("version"));
-        StrengthUserStore.validate(data);
-        StrengthUserStore.clear(db);
-        StrengthUserStore.restore(db, data);
+        StrengthUserStoreV038.validate(data);
+        StrengthUserStoreV038.clear(db);
+        StrengthUserStoreV038.restore(db, data);
         assertEquals(bench(), repository.exclusions().get(0));
         data.put("version", 1);
         data.remove("exclusions");
-        StrengthUserStore.validate(data);
-        StrengthUserStore.clear(db);
-        StrengthUserStore.restore(db, data);
+        StrengthUserStoreV038.validate(data);
+        StrengthUserStoreV038.clear(db);
+        StrengthUserStoreV038.restore(db, data);
         assertTrue(repository.exclusions().isEmpty());
         assertTrue(choices.choices().get(0).favourite());
     }
@@ -68,7 +70,7 @@ public final class ExerciseExclusionRepositoryTest extends AndroidTestCase {
         repository.exclude(bench());
         var db = ProfileDatabase.get(getContext()).getWritableDatabase();
         for (int variant = 0; variant < 5; variant++) {
-            var data = StrengthUserStore.exportData(db);
+            var data = StrengthUserStoreV038.exportData(db);
             var section = data.getJSONObject("exclusions");
             if (variant == 0) data.put("version", 3);
             if (variant == 1) section.put("version", 2);
@@ -80,7 +82,7 @@ public final class ExerciseExclusionRepositoryTest extends AndroidTestCase {
             if (variant == 4)
                 section.getJSONArray("entries").getJSONObject(0).put("extra", "unrecognised");
             try {
-                StrengthUserStore.validate(data);
+                StrengthUserStoreV038.validate(data);
                 fail("Invalid future/corrupt data accepted");
             } catch (IllegalArgumentException expected) {
             }
@@ -91,12 +93,9 @@ public final class ExerciseExclusionRepositoryTest extends AndroidTestCase {
     public void testCompleteJsonBackupPreservesExclusionsAndRejectsCorruptionNonDestructively()
             throws Exception {
         repository.exclude(bench());
-        choices.save(new StrengthUserStore.Choice("bench-press", true, false));
+        choices.save(new SqliteStrengthChoices.Choice("bench-press", true, false));
         var manager =
-                new org.racedaydreams.portability.BackupManager(
-                        getContext(),
-                        new SqliteBackupRepository(getContext()),
-                        java.time.Clock.systemUTC());
+                new org.racedaydreams.data.BackupManager(getContext(), java.time.Clock.systemUTC());
         var output = new java.io.ByteArrayOutputStream();
         manager.exportTo(output);
         byte[] bytes = output.toByteArray();
@@ -121,7 +120,7 @@ public final class ExerciseExclusionRepositoryTest extends AndroidTestCase {
     }
 
     public void testRealVersionTwelveMigrationDoesNotReinterpretArchivedExercises() {
-        choices.save(new StrengthUserStore.Choice("bench-press", true, true));
+        choices.save(new SqliteStrengthChoices.Choice("bench-press", true, true));
         var helper = ProfileDatabase.get(getContext());
         var db = helper.getWritableDatabase();
         GymSchemaFixture.removeVersionFourteenTables(db);

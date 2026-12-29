@@ -187,15 +187,6 @@ object StrengthAnalytics {
         return Immutable.copyList(out)
     }
 
-    /**
-     * Headline record categories: heaviest load, bodyweight repetitions, duration and distance.
-     * Estimates and repetition-specific records are shown in detail but are not counted as new
-     * personal bests in summaries, matching [StrengthRecords.headline].
-     */
-    @JvmStatic
-    fun headlineCategory(category: String?): Boolean =
-        category != null && !category.startsWith("Estimated 1RM") && " × " !in category
-
     @JvmStatic
     fun hardLowerBodyDates(sessions: List<StrengthSession>): Set<LocalDate> =
         Immutable.copySet(

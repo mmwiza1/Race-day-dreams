@@ -9,7 +9,7 @@ import org.racedaydreams.domain.settings.PrimaryFocus;
 import org.racedaydreams.domain.settings.PrimaryFocusRepository;
 import org.racedaydreams.domain.settings.SettingsRepository;
 import org.racedaydreams.domain.strength.GymProgramme;
-import org.racedaydreams.portability.BackupManager;
+import org.racedaydreams.storage.SqliteLegacyGymProgrammes;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -71,13 +71,13 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
         settings.putSetting("starting.path", "record");
         focus.save(PrimaryFocus.STRENGTH);
         GymProgramme programme = programme();
-        GymProgrammeStore gym = new GymProgrammeStore(getContext());
+        SqliteLegacyGymProgrammes gym = StorageHandles.GymProgrammeStore(getContext());
         OlderGymBlocks.save(getContext(), programme);
         String draft = "{\"targetTime\":\"1:\",\"unfinished\":true}";
         SqliteUserPreferencesRepository profiles =
                 new SqliteUserPreferencesRepository(getContext());
         profiles.saveDraft(draft);
-        BackupManager manager = new BackupManager(getContext(), store);
+        BackupManager manager = new BackupManager(getContext());
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         manager.exportTo(output);
         byte[] snapshot = output.toByteArray();
@@ -127,10 +127,10 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
                         base.end(),
                         sessions,
                         base.tradeoffs());
-        GymProgrammeStore gym = new GymProgrammeStore(getContext());
+        SqliteLegacyGymProgrammes gym = StorageHandles.GymProgrammeStore(getContext());
         OlderGymBlocks.save(getContext(), programme);
         assertEquals(programme, gym.current());
-        BackupManager manager = new BackupManager(getContext(), store);
+        BackupManager manager = new BackupManager(getContext());
         ByteArrayOutputStream output = new ByteArrayOutputStream();
         manager.exportTo(output);
         OlderGymBlocks.stop(getContext());
@@ -142,11 +142,10 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
     public void testBackupWithoutExplicitFocusRestoresLegacyChoiceInsteadOfKeepingNewerFocus()
             throws Exception {
         settings.putSetting("starting.path", "hybrid");
-        BackupRepository backups = new SqliteBackupRepository(getContext());
-        JSONObject legacy = backups.exportUserData();
+        JSONObject legacy = new SqliteBackupRepository(getContext()).exportUserData();
         assertFalse(legacy.getJSONObject("settings").has("primary.focus"));
         focus.save(PrimaryFocus.STRENGTH);
-        backups.restoreUserData(legacy, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(legacy);
         assertNull(settings.getSetting("primary.focus"));
         assertEquals("hybrid", settings.getSetting("starting.path"));
         assertEquals(PrimaryFocus.HYBRID, focus.load().get());
@@ -164,9 +163,8 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
         }
         assertEquals(PrimaryFocus.RUNNING, focus.load().get());
 
-        BackupRepository backups = new SqliteBackupRepository(getContext());
         focus.save(PrimaryFocus.STRENGTH);
-        JSONObject snapshot = backups.exportUserData();
+        JSONObject snapshot = new SqliteBackupRepository(getContext()).exportUserData();
         focus.save(PrimaryFocus.HYBRID);
         settings.putSetting("retained", "before failed restore");
         db.execSQL(
@@ -174,7 +172,7 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
                     + " NEW.setting_key='primary.focus' BEGIN SELECT RAISE(ABORT, 'injected primary"
                     + " focus restore failure'); END");
         try {
-            backups.restoreUserData(snapshot, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(snapshot);
             fail("A focus restore failure must abort the complete replacement.");
         } catch (SQLiteException expected) {
             assertEquals(PrimaryFocus.HYBRID, focus.load().get());

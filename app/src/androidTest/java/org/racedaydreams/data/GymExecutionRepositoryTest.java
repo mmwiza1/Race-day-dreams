@@ -145,7 +145,7 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
 
     public void testPlannedFinishRetainsOriginalVersionDespiteCurrentProgrammeChange() {
         var original = programme(1, 80);
-        var programmes = new GymProgrammeStore(getContext());
+        var programmes = StorageHandles.GymProgrammeStore(getContext());
         OlderGymBlocks.save(getContext(), original);
         var prepared = GymWorkoutAdapter.fromProgramme(original, "planned-session");
         var engine =
@@ -160,7 +160,7 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
         OlderGymBlocks.save(getContext(), programme(2, 82.5));
         engine.saveSet("slot-0", set("actual", 6, 65), tick(1000));
         var finished = gym.finish(engine.finish(tick(2000), null, "Actuals", false), 1);
-        var link = new DevelopmentStore(getContext()).gymLinks().get("planned");
+        var link = StorageHandles.DevelopmentStore(getContext()).gymLinks().get("planned");
         assertEquals("programme:v1", link.versionKey());
         assertEquals("planned-session", link.prescribedSessionId());
         assertEquals(2, programmes.current().version());
@@ -175,15 +175,15 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
         assertEquals(1, count("strength_execution_sets"));
         coaching.deleteStrength("planned");
         assertNull(gym.load("planned"));
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         assertTrue(coaching.strength().isEmpty());
         assertEquals(2, programmes.versions().size());
         var features = new SqliteBackupRepository(getContext());
-        features.validateSnapshot(features.exportUserData());
+        features.validateSnapshot(new SqliteBackupRepository(getContext()).exportUserData());
     }
 
     public void testExactProgrammeLookupDoesNotHydrateUnrelatedHistoryOrChangeCurrent() {
-        var programmes = new GymProgrammeStore(getContext());
+        var programmes = StorageHandles.GymProgrammeStore(getContext());
         var original = programme(1, 80);
         OlderGymBlocks.save(getContext(), original);
         OlderGymBlocks.save(getContext(), programme(2, 82.5));
@@ -239,7 +239,7 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
             fail("The injected finalisation failure must abort.");
         } catch (SQLiteException expected) {
             assertTrue(coaching.strength().isEmpty());
-            assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+            assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
             assertEquals(staged, gym.load("failure"));
         } finally {
             db().execSQL("DROP TRIGGER reject_gym_association");
@@ -258,17 +258,16 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
         assertEquals(original, gym.load("edited"));
         assertEquals(changed, coaching.strength().get(0));
         rejects(() -> gym.finish(original.execution(), 1));
-        var backup = new FeatureStore(getContext()).exportUserData();
-        new FeatureStore(getContext()).restoreUserData(backup, false);
+        var backup = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertEquals(original, gym.load("edited"));
         assertEquals(changed, coaching.strength().get(0));
         coaching.deleteStrength("edited");
         assertNull(gym.load("edited"));
         assertTrue(coaching.strength().isEmpty());
         assertEquals(1, count("strength_workout_versions"));
-        new FeatureStore(getContext())
-                .backupRepository()
-                .validateSnapshot(new FeatureStore(getContext()).exportUserData());
+        new SqliteBackupRepository(getContext())
+                .validateSnapshot(new SqliteBackupRepository(getContext()).exportUserData());
     }
 
     public void testManualRepeatSourceCanBeEditedAndDeletedWithoutChangingFrozenTemplate() {
@@ -280,11 +279,12 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
         coaching.saveStrength(manual("source", "dumbbell-row", 24));
         assertEquals(repeat.definition(), gym.workout("repeat", 1));
         var features = new FeatureStore(getContext());
-        features.backupRepository().validateSnapshot(features.exportUserData());
+        new SqliteBackupRepository(getContext())
+                .validateSnapshot(new SqliteBackupRepository(getContext()).exportUserData());
         coaching.deleteStrength("source");
-        var backup = features.exportUserData();
-        features.backupRepository().validateSnapshot(backup);
-        features.restoreUserData(backup, false);
+        var backup = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).validateSnapshot(backup);
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertEquals(repeat.definition(), gym.workout("repeat", 1));
         assertTrue(gym.preferences().get(0).favourite());
         var engine =
@@ -298,7 +298,7 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
         gym.start(engine.snapshot());
         engine.saveSet("slot-0", set("new-actual", 5, 60), tick(1000));
         gym.finish(engine.finish(tick(2000), null, "Repeated intentions", false), 1);
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         assertEquals("bench-press", coaching.strength().get(0).exercises().get(0).exercise().id());
     }
 
@@ -308,7 +308,7 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
         var repeat = GymWorkoutAdapter.repeatActual("repeat", 1, NOW, "Repeat", source);
         gym.saveWorkout(repeat.definition(), repeat.source());
         var features = new FeatureStore(getContext());
-        JSONObject backup = features.exportUserData();
+        JSONObject backup = new SqliteBackupRepository(getContext()).exportUserData();
         var workout =
                 backup.getJSONObject("strengthEngine").getJSONArray("workouts").getJSONObject(0);
         var fake =
@@ -324,7 +324,7 @@ public final class GymExecutionRepositoryTest extends AndroidTestCase {
         var proof = workout.getJSONObject("sourceSnapshot");
         proof.put("definition", GymWorkoutJson.encode(fake));
         proof.put("originalSourceSlots", GymWorkoutJson.slots(fake.slots()));
-        rejects(() -> features.backupRepository().validateSnapshot(backup));
+        rejects(() -> new SqliteBackupRepository(getContext()).validateSnapshot(backup));
         assertEquals(repeat.definition(), gym.workout("repeat", 1));
         assertEquals(source, coaching.strength().get(0));
     }

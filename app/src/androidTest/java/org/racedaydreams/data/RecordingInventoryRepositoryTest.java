@@ -6,6 +6,7 @@ import android.test.AndroidTestCase;
 
 import org.racedaydreams.domain.recording.RunMetricsEngine;
 import org.racedaydreams.domain.storage.DetailRetention;
+import org.racedaydreams.storage.SqliteRecordingInventory;
 
 import java.time.Instant;
 
@@ -13,13 +14,13 @@ import java.time.Instant;
 public final class RecordingInventoryRepositoryTest extends AndroidTestCase {
     private static final Instant OLD = Instant.parse("2020-01-01T00:00:00Z");
     private SQLiteDatabase db;
-    private SqliteRecordingInventoryRepository repository;
+    private SqliteRecordingInventory repository;
 
     protected void setUp() throws Exception {
         super.setUp();
         new SqliteUserPreferencesRepository(getContext()).clear();
         db = ProfileDatabase.get(getContext()).getWritableDatabase();
-        repository = new SqliteRecordingInventoryRepository(getContext());
+        repository = StorageHandles.SqliteRecordingInventoryRepository(getContext());
     }
 
     protected void tearDown() throws Exception {
@@ -37,16 +38,16 @@ public final class RecordingInventoryRepositoryTest extends AndroidTestCase {
         store.start("inventory-real", OLD, 0, null, null);
         store.appendBatch(
                 "inventory-real", engine.points(), engine.events(), 0, 0, 2000000, "ACTIVE", null);
-        String activityId = store.finish(store.unfinished(), null, "rdd", false);
+        String activityId = store.finish(store.unfinished(), null, false);
         String payload = scalar("SELECT payload FROM activities WHERE id='" + activityId + "'");
         String point = scalar("SELECT payload FROM recording_points WHERE sequence=2000");
         long bestEfforts = count("best_efforts");
         assertTrue("The fixture must contain qualified PB evidence", bestEfforts > 0);
         String effort = scalar("SELECT payload FROM best_efforts ORDER BY id LIMIT 1");
         var inventory = repository.inspect();
-        assertFalse(inventory.unfinishedRecording());
-        assertEquals(1, inventory.recordings().size());
-        var row = inventory.recordings().get(0);
+        assertFalse(inventory.getUnfinishedRecording());
+        assertEquals(1, inventory.getRecordings().size());
+        var row = inventory.getRecordings().get(0);
         assertEquals(activityId, row.activityId());
         assertEquals("inventory-real", row.sourceRecordId());
         assertEquals(2001L, row.points());
@@ -56,7 +57,7 @@ public final class RecordingInventoryRepositoryTest extends AndroidTestCase {
                 1,
                 DetailRetention.preview(
                                 DetailRetention.Policy.LAST_24_MONTHS,
-                                inventory.recordings(),
+                                inventory.getRecordings(),
                                 Instant.parse("2026-11-05T00:00:00Z"),
                                 "test-epoch")
                         .recordings()
@@ -67,7 +68,7 @@ public final class RecordingInventoryRepositoryTest extends AndroidTestCase {
         assertEquals(bestEfforts, count("best_efforts"));
         assertEquals(effort, scalar("SELECT payload FROM best_efforts ORDER BY id LIMIT 1"));
         assertEquals(engine.points(), store.points("inventory-real"));
-        assertEquals(inventory.recordings(), repository.inspect().recordings());
+        assertEquals(inventory.getRecordings(), repository.inspect().getRecordings());
     }
 
     public void testAggregatesThousandsOfRowsWithoutDecodingOrHydratingPayloads() {
@@ -87,13 +88,13 @@ public final class RecordingInventoryRepositoryTest extends AndroidTestCase {
             db.endTransaction();
         }
         var result = repository.inspect();
-        assertEquals(1000, result.recordings().size());
-        assertEquals(5000L, result.usage().pointRows());
-        assertEquals(1L, result.usage().eventRows());
-        assertEquals(5000L * 6 + oversized.length(), result.usage().detailPayloadBytes());
-        assertEquals(1000L, result.usage().activityRows());
-        assertEquals(7000L, result.usage().activityPayloadBytes());
-        assertTrue(result.usage().databaseFileBytes() > 0);
+        assertEquals(1000, result.getRecordings().size());
+        assertEquals(5000L, result.getUsage().getPointRows());
+        assertEquals(1L, result.getUsage().getEventRows());
+        assertEquals(5000L * 6 + oversized.length(), result.getUsage().getDetailPayloadBytes());
+        assertEquals(1000L, result.getUsage().getActivityRows());
+        assertEquals(7000L, result.getUsage().getActivityPayloadBytes());
+        assertTrue(result.getUsage().getDatabaseFileBytes() > 0);
         assertEquals(5000L, count("recording_points"));
         assertEquals(1L, count("recording_events"));
     }
@@ -108,38 +109,38 @@ public final class RecordingInventoryRepositoryTest extends AndroidTestCase {
         for (String id : new String[] {"foreign", "orphan", "wrong-source", "paused"})
             detail("recording_points", id, 0, "opaque");
         var result = repository.inspect();
-        assertTrue(result.unfinishedRecording());
-        assertEquals(4, result.recordings().size());
+        assertTrue(result.getUnfinishedRecording());
+        assertEquals(4, result.getRecordings().size());
         assertTrue(
-                result.recordings().stream()
+                result.getRecordings().stream()
                         .filter(r -> r.sessionId().equals("orphan"))
                         .allMatch(r -> r.endedAt() == null && r.denseSamples() == null));
         assertTrue(
                 DetailRetention.preview(
                                 DetailRetention.Policy.LAST_24_MONTHS,
-                                result.recordings(),
+                                result.getRecordings(),
                                 Instant.parse("2026-11-05T00:00:00Z"),
                                 "test-epoch")
                         .recordings()
                         .isEmpty());
-        assertEquals(4L, result.usage().pointRows());
+        assertEquals(4L, result.getUsage().getPointRows());
     }
 
     public void testCutoffUsesConservativeSummaryUpperBoundAndEmptyUsageIsZero() {
         var empty = repository.inspect();
-        assertTrue(empty.recordings().isEmpty());
-        assertEquals(0L, empty.usage().detailPayloadBytes());
-        assertEquals(0L, empty.usage().activityRows());
+        assertTrue(empty.getRecordings().isEmpty());
+        assertEquals(0L, empty.getUsage().getDetailPayloadBytes());
+        assertEquals(0L, empty.getUsage().getActivityRows());
         session("boundary", "FINISHED", "at-boundary");
         activity("at-boundary", "boundary", "gpx", "summary");
         detail("recording_points", "boundary", 0, "é");
         var result = repository.inspect();
-        assertEquals(2L, result.usage().detailPayloadBytes());
-        assertEquals(OLD.plusMillis(1), result.recordings().get(0).endedAt());
+        assertEquals(2L, result.getUsage().getDetailPayloadBytes());
+        assertEquals(OLD.plusMillis(1), result.getRecordings().get(0).endedAt());
         assertTrue(
                 DetailRetention.preview(
                                 DetailRetention.Policy.LAST_24_MONTHS,
-                                result.recordings(),
+                                result.getRecordings(),
                                 OLD.plusMillis(1)
                                         .atOffset(java.time.ZoneOffset.UTC)
                                         .plusYears(2)

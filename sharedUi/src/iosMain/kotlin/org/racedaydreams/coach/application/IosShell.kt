@@ -360,8 +360,12 @@ internal class IosShell(
         nav.willMoveToParentViewController(null)
         nav.removeFromParentViewController()
         minimised = false
-        setBannerVisible(false)
-        presenter().presentViewController(nav, animated = true) { changed() }
+        presenter().presentViewController(nav, animated = true) {
+            // The control goes once the recording covers it. Removing it while it was still
+            // answering the tap could leave an animation running for good (REL-03).
+            if (!minimised) setBannerVisible(false)
+            changed()
+        }
     }
 
     override fun closeRecording(then: () -> Unit) {

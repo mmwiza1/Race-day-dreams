@@ -19,17 +19,17 @@ class SharedGymAssociationCommandsTest {
     private val day = LocalDate.of(2026, 11, 15)
     private val bench = ExerciseCatalog.definition("bench-press")!!.exercise()
     private lateinit var db: android.database.sqlite.SQLiteDatabase
-    private lateinit var original: SqliteGymAssociationRepository
+    private lateinit var original: SqliteGymAssociationRepositoryV038
     private lateinit var shared: SqliteGymAssociations
-    private lateinit var gym: SqliteGymExecutionRepository
+    private lateinit var gym: SqliteGymExecutionRepositoryV038
 
     @Before
     fun prepare() {
         TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
-        original = SqliteGymAssociationRepository(context)
+        original = SqliteGymAssociationRepositoryV038(context)
         shared = SqliteGymAssociations(AndroidSqlTestConnection(db)) { at.plusSeconds(10000) }
-        gym = SqliteGymExecutionRepository(context)
+        gym = SqliteGymExecutionRepositoryV038(context)
     }
 
     @After
@@ -148,7 +148,7 @@ class SharedGymAssociationCommandsTest {
 
     private fun install(authored: Boolean) {
         if (authored)
-            SqliteStrengthProgrammingRepository(context, Clock.fixed(at, ZoneOffset.UTC))
+            SqliteStrengthProgrammingRepositoryV038(context, Clock.fixed(at, ZoneOffset.UTC))
                 .activate(authored(), null, "activate", emptyList())
         else OlderGymBlocks.save(context, legacy())
     }
@@ -193,7 +193,7 @@ class SharedGymAssociationCommandsTest {
             install(authored)
             finish()
             val before = gym.load("actual")
-            val originalActuals = CoachingStore(context).strength()
+            val originalActuals = CoachingStoreV038(context).strength()
             val p = original.proposals("actual", at.plusSeconds(3)).single()
             assertEquals(listOf(p), shared.proposals("actual", at.plusSeconds(3)))
             assertEquals(authored, p.authored())
@@ -205,13 +205,13 @@ class SharedGymAssociationCommandsTest {
                 original.reviewCurrent("actual", at.plusSeconds(4)),
                 shared.reviewCurrent("actual", at.plusSeconds(4)),
             )
-            assertEquals(1, DevelopmentStore(context).gymLinks().size)
+            assertEquals(1, DevelopmentStoreV038(context).gymLinks().size)
             val keep = choice("keep", shared.reviewCurrent("actual", at.plusSeconds(4))!!, false)
             assertEquals(keep, original.decide(keep))
             assertEquals(keep, shared.decide(keep))
-            assertTrue(DevelopmentStore(context).gymLinks().isEmpty())
+            assertTrue(DevelopmentStoreV038(context).gymLinks().isEmpty())
             assertEquals(before, gym.load("actual"))
-            assertEquals(originalActuals, CoachingStore(context).strength())
+            assertEquals(originalActuals, CoachingStoreV038(context).strength())
         }
     }
 
@@ -236,7 +236,7 @@ class SharedGymAssociationCommandsTest {
             original.decide(choice("stale", other))
         }
         assertNull(shared.current("other"))
-        assertTrue(DevelopmentStore(context).gymLinks().isEmpty())
+        assertTrue(DevelopmentStoreV038(context).gymLinks().isEmpty())
     }
 
     @Test
@@ -247,7 +247,7 @@ class SharedGymAssociationCommandsTest {
         val p = shared.proposals("actual", at.plusSeconds(3)).single()
         shared.decide(choice("count", p))
         val edit = p.actual().copy(notes = "Athlete edited note")
-        CoachingStore(context).saveStrength(edit)
+        CoachingStoreV038(context).saveStrength(edit)
         assertThrows(IllegalArgumentException::class.java) {
             original.decide(choice("stale", p, false))
         }
@@ -286,7 +286,7 @@ class SharedGymAssociationCommandsTest {
             shared.decide(choice("count", p))
             val originalArchive =
                 GymAssociationArchiveJson.decode(
-                    SqliteGymAssociationRepository.exportData(db).toString()
+                    SqliteGymAssociationRepositoryV038.exportData(db).toString()
                 )
             assertEquals(originalArchive, shared.archive())
             val e = gym.load("actual")!!.execution()
@@ -305,7 +305,7 @@ class SharedGymAssociationCommandsTest {
                 mapOf("actual" to link),
                 if (authored) mapOf("authored:v1" to authored()) else emptyMap(),
             )
-            val backups = SqliteBackupRepository(context)
+            val backups = SqliteBackupRepositoryV038(context)
             val export = backups.exportUserData()
             backups.restoreUserData(export, false)
             assertEquals(originalArchive, shared.archive())
@@ -318,7 +318,7 @@ class SharedGymAssociationCommandsTest {
             backups.restoreUserData(backups.exportUserData(), false)
             assertEquals(keepArchive, shared.archive())
             assertEquals(2, keepArchive.decisions.size)
-            assertTrue(DevelopmentStore(context).gymLinks().isEmpty())
+            assertTrue(DevelopmentStoreV038(context).gymLinks().isEmpty())
         }
     }
 
@@ -344,7 +344,7 @@ class SharedGymAssociationCommandsTest {
                 .put("gymVersion", "legacy:v1")
                 .put("gymSession", "session")
                 .put("plannedDate", day.toString())
-        SqliteGymAssociationRepository.validate(
+        SqliteGymAssociationRepositoryV038.validate(
             org.json.JSONObject(payload),
             mapOf("actual" to gym.load("actual")!!.execution()),
             mapOf("actual" to p.actual()),
@@ -356,7 +356,7 @@ class SharedGymAssociationCommandsTest {
             GymAssociationArchiveJson.decode(nested).decisions,
         )
         assertNull(shared.current("actual"))
-        assertTrue(DevelopmentStore(context).gymLinks().isEmpty())
+        assertTrue(DevelopmentStoreV038(context).gymLinks().isEmpty())
     }
 
     @Test
@@ -372,7 +372,7 @@ class SharedGymAssociationCommandsTest {
             shared.decide(choice("count", p))
         }
         assertNull(original.current("actual"))
-        assertTrue(DevelopmentStore(context).gymLinks().isEmpty())
+        assertTrue(DevelopmentStoreV038(context).gymLinks().isEmpty())
         assertEquals(before, gym.load("actual"))
         db.rawQuery("SELECT COUNT(*) FROM strength_association_decisions", null).use {
             assertTrue(it.moveToFirst())

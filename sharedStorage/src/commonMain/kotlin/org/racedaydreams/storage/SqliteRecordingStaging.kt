@@ -120,10 +120,11 @@ class SqliteRecordingStaging(private val database: SqlDatabase) {
         val structured: Boolean,
     )
 
-    fun recovery(): Recovery? =
+    fun recovery(): Recovery? = unfinished()?.takeIf { it.state == "RECOVERABLE" }?.let(::summary)
+
+    /** What is retained of an unfinished recording, for the choice to save or discard it. */
+    fun summary(session: Session): Recovery =
         database.transaction {
-            val session =
-                unfinished()?.takeIf { it.state == "RECOVERABLE" } ?: return@transaction null
             val key = listOf(Text(session.id))
             val events = readRecordingEvents(database, session.id)
             Recovery(
@@ -148,15 +149,80 @@ class SqliteRecordingStaging(private val database: SqlDatabase) {
             if (expected.state != "RECOVERABLE" || unfinished() != expected) {
                 return@transaction false
             }
-            val key = listOf(Text(expected.id))
+            discardUnfinished(expected.id)
+        }
+
+    /**
+     * Removes an unfinished recording and what was staged with it; a saved run is never touched.
+     */
+    fun discardUnfinished(id: String): Boolean =
+        database.transaction {
+            val key = listOf(Text(id))
             database.execute(
-                "DELETE FROM recording_sessions WHERE id=? AND state='RECOVERABLE'",
+                "DELETE FROM recording_sessions WHERE id=? AND state IN ('ACTIVE','PAUSED','RECOVERABLE')",
                 key,
             )
+            if (database.query("SELECT changes()").single().single().sqlLong() == 0L)
+                return@transaction false
             database.execute("DELETE FROM coach_support WHERE kind='execution' AND id=?", key)
             database.execute("DELETE FROM release08 WHERE kind='origin' AND id=?", key)
             true
         }
+
+    /** Retained points from [from] on, in order; staging sequences have no gaps. */
+    fun points(id: String, from: Int = 0): List<RunMetricsEngine.Point> {
+        require(from >= 0)
+        return database
+            .query(
+                "SELECT sequence,payload FROM recording_points WHERE session_id=? AND sequence>=? ORDER BY sequence",
+                listOf(Text(id), Integer(from.toLong())),
+            )
+            .mapIndexed { index, row ->
+                check(row[0].sqlLong() == from.toLong() + index) { "Staged route sequence gap" }
+                RecordingPointJson.decode(row[1].sqlText())
+            }
+    }
+
+    data class Pause(val start: Long, val duration: Long, val metres: Double)
+
+    fun pauses(id: String): List<Pause> {
+        val points = points(id)
+        var start: Long? = null
+        return buildList {
+            for (event in readRecordingEvents(database, id)) {
+                if (event.type() in listOf("PAUSE", "AUTO_PAUSE")) start = event.monotonicMillis()
+                if (event.type() !in listOf("RESUME", "AUTO_RESUME", "FINISH")) continue
+                start?.let { at ->
+                    add(
+                        Pause(
+                            at,
+                            (event.monotonicMillis() - at).coerceAtLeast(0),
+                            points
+                                .lastOrNull { it.fix().monotonicMillis() <= at }
+                                ?.cumulativeMetres() ?: 0.0,
+                        )
+                    )
+                }
+                start = null
+            }
+        }
+    }
+
+    /** The activity a finished recording was saved as. */
+    fun savedActivity(id: String): String? =
+        database
+            .query("SELECT activity_id FROM recording_sessions WHERE id=?", listOf(Text(id)))
+            .singleOrNull()
+            ?.single()
+            ?.let { (it as? Text)?.value }
+
+    /** Saved recordings, newest first: their identity and start. */
+    fun finished(): List<Pair<String, String>> =
+        database
+            .query(
+                "SELECT id,started_at FROM recording_sessions WHERE state='FINISHED' ORDER BY started_at DESC"
+            )
+            .map { it[0].sqlText() to it[1].sqlText() }
 
     private fun nextSequence(table: String, id: String): Long {
         val max =
@@ -189,7 +255,8 @@ class SqliteRecordingStaging(private val database: SqlDatabase) {
 
     private fun writeExecution(id: String, payload: String?) {
         if (payload == null) return
-        StoredJson.objectValue(payload)
+        // The whole prescription is checked, so a run never continues on steps it cannot follow.
+        SupportArchiveJson.executionSteps(payload)
         database.execute(
             "INSERT OR REPLACE INTO coach_support(kind,id,payload) VALUES('execution',?,?)",
             listOf(Text(id), Text(payload)),

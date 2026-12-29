@@ -1,5 +1,6 @@
 package org.racedaydreams.data;
 
+import org.racedaydreams.storage.SqliteLegacyGymProgrammes;
 import android.content.ContentValues;
 import android.content.Context;
 
@@ -23,11 +24,11 @@ public final class OlderGymBlocks {
         var db = ProfileDatabase.get(context).getWritableDatabase();
         db.beginTransaction();
         try {
-            GymProgrammeStore.insert(db, programme);
+            GymProgrammeStoreV038.insert(db, programme);
             db.delete("gym_current", null, null);
             var row = new ContentValues();
             row.put("id", 1);
-            row.put("version_id", GymProgrammeStore.key(programme));
+            row.put("version_id", GymProgrammeStoreV038.key(programme));
             db.insertOrThrow("gym_current", null, row);
             db.setTransactionSuccessful();
         } finally {
@@ -151,10 +152,10 @@ public final class OlderGymBlocks {
             String evidence) {
         if (next != null) save(context, next);
         var decision =
-                new GymProgrammeStore.Decision(
+                new GymProgrammeStoreV038.Decision(
                         UUID.randomUUID().toString(),
-                        GymProgrammeStore.key(reviewed),
-                        GymProgrammeStore.key(next == null ? reviewed : next),
+                        GymProgrammeStoreV038.key(reviewed),
+                        GymProgrammeStoreV038.key(next == null ? reviewed : next),
                         session,
                         exercise,
                         next == null ? "KEEP" : "INCREASE",
@@ -162,7 +163,7 @@ public final class OlderGymBlocks {
                         Instant.now());
         var row = new ContentValues();
         row.put("id", decision.id());
-        row.put("payload", GymProgrammeStore.json(decision).toString());
+        row.put("payload", GymProgrammeStoreV038.json(decision).toString());
         ProfileDatabase.get(context)
                 .getWritableDatabase()
                 .insertOrThrow("gym_progression_decisions", null, row);

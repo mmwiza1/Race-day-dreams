@@ -223,16 +223,6 @@ fun NavGraphBuilder.strengthGraph(
         )
     }
 
-    composable("strength/history") {
-        StrengthScreen(
-            readState(),
-            model,
-            section = "history",
-            onLeave = { nav.popBackStack() },
-            openExercise = { nav.navigate(exerciseProgressRoute(it)) },
-        )
-    }
-
     composable("gym") {
         GymProgrammeScreen(
             readState(),

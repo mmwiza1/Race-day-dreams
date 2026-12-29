@@ -45,22 +45,6 @@ fun TrainingPlanScreen(
     )
 
 @Composable
-fun WorkoutCard(
-    state: CoachUiState,
-    workout: PlannedWorkout,
-    completed: Boolean,
-    open: () -> Unit,
-) =
-    SharedWorkoutCard(
-        state,
-        workout,
-        completed,
-        androidHomePresentation(state),
-        AndroidCoachCalendarDates,
-        open,
-    )
-
-@Composable
 fun PlannedWorkoutScreen(
     state: CoachUiState,
     model: CoachViewModel,

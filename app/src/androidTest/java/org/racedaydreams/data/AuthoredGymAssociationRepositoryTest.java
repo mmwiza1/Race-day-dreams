@@ -5,7 +5,7 @@ import android.test.AndroidTestCase;
 
 import org.json.JSONObject;
 import org.racedaydreams.domain.strength.*;
-import org.racedaydreams.portability.BackupManager;
+import org.racedaydreams.storage.BackupEnvelopeJson;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -46,7 +46,7 @@ public final class AuthoredGymAssociationRepositoryTest extends AndroidTestCase 
 
     public void testDiscoveryCountAndExplicitKeepPreserveActualsTargetsAndVersion() {
         var original = gym.load("actual");
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         var p = associations.proposals("actual", NOW).get(0);
         assertTrue(p.authored());
         assertEquals(programme.workouts().get(0), p.authoredPrescription());
@@ -56,11 +56,14 @@ public final class AuthoredGymAssociationRepositoryTest extends AndroidTestCase 
         assertEquals(count, associations.decide(count));
         assertEquals(
                 "authored:v1",
-                new DevelopmentStore(getContext()).gymLinks().get("actual").versionKey());
+                StorageHandles.DevelopmentStore(getContext())
+                        .gymLinks()
+                        .get("actual")
+                        .versionKey());
         assertTrue(associations.proposals("actual", NOW).isEmpty());
         var reviewed = associations.reviewCurrent("actual", NOW);
         associations.decide(choice("keep", reviewed, GymWorkoutAssociation.Choice.KEEP_EXTRA));
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         assertEquals(original, gym.load("actual"));
         assertEquals(programme, programmes.programme(programme.id(), 1));
         assertEquals(1, programmes.currentReference().revision());
@@ -93,7 +96,7 @@ public final class AuthoredGymAssociationRepositoryTest extends AndroidTestCase 
                                         GymWorkoutAssociation.Choice.COUNT_TOWARD_SESSION)));
         assertEquals(2, programmes.currentReference().revision());
         assertEquals(programme, programmes.programme(programme.id(), 1));
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
     }
 
     public void testEditedActualRequiresReviewAndKeepStillUsesHistoricalPrescription() {
@@ -127,7 +130,7 @@ public final class AuthoredGymAssociationRepositoryTest extends AndroidTestCase 
                 choice("reviewed-keep", fresh, GymWorkoutAssociation.Choice.KEEP_EXTRA));
         assertEquals(stored.execution(), gym.load("actual").execution());
         assertEquals(edited, new CoachingStore(getContext()).strength().get(0));
-        assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+        assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
         roundTrip();
         assertEquals(edited, new CoachingStore(getContext()).strength().get(0));
         assertEquals(
@@ -186,7 +189,7 @@ public final class AuthoredGymAssociationRepositoryTest extends AndroidTestCase 
             }
             assertNull(associations.current("actual"));
             assertEquals(0, countDecisions());
-            assertTrue(new DevelopmentStore(getContext()).gymLinks().isEmpty());
+            assertTrue(StorageHandles.DevelopmentStore(getContext()).gymLinks().isEmpty());
             assertEquals(GymExecution.Origin.FREE, gym.load("actual").execution().origin());
         } finally {
             db.execSQL("DROP TRIGGER fail_authored_choice");
@@ -283,10 +286,7 @@ public final class AuthoredGymAssociationRepositoryTest extends AndroidTestCase 
     }
 
     private BackupManager manager() {
-        return new BackupManager(
-                getContext(),
-                new SqliteBackupRepository(getContext()),
-                Clock.fixed(NOW, ZoneOffset.UTC));
+        return new BackupManager(getContext(), Clock.fixed(NOW, ZoneOffset.UTC));
     }
 
     private JSONObject envelope() throws Exception {
@@ -295,13 +295,20 @@ public final class AuthoredGymAssociationRepositoryTest extends AndroidTestCase 
         return new JSONObject(out.toString(StandardCharsets.UTF_8.name()));
     }
 
-    private static InputStream input(JSONObject value) {
+    /** Restamped, because org.json spells numbers differently: only the content is under test. */
+    private static InputStream input(JSONObject value) throws Exception {
+        value.put(
+                BackupEnvelopeJson.INTEGRITY,
+                BackupEnvelopeJson.integrityOf(
+                        kotlinx.serialization.json.Json.Default.parseToJsonElement(
+                                value.getJSONObject("data").toString())));
         return new ByteArrayInputStream(value.toString().getBytes(StandardCharsets.UTF_8));
     }
 
     private void roundTrip() {
         var backups = new SqliteBackupRepository(getContext());
-        backups.restoreUserData(backups.exportUserData(), false);
+        new SqliteBackupRepository(getContext())
+                .restoreUserData(new SqliteBackupRepository(getContext()).exportUserData());
     }
 
     private int countDecisions() {

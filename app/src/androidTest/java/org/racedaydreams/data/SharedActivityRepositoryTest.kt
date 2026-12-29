@@ -27,8 +27,8 @@ class SharedActivityRepositoryTest {
     private lateinit var db: SQLiteDatabase
     private lateinit var common: SqliteActivities
     private lateinit var commonResults: SqliteResults
-    private lateinit var original: SqliteActivityRepository
-    private lateinit var originalResults: SqliteResultRepository
+    private lateinit var original: SqliteActivityRepositoryV038
+    private lateinit var originalResults: SqliteResultRepositoryV038
     private lateinit var bridge: AndroidSqlTestConnection
 
     @Before
@@ -38,8 +38,8 @@ class SharedActivityRepositoryTest {
         bridge = AndroidSqlTestConnection(db)
         common = SqliteActivities(bridge) { Instant.parse("2026-11-15T12:00:00Z") }
         commonResults = SqliteResults(bridge)
-        original = SqliteActivityRepository(context)
-        originalResults = SqliteResultRepository(context)
+        original = SqliteActivityRepositoryV038(context)
+        originalResults = SqliteResultRepositoryV038(context)
     }
 
     @After
@@ -87,7 +87,7 @@ class SharedActivityRepositoryTest {
 
     @Test
     fun originalAndCommonRepositoriesShareActualsPbsAnnotationsAndShoes() {
-        SqliteShoeRepository(context)
+        SqliteShoeRepositoryV038(context)
             .saveShoe(Shoe("shoe", "Brand", "Daily", null, 0.0, false, null, true))
         original.upsertManualActivity(actual())
         assertEquals(original.activities(), common.activities())
@@ -121,7 +121,7 @@ class SharedActivityRepositoryTest {
         assertTrue(common.activities().isEmpty())
         assertTrue(originalResults.results().isEmpty())
         assertTrue(commonResults.results().isEmpty())
-        assertTrue(SqliteShoeRepository(context).shoes().isEmpty())
+        assertTrue(SqliteShoeRepositoryV038(context).shoes().isEmpty())
     }
 
     @Test
@@ -186,10 +186,16 @@ class SharedActivityRepositoryTest {
         points.forEachIndexed { index, point ->
             db.execSQL(
                 "INSERT INTO recording_points VALUES('raw',?,?)",
-                arrayOf<Any?>(index, RecordingStore.encode(point).toString()),
+                arrayOf<Any?>(index, RecordingStoreV038.encode(point).toString()),
             )
-            assertEquals(point, RecordingPointJson.decode(RecordingStore.encode(point).toString()))
-            assertEquals(point, RecordingStore.decode(JSONObject(RecordingPointJson.encode(point))))
+            assertEquals(
+                point,
+                RecordingPointJson.decode(RecordingStoreV038.encode(point).toString()),
+            )
+            assertEquals(
+                point,
+                RecordingStoreV038.decode(JSONObject(RecordingPointJson.encode(point))),
+            )
         }
         assertEquals(original.activitySummaries(), common.activitySummaries())
         assertTrue(common.activitySummaries().single().samples().isEmpty())
@@ -222,7 +228,7 @@ class SharedActivityRepositoryTest {
 
     @Test
     fun baselineReferencesKeepTheirObservationTimeWithoutCreatingActuals() {
-        val legacy = SqliteBaselineRepository(context)
+        val legacy = SqliteBaselineRepositoryV038(context)
         val fixed = Instant.parse("2026-11-15T12:00:00Z")
         val shared = SqliteBaselines(bridge) { fixed }
         val answers =
@@ -250,7 +256,7 @@ class SharedActivityRepositoryTest {
 
     @Test
     fun linkedAssessmentSharesLegacyTransactionAndRollback() {
-        val legacy = SqliteBaselineRepository(context)
+        val legacy = SqliteBaselineRepositoryV038(context)
         val shared =
             SqliteBaselines(bridge) { error("Actual assessment already includes completion time") }
         val actual = actual("assessment")
@@ -307,7 +313,7 @@ class SharedActivityRepositoryTest {
         assertTrue(common.activities().isEmpty())
         original.applyImport("health-connect", listOf(watch), emptyList(), "two")
         assertTrue(original.activities().isEmpty())
-        val restarted = SqliteActivityRepository(context)
+        val restarted = SqliteActivityRepositoryV038(context)
         restarted.applyImport("health-connect", listOf(watch), emptyList(), null)
         assertTrue(restarted.activities().isEmpty())
         assertTrue(common.activities().isEmpty())

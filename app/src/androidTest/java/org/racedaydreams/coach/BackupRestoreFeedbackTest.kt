@@ -20,7 +20,7 @@ import org.junit.Assert.*
 import org.junit.runner.RunWith
 import org.racedaydreams.data.*
 import org.racedaydreams.domain.climbing.ClimbingDraft
-import org.racedaydreams.portability.BackupManager
+import org.racedaydreams.data.BackupManager
 import org.racedaydreams.reminders.EveningReminders
 import org.racedaydreams.storage.SqliteClimbing
 
@@ -87,7 +87,7 @@ class BackupRestoreFeedbackTest {
     @Test
     fun aChangedAppBackupIsExplainedAndReplacesNothing() {
         setting("starting.path", "record")
-        file.outputStream().use { BackupManager(context, FeatureStore(context)).exportTo(it) }
+        file.outputStream().use { BackupManager(context).exportTo(it) }
         // Still well-formed JSON with a valid value, so only the integrity value can catch it.
         val original = file.readText()
         val changed = original.replaceFirst("\"record\"", "\"hybrid\"")
@@ -191,7 +191,7 @@ class BackupRestoreFeedbackTest {
 
     /** Everything a backup holds, except the alarm timetable the app rewrites at every start. */
     private fun snapshot(): String {
-        val data = JSONObject(FeatureStore(context).backupRepository().exportUserData().toString())
+        val data = JSONObject(SqliteBackupRepository(context).exportUserData().toString())
         data.optJSONObject("settings")?.remove("reminders.scheduled.v1")
         return data.toString()
     }

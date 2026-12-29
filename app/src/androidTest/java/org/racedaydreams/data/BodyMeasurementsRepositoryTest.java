@@ -5,7 +5,6 @@ import android.test.AndroidTestCase;
 import org.json.*;
 import org.racedaydreams.domain.body.*;
 import org.racedaydreams.domain.coaching.Immutable;
-import org.racedaydreams.portability.BackupManager;
 
 import java.time.*;
 import java.util.*;
@@ -57,7 +56,7 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
         assertEquals(h, reopened.heights(1, 0).get(0));
         assertEquals(w, reopened.weights().get(0));
         assertEquals(selected, reopened.preferences());
-        assertEquals(w, new DevelopmentStore(getContext()).weights().get(0));
+        assertEquals(w, StorageHandles.DevelopmentStore(getContext()).weights().get(0));
         assertTrue(new CoachingStore(getContext()).strength().isEmpty());
         assertTrue(new FeatureStore(getContext()).activities().isEmpty());
     }
@@ -145,7 +144,7 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
                         true, HeightUnit.INCHES, ProteinGuidance.Basis.from(w)));
         var before = body.heights(20, 0);
         var preferences = body.preferences();
-        var manager = new BackupManager(getContext(), new SqliteBackupRepository(getContext()));
+        var manager = new BackupManager(getContext());
         var output = new java.io.ByteArrayOutputStream();
         manager.exportTo(output);
         var envelope = new JSONObject(output.toString("UTF-8"));
@@ -172,7 +171,8 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
         assertTrue(body.heights(20, 0).isEmpty());
         assertEquals(BodyMeasurementsRepository.Preferences.defaults(), body.preferences());
         assertEquals(Immutable.list(w), body.weights());
-        var future = new JSONObject(envelope.toString()).put("version", BackupManager.VERSION + 1);
+        var future =
+                new JSONObject(envelope.toString()).put("version", BackupManagerV038.VERSION + 1);
         try {
             manager.restoreFrom(
                     new java.io.ByteArrayInputStream(
@@ -190,14 +190,14 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
         var w = weight("manual-weight", "manual", NOW);
         body.saveWeight(w);
         var backups = new SqliteBackupRepository(getContext());
-        var good = backups.exportUserData();
+        var good = new SqliteBackupRepository(getContext()).exportUserData();
         var malformed = new JSONObject(good.toString());
         malformed
                 .getJSONObject("bodyMeasurements")
                 .getJSONArray("heights")
                 .getJSONObject(0)
                 .put("metres", "1.78");
-        rejects(() -> backups.restoreUserData(malformed, false));
+        rejects(() -> new SqliteBackupRepository(getContext()).restoreUserData(malformed));
         assertEquals(Immutable.list(h), body.heights(20, 0));
         var db = ProfileDatabase.get(getContext()).getWritableDatabase();
         db.execSQL(
@@ -205,7 +205,7 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
                         + " RAISE(ABORT,'injected'); END");
         try {
             try {
-                backups.restoreUserData(good, false);
+                new SqliteBackupRepository(getContext()).restoreUserData(good);
                 fail("Expected rollback");
             } catch (android.database.sqlite.SQLiteException expected) {
             }
@@ -218,8 +218,8 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
 
     public void testSeventeenUpgradeRetainsExistingWeightAndMilestoneData() {
         var w = weight("legacy-weight", "manual", NOW);
-        new DevelopmentStore(getContext()).saveWeight(w);
-        new SqliteAchievementsRepository(getContext()).celebrations(true);
+        StorageHandles.DevelopmentStore(getContext()).saveWeight(w);
+        StorageHandles.SqliteAchievementsRepository(getContext()).celebrations(true);
         var helper = ProfileDatabase.get(getContext());
         var db = helper.getWritableDatabase();
         GymSchemaFixture.removeVersionEighteenTables(db);
@@ -228,7 +228,7 @@ public final class BodyMeasurementsRepositoryTest extends AndroidTestCase {
         db = helper.getWritableDatabase();
         assertEquals(26, db.getVersion());
         assertEquals(Immutable.list(w), body.weights());
-        assertTrue(new SqliteAchievementsRepository(getContext()).celebrations());
+        assertTrue(StorageHandles.SqliteAchievementsRepository(getContext()).celebrations());
         assertFalse(body.preferences().proteinEnabled());
         assertTrue(body.heights(20, 0).isEmpty());
     }

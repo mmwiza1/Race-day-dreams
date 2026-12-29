@@ -38,7 +38,7 @@ class RecordingCoordinationStoreTest : AndroidTestCase() {
                 step("Cool-down", WorkoutSegment.Kind.COOL_DOWN, 100.0),
             )
         val rows = JSONArray()
-        steps.forEach { rows.put(SupportStore.step(it)) }
+        steps.forEach { rows.put(SupportStoreV038.step(it)) }
         val contextSnapshot =
             JSONObject().put("version", 1).put("mode", "custom").put("steps", rows)
         val wall = Instant.parse("2026-10-01T00:00:00Z")
@@ -133,7 +133,7 @@ class RecordingCoordinationStoreTest : AndroidTestCase() {
             "Custom actual must not silently complete a plan",
             CoachingStore(context).responses().isEmpty(),
         )
-        val retained = SupportStore(context).get("execution", "coordination")!!
+        val retained = SupportStoreV038(context).get("execution", "coordination")!!
         assertEquals(expectedEvents, retained.getJSONArray("events").toString())
         assertEquals(id, retained.getString("activityId"))
         assertFalse(retained.getBoolean("interrupted"))
@@ -145,7 +145,7 @@ class RecordingCoordinationStoreTest : AndroidTestCase() {
         assertEquals(activity, requireNotNull(FeatureStore(context).activityDetail(id)))
         assertEquals(
             expectedEvents,
-            SupportStore(context)
+            SupportStoreV038(context)
                 .get("execution", "coordination")!!
                 .getJSONArray("events")
                 .toString(),

@@ -18,7 +18,6 @@ import org.racedaydreams.domain.strength.GymWorkoutDefinition;
 import org.racedaydreams.domain.strength.StrengthExercise;
 import org.racedaydreams.domain.strength.StrengthProgression;
 import org.racedaydreams.domain.strength.StrengthSession;
-import org.racedaydreams.portability.BackupManager;
 
 import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
@@ -86,7 +85,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
                         .get(0)
                         .kilograms(),
                 0);
-        var link = new DevelopmentStore(getContext()).gymLinks().get("planned-actual");
+        var link = StorageHandles.DevelopmentStore(getContext()).gymLinks().get("planned-actual");
         assertEquals("retained-programme:v1", link.versionKey());
         assertEquals("retained-session", link.prescribedSessionId());
     }
@@ -144,8 +143,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
             gym.saveWorkout(workout(), null);
             settings.putSetting("after legacy export", "discard this replace-only setting");
             old.put("version", version);
-            var summary = manager.restoreFrom(input(old));
-            assertEquals(version, summary.version());
+            manager.restoreFrom(input(old));
             assertEquals(
                     finished.execution().completedSession(),
                     new CoachingStore(getContext()).strength().get(0));
@@ -154,7 +152,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
             assertNull(settings.getSetting("after legacy export"));
             assertEquals(
                     "retained-programme:v1",
-                    new DevelopmentStore(getContext())
+                    StorageHandles.DevelopmentStore(getContext())
                             .gymLinks()
                             .get("planned-actual")
                             .versionKey());
@@ -416,7 +414,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
                 serializedLength > 270000);
         assertTrue(
                 "The original typed row must remain within the actual SQLite limit.",
-                rawBytes <= SqliteGymExecutionRepository.MAX_ROW_BYTES);
+                rawBytes <= SqliteGymExecutionRepositoryV038.MAX_ROW_BYTES);
 
         var initial =
                 GymExecutionEngine.start(
@@ -522,7 +520,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
         assertTrue(
                 "The retained-history fixture must exceed the old8MiB ceiling.",
                 bytes.length > 8 * 1024 * 1024);
-        assertTrue(bytes.length <= BackupManager.MAX_BYTES);
+        assertTrue(bytes.length <= BackupManagerV038.MAX_BYTES);
         long heapAfterExport = usedHeap();
         manager.restoreFrom(new ByteArrayInputStream(bytes));
         assertEquals(450, new CoachingStore(getContext()).strength().size());
@@ -580,8 +578,8 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
                 rowBytes = cursor.getLong(0);
             }
             assertTrue(rowBytes > 0);
-            assertTrue(rowBytes <= SqliteGymExecutionRepository.MAX_ROW_BYTES);
-            rowCount = (int) (BackupManager.MAX_BYTES / rowBytes) + 1;
+            assertTrue(rowBytes <= SqliteGymExecutionRepositoryV038.MAX_ROW_BYTES);
+            rowCount = (int) (BackupManagerV038.MAX_BYTES / rowBytes) + 1;
             assertTrue("The fixture must fit the supported workout-count bound.", rowCount < 10000);
             for (int index = 1; index < rowCount; index++) {
                 String id = String.format(java.util.Locale.ROOT, "overflow-%04d", index);
@@ -602,7 +600,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
             retainedBytes = cursor.getLong(0);
             assertEquals(rowCount, cursor.getInt(1));
         }
-        assertTrue(retainedBytes > BackupManager.MAX_BYTES);
+        assertTrue(retainedBytes > BackupManagerV038.MAX_BYTES);
         settings.putSetting("oversized-export-sentinel", "retained");
         var destination = new ByteArrayOutputStream();
         try {
@@ -611,7 +609,10 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
         } catch (IOException expected) {
             assertEquals(0, destination.size());
             assertTrue(expected.getCause() instanceof IllegalArgumentException);
-            assertTrue(expected.getCause().getMessage().contains("retained gym data"));
+            assertTrue(
+                    expected.getCause()
+                            .getMessage()
+                            .contains("strength data exceeds the backup size"));
         }
         assertEquals("retained", settings.getSetting("oversized-export-sentinel"));
         assertEquals(100, gym.workout("overflow-0000", 1).slots().size());
@@ -802,7 +803,7 @@ public final class GymExecutionBackupTest extends AndroidTestCase {
         gym = new SqliteGymExecutionRepository(getContext());
         settings = new SqliteSettingsRepository(getContext());
         backups = new SqliteBackupRepository(getContext());
-        manager = new BackupManager(getContext(), backups);
+        manager = new BackupManager(getContext());
     }
 
     private void resetDatabase() {

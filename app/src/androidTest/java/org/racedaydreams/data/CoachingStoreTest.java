@@ -194,9 +194,9 @@ public final class CoachingStoreTest extends AndroidTestCase {
         var response =
                 new RunExecution("external-pending-reimport", "workout", v.id(), null, null, "");
         coaching.saveResponse(response);
-        var backup = features.exportUserData();
-        FeatureStore.validateUserData(backup);
-        features.restoreUserData(backup, false);
+        var backup = new SqliteBackupRepository(getContext()).exportUserData();
+        FeatureStoreV038.validateUserData(backup);
+        new SqliteBackupRepository(getContext()).restoreUserData(backup);
         assertEquals(v, coaching.current());
         assertEquals(strength().exercises(), coaching.strength().get(0).exercises());
         assertEquals(response, coaching.responses().get(0));
@@ -206,7 +206,7 @@ public final class CoachingStoreTest extends AndroidTestCase {
                 .getJSONObject(0)
                 .put("version_id", "missing");
         try {
-            features.restoreUserData(invalid, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(invalid);
             fail("Invalid graph must fail before changes");
         } catch (IllegalArgumentException expected) {
             assertEquals(v, coaching.current());
@@ -216,9 +216,9 @@ public final class CoachingStoreTest extends AndroidTestCase {
 
     public void testLegacyBackupClearsCoachingWithoutCorruption() throws Exception {
         coaching.saveCurrent(version());
-        JSONObject legacy = features.exportUserData();
+        JSONObject legacy = new SqliteBackupRepository(getContext()).exportUserData();
         legacy.remove("coaching");
-        features.restoreUserData(legacy, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(legacy);
         assertNull(coaching.current());
         assertTrue(coaching.versions().isEmpty());
     }
@@ -300,8 +300,8 @@ public final class CoachingStoreTest extends AndroidTestCase {
             db.execSQL("DROP TABLE pb_acknowledgements");
             db.execSQL("DROP TABLE strength_user_state");
             db.execSQL("DROP TABLE coach_evidence");
-            CoachingStore.clear(db);
-            for (String table : CoachingStore.TABLES) db.execSQL("DROP TABLE " + table);
+            CoachingStoreV038.clear(db);
+            for (String table : CoachingStoreV038.TABLES) db.execSQL("DROP TABLE " + table);
             db.setVersion(3);
         }
         assertEquals(shoe, features.shoes().get(0));

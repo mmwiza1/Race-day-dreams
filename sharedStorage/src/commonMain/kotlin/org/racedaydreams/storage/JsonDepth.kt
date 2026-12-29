@@ -2,7 +2,8 @@ package org.racedaydreams.storage
 
 /**
  * Refuses JSON nested far deeper than anything the app writes, before the parser sees it
- * (CVE-2026-135271 in the JSON library; the fixed version needs a newer Kotlin).
+ * (CVE-2026-135271). Since 1.12.0 the JSON library itself refuses very deep nesting, which covers
+ * every other reader. This earlier, lower limit stays for text that comes from outside the app.
  */
 object JsonDepth {
     const val MAX = 64

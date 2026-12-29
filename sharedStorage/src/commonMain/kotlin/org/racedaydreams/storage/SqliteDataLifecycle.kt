@@ -6,8 +6,8 @@ import org.racedaydreams.domain.time.Instant
 /**
  * Application-owned lifecycle composition. Create ONE per application database and route all its
  * backup/restore/retention actions through it. Blocking IO belongs on the host's IO executor.
- * Native UI remains disabled until the real application uses this owner instead of direct kernels.
- * A scoped backup callback must finish copying before returning; its private source then closes.
+ * Android's application uses it directly (ARCH-03, 0.39). A scoped backup callback must finish
+ * copying before returning; its private source then closes.
  */
 class SqliteDataLifecycle(
     private val database: SqlDatabase,
@@ -23,6 +23,9 @@ class SqliteDataLifecycle(
 
     fun retentionPreferences(): DetailRetention.Preferences =
         operations.review { SqliteRetentionPreferences(database).load() }
+
+    /** What was cleaned from a recording, or null while its detail is retained. */
+    fun removal(sessionId: String) = SqliteRecordingDetailReceipts(database).removal(sessionId)
 
     fun inventory(): SqliteRecordingInventory.Inventory = operations.review { inventory.inspect() }
 
@@ -82,8 +85,6 @@ class SqliteDataLifecycle(
             }
         }
 
-    // Intentionally not exported to the Native UI. Host composition and final destructive-flow
-    // acceptance remain required; an approval by itself must never remove training evidence.
-    internal fun cleanOne(approval: DetailRetention.Approval, id: String, now: Instant) =
+    fun cleanOne(approval: DetailRetention.Approval, id: String, now: Instant) =
         SqliteRecordingDetailCleanup(database, operations).cleanOne(approval, id, now)
 }

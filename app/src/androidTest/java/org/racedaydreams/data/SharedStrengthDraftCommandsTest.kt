@@ -94,8 +94,8 @@ class SharedStrengthDraftCommandsTest {
     private val context = ApplicationProvider.getApplicationContext<android.content.Context>()
     private lateinit var shared: SqliteStrengthDrafts
     private lateinit var records: SqliteStrengthProgrammingRecords
-    private lateinit var original: SqliteStrengthProgrammingRepository
-    private lateinit var concrete: SqliteConcreteStrengthProgrammeDraftRepository
+    private lateinit var original: SqliteStrengthProgrammingRepositoryV038
+    private lateinit var concrete: SqliteConcreteStrengthProgrammeDraftRepositoryV038
     private lateinit var db: android.database.sqlite.SQLiteDatabase
 
     @Before
@@ -105,8 +105,8 @@ class SharedStrengthDraftCommandsTest {
         val bridge = AndroidSqlTestConnection(db)
         shared = SqliteStrengthDrafts(bridge)
         records = SqliteStrengthProgrammingRecords(bridge)
-        original = SqliteStrengthProgrammingRepository(context)
-        concrete = SqliteConcreteStrengthProgrammeDraftRepository(context)
+        original = SqliteStrengthProgrammingRepositoryV038(context)
+        concrete = SqliteConcreteStrengthProgrammeDraftRepositoryV038(context)
     }
 
     @After
@@ -191,7 +191,9 @@ class SharedStrengthDraftCommandsTest {
             original.customExercise(c.exercise().id()),
         )
         val originalLogging = fromLogging.copy(name = "Original logging edit")
-        assertTrue(SqliteStrengthProgrammingRepository.updateLoggingDefinition(db, originalLogging))
+        assertTrue(
+            SqliteStrengthProgrammingRepositoryV038.updateLoggingDefinition(db, originalLogging)
+        )
         assertEquals(
             changed.copy(exercise = originalLogging),
             records.customExercise(c.exercise().id()),
@@ -239,7 +241,7 @@ class SharedStrengthDraftCommandsTest {
             )
         db.beginTransaction()
         try {
-            SqliteStrengthProgrammingRepository.restore(db, validated)
+            SqliteStrengthProgrammingRepositoryV038.restore(db, validated)
             db.setTransactionSuccessful()
         } finally {
             db.endTransaction()

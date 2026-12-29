@@ -8,11 +8,12 @@ import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.*
 import org.racedaydreams.data.*
 import org.racedaydreams.domain.storage.DetailRetention
+import org.racedaydreams.storage.SqliteRecordingInventory
 
 data class StorageManagementState(
     val busy: Boolean = true,
     val preferences: DetailRetention.Preferences = DetailRetention.Preferences.existing(),
-    val inventory: SqliteRecordingInventoryRepository.Inventory? = null,
+    val inventory: SqliteRecordingInventory.Inventory? = null,
     val preview: DetailRetention.Preview? = null,
     val error: String? = null,
     val notice: String? = null,
@@ -20,8 +21,7 @@ data class StorageManagementState(
 
 /** Explicit foreground operations only. No periodic worker or competing recording engine. */
 class StorageManagementViewModel(app: Application) : AndroidViewModel(app) {
-    private val repository = SqliteDetailRetentionRepository(app)
-    private val inventory = SqliteRecordingInventoryRepository(app)
+    private val storage = AndroidDataLifecycle.of(app)
     private val mutable = MutableStateFlow(StorageManagementState())
     val state: StateFlow<StorageManagementState> = mutable.asStateFlow()
     private var operation: Job? = null
@@ -56,31 +56,31 @@ class StorageManagementViewModel(app: Application) : AndroidViewModel(app) {
     private fun snapshot(notice: String? = null) =
         StorageManagementState(
             false,
-            repository.preferences(),
-            inventory.inspect(),
+            storage.retentionPreferences(),
+            storage.inventory(),
             notice = notice,
         )
 
     fun refresh() = command { snapshot() }
 
     fun choose(policy: DetailRetention.Policy) = command {
-        repository.acknowledge(policy, Instant.now())
+        storage.acknowledgeRetention(policy, Instant.now())
         snapshot("Retention choice saved. No recording detail has been removed.")
     }
 
     fun preview() = command {
-        val preferences = repository.preferences()
-        val result = repository.preview(preferences.policy(), Instant.now())
+        val preferences = storage.retentionPreferences()
+        val result = storage.previewCleanup(preferences.policy(), Instant.now())
         snapshot().copy(preview = result)
     }
 
     fun cleanup() = command {
         val preview = mutable.value.preview ?: error("Review a fresh preview before cleanup.")
-        val approval = repository.approve(preview, Instant.now())
+        val approval = storage.approveCleanup(preview, Instant.now())
         var batches = 0
         for (recording in approval.preview().recordings()) {
             currentCoroutineContext().ensureActive()
-            if (repository.cleanOne(approval, recording.sessionId(), Instant.now())) batches++
+            if (storage.cleanOne(approval, recording.sessionId(), Instant.now())) batches++
             mutable.update {
                 it.copy(
                     notice =

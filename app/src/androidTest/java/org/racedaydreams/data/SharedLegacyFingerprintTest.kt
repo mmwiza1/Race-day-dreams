@@ -189,9 +189,9 @@ class SharedLegacyFingerprintTest {
         try {
             val db = ProfileDatabase.get(context).writableDatabase
             val actual = session("Original / source")
-            CoachingStore(context).saveStrength(actual)
+            CoachingStoreV038(context).saveStrength(actual)
             val repeat = GymWorkoutAdapter.repeatActual("repeat", 1, at, "Repeat", actual)
-            val original = SqliteGymExecutionRepository(context)
+            val original = SqliteGymExecutionRepositoryV038(context)
             original.saveWorkout(repeat.definition(), repeat.source())
             fun payload(): String =
                 db.rawQuery(

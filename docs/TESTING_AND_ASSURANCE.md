@@ -131,6 +131,7 @@ classifications, missed dependencies and real faults it could have missed. **The
 
 - [Plan](assurance/PLAN.md): modules, athletes, linked features, planted faults.
 - [Inventory](assurance/INVENTORY.md) and [the list](assurance/coverage.csv): every feature, page and journey with its last evidence.
+- [Real gym sessions](assurance/REFERENCE_WORKOUTS.md) to compare generated workouts with.
 - [When to recommend it](assurance/WHEN_TO_RECOMMEND.md) and [the record of assessments and deferrals](assurance/RECORD.md).
 
 Duties of every agent:

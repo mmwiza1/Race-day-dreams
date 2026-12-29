@@ -10,7 +10,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -37,67 +36,6 @@ fun DisciplineGlyphDisc(discipline: Discipline, glyph: Glyph, size: Dp = 40.dp) 
     ) {
         GlyphIcon(glyph, discipline.onContainer(), size * 0.55f)
     }
-}
-
-/**
- * One recorded figure led by its value: a small hue dot and label, then the value in a bold, large
- * style. The dot marks which measure it is (distance, time, pace, heart rate); it never means a
- * result is good or bad. Label and value are read together.
- */
-@Composable
-fun MeasureFigure(
-    label: String,
-    value: String,
-    hue: ChartHue,
-    modifier: Modifier = Modifier,
-    large: Boolean = false,
-) {
-    val tones = chartAccent(hue)
-    Column(
-        modifier.semantics(mergeDescendants = true) {},
-        verticalArrangement = Arrangement.spacedBy(2.dp),
-    ) {
-        Row(
-            verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.spacedBy(8.dp),
-        ) {
-            Box(
-                Modifier.size(8.dp)
-                    .clip(CircleShape)
-                    .background(tones.strong)
-                    .clearAndSetSemantics {}
-            )
-            Text(
-                label,
-                style = MaterialTheme.typography.labelLarge,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-        Text(
-            value,
-            style =
-                if (large) MaterialTheme.typography.displaySmall
-                else MaterialTheme.typography.headlineSmall,
-            fontWeight = FontWeight.Bold,
-            color = MaterialTheme.colorScheme.onSurface,
-        )
-    }
-}
-
-/** Figures side by side with equal width; stacked at 150% text and above so nothing truncates. */
-@Composable
-fun MeasureFigureRow(figures: List<Triple<String, String, ChartHue>>) {
-    if (figures.isEmpty()) return
-    if (LocalDensity.current.fontScale >= 1.5f)
-        Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
-            figures.forEach { (label, value, hue) -> MeasureFigure(label, value, hue) }
-        }
-    else
-        Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(20.dp)) {
-            figures.forEach { (label, value, hue) ->
-                MeasureFigure(label, value, hue, Modifier.weight(1f))
-            }
-        }
 }
 
 /** A short, plain-text tag such as "Fastest" beside a figure; meaning is in the words. */

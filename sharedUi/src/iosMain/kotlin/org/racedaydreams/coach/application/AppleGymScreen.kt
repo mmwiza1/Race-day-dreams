@@ -116,7 +116,7 @@ internal fun AppleGymScreen(
                     GymRestControls(
                         prefs = state.restPreferences,
                         timer = state.restTimer,
-                        prescribedRestSeconds = model.restSuggestion(slot),
+                        prescribedRestSeconds = model.preparation.restSuggestion(slot),
                         enabled = enabled,
                         notificationExplanation =
                             "Rest never blocks your next set. Completion alerts follow your iPhone notification settings.",

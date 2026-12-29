@@ -390,7 +390,36 @@ final class ProfileDatabase extends SQLiteOpenHelper {
                 "CREATE INDEX strength_association_target ON"
                         + " strength_association_targets(programme_key,session_id)");
         // V12_SCHEMA_END
-        SqliteGymAssociationRepository.rebuildProjection(db);
+        rebuildAssociationTargets(db);
+    }
+
+    /** Links saved before version 12 keep the session they were made for. */
+    private static void rebuildAssociationTargets(SQLiteDatabase db) {
+        try (var rows =
+                db.rawQuery(
+                        "SELECT id,payload FROM coach_evidence WHERE kind='STRENGTH_LINK'", null)) {
+            while (rows.moveToNext()) {
+                var link = new org.json.JSONObject(rows.getString(1));
+                var target = new android.content.ContentValues();
+                target.put("actual_id", rows.getString(0));
+                target.put("programme_key", savedText(link, "gymVersion"));
+                target.put("session_id", savedText(link, "gymSession"));
+                target.put("planned_date", savedText(link, "plannedDate"));
+                target.putNull("decision_id");
+                db.insertWithOnConflict(
+                        "strength_association_targets",
+                        null,
+                        target,
+                        SQLiteDatabase.CONFLICT_REPLACE);
+            }
+        } catch (org.json.JSONException unreadable) {
+            throw new IllegalArgumentException("Saved data is invalid.", unreadable);
+        }
+    }
+
+    private static String savedText(org.json.JSONObject row, String key)
+            throws org.json.JSONException {
+        return !row.has(key) || row.isNull(key) ? null : row.getString(key);
     }
 
     private static void migrateTwelveToThirteen(SQLiteDatabase db) {

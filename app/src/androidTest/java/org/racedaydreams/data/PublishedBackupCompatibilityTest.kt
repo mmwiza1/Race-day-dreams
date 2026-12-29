@@ -12,7 +12,7 @@ import org.junit.*
 import org.junit.Assert.*
 import org.junit.runner.RunWith
 import org.racedaydreams.domain.strength.GymExecution
-import org.racedaydreams.portability.BackupManager
+import org.racedaydreams.data.BackupManager
 import org.racedaydreams.storage.SqliteActivities
 import org.racedaydreams.storage.SqliteClimbing
 
@@ -31,11 +31,11 @@ class PublishedBackupCompatibilityTest {
 
     private fun asset(name: String) = instrumentation.context.assets.open(name).use { it.readBytes() }
 
-    private fun data() = JSONObject(FeatureStore(context).exportUserData().toString())
+    private fun data() = JSONObject(SqliteBackupRepository(context).exportUserData().toString())
 
     @Test
     fun anAppBackupFrom028RestoresAndRoundTrips() {
-        val manager = BackupManager(context, FeatureStore(context))
+        val manager = BackupManager(context)
         manager.restoreFrom(ByteArrayInputStream(asset("backup-0.28.json")))
         assertRestored()
         val restored = data()
@@ -66,7 +66,7 @@ class PublishedBackupCompatibilityTest {
         val altered = text.replace("Upgrade Half", "Upgrade Full")
         assertNotEquals(text, altered)
         assertThrows(IOException::class.java) {
-            BackupManager(context, FeatureStore(context))
+            BackupManager(context)
                 .restoreFrom(ByteArrayInputStream(altered.toByteArray()))
         }
         assertEquals(before, data().toString())

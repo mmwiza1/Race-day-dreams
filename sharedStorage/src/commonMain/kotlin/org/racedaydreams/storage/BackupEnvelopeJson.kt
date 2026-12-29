@@ -6,6 +6,9 @@ import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.storage.StoredJson.exactLong
 import org.racedaydreams.storage.StoredJson.string
 
+/** A refusal whose message is written for the person restoring; nothing has been changed. */
+class RestoreRefusedException(message: String) : IllegalArgumentException(message)
+
 /**
  * Supported root1–19 file envelope. A COMPLETE snapshot validator is mandatory: this boundary does
  * not implement replacement, raw archive restoration, consent or section-level graph validation.
@@ -20,18 +23,14 @@ object BackupEnvelopeJson {
     data class Checked<T>(val version: Int, val createdAt: Instant, val snapshot: T)
 
     fun <T> inspect(bytes: ByteArray, validateSnapshot: (JsonObject) -> T): Checked<T> {
-        require(bytes.size <= MAX_BYTES) { "The backup exceeds the supported 32 MiB limit." }
-        // Android JSONTokener accepts one UTF-8 BOM at the beginning of an imported document.
-        val text = bytes.decodeToString(throwOnInvalidSequence = true).removePrefix("\uFEFF")
-        complexity(text)
-        StoredJsonSyntax(text, 32, Int.MAX_VALUE, MAX_STRING_CHARACTERS, ::invalid).validate()
-        val envelope = Json.parseToJsonElement(text) as? JsonObject ?: invalid("root object")
-        require(envelope.keys == BASE_KEYS || envelope.keys == BASE_KEYS + INTEGRITY) {
+        accept(bytes.size <= MAX_BYTES) { "The backup exceeds the supported 32 MiB limit." }
+        val envelope = envelope(bytes)
+        accept(envelope.keys == BASE_KEYS || envelope.keys == BASE_KEYS + INTEGRITY) {
             "This backup contains missing or unsupported envelope fields."
         }
-        require(envelope.string("format") == FORMAT) { "This is not a Race Day Dreams backup." }
+        accept(envelope.string("format") == FORMAT) { "This is not a Race Day Dreams backup." }
         val version = envelope.exactLong("version")
-        require(version in 1..VERSION.toLong()) {
+        accept(version in 1..VERSION.toLong()) {
             "This backup version is not supported by this app."
         }
         val data = envelope["data"] as? JsonObject ?: invalid("data object")
@@ -40,7 +39,7 @@ object BackupEnvelopeJson {
         checkIntegrity(envelope)
         for ((minimum, sections) in requiredSections) {
             if (version >= minimum)
-                for (section in sections) require(section in data) {
+                for (section in sections) accept(section in data) {
                     "This backup is missing its $section section."
                 }
         }
@@ -48,38 +47,54 @@ object BackupEnvelopeJson {
         return Checked(version.toInt(), createdAt, validateSnapshot(data))
     }
 
+    /** The text of the file is let go when this returns: the checks that follow need the memory. */
+    private fun envelope(bytes: ByteArray): JsonObject {
+        // Android JSONTokener accepts one UTF-8 BOM at the beginning of an imported document.
+        val text = bytes.decodeToString(throwOnInvalidSequence = true).removePrefix("\uFEFF")
+        complexity(text)
+        StoredJsonSyntax(text, 32, Int.MAX_VALUE, MAX_STRING_CHARACTERS, ::invalid).validate()
+        return Json.parseToJsonElement(text) as? JsonObject ?: invalid("root object")
+    }
+
     /**
      * Capture a consistent bounded snapshot first; bytes are returned only after full validation.
+     * [data] is let go once it is written: reading the file back needs the memory.
      */
     fun encode(
-        data: JsonObject,
+        data: () -> JsonObject,
         createdAt: Instant,
         validateSnapshot: (JsonObject) -> Unit,
     ): ByteArray {
-        val bytes =
-            buildJsonObject {
-                    put("format", FORMAT)
-                    put("version", VERSION)
-                    put("createdAt", createdAt.toString())
-                    put("data", data)
-                    put(INTEGRITY, integrityOf(data.toString()))
-                }
-                .toString()
-                .encodeToByteArray(throwOnInvalidSequence = true)
+        val bytes = write(data(), createdAt)
         inspect(bytes, validateSnapshot)
         return bytes
+    }
+
+    private fun write(data: JsonObject, createdAt: Instant): ByteArray {
+        val envelope = buildJsonObject {
+            put("format", FORMAT)
+            put("version", VERSION)
+            put("createdAt", createdAt.toString())
+            put("data", data)
+            put(INTEGRITY, integrityOf(data))
+        }
+        return JsonText.encode(envelope, MAX_BYTES) {
+            throw RestoreRefusedException("The backup exceeds the supported 32 MiB limit.")
+        }
+    }
+
+    private inline fun accept(condition: Boolean, message: () -> String) {
+        if (!condition) throw RestoreRefusedException(message())
     }
 
     const val INTEGRITY = "integrity"
     private val BASE_KEYS = setOf("format", "version", "createdAt", "data")
 
     /**
-     * The integrity value for a data section, from its JSON text. The text is re-read and written
-     * in one canonical form first, so Android (org.json) and shared (kotlinx) writers agree.
+     * The integrity value for a data section, of its text as this app writes it. Spacing in a file
+     * does not matter, because a file is read before its value is checked.
      */
-    @JvmStatic
-    fun integrityOf(dataJson: String): String =
-        "sha256:" + sha256(Json.parseToJsonElement(dataJson).toString())
+    @JvmStatic fun integrityOf(data: JsonElement): String = "sha256:" + sha256(data)
 
     /** Rejects a whole document whose data no longer matches its integrity value, if it has one. */
     @JvmStatic
@@ -92,11 +107,9 @@ object BackupEnvelopeJson {
         val expected = envelope[INTEGRITY] ?: return
         val data = envelope["data"] as? JsonObject ?: invalid("data object")
         val matches =
-            expected is JsonPrimitive &&
-                expected.isString &&
-                expected.content == "sha256:" + sha256(data.toString())
+            expected is JsonPrimitive && expected.isString && expected.content == integrityOf(data)
         if (!matches) reportRejected("integrity")
-        require(matches) {
+        accept(matches) {
             "This backup has been changed or damaged since it was created, so it was not restored."
         }
     }
@@ -116,11 +129,13 @@ object BackupEnvelopeJson {
             recoveryAction = "existing-data-left-in-place",
         )
 
-    private fun sha256(text: String): String {
+    private fun sha256(element: JsonElement): String {
         val digest = archiveSha256()
         try {
-            val bytes = text.encodeToByteArray()
-            digest.update(bytes, 0, bytes.size)
+            JsonText.write(element) {
+                val bytes = it.encodeToByteArray()
+                digest.update(bytes, 0, bytes.size)
+            }
             return digest.finish().joinToString("") { it.toUByte().toString(16).padStart(2, '0') }
         } finally {
             digest.close()

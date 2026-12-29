@@ -181,7 +181,8 @@ abstract class RecordingInventoryRepositoryContract {
     fun recoveryReportsOnlyRetainedTimeAndDiscardRequiresCurrentInterruptedHeader() =
         storage { db ->
             val staging = SqliteRecordingStaging(db)
-            staging.start("run", at, 0, "{}", "{}")
+            val steps = """[{"label":"Easy","kind":"RUN","metres":1000}]"""
+            staging.start("run", at, 0, """{"version":1,"mode":"quick","steps":$steps}""", "{}")
             val pause = RunMetricsEngine.Event("PAUSE", 10, at)
             staging.append("run", emptyList(), listOf(pause), 0, 0, 30, "PAUSED", null)
             val live = assertNotNull(staging.unfinished())

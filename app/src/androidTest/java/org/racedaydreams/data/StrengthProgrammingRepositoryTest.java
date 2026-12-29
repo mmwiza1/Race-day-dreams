@@ -116,27 +116,27 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
         repository.saveDraft(draft(), 0);
         repository.activate(programme, null, "accept", Collections.emptyList());
         var backups = new SqliteBackupRepository(getContext());
-        var data = backups.exportUserData();
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
         var retained = repository.currentReference();
         repository.stop(retained, "stop");
-        backups.restoreUserData(data, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(data);
         assertEquals(retained, repository.currentReference());
         assertEquals(programme, repository.programme(programme.id(), 1));
         assertEquals(draft(), repository.draft("draft"));
         assertEquals(1, repository.decisions().size());
         var corrupt = new JSONObject(data.toString());
         corrupt.getJSONObject("strengthProgramming").getJSONArray("decisions").remove(0);
-        rejects(() -> backups.restoreUserData(corrupt, false));
+        rejects(() -> new SqliteBackupRepository(getContext()).restoreUserData(corrupt));
         assertEquals(retained, repository.currentReference());
         assertEquals(programme, repository.programme(programme.id(), 1));
     }
 
     public void testOlderEightDataWithoutAuthoringSectionRemainsRestorable() throws Exception {
         var backups = new SqliteBackupRepository(getContext());
-        var data = backups.exportUserData();
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
         data.remove("strengthProgramming");
         repository.activate(programme(), null, "accept", Collections.emptyList());
-        backups.restoreUserData(data, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(data);
         assertNull(repository.currentReference());
         assertTrue(repository.versions(20, 0).isEmpty());
     }
@@ -215,7 +215,7 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
                         .get(0)
                         .kilograms(),
                 0.0);
-        var link = new DevelopmentStore(getContext()).gymLinks().get("authored-actual");
+        var link = StorageHandles.DevelopmentStore(getContext()).gymLinks().get("authored-actual");
         assertEquals("authoring:v1", link.versionKey());
         assertEquals(prescribed.id(), link.prescribedSessionId());
         var review = repository.reviewRevision(repository.currentReference());
@@ -282,7 +282,8 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
                 Collections.singletonList(prescribed.id()),
                 repository.decisions().get(1).protectedWorkoutIds());
         var backups = new SqliteBackupRepository(getContext());
-        backups.restoreUserData(backups.exportUserData(), false);
+        new SqliteBackupRepository(getContext())
+                .restoreUserData(new SqliteBackupRepository(getContext()).exportUserData());
         assertEquals(finished.execution(), gym.load("authored-actual").execution());
         assertEquals(2, repository.currentReference().revision());
         assertEquals(programme, repository.programme(programme.id(), 1));
@@ -344,8 +345,8 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
                         null);
         rejects(() -> repository.saveCustom(otherTask, renamed));
         var backups = new SqliteBackupRepository(getContext());
-        var data = backups.exportUserData();
-        backups.restoreUserData(data, false);
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(data);
         assertEquals(Collections.singletonList(renamed), repository.customExercises());
         var bad = new JSONObject(data.toString());
         bad.getJSONObject("strengthProgramming")
@@ -353,7 +354,7 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
                 .getJSONObject(0)
                 .getJSONObject("exercise")
                 .put("name", "Conflicting name");
-        rejects(() -> backups.restoreUserData(bad, false));
+        rejects(() -> new SqliteBackupRepository(getContext()).restoreUserData(bad));
         assertEquals(renamed, repository.customExercise(exercise.id()));
     }
 
@@ -392,8 +393,8 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
     public void testNineRequiresAuthoringSectionAndPreviousEightStillRestores() throws Exception {
         var backups = new SqliteBackupRepository(getContext());
         var manager =
-                new org.racedaydreams.portability.BackupManager(
-                        getContext(), backups, Clock.fixed(NOW, ZoneOffset.UTC));
+                new org.racedaydreams.data.BackupManager(
+                        getContext(), Clock.fixed(NOW, ZoneOffset.UTC));
         var output = new java.io.ByteArrayOutputStream();
         manager.exportTo(output);
         var previous =
@@ -463,7 +464,7 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
                                                         80.0)),
                                         "Preserved")),
                         Collections.emptyList());
-        var oldStore = new GymProgrammeStore(getContext());
+        var oldStore = StorageHandles.GymProgrammeStore(getContext());
         OlderGymBlocks.save(getContext(), legacy);
         var oldReference = new Reference(Owner.LEGACY, "legacy", 1);
         assertEquals(oldReference, repository.currentReference());
@@ -491,8 +492,8 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
         assertNull(oldStore.current());
         assertEquals(legacy, oldStore.version("legacy", 1));
         var backups = new SqliteBackupRepository(getContext());
-        var data = backups.exportUserData();
-        backups.restoreUserData(data, false);
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
+        new SqliteBackupRepository(getContext()).restoreUserData(data);
         assertEquals(legacy, oldStore.version("legacy", 1));
         assertEquals(p, repository.programme(p.id(), 1));
         assertEquals(oldReference, repository.decisions().get(0).before());
@@ -541,7 +542,8 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
             assertTrue(c.getInt(1) <= 262144);
         }
         var backups = new SqliteBackupRepository(getContext());
-        backups.restoreUserData(backups.exportUserData(), false);
+        new SqliteBackupRepository(getContext())
+                .restoreUserData(new SqliteBackupRepository(getContext()).exportUserData());
         assertEquals(p, repository.programme(p.id(), 1));
     }
 
@@ -550,14 +552,14 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
         repository.activate(p, null, "accept", Collections.emptyList());
         repository.saveDraft(draft(), 0);
         var backups = new SqliteBackupRepository(getContext());
-        var data = backups.exportUserData();
+        var data = new SqliteBackupRepository(getContext()).exportUserData();
         var db = ProfileDatabase.get(getContext()).getWritableDatabase();
         db.execSQL(
                 "CREATE TRIGGER fail_authored_restore BEFORE INSERT ON strength_programme_sessions"
                         + " BEGIN SELECT RAISE(ABORT,'injected restore'); END");
         try {
             try {
-                backups.restoreUserData(data, false);
+                new SqliteBackupRepository(getContext()).restoreUserData(data);
                 fail("Expected SQL restore failure");
             } catch (SQLiteException expected) {
             }
@@ -613,7 +615,8 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
                                                 false,
                                                 StrengthExercise.MeasurementProfile.REPS_ONLY)));
         var backups = new SqliteBackupRepository(getContext());
-        backups.restoreUserData(backups.exportUserData(), false);
+        new SqliteBackupRepository(getContext())
+                .restoreUserData(new SqliteBackupRepository(getContext()).exportUserData());
         assertEquals(renamed, repository.customExercise(exercise.id()).exercise());
     }
 
@@ -708,7 +711,8 @@ public final class StrengthProgrammingRepositoryTest extends AndroidTestCase {
         assertEquals(p, repository.programme(p.id(), 1));
         assertEquals(other.id(), gym.load("other-actual").execution().source().id());
         var backups = new SqliteBackupRepository(getContext());
-        backups.restoreUserData(backups.exportUserData(), false);
+        new SqliteBackupRepository(getContext())
+                .restoreUserData(new SqliteBackupRepository(getContext()).exportUserData());
         assertEquals(proposal.proposed(), repository.programme(p.id(), 2));
         assertEquals(other.id(), gym.load("other-actual").execution().source().id());
     }

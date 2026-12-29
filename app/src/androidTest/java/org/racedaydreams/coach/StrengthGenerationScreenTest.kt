@@ -466,7 +466,7 @@ class StrengthGenerationScreenTest {
         assertTrue(io { programmes.decisions().last().protectedWorkoutIds().contains(first.id()) })
         io {
             val backup = SqliteBackupRepository(app)
-            backup.restoreUserData(backup.exportUserData(), false)
+            backup.restoreUserData(backup.exportUserData())
         }
         assertEquals(
             regenerated.programme(),
@@ -571,7 +571,7 @@ class StrengthGenerationScreenTest {
         assertTrue(io { CoachingStore(app).strength().isEmpty() })
         io {
             val backup = SqliteBackupRepository(app)
-            backup.restoreUserData(backup.exportUserData(), false)
+            backup.restoreUserData(backup.exportUserData())
         }
         assertEquals(proposed.substitutions(), io { programmes.decisions().last().substitutions() })
     }
@@ -704,7 +704,7 @@ class StrengthGenerationScreenTest {
         )
         io {
             val backup = SqliteBackupRepository(app)
-            backup.restoreUserData(backup.exportUserData(), false)
+            backup.restoreUserData(backup.exportUserData())
         }
         assertEquals(
             proposed,
@@ -846,7 +846,7 @@ class StrengthGenerationScreenTest {
         )
         io {
             val backup = SqliteBackupRepository(app)
-            backup.restoreUserData(backup.exportUserData(), false)
+            backup.restoreUserData(backup.exportUserData())
         }
         assertEquals(evidence.toSet(), io { CoachingStore(app).strength().toSet() })
     }

@@ -70,7 +70,7 @@ public final class SqliteUserPreferencesRepositoryTest extends AndroidTestCase {
         });
         assertTrue("The main-thread check did not complete.", completed.await(5, TimeUnit.SECONDS));
         assertTrue("Main-thread access must be rejected.", failure.get() instanceof IllegalStateException);
-        assertTrue(failure.get().getMessage().contains("IO executor"));
+        assertTrue(failure.get().getMessage().contains("IO thread"));
         assertFalse(getContext().getDatabasePath(ProfileDatabase.NAME).exists());
         // An IO caller can still use the same repository after an incorrect UI-thread call.
         assertFalse(repository.load().isPresent());

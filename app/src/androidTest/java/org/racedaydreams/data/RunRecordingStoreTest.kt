@@ -247,11 +247,11 @@ class RunRecordingStoreTest : AndroidTestCase() {
 
     fun testOldBackupCannotEraseNativeRecording() {
         val features = FeatureStore(context)
-        val old = features.exportUserData()
+        val old = SqliteBackupRepository(context).exportUserData()
         val session = trace()
         RecordingStore(context).finish(session, 100000)
         try {
-            features.restoreUserData(old, false)
+            SqliteBackupRepository(context).restoreUserData(old)
             fail("Owned recording must not be removed")
         } catch (_: IllegalArgumentException) {}
         assertEquals(1, features.activities().size)
@@ -401,17 +401,17 @@ class RunRecordingStoreTest : AndroidTestCase() {
         val s = trace()
         val store = FeatureStore(context)
         val id = RecordingStore(context).finish(s, 100000)
-        val core = store.exportUserData()
+        val core = SqliteBackupRepository(context).exportUserData()
         assertEquals(
             0,
             core.getJSONArray("activities").getJSONObject(0).getJSONArray("samples").length(),
         )
-        store.restoreUserData(core, false)
+        SqliteBackupRepository(context).restoreUserData(core)
         assertEquals(101, store.activities().first().samples().size)
         val raw = ByteArrayOutputStream()
         RecordingArchive(context).exportTo(raw)
         store.deleteActivity(id)
-        store.restoreUserData(core, false)
+        SqliteBackupRepository(context).restoreUserData(core)
         assertTrue(store.activities().first().samples().isEmpty())
         RecordingArchive(context).restoreFrom(ByteArrayInputStream(raw.toByteArray()))
         assertEquals(101, store.activities().first().samples().size)
@@ -488,7 +488,7 @@ class RunRecordingStoreTest : AndroidTestCase() {
                 .splits()
                 .size >= 42
         )
-        assertTrue(FeatureStore(context).exportUserData().toString().length < 100000)
+        assertTrue(SqliteBackupRepository(context).exportUserData().toString().length < 100000)
     }
 
     fun testUnsupportedArchiveVersionsLeaveEvidenceIntact() {

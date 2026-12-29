@@ -406,6 +406,10 @@ jobs:
           python3 scripts/test-format-code.py
           python3 scripts/format-code.py --check --patch-output build/formatting.patch
           python3 scripts/format-code.py --check
+      - name: Check that nothing in the app is unused
+        run: |
+          python3 scripts/test-check-unused.py
+          python3 scripts/check-unused.py
       - name: Upload actionable formatting patch
         if: failure()
         uses: actions/upload-artifact@v4

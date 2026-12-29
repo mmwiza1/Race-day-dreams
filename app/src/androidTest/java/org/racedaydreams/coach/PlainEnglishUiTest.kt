@@ -10,7 +10,8 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
 import org.junit.Rule
 import org.junit.Test
-import org.racedaydreams.coach.strength.PlainWorkoutTarget
+import org.racedaydreams.coach.strength.SharedPlainWorkoutTarget
+import org.racedaydreams.coach.strength.gymTargetDescription
 import org.racedaydreams.coach.theme.RaceDayTheme
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.StrengthExercise
@@ -61,7 +62,7 @@ class PlainEnglishUiTest {
             ) {
                 RaceDayTheme(darkTheme = timed, dynamicColour = false) {
                     Box(Modifier.width(280.dp).fillMaxHeight()) {
-                        CoachPage { PlainWorkoutTarget(slot) }
+                        CoachPage { SharedPlainWorkoutTarget(slot, ::gymTargetDescription) }
                     }
                 }
             }

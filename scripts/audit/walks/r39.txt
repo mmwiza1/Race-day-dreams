@@ -1,0 +1,110 @@
+# 0.39: every part of Gym now that moved into its own file, with data that is saved, left, found again and finished.
+== r39-live seed=hybrid audit
+tab:Strength
+tap:Gym now
+stap:Generate a workout
+stap:Review suggested workout
+wait:4
+stap:Start this workout
+wait:4
+top
+stap:Actual load
+type:60
+hide
+stap:Actual repetitions
+type:10
+hide
+stap:Save actual set
+wait:2
+see:1 of 3 working sets
+pages:r39-live:4
+stap:Finish and save workout
+wait:1
+shot:r39-finish-ask
+tap:Keep training
+wait:1
+top
+stap:Pause workout
+wait:1
+shot:r39-paused
+stap:Resume workout
+wait:1
+host:save r39
+== r39-recover seed=r39
+tab:Home
+stap:Review workout
+wait:2
+shot:r39-recover
+stap:Review unfinished workout
+wait:3
+top
+see:1 of 3 working sets
+stap:Finish and save workout
+wait:1
+tap:Finish early and save
+wait:3
+see:0:0
+pages:r39-summary:5
+host:sql select count(*) from strength_sessions
+== r39-plates seed=r39
+tab:Home
+stap:Review workout
+wait:2
+stap:Review unfinished workout
+wait:3
+stap:Resume workout
+wait:2
+stap:Plates
+wait:1
+shot:r39-plates
+stap:Close
+top
+stap:Swap exercise
+wait:1
+shot:r39-swap
+== r39-discard seed=r39
+tab:Home
+stap:Review workout
+wait:2
+stap:Discard unfinished workout
+wait:1
+shot:r39-discard-ask
+== r39-blocks seed=hybrid audit
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Plan by time or blocks
+stap:Ready-made structures
+wait:1
+shot:r39-structures
+stap:14, 7, 7
+wait:1
+pages:r39-blocks:5
+stap:Add block
+wait:1
+shot:r39-block-kinds
+== r39-draft seed=hybrid
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Workout name
+type:Audit legs
+hide
+stap:Add exercise
+stap:Back Squat
+wait:1
+stap:Minimum repetitions
+type:6
+hide
+stap:Maximum repetitions
+type:8
+hide
+stap:Save exercise
+wait:1
+pages:r39-draft:3
+stap:Save as a favourite
+wait:1
+shot:r39-favourite
+stap:Start this workout
+wait:3
+pages:r39-draft-live:3

@@ -49,9 +49,7 @@ class OneProgrammeArchitecture036Test {
         assertEquals(
             setOf(
                 "GymProgramme.kt",
-                "GymProgrammeStore.java",
                 "LegacyGymProgrammePayloadJson.kt",
-                "GymAssociationJson.java",
                 "GymAssociationDecisionJson.kt",
             ),
             filesMatching("""(?<![A-Za-z.])GymProgramme(\.Session)?\(""") +
@@ -61,7 +59,7 @@ class OneProgrammeArchitecture036Test {
     @Test
     fun onlyABackupRestoreWritesAnOlderBlock() =
         assertEquals(
-            setOf("GymProgrammeStore.java", "SqliteArchiveBackupRestore.kt"),
+            setOf("SqliteArchiveBackupRestore.kt"),
             filesMatching("""INSERT (OR \w+ )?INTO gym_(current|plan_versions)""") +
                 filesMatching("""insert(OrThrow)?\(\s*"gym_(current|plan_versions)""""),
         )

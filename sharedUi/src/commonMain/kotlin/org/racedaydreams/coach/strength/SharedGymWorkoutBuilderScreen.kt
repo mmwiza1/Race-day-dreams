@@ -148,7 +148,7 @@ fun SharedGymWorkoutBuilderScreen(
                         Glyph.PLUS,
                         enabled && draft.slots.size < 100,
                     ) {
-                        model.builderDuplicate(slot.id())
+                        model.builder.builderDuplicate(slot.id())
                     }
                     if (supersetGroup != null) {
                         if (canPair)
@@ -158,7 +158,7 @@ fun SharedGymWorkoutBuilderScreen(
                                 Glyph.SWAP,
                                 enabled,
                             ) {
-                                model.builderExtend(slot.id())
+                                model.builder.builderExtend(slot.id())
                             }
                         NamedChipAction(
                             "Break superset",
@@ -166,7 +166,7 @@ fun SharedGymWorkoutBuilderScreen(
                             Glyph.CROSS,
                             enabled,
                         ) {
-                            model.builderUngroup(supersetGroup)
+                            model.builder.builderUngroup(supersetGroup)
                         }
                     } else if (canPair)
                         NamedChipAction(
@@ -175,18 +175,18 @@ fun SharedGymWorkoutBuilderScreen(
                             Glyph.SWAP,
                             enabled,
                         ) {
-                            model.builderPair(slot.id())
+                            model.builder.builderPair(slot.id())
                         }
                     ArrangeActions(
                         name,
                         enabled,
                         if (draft.layout().canMove(slot.id(), -1)) {
-                            { model.builderMove(slot.id(), -1) }
+                            { model.builder.builderMove(slot.id(), -1) }
                         } else null,
                         if (draft.layout().canMove(slot.id(), 1)) {
-                            { model.builderMove(slot.id(), 1) }
+                            { model.builder.builderMove(slot.id(), 1) }
                         } else null,
-                        { model.builderRemove(slot.id()) },
+                        { model.builder.builderRemove(slot.id()) },
                     )
                 }
             }
@@ -211,7 +211,7 @@ fun SharedGymWorkoutBuilderScreen(
         if (state.loading) CoachLoading("Loading your workout…")
         state.error?.let { error -> SemanticCard(Tile.Warning) { Text(error) } }
         state.notice?.let { notice -> SemanticCard(Tile.Insight) { Text(notice) } }
-        CoachTextInput("Workout name", draft.title, model::builderTitle, enabled = enabled)
+        CoachTextInput("Workout name", draft.title, model.builder::builderTitle, enabled = enabled)
         SessionTimeSection(model, state, enabled)
         if (draft.structure != null) Unit
         else if (draft.slots.isEmpty()) {
@@ -265,14 +265,14 @@ fun SharedGymWorkoutBuilderScreen(
             )
         }
         Button(
-            onClick = { model.startBuilder(onWorkout) },
+            onClick = { model.builder.startBuilder(onWorkout) },
             enabled = enabled,
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
         ) {
             Text("Start this workout")
         }
         OutlinedButton(
-            onClick = model::saveBuilderFavourite,
+            onClick = model.builder::saveBuilderFavourite,
             enabled = enabled,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
         ) {
@@ -285,7 +285,7 @@ fun SharedGymWorkoutBuilderScreen(
         TextButton(
             onClick = {
                 if (draft.slots.isNotEmpty() || draft.title.isNotBlank()) confirmReset = true
-                else model.newBuilder()
+                else model.builder.newBuilder()
             },
             enabled = enabled,
             modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
@@ -318,7 +318,7 @@ fun SharedGymWorkoutBuilderScreen(
                 model.clearMessage()
             },
             onSave = { exercise, input ->
-                if (model.builderPutSlot(editingSlotId, exercise, input, addingTo))
+                if (model.builder.builderPutSlot(editingSlotId, exercise, input, addingTo))
                     editorOpen = false
             },
         )
@@ -331,7 +331,7 @@ fun SharedGymWorkoutBuilderScreen(
             "Keep editing",
             {
                 confirmReset = false
-                model.newBuilder()
+                model.builder.newBuilder()
             },
             { confirmReset = false },
         ) {
@@ -347,7 +347,7 @@ fun SharedGymWorkoutBuilderScreen(
                     TextButton(
                         onClick = {
                             confirmReset = false
-                            model.newBuilder()
+                            model.builder.newBuilder()
                         }
                     ) {
                         Text("New draft")

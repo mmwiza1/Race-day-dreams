@@ -240,7 +240,7 @@ class Conditioning034ScreenTest {
     private fun put(id: String, block: Int, input: GymSlotInput) =
         act {
             val added =
-            model.builderPutSlot(
+            model.builder.builderPutSlot(
                 null,
                 exercise(id),
                 input,
@@ -254,8 +254,8 @@ class Conditioning034ScreenTest {
 
     /** Records one round with what the targets already say. */
     private fun round() {
-        act { model.openRound() }
-        act { model.saveRound() }
+        act { model.blocks.openRound() }
+        act { model.blocks.saveRound() }
     }
 
     private fun startBlock() {
@@ -264,15 +264,15 @@ class Conditioning034ScreenTest {
             open.prescription()!!.structure()!!.blocks.first { block ->
                 open.blocks().none { it.blockId == block.id }
             }
-        act { model.startBlock(next.id) }
+        act { model.blocks.startBlock(next.id) }
     }
 
     /** Three 10-minute blocks: a circuit with a ladder, a SkiErg station and trunk work. */
     private fun threeBlocks() {
         page = "builder"
-        act { model.newBuilder() }
-        act { assertTrue(model.builderPreset(SessionPlan.Preset.THREE_BY_TEN, 60 * 60)) }
-        act { model.builderTitle("Three-block class") }
+        act { model.builder.newBuilder() }
+        act { assertTrue(model.builder.builderPreset(SessionPlan.Preset.THREE_BY_TEN, 60 * 60)) }
+        act { model.builder.builderTitle("Three-block class") }
         val exerciseSets =
             listOf(
                 listOf(
@@ -322,25 +322,25 @@ class Conditioning034ScreenTest {
                 "practice",
                 now(),
             )
-        act { model.review(made.definition, { throw AssertionError(it) }) {} }
+        act { model.suggestions.review(made.definition, { throw AssertionError(it) }) {} }
         page = "builder"
         compose.waitForIdle()
         capture("30-simulation-review")
-        act { model.startBuilder { page = "workout" } }
+        act { model.builder.startBuilder { page = "workout" } }
         val block =
             state.view!!.observed()!!.prescription()!!.structure()!!.blocks.single {
                 it.purpose.hyrox
             }
         while (state.view!!.observed()!!.openBlock()?.blockId != block.id) startBlock()
         fun next() = BlockParts.next(block, state.view!!.observed()!!.openBlock()!!)!!
-        act { model.startPart(next()) }
+        act { model.blocks.startPart(next()) }
         pass(110)
         compose.onNodeWithTag("live-parts").performScrollTo()
         capture("31-live-run")
         compose.onNodeWithTag("live-part-done").performScrollTo().performClick()
         settle()
         assertEquals(1, state.view!!.observed()!!.openBlock()!!.segments.size)
-        act { model.startPart(next()) }
+        act { model.blocks.startPart(next()) }
         pass(125)
         compose.onNodeWithTag("live-parts").performScrollTo()
         capture("32-live-station")
@@ -350,8 +350,8 @@ class Conditioning034ScreenTest {
         capture("33-live-large-dark")
         dark = false
         scale = 1f
-        act { model.confirmPart(model.readyPart()!!) }
-        act { model.endBlock(BlockOutcome.PARTIAL) }
+        act { model.blocks.confirmPart(model.blocks.readyPart()!!) }
+        act { model.blocks.endBlock(BlockOutcome.PARTIAL) }
         act { model.finish(early = true) }
         val stored = gym.recentActual(5).single().blocks().single { it.block.purpose.hyrox }
         assertEquals(BlockOutcome.PARTIAL, stored.outcome)
@@ -382,10 +382,7 @@ class Conditioning034ScreenTest {
                 season.saveRace(race, today)
                 store.saveStrength(workout)
                 val backups =
-                    org.racedaydreams.portability.BackupManager(
-                        context,
-                        org.racedaydreams.data.SqliteBackupRepository(context),
-                    )
+                    org.racedaydreams.data.BackupManager(context)
                 val file = java.io.ByteArrayOutputStream()
                 backups.exportTo(file)
                 assertEquals(
@@ -407,7 +404,7 @@ class Conditioning034ScreenTest {
     fun aSessionIsPlannedByTimeAndItsStructureIsReused() {
         install()
         page = "builder"
-        act { model.newBuilder() }
+        act { model.builder.newBuilder() }
         compose.onNodeWithTag("builder-plan-by-time").performScrollTo().performClick()
         settle()
         // Ready-made structures stay closed until they are wanted.
@@ -432,19 +429,19 @@ class Conditioning034ScreenTest {
         capture("06-filled-block")
         // One locked block keeps its time; the others share what is left.
         val locked = planned.blocks[0].copy(seconds = 720, locked = true)
-        act { assertTrue(model.builderChangeBlock(locked)) }
-        act { assertTrue(model.builderShareTime()) }
+        act { assertTrue(model.builder.builderChangeBlock(locked)) }
+        act { assertTrue(model.builder.builderShareTime()) }
         assertEquals(720, state.builder.structure!!.blocks[0].seconds)
-        act { model.builderTimes(20 * 60, 300, 300) }
+        act { model.builder.builderTimes(20 * 60, 300, 300) }
         text("over").assertExists()
         capture("04-over")
-        act { model.builderTimes(60 * 60, 300, 300) }
+        act { model.builder.builderTimes(60 * 60, 300, 300) }
         // A finisher left empty is not part of the workout.
         state.builder.structure!!.blocks.filter { it.slotIds.isEmpty() }.forEach { empty ->
-            act { model.builderRemoveBlock(empty.id) }
+            act { model.builder.builderRemoveBlock(empty.id) }
         }
-        act { model.saveStructure("Gym class") }
-        act { model.saveBuilderFavourite() }
+        act { model.builder.saveStructure("Gym class") }
+        act { model.builder.saveBuilderFavourite() }
         assertEquals(1, state.favourites.size)
         page = "hub"
         click("Favourite workouts")
@@ -462,30 +459,30 @@ class Conditioning034ScreenTest {
         install()
         threeBlocks()
         state.builder.structure!!.blocks.filter { it.slotIds.isEmpty() }.forEach { empty ->
-            act { model.builderRemoveBlock(empty.id) }
+            act { model.builder.builderRemoveBlock(empty.id) }
         }
-        act { model.startBuilder { page = "workout" } }
+        act { model.builder.startBuilder { page = "workout" } }
         capture("10-ready")
         startBlock()
         pass(95)
         round()
         capture("11-circuit")
-        act { model.openRound() }
+        act { model.blocks.openRound() }
         // The second rung of the ladder is offered for the second round.
         assertEquals("8", state.round!!.first().form.repetitions)
         captureDialog("12-ladder-round")
         // Before the time is up this block can only be stopped early.
         assertEquals(0, compose.onAllNodesWithTag("live-finish-block").fetchSemanticsNodes().size)
-        act { model.saveRound() }
+        act { model.blocks.saveRound() }
         pass(510)
         text("Time is up").assertExists()
-        act { model.endBlock(BlockOutcome.COMPLETED) }
+        act { model.blocks.endBlock(BlockOutcome.COMPLETED) }
         startBlock()
         pass(120)
-        act { model.openRound() }
+        act { model.blocks.openRound() }
         val ski = state.round!!.first()
         act {
-            model.changeRound(
+            model.blocks.changeRound(
                 ski.copy(
                     form =
                         ski.form.copy(
@@ -496,15 +493,15 @@ class Conditioning034ScreenTest {
             )
         }
         captureDialog("13-ski-erg")
-        act { model.saveRound() }
+        act { model.blocks.saveRound() }
         dark = true
         scale = 2f
         capture("14-large-dark")
         dark = false
         scale = 1f
         pass(100)
-        act { model.endBlock(BlockOutcome.PARTIAL) }
-        act { model.skipBlock(state.view!!.observed()!!.prescription()!!.structure()!!.blocks[2].id) }
+        act { model.blocks.endBlock(BlockOutcome.PARTIAL) }
+        act { model.blocks.skipBlock(state.view!!.observed()!!.prescription()!!.structure()!!.blocks[2].id) }
         act { model.finish() }
         // Work was left out, so the app asks before it finishes.
         assertTrue(state.finishEarlyRequired)
@@ -533,42 +530,42 @@ class Conditioning034ScreenTest {
     fun emomAmrapAndSupersetsRunOnTheirOwnClocks() {
         install()
         page = "builder"
-        act { model.newBuilder() }
+        act { model.builder.newBuilder() }
         act {
-            model.builderAddBlock(WorkoutBlock.Kind.SETS, WorkoutBlock.Purpose.STRENGTH)
+            model.builder.builderAddBlock(WorkoutBlock.Kind.SETS, WorkoutBlock.Purpose.STRENGTH)
         }
-        act { model.builderAddBlock(WorkoutBlock.Kind.EMOM, WorkoutBlock.Purpose.CONDITIONING) }
-        act { model.builderAddBlock(WorkoutBlock.Kind.AMRAP, WorkoutBlock.Purpose.CONDITIONING) }
-        act { model.builderTitle("Supersets, EMOM and AMRAP") }
+        act { model.builder.builderAddBlock(WorkoutBlock.Kind.EMOM, WorkoutBlock.Purpose.CONDITIONING) }
+        act { model.builder.builderAddBlock(WorkoutBlock.Kind.AMRAP, WorkoutBlock.Purpose.CONDITIONING) }
+        act { model.builder.builderTitle("Supersets, EMOM and AMRAP") }
         put("dumbbell-bench-press", 0, GymSlotInput(sets = "3", minimumReps = "8", maximumReps = "10"))
         put("dumbbell-row", 0, GymSlotInput(sets = "3", minimumReps = "8", maximumReps = "10"))
-        act { assertTrue(model.builderPair(state.builder.slots[0].id())) }
+        act { assertTrue(model.builder.builderPair(state.builder.slots[0].id())) }
         put("kettlebell-swing", 1, reps(12, "16"))
         put("push-up", 1, reps(8))
         put("goblet-squat", 2, reps(10, "16"))
         put("dead-bug", 2, reps(8))
-        act { model.startBuilder { page = "workout" } }
+        act { model.builder.startBuilder { page = "workout" } }
         startBlock()
         capture("20-superset")
         act { model.updateForm { it.copy(kilograms = "20", repetitions = "10") } }
         act { model.saveSet() }
         capture("21-superset-next")
         assertEquals(1, state.view!!.observed()!!.actualSets().size)
-        act { model.endBlock(BlockOutcome.PARTIAL) }
+        act { model.blocks.endBlock(BlockOutcome.PARTIAL) }
         startBlock()
         pass(75)
         text("Interval 2 of").assertExists()
         capture("22-emom")
         // Time passing credits nothing by itself.
         assertTrue(state.view!!.observed()!!.actualSets().size == 1)
-        act { model.endBlock(BlockOutcome.PARTIAL) }
+        act { model.blocks.endBlock(BlockOutcome.PARTIAL) }
         startBlock()
         pass(200)
         round()
         round()
         capture("23-amrap")
         pass(500)
-        act { model.endBlock(BlockOutcome.COMPLETED, "4") }
+        act { model.blocks.endBlock(BlockOutcome.COMPLETED, "4") }
         act { model.finish(early = true) }
         val amrap = gym.recentActual(5).single().blocks().last()
         assertEquals(2, amrap.rounds)
@@ -625,17 +622,17 @@ class Conditioning034ScreenTest {
         assertTrue(blocks.take(5).all { it.kind == WorkoutBlock.Kind.TIMED })
         text("Block 2").performScrollTo()
         capture("51-timed-suggestion")
-        act { model.startGenerated { page = "workout" } }
+        act { model.suggestions.startGenerated { page = "workout" } }
         startBlock()
         pass(60)
         // The first weight is the athlete's own; after that a round is one tap.
-        if (model.readyRound() == null) {
-            act { model.openRound() }
+        if (model.blocks.readyRound() == null) {
+            act { model.blocks.openRound() }
             for (row in state.round!!) if (
                 row.exercise.measurement().usesLoad() && row.form.kilograms.isBlank()
             )
-                act { model.changeRound(row.copy(form = row.form.copy(kilograms = "12"))) }
-            act { model.saveRound() }
+                act { model.blocks.changeRound(row.copy(form = row.form.copy(kilograms = "12"))) }
+            act { model.blocks.saveRound() }
         } else compose.onNodeWithTag("live-confirm-round").performScrollTo().performClick()
         settle()
         pass(60)
@@ -655,7 +652,7 @@ class Conditioning034ScreenTest {
         pass(200)
         compose.onNodeWithTag("live-part-round").performScrollTo()
         capture("54-time-up")
-        act { model.endBlock(BlockOutcome.COMPLETED, "6") }
+        act { model.blocks.endBlock(BlockOutcome.COMPLETED, "6") }
         val done = state.view!!.observed()!!.blocks().first()
         assertEquals(BlockOutcome.COMPLETED, done.outcome)
         assertEquals(6, done.partialRepetitions)

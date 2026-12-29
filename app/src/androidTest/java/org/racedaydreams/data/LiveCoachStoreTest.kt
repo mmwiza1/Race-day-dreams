@@ -37,7 +37,7 @@ class LiveCoachStoreTest : AndroidTestCase() {
         )
         val snapshot =
             spec?.let { j ->
-                val execution = WorkoutExecutionEngine(SupportStore.steps(j))
+                val execution = WorkoutExecutionEngine(SupportStoreV038.steps(j))
                 e.points().forEach { point ->
                     execution.update(
                         WorkoutExecutionEngine.Input(
@@ -74,7 +74,7 @@ class LiveCoachStoreTest : AndroidTestCase() {
         assertEquals(before, FeatureStore(context).plannedWorkouts().size)
         assertEquals(
             1,
-            SupportStore.exportData(ProfileDatabase.get(context).readableDatabase)
+            SupportStoreV038.exportData(ProfileDatabase.get(context).readableDatabase)
                 .getJSONArray("rows")
                 .length(),
         )
@@ -89,14 +89,14 @@ class LiveCoachStoreTest : AndroidTestCase() {
     fun testSupportRejectsFutureVersionBeforeReplacingData() {
         val store = FeatureStore(context)
         SupportStore(context).completeRoutine("hips", null)
-        val good = store.exportUserData()
+        val good = SqliteBackupRepository(context).exportUserData()
         val bad = JSONObject(good.toString())
         bad.getJSONObject("support").put("version", 99)
         try {
-            store.restoreUserData(bad, false)
+            SqliteBackupRepository(context).restoreUserData(bad)
             fail("Future version")
         } catch (_: Exception) {}
-        assertEquals(good.toString(), store.exportUserData().toString())
+        assertEquals(good.toString(), SqliteBackupRepository(context).exportUserData().toString())
     }
 
     fun testCompletePackageRoundTripIncludesRawSamplesAndDreamAssignment() {
@@ -111,7 +111,7 @@ class LiveCoachStoreTest : AndroidTestCase() {
         assertEquals(dream, SupportStore(context).dream(id, 333.0))
         assertEquals(
             2,
-            SupportStore.exportData(ProfileDatabase.get(context).readableDatabase)
+            SupportStoreV038.exportData(ProfileDatabase.get(context).readableDatabase)
                 .getJSONArray("rows")
                 .length(),
         )
@@ -119,12 +119,12 @@ class LiveCoachStoreTest : AndroidTestCase() {
 
     fun testCompletePackageCorruptionLeavesDataUnchanged() {
         native()
-        val before = FeatureStore(context).exportUserData().toString()
+        val before = SqliteBackupRepository(context).exportUserData().toString()
         try {
             CompleteBackup(context).restoreFrom(ByteArrayInputStream(byteArrayOf(1, 2, 3)))
             fail("Invalid package")
         } catch (_: Exception) {}
-        assertEquals(before, FeatureStore(context).exportUserData().toString())
+        assertEquals(before, SqliteBackupRepository(context).exportUserData().toString())
         assertEquals(101, RecordingStore(context).points("owned").size)
     }
 
@@ -267,7 +267,7 @@ class LiveCoachStoreTest : AndroidTestCase() {
 
     fun testTimedRecoveryBetweenRepetitionsSurvivesNativeRunLinkAndCompleteBackup() {
         val spec = prescription(intervalsWithRecovery = true)
-        val recovery = SupportStore.steps(spec)[1]
+        val recovery = SupportStoreV038.steps(spec)[1]
         assertEquals(WorkoutSegment.Kind.RECOVERY, recovery.kind())
         assertNull(recovery.metres())
         assertEquals(20000L, recovery.millis())
@@ -311,7 +311,7 @@ class LiveCoachStoreTest : AndroidTestCase() {
 
     fun testMalformedExecutionTimelineRejectsWithoutReplacement() {
         native(spec = prescription())
-        val before = FeatureStore(context).exportUserData()
+        val before = SqliteBackupRepository(context).exportUserData()
         val corrupt = JSONObject(before.toString())
         val rows = corrupt.getJSONObject("support").getJSONArray("rows")
         for (i in 0 until rows.length()) {
@@ -323,10 +323,10 @@ class LiveCoachStoreTest : AndroidTestCase() {
                     .put("active", -1)
         }
         try {
-            FeatureStore(context).restoreUserData(corrupt, false)
+            SqliteBackupRepository(context).restoreUserData(corrupt)
             fail("Invalid timeline")
         } catch (_: Exception) {}
-        assertEquals(before.toString(), FeatureStore(context).exportUserData().toString())
+        assertEquals(before.toString(), SqliteBackupRepository(context).exportUserData().toString())
     }
 
     fun testInvalidExecutionFlushRollsBackSamplesAndTimeline() {

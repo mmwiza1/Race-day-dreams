@@ -125,7 +125,7 @@ object UserBackupDataJson {
             season,
             goals,
             structures,
-            Json.parseToJsonElement(data.toString()).jsonObject,
+            JsonText.copy(data),
         )
     }
 
@@ -240,6 +240,6 @@ object UserBackupDataJson {
     /**
      * Full v17 write validation; no database replacement, raw-detail restore or pruning command.
      */
-    fun encodeCurrent(snapshot: Snapshot, createdAt: Instant): ByteArray =
-        BackupEnvelopeJson.encode(currentElement(snapshot), createdAt) { decode(it) }
+    fun encodeCurrent(snapshot: () -> Snapshot, createdAt: Instant): ByteArray =
+        BackupEnvelopeJson.encode({ currentElement(snapshot()) }, createdAt) { decode(it) }
 }

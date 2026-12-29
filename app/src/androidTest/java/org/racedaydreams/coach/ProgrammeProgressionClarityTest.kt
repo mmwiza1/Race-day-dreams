@@ -94,7 +94,14 @@ class ProgrammeProgressionClarityTest {
                 MaterialTheme(
                     colorScheme = if (largeDark) darkColorScheme() else lightColorScheme()
                 ) {
-                    ProgrammeProgressionContent(review, false, null, keep, save)
+                    SharedProgrammeProgressionContent(
+                        review,
+                        false,
+                        null,
+                        keep,
+                        save,
+                        ::friendlyDate,
+                    )
                 }
             }
         }
@@ -252,7 +259,9 @@ class ProgrammeProgressionClarityTest {
     fun durationDistanceAndBodyweightUseTheirOwnTaskInstructions() {
         var current by mutableStateOf(review("plank", currentLoad = null))
         compose.setContent {
-            MaterialTheme { ProgrammeProgressionContent(current, false, null, {}, {}) }
+            MaterialTheme {
+                SharedProgrammeProgressionContent(current, false, null, {}, {}, ::friendlyDate)
+            }
         }
         compose.onNodeWithText("Complete 2 sets of 45 seconds.").assertIsDisplayed()
         compose.runOnIdle { current = review("farmers-carry") }
@@ -331,7 +340,9 @@ class ProgrammeProgressionClarityTest {
         val restoration = StateRestorationTester(compose)
         val review = review()
         restoration.setContent {
-            MaterialTheme { ProgrammeProgressionContent(review, false, null, {}, {}) }
+            MaterialTheme {
+                SharedProgrammeProgressionContent(review, false, null, {}, {}, ::friendlyDate)
+            }
         }
         scroll("Advanced details")
         compose.onNodeWithText("Advanced details").performClick()
@@ -401,7 +412,9 @@ class ProgrammeProgressionClarityTest {
         val restoration = StateRestorationTester(compose)
         val review = review()
         restoration.setContent {
-            MaterialTheme { ProgrammeProgressionContent(review, false, null, {}, {}) }
+            MaterialTheme {
+                SharedProgrammeProgressionContent(review, false, null, {}, {}, ::friendlyDate)
+            }
         }
         scroll("Advanced details")
         compose.onNodeWithText("Advanced details").performClick()

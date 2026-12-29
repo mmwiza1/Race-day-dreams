@@ -56,7 +56,6 @@ private val pageTitles =
         "exercise/{id}?section={section}" to "Exercise",
         "strength-custom-exercise" to "Your own exercise",
         "strength/log" to "Log a past workout",
-        "strength/history" to "Strength history",
         "strength/source/{id}" to "Strength workout",
         "strength/analytics" to "Strength trends",
         "strength/pbs" to "PBs & progression",

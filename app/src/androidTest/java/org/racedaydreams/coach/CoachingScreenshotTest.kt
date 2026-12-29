@@ -363,7 +363,8 @@ class CoachingScreenshotTest {
                             org.racedaydreams.domain.support.DreamRoutes.routes()[
                                     if (a.id() == "rdd:demo-native-route") 0 else i % 5]
                         )
-                    SupportStore(context)
+                    org.racedaydreams.data
+                        .SupportStoreV038(context)
                         .save(
                             "dream",
                             a.id(),
@@ -1554,9 +1555,9 @@ class CoachingScreenshotTest {
             100000,
             "ACTIVE",
         )
-        store.finish(store.unfinished()!!, null, "rdd", false)
+        store.finish(store.unfinished()!!, null, false)
         val retention = SqliteDetailRetentionRepository(context)
-        retention.acknowledge(
+        retention.acknowledgeRetention(
             org.racedaydreams.domain.storage.DetailRetention.Policy.LAST_24_MONTHS,
             Instant.now(),
         )
@@ -2497,7 +2498,8 @@ class CoachingScreenshotTest {
                     )
                     .sufficient(),
             )
-            SupportStore(context)
+            org.racedaydreams.data
+                .SupportStoreV038(context)
                 .save(
                     "dream",
                     "rdd:demo-native-route",

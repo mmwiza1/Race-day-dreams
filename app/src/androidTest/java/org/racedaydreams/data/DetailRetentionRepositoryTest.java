@@ -6,7 +6,7 @@ import android.test.AndroidTestCase;
 import org.json.*;
 import org.racedaydreams.domain.recording.RunMetricsEngine;
 import org.racedaydreams.domain.storage.*;
-import org.racedaydreams.portability.BackupManager;
+import org.racedaydreams.storage.SqliteDataLifecycle;
 
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -19,7 +19,7 @@ import java.util.zip.*;
 public final class DetailRetentionRepositoryTest extends AndroidTestCase {
     private static final Instant NOW = Instant.parse("2026-11-05T12:00:00Z");
     private static final Instant OLD = Instant.parse("2020-01-01T00:00:00Z");
-    private SqliteDetailRetentionRepository repo;
+    private SqliteDataLifecycle repo;
     private SQLiteDatabase db;
 
     protected void setUp() throws Exception {
@@ -29,7 +29,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
 
     private void reset() {
         new SqliteUserPreferencesRepository(getContext()).clear();
-        repo = new SqliteDetailRetentionRepository(getContext());
+        repo = StorageHandles.SqliteDetailRetentionRepository(getContext());
         db = ProfileDatabase.get(getContext()).getWritableDatabase();
     }
 
@@ -47,33 +47,37 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         var store = new RecordingStore(getContext());
         store.start(id, OLD, 0, null, null);
         store.appendBatch(id, e.points(), e.events(), 0, 0, 2000000, "ACTIVE", null);
-        return store.finish(store.unfinished(), null, "rdd", false);
+        return store.finish(store.unfinished(), null, false);
     }
 
     private DetailRetention.Approval approval() {
-        repo.acknowledge(DetailRetention.Policy.LAST_24_MONTHS, NOW);
-        return repo.approve(repo.preview(DetailRetention.Policy.LAST_24_MONTHS, NOW), NOW);
+        repo.acknowledgeRetention(DetailRetention.Policy.LAST_24_MONTHS, NOW);
+        return repo.approveCleanup(
+                repo.previewCleanup(DetailRetention.Policy.LAST_24_MONTHS, NOW), NOW);
     }
 
     public void testFreshDefaultAndUpgradeRequireDifferentConsent() {
-        assertEquals(DetailRetention.Choice.NEW_INSTALL_DEFAULT, repo.preferences().choice());
-        assertEquals(DetailRetention.Policy.LAST_24_MONTHS, repo.preferences().policy());
+        assertEquals(
+                DetailRetention.Choice.NEW_INSTALL_DEFAULT, repo.retentionPreferences().choice());
+        assertEquals(DetailRetention.Policy.LAST_24_MONTHS, repo.retentionPreferences().policy());
         record("old");
         GymSchemaFixture.removeVersionNineteenTables(db);
         db.setVersion(18);
         ProfileDatabase.get(getContext()).close();
         db = ProfileDatabase.get(getContext()).getWritableDatabase();
         assertEquals(26, db.getVersion());
-        assertEquals(DetailRetention.Preferences.existing(), repo.preferences());
-        var preview = repo.preview(DetailRetention.Policy.LAST_24_MONTHS, NOW);
-        rejects(() -> repo.approve(preview, NOW));
+        assertEquals(DetailRetention.Preferences.existing(), repo.retentionPreferences());
+        var preview = repo.previewCleanup(DetailRetention.Policy.LAST_24_MONTHS, NOW);
+        rejects(() -> repo.approveCleanup(preview, NOW));
         assertTrue(new RecordingStore(getContext()).points("old").size() > 0);
         for (var policy : DetailRetention.Policy.values()) {
-            repo.acknowledge(policy, NOW);
+            repo.acknowledgeRetention(policy, NOW);
             assertEquals(
                     policy,
-                    new SqliteDetailRetentionRepository(getContext()).preferences().policy());
-            assertEquals(DetailRetention.Choice.ACKNOWLEDGED, repo.preferences().choice());
+                    StorageHandles.SqliteDetailRetentionRepository(getContext())
+                            .retentionPreferences()
+                            .policy());
+            assertEquals(DetailRetention.Choice.ACKNOWLEDGED, repo.retentionPreferences().choice());
         }
     }
 
@@ -149,7 +153,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
             assertNull(repo.removal("finished"));
             db.delete("recording_sessions", "id='unfinished'", null);
         }
-        repo.acknowledge(DetailRetention.Policy.KEEP_FOREVER, NOW);
+        repo.acknowledgeRetention(DetailRetention.Policy.KEEP_FOREVER, NOW);
         rejects(
                 () ->
                         repo.cleanOne(
@@ -166,12 +170,14 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
                                 approval,
                                 approval.preview().recordings().get(0).sessionId(),
                                 NOW.plus(Duration.ofHours(24)).plusNanos(1)));
-        repo.acknowledge(DetailRetention.Policy.LAST_24_MONTHS, NOW);
+        repo.acknowledgeRetention(DetailRetention.Policy.LAST_24_MONTHS, NOW);
         rejects(
                 () ->
                         repo.cleanOne(
                                 approval, approval.preview().recordings().get(0).sessionId(), NOW));
-        var fresh = repo.approve(repo.preview(DetailRetention.Policy.LAST_24_MONTHS, NOW), NOW);
+        var fresh =
+                repo.approveCleanup(
+                        repo.previewCleanup(DetailRetention.Policy.LAST_24_MONTHS, NOW), NOW);
         var backup = appBackup();
         manager().restoreFrom(new ByteArrayInputStream(backup));
         rejects(() -> repo.cleanOne(fresh, fresh.preview().recordings().get(0).sessionId(), NOW));
@@ -241,7 +247,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         assertEquals(0L, count("recording_points"));
         assertEquals(1L, count("activities"));
         assertTrue(count("preserved_best_efforts") > 0);
-        assertEquals(DetailRetention.Policy.LAST_24_MONTHS, repo.preferences().policy());
+        assertEquals(DetailRetention.Policy.LAST_24_MONTHS, repo.retentionPreferences().policy());
         var json = new JSONObject(new String(appBackup(), StandardCharsets.UTF_8));
         json.remove(
                 "integrity"); // backups before 0.27 and edited fixtures carry no integrity value
@@ -251,7 +257,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         manager()
                 .restoreFrom(
                         new ByteArrayInputStream(json.toString().getBytes(StandardCharsets.UTF_8)));
-        assertEquals(DetailRetention.Preferences.existing(), repo.preferences());
+        assertEquals(DetailRetention.Preferences.existing(), repo.retentionPreferences());
         assertEquals(1L, count("activities"));
         assertTrue(count("preserved_best_efforts") > 0);
     }
@@ -262,7 +268,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         repo.cleanOne(
                 approval(), new RecordingStore(getContext()).finished().get(0).getFirst(), NOW);
         byte[] good = appBackup();
-        var before = repo.preferences();
+        var before = repo.retentionPreferences();
         var receipt = repo.removal("safe");
         for (int kind = 0; kind < 3; kind++) {
             var invalid = new JSONObject(new String(good, StandardCharsets.UTF_8));
@@ -285,7 +291,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
                                             new ByteArrayInputStream(
                                                     invalid.toString()
                                                             .getBytes(StandardCharsets.UTF_8))));
-            assertEquals(before, repo.preferences());
+            assertEquals(before, repo.retentionPreferences());
             assertEquals(receipt, repo.removal("safe"));
         }
         db.execSQL(
@@ -296,7 +302,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         } finally {
             db.execSQL("DROP TRIGGER reject_retention_restore");
         }
-        assertEquals(before, repo.preferences());
+        assertEquals(before, repo.retentionPreferences());
         assertEquals(receipt, repo.removal("safe"));
         assertEquals(1L, count("activities"));
     }
@@ -310,9 +316,10 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
         assertEquals(2001, new RecordingStore(getContext()).points("second").size());
         rejects(() -> repo.cleanOne(approval, "unapproved", NOW));
         assertFalse(
-                new SqliteDetailRetentionRepository(getContext()).cleanOne(approval, "first", NOW));
+                StorageHandles.SqliteDetailRetentionRepository(getContext())
+                        .cleanOne(approval, "first", NOW));
         assertTrue(
-                new SqliteDetailRetentionRepository(getContext())
+                StorageHandles.SqliteDetailRetentionRepository(getContext())
                         .cleanOne(approval, "second", NOW));
         assertEquals(2L, count("activities"));
         assertEquals(0L, count("recording_points"));
@@ -347,7 +354,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
                                 java.util.Collections.emptyList(),
                                 null,
                                 null);
-                SqliteActivityRepository.putActivity(db, activity, true, false);
+                SqliteActivityRepositoryV038.putActivity(db, activity, true, false);
                 db.execSQL(
                         "INSERT INTO"
                             + " recording_sessions(id,state,started_at,started_mono,last_mono,activity_id)"
@@ -368,7 +375,7 @@ public final class DetailRetentionRepositoryTest extends AndroidTestCase {
     }
 
     private BackupManager manager() {
-        return new BackupManager(getContext(), new FeatureStore(getContext()));
+        return new BackupManager(getContext());
     }
 
     private byte[] appBackup() throws Exception {

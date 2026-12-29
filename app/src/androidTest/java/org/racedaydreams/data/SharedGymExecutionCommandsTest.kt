@@ -24,7 +24,7 @@ class SharedGymExecutionCommandsTest {
     private val bench = ExerciseCatalog.definition("bench-press")!!.exercise()
     private val row = ExerciseCatalog.definition("dumbbell-row")!!.exercise()
     private lateinit var db: android.database.sqlite.SQLiteDatabase
-    private lateinit var original: SqliteGymExecutionRepository
+    private lateinit var original: SqliteGymExecutionRepositoryV038
     private lateinit var shared: SqliteGymExecutions
     private lateinit var bridge: AndroidSqlTestConnection
 
@@ -39,7 +39,7 @@ class SharedGymExecutionCommandsTest {
         TestDatabase.reset(context)
         db = ProfileDatabase.get(context).writableDatabase
         bridge = AndroidSqlTestConnection(db)
-        original = SqliteGymExecutionRepository(context)
+        original = SqliteGymExecutionRepositoryV038(context)
         shared = SqliteGymExecutions(bridge, { Instant.now() }, PortableLegacyStrengthFingerprint)
     }
 
@@ -199,7 +199,7 @@ class SharedGymExecutionCommandsTest {
     private fun plan(authored: Boolean): GymWorkoutAdapter.PreparedWorkout =
         if (authored) {
             val p = authored()
-            SqliteStrengthProgrammingRepository(context, Clock.fixed(at, ZoneOffset.UTC))
+            SqliteStrengthProgrammingRepositoryV038(context, Clock.fixed(at, ZoneOffset.UTC))
                 .activate(p, null, "activate", emptyList())
             GymWorkoutAdapter.fromAuthoredProgramme(p, "session")
         } else {
@@ -210,12 +210,12 @@ class SharedGymExecutionCommandsTest {
 
     private fun checkedArchive(data: JSONObject): GymExecutionArchiveJson.Snapshot {
         fun dom(j: JSONObject) = Json.parseToJsonElement(j.toString()) as JsonObject
-        val coaching = CoachingArchiveJson.decode(dom(CoachingStore.exportData(db)))
-        val legacy = LegacyGymProgrammeArchiveJson.decode(dom(GymProgrammeStore.exportData(db)))
-        val development = DevelopmentArchiveJson.decode(dom(DevelopmentStore.exportData(db)))
+        val coaching = CoachingArchiveJson.decode(dom(CoachingStoreV038.exportData(db)))
+        val legacy = LegacyGymProgrammeArchiveJson.decode(dom(GymProgrammeStoreV038.exportData(db)))
+        val development = DevelopmentArchiveJson.decode(dom(DevelopmentStoreV038.exportData(db)))
         val authored =
             StrengthProgrammingArchiveJson.decode(
-                dom(SqliteStrengthProgrammingRepository.exportData(db)),
+                dom(SqliteStrengthProgrammingRepositoryV038.exportData(db)),
                 legacy.programmes.values.toList(),
                 legacy.current,
             )
@@ -230,14 +230,14 @@ class SharedGymExecutionCommandsTest {
     }
 
     private fun originalCheck(data: JSONObject) =
-        SqliteGymExecutionRepository.validate(
+        SqliteGymExecutionRepositoryV038.validate(
             data,
-            CoachingStore.exportData(db),
-            GymProgrammeStore.exportData(db),
-            DevelopmentStore.exportData(db),
+            CoachingStoreV038.exportData(db),
+            GymProgrammeStoreV038.exportData(db),
+            DevelopmentStoreV038.exportData(db),
             StrengthProgrammingArchive.validate(
-                    SqliteStrengthProgrammingRepository.exportData(db),
-                    GymProgrammeStore.exportData(db),
+                    SqliteStrengthProgrammingRepositoryV038.exportData(db),
+                    GymProgrammeStoreV038.exportData(db),
                 )
                 .programmes(),
         )
@@ -258,7 +258,7 @@ class SharedGymExecutionCommandsTest {
         e.saveSet(p.definition().slots().first().id(), set("working"), tick(1000))
         val done = e.finish(tick(2000), null, "Recorded independently", true)
         original.finish(done, first.revision())
-        val before = SqliteGymExecutionRepository.exportData(db)
+        val before = SqliteGymExecutionRepositoryV038.exportData(db)
         originalCheck(before)
         val changes = bridge.query("SELECT total_changes()")
         val checked = checkedArchive(before)
@@ -267,15 +267,14 @@ class SharedGymExecutionCommandsTest {
             GymExecutionArchiveJson.element(checked),
         )
         assertEquals(done, checked.executions.getValue(done.id()).original.execution())
-        val repository = SqliteBackupRepository(context)
+        val repository = SqliteBackupRepositoryV038(context)
         val whole = repository.exportUserData()
         repository.validateSnapshot(whole)
         val complete =
             UserBackupDataJson.decode(Json.parseToJsonElement(whole.toString()) as JsonObject)
         assertEquals(done, complete.engine!!.executions.getValue(done.id()).original.execution())
-        val envelope = UserBackupDataJson.encodeCurrent(complete, at)
-        org.racedaydreams.portability
-            .BackupManager(context, repository, Clock.fixed(at, ZoneOffset.UTC))
+        val envelope = UserBackupDataJson.encodeCurrent({ complete }, at)
+        BackupManagerV038(context, repository, Clock.fixed(at, ZoneOffset.UTC))
             .inspect(java.io.ByteArrayInputStream(envelope))
         assertEquals(
             Json.parseToJsonElement(whole.toString()),
@@ -304,7 +303,7 @@ class SharedGymExecutionCommandsTest {
             assertTrue(runCatching { checkedArchive(bad) }.isFailure)
         }
         assertEquals(changes, bridge.query("SELECT total_changes()"))
-        assertEquals(before.toString(), SqliteGymExecutionRepository.exportData(db).toString())
+        assertEquals(before.toString(), SqliteGymExecutionRepositoryV038.exportData(db).toString())
     }
 
     @Test
@@ -317,12 +316,12 @@ class SharedGymExecutionCommandsTest {
         original.finish(done, first.revision())
         val p = GymWorkoutAdapter.repeatExecution("repeat", 1, at, "Repeat", done)
         original.saveWorkout(p.definition(), p.source())
-        val firstArchive = checkedArchive(SqliteGymExecutionRepository.exportData(db))
+        val firstArchive = checkedArchive(SqliteGymExecutionRepositoryV038.exportData(db))
         val originalHash =
             firstArchive.workouts.values.single().sourceSnapshot!!.originalSourceFingerprint
         val edited = done.completedSession()!!.copy(notes = "Explicit accepted edit")
         shared.saveActual(edited)
-        var data = SqliteGymExecutionRepository.exportData(db)
+        var data = SqliteGymExecutionRepositoryV038.exportData(db)
         originalCheck(data)
         var current = checkedArchive(data)
         assertEquals(
@@ -338,8 +337,8 @@ class SharedGymExecutionCommandsTest {
             current.executions.getValue(done.id()).original.execution().completedSession(),
         )
         assertEquals(edited, current.executions.getValue(done.id()).currentActual)
-        CoachingStore(context).deleteStrength(done.id())
-        data = SqliteGymExecutionRepository.exportData(db)
+        CoachingStoreV038(context).deleteStrength(done.id())
+        data = SqliteGymExecutionRepositoryV038.exportData(db)
         originalCheck(data)
         current = checkedArchive(data)
         assertTrue(current.executions.isEmpty())
@@ -388,13 +387,13 @@ class SharedGymExecutionCommandsTest {
         val recovered = GymExecutionEngine.recover(second.execution(), tick(100000, "new"))
         val recovery = shared.save(recovered.snapshot(), second.revision())
         assertEquals(recovery, original.load("execution"))
-        assertTrue(CoachingStore(context).strength().isEmpty())
+        assertTrue(CoachingStoreV038(context).strength().isEmpty())
         recovered.resume(tick(100100, "new"))
         val ended = recovered.finish(tick(100200, "new"), null, "Actual", true)
         val completed = original.finish(ended, recovery.revision())!!
         assertEquals(completed, shared.finish(ended, 1))
         assertEquals(completed, shared.load("execution"))
-        assertEquals(listOf(ended.completedSession()), CoachingStore(context).strength())
+        assertEquals(listOf(ended.completedSession()), CoachingStoreV038(context).strength())
         assertEquals(
             listOf(bench, row),
             ended.completedSession()!!.exercises().map { it.exercise() },
@@ -425,9 +424,9 @@ class SharedGymExecutionCommandsTest {
             assertEquals(stored, original.finish(ended, 1))
             assertEquals(
                 if (authored) "authored:v1" else "legacy:v1",
-                DevelopmentStore(context).gymLinks().getValue("execution").versionKey(),
+                DevelopmentStoreV038(context).gymLinks().getValue("execution").versionKey(),
             )
-            assertNull(SqliteGymAssociationRepository(context).current("execution"))
+            assertNull(SqliteGymAssociationRepositoryV038(context).current("execution"))
             assertEquals(ended, original.load("execution")!!.execution())
             if (authored) assertEquals("pair", ended.slots().first().supersetGroup())
         }
@@ -449,7 +448,7 @@ class SharedGymExecutionCommandsTest {
         val edited = actual.copy(notes = "Explicit / edit 🏋️\u0000")
         shared.saveActual(edited)
         original.saveWorkout(repeat.definition(), repeat.source())
-        assertEquals(edited, CoachingStore(context).strength().single())
+        assertEquals(edited, CoachingStoreV038(context).strength().single())
         assertEquals(ended, original.load("execution")!!.execution())
         assertEquals(
             fingerprint(edited),
@@ -458,11 +457,11 @@ class SharedGymExecutionCommandsTest {
         assertThrows(IllegalArgumentException::class.java) { original.finish(ended, 1) }
         assertThrows(IllegalArgumentException::class.java) { shared.finish(ended, 1) }
         val secondEdit = edited.copy(notes = "Original writer edit")
-        CoachingStore(context).saveStrength(secondEdit)
+        CoachingStoreV038(context).saveStrength(secondEdit)
         shared.saveWorkout(repeat.definition(), repeat.source())
         shared.deleteActual("execution")
         original.saveWorkout(repeat.definition(), repeat.source())
-        assertTrue(CoachingStore(context).strength().isEmpty())
+        assertTrue(CoachingStoreV038(context).strength().isEmpty())
         assertNotNull(records.record("repeat", 1)!!.sourceSnapshot!!.sourceDeletedAt)
         assertEquals(
             fingerprint(actual),
@@ -497,7 +496,7 @@ class SharedGymExecutionCommandsTest {
         assertEquals(FrozenGymWorkoutRecordJson.TemplateKind.EXECUTION, receipt.templateKind)
         assertEquals(ended.slots(), receipt.originalSourceSlots)
         assertNull(repeat.definition().slots().first().target()!!.referenceLoadKg())
-        CoachingStore(context).deleteStrength("execution")
+        CoachingStoreV038(context).deleteStrength("execution")
         shared.saveWorkout(repeat.definition(), repeat.source())
         assertNotNull(
             SqliteGymWorkouts(bridge).record("repeat", 1)!!.sourceSnapshot!!.sourceDeletedAt
@@ -518,7 +517,7 @@ class SharedGymExecutionCommandsTest {
             shared.finish(ended, initial.revision())
         }
         assertEquals(initial, original.load("execution"))
-        assertTrue(CoachingStore(context).strength().isEmpty())
+        assertTrue(CoachingStoreV038(context).strength().isEmpty())
         db.execSQL("DROP TRIGGER fail_set")
         shared.finish(ended, 1)
         val repeat =
@@ -531,7 +530,7 @@ class SharedGymExecutionCommandsTest {
         assertThrows(android.database.sqlite.SQLiteException::class.java) {
             shared.saveActual(ended.completedSession()!!.copy(notes = "Changed"))
         }
-        assertEquals(ended.completedSession(), CoachingStore(context).strength().single())
+        assertEquals(ended.completedSession(), CoachingStoreV038(context).strength().single())
         assertEquals(before, SqliteGymWorkouts(bridge).record("repeat", 1))
         assertNull(SqliteGymExecutionRecords(bridge).evidence("execution")!!.actualEditedAt)
     }
@@ -544,7 +543,7 @@ class SharedGymExecutionCommandsTest {
         shared.savePreference(GymExecutionRepository.Preference("repeat", 1, true))
         val edited = ended.completedSession()!!.copy(notes = "Explicit accepted edit")
         shared.saveActual(edited)
-        val backups = SqliteBackupRepository(context)
+        val backups = SqliteBackupRepositoryV038(context)
         backups.restoreUserData(backups.exportUserData(), false)
         assertEquals(ended, original.load("execution")!!.execution())
         assertEquals(
@@ -556,7 +555,7 @@ class SharedGymExecutionCommandsTest {
         shared.deleteActual("execution")
         backups.restoreUserData(backups.exportUserData(), false)
         original.saveWorkout(repeat.definition(), repeat.source())
-        assertTrue(CoachingStore(context).strength().isEmpty())
+        assertTrue(CoachingStoreV038(context).strength().isEmpty())
         assertEquals(repeat.definition(), shared.favourites(1).single())
     }
 }

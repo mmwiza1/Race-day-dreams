@@ -41,7 +41,7 @@ class RecordingQualityAndroidTest : AndroidTestCase() {
 
     fun testPartialRecordingHasNoCountedDistanceAndKeepsItsDecisionThroughEditsAndBackup() {
         // 60 s of fixes in a 70 minute run: the 30 November shape.
-        val id = RecordingStore(context).finish(stage("partial", 10, 70, 4_223_000), null, "rdd", false)
+        val id = RecordingStore(context).finish(stage("partial", 10, 70, 4_223_000), null, false)
         val features = FeatureStore(context)
         val saved = features.activities().single { it.id() == id }
         assertNull(saved.distanceMetres())
@@ -57,11 +57,11 @@ class RecordingQualityAndroidTest : AndroidTestCase() {
         val json = FeatureJson.activity(edited)
         assertTrue(json.has("recordingQuality"))
         assertEquals(edited.recordingQuality(), FeatureJson.activity(json).recordingQuality())
-        assertTrue(features.exportUserData().toString().contains("\"recordingQuality\""))
+        assertTrue(SqliteBackupRepository(context).exportUserData().toString().contains("\"recordingQuality\""))
     }
 
     fun testMeasuredRecordingCountsItsDistance() {
-        val id = RecordingStore(context).finish(stage("measured", 0, 600, 600_000), null, "rdd", false)
+        val id = RecordingStore(context).finish(stage("measured", 0, 600, 600_000), null, false)
         val saved = FeatureStore(context).activities().single { it.id() == id }
         assertEquals(RecordingQualityLevel.MEASURED, saved.recordingQuality()!!.level)
         assertTrue(saved.distanceMetres()!! > 1900)
@@ -70,20 +70,20 @@ class RecordingQualityAndroidTest : AndroidTestCase() {
     fun testTimeOnlyRequiresTheRunnersChoiceAndReattachesNoRoute() {
         val session = stage("timeonly", 5, 5, 1_800_000)
         try {
-            RecordingStore(context).finish(session, null, "rdd", false)
+            RecordingStore(context).finish(session, null, false)
             fail("A run without a route must not be saved without the runner's choice")
         } catch (_: IllegalArgumentException) {}
         assertNotNull(RecordingStore(context).unfinished())
-        val id = RecordingStore(context).finish(session, 1_800_000, "rdd", false, true)
+        val id = RecordingStore(context).finish(session, 1_800_000, false, true)
         // Finishing again returns the same activity: persisted exactly once.
-        assertEquals(id, RecordingStore(context).finish(session, 1_800_000, "rdd", false, true))
+        assertEquals(id, RecordingStore(context).finish(session, 1_800_000, false, true))
         val saved = FeatureStore(context).activities().single { it.id() == id }
         assertNull(saved.distanceMetres())
         assertTrue(saved.samples().isEmpty())
         assertEquals(RecordingQualityLevel.TIME_ONLY, saved.recordingQuality()!!.level)
         assertEquals(1_800_000L, saved.movingTime()!!.toMillis())
         val db = ProfileDatabase.get(context).readableDatabase
-        assertTrue(RecordingStore.withRetainedSamples(db, saved).samples().isEmpty())
+        assertTrue(RecordingStoreV038.withRetainedSamples(db, saved).samples().isEmpty())
     }
 
     fun testFusedChoiceFallsBackToGpsOnApi28AndFlushNeverWaits() {

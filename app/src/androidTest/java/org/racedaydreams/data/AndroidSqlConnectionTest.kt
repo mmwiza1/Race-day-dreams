@@ -111,7 +111,7 @@ class AndroidSqlConnectionTest {
                 connection.query("SELECT 1")
                 fail("Application SQL must be dispatched off the UI thread.")
             } catch (expected: IllegalStateException) {
-                assertEquals("Coaching storage requires IO.", expected.message)
+                assertEquals("Local storage requires an IO thread.", expected.message)
             }
         }
     }

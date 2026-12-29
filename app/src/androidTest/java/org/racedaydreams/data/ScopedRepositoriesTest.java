@@ -43,7 +43,7 @@ public final class ScopedRepositoriesTest extends AndroidTestCase {
     private BaselineRepository baseline;
     private SettingsRepository settings;
     private PlannedWorkoutRepository planned;
-    private BackupRepository backups;
+    private SqliteBackupRepository backups;
 
     @Override
     protected void setUp() throws Exception {
@@ -124,12 +124,12 @@ public final class ScopedRepositoriesTest extends AndroidTestCase {
         planned.savePlannedWorkout(plan());
         settings.putSetting("retained", "yes");
         Instant observed = baseline.manualBaselineRecordedAt();
-        JSONObject snapshot = backups.exportUserData();
-        assertEquals(FeatureStore.EXPORT_STORE_VERSION, snapshot.getInt("storeVersion"));
-        FeatureStore.validateUserData(snapshot);
+        JSONObject snapshot = new SqliteBackupRepository(getContext()).exportUserData();
+        assertEquals(FeatureStoreV038.EXPORT_STORE_VERSION, snapshot.getInt("storeVersion"));
+        FeatureStoreV038.validateUserData(snapshot);
 
         settings.putSetting("retained", "temporary");
-        backups.restoreUserData(snapshot, false);
+        new SqliteBackupRepository(getContext()).restoreUserData(snapshot);
         assertEquals("yes", settings.getSetting("retained"));
         assertEquals(observed, baseline.manualBaselineRecordedAt());
         assertEquals("trainer", activities.activityDetail("actual").shoeId());
@@ -144,13 +144,13 @@ public final class ScopedRepositoriesTest extends AndroidTestCase {
         baseline.saveManualBaseline(manualBaseline());
         planned.savePlannedWorkout(plan());
         settings.putSetting("retained", "before");
-        JSONObject snapshot = backups.exportUserData();
+        JSONObject snapshot = new SqliteBackupRepository(getContext()).exportUserData();
         SQLiteDatabase db = ProfileDatabase.get(getContext()).getWritableDatabase();
         db.execSQL(
                 "CREATE TRIGGER scoped_restore_failure BEFORE INSERT ON settings "
                         + "BEGIN SELECT RAISE(ABORT, 'injected scoped restore failure'); END");
         try {
-            backups.restoreUserData(snapshot, false);
+            new SqliteBackupRepository(getContext()).restoreUserData(snapshot);
             fail("A write failure must abort the whole replacement.");
         } catch (SQLiteException expected) {
             assertEquals("before", settings.getSetting("retained"));
@@ -177,7 +177,9 @@ public final class ScopedRepositoriesTest extends AndroidTestCase {
                                                 () -> baseline.savedManualBaseline(),
                                                 () -> planned.plannedWorkouts(),
                                                 () -> settings.getSetting("read"),
-                                                () -> backups.exportUserData());
+                                                () ->
+                                                        new SqliteBackupRepository(getContext())
+                                                                .exportUserData());
                                 for (Runnable read : reads) {
                                     try {
                                         read.run();

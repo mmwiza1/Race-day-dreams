@@ -11,8 +11,8 @@ kotlin {
     sourceSets {
         commonMain.dependencies {
             api project(':sharedDomain')
-            // Public nested-backup DOM entry points expose these types; keep the existing version.
-            api 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.7.3'
+            // Public nested-backup DOM entry points expose these types; use one version everywhere.
+            api 'org.jetbrains.kotlinx:kotlinx-serialization-json:1.13.0'
         }
         commonTest.dependencies {
             implementation kotlin('test')
