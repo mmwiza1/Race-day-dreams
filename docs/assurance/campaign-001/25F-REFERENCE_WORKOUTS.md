@@ -5,7 +5,7 @@ warm-up set before a test, or two weights for one exercise. The app's own workou
 
 The words of the boards are in [REFERENCE_WORKOUTS.md](../REFERENCE_WORKOUTS.md). They are plans. Nobody's completed sets, weights or rounds are recorded there. The results typed in the tests are invented.
 
-**Photographs.** The nine photographs did not reach this session, so they are not in the repository. No substitutes were made. The transcriptions come from the owner's written description.
+**Photographs.** The sessions were tested from the owner's written description. The nine photographs arrived after the report and are now in the [library](../REFERENCE_WORKOUTS.md#dates-and-pictures). Two names differ on the boards: the glute bridge of 23 December has no raised foot, and the hip thrust of 11 December says *front* foot. Neither changes a block, a length or a result here.
 
 ## How it was tested
 
@@ -77,7 +77,7 @@ The six sessions, with the invented results, were put into the published app fro
 | Weighted dead bug, weight above the chest | Plate-Weighted Dead Bug | Present |
 | Standing Arnold press; kneeling overhead press | Both | Present |
 | Q-rope pulldown | Seated Rope Pull; Timed Standing Rope Pull | Present |
-| Bird dog row | Bench Bird Dog Row | Present **on a bench**; the owner should say if it was on the floor |
+| Bird dog row | Bench Bird Dog Row | Present. The owner confirmed the bench |
 | Resistance band flutter | Anchored Band Flutter Kick | Not known. Not assumed to be the same |
 
 Three are confirmed missing, and Spartan Rotation waits for a description: [backlog](../MISSING_EXERCISES.md). That is below seven, so nothing is due.

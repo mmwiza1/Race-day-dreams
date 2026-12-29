@@ -79,11 +79,11 @@ Each page: [SCREEN_SCORES.md](SCREEN_SCORES.md). A feature's score is that of it
 # summary
 sev = C.Counter(f["severity"] for f in F); kinds = C.Counter(f["kind"] for f in F); L = lambda c: ", ".join(f"{v} {k.lower()}" for k, v in c.most_common())
 und = len({(r["screens"], r["state"], r["theme"], r["text"], r["size"], r["platform"]) for r in pics if r["screens"]})
-med = "\n".join(f"| {f['id']} | {f['title']} | {f['platforms']} | {f['release']} |" for f in F if f["severity"] == "Medium")
+med = "\n".join(f"| {f['id']} | {f['severity']} | {f['title']} | {f['platforms']} | {f['release']} |" for f in F if f["severity"] in ("High", "Medium"))
 rl = open(f"{W}/../restore.txt").read().strip() if os.path.exists(f"{W}/../restore.txt") else "restoring a file on the iPhone screen"
 put("SUMMARY.md", f"""# Summary
 
-**The published 0.39.0 is a sound app: {w:.0f} of 100, against {o:.0f} for 0.35 on the same scale.** No fault was found that loses saved training, leaks data or endangers an athlete. The weakest part is not a fault: **once a plan reaches its ceiling, it hardly develops for months.**
+**The published 0.39.0 is a sound app: {w:.0f} of 100, against {o:.0f} for 0.35 on the same scale.** No fault was found that loses saved training, leaks data or endangers an athlete. One finding is high: the iPhone app can close while something reads its screen aloud (C1-34). The weakest part is not a fault: **once a plan reaches its ceiling, it hardly develops for months.**
 
 **This is not complete coverage.** No real phone was used. {len(nv('Android'))} pages on Android and {len(nv('iPhone'))} on iPhone were not verified, and the iPhone app was tried only in a simulator, built from the released source. A full history was not restored there through Apple's file window; a small one was.
 
@@ -96,13 +96,13 @@ put("SUMMARY.md", f"""# Summary
 | **Correct first** | C1-31: on Android a past workout you are typing in, or a workout you are building, is lost if you swipe the app away. iPhone keeps it |
 | **Largest gap in knowledge** | Phones: GPS, battery, health data, widgets, sound, TalkBack and VoiceOver |
 
-## The {sev['Medium']} findings of medium weight
+## The findings of high and medium weight
 
-| | Finding | Where | Suggested release |
-| --- | --- | --- | --- |
+| | Weight | Finding | Where | Planned for |
+| --- | --- | --- | --- | --- |
 {med}
 
-There are {sev['Critical']} critical, {sev['High']} high and {sev['Low']} low ones.
+There are {sev['Critical']} critical, {sev['High']} high, {sev['Medium']} medium and {sev['Low']} low ones. C1-34 was medium when the report was first given; it was raised after the owner's review. Scores were not changed: the accessibility score already counted it.
 
 ## The count
 
@@ -133,12 +133,12 @@ High for data, coaching rules, Android pages and the release. Medium for iPhone,
 ## What remains a risk
 
 - **Phones.** The [checklist](DEVICE_CHECKLIST.md) says what to try and what to write down.
-- **iPhone may close while something reads the screen** (C1-34). VoiceOver users would be the ones affected; nobody has confirmed it with VoiceOver.
+- **iPhone may close while something reads the screen** (C1-34). VoiceOver users would be the ones affected, so it now counts as high. Nobody has confirmed it with VoiceOver.
 - **The iPhone's failure to settle after returning to a recording** did not come back in 320 tries, but its cause was never found (REL-03).
 
 ## What to do next
 
-A release of corrections first (0.40), then coaching that develops (0.41): [ROADMAP](ROADMAP.md). Another campaign is not needed soon. The next assessment comes after five more published versions, or earlier if storage or coaching changes a lot. 0.41 and 0.42 do that, so a **small campaign for those two parts** is advised after 0.42.
+A release of corrections first (0.40), then coaching that develops (0.41): [ROADMAP](ROADMAP.md). Another campaign is not needed soon. The next assessment comes after five more published versions, or earlier if storage or coaching changes a lot. 0.41 does that, so a **small campaign for those two parts** is advised after it.
 """)
 # resources
 okm = lambda k: sum(float(r["minutes"]) for r in runs if r["machine"] == k and r["result"] == "success")

@@ -18,9 +18,9 @@ The count starts again at 0 only when a campaign's report is accepted. A targete
 
 | | |
 | --- | --- |
-| Last comprehensive assurance | Post-0.35 audit with 20I, on **0.35.0** |
-| Cycles since | **5**: 0.35.1, 0.36, 0.37, 0.38, 0.39 |
-| Mandatory assessment | [Made on 29 December 2026](ASSESSMENT_0_39.md). The owner approved a full campaign. [Campaign 001](campaign-001/README.md) is finished and **waits for the owner's review**; the count starts again when it is accepted |
+| Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0** |
+| Cycles since | **0** |
+| Mandatory assessment | After five more published versions. A small campaign for coaching and storage is advised after 0.41 |
 
 ## The assessment
 

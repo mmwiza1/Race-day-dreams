@@ -19,12 +19,13 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — campaign 001 finished, waiting for the owner's review
+## Current checkpoint — campaign 001 closed; CI piece, then 0.40
 
-- Draft PR #124, branch `audit/campaign-001`: the whole published 0.39.0 assessed, nothing in the app changed. Start: `docs/assurance/campaign-001/README.md`.
-- **Do not** correct findings, merge #124, begin 0.40, activate Stage 2 or change PR #114 without the owner's word. Merge #124 only by squash: its history holds raw walk files.
-- Approved, but only after the review and as its own piece: V-1, reuse of the iPhone test app (`docs/assurance/VISUAL_VERIFICATION.md`).
-- Proposed next: 0.40, corrections only, C1-31 first (`docs/assurance/campaign-001/ROADMAP.md`).
+- The owner's [brief](docs/reliability-0.40/BRIEF.md) of 29 December 2026, checkpoints A to J, in order: A closes campaign 001 (PR #124, squash only); B is the CI piece (`docs/assurance/VISUAL_VERIFICATION.md`, V-1; pinned
+  build steps; `main` protected); C to J are 0.40. **Do not begin 0.41 without the owner's word.**
+- Findings, each with its release and condition for closing: `docs/assurance/campaign-001/FINDINGS.md`. Releases: `docs/assurance/campaign-001/ROADMAP.md`.
+- C1-34 is **high** and is not closed by "it did not come back". C1-31 comes with it.
+- Leave PR #114 alone. Stage 2 stays observation only.
 
 ## Previous checkpoint — 0.39.0-test1 / 57 published
 

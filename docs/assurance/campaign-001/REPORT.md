@@ -5,7 +5,7 @@ subtitle: "Published version 0.39.0-test1, build 57. December 2026"
 
 # Summary
 
-**The published 0.39.0 is a sound app: 81 of 100, against 76 for 0.35 on the same scale.** No fault was found that loses saved training, leaks data or endangers an athlete. The weakest part is not a fault: **once a plan reaches its ceiling, it hardly develops for months.**
+**The published 0.39.0 is a sound app: 81 of 100, against 76 for 0.35 on the same scale.** No fault was found that loses saved training, leaks data or endangers an athlete. One finding is high: the iPhone app can close while something reads its screen aloud (C1-34). The weakest part is not a fault: **once a plan reaches its ceiling, it hardly develops for months.**
 
 **This is not complete coverage.** No real phone was used. 3 pages on Android and 7 on iPhone were not verified, and the iPhone app was tried only in a simulator, built from the released source. A full history was not restored there through Apple's file window; a small one was.
 
@@ -18,24 +18,24 @@ subtitle: "Published version 0.39.0-test1, build 57. December 2026"
 | **Correct first** | C1-31: on Android a past workout you are typing in, or a workout you are building, is lost if you swipe the app away. iPhone keeps it |
 | **Largest gap in knowledge** | Phones: GPS, battery, health data, widgets, sound, TalkBack and VoiceOver |
 
-### The 12 findings of medium weight
+### The findings of high and medium weight
 
-| | Finding | Where | Suggested release |
-|------------|------------------------------------------------|---------------|-------------------|
-| C1-01 | Strength plans hardly change over time | Both | 0.41 |
-| C1-02 | The half marathon long run stops at 16 km eleven weeks before the race | Both | 0.41 |
-| C1-03 | Strength first adds no strength work but keeps its cost | Both | 0.41 |
-| C1-04 | Running stops after the last race | Both | 0.40 |
-| C1-05 | A first 5K plan may never reach the time the race takes | Both | 0.41 |
-| C1-13 | Exercise rows are centred one by one instead of lined up | Both | 0.40 |
-| C1-15 | Weighted bodyweight exercises are never planned | Both | 0.41 |
-| C1-16 | Owning bands does not change a strength programme | Both | 0.41 |
-| C1-24 | Five rules can break without a unit test noticing | Tests | 0.40 |
-| C1-25 | Changing a running programme is hidden | Both | 0.40 |
-| C1-31 | On Android, closing the app loses a workout you are typing in or building | Android | 0.40 |
-| C1-34 | On iPhone the app can close by itself while something reads the screen for the user | iPhone | 0.40 |
+| | Weight | Finding | Where | Planned for |
+|------------|-------------|------------------------------------------------|---------------|---------------|
+| C1-01 | Medium | Strength plans hardly change over time | Both | 0.41 |
+| C1-02 | Medium | The half marathon long run stops at 16 km eleven weeks before the race | Both | 0.41 |
+| C1-03 | Medium | Strength first adds no strength work but keeps its cost | Both | 0.41 |
+| C1-04 | Medium | Running stops after the last race | Both | 0.40 |
+| C1-05 | Medium | A first 5K plan may never reach the time the race takes | Both | 0.41 |
+| C1-13 | Medium | Exercise rows are centred one by one instead of lined up | Both | 0.40 |
+| C1-15 | Medium | Weighted bodyweight exercises are never planned | Both | 0.41 |
+| C1-16 | Medium | Owning bands does not change a strength programme | Both | 0.41 |
+| C1-24 | Medium | Five rules can break without a unit test noticing | Tests | 0.40 |
+| C1-25 | Medium | Changing a running programme is hidden | Both | 0.40 |
+| C1-31 | Medium | On Android, closing the app loses a workout you are typing in or building | Android | 0.40 |
+| C1-34 | High | On iPhone the app can close by itself while something reads the screen for the user | iPhone | 0.40 |
 
-There are 0 critical, 0 high and 29 low ones.
+There are 0 critical, 1 high, 11 medium and 29 low ones. C1-34 was medium when the report was first given; it was raised after the owner's review. Scores were not changed: the accessibility score already counted it.
 
 ### The count
 
@@ -55,7 +55,7 @@ There are 0 critical, 0 high and 29 low ones.
 | Coaching | 20 athletes over 4 to 52 weeks, 618 gym sessions, 56 planned programmes, 2,268 single workouts |
 | Real storage | 25 migrations, 80 tables through a backup, 9 kinds of refused write (200 in all), 24 stops, 8 linked changes |
 | Updates | 33 older versions updated in place to 0.39.0, back to 0.15.1; 0.14.0 and older cannot be updated |
-| Findings | 41: 0 critical, 0 high, 12 medium, 29 low. By kind: 25 usability weakness, 11 confirmed defect, 3 architectural debt, 2 evidence gap |
+| Findings | 41: 0 critical, 1 high, 11 medium, 29 low. By kind: 25 usability weakness, 11 confirmed defect, 3 architectural debt, 2 evidence gap |
 | Findings of the 0.35 audit, checked again | 65: 60 corrected, 1 partly, 2 wait for a phone, 2 planned for later |
 | Machines | 1,204 Linux and 571 Mac minutes: [what was reused](RESOURCES.md) |
 
@@ -66,12 +66,12 @@ High for data, coaching rules, Android pages and the release. Medium for iPhone,
 ### What remains a risk
 
 - **Phones.** The [checklist](DEVICE_CHECKLIST.md) says what to try and what to write down.
-- **iPhone may close while something reads the screen** (C1-34). VoiceOver users would be the ones affected; nobody has confirmed it with VoiceOver.
+- **iPhone may close while something reads the screen** (C1-34). VoiceOver users would be the ones affected, so it now counts as high. Nobody has confirmed it with VoiceOver.
 - **The iPhone's failure to settle after returning to a recording** did not come back in 320 tries, but its cause was never found (REL-03).
 
 ### What to do next
 
-A release of corrections first (0.40), then coaching that develops (0.41): [ROADMAP](ROADMAP.md). Another campaign is not needed soon. The next assessment comes after five more published versions, or earlier if storage or coaching changes a lot. 0.41 and 0.42 do that, so a **small campaign for those two parts** is advised after 0.42.
+A release of corrections first (0.40), then coaching that develops (0.41): [ROADMAP](ROADMAP.md). Another campaign is not needed soon. The next assessment comes after five more published versions, or earlier if storage or coaching changes a lot. 0.41 does that, so a **small campaign for those two parts** is advised after it.
 
 # Scores
 
@@ -454,7 +454,7 @@ warm-up set before a test, or two weights for one exercise. The app's own workou
 
 The words of the boards are in [REFERENCE_WORKOUTS.md](../REFERENCE_WORKOUTS.md). They are plans. Nobody's completed sets, weights or rounds are recorded there. The results typed in the tests are invented.
 
-**Photographs.** The nine photographs did not reach this session, so they are not in the repository. No substitutes were made. The transcriptions come from the owner's written description.
+**Photographs.** The sessions were tested from the owner's written description. The nine photographs arrived after the report and are now in the [library](../REFERENCE_WORKOUTS.md#dates-and-pictures). Two names differ on the boards: the glute bridge of 23 December has no raised foot, and the hip thrust of 11 December says *front* foot. Neither changes a block, a length or a result here.
 
 ### How it was tested
 
@@ -516,7 +516,7 @@ The six sessions, with the invented results, were put into the published app fro
 ### Exercises checked against the catalogue
 
 | On the board | Catalogue | Result |
-|------------------------------------------------|------------------------------------------------|------------------------------------------------|
+|------------------------------------------------|------------------------------------------------|-------------------------------------------|
 | Banded kettlebell goblet squat | Kettlebell Goblet Squat; Banded Pause Squat | **Missing**: no band at the knees |
 | Three-point row, hand on a chest-height box | Dumbbell Row uses a bench; Chest-Supported Row lies on it | **Missing** |
 | Barbell split squat, both feet down | Dumbbell Split Squat; Bulgarian Split Squat | **Missing** |
@@ -526,7 +526,7 @@ The six sessions, with the invented results, were put into the published app fro
 | Weighted dead bug, weight above the chest | Plate-Weighted Dead Bug | Present |
 | Standing Arnold press; kneeling overhead press | Both | Present |
 | Q-rope pulldown | Seated Rope Pull; Timed Standing Rope Pull | Present |
-| Bird dog row | Bench Bird Dog Row | Present **on a bench**; the owner should say if it was on the floor |
+| Bird dog row | Bench Bird Dog Row | Present. The owner confirmed the bench |
 | Resistance band flutter | Anchored Band Flutter Kick | Not known. Not assumed to be the same |
 
 Three are confirmed missing, and Spartan Rotation waits for a description: [backlog](../MISSING_EXERCISES.md). That is below seven, so nothing is due.
@@ -762,10 +762,12 @@ Search results and abstracts were read, not every full paper. Block lengths, lad
 
 ### Questions for the owner
 
-1. Your screenshots of the exercise list, and the nine board photographs, did not arrive. Can you send them again?
-2. Spartan Rotation: what is the movement?
-3. Bird dog row on 21 December: floor or bench? And which exercise is the band flutter on 5 December?
-4. In a programme with two places, should the main lifts stay the same where possible, or may each place have its own?
+Answered on 29 December 2026:
+
+1. **Photographs:** received, now in the [library](../REFERENCE_WORKOUTS.md#dates-and-pictures). The screenshots of the exercise list still have not arrived; the same fault is visible in the campaign's own pictures (C1-13).
+2. **Spartan Rotation:** a dumbbell lifted across the body, alternating sides, with weight transfer, hip hinge and controlled turn. The technique still has to be checked.
+3. **Bird dog row:** on a bench. **Band flutter:** still unknown, and not guessed.
+4. **Two places:** keep the aim of the programme, choose exercises that suit each place. The main lifts need not be the same. Records and progress stay separate for each exercise.
 
 # Data and updates
 
@@ -1055,7 +1057,8 @@ The right answer is not to copy. It is to finish what is already here: planned c
 Each finding with steps, cause, advice and test: [FINDINGS.md](FINDINGS.md).
 
 | | Finding | Kind | Severity | Where | Release |
-|------------|------------------------------------|-------------------------|-----------------|---------------|---------------|
+|------------|------------------------------------|-------------------------|-----------------|---------------|-----------------|
+| C1-34 | On iPhone the app can close by itself while something reads the screen for the user | Confirmed defect | High | iPhone | 0.40 |
 | C1-01 | Strength plans hardly change over time | Usability weakness | Medium | Both | 0.41 |
 | C1-02 | The half marathon long run stops at 16 km eleven weeks before the race | Usability weakness | Medium | Both | 0.41 |
 | C1-03 | Strength first adds no strength work but keeps its cost | Usability weakness | Medium | Both | 0.41 |
@@ -1067,29 +1070,28 @@ Each finding with steps, cause, advice and test: [FINDINGS.md](FINDINGS.md).
 | C1-24 | Five rules can break without a unit test noticing | Evidence gap | Medium | Tests | 0.40 |
 | C1-25 | Changing a running programme is hidden | Usability weakness | Medium | Both | 0.40 |
 | C1-31 | On Android, closing the app loses a workout you are typing in or building | Confirmed defect | Medium | Android | 0.40 |
-| C1-34 | On iPhone the app can close by itself while something reads the screen for the user | Confirmed defect | Medium | iPhone | 0.40 |
 | C1-06 | Block patterns stop near 50 minutes | Usability weakness | Low | Both | 0.40 |
 | C1-07 | Coach-made conditioning repeats three sessions | Usability weakness | Low | Both | 0.41 |
 | C1-08 | Pages stretch across a tablet, and some screen files are very large | Architectural debt | Low | Both | 0.42 |
 | C1-09 | Known notices in build tools | Architectural debt | Low | Build only | 0.42 |
-| C1-10 | Outside build steps are named by a movable label | Architectural debt | Low | Build only | 0.40 |
+| C1-10 | Outside build steps are named by a movable label | Architectural debt | Low | Build only | CI, before 0.40 |
 | C1-11 | Android does not say beside the button that a backup is readable | Usability weakness | Low | Android | 0.40 |
 | C1-12 | A new boulder problem starts as Flash | Usability weakness | Low | Both | 0.40 |
 | C1-14 | The search misses everyday names | Usability weakness | Low | Both | 0.40 |
 | C1-17 | A pull-up bar counts as a low bar | Confirmed defect | Low | Both | 0.40 |
 | C1-18 | Asking for 70 minutes gives less than 65 | Confirmed defect | Low | Both | 0.40 |
 | C1-19 | No permanent test for a full phone | Evidence gap | Low | Tests | 0.40 |
-| C1-20 | No backup is possible above 32 MB | Usability weakness | Low | Both | Later |
+| C1-20 | No backup is possible above 32 MB | Usability weakness | Low | Both | 0.42 |
 | C1-21 | Pace unavailable is broken inside a word | Confirmed defect | Low | Android seen | 0.40 |
 | C1-22 | Wrong plurals and a repeated sentence | Confirmed defect | Low | Both | 0.40 |
 | C1-23 | Charts are empty on Monday | Usability weakness | Low | Both | 0.40 |
 | C1-26 | Log a past workout has to be pressed twice | Usability weakness | Low | Android | 0.40 |
-| C1-27 | The workout preview is long | Usability weakness | Low | Both | 0.42 |
-| C1-28 | Building your own programme shows many text links | Usability weakness | Low | Both | 0.42 |
+| C1-27 | The workout preview is long | Usability weakness | Low | Both | 0.41 |
+| C1-28 | Building your own programme shows many text links | Usability weakness | Low | Both | 0.41 |
 | C1-29 | Some sentences are not plain | Usability weakness | Low | Both | 0.40 |
 | C1-30 | Overhead Dumbbell Lunge shows two dumbbells | Confirmed defect | Low | Both | 0.42 |
 | C1-32 | A round that is refused does not say why where you can see it | Usability weakness | Low | Both | 0.40 |
-| C1-33 | A workout made of blocks is hard to read back | Usability weakness | Low | Android seen | 0.43 |
+| C1-33 | A workout made of blocks is hard to read back | Usability weakness | Low | Android seen | 0.41 |
 | C1-35 | On a full phone the Android app closes instead of saying why | Usability weakness | Low | Android seen | 0.40 |
 | C1-36 | Home says nothing is planned above days marked as planned | Usability weakness | Low | Both | 0.40 |
 | C1-37 | The day number under Coming up is cut in half with the largest text | Confirmed defect | Low | iPhone seen | 0.40 |
@@ -1165,43 +1167,47 @@ A chat assistant is not recommended. It needs a server and an account, and would
 
 # Roadmap
 
-A recommendation. Nothing starts without the owner. Findings: [FINDINGS.md](FINDINGS.md). The owner's strength requirements: [25K](25K-STRENGTH-REQUIREMENTS.md).
+Accepted by the owner on 29 December 2026 as the basis for the next cycle. Findings: [FINDINGS.md](FINDINGS.md). The owner's strength requirements: [25K](25K-STRENGTH-REQUIREMENTS.md). 0.41 and later start only when
+the owner says so; their final shape is presented at the end of 0.40.
 
 ### Releases
 
-| Release | Aim | Contents | Stored data | Size | Finished when |
-|-----------------------------|------------------------------------|------------------------------------|-------------------------------|----------|------------------------------------|
-| **0.40 Corrections** | Everyday faults gone, nothing new to learn | **C1-31 first (lost drafts on Android)**, then C1-04, 06, 10 to 14, 17 to 19, 21 to 26, 29, 32, 34 to 41. C1-34 needs a newer Compose version. From 25K: 10 and 15 minutes, a five-minute control, library link in Settings, more equipment in Gym Now | Unchanged | M | Each finding has its test; pictures of each changed page on both platforms; signed update |
-| **0.41 Coaching that develops** | Plans that change on purpose | C1-01, 02, 03, 05, 07, 15, 16 | Unchanged | L | The 14 athletes and the seasons run again. Changes only where intended. Running programmes stay as they are until the athlete asks |
-| **0.42 Places and days** | Gym, home and park; a time for each day | Places, minutes and place for each day, shorten today; C1-08, 09, 27, 28, 30 | New table, new backup version | L | Full update chain, backups both ways, all owner examples of a week |
-| **0.43 Muscles and choice** | Say which muscles matter | Muscle priorities, optional exercises, one of these, assisted variants, missing exercises | Small additions | L | All six boards written without a compromise |
-| **0.44 Exercise Wiki** | Why an exercise helps | Benefits, then text | Catalogue only | L | Every claim has a source or is marked as custom |
+| Release | Aim | Findings | Also asked by the owner |
+|------------------------------------|------------------------------------------------|------------------------------------------------|------------------------------------------------|
+| **CI piece, before 0.40** | Build once, then reuse; safer release steps | C1-10 | Reuse of the iPhone test app; `main` protected by the release gate |
+| **0.40 Corrections, reliability, use** | Everyday faults gone | **C1-34** and **C1-31** first, then C1-04, 06, 11 to 14, 17 to 19, 21 to 26, 29, 32, 35 to 41 | Exercise library in Settings; Activity Analysis for runs, with a virtual Dream Route; a hard limit on workout length |
+| **0.41 Advanced coaching** | Plans that develop, for the athlete's own week | C1-01, 02, 03, 05, 07, 15, 16; with them C1-27, 28, 33, because the same pages change | One coordinated update: phases, measurements, places and equipment, a time for each day, muscles, assisted and weighted bodyweight, ladders and choices, imported gym workouts |
+| **0.42 Upkeep** | Things that depend on nobody's plan | C1-08, 09, 20, 30 | |
+| **Later: Exercise Wiki** | Why an exercise helps | | One catalogue, more facts about each exercise |
 
-**Why this order.** 0.40 is small and safe, so it can ship first. 0.41 changes decisions but no stored data. 0.42 changes stored data but no decisions. Keeping those two apart means that when something goes
-wrong, the cause is clear.
+**0.41 in one release or more?** The owner prefers one, with inner checkpoints. The earlier advice here was three releases, so that a change of decisions and a change of stored data never arrive together. That risk is real but can also be met by
+checkpoints with their own update tests. The recommendation follows at the end of 0.40.
 
 ### The same work by kind
 
 | Kind | Items |
 |-----------------------------|------------------------------------------------|
-| **Critical and high** | None found |
-| **Data and reliability** | C1-19 and C1-24 (tests, 0.40); C1-10 (release step, 0.40); C1-31 (lost drafts, 0.40); C1-35 (full phone, 0.40); C1-20 (large backups, later); REL-03 (keep watching) |
+| **Critical** | None found |
+| **High** | C1-34 (iPhone closes while something reads the screen) |
+| **Data and reliability** | C1-31 (lost drafts), C1-35 (full phone), C1-19 and C1-24 (tests), C1-10 (release step), C1-20 (large backups); REL-03 (keep watching) |
 | **Coaching** | C1-01 to C1-07, C1-15 to C1-18 |
-| **Usability and accessibility** | C1-11 to C1-14, C1-21 to C1-23, C1-25 to C1-30, C1-32 to C1-34, C1-36 to C1-41 |
-| **Technical debt** | C1-08, C1-09 |
-| **Needs a phone** | REL-01 and REL-02: [checklist](DEVICE_CHECKLIST.md). They do not wait for a release and are the largest gap in what is known |
+| **Usability and accessibility** | C1-11 to C1-14, C1-21 to C1-23, C1-25 to C1-29, C1-32, C1-33, C1-36 to C1-41 |
+| **Technical debt and artwork** | C1-08, C1-09, C1-30 |
+| **Needs a phone** | REL-01, REL-02, and the restore of a full history on iPhone: [checklist](DEVICE_CHECKLIST.md). They do not wait for a release and are the largest gap in what is known |
 | **Future functions** | 25K, [OPPORTUNITIES.md](../OPPORTUNITIES.md), INT-01 |
 
-### Decisions for the owner
+### Decisions of the owner, 29 December 2026
 
-1. Is 0.40 a release of corrections only, as advised?
-2. May a harmless CI change (C1-10) be part of it?
-3. Should `main` be protected on GitHub, so that nothing reaches it without passed checks?
-4. The four questions at the end of [25K](25K-STRENGTH-REQUIREMENTS.md).
+1. 0.40 is a release of corrections, reliability and use, with the additions in the table.
+2. Outside build steps are pinned to exact versions, before 0.40.
+3. `main` is protected by the release gate, without a second reviewer.
+4. The changes to the walk workflow stay.
+5. A programme in two places keeps its aim; the main lifts may differ.
 
 # Checks on a phone
 
 For 0.39.0-test1 / 57. **Before you start:** make a complete backup (Settings, Data and storage) and keep it outside the app. If something goes wrong, export diagnostics straight away and note the time.
+**Checks marked ⚠ delete or replace data.** Do them with throwaway data where you can: a second phone, or a phone where the app holds nothing you want to keep. If you must use your own, first make the complete backup, copy it off the phone, and look at the number of workouts and runs in it.
 Do not post pictures or diagnostics with your own health data in this public repository.
 
 **Tell me for each line:** worked, did not work, or not tried; phone and system version; and what the last column asks for. Order: most valuable first.
@@ -1215,7 +1221,7 @@ Do not post pictures or diagnostics with your own health data in this public rep
 | A1 | Install 0.39.0-test1 over the version you have | Same workouts, runs, plan and settings | Version before and after, the number of workouts before and after |
 | A2 | Settings, Health: allow runs only, then import | Recent runs once each | A picture of the result; diagnostics if none appear |
 | A3 | Import again | No doubles | The two numbers |
-| A4 | Delete one imported run, then import again | It stays away | |
+| A4 ⚠ | Delete one imported run, then import again | It stays away | |
 | A5 | Take the permission away in Health Connect, open the app, allow it again | A clear message; old data still there | Picture of the message |
 | A6 | Progress, Health. **Then press Sleep and Resting heart rate**: no test could open these pages on Android | Sleep, heart rate and weight match Samsung Health; each page shows its own chart and list | One day from both apps |
 | A7 | Finish a short gym workout, look in Health Connect | One workout. Correcting or deleting it follows | |
@@ -1267,13 +1273,13 @@ paid developer membership is not assumed. If signing does not work, note where i
 | I3 | One gym workout with the phone locked between sets | Nothing lost; timers sound on time | Late by how many seconds |
 | I4 | A 30-minute run, screen locked, with music | No gaps | Distance against a watch or a known route; battery at start and end |
 | I5 | During a run, go to another app and back, ten times | The page stays alive (REL-03) | Which time it stopped, if it did |
-| I6 | Make a backup, delete the app, install, restore | Everything returns | |
-| I7 | Largest text; then VoiceOver through one workout | Readable; every button has a name | Page and button that fail |
+| I6 ⚠ | With invented data: make a backup, delete the app, install, restore the **whole history** through the Files window | Everything returns. **This closes the one journey the campaign could not finish on iPhone** | Runs, workouts and climbs before and after |
+| I7 | Largest text; then VoiceOver through one workout | Readable; every button has a name. **Then let VoiceOver read a whole generated running plan while scrolling, ten times: the app must stay open (C1-34)** | Page and button that fail; how many of the ten times it closed |
 | I8 | With a paid membership only: Apple Health, Home and Lock Screen widgets, an update over an older signed copy | Import once, no doubles; widget follows; data kept | |
 
 ### What does not need a phone
 
-These were done in emulators and simulators and need not be repeated by hand: every page in light, dark, large text and on a small screen; wrong input; backup and restore; signed updates on Android; time zones; interrupted
+These were done in emulators and simulators and need not be repeated by hand: every page in light, dark, large text and on a small screen; wrong input; backup and restore (on iPhone only a small file was restored on screen); signed updates on Android; time zones; interrupted
 saving; low storage. Their results are in [25B](25B-ANDROID.md), [25C](25C-IPHONE.md) and [25G](25G-DATA.md).
 
 # Machines and reused evidence

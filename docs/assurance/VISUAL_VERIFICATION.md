@@ -109,4 +109,5 @@ Conditions for V-1:
 ## Honest note
 
 For this campaign two settings of the hand-started `audit-walks.yml` were raised on the campaign's own branch, and it now saves crash reports: two iPhone jobs at once instead of one, and 170 minutes instead
-of 90. This was before the owner's instruction not to change workflows without separate approval. It is not a release check and is not on `main`. The owner decides whether it stays.
+of 90. This was before the owner's instruction not to change workflows without separate approval.
+**The owner approved keeping them on 29 December 2026**, if they cannot weaken a release check. They cannot: the workflow starts only by hand, may only read, has no secret, and neither the plan, the gate nor the evidence search looks at its runs; a test in `test-test-evidence.py` refuses any run that is not a pull request run of `android.yml`.

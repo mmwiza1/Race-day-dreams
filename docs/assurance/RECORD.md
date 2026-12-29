@@ -6,16 +6,25 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 
 | | |
 | --- | --- |
-| Last comprehensive assurance | Post-0.35 audit with checkpoint 20I, on **0.35.0**, December 2026 |
-| Published app versions since | **5 of 5**: 0.35.1, 0.36.0, 0.37.0, 0.38.0, 0.39.0 |
-| Assessment | [Made for 0.39.0](ASSESSMENT_0_39.md). [Campaign 001](campaign-001/README.md) on 0.39.0 is finished; its report waits for the owner |
+| Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0**, accepted 29 December 2026 |
+| Published app versions since | **0 of 5** |
+| Assessment | Next after five more published versions |
 | Open deferrals | None |
 
 ## Entries
 
+### 29 December 2026 — campaign 001 accepted and closed
+
+- **Decision:** accepted as the basis for the next cycle, with its evidence limits. The count of published versions starts again at 0.
+- **Raised:** C1-34, the iPhone app closing while something reads its screen, from medium to high. For someone who depends on VoiceOver it is a barrier. It stays open until the cause is shown.
+- **Kept open:** the restore of a full history on iPhone; everything on the [phone checklist](campaign-001/DEVICE_CHECKLIST.md). Checks that delete data now advise throwaway data.
+- **Approved:** the walk workflow changes stay; reuse of the iPhone test app; outside build steps pinned to exact commits; `main` protected by the release gate without a second reviewer; the scope of 0.40.
+- **Raw files, looked at again:** 263 files, 33 MB, and one small download. Only invented athletes, emulator pages and logs; a new search of all text and picture data found no key, address, account or place. The squash
+  leaves them out of `main`. They stay reachable through the branch and pull request #124; history was not rewritten. Safeguards: `.gitignore`, and a test in every pull request that refuses raw output and files over 5 MB.
+
 ### 29 December 2026 — campaign 001 finished, waiting for review
 
-- **Result:** [summary](campaign-001/SUMMARY.md). Nothing critical or high. What stays unverified is named there.
+- **Result:** [summary](campaign-001/SUMMARY.md). Nothing critical, and at that time nothing high (C1-34 was raised later, see above). What stays unverified is named there.
 - **Asked of the owner:** the decisions in the [roadmap](campaign-001/ROADMAP.md#decisions-for-the-owner) and in [25K](campaign-001/25K-STRENGTH-REQUIREMENTS.md).
 - **Next campaign:** assess after five more published versions. Advised earlier: a small one for coaching and storage after 0.42.
 

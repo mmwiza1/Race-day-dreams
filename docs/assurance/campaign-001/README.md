@@ -3,7 +3,7 @@
 The whole published app, 0.39.0-test1 / 57, assessed as one product. Commissioned by the owner on 29 December 2026: [the brief, word for word](BRIEF.md). Rules:
 [TESTING_AND_ASSURANCE.md](../../TESTING_AND_ASSURANCE.md); modules: [PLAN.md](../PLAN.md).
 
-**Nothing in the app is changed, corrected, merged or published by this campaign.** Findings wait for the owner.
+**Nothing in the app is changed, corrected, merged or published by this campaign.** The owner accepted the findings on 29 December 2026 as the basis for the next cycle, with the evidence limits named here.
 
 **Start with the [summary](SUMMARY.md)**, or the whole [report as PDF](REPORT.pdf), [Word](REPORT.docx) or [text](REPORT.md).
 
@@ -48,7 +48,7 @@ The brief calls them 25A to 25J. Release 0.39 also used 25A to 25H; here they al
 
 ## To resume
 
-1. Branch `audit/campaign-001`, draft pull request #124. Push with `[skip ci]`. **Merge only by squash, and only when the owner says so.**
-2. The owner reviews. Decisions wanted: [ROADMAP](ROADMAP.md#decisions-for-the-owner) and the end of [25K](25K-STRENGTH-REQUIREMENTS.md). Write them in [RECORD.md](../RECORD.md).
-3. After the review, separately: V-1, reuse of the iPhone test app, with the owner's [conditions](../VISUAL_VERIFICATION.md#proposals-and-the-owners-decision).
+1. The campaign is closed. Pull request #124 was merged by squash; its branch holds raw walk files and must never be merged another way.
+2. Every finding has a release, a decision and a condition for closing it: [FINDINGS](FINDINGS.md). Next work: [ROADMAP](ROADMAP.md).
+3. Still open: the [phone checklist](DEVICE_CHECKLIST.md), with the full restore on iPhone (I6) and VoiceOver (I7).
 4. To build the lists again from downloaded walks, run in this order: `campaign_001.py`, `coverage_001.py`, `scores_001.py`, `findings_001.py`, `final_001.py`, `permanent_001.py`, `report_001.py`, all in `scripts/audit/`. GitHub keeps the walks for 90 days.

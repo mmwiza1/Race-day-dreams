@@ -5,7 +5,7 @@ and movement descriptions, so that nothing is added twice.
 
 | Exercise | Asked for in | Nearest in the catalogue | What differs | State |
 | --- | --- | --- | --- | --- |
-| Spartan Rotation | Owner | None found under that name | The movement has not been described | **Needs a description or picture from the owner** |
+| Spartan Rotation | Owner | None under that name | From the owner: dumbbell lifted across the body, alternating sides, with the weight moving from foot to foot, a hip hinge and a controlled turn | **Not confirmed**: the exact technique must be checked first. Close movements exist (woodchops, rotational cleans) and may be the same |
 | Banded kettlebell goblet squat, band just below the knees | R6 | `kettlebell-goblet-squat`, `banded-pause-squat` | Neither has a kettlebell and a band together | Confirmed missing |
 | Three-point row, both feet on the floor, hand on a chest-height box | R2 | `dumbbell-row` (hand and knee on a bench), `standing-single-arm-staggered-stance-dumbbell-row` (no support) | The support | Confirmed missing |
 | Barbell split squat, both feet on the floor | R6 | `stationary-split-squat` (dumbbells), `split-squat` (Bulgarian, rear foot raised) | The barbell | Confirmed missing |
@@ -13,7 +13,7 @@ and movement descriptions, so that nothing is added twice.
 
 **Three confirmed and one waiting for a description. The limit of seven has not been reached.** If the owner agrees to the three assisted exercises, six are confirmed.
 
-Two lines need the owner's word before they can count: whether the bird dog row in R5 was on the floor (the catalogue has it on a bench), and which movement the resistance band flutter in R3 is.
+The bird dog row in R5 was on a bench with the opposite leg extended, so the catalogue has it (`bench-bird-dog-row`). **Still unknown:** the resistance band flutter in R3. Nobody guesses it.
 
 Searched for and **found**: foot-elevated single-leg hip thrust (`double-elevated-single-leg-hip-thrust`), kettlebell tightrope rotation (`kettlebell-tandem-around-the-body-pass`), adductor sliders
 (`slider-lateral-lunge`), weighted dead bug (`plate-weighted-dead-bug`, `medicine-ball-dead-bug`), standing Arnold press (`standing-dumbbell-arnold-press`), kneeling overhead press

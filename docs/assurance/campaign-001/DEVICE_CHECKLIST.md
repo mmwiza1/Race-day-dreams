@@ -1,6 +1,7 @@
 # Checks only a phone can do
 
 For 0.39.0-test1 / 57. **Before you start:** make a complete backup (Settings, Data and storage) and keep it outside the app. If something goes wrong, export diagnostics straight away and note the time.
+**Checks marked ⚠ delete or replace data.** Do them with throwaway data where you can: a second phone, or a phone where the app holds nothing you want to keep. If you must use your own, first make the complete backup, copy it off the phone, and look at the number of workouts and runs in it.
 Do not post pictures or diagnostics with your own health data in this public repository.
 
 **Tell me for each line:** worked, did not work, or not tried; phone and system version; and what the last column asks for. Order: most valuable first.
@@ -14,7 +15,7 @@ Do not post pictures or diagnostics with your own health data in this public rep
 | A1 | Install 0.39.0-test1 over the version you have | Same workouts, runs, plan and settings | Version before and after, the number of workouts before and after |
 | A2 | Settings, Health: allow runs only, then import | Recent runs once each | A picture of the result; diagnostics if none appear |
 | A3 | Import again | No doubles | The two numbers |
-| A4 | Delete one imported run, then import again | It stays away | |
+| A4 ⚠ | Delete one imported run, then import again | It stays away | |
 | A5 | Take the permission away in Health Connect, open the app, allow it again | A clear message; old data still there | Picture of the message |
 | A6 | Progress, Health. **Then press Sleep and Resting heart rate**: no test could open these pages on Android | Sleep, heart rate and weight match Samsung Health; each page shows its own chart and list | One day from both apps |
 | A7 | Finish a short gym workout, look in Health Connect | One workout. Correcting or deleting it follows | |
@@ -66,11 +67,11 @@ paid developer membership is not assumed. If signing does not work, note where i
 | I3 | One gym workout with the phone locked between sets | Nothing lost; timers sound on time | Late by how many seconds |
 | I4 | A 30-minute run, screen locked, with music | No gaps | Distance against a watch or a known route; battery at start and end |
 | I5 | During a run, go to another app and back, ten times | The page stays alive (REL-03) | Which time it stopped, if it did |
-| I6 | Make a backup, delete the app, install, restore | Everything returns | |
-| I7 | Largest text; then VoiceOver through one workout | Readable; every button has a name | Page and button that fail |
+| I6 ⚠ | With invented data: make a backup, delete the app, install, restore the **whole history** through the Files window | Everything returns. **This closes the one journey the campaign could not finish on iPhone** | Runs, workouts and climbs before and after |
+| I7 | Largest text; then VoiceOver through one workout | Readable; every button has a name. **Then let VoiceOver read a whole generated running plan while scrolling, ten times: the app must stay open (C1-34)** | Page and button that fail; how many of the ten times it closed |
 | I8 | With a paid membership only: Apple Health, Home and Lock Screen widgets, an update over an older signed copy | Import once, no doubles; widget follows; data kept | |
 
 ## What does not need a phone
 
-These were done in emulators and simulators and need not be repeated by hand: every page in light, dark, large text and on a small screen; wrong input; backup and restore; signed updates on Android; time zones; interrupted
+These were done in emulators and simulators and need not be repeated by hand: every page in light, dark, large text and on a small screen; wrong input; backup and restore (on iPhone only a small file was restored on screen); signed updates on Android; time zones; interrupted
 saving; low storage. Their results are in [25B](25B-ANDROID.md), [25C](25C-IPHONE.md) and [25G](25G-DATA.md).

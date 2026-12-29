@@ -188,7 +188,9 @@ Search results and abstracts were read, not every full paper. Block lengths, lad
 
 ## Questions for the owner
 
-1. Your screenshots of the exercise list, and the nine board photographs, did not arrive. Can you send them again?
-2. Spartan Rotation: what is the movement?
-3. Bird dog row on 21 December: floor or bench? And which exercise is the band flutter on 5 December?
-4. In a programme with two places, should the main lifts stay the same where possible, or may each place have its own?
+Answered on 29 December 2026:
+
+1. **Photographs:** received, now in the [library](../REFERENCE_WORKOUTS.md#dates-and-pictures). The screenshots of the exercise list still have not arrived; the same fault is visible in the campaign's own pictures (C1-13).
+2. **Spartan Rotation:** a dumbbell lifted across the body, alternating sides, with weight transfer, hip hinge and controlled turn. The technique still has to be checked.
+3. **Bird dog row:** on a bench. **Band flutter:** still unknown, and not guessed.
+4. **Two places:** keep the aim of the programme, choose exercises that suit each place. The main lifts need not be the same. Records and progress stay separate for each exercise.
