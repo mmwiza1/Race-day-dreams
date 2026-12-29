@@ -660,6 +660,28 @@
   "related": ""
  },
  {
+  "id": "C1-31",
+  "title": "On Android, closing the app loses a workout you are typing in or building",
+  "area": "Strength",
+  "platforms": "Android",
+  "kind": "Confirmed defect",
+  "severity": "Medium",
+  "confidence": "High",
+  "evidence": "Runs 52548468947 and 52554532895 on Android 15: y-log-before-1, y-log-after-1, y-build-before-2, y-build-after-1; GymNowViewModel.kt:34, HistoricalStrengthWorkoutForm.kt:25",
+  "steps": "Log a past workout, save one exercise, or build your own workout and add one. Go to the home screen, swipe the app out of the recent apps, open it again",
+  "expected": "The draft is still there. The page said 'Back Squat saved to workout draft'",
+  "observed": "Both pages are empty, without a message. The draft survives when Android itself closes the app in the background",
+  "impact": "A whole session copied from a photograph can be lost before Finish. A workout that is being trained live is safe, and so is everything already finished",
+  "cause": "These drafts are kept only in a store that Android empties when the app is swiped away. iPhone and the climbing session use lasting storage",
+  "fix": "Keep both drafts in lasting storage, as on iPhone, and offer to go on with them",
+  "test": "Save an exercise, remove the app from the recent apps, open it, expect the draft",
+  "needs": "None",
+  "size": "S",
+  "priority": "High",
+  "release": "0.40",
+  "related": ""
+ },
+ {
   "id": "C1-32",
   "title": "A round that is refused does not say why where you can see it",
   "area": "Conditioning",

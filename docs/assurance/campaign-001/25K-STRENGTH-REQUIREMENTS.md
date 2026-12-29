@@ -70,7 +70,7 @@ The owner's screenshots did not reach this session. The pictures below are from 
 | Remove a set | In "Set 1 options" |
 | Choose the date | Works; days to come are greyed out |
 | Finish workout | Offered once an exercise is saved |
-| **App closed before finishing** | @@LEAVE@@ |
+| **App closed before finishing** | **Android: lost** if you swipe the app away, although the page says "saved to workout draft" (C1-31). Kept if Android closes the app by itself. Until this is corrected, press Finish workout first; a finished workout can be edited |
 
 **iPhone 17, published version.** The list is crooked in light, dark and at large text. One press opens the form, so C1-26 is Android only. The search box must be tapped before the keyboard appears; on Android it is ready at once. The goal form, Gym now and Settings showed no fault; Settings has no row for the library here either.
 

@@ -1,15 +1,15 @@
 # Findings of campaign 001
 
-35 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
+36 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
 
 | Kind | Critical | High | Medium | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Architectural debt | 0 | 0 | 0 | 3 |
-| Confirmed defect | 0 | 0 | 4 | 5 |
+| Confirmed defect | 0 | 0 | 5 | 5 |
 | Evidence gap | 0 | 0 | 1 | 1 |
 | Usability weakness | 0 | 0 | 6 | 15 |
 
-**No finding loses data, leaks it or endangers an athlete.** Size: S small, M medium, L large. Findings of the earlier audit are at the end.
+**No finding loses saved training, leaks data or endangers an athlete.** One loses a draft that was not finished yet: C1-31. Size: S small, M medium, L large. Findings of the earlier audit are at the end.
 
 ## C1-01. Strength plans hardly change over time
 
@@ -191,6 +191,24 @@
 | Cause | An older place kept |
 | Advice | Change future workouts on My strength programme |
 | Test | A walk of the steps |
+| Needs first | None |
+
+## C1-31. On Android, closing the app loses a workout you are typing in or building
+
+**Medium** · Confirmed defect · sure: high · size S · priority high · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Strength |
+| Platforms | Android |
+| Evidence | Runs 52548468947 and 52554532895 on Android 15: y-log-before-1, y-log-after-1, y-build-before-2, y-build-after-1; GymNowViewModel.kt:34, HistoricalStrengthWorkoutForm.kt:25 |
+| Steps | Log a past workout, save one exercise, or build your own workout and add one. Go to the home screen, swipe the app out of the recent apps, open it again |
+| Expected | The draft is still there. The page said 'Back Squat saved to workout draft' |
+| Seen | Both pages are empty, without a message. The draft survives when Android itself closes the app in the background |
+| Effect | A whole session copied from a photograph can be lost before Finish. A workout that is being trained live is safe, and so is everything already finished |
+| Cause | These drafts are kept only in a store that Android empties when the app is swiped away. iPhone and the climbing session use lasting storage |
+| Advice | Keep both drafts in lasting storage, as on iPhone, and offer to go on with them |
+| Test | Save an exercise, remove the app from the recent apps, open it, expect the draft |
 | Needs first | None |
 
 ## C1-34. On iPhone the app can close by itself while something reads the screen for the user

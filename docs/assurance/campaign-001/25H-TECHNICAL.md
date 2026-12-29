@@ -38,6 +38,9 @@ next changed. A separate rewrite is not worth its risk.
 | Test page crash in 0.34.1 | Unknown | Not seen again. **Still open** |
 | Emulator's own launcher "isn't responding" | Machine | Found by this campaign. It covered our app and made walks fail. The walker now notes and closes it |
 
+**Machine evidence.** On the iPhone 17 simulator the published app was sent away from a recording and brought back 320 times: eight walks of 40, four in light and four in dark (run 52543816168). It settled every
+time; the slowest return took 2.2 seconds. The fault did not appear.
+
 A run that is not repeated proves nothing, and neither does one that is. REL-03 stays **partly resolved**.
 
 ## Security and privacy

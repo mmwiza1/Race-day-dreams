@@ -15,19 +15,19 @@ maybe:Check and replace
 wait:15
 maybe:OK
 relaunch
-maybe:Record my runs
+a maybe:Record my runs
 tab:Home
 shot:six-home
 host:save six-sessions
 == six-favourites seed=six-sessions audit
-maybe:Record my runs
+a maybe:Record my runs
 tab:Strength
 tap:Gym now
 stap:Favourite workouts
 wait:1
 pages:six-favourites:8
 == six-history seed=six-sessions audit
-maybe:Record my runs
+a maybe:Record my runs
 tab:Calendar
 tapx:List
 pages:six-list:3
@@ -35,7 +35,7 @@ stap:rounds
 wait:1
 pages:six-detail:7
 == six-live seed=six-sessions audit
-maybe:Record my runs
+a maybe:Record my runs
 tab:Strength
 tap:Gym now
 stap:Favourite workouts
@@ -59,7 +59,7 @@ maybe:Review unfinished workout
 wait:2
 pages:six-recovered:3
 == six-live-2 seed=six-sessions
-maybe:Record my runs
+a maybe:Record my runs
 tab:Strength
 tap:Gym now
 stap:Favourite workouts
@@ -70,7 +70,7 @@ stap:Start Block 1
 wait:3
 pages:six2-block:4
 == six-edit seed=six-sessions
-maybe:Record my runs
+a maybe:Record my runs
 tab:Strength
 tap:Gym now
 stap:Favourite workouts
@@ -83,12 +83,12 @@ stap:Edit block
 wait:1
 pages:six-edit-block:3
 == six-progress seed=six-sessions
-maybe:Record my runs
+a maybe:Record my runs
 tab:Progress
 tap:Strength training
 pages:six-progress:6
 == six-large seed=six-sessions text=huge theme=dark
-maybe:Record my runs
+a maybe:Record my runs
 tab:Strength
 tap:Gym now
 stap:Favourite workouts
