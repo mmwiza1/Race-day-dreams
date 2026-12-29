@@ -3016,3 +3016,17 @@ health-measure-3,Android,S100,m-measure,yes,"Hybrid, 26 weeks",Populated,Light,N
 restore-ask,Android,S197,seed-hybrid,yes,"None, new athlete",Question before a change,Light,Normal,Phone,52585907544,walk-android-last
 restore-done,Android,S197,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52585907544,walk-android-last
 restored-home,Android,S010,seed-hybrid,yes,"None, new athlete",Populated,Light,Normal,Phone,52585907544,walk-android-last
+gym-summary-1,iPhone,S121,z-finish,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+m-own-blank-1,iPhone,S144,z-own,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+m-own-blank-2,iPhone,S144,z-own,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+m-own-blank-3,iPhone,S144,z-own,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+reading-heart-1,iPhone,S103,z-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+reading-heart-2,iPhone,S103,z-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+reading-heart-3,iPhone,S103,z-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+reading-sleep-1,iPhone,S103,z-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+reading-sleep-2,iPhone,S103,z-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+reading-sleep-3,iPhone,S103,z-measure,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+z-day-gym-1,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+z-day-gym-2,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+z-day-gym-3,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last
+z-day,iPhone,,z-prog,yes,"Hybrid, 26 weeks",Populated,Light,Normal,Phone,52587340343,walk-ios-last

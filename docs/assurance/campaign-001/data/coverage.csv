@@ -74,7 +74,7 @@ F36,feature,Climbing projects,,iPhone,Opened in this campaign,3 of its 3 pages o
 F37,feature,Gym colour grades,,Android,Opened in this campaign,1 of its 1 pages opened,
 F37,feature,Gym colour grades,,iPhone,Opened in this campaign,1 of its 1 pages opened,
 F38,feature,Health data,,Android,Opened in this campaign,2 of its 3 pages opened,
-F38,feature,Health data,,iPhone,Opened in this campaign,2 of its 3 pages opened,
+F38,feature,Health data,,iPhone,Opened in this campaign,3 of its 3 pages opened,
 F39,feature,Weight and height,,Android,Opened in this campaign,3 of its 3 pages opened,
 F39,feature,Weight and height,,iPhone,Opened in this campaign,3 of its 3 pages opened,
 F40,feature,Hybrid coordination,,Android,Opened in this campaign,3 of its 3 pages opened,
@@ -224,7 +224,7 @@ S101,form,Height and healthy-range settings,F39,iPhone,Opened in this campaign,"
 S102,screen,Health,F38,Android,Opened in this campaign,"5 pictures, such as health-1",Populated
 S102,screen,Health,F38,iPhone,Opened in this campaign,"9 pictures, such as health-1",Populated
 S103,screen,Health measure detail,F38,Android,Not verified,"Needs sleep or heart readings, which backups leave out; check on a phone",
-S103,screen,Health measure detail,F38,iPhone,Not verified,One reading's own page was not opened | One reading's own page was not opened,
+S103,screen,Health measure detail,F38,iPhone,Opened in this campaign,"6 pictures, such as reading-heart-1",Populated
 S110,tab,Strength,F19,Android,Opened in this campaign,"74 pictures, such as strength-1",Empty; Interrupted; Largest text; Phone full; Populated; Small phone
 S110,tab,Strength,F19,iPhone,Opened in this campaign,"27 pictures, such as s-strength-1",Interrupted; Largest text; Populated; Small phone
 S111,screen,Gym Now: design a workout,F19,Android,Opened in this campaign,"47 pictures, such as design-1",Dark; Interrupted; Largest text; Populated
@@ -248,7 +248,7 @@ S119,dialog,Finish early,F20,iPhone,Opened in this campaign,"3 pictures, such as
 S120,dialog,Discard unfinished workout,F20,Android,Opened in this campaign,"7 pictures, such as live-discard-ask",Question before a change
 S120,dialog,Discard unfinished workout,F20,iPhone,Opened in this campaign,"2 pictures, such as r39-discard-ask",Question before a change
 S121,screen,Workout summary,F20,Android,Opened in this campaign,"2 pictures, such as r39-summary-1",Populated
-S121,screen,Workout summary,F20,iPhone,Opened in this campaign,"2 pictures, such as r39-summary-1",Populated
+S121,screen,Workout summary,F20,iPhone,Opened in this campaign,"3 pictures, such as r39-summary-1",Populated
 S122,dialog,Write failed: reload,F20,Android,Covered by automated tests only,Failed writes: 200 of 200 handled in tests,
 S122,dialog,Write failed: reload,F20,iPhone,Covered by automated tests only,Same shared code; failed writes in tests,
 S123,dialog,Plate calculator,F20,Android,Opened in this campaign,"4 pictures, such as r39-plates",Populated
@@ -282,7 +282,7 @@ S142,screen,Programme preview,F26,iPhone,Opened in this campaign,"16 pictures, s
 S143,dialog,"Swap, progression and history of an exercise",F26,Android,Opened in this campaign,"5 pictures, such as prog-exercise-1",Populated
 S143,dialog,"Swap, progression and history of an exercise",F26,iPhone,Opened in this campaign,"5 pictures, such as prog-exercise-1",Populated
 S144,screen,Build my own programme,F27,Android,Opened in this campaign,"45 pictures, such as r-own-1",Populated
-S144,screen,Build my own programme,F27,iPhone,Opened in this campaign,"6 pictures, such as prog-builder-1",Populated
+S144,screen,Build my own programme,F27,iPhone,Opened in this campaign,"9 pictures, such as prog-builder-1",Populated
 S145,dialog,Activate programme,F26,Android,Opened in this campaign,"8 pictures, such as prog-activate",Populated; Question before a change
 S145,dialog,Activate programme,F26,iPhone,Opened in this campaign,"2 pictures, such as prog-activate",Populated
 S146,screen,Planned strength session,F26,Android,Opened in this campaign,"32 pictures, such as nav-cal-gym-1",Populated
