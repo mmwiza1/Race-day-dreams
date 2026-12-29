@@ -11,7 +11,9 @@ stap:Save exercise
 wait:2
 pages:y-log-before:2
 home
-shell:t=$(dumpsys activity recents | grep -m1 -oE 'Task\{[^}]*racedaydreams' | grep -oE '#[0-9]+' | tr -d '#'); echo task $t; am stack remove $t; sleep 3; echo running as $(pidof org.racedaydreams); echo in recents $(dumpsys activity recents | grep -c 'Recent #.*racedaydreams')
+shell:ids() { dumpsys activity recents | grep 'Recent #' | grep racedaydreams | sed 's/.*Task{[^ ]* #\([0-9]*\).*/\1/'; }; echo tasks: $(ids); for t in $(ids); do am stack remove $t || am task remove $t || cmd activity task remove $t; done 2>&1 | head -4; sleep 3; echo left: $(ids); echo running as $(pidof org.racedaydreams)
+shot:y-recents
+shell:if dumpsys activity recents | grep 'Recent #' | grep -q racedaydreams; then input keyevent KEYCODE_APP_SWITCH; sleep 3; input swipe 540 1100 540 100 250; sleep 3; input keyevent KEYCODE_HOME; echo swiped by hand; fi; echo still listed: $(dumpsys activity recents | grep 'Recent #' | grep -c racedaydreams); echo running as $(pidof org.racedaydreams)
 open
 wait:3
 shot:y-log-opened
@@ -41,7 +43,9 @@ stap:Save exercise
 wait:2
 pages:y-build-before:3
 home
-shell:t=$(dumpsys activity recents | grep -m1 -oE 'Task\{[^}]*racedaydreams' | grep -oE '#[0-9]+' | tr -d '#'); echo task $t; am stack remove $t; sleep 3; echo running as $(pidof org.racedaydreams); echo in recents $(dumpsys activity recents | grep -c 'Recent #.*racedaydreams')
+shell:ids() { dumpsys activity recents | grep 'Recent #' | grep racedaydreams | sed 's/.*Task{[^ ]* #\([0-9]*\).*/\1/'; }; echo tasks: $(ids); for t in $(ids); do am stack remove $t || am task remove $t || cmd activity task remove $t; done 2>&1 | head -4; sleep 3; echo left: $(ids); echo running as $(pidof org.racedaydreams)
+shot:y-recents
+shell:if dumpsys activity recents | grep 'Recent #' | grep -q racedaydreams; then input keyevent KEYCODE_APP_SWITCH; sleep 3; input swipe 540 1100 540 100 250; sleep 3; input keyevent KEYCODE_HOME; echo swiped by hand; fi; echo still listed: $(dumpsys activity recents | grep 'Recent #' | grep -c racedaydreams); echo running as $(pidof org.racedaydreams)
 open
 wait:3
 shot:y-build-opened
