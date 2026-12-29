@@ -1,13 +1,13 @@
 # Findings of campaign 001
 
-32 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
+34 findings on the published 0.39.0. Made from `scripts/audit/findings_001.py`; the same facts are in [findings.csv](data/findings.csv) and [findings.json](data/findings.json).
 
 | Kind | Critical | High | Medium | Low |
 | --- | ---: | ---: | ---: | ---: |
 | Architectural debt | 0 | 0 | 0 | 3 |
-| Confirmed defect | 0 | 0 | 3 | 5 |
+| Confirmed defect | 0 | 0 | 4 | 5 |
 | Evidence gap | 0 | 0 | 1 | 1 |
-| Usability weakness | 0 | 0 | 6 | 13 |
+| Usability weakness | 0 | 0 | 6 | 14 |
 
 **No finding loses data, leaks it or endangers an athlete.** Size: S small, M medium, L large. Findings of the earlier audit are at the end.
 
@@ -192,6 +192,24 @@
 | Advice | Change future workouts on My strength programme |
 | Test | A walk of the steps |
 | Needs first | None |
+
+## C1-34. On iPhone the app can close by itself while something reads the screen for the user
+
+**Medium** · Confirmed defect · sure: high that it happens, medium on how often · size M · priority high · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Accessibility |
+| Platforms | iPhone |
+| Evidence | Closed in 1 of 6 repeats (run 52545372492, with crash report) and once before (52538341197, no report kept), iPhone 17 simulator, published files |
+| Steps | Plan, Generate my programme, scroll the plan while a screen reading tool asks for the text of each item |
+| Expected | The app stays open |
+| Seen | It closes. The crash report ends in AccessibilityElement.accessibilityLabel of Compose Multiplatform 1.8.2: a label is asked for on an item that is probably gone |
+| Effect | A VoiceOver user could be thrown out of the app. Saved data is safe. Without such a tool this code should not run. Not tried with VoiceOver or on a real phone |
+| Cause | Most likely the toolkit, not our code. A similar crash (compose-multiplatform issue 5543, AccessibilityElement.bounds) is closed there; only its title was read |
+| Advice | Move to a newer Compose version and repeat the same six walks; report it to its makers if it stays |
+| Test | Walk c001-crash, at least 20 repeats, before and after |
+| Needs first | Compose upgrade |
 
 ## C1-06. Block patterns stop near 50 minutes
 
@@ -588,6 +606,24 @@
 | Cause | The page was made before blocks existed |
 | Advice | Show the blocks first, with their exercises inside |
 | Test | Picture of one of the six boards |
+| Needs first | None |
+
+## C1-35. On a full phone the Android app closes instead of saying why
+
+**Low** · Usability weakness · sure: high · size S · priority medium · suggested for 0.40
+
+| | |
+| --- | --- |
+| Part of the app | Reliability |
+| Platforms | Android seen |
+| Evidence | Run 52548609432, four walks; SQLITE_IOERR_SHMSIZE while opening the database |
+| Steps | Fill the phone's storage completely, close the app, open it |
+| Expected | A message: the phone is full, make room, your training is safe |
+| Seen | The app closes at once. After making room it opens and everything is there |
+| Effect | The athlete may think the training is lost, and remove the app |
+| Cause | The error while opening the database is not caught |
+| Advice | Catch it and show one plain page |
+| Test | Open with a refused first write |
 | Needs first | None |
 
 ## The 65 findings of the earlier audit

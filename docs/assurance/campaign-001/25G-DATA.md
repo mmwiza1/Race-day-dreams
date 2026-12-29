@@ -15,7 +15,18 @@ New tests of this campaign, audit only ([failed-writes.tsv](data/failed-writes.t
 
 Nothing was ever half saved. **Until now no test covered a full phone.** These should become permanent (finding C1-19).
 
-@@DEVICE@@
+## The same on a phone
+
+On an Android 15 test phone with the published app:
+
+| What was done | Result |
+| --- | --- |
+| Phone filled during a gym workout, then a set recorded | The set was saved and still there after the app was opened again. The database check found no fault |
+| App opened on a full phone | **It closes at once, without a word** (C1-35). Google's own Clock failed on the same phone; Settings opened. After making room everything was there |
+| App killed while a backup was being restored | All 1,038 activities of the backup were there; no fault |
+| Time zone changed to Auckland, then Honolulu, then back | Today, the week and the days to the race followed the phone's date |
+
+The tests left 0 to 100 MB according to Android, but it keeps the last part for itself, so all of them were full for an app. How much room the app needs to open is not known.
 
 ## Every required area
 
