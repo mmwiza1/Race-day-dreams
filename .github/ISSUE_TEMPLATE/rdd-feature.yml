@@ -1,0 +1,25 @@
+name: Suggest a feature
+description: Explain a training need
+title: "[feature] "
+body:
+  - type: markdown
+    attributes:
+      value: "Use invented examples. Remove personal details, GPS routes and health data. Never attach backups or secrets."
+  - type: textarea
+    id: answer1
+    attributes:
+      label: "What are you trying to do?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer2
+    attributes:
+      label: "What gets in the way today?"
+    validations:
+      required: true
+  - type: textarea
+    id: answer3
+    attributes:
+      label: "Proposed change and what success would look like"
+    validations:
+      required: true
