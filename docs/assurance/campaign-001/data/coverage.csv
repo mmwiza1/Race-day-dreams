@@ -125,8 +125,8 @@ S011,form,How am I doing (check-in),F03,Android,Opened in this campaign,"12 pict
 S011,form,How am I doing (check-in),F03,iPhone,Opened in this campaign,"13 pictures, such as u-checkin-1",Populated
 S012,screen,Weekly coaching review,F04,Android,Opened in this campaign,"2 pictures, such as weekly-1",Populated
 S012,screen,Weekly coaching review,F04,iPhone,Opened in this campaign,"2 pictures, such as weekly-1",Populated
-S013,dialog,Preview plan change,F04,Android,Not verified,Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data,
-S013,dialog,Preview plan change,F04,iPhone,Not verified,Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data,
+S013,dialog,Preview plan change,F04,Android,Not verified,Android: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data,
+S013,dialog,Preview plan change,F04,iPhone,Not verified,Android: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data,
 S014,dialog,Easier alternative after recovery,F02,Android,Opened in this campaign,"1 pictures, such as checkin-3-1",Populated
 S014,dialog,Easier alternative after recovery,F02,iPhone,Opened in this campaign,"2 pictures, such as checkin-3-1",Populated
 S020,tab,Plan (this week),F05 F40,Android,Opened in this campaign,"153 pictures, such as plan-made-1",Empty; Largest text; Populated
@@ -151,8 +151,8 @@ S040,screen,Races (season),F07,Android,Opened in this campaign,"33 pictures, suc
 S040,screen,Races (season),F07,iPhone,Opened in this campaign,"23 pictures, such as u-races-huge-1",Largest text; Populated
 S041,form,Add or edit a race,F07,Android,Opened in this campaign,"33 pictures, such as race-form-1",Invalid input; Largest text; Populated; Small phone
 S041,form,Add or edit a race,F07,iPhone,Opened in this campaign,"22 pictures, such as u-race-error-1",Invalid input; Largest text; Populated
-S042,dialog,Rebuild for the season,F07,Android,Not verified,Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan,
-S042,dialog,Rebuild for the season,F07,iPhone,Not verified,Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan,
+S042,dialog,Rebuild for the season,F07,Android,Not verified,Android: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan,
+S042,dialog,Rebuild for the season,F07,iPhone,Not verified,Android: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan,
 S043,dialog,Remove race,F07,Android,Opened in this campaign,"3 pictures, such as race-remove-ask",Question before a change
 S043,dialog,Remove race,F07,iPhone,Opened in this campaign,"2 pictures, such as race-remove-ask",Question before a change
 S044,screen,Race day (running),F07,Android,Opened in this campaign,"3 pictures, such as raceday-1",Populated
@@ -188,7 +188,7 @@ S066,dialog,Discard this run,F13,iPhone,Opened in this campaign,"1 pictures, suc
 S067,dialog,Interrupted recording,F13,Android,Opened in this campaign,"14 pictures, such as interrupted-home-1",Interrupted; Populated
 S067,dialog,Interrupted recording,F13,iPhone,Opened in this campaign,"6 pictures, such as interrupted-home-1",Interrupted; Populated
 S068,form,Treadmill or manual run,F14,Android,Opened in this campaign,"7 pictures, such as treadmill-form-1",Populated; Saved
-S068,form,Treadmill or manual run,F14,iPhone,Opened in this campaign,"4 pictures, such as treadmill-form-1",Populated; Saved
+S068,form,Treadmill or manual run,F14,iPhone,Opened in this campaign,"7 pictures, such as treadmill-form-1",Populated; Saved
 S069,form,How did it feel,F15,Android,Opened in this campaign,"14 pictures, such as run-finish-1",Populated; Saved
 S069,form,How did it feel,F15,iPhone,Opened in this campaign,"5 pictures, such as run-finish-1",Populated; Saved
 S070,screen,Race run,F13,Android,Opened in this campaign,"3 pictures, such as race-run-1",Populated
@@ -238,7 +238,7 @@ S114,screen,Live strength workout,F20 F24,iPhone,Opened in this campaign,"48 pic
 S115,screen,Live timed block,F22,Android,Opened in this campaign,"30 pictures, such as cond-block-1",Active workout; After a restart; Interrupted; Populated
 S115,screen,Live timed block,F22,iPhone,Opened in this campaign,"16 pictures, such as cond-live-1",Active workout; After a restart; Interrupted; Populated
 S116,dialog,End block and round editing,F22,Android,Opened in this campaign,"4 pictures, such as cond-end-1",Populated
-S116,dialog,End block and round editing,F22,iPhone,Not verified,"iPhone: iPhone: Shared page, seen on Android; the iPhone block was started but not finished",
+S116,dialog,End block and round editing,F22,iPhone,Not verified,"iPhone: iPhone: iPhone: Shared page, seen on Android; the iPhone block was started but not finished",
 S117,screen,"Runs and stations, one part at a time",F23,Android,Opened in this campaign,"13 pictures, such as hx-live-1",Active workout; Populated
 S117,screen,"Runs and stations, one part at a time",F23,iPhone,Opened in this campaign,"6 pictures, such as hx-live-1",Active workout
 S118,dialog,Add an exercise,F20,Android,Opened in this campaign,"4 pictures, such as add-exercise-1",Populated
@@ -374,21 +374,21 @@ S202,screen,Widget settings list,F41,iPhone,Opened in this campaign,"7 pictures,
 S203,screen,Widget set-up with preview,F41,Android,Opened in this campaign,"14 pictures, such as widget-configure-1",Populated
 S203,screen,Widget set-up with preview,F41,iPhone,Opened in this campaign,"6 pictures, such as widget-agenda-1",Populated
 S204,system,Widget set-up from the launcher,F41,Android,Opened in this campaign,"5 pictures, such as widget-pin-ask",Populated; Question before a change
-S204,system,Widget set-up from the launcher,F41,iPhone,Not verified,iPhone: iPhone: Needs a signed build,
+S204,system,Widget set-up from the launcher,F41,iPhone,Not verified,iPhone: iPhone: iPhone: Needs a signed build,
 S210,widget,Widget: Stride,F41,Android,Opened in this campaign,"1 pictures, such as widget-launcher",Populated
-S210,widget,Widget: Stride,F41,iPhone,Not verified,iPhone: iPhone: Needs a signed build; drawn by the release's widget tests,
+S210,widget,Widget: Stride,F41,iPhone,Not verified,iPhone: iPhone: iPhone: Needs a signed build; drawn by the release's widget tests,
 S211,widget,Widget: Clear,F41,Android,Opened in this campaign,"2 pictures, such as widget-clear-1",Populated
 S211,widget,Widget: Clear,F41,iPhone,Opened in this campaign,"2 pictures, such as widget-clear-1",Populated
 S212,widget,Widget: Agenda,F41,Android,Opened in this campaign,"2 pictures, such as widget-agenda-1",Populated
 S212,widget,Widget: Agenda,F41,iPhone,Opened in this campaign,"2 pictures, such as widget-agenda-1",Populated
 S213,widget,Lock Screen widget,F41,Android,Not on this platform,,
-S213,widget,Lock Screen widget,F41,iPhone,Not verified,iPhone: iPhone: Needs a signed build,
+S213,widget,Lock Screen widget,F41,iPhone,Not verified,iPhone: iPhone: iPhone: Needs a signed build,
 S220,system,Health permission rationale,,Android,Opened in this campaign,"6 pictures, such as health-rationale-1",Populated
 S220,system,Health permission rationale,,iPhone,Not on this platform,,
 S221,system,Recording notification,F13,Android,Opened in this campaign,"4 pictures, such as run-notification",Populated
 S221,system,Recording notification,F13,iPhone,Not on this platform,,
 S222,system,Rest and reminder notifications,F42,Android,Opened in this campaign,"1 pictures, such as z-rest-notification",Populated
-S222,system,Rest and reminder notifications,F42,iPhone,Not verified,iPhone: iPhone: Needs waiting with the screen off; phone check 7,
+S222,system,Rest and reminder notifications,F42,iPhone,Not verified,iPhone: iPhone: iPhone: Needs waiting with the screen off; phone check 7,
 S223,screen,Old main activity,,Android,Read in the source only,No athlete can reach it,
 S223,screen,Old main activity,,iPhone,Not on this platform,,
 S230,dialog,Unusual value: check before saving,F39 F25,Android,Opened in this campaign,"1 pictures, such as u-body-900-saved-1",Saved
@@ -412,7 +412,7 @@ J04,journey,Hybrid athlete restores a history and builds a plan,,iPhone,Walked t
 J05,journey,Record a GPS run and review it,,Android,Walked to the end,"Walk run: recorded, paused, saved, detail, corrected. Simulated positions",
 J05,journey,Record a GPS run and review it,,iPhone,Walked to the end,"Recorded, paused, away to the Home Screen and back, saved, corrected. Simulated positions",
 J06,journey,Log a treadmill run,,Android,Walked to the end,"5.0 km in 32:00 saved: 102 runs became 103, pace right, there after a restart (run 52596421973)",
-J06,journey,Log a treadmill run,,iPhone,Not verified,No result yet,
+J06,journey,Log a treadmill run,,iPhone,Walked to the end,"5.0 km in 32:00 saved: 102 runs became 103, 6:24 a kilometre, in the history after a restart (run 52601541779)",
 J07,journey,"Gym Now: design, start, finish, see it in Progress",,Android,Walked to the end,"Walks q-gen, r39: made, started, finished, seen in Progress",
 J07,journey,"Gym Now: design, start, finish, see it in Progress",,iPhone,Walked to the end,"Made, started, set saved, finished early, seen again after a restart",
 J08,journey,"Build a timed workout, do it, reuse it",,Android,Walked to the end,"Walk conditioning: built, timed block, end, favourite",

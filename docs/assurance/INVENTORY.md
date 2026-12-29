@@ -17,7 +17,7 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 | — walked, but their feature has changed since that walk | 0 |
 | — evidence may still count, if unchanged code is proved | 152 |
 | Journeys | 28 |
-| — not yet finished on both platforms | 10 |
+| — not yet finished on both platforms | 9 |
 
 `python3 scripts/audit/coverage.py` prints these figures and refuses a wrong list. After editing a row, run it with `--write`.
 
@@ -28,15 +28,15 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 
 | Page | Platform | Reason recorded |
 | --- | --- | --- |
-| S013 Preview plan change | Android and iPhone | Android: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data |
-| S042 Rebuild for the season | Android and iPhone | Android: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan |
+| S013 Preview plan change | Android and iPhone | Android: Android: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data; iPhone: Android: Appears only when the week's review suggests a change; none arose with this data; iPhone: Appears only when the week's review suggests a change; none arose with this data |
+| S042 Rebuild for the season | Android and iPhone | Android: Android: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan; iPhone: Android: Appears only when a change of season needs a new plan; iPhone: Appears only when a change of season needs a new plan |
 | S103 Health measure detail | Android | Android: Needs sleep or heart readings, which backups leave out; check on a phone |
-| S116 End block and round editing | iPhone | iPhone: iPhone: iPhone: Shared page, seen on Android; the iPhone block was started but not finished |
+| S116 End block and round editing | iPhone | iPhone: iPhone: iPhone: iPhone: Shared page, seen on Android; the iPhone block was started but not finished |
 | S122 Write failed: reload | Android and iPhone | Android: Failed writes: 200 of 200 handled in tests; iPhone: Same shared code; failed writes in tests |
-| S204 Widget set-up from the launcher | iPhone | iPhone: iPhone: iPhone: Needs a signed build |
-| S210 Widget: Stride | iPhone | iPhone: iPhone: iPhone: Needs a signed build; drawn by the release's widget tests |
-| S213 Lock Screen widget | iPhone | iPhone: iPhone: iPhone: Needs a signed build |
-| S222 Rest and reminder notifications | iPhone | iPhone: iPhone: iPhone: Needs waiting with the screen off; phone check 7 |
+| S204 Widget set-up from the launcher | iPhone | iPhone: iPhone: iPhone: iPhone: Needs a signed build |
+| S210 Widget: Stride | iPhone | iPhone: iPhone: iPhone: iPhone: Needs a signed build; drawn by the release's widget tests |
+| S213 Lock Screen widget | iPhone | iPhone: iPhone: iPhone: iPhone: Needs a signed build |
+| S222 Rest and reminder notifications | iPhone | iPhone: iPhone: iPhone: iPhone: Needs waiting with the screen off; phone check 7 |
 | S223 Old main activity | Android | Android: No athlete can reach it |
 | D01 Delete a body measurement | Android | Android: tests only |
 | D02 Run Now: repeat a group | Android and iPhone | Android: tests only; iPhone: tests only |
@@ -59,7 +59,6 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 
 | Journey | Android | iPhone | What is missing |
 | --- | --- | --- | --- |
-| J06 Log a treadmill run | Finished | Not verified | iPhone: No result yet |
 | J08 Build a timed workout, do it, reuse it | Finished | Partly walked | iPhone: Built with blocks, started, first block; end of the block not reached by the walk |
 | J09 Log a past workout, edit it, delete it | Partly walked | Finished | Android: Logged and opened on screen; the deletion's effect by storage test |
 | J14 HYROX result | Tests only | Tests only | Android: Needs a race in the past; storage tests; iPhone: Needs a race in the past; storage tests |
