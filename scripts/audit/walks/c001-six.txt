@@ -7,6 +7,7 @@ nav:Settings
 stap:Data and storage
 stap:Choose backup to restore
 wait:4
+a host:picker
 tap:six-sessions
 wait:4
 maybe:Validate and replace
@@ -14,6 +15,7 @@ maybe:Check and replace
 wait:15
 maybe:OK
 relaunch
+maybe:Record my runs
 tab:Home
 shot:six-home
 host:save six-sessions

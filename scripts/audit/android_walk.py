@@ -153,6 +153,8 @@ for a,b in zip(p,p[1:]):
     for i in range(n): subprocess.run([{ADB!r},'emu','geo','fix',str(a[1]+(b[1]-a[1])*i/n),str(a[0]+(b[0]-a[0])*i/n)],capture_output=True); time.sleep(1)
 """])
     elif c == "noroute": pass
+    elif c == "picker":  # Android 9 opens the file list at "Recent", where a pushed file does not appear
+        if hits("No items", False, nodes()): tap("Show roots", False); time.sleep(1); tap("Downloads", False); time.sleep(2)
     elif c == "push": f, t = r.split(); adb("push", f"{SEEDS}/{f}", t); sh("am", "broadcast", "-a", "android.intent.action.MEDIA_SCANNER_SCAN_FILE", "-d", "file://" + t)
     elif c == "sql": log("  SQL " + r + "\n    " + sh(f"sqlite3 $(ls /data/data/{PKG}/databases/*.db /data/data/{PKG}/databases/*.sqlite 2>/dev/null | head -1) \"{r}\"")[:1500].replace("\n", "\n    "))
     elif c == "privacy":

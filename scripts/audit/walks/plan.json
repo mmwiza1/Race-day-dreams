@@ -2,89 +2,9 @@
  "ios": [],
  "android": [
   {
-   "name": "start",
-   "api": 35,
-   "walks": "seed planned start race"
-  },
-  {
-   "name": "run",
-   "api": 35,
-   "walks": "seed planned run"
-  },
-  {
-   "name": "gym",
-   "api": 35,
-   "walks": "seed gym programme"
-  },
-  {
-   "name": "other",
-   "api": 35,
-   "walks": "seed other"
-  },
-  {
-   "name": "last",
-   "api": 35,
-   "walks": "seed planned last"
-  },
-  {
-   "name": "deepgym",
-   "api": 35,
-   "walks": "seed live deep-gym"
-  },
-  {
-   "name": "deepprog",
-   "api": 35,
-   "walks": "seed planned programme deep-prog close"
-  },
-  {
-   "name": "deepother",
-   "api": 35,
-   "walks": "seed planned seed-years deep-other"
-  },
-  {
-   "name": "extra",
-   "api": 35,
-   "walks": "seed extra"
-  },
-  {
-   "name": "closing",
-   "api": 35,
-   "walks": "seed closing finish"
-  },
-  {
-   "name": "r36",
-   "api": 35,
-   "walks": "seed seed36 r36 r37"
-  },
-  {
-   "name": "u38",
-   "api": 35,
-   "walks": "seed u38"
-  },
-  {
-   "name": "u38b",
-   "api": 35,
-   "walks": "seed u38b small"
-  },
-  {
-   "name": "androidrun",
-   "api": 35,
-   "walks": "seed planned androidrun r351"
-  },
-  {
-   "name": "lengths",
-   "api": 35,
-   "walks": "seed lengths lengths-gym"
-  },
-  {
    "name": "six",
    "api": 35,
    "walks": "c001-six"
-  },
-  {
-   "name": "gaps",
-   "api": 35,
-   "walks": "seed planned c001-gaps"
   },
   {
    "name": "api28",
@@ -92,14 +12,9 @@
    "walks": "seed r39 c001-six"
   },
   {
-   "name": "api36",
+   "name": "api36six",
    "api": 36,
-   "walks": "seed r39 c001-six"
-  },
-  {
-   "name": "chain",
-   "api": 35,
-   "walks": "updates chain 0.12.2 0.12.3 0.13.0 0.13.1 0.14.0 0.15.1 0.15.2 0.15.3 0.15.4 0.15.5 0.16.0 0.17.0 0.18.0 0.19.0 0.20.0 0.21.0 0.22.0 0.23.0 0.24.0 0.25.0 0.26.0 0.26.1 0.26.2 0.27.0 0.28.0 0.29.0 0.30.0 0.31.0 0.31.1 0.32.0 0.33.0 0.34.0 0.34.1 0.35.0 0.35.1 0.36.0 0.37.0 0.38.0"
+   "walks": "c001-six"
   }
  ]
 }
