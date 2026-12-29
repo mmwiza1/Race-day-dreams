@@ -111,6 +111,15 @@ abstract class UnfinishedWorkContract {
     }
 
     @Test
+    fun aRecordingCannotGoBackInTime() = storage { db ->
+        val staging = SqliteRecordingStaging(db)
+        staging.start("run", at, 0, null, null)
+        staging.append("run", emptyList(), emptyList(), 0, 0, 5_000, "ACTIVE", null)
+        assertFails { staging.append("run", emptyList(), emptyList(), 0, 0, 4_999, "ACTIVE", null) }
+        assertEquals(5_000L, staging.unfinished()!!.lastMono)
+    }
+
+    @Test
     fun aDreamRouteIsAssignedOnceAndOnlyWhenChosen() = storage { db ->
         val on = SqliteRunningSupportArchives(db, dreamRoutesByDefault = true)
         val off = SqliteRunningSupportArchives(db)
