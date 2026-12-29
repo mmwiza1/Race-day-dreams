@@ -19,7 +19,7 @@
 | --- | --- | --- |
 | A mandatory test fails, another is cancelled | [52378661188](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52378661188) | The gate **refused**, naming Android 15 and the iPhone tests. Nothing was published |
 | Next push after a failure | [52391767015](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52391767015) | Five results reused, two jobs started: the two that had not passed. Android 15 passed. An iPhone test failed, so the gate **refused again** |
-| The one allowed repeat | same run, attempt 2 | Only the iPhone job started. Result: still running. |
+| The iPhone job alone, again | same run, attempts 2 to 4 | Twice GitHub had no Mac free and cancelled the job before it began; the gate **refused** both times. On attempt 4 every iPhone test passed, including the one that stalled, and the gate **passed**. It lists each reused result with its job |
 
 - **Android 15:** one of 1,011 optimised tests failed (`HistoricalStrengthForm031Test`). The same source passed it three times elsewhere in that run. It is listed as an unreliable test to correct in 0.39
   ([failure history](04-FAILURE-HISTORY.md)).
@@ -36,7 +36,16 @@ The Linux iPhone check was tried with planted mistakes: `String.format`, `java.i
 
 ## Runner time
 
-Totals: to be added when the second run ends.
+Both runs, every attempt, counted once by `ci-report.py`:
+
+| Measure | Value |
+| --- | --- |
+| Linux / Mac / together | 202 / 201 / 403 minutes |
+| First device or Mac job to the last job | 5.1 hours, much of it waiting for a Mac |
+| Failed jobs | 2 tests (Android 15, iPhone) and 4 correct refusals by the gate: 141 minutes |
+| Never given a machine | 3 |
+| Copies of finished jobs left out | 12 (172 minutes) |
+| Billed | nothing: public repository |
 
 Device test steps, same source kind: Android 9 took 26 minutes (36 before) and Android 16 took 23 (37 before). One run is not an average.
 
