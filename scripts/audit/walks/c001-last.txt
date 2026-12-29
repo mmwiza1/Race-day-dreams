@@ -20,13 +20,18 @@ tap:View workout
 wait:2
 unseen:Close sheet
 pages:z-day-gym:3
-== z-measure seed=hybrid audit
+== z-measure seed=hybrid audit ios
 tab:Progress
 stap:Health and recovery
 wait:2
-stap:Body weight
+stap:Resting heart rate
 wait:2
-pages:health-measure:3
+pages:reading-heart:3
+back
+wait:1
+stap:Time asleep
+wait:2
+pages:reading-sleep:3
 == z-own seed=hybrid audit ios
 tab:Strength
 stap:Create gym programme

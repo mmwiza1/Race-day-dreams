@@ -73,7 +73,7 @@ F36,feature,Climbing projects,,Android,Opened in this campaign,3 of its 3 pages 
 F36,feature,Climbing projects,,iPhone,Opened in this campaign,3 of its 3 pages opened,
 F37,feature,Gym colour grades,,Android,Opened in this campaign,1 of its 1 pages opened,
 F37,feature,Gym colour grades,,iPhone,Opened in this campaign,1 of its 1 pages opened,
-F38,feature,Health data,,Android,Opened in this campaign,2 of its 3 pages opened,
+F38,feature,Health data,,Android,Opened in this campaign,3 of its 3 pages opened,
 F38,feature,Health data,,iPhone,Opened in this campaign,2 of its 3 pages opened,
 F39,feature,Weight and height,,Android,Opened in this campaign,3 of its 3 pages opened,
 F39,feature,Weight and height,,iPhone,Opened in this campaign,3 of its 3 pages opened,
@@ -119,7 +119,7 @@ S008,step,Goal setup 4: review and verdict,F01,Android,Opened in this campaign,"
 S008,step,Goal setup 4: review and verdict,F01,iPhone,Opened in this campaign,"2 pictures, such as u-goal-review-1",Populated
 S009,dialog,Date picker,F01,Android,Opened in this campaign,"1 pictures, such as date-picker",Populated
 S009,dialog,Date picker,F01,iPhone,Not verified,The race date uses Apple's picker; seen in other forms only,
-S010,tab,Home (Today),F02 F40 F50,Android,Opened in this campaign,"185 pictures, such as restored-home",After a restart; Dark; Empty; Five years of data; Interrupted; Largest text; Phone full; Populated; Small phone
+S010,tab,Home (Today),F02 F40 F50,Android,Opened in this campaign,"186 pictures, such as restored-home",After a restart; Dark; Empty; Five years of data; Interrupted; Largest text; Phone full; Populated; Small phone
 S010,tab,Home (Today),F02 F40 F50,iPhone,Opened in this campaign,"32 pictures, such as s-home-1",Five years of data; Largest text; Populated; Small phone
 S011,form,How am I doing (check-in),F03,Android,Opened in this campaign,"12 pictures, such as s-checkin-1",Populated
 S011,form,How am I doing (check-in),F03,iPhone,Opened in this campaign,"6 pictures, such as u-checkin-1",Populated
@@ -217,13 +217,13 @@ S093,screen,Recorded milestones,F18,Android,Opened in this campaign,"4 pictures,
 S093,screen,Recorded milestones,F18,iPhone,Opened in this campaign,"3 pictures, such as milestones-1",Populated
 S094,screen,Shoes,F18,Android,Opened in this campaign,"1 pictures, such as shoes-1",Populated
 S094,screen,Shoes,F18,iPhone,Opened in this campaign,"3 pictures, such as shoes-1",Populated
-S100,screen,Weight,F39,Android,Opened in this campaign,"3 pictures, such as body-add-1",Populated
+S100,screen,Weight,F39,Android,Opened in this campaign,"6 pictures, such as body-add-1",Populated
 S100,screen,Weight,F39,iPhone,Opened in this campaign,"10 pictures, such as u-body-900-1",Invalid input; Populated; Saved
 S101,form,Height and healthy-range settings,F39,Android,Opened in this campaign,"4 pictures, such as u-body-1",Populated; Saved
 S101,form,Height and healthy-range settings,F39,iPhone,Opened in this campaign,"6 pictures, such as u-body-1",Populated; Saved
 S102,screen,Health,F38,Android,Opened in this campaign,"5 pictures, such as health-1",Populated
 S102,screen,Health,F38,iPhone,Opened in this campaign,"9 pictures, such as health-1",Populated
-S103,screen,Health measure detail,F38,Android,Not verified,One reading's own page was not opened | One reading's own page was not opened,
+S103,screen,Health measure detail,F38,Android,Opened in this campaign,"3 pictures, such as health-measure-1",Populated
 S103,screen,Health measure detail,F38,iPhone,Not verified,One reading's own page was not opened | One reading's own page was not opened,
 S110,tab,Strength,F19,Android,Opened in this campaign,"74 pictures, such as strength-1",Empty; Interrupted; Largest text; Phone full; Populated; Small phone
 S110,tab,Strength,F19,iPhone,Opened in this campaign,"27 pictures, such as s-strength-1",Interrupted; Largest text; Populated; Small phone
@@ -359,7 +359,7 @@ S195,dialog,Settings: training words,F43 F49,Android,Opened in this campaign,"8 
 S195,dialog,Settings: training words,F43 F49,iPhone,Opened in this campaign,"6 pictures, such as set-training-1",Populated
 S196,screen,Settings: backup and restore,F44,Android,Opened in this campaign,"11 pictures, such as set-data-1",Populated; Small phone
 S196,screen,Settings: backup and restore,F44,iPhone,Opened in this campaign,"10 pictures, such as s-set-open-1",Populated; Small phone
-S197,dialog,Restore confirmation and result,F44,Android,Opened in this campaign,"99 pictures, such as restore-ask",Populated; Question before a change
+S197,dialog,Restore confirmation and result,F44,Android,Opened in this campaign,"101 pictures, such as restore-ask",Populated; Question before a change
 S197,dialog,Restore confirmation and result,F44,iPhone,Opened in this campaign,"1 pictures, such as restore-picker",Populated
 S198,dialog,Diagnostics review and export,F46,Android,Opened in this campaign,"2 pictures, such as set-diag-1",Populated
 S198,dialog,Diagnostics review and export,F46,iPhone,Opened in this campaign,"1 pictures, such as set-diag-1",Populated

@@ -16,7 +16,7 @@ pictures with page, state, theme, text size and walk: [pictures.csv](data/pictur
 | Page | Why not |
 | --- | --- |
 | Preview plan change (S013), Rebuild for the season (S042) | They appear only in a situation that did not arise with this data. **Not verified** |
-| One health reading's own page (S103) | The walk missed its link. **Not verified** |
+| One health reading's own page (S103) | The invented athlete has no sleep or heart readings on Android, because backups leave them out. **Not verified**; needs a phone with readings |
 | Write failed: reload (S122) | Tests only: 200 of 200 refused writes were handled |
 | Old main activity (S223) | No athlete can reach it |
 | Lock Screen widget (S213) | iPhone only |
