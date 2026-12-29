@@ -15,8 +15,6 @@ a back
 a back
 wait:2
 i tapx:Record
-a tab:Home
-a stap:Run now
 wait:2
 a stap:Treadmill run
 i maybe:Log an indoor treadmill run
@@ -27,6 +25,7 @@ clear
 type:5.0
 stap:Duration
 type:32:00
+a hide
 shot:tread-filled
 stap:Save treadmill run
 wait:3
