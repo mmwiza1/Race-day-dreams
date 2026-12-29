@@ -21,7 +21,16 @@ A = {
 "S190": ("88 84 86 84 - 86", "Nine groups in one style"), "S193": ("84 80 80 80 84 82", "Gym too; time is chosen, not typed"), "S200": ("88 86 86 82 88 84", "Names what goes and what stays (PRIV-02)"),
 "S230": ("86 84 84 80 88 84", "New page"), "S231": ("86 84 84 80 86 84", "New page"), "S232": ("86 82 82 80 86 84", "New page"), "S233": ("86 82 82 80 84 84", "New page"), "S234": ("88 86 86 82 88 84", "New page"),
 }
-I = {}
+# iPhone: every page was looked at in its own pictures. The page is the same shared one, so the parts start equal; accessibility is two
+# points lower throughout, because the app can close while something reads the screen (C1-34). Real differences are written out.
+J = {
+"S010": ("86 84 86 78 82 84", "Finished and unfinished work are shown (NAV-08); day number cut with the largest text (C1-37)"),
+"S020": ("86 80 82 80 84 86", "Runs and gym together; warm-up without minutes"),
+"S064": ("88 86 88 80 86 86", "Settles after coming back: 320 of 320"),
+"S130": ("84 80 80 78 86 78", "Form opens at once; crooked list (C1-13)"),
+}
+def lower(c): v = c.split(); v[3] = str(int(v[3]) - 2); return " ".join(v)
+I = {k: J.get(k, (lower(c), why)) for k, (c, why) in A.items()}
 def total(c):
     got = [(w, v) for w, v in zip(WEIGHTS, c) if v is not None]; return round(sum(w * v for w, v in got) / sum(w for w, _ in got)) if got else None
 def main():
@@ -46,7 +55,7 @@ def main():
     for p in ("Android", "iPhone"):
         L = [x for x in out if x["platform"] == p and x["total"]]; B = [x for x in L if x["before"] != ""]
         if L: T.append(f"| {p} | {len(L)} | {sum(x['total'] for x in L) / len(L):.0f} | {len(B)} | {sum(x['total'] for x in B) / len(B):.1f} | {sum(x['before'] for x in B) / len(B):.1f} |"); print(T[-1])
-    T += ["", "A dash means: no score.", "", "| Page | Android 0.35 | Android now | iPhone 0.35 | iPhone now | Why |", "| --- | ---: | ---: | ---: | ---: | --- |"]
+    T += ["", "A dash means: no score. On iPhone accessibility is two points lower on newly scored pages, because the app can close while something reads the screen (C1-34).", "", "| Page | Android 0.35 | Android now | iPhone 0.35 | iPhone now | Why |", "| --- | ---: | ---: | ---: | ---: | --- |"]
     by = {}
     for x in out: by.setdefault(x["id"], {})[x["platform"]] = x
     for k, v in by.items():
