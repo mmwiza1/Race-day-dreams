@@ -33,20 +33,20 @@ iPhone results are added when its walks finish; "tests" there means the shared c
 | | Journey | Expected | Android | iPhone |
 | ---: | --- | --- | --- | --- |
 | 1 | New athlete to first workout | Plan made, first run saved | Walked to the plan; a run recorded in another walk | @1 |
-| 2 | Beginner, first race | Safe growth to race day | Walked set-up; 26 weeks simulated. **Sessions stay at 24 minutes or less** (C1-05) | @2 |
-| 3 | Several races | Close races explained, plan follows the main one | Walked: warning, options, dates | @3 |
-| 4 | Strength programme and a goal | Programme leads to the goal | Walked: programme, preview, start, goal. **Plan barely changes** (C1-01) | @4 |
-| 5 | Runs and gym together | No hard legs before hard runs | Walked Home, Plan, Calendar; simulated. Strength-first plans break this 16 times (C1-03) | @5 |
+| 2 | Beginner, first race | Safe growth to race day | Walked set-up; 26 weeks simulated. **Sessions stay at 24 minutes or less** (C1-05) | Walked set-up; same coaching code as Android |
+| 3 | Several races | Close races explained, plan follows the main one | Walked: warning, options, dates | Walked: warning, dates, priority, countdown to the main race |
+| 4 | Strength programme and a goal | Programme leads to the goal | Walked: programme, preview, start, goal. **Plan barely changes** (C1-01) | Walked: programme, preview, start, goal paused and archived. Same limit (C1-01) |
+| 5 | Runs and gym together | No hard legs before hard runs | Walked Home, Plan, Calendar; simulated. Strength-first plans break this 16 times (C1-03) | Walked Home, Plan, Calendar with both plans; rest day suggested |
 | 6 | Boulderer | Session, attempts, project | Walked: session, problem, project, gym grades, discard | @6 |
-| 7 | HYROX | Stations, pacing, practice, race | Walked all five pages, a practice with run and station | @7 |
+| 7 | HYROX | Stations, pacing, practice, race | Walked all five pages, a practice with run and station | Walked all five pages, a practice reviewed and started |
 | 8 | Little equipment | Nothing impossible | 420 workouts and 14 programmes: nothing impossible except a fixed bar as a low bar (C1-17). **Bands ignored** (C1-16) | Same code |
 | 9 | Back after a long break | Two lighter weeks, explained | Simulated: correct | Same code |
-| 10 | Tired or ill | Easier choice, never forced | Walked all three check-in pages, swap and undo | @10 |
-| 11 | Goals or days change | Rebuilt, history kept | Walked race edit and rebuild question; storage tests | @11 |
-| 12 | Move, skip, part of a session | Only that session changes | Walked move, same-day refusal, skip, finish early | @12 |
+| 10 | Tired or ill | Easier choice, never forced | Walked all three check-in pages, swap and undo | Walked: very tired, rest taken, shown on Home, undo offered |
+| 11 | Goals or days change | Rebuilt, history kept | Walked race edit and rebuild question; storage tests | Walked race edit and programme questions; storage tests |
+| 12 | Move, skip, part of a session | Only that session changes | Walked move, same-day refusal, skip, finish early | Walked move, same-day refusal, skip, finish early |
 | 13 | Log past workouts | Six real sessions, as written | Six sessions read back; form walked. **Crooked list, a needless extra button** (C1-13, C1-26) | @13 |
-| 14 | Correct and delete | Everything follows | Table above; walked correct, invalid value, delete, keep | @14 |
+| 14 | Correct and delete | Everything follows | Table above; walked correct, invalid value, delete, keep | Walked: a run corrected, a wrong value refused, a workout edited, one deleted (78 to 77, still 77 after a restart) |
 | 15 | Import health data | Once only, never doubled | Import rules by tests; permission page walked. **Real data needs a phone** | Needs a signed app |
-| 16 | Back up and restore | Everything returns | Walked in every part; table above; signed updates ([25G](25G-DATA.md)) | @16 |
-| 17 | Interrupted | Offered again, nothing lost | Walked run and gym after a kill; 40 kills during writes ([25G](25G-DATA.md)) | @17 |
-| 18 | Offline | Everything works | The walks need no server; only the update check uses the internet ([25H](25H-TECHNICAL.md)) | @18 |
+| 16 | Back up and restore | Everything returns | Walked in every part; table above; signed updates ([25G](25G-DATA.md)) | Backup page, file picker, erase question walked; **restoring a file by tests only** |
+| 17 | Interrupted | Offered again, nothing lost | Walked run and gym after a kill; 40 kills during writes ([25G](25G-DATA.md)) | Walked run and gym after a restart: both offered again |
+| 18 | Offline | Everything works | The walks need no server; only the update check uses the internet ([25H](25H-TECHNICAL.md)) | No page of the walks needs the internet; the iPhone app does not check for updates at all |
