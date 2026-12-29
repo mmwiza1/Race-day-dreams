@@ -92,7 +92,8 @@ The app does not promise 100 kg × 10, or a time under two hours, and neither do
 Minutes planned, full gym. 201 of 618 sessions stay below 85% of the time asked for. **Every one of them says why.** So the old finding about unexplained short sessions stays closed.
 
 - **C1-06.** Asking for 75 or 90 minutes with a block pattern gives about 50. The reason is shown only after the athlete has chosen.
-- **C1-07.** Six weeks of coach-made conditioning is three sessions in turn. Repetitions rise after three visits. With **timed blocks nothing ever changes**, so there is no progress to follow.
+- **C1-07.** Six weeks of coach-made conditioning is three sessions in turn. In circuits the repetitions rise on the third visit to a session.
+  In **timed blocks the exercises, repetitions and minutes stay the same**. The app only advises "a slightly heavier weight" from the third visit, and sets no number of rounds to beat.
 
 ## Research
 
