@@ -60,12 +60,19 @@ The owner's screenshots did not reach this session. The pictures below are from 
 | Open the form | Two presses of "Log a past workout" (C1-26) |
 | Choose exercise, light and dark | **The list is crooked, as reported** (C1-13): Back Squat, Dumbbell Row and Push-Up each start at a different place |
 | Largest text | Crooked too. Names are complete; about three fit |
-| Keyboard open | It does not cover the search box or the results. Four results stay visible at normal text, two at the largest. "Cancel" is behind it; the phone's own back works |
+| Keyboard open | It does not cover the search box. On an ordinary phone four results stay visible at normal text and two at the largest. **On a small phone (720 × 1280) only one does.** "Cancel" is behind it; the phone's own back works |
 | "squat and press" | **0 matching exercises**, and no hint (C1-14) |
 | "Weighted Pull-Up" | Found, with its equipment |
 | Settings | No row for the exercise library, as reported |
 
-@@REST@@
+| Weighted Pull-Up, added weight and reps | Typed with the number keyboard; shown as "10 total" × 6 |
+| Add a set, save the exercise | Listed under "Saved exercises", marked "saved to workout draft" |
+| Remove a set | In "Set 1 options" |
+| Choose the date | Works; days to come are greyed out |
+| Finish workout | Offered once an exercise is saved |
+| **App closed before finishing** | @@LEAVE@@ |
+
+**iPhone 17, published version.** The list is crooked in light, dark and at large text. One press opens the form, so C1-26 is Android only. The search box must be tapped before the keyboard appears; on Android it is ready at once. The goal form, Gym now and Settings showed no fault; Settings has no row for the library here either.
 
 ## Equipment the coach forgets
 
