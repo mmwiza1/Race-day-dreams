@@ -28,7 +28,15 @@ Invented data only. Walk pictures are kept by GitHub for 90 days.
 The stops come from the walk scripts, written for 0.35. For example, one number was typed where a set now needs a weight and repetitions. The app explained that and saved nothing.
 The words on all 38 saved Android pages are the same in 0.38 and 0.39, apart from the scroll position and the clock.
 
-These walks therefore do **not** show saving a set, finding a workout again and finishing it. `scripts/audit/walks/r39.txt` does, and runs on the release files.
+These walks therefore do **not** show saving a set, finding a workout again and finishing it. `scripts/audit/walks/r39.txt` does.
+
+**iPhone 17 (52491834087): 5 of 6 journeys completed.** The pictures show:
+
+- a saved set still there after the app was closed, with "Time while the workout was interrupted isn't counted";
+- finishing early, with a correct summary (1 exercise, 1 set, 0:02:19);
+- the question before discarding, a 42-minute workout of four blocks, and a draft that kept its name and exercise and could be started.
+
+The sixth stopped because a workout found again must be resumed before **Plates** appears. The script now does that.
 
 ### Noticed, not changed
 

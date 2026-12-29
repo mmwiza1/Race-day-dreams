@@ -87,7 +87,7 @@ public final class BackupManagerV038 {
             // 0.27 PA26-015: the same integrity value the shared envelope writes and checks.
             envelope.put(
                     org.racedaydreams.storage.BackupEnvelopeJson.INTEGRITY,
-                    org.racedaydreams.storage.BackupEnvelopeJson.integrityOf(data.toString()));
+                    org.racedaydreams.storage.BackupEnvelopeJson.integrityOf(kotlinx.serialization.json.Json.Default.parseToJsonElement(data.toString())));
             String json = envelope.toString(2);
             checkComplexity(json);
             byte[] bytes = json.getBytes(StandardCharsets.UTF_8);

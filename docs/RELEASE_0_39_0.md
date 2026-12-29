@@ -11,6 +11,7 @@ A tidier, safer app underneath. There are no new sports or pages, and your coach
 
 - Gym Now was divided into smaller parts inside. It should look and work as before.
 - Backup files from Android are smaller. They hold the same information.
+- Making and restoring a very large backup needs much less memory.
 - On Android, saving waits its turn while a backup or restore is running, and says so.
 
 ## Fixes

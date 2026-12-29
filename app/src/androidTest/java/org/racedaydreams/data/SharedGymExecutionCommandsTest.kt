@@ -273,7 +273,7 @@ class SharedGymExecutionCommandsTest {
         val complete =
             UserBackupDataJson.decode(Json.parseToJsonElement(whole.toString()) as JsonObject)
         assertEquals(done, complete.engine!!.executions.getValue(done.id()).original.execution())
-        val envelope = UserBackupDataJson.encodeCurrent(complete, at)
+        val envelope = UserBackupDataJson.encodeCurrent({ complete }, at)
         BackupManagerV038(context, repository, Clock.fixed(at, ZoneOffset.UTC))
             .inspect(java.io.ByteArrayInputStream(envelope))
         assertEquals(

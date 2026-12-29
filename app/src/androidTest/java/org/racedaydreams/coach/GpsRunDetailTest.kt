@@ -125,10 +125,27 @@ abstract class GpsRunDetailFixture {
         compose.waitForIdle()
     }
 
+    /**
+     * Scrolls until the whole node is on the screen. Compose's own `performScrollTo` asks again and
+     * again until the page has moved; here a scroll waits for [settle], so it would never return.
+     */
     protected fun SemanticsNodeInteraction.reach(): SemanticsNodeInteraction {
-        performScrollTo()
-        settle()
-        return this
+        val page = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))
+        repeat(5) {
+            val view = page.fetchSemanticsNode().boundsInRoot
+            val node = fetchSemanticsNode()
+            val start = node.positionInRoot.y
+            val end = start + node.size.height
+            val move =
+                when {
+                    start < view.top -> start - view.top
+                    end > view.bottom -> minOf(end - view.bottom, start - view.top)
+                    else -> return this
+                }
+            page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, move) }
+            settle()
+        }
+        throw AssertionError("The page did not scroll to the node: ${fetchSemanticsNode()}")
     }
 
     protected fun top(text: String): Float =

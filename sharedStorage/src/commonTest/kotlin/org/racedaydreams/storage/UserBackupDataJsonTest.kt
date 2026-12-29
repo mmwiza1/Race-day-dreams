@@ -83,7 +83,7 @@ class UserBackupDataJsonTest {
         val inspected = UserBackupDataJson.decode(root)
         val exported =
             UserBackupDataJson.inspect(
-                    UserBackupDataJson.encodeCurrent(inspected, CoachingArchiveFixtures.at)
+                    UserBackupDataJson.encodeCurrent({ inspected }, CoachingArchiveFixtures.at)
                 )
                 .snapshot
         assertEquals(listOf("manual"), exported.development!!.records.map { it.id })
@@ -111,7 +111,7 @@ class UserBackupDataJsonTest {
         val old = UserBackupDataJson.decode(older)
         val current =
             UserBackupDataJson.inspect(
-                    UserBackupDataJson.encodeCurrent(old, CoachingArchiveFixtures.at)
+                    UserBackupDataJson.encodeCurrent({ old }, CoachingArchiveFixtures.at)
                 )
                 .snapshot
         assertEquals("programme:v1", current.legacy!!.current)
@@ -184,7 +184,7 @@ class UserBackupDataJsonTest {
             assertEquals(root, UserBackupDataJson.element(s.snapshot))
             val current =
                 UserBackupDataJson.inspect(
-                    UserBackupDataJson.encodeCurrent(s.snapshot, CoachingArchiveFixtures.at)
+                    UserBackupDataJson.encodeCurrent({ s.snapshot }, CoachingArchiveFixtures.at)
                 )
             assertEquals(19, current.version)
             assertTrue(current.snapshot.core.activities.isEmpty())
@@ -238,7 +238,7 @@ class UserBackupDataJsonTest {
         val checked = UserBackupDataJson.decode(p)
         assertEquals(actual, checked.engine!!.executions.getValue(actual.id()).currentActual)
         assertFails { UserBackupDataJson.decode(change(p, "coaching", coaching)) }
-        val encoded = UserBackupDataJson.encodeCurrent(checked, CoachingArchiveFixtures.at)
+        val encoded = UserBackupDataJson.encodeCurrent({ checked }, CoachingArchiveFixtures.at)
         assertEquals(
             actual,
             UserBackupDataJson.inspect(encoded).snapshot.coaching!!.sessions.getValue(actual.id()),
@@ -292,7 +292,7 @@ class UserBackupDataJsonTest {
     fun malformedFutureFilesAndMissingCurrentSectionsDoNotReturnAValidatedSnapshot() {
         val valid =
             UserBackupDataJson.encodeCurrent(
-                UserBackupDataJson.decode(full()),
+                { UserBackupDataJson.decode(full()) },
                 CoachingArchiveFixtures.at,
             )
         val p = Json.parseToJsonElement(valid.decodeToString()).jsonObject

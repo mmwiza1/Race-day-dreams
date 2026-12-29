@@ -1049,7 +1049,7 @@ class SharedBackupEnvelopeTest {
         original.exportTo(output)
         val shared = checked(output.toByteArray())
         val encoded =
-            BackupEnvelopeJson.encode(shared.snapshot, at) {
+            BackupEnvelopeJson.encode({ shared.snapshot }, at) {
                 repository.validateSnapshot(JSONObject(it.toString()))
             }
         val old = original.inspect(ByteArrayInputStream(encoded))
@@ -1139,7 +1139,7 @@ class SharedBackupEnvelopeTest {
         val rows = Json.parseToJsonElement(badRows.toString()) as JsonObject
         assertTrue(
             runCatching {
-                    BackupEnvelopeJson.encode(rows, at) {
+                    BackupEnvelopeJson.encode({ rows }, at) {
                         repository.validateSnapshot(JSONObject(it.toString()))
                         accepted = true
                     }

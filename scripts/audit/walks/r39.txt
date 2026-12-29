@@ -52,6 +52,8 @@ stap:Review workout
 wait:2
 stap:Review unfinished workout
 wait:3
+stap:Resume workout
+wait:2
 stap:Plates
 wait:1
 shot:r39-plates

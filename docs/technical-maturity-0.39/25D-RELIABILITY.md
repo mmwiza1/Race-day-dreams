@@ -5,7 +5,7 @@
 | Failure | Cause | Change in 0.39 | What now protects us | Still uncertain |
 | --- | --- | --- | --- | --- |
 | iPhone: the app stops settling after **Return to recording** | **Reproduced.** Mechanism **suspected** | The return control is hidden only once the recorder is fully open | The existing iPhone tests, and the `return` walk, which counts | Which part of iOS waits. See below |
-| Android 15: `GpsRunDetailTest`, "multithreaded access to SnapshotStateObserver" | **Confirmed** for one test. The others had the same set-up | Every test of this page uses the test's own clock and thread | The set-up itself | A test fault. No sign of it in the app |
+| Android 15: `GpsRunDetailTest`, "multithreaded access to SnapshotStateObserver" | **Confirmed** for one test. The others had the same set-up | Every test of this page uses the test's own clock and thread. **The first version of this change made two tests hang**; see below | The set-up itself, and a scroll helper that gives up with a message | A test fault. No sign of it in the app |
 | Android 15, optimised: the unfinished strength set, "the message must be announced" | **Suspected:** the test typed and tapped at once, while the keyboard moved the page | The test closes the keyboard first, and prints the page if it fails | Same check, not weakened. The next failure explains itself | Seen once and **never reproduced**. Not proved fixed |
 | Android 9: `capturesMaterialDevice…` | **Confirmed from the log:** the emulator vanished ("device 'emulator-5554' not found") | None needed | | It was wrongly listed as an app crash |
 | A Compose crash on a Gym Now test page, on our own computer, in 0.34.1 | **Unknown** | None | | **Open.** Seen once, in a test page and never in the app |
@@ -33,6 +33,30 @@ The 0.38 rate is itself measured from only three failures. Allowing for that, ch
 The seven earlier release failures at the same tap support the same rate. This is good evidence that the fault is gone, **not certainty**.
 
 **If it returns,** run the `return` walk on the version concerned (`scripts/audit/walks/return.txt`). It gives a count in about 35 minutes, instead of waiting for a release check to fail.
+
+## The correction that broke two tests
+
+In the first full run (52480442610), `figuresComeFirst…` and `largeDarkText…` stood still for ten minutes each, on Android 9, 15 and 16.
+
+**Confirmed, a test fault made in 0.39.** Compose's `performScrollTo` asks for a scroll again and again until the page has moved. With the new clock a scroll waits its turn, so the call never returned. It happened on our own computer too.
+**Corrected:** the tests scroll once, let the page move, and look again, at most five times. The checks themselves are unchanged. No other test combines that clock with that call.
+
+The lost 20 minutes also pushed Android 9 and 15 over their 45-minute limit, so most of their tests did not run.
+
+## A real fault found by the same run: large backups needed too much memory
+
+`testBoundedRetainedStrengthHistory…` ran out of memory on Android 16, with a limit of 192 MB. The two hanging tests may have used some of it. They were **not** the cause: measured alone, exporting a 15.6 MB backup needed **more than 224 MB**.
+
+**Cause, confirmed.** Since checkpoint 25B, Android uses the storage code it shares with iPhone. That code held several whole copies of the backup at once. An athlete with many years of long workout notes could have been unable to make a backup. No published Android version has this fault.
+
+**Corrected.** The text is written and checked in small pieces, and each stage is let go before the next.
+
+| 450 workouts, 15.6 MB | Before | After |
+| --- | --- | --- |
+| Export | Failed at 224 MB | Works at 96 MB |
+| Restore | Failed at 128 MB, worked at 160 MB | Works at 96 MB |
+
+The file is byte for byte the same, and every check is still made. `LargeBackupMemoryTest` now does both with 128 MB, on every host test run. It fails with the old code.
 
 ## Status of REL-03
 

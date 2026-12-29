@@ -299,7 +299,9 @@ public final class AuthoredGymAssociationRepositoryTest extends AndroidTestCase 
     private static InputStream input(JSONObject value) throws Exception {
         value.put(
                 BackupEnvelopeJson.INTEGRITY,
-                BackupEnvelopeJson.integrityOf(value.getJSONObject("data").toString()));
+                BackupEnvelopeJson.integrityOf(
+                        kotlinx.serialization.json.Json.Default.parseToJsonElement(
+                                value.getJSONObject("data").toString())));
         return new ByteArrayInputStream(value.toString().getBytes(StandardCharsets.UTF_8));
     }
 

@@ -17,9 +17,9 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
         database.transaction {
             val core = SqliteCoreBackup(database).snapshot()
             val values = core.data.toMutableMap()
-            var bytes = core.data.toString().encodeToByteArray().size.toLong()
+            var bytes = JsonText.bytes(core.data)
             fun section(name: String, value: JsonObject) {
-                val next = value.toString().encodeToByteArray().size.toLong()
+                val next = JsonText.bytes(value)
                 require(next <= BackupEnvelopeJson.MAX_BYTES - bytes) {
                     "Complete app data exceeds the supported backup size; nothing was truncated."
                 }
@@ -74,11 +74,10 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
                 StructureTemplateJson.element(SqliteStructureTemplates(database).all()),
             )
             val root = JsonObject(values)
-            val text = root.toString()
-            require(text.encodeToByteArray().size <= BackupEnvelopeJson.MAX_BYTES) {
+            require(JsonText.bytes(root) <= BackupEnvelopeJson.MAX_BYTES) {
                 "Complete app backup exceeds 32 MiB."
             }
-            StoredJsonSyntax(text, 32, 2000000, 1024 * 1024) {
+            StoredJsonSyntax(root.toString(), 32, 2000000, 1024 * 1024) {
                     throw IllegalArgumentException("Invalid complete app backup: $it")
                 }
                 .validate()
@@ -86,7 +85,7 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
         }
 
     fun encode(createdAt: Instant): ByteArray =
-        UserBackupDataJson.encodeCurrent(snapshot(), createdAt)
+        UserBackupDataJson.encodeCurrent(::snapshot, createdAt)
 
     /** Same original unavoidable JSON fragments; count/lower-bound checks precede hydration. */
     private fun programmingBudget() {
