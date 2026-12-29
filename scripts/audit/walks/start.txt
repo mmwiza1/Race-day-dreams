@@ -75,7 +75,7 @@ stap:Train for a race
 wait:1
 pages:setup-goal:3
 top
-stapx:Half Marathon
+stap:Half Marathon
 stap:Continue
 wait:1
 pages:setup-approach:3

@@ -56,6 +56,10 @@ def small_seed(v):
     for (t,) in o.execute("SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'").fetchall():
         if t in PLAIN: continue
         for r in o.execute(f'SELECT * FROM "{t}"').fetchall(): c.execute(f'INSERT INTO "{t}" VALUES ({",".join("?" * len(r))})', r)
+    # Rows that pointed at what was left out go too, so the data is whole before the app sees it.
+    while bad := {(r[0], r[1]) for r in c.execute("PRAGMA foreign_key_check")}:
+        for t, i in bad: c.execute(f'DELETE FROM "{t}" WHERE rowid=?', (i,))
+        log(f"  left out {len(bad)} rows that pointed at removed data")
     c.commit(); c.execute("PRAGMA wal_checkpoint(TRUNCATE)"); c.close()
     for x in db.parent.glob("*-*"): x.unlink()
     sh(f"rm -rf {DATA}/databases"); run("adb", "push", str(f / "databases"), DATA + "/")

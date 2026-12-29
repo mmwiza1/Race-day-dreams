@@ -12,8 +12,10 @@ stap:Save actual set
 wait:1
 shot:live-set-empty
 top
-a raw
-field:1
+stap:Actual load
+type:60
+hide
+stap:Actual repetitions
 type:10
 hide
 stap:Save actual set

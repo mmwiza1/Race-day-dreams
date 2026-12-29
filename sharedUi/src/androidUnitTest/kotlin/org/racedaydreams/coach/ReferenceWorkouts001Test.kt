@@ -20,7 +20,7 @@ import org.racedaydreams.storage.*
  * CAMPAIGN_OUT writes what the app could not hold.
  */
 class ReferenceWorkouts001Test {
-    private val start = Instant.parse("2027-03-01T09:00:00Z")
+    private val start = Instant.parse("2026-12-01T09:00:00Z")
     private val ids = AtomicInteger()
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Unconfined)
     private var seconds = 0L
@@ -345,6 +345,7 @@ class ReferenceWorkouts001Test {
         val out = StringBuilder("session\tblock\tboard line kept as\tshown target\tnot kept\tnearest exercise\n")
         val facts = StringBuilder("session\tplanned seconds\tboard seconds\tfirst round typed\tladder steps recorded\tbests found\tequal after restore\n")
         var app = App()
+        var last = ByteArray(0)
         app.act { app.model.refresh() }
         for (session in sessions) {
             val definition = build(session)
@@ -434,6 +435,7 @@ class ReferenceWorkouts001Test {
             app.act { app.model.discard() }
             var bytes = ByteArray(0)
             app.lifecycle.withApplicationBackup(now()) { bytes = it }
+            last = bytes
             val restored = App()
             restored.lifecycle.restoreApplication(bytes)
             assertEquals(app.gym.recentActual(20), restored.gym.recentActual(20))
@@ -444,6 +446,10 @@ class ReferenceWorkouts001Test {
         }
         System.getenv("CAMPAIGN_OUT")?.let {
             File(it).mkdirs()
+            // The same data as a backup and as a database, for the walks through the real screens.
+            File(it, "six-sessions.zip").writeBytes(last)
+            val file = File(it, "six-sessions.sqlite").apply { delete() }
+            App(JdbcDatabase("jdbc:sqlite:${file.path}")).lifecycle.restoreApplication(last)
             File(it, "reference-lines.tsv").writeText(out.toString())
             File(it, "reference-facts.tsv").writeText(facts.toString())
         }

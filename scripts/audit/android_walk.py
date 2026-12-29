@@ -16,9 +16,18 @@ def tree():
         if "<hierarchy" in x: return x[x.index("<hierarchy"):x.rindex(">") + 1]
         time.sleep(1)
     return ""
+def clear_system():
+    """The emulator's own "... isn't responding" may cover the app at any moment. Its name is logged, so our app hanging would show."""
+    for _ in range(6):
+        x = tree(); m = re.search(r'text="([^"]*(?:isn\'t|isn&apos;t|isn&#39;t) responding)"', x)
+        if not m: return x
+        log("  SYSTEM DIALOG " + m[1]); b = re.search(r'text="Wait"[^>]*bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', x)
+        if not b: return x
+        sh("input", "tap", str((int(b[1]) + int(b[3])) // 2), str((int(b[2]) + int(b[4])) // 2)); time.sleep(3)
+    return x
 def nodes(x=None):
     out = []
-    for n in ET.fromstring(x or tree() or "<a/>").iter("node"):
+    for n in ET.fromstring(x or clear_system() or "<a/>").iter("node"):
         b = list(map(int, re.findall(r"-?\d+", n.get("bounds", ""))))
         if len(b) == 4 and b[2] > b[0] and b[3] > b[1]:
             out.append(dict(t=n.get("text", ""), d=n.get("content-desc", ""), b=b, c=n.get("clickable") == "true", on="true" in (n.get("checked"), n.get("selected")), en=n.get("enabled") == "true", k=n.get("class", "").split(".")[-1], p=n.get("package", "")))
@@ -47,13 +56,10 @@ def tap(a, exact=False, seek=False, k=0, hold=False):
         swipe(down) if seek else time.sleep(.8)
     raise Stop("not found: " + a)
 def shot(n):
-    x = tree(); open(f"{OUT}/shots/{n}.txt", "w").write(dump(nodes(x))); open(f"{OUT}/shots/{n}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
+    x = clear_system(); open(f"{OUT}/shots/{n}.txt", "w").write(dump(nodes(x))); open(f"{OUT}/shots/{n}.png", "wb").write(adb("exec-out", "screencap", "-p", binary=True))
 def ready(): 
     for _ in range(20):
         ns = nodes()
-        hung = next((n["t"] for n in ns if "isn't responding" in n["t"]), None)
-        if hung:  # The emulator's own dialog. The name is logged, so our app hanging would show.
-            log("  SYSTEM DIALOG " + hung); tap("Wait", True); continue
         if any(n["p"] == PKG and n["t"] for n in ns): return
         time.sleep(1)
     raise Stop("the app did not come to the front")

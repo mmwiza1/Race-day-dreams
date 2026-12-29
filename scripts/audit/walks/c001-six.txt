@@ -1,0 +1,99 @@
+# Campaign 001: the owner's six reference sessions on the real screens. The data comes from ReferenceWorkouts001Test.
+== seed-six seed=empty android
+host:push six-sessions.zip /sdcard/Download/six-sessions.zip
+stap:Record my runs
+relaunch
+nav:Settings
+stap:Data and storage
+stap:Choose backup to restore
+wait:4
+tap:six-sessions
+wait:4
+maybe:Validate and replace
+maybe:Check and replace
+wait:15
+maybe:OK
+relaunch
+tab:Home
+shot:six-home
+host:save six-sessions
+== six-favourites seed=six-sessions audit
+maybe:Record my runs
+tab:Strength
+tap:Gym now
+stap:Favourite workouts
+wait:1
+pages:six-favourites:8
+== six-history seed=six-sessions audit
+maybe:Record my runs
+tab:Calendar
+tapx:List
+pages:six-list:3
+stap:rounds
+wait:1
+pages:six-detail:7
+== six-live seed=six-sessions audit
+maybe:Record my runs
+tab:Strength
+tap:Gym now
+stap:Favourite workouts
+wait:1
+stap:Start favourite
+wait:3
+pages:six-live:5
+top
+stap:Start Block 1
+wait:3
+pages:six-block:4
+stap:Save round
+wait:2
+pages:six-round:3
+relaunch
+wait:2
+shot:six-after-restart
+stap:Review workout
+wait:2
+maybe:Review unfinished workout
+wait:2
+pages:six-recovered:3
+== six-live-2 seed=six-sessions
+maybe:Record my runs
+tab:Strength
+tap:Gym now
+stap:Favourite workouts
+wait:1
+stapn:2:Start favourite
+wait:3
+stap:Start Block 1
+wait:3
+pages:six2-block:4
+== six-edit seed=six-sessions
+maybe:Record my runs
+tab:Strength
+tap:Gym now
+stap:Favourite workouts
+wait:1
+stap:Edit workout
+wait:2
+pages:six-edit:8
+top
+stap:Edit block
+wait:1
+pages:six-edit-block:3
+== six-progress seed=six-sessions
+maybe:Record my runs
+tab:Progress
+tap:Strength training
+pages:six-progress:6
+== six-large seed=six-sessions text=huge theme=dark
+maybe:Record my runs
+tab:Strength
+tap:Gym now
+stap:Favourite workouts
+wait:1
+pages:six-large:5
+stap:Start favourite
+wait:3
+stap:Start Block 1
+wait:3
+pages:six-large-block:4
