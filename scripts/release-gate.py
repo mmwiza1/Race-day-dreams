@@ -8,7 +8,7 @@ gives one of these answers:
   accepted   passed        the job ran in this run and every listed step passed
              reused        an earlier job is still valid; its origin, age and source are judged again here
              not_needed    only documents changed, worked out again here
-  refused    failed, cancelled, missing, skipped, expired, incompatible, untrusted, unclassified
+  refused    failed, cancelled, missing, skipped, expired, incompatible, untrusted, unclassified, outdated
 
 Any answer it cannot work out is a refusal.
 """
@@ -78,6 +78,29 @@ def assess(event, plan, jobs, changed, repository, now, fetch, git=evidence.git,
     return results
 
 
+def pictures(event, changed, base, branch, git=evidence.git, source=None, complete=None):
+    """(title, answer, reason) for the pictures that belong to the release. It reads files; it never starts anything."""
+    title = 'Release pictures'
+    source = source or sibling('screenshot-source')
+    complete = complete or (lambda: sibling('verify-dream-screenshots').validate_captures(HERE.parent / source.PICTURES))
+    try:
+        if event == 'pull_request' and changed and base and not any(p.startswith(source.PICTURES + '/') for p in changed):
+            if not source.touches(changed, git('show', f'{base}:{source.WORKFLOW}'), git('show', f'HEAD:{source.WORKFLOW}')):
+                return title, 'not_needed', 'nothing that these pictures show has changed'
+        reason = source.problem()
+        if not reason:
+            complete()
+            return title, 'passed', f"they show this source, taken from {source.recorded('source-commit.txt')[:9]}"
+        if event == 'pull_request' and branch:
+            # The job canonical-screenshots adds them as a commit on top of the one tested here.
+            git('fetch', '--quiet', '--no-tags', '--depth=1', 'origin', f'refs/heads/{branch}')
+            if git('show', f'FETCH_HEAD:{source.PICTURES}/source.sha256').strip() == source.fingerprint():
+                return title, 'passed', f'this run added them to the branch {branch}; pull before you go on'
+        return title, 'outdated', reason
+    except Exception as error:
+        return title, 'missing', f'they could not be checked: {error}'
+
+
 def report(results):
     lines = ['| Check | Result | Detail |', '| --- | --- | --- |']
     for title, answer, reason in results:
@@ -91,6 +114,7 @@ def main():
     parser.add_argument('--event', required=True)
     parser.add_argument('--run', type=int, required=True)
     parser.add_argument('--base', default='')
+    parser.add_argument('--branch', default='', help="the pull request's branch")
     arguments = parser.parse_args()
     actions = f'repos/{arguments.repository}/actions'
     try:
@@ -106,11 +130,14 @@ def main():
                          datetime.datetime.now(datetime.timezone.utc),
                          lambda run, job: (evidence.api(f'{actions}/runs/{run}'), evidence.api(f'{actions}/jobs/{job}')),
                          base=arguments.base)
+        results.append(pictures(arguments.event, changed, arguments.base, arguments.branch))
     except Exception as error:
         results = [('Release gate', 'missing', f'the gate could not finish: {error!r}')]
     refused = [title for title, answer, _ in results if answer not in ACCEPTED]
     text = report(results) + '\n\n' + (
         f"**Refused:** {', '.join(refused)}." if refused else 'Every required check passed or has valid evidence.')
+    if any(answer == 'outdated' for _, answer, _ in results):
+        text += '\n\n' + sibling('screenshot-source').REMEDY
     print(text)
     if os.environ.get('GITHUB_STEP_SUMMARY'):
         with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as stream:

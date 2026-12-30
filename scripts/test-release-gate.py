@@ -324,7 +324,7 @@ class GateTest(unittest.TestCase):
         self.assertIn('\n    if: always()\n', '\n' + text)
         needs = set(re.search(r'needs: \[(.*)\]', text).group(1).split(', '))
         names = set(re.findall(r'^  ([\w-]+):$', PUBLISHER.split('\njobs:\n', 1)[1], re.M))
-        self.assertEqual(names - {'release-gate', 'publish-test-release', 'canonical-screenshots'}, needs)
+        self.assertEqual(names - {'release-gate', 'publish-test-release'}, needs)
         self.assertNotIn('secrets.', text)
         self.assertNotIn(': write', text)
         self.assertNotIn('continue-on-error', text.split('- name: Record what Stage 2', 1)[0])
