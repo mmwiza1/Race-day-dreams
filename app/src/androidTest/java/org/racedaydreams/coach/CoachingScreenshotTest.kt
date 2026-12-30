@@ -98,13 +98,7 @@ class CoachingScreenshotTest {
     @Before
     fun seed() {
         awaitClosedHosts()
-        // Entries another test left unfinished would open its pages differently.
-        InstrumentationRegistry.getInstrumentation()
-            .targetContext
-            .getSharedPreferences(org.racedaydreams.data.TypedDraftStore.NAME, 0)
-            .edit()
-            .clear()
-            .commit()
+        forgetUnfinishedEntries()
         fixtureFontScale = shell("settings get system font_scale").trim()
         EveningReminders(context, FeatureStore(context)).cancelAllScheduled()
         SqliteUserPreferencesRepository(context).clear()
@@ -2547,14 +2541,14 @@ class CoachingScreenshotTest {
             try {
                 openRunCard("ROUTE")
                 await("Route story")
-                compose.onNodeWithText("Route story").performScrollTo().assertIsDisplayed()
+                compose.onNodeWithText("Route story").scrollPageTo().assertIsDisplayed()
                 compose.waitUntil(20000) {
                     compose
                         .onAllNodes(hasText("Fastest complete kilometre:", substring = true))
                         .fetchSemanticsNodes()
                         .isNotEmpty()
                 }
-                compose.onNodeWithText("Long-run durability").performScrollTo().assertIsDisplayed()
+                compose.onNodeWithText("Long-run durability").scrollPageTo().assertIsDisplayed()
                 compose.waitUntil(20000) {
                     compose
                         .onAllNodes(hasText("Late-run pace change:", substring = true))
@@ -2817,6 +2811,7 @@ class CoachingScreenshotTest {
                     "settings put system font_scale ${if (suffix == "-large-font") "2.0" else "1.0"}"
                 )
                 shell("cmd uimode night ${if (suffix == "-dark") "yes" else "no"}")
+                forgetUnfinishedEntries()
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 await("Your strength training")
                 compose.onNodeWithText("Create gym programme").performScrollTo().performClick()
@@ -2919,6 +2914,7 @@ class CoachingScreenshotTest {
                     "settings put system font_scale ${if (suffix == "-large-font") "2.0" else "1.0"}"
                 )
                 shell("cmd uimode night ${if (suffix == "-dark") "yes" else "no"}")
+                forgetUnfinishedEntries()
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 await("Your strength training")
                 // Large-font navigation intentionally replaces wrapped labels with TalkBack names.
@@ -3082,6 +3078,7 @@ class CoachingScreenshotTest {
                     "settings put system font_scale ${if (suffix == "-large-font") "2.0" else "1.0"}"
                 )
                 shell("cmd uimode night ${if (suffix == "-dark") "yes" else "no"}")
+                forgetUnfinishedEntries()
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 await("Your strength training")
                 compose
@@ -3673,7 +3670,7 @@ class CoachingScreenshotTest {
             alignHeading("Distance splits")
             compose
                 .onNodeWithTag("run-split-2")
-                .performScrollTo()
+                .scrollPageTo()
                 .performClick()
                 .assert(
                     SemanticsMatcher.expectValue(
@@ -3682,7 +3679,7 @@ class CoachingScreenshotTest {
                     )
                 )
             val selectedSplit = compose.onNodeWithTag("run-split-2")
-            selectedSplit.performScrollTo()
+            selectedSplit.scrollPageTo()
             assertFullyVisibleInScroll(selectedSplit, "run-split-2")
             capture("run-splits-refined$suffix")
         }
@@ -5355,6 +5352,43 @@ class CoachingScreenshotTest {
         }
         compose.onNodeWithTag(tag).performScrollTo().performClick()
         compose.waitForIdle()
+    }
+
+    /**
+     * The app opens again at what was left unfinished (0.40). Each capture that starts from a first
+     * page therefore begins without the entries an earlier test or launch left.
+     */
+    private fun forgetUnfinishedEntries() {
+        InstrumentationRegistry.getInstrumentation()
+            .targetContext
+            .getSharedPreferences(org.racedaydreams.data.TypedDraftStore.NAME, 0)
+            .edit()
+            .clear()
+            .commit()
+    }
+
+    /**
+     * Brings a node inside a run card onto the screen. `performScrollTo` moves only the nearest
+     * scrolling parent, which for these cards is the sideways one.
+     */
+    private fun SemanticsNodeInteraction.scrollPageTo(): SemanticsNodeInteraction {
+        val page = compose.onNode(pageScroll and hasAnyDescendant(hasTestTag("analysis-cards")))
+        repeat(12) {
+            compose.waitForIdle()
+            val view = page.fetchSemanticsNode().boundsInRoot
+            val node = fetchSemanticsNode()
+            val start = node.positionInRoot.y
+            val end = start + node.size.height
+            val move =
+                when {
+                    start < view.top -> start - view.top
+                    end > view.bottom -> minOf(end - view.bottom, start - view.top)
+                    else -> return this
+                }
+            page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, move) }
+        }
+        compose.waitForIdle()
+        return this
     }
 
     private val pageScroll =
