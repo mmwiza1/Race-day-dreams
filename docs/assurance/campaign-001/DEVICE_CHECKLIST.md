@@ -68,6 +68,9 @@ Do not post pictures or diagnostics with your own health data in this public rep
 | T2 | Rest of 2 minutes with alerts on, phone locked | An alert at the end | Seconds late |
 | T3 | Stopwatch, lock the phone for a minute, return, stop | The minute is counted | Difference from a watch |
 | T4 | A call or music during T2 | Music goes on; the time stays right | What stopped, if anything did |
+| T5 | A block with 40 seconds of work and 20 of rest, sound, vibration and the last three seconds chosen, screen on | A signal at every change, one alert at the end of the block | A change without a signal |
+| T6 | The same block with the phone locked | iPhone: an alert at each change (up to 30). Android: one alert at the end of the block | Seconds late |
+| T7 | Set-up time between two blocks, screen locked | It waits for you and starts nothing by itself | |
 
 ## Friends with an iPhone
 
