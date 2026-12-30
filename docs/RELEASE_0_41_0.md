@@ -8,7 +8,7 @@ A coach that knows where, how long and how you want to train, and changes the pl
 - **The muscles you care about.** Ask for more work for some and less for others, for the whole plan or for one day.
 - **Any length, day by day.** From 10 minutes to 3 hours, with a shorter Wednesday if you need it. A planned workout can also be done in less time today.
 - **More ways to train.** AMRAP, EMOM, circuits, supersets, ladders and more, for the week or for one day.
-- **A few different weeks.** Busy or travelling? Change the next weeks and put them back with one press.
+- **A few different weeks.** Busy or travelling? Change the next weeks and put the original weeks back when you like.
 - **Bands and assisted exercises.** Record the band, the help of a machine, extra weight on pull-ups and dips, and the most repetitions in a set time.
 - **Exercise timers.** Get ready, work, rest and set-up time, with sound, vibration, colour and a count of the last three seconds, each as you like.
 - **Find an exercise by the name your gym uses**, or give it your own name.
