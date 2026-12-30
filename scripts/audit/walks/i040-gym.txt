@@ -1,0 +1,9 @@
+# C1-40: a generated workout shows exercise pictures on iPhone.
+== gym-pictures seed=hybrid ios
+tab:Strength
+tap:Gym now
+stap:Generate a workout
+stap:45 min
+stap:Review suggested workout
+wait:4
+pages:gym-pictures:3
