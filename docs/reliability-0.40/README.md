@@ -26,7 +26,7 @@ All 41 findings of [campaign 001](../assurance/campaign-001/FINDINGS.md) were re
 | C1-29 | Some sentences are not plain | Low | E | The plain-words test refuses the old sentences | Corrected; test |
 | C1-31 | On Android, closing the app loses a workout you are typing in or building | Medium | D | Save an exercise, remove the app from the recent apps, open it, expect the draft | Corrected; walk: a logged and a built workout both came back after the app was swiped away |
 | C1-32 | A round that is refused does not say why where you can see it | Low | E | Refuse a round with three exercises at the largest text | Corrected; test |
-| C1-34 | On iPhone the app can close by itself while something reads the screen for the user | High | D | Walk c001-crash, at least 20 repeats, before and after | Cause found and guarded; a unit test repeats the cause. Walks: 1 crash in 12 before, 0 in 12 so far after  |
+| C1-34 | On iPhone the app can close by itself while something reads the screen for the user | High | D | Walk c001-crash, at least 20 repeats, before and after | Cause found and guarded; a unit test repeats the cause. Walks: 1 crash in 12 before (published 0.39), 0 in 24 after (runs 52639173968, 52663571342)  |
 | C1-35 | On a full phone the Android app closes instead of saying why | Low | D | Open with a refused first write | Corrected; walk on a phone with no space left |
 | C1-36 | Home says nothing is planned above days marked as planned | Low | E | One test of the sentence and the key | Corrected; test |
 | C1-37 | The day number under Coming up is cut in half with the largest text | Low | E | A picture test of the row at the largest text | Corrected; largest text |

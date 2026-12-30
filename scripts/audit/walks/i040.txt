@@ -32,7 +32,7 @@ tap:Settings
 stap:Exercise Library
 wait:2
 shot:i-library
-== i-run seed=planned audit
+== i-run seed=hybrid audit
 tab:Calendar
 tapx:List
 stap:km

@@ -16,16 +16,6 @@
    "name": "new",
    "device": "iPhone-17",
    "walks": "i040"
-  },
-  {
-   "name": "crash-a",
-   "device": "iPhone-17",
-   "walks": "c001-crash"
-  },
-  {
-   "name": "crash-d",
-   "device": "iPhone-17",
-   "walks": "c001-crash"
   }
  ]
 }
