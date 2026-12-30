@@ -166,6 +166,27 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             base = recentCredit
             historicalBase = recentCredit
         }
+        // 0.41: a plan's own lighter weeks are part of its average. A runner without a race, who
+        // plans again every month and runs all of it, lost about 5% each time: 20 km a week became
+        // 12 in a year. The usual week is what they hold; a race plan grows from the average as
+        // before, and a break or less running still starts lower.
+        val usualWeek =
+            if (
+                !established ||
+                    race != null ||
+                    manualCurrent ||
+                    reentry != null ||
+                    recentLevel != null ||
+                    (consistent ?: 0) < SETTLED_WEEKS
+            )
+                null
+            else
+                ReturningRunner.usualWeek(baseline, start.toEpochDay())
+                    ?.times(historicalBase / historicalEvidence!!)
+        if (usualWeek != null && usualWeek > base) {
+            base = usualWeek
+            historicalBase = max(historicalBase, usualWeek)
+        }
         // Part 3: after a break with no representative week since (for example one short comeback
         // run), the restart is held for the first two plan weeks until it has been tolerated.
         val confirmTolerance = reentry != null && reentry.unconfirmed() && returning

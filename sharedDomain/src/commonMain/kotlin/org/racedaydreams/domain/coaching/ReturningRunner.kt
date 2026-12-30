@@ -164,6 +164,24 @@ internal object ReturningRunner {
     }
 
     /**
+     * 0.41: the middle week of the complete weeks in the last eight, so one lighter week in four
+     * does not lower it and one large week does not raise it. Null with fewer than six.
+     */
+    fun usualWeek(baseline: RunnerBaseline, startEpochDay: Long): Double? {
+        val weeks =
+            baseline
+                .weeklyHistory()
+                .filter {
+                    it.completeWindowWeek() &&
+                        startEpochDay - it.weekStarting().toEpochDay() in 7..56
+                }
+                .mapNotNull { it.distanceKm() }
+                .sorted()
+        return if (weeks.size < 6) null
+        else (weeks[(weeks.size - 1) / 2] + weeks[weeks.size / 2]) / 2
+    }
+
+    /**
      * Consecutive weeks with recorded runs before the latest week without any, when that break
      * ended within the last six weeks. The baseline counts consistency back from the latest run, so
      * even one empty week (a short interruption) resets it to the weeks since. Readiness for
