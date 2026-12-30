@@ -7,33 +7,33 @@ All 41 findings of [campaign 001](../assurance/campaign-001/FINDINGS.md) were re
 
 | Finding | What | Severity | Checkpoint | Proof needed | State |
 | --- | --- | --- | --- | --- | --- |
-| C1-04 | Running stops after the last race | Medium | E | Season simulation after the last race; a walk of the card | Open |
-| C1-06 | Block patterns stop near 50 minutes | Low | E | Length matrix | Open |
+| C1-04 | Running stops after the last race | Medium | E | Season simulation after the last race; a walk of the card | Corrected; season test and walk |
+| C1-06 | Block patterns stop near 50 minutes | Low | E | Length matrix | Corrected; test |
 | C1-10 | Outside build steps are named by a movable label | Low | B and C | A check that refuses labels | Done: walk workflow in #125, the other three in the first commit of 0.40 |
-| C1-11 | Android does not say beside the button that a backup is readable | Low | E | A test of the page text | Open |
-| C1-12 | A new boulder problem starts as Flash | Low | E | A test of the empty form | Open |
-| C1-13 | Exercise rows are centred one by one instead of lined up | Medium | E | A layout test: equal left edges at both text sizes | Open |
-| C1-14 | The search misses everyday names | Low | E | The phrases as a test | Open |
-| C1-17 | A pull-up bar counts as a low bar | Low | E | The park matrix as a test | Open |
-| C1-18 | Asking for 70 minutes gives less than 65 | Low | E | Length never falls as time rises | Open |
+| C1-11 | Android does not say beside the button that a backup is readable | Low | E | A test of the page text | Corrected; test |
+| C1-12 | A new boulder problem starts as Flash | Low | E | A test of the empty form | Corrected; test |
+| C1-13 | Exercise rows are centred one by one instead of lined up | Medium | E | A layout test: equal left edges at both text sizes | Corrected; layout test, both text sizes |
+| C1-14 | The search misses everyday names | Low | E | The phrases as a test | Corrected; phrase test |
+| C1-17 | A pull-up bar counts as a low bar | Low | E | The park matrix as a test | Corrected; park test |
+| C1-18 | Asking for 70 minutes gives less than 65 | Low | E | Length never falls as time rises | Corrected; length matrix |
 | C1-19 | No permanent test for a full phone | Low | D | Itself | Corrected; every build |
-| C1-21 | Pace unavailable is broken inside a word | Low | E | Layout test with the longest value | Open |
-| C1-22 | Wrong plurals and a repeated sentence | Low | E | The three texts | Open |
-| C1-23 | Charts are empty on Monday | Low | E | A test on a Monday | Open |
+| C1-21 | Pace unavailable is broken inside a word | Low | E | Layout test with the longest value | Corrected; layout test |
+| C1-22 | Wrong plurals and a repeated sentence | Low | E | The three texts | Corrected; test |
+| C1-23 | Charts are empty on Monday | Low | E | A test on a Monday | Corrected; Monday test |
 | C1-24 | Five rules can break without a unit test noticing | Medium | D | The same five faults | Corrected; every build |
-| C1-25 | Changing a running programme is hidden | Medium | E | A walk of the steps | Open |
-| C1-26 | Log a past workout has to be pressed twice | Low | E | A walk | Open |
-| C1-29 | Some sentences are not plain | Low | E | The plain-words test refuses the old sentences | Open |
-| C1-31 | On Android, closing the app loses a workout you are typing in or building | Medium | D | Save an exercise, remove the app from the recent apps, open it, expect the draft | Built; phone run to come |
-| C1-32 | A round that is refused does not say why where you can see it | Low | E | Refuse a round with three exercises at the largest text | Open |
-| C1-34 | On iPhone the app can close by itself while something reads the screen for the user | High | D | Walk c001-crash, at least 20 repeats, before and after | Cause found, guard built; Mac run to come |
-| C1-35 | On a full phone the Android app closes instead of saying why | Low | D | Open with a refused first write | Built; phone run to come |
-| C1-36 | Home says nothing is planned above days marked as planned | Low | E | One test of the sentence and the key | Open |
-| C1-37 | The day number under Coming up is cut in half with the largest text | Low | E | A picture test of the row at the largest text | Open |
-| C1-38 | A treadmill form that is half filled in is lost on the way back | Low | D | Type, go back, open again, expect the value | Built; phone run to come |
-| C1-39 | Times are typed on the letter keyboard | Low | E | Touch the field, expect digits | Open |
-| C1-40 | On iPhone a generated workout shows numbers instead of exercise pictures | Low | E | A picture of the page on both platforms | Open |
-| C1-41 | The first page does not say how to bring back a backup | Low | E | A walk: erase, restore from the first page | Open |
+| C1-25 | Changing a running programme is hidden | Medium | E | A walk of the steps | Corrected; walk |
+| C1-26 | Log a past workout has to be pressed twice | Low | E | A walk | Corrected; walk |
+| C1-29 | Some sentences are not plain | Low | E | The plain-words test refuses the old sentences | Corrected; test |
+| C1-31 | On Android, closing the app loses a workout you are typing in or building | Medium | D | Save an exercise, remove the app from the recent apps, open it, expect the draft | Corrected; walk: a logged and a built workout both came back after the app was swiped away |
+| C1-32 | A round that is refused does not say why where you can see it | Low | E | Refuse a round with three exercises at the largest text | Corrected; test |
+| C1-34 | On iPhone the app can close by itself while something reads the screen for the user | High | D | Walk c001-crash, at least 20 repeats, before and after | Cause found and guarded; a unit test repeats the cause. Walks: 1 crash in 12 before, 0 in 12 so far after  |
+| C1-35 | On a full phone the Android app closes instead of saying why | Low | D | Open with a refused first write | Corrected; walk on a phone with no space left |
+| C1-36 | Home says nothing is planned above days marked as planned | Low | E | One test of the sentence and the key | Corrected; test |
+| C1-37 | The day number under Coming up is cut in half with the largest text | Low | E | A picture test of the row at the largest text | Corrected; largest text |
+| C1-38 | A treadmill form that is half filled in is lost on the way back | Low | D | Type, go back, open again, expect the value | Corrected; walk |
+| C1-39 | Times are typed on the letter keyboard | Low | E | Touch the field, expect digits | Corrected; walk |
+| C1-40 | On iPhone a generated workout shows numbers instead of exercise pictures | Low | E | A picture of the page on both platforms | Corrected; iPhone picture to come |
+| C1-41 | The first page does not say how to bring back a backup | Low | E | A walk: erase, restore from the first page | Corrected; walk: restored from the first page |
 
 ## Added by the owner
 
@@ -69,4 +69,6 @@ workflows to one commit, so that run cannot reuse older evidence.
 | A | Done | #124 merged as `1242c7cf0` |
 | B | Built and checked | #125 is green and open; it waits for the owner's merge approval. Its commits are the base of this branch. `main` still waits for the owner: [two minutes](../assurance/GITHUB_SETTINGS.md) |
 | C | Done | This page |
-| D to J | Open | |
+| D to G | Built and walked on Android | One pull request, #126. iPhone pictures come from the release build, so no Mac builds the app twice |
+| H, I | Done | `workout-references`; [ROADMAP.md](ROADMAP.md) |
+| J | Open | Version 58. Next: mark #126 ready, full run, rehearsal, iPhone walk (`i040`, `c001-crash`), merge, verify |

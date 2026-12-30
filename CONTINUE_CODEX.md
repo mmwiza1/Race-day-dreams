@@ -19,7 +19,11 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — campaign 001 closed; CI piece, then 0.40
+## Current checkpoint — 0.40 built, release checks next
+
+- State of every finding and the handover table: `docs/reliability-0.40/README.md`. Pull request #126. Then the owner decides about #125 and `main` protection.
+
+## Previous checkpoint — campaign 001 closed; CI piece, then 0.40
 
 - The owner's [brief](docs/reliability-0.40/BRIEF.md) of 29 December 2026, checkpoints A to J, in order: A closes campaign 001 (PR #124, squash only); B is the CI piece (`docs/assurance/VISUAL_VERIFICATION.md`, V-1; pinned
   build steps; `main` protected); C to J are 0.40. **Do not begin 0.41 without the owner's word.**

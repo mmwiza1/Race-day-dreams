@@ -22,7 +22,7 @@ Everyday faults corrected, your typing kept safe, and a clearer look back at you
 ## Fixes
 
 - **Android:** closing the app no longer loses a workout you are logging or building, or a half filled in treadmill run. You can keep it or discard it, and it never counts as training until you save.
-- **iPhone:** the app could close by itself while VoiceOver or another screen reader read a page that was changing.
+- **iPhone:** guarded against a rare fault in which the app closed by itself while a screen reader read a page that was changing.
 - On a completely full phone, Android now says so instead of closing.
 - A pull-up bar no longer counts as a low bar.
 - A new boulder problem has no result until you choose one.
