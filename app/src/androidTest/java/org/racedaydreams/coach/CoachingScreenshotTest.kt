@@ -5350,8 +5350,11 @@ class CoachingScreenshotTest {
         compose.waitUntil(20000) {
             compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
         }
-        compose.onNodeWithTag(tag).performScrollTo().performClick()
+        // The page first, then the row: a tap on a chip that is off the screen opens nothing, and
+        // the next card already exists unseen beside the open one.
+        compose.onNodeWithTag(tag).scrollPageTo().performScrollTo().performClick()
         compose.waitForIdle()
+        compose.onNodeWithTag(tag).assertIsSelected()
     }
 
     /**

@@ -68,6 +68,9 @@ workflows to one commit, so that run cannot reuse older evidence.
 | --- | --- | --- |
 | 52654470934 | `c2845ba84` | Ran as a draft. One domain test expected an older sentence; corrected |
 | 52657439161 | `77da56f48` | Android 9 and 16: one outdated picture test. Android 15: seven. Three scrolled the sideways run cards instead of the page; four did not expect 0.40 to reopen an unfinished programme preview. Test steps corrected, no check removed. **Both iPhone jobs passed** and are reused, because only Android tests and documents changed after them |
+| 52670116087 | `4026d5f4e` | Android 9 and 16 passed. Android 15: one of 1,038 failed. The city-route tour tapped the Dream Route chip while it was scrolled off the screen; the tour now brings it into view and checks it is chosen |
+
+iPhone walk 52672681862: a half-built workout came back after the app was closed, with its notice; exercise chooser, library in Settings, and run cards in light and dark looked right.
 
 For the next release: run the picture tour (`CoachingScreenshotTest`) before marking a pull request ready. The draft checks leave it out.
 
