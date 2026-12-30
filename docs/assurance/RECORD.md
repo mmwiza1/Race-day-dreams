@@ -7,11 +7,17 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 | | |
 | --- | --- |
 | Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0**, accepted 29 December 2026 |
-| Published app versions since | **0 of 5** |
-| Assessment | Next after five more published versions |
+| Published app versions since | **1 of 5** |
+| Assessment | Next after four more published versions |
 | Open deferrals | None |
 
 ## Entries
+
+### 30 December 2026 — 0.40.0-test1 published
+
+- **Result:** all 27 findings planned for 0.40 corrected; states and proof in [0.40](../reliability-0.40/README.md). [Evidence](../reliability-0.40/PUBLICATION_EVIDENCE.md). `campaign-001/FINDINGS.md` keeps its words of the campaign.
+- **C1-34:** cause shown and guarded, with a test. Not tried with VoiceOver on a real phone.
+- **Open:** one climbing test failed once, cause not known; the phone checklist; the owner's word on protecting `main`.
 
 ### 29 December 2026 — campaign 001 accepted and closed
 

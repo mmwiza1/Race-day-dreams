@@ -121,7 +121,7 @@ A walk of `branch` now asks `scripts/audit/ios_app.py` first, on Linux. It takes
 | Which app was walked | `app.txt` beside the pictures: run, commit, checksum, system |
 
 **Measured before:** building the app took 24.6 Mac minutes (middle of 10 builds, 251 minutes in all). **Measured now:** finding and checking a fitting app took 12 seconds, tried on the real 0.39 app from run 52511149099.
-**Projected, not measured:** about 25 Mac minutes and the same waiting time for each walk that finds a fitting app. It finds none right after an app change, before the checks have run. The 0.40 report gives the real numbers.
+**Projected, not measured:** about 25 Mac minutes and the same waiting time for each walk that finds a fitting app. It finds none right after an app change, before the checks have run. Real numbers: [0.40](../reliability-0.40/PUBLICATION_EVIDENCE.md#ci-efficiency).
 
 **Android: assessed only, not built.** The same would work: the Android 15 job keeps the unsigned release app, and `test-evidence.py` already has the matching rule (`android-files`). The gain is small: 6.4 Linux minutes for each build
 (middle of 13, 90 minutes in all), on machines that are never scarce. Advice: do it with the next CI review, together with V-2 and V-3.

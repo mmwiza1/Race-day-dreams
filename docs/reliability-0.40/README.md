@@ -32,8 +32,13 @@ All 41 findings of [campaign 001](../assurance/campaign-001/FINDINGS.md) were re
 | C1-37 | The day number under Coming up is cut in half with the largest text | Low | E | A picture test of the row at the largest text | Corrected; largest text |
 | C1-38 | A treadmill form that is half filled in is lost on the way back | Low | D | Type, go back, open again, expect the value | Corrected; walk |
 | C1-39 | Times are typed on the letter keyboard | Low | E | Touch the field, expect digits | Corrected; walk |
-| C1-40 | On iPhone a generated workout shows numbers instead of exercise pictures | Low | E | A picture of the page on both platforms | Corrected; iPhone picture to come |
+| C1-40 | On iPhone a generated workout shows numbers instead of exercise pictures | Low | E | A picture of the page on both platforms | Corrected; [iPhone picture](images/iphone-generated-workout.webp), run 52706814885 |
 | C1-41 | The first page does not say how to bring back a backup | Low | E | A walk: erase, restore from the first page | Corrected; walk: restored from the first page |
+
+## Before and after
+
+![Choosing an exercise, 0.39 and 0.40](images/exercise-choice-before-after.webp)
+![A run, 0.39 and 0.40; two different invented runs](images/run-before-after.webp)
 
 ## Added by the owner
 
@@ -69,6 +74,7 @@ workflows to one commit, so that run cannot reuse older evidence.
 | 52654470934 | `c2845ba84` | Ran as a draft. One domain test expected an older sentence; corrected |
 | 52657439161 | `77da56f48` | Android 9 and 16: one outdated picture test. Android 15: seven. Three scrolled the sideways run cards instead of the page; four did not expect 0.40 to reopen an unfinished programme preview. Test steps corrected, no check removed. **Both iPhone jobs passed** and are reused, because only Android tests and documents changed after them |
 | 52670116087 | `4026d5f4e` | Android 9 and 16 passed. Android 15: one of 1,038 failed. The city-route tour tapped the Dream Route chip while it was scrolled off the screen; the tour now brings it into view and checks it is chosen |
+| 52692373108 | `5174e5955` | **Passed**, every Android job and the gate; iPhone results reused |
 | 52676926793 | `97aa532aa` | Android 9 and 16 passed. Android 15, try 1: all 1,038 tests passed, then `adb root` lost its connection, as in 0.26.1 and 0.28; the upgrade scripts now try again. Try 2: all tests and the update check passed; in the optimised copy one of 1,023 failed (`climbersStartFromTheFirstScreen…`: Home did not show the unfinished climb within 40 s). **Cause not known.** It passed in both plain runs. The test now reports what was on the screen. A second optimised run, 52692364106, passed all 1,023 |
 
 **Open, found on the way (C1-new, low):** `rememberUnfinishedWork` treats a failed read as "nothing unfinished" and reads again only when Home's data changes. One failed read would hide the notice; the climb itself stays saved and opens from Bouldering. It is a possible cause of the failure above, **not a proven one**. The code dates from 0.29. For 0.41: read again after a failure, on both phones, with a test that makes the first read fail.
@@ -82,8 +88,8 @@ For the next release: run the picture tour (`CoachingScreenshotTest`) before mar
 | Checkpoint | State | Notes for whoever continues |
 | --- | --- | --- |
 | A | Done | #124 merged as `1242c7cf0` |
-| B | Built and checked | #125 is green and open; it waits for the owner's merge approval. Its commits are the base of this branch. `main` still waits for the owner: [two minutes](../assurance/GITHUB_SETTINGS.md) |
+| B | Done | Came to `main` with #126. #125 is still open and can be closed. `main` still waits for the owner: [two minutes](../assurance/GITHUB_SETTINGS.md) |
 | C | Done | This page |
 | D to G | Built and walked on Android | One pull request, #126. Android walks: runs 52643702461, 52647315612, 52650596077. iPhone shared tests with the crash guard: run 52641848515. iPhone pictures come from the release build, so no Mac builds the app twice |
 | H, I | Done | `workout-references`; [ROADMAP.md](ROADMAP.md) |
-| J | Open | Version 58. Next: mark #126 ready, full run, rehearsal, iPhone walk (`i040`, `c001-crash`), merge, verify |
+| J | Done | Published 30 December 2026: [evidence](PUBLICATION_EVIDENCE.md) |

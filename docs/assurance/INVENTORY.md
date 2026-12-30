@@ -6,12 +6,12 @@ changed since, the states to cover, what needs a phone, and the reason for each 
 It continues the audit's lists ([features](../post-0.35-comprehensive-product-audit/INVENTORY.md), [pages](../post-0.35-comprehensive-product-audit/SCREENS.md),
 [journeys](../post-0.35-comprehensive-product-audit/JOURNEYS_20I.md)), with the same numbers.
 
-## State after campaign 001, on 0.39.0
+## State after 0.40.0; campaign 001 was on 0.39.0
 
 | | Count |
 | --- | ---: |
 | Features | 51 |
-| — changed since 0.39.0 | 0 |
+| — changed since 0.39.0 | 17 |
 | Pages, dialogs and other surfaces | 178 |
 | — never walked on at least one platform | 27 |
 | — walked, but their feature has changed since that walk | 0 |
