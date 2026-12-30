@@ -10,8 +10,8 @@ The app recommends. The athlete decides. The plan adapts.
 | Checkpoint | State |
 | --- | --- |
 | A Research, baseline, architecture | Done, 30 December 2026. No app code changed |
-| B Stored form | Next |
-| C Measurements, assisted and weighted, exercise timers | |
+| B Stored form | Done. One shared model for places, day-by-day wishes, exercise rules, most-in-a-time, time to finish, help and timer purpose. Database 27, backup 20. 0.40 plans, seasons and stored rows come out identical |
+| C Measurements, assisted and weighted, exercise timers | Next |
 | D Places, equipment, bands | |
 | E Muscles and aims | |
 | F Length first | |

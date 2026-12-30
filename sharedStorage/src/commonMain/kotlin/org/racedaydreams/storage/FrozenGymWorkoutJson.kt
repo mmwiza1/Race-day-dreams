@@ -71,6 +71,7 @@ object FrozenGymWorkoutJson {
                 put("exercise", exercise(slot.exercise()))
                 put("target", slot.target()?.let { target(it) } ?: JsonNull)
                 put("supersetGroup", StoredJson.nullable(slot.supersetGroup()))
+                slot.rule()?.let { put(RULE, rule(it)) }
             }
         )
     }
@@ -79,14 +80,42 @@ object FrozenGymWorkoutJson {
         if (values.size > 100) invalid("slot limit")
         return values.map {
             val slot = row(it)
-            fields(slot, "id", "exercise", "target", "supersetGroup")
+            WorkoutStructureJson.fieldsWith(
+                slot,
+                setOf(RULE),
+                "id",
+                "exercise",
+                "target",
+                "supersetGroup",
+            )
             GymWorkoutDefinition.Slot(
                 text(slot, "id", 256),
                 readExercise(child(slot, "exercise")),
                 if (isNull(slot, "target")) null else readTarget(child(slot, "target")),
                 nullableText(slot, "supersetGroup", 256),
+                if (RULE in slot) readRule(child(slot, RULE)) else null,
             )
         }
+    }
+
+    /** 0.41: written only for an exercise that has a rule. */
+    private const val RULE = "rule"
+    private const val MOST_IN = "mostInSeconds"
+    private const val WITHIN = "withinSeconds"
+
+    private fun rule(value: GymWorkoutDefinition.SlotRule): JsonObject = buildJsonObject {
+        value.maximumSets?.let { put("maximumSets", it) }
+        if (value.optional) put("optional", true)
+        value.oneOf?.let { put("oneOf", it) }
+    }
+
+    private fun readRule(row: JsonObject): GymWorkoutDefinition.SlotRule {
+        WorkoutStructureJson.fieldsWith(row, setOf("maximumSets", "optional", "oneOf"))
+        return GymWorkoutDefinition.SlotRule(
+            if ("maximumSets" in row) integer(row, "maximumSets") else null,
+            "optional" in row && bool(row, "optional"),
+            if ("oneOf" in row) text(row, "oneOf", 40) else null,
+        )
     }
 
     internal fun exercise(exercise: StrengthExercise): JsonObject {
@@ -134,12 +163,14 @@ object FrozenGymWorkoutJson {
         target.calories()?.let { put(WorkoutStructureJson.CALORIES, it) }
         if (target.ladder().isNotEmpty())
             put(WorkoutStructureJson.LADDER, WorkoutStructureJson.ladder(target.ladder()))
+        target.mostInSeconds()?.let { put(MOST_IN, it) }
+        target.withinSeconds()?.let { put(WITHIN, it) }
     }
 
     private fun readTarget(row: JsonObject): GymWorkoutDefinition.Target {
         WorkoutStructureJson.fieldsWith(
             row,
-            setOf(WorkoutStructureJson.CALORIES, WorkoutStructureJson.LADDER),
+            setOf(WorkoutStructureJson.CALORIES, WorkoutStructureJson.LADDER, MOST_IN, WITHIN),
             "sets",
             "minimumReps",
             "maximumReps",
@@ -174,6 +205,8 @@ object FrozenGymWorkoutJson {
             if (WorkoutStructureJson.LADDER in row)
                 WorkoutStructureJson.readLadder(array(row, WorkoutStructureJson.LADDER, 30))
             else emptyList(),
+            if (MOST_IN in row) integer(row, MOST_IN) else null,
+            if (WITHIN in row) integer(row, WITHIN) else null,
         )
     }
 }

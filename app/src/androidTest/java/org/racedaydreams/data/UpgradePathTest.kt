@@ -722,6 +722,7 @@ class UpgradePathTest {
         workouts.saveWorkout(benchmark, null)
         workouts.savePreference(GymExecutionRepository.Preference(benchmark.id(), 1, true))
         structures().save(savedStructure(created))
+        places().save(park())
 
         fun run(id: String, definition: GymWorkoutDefinition, day: Long, act: GymExecutionEngine.((Long) -> GymExecution.Tick) -> Unit) {
             val start = today.minusDays(day).atTime(18, 0).toInstant(ZoneOffset.UTC)
@@ -770,6 +771,7 @@ class UpgradePathTest {
         val created = LocalDate.of(2026, 11, 18).minusDays(20).atTime(9, 0).toInstant(ZoneOffset.UTC)
         assertEquals(benchmark(created), workouts.favouriteWorkouts(10).single { it.id() == "upgrade-benchmark" })
         assertEquals(listOf(savedStructure(created)), structures().all())
+        assertEquals(listOf(park()), places().all())
         val history = CoachingStore(context).strength()
         val stations = history.single { it.id() == "upgrade-stations" }
         assertEquals(listOf(BlockOutcome.COMPLETED, BlockOutcome.PARTIAL), stations.blocks().map { it.outcome })
@@ -781,6 +783,20 @@ class UpgradePathTest {
         assertEquals(listOf(false, true), best.attempts.map { it.improvement })
         assertEquals(4 to 7, best.best!!.record.rounds to best.best!!.record.partialRepetitions)
     }
+
+    private fun places() =
+        org.racedaydreams.storage.SqliteTrainingPlaces(AndroidSqlConnection.forApplication(context))
+
+    private fun park() =
+        org.racedaydreams.domain.strength.TrainingPlace(
+            "upgrade-park",
+            "Upgrade park",
+            org.racedaydreams.domain.strength.TrainingPlace.Kind.PARK,
+            setOf(
+                org.racedaydreams.domain.strength.ExerciseMetadata.Equipment.PULL_UP_BAR,
+                org.racedaydreams.domain.strength.ExerciseMetadata.Equipment.PARALLEL_BARS,
+            ),
+        )
 
     private fun structures() =
         org.racedaydreams.storage.SqliteStructureTemplates(AndroidSqlConnection.forApplication(context))

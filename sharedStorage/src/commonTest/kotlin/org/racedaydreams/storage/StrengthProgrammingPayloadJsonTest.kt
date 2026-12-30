@@ -191,6 +191,36 @@ class StrengthProgrammingPayloadJsonTest {
         }
     }
 
+    /** 0.41: a week of its own is kept word for word, and settings without one gain no field. */
+    @Test
+    fun aWeekWithItsOwnChoicesRoundTripsAndOlderSettingsStayByteForByte() {
+        val plain = settings()
+        val before = StrengthProgrammingPayloadJson.settingsElement(plain)
+        assertEquals(
+            setOf(
+                "goal",
+                "priority",
+                "experience",
+                "days",
+                "frequency",
+                "sessionMinutes",
+                "equipment",
+            ),
+            before.keys,
+        )
+        val week =
+            TrainingWeek(
+                mapOf(DayOfWeek.MONDAY to TrainingDay(minutes = 10)),
+                favour = setOf(ExerciseMetadata.BodyArea.GLUTES),
+            )
+        val own = plain.copy(week = week)
+        val written = StrengthProgrammingPayloadJson.settingsElement(own)
+        assertEquals(before.keys + "week", written.keys)
+        assertEquals(own, StrengthProgrammingPayloadJson.readSettings(written))
+        assertEquals(plain, StrengthProgrammingPayloadJson.readSettings(before))
+        assertFails { plain.copy(days = setOf(DayOfWeek.SUNDAY), week = week) }
+    }
+
     @Test
     fun incompleteDraftsRemainSaveableWithoutBecomingAnActivatedProgramme() {
         val empty = draft()

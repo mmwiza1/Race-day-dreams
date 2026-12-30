@@ -116,3 +116,13 @@ ordinary release run. Existing campaign tests become the comparison, so no secon
 
 **Risks.** A programme that suddenly changes: active plans are never rebuilt unasked. A screen with too many
 choices: "coach decides" first, the rest folded away. Storage: B is proved alone before any planning changes.
+
+## As built in B
+
+- `TrainingWeek.kt`: `TrainingPlace`, `TrainingDay`, `TrainingWeek`. `StrengthProgramme.Settings.week()` is null unless the athlete chose something, so a programme from 0.40 keeps its exact stored form.
+- A day holds its own copy of the place's name and equipment. Changing or removing a place never changes a programme.
+- `GymWorkoutDefinition.SlotRule` (most sets, optional, one of a choice); `Target.mostInSeconds` and `withinSeconds`; `SetMeasures.assistance`.
+- `GymRestTimer.Purpose` and three new preferences. The new columns are empty in older rows, and empty means what 0.40 did.
+- New JSON fields are written only when used. A phone on 0.40 cannot open a version 20 backup and says so, as with every earlier format step.
+- Checks: every schema from 1 to 26 upgraded with its rows kept and opened twice; a failed step leaves 26 untouched; backups 1 to 20 read; ten planning result files equal to 0.40 byte for byte. The Android device tests are compiled only; they run in the release checks.
+- Not used by coaching yet: C to G switch each part on.

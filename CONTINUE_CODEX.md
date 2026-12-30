@@ -23,6 +23,7 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 
 - Branch `feature/0.41-adaptive-coaching`, one draft pull request. Start with `docs/adaptive-coaching-0.41/README.md`: it has the state of each checkpoint, the owner's two briefs, research, baseline, architecture.
 - **A is done; B, the stored form, is next.** B is proved alone before any planning rule changes.
+- A and B are done (database 27, backup 20). Next is C. See "As built in B" in `ARCHITECTURE.md` there.
 - Merge and publication as 0.41.0-test1 / 59 are authorised once the brief's requirements are met. Do not begin 0.42.
 - The update test starts from the published 0.40.0.
 

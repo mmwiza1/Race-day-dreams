@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.strength
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.strength.StrengthExercise.MeasurementProfile
 
@@ -10,7 +11,9 @@ import org.racedaydreams.domain.strength.StrengthExercise.MeasurementProfile
  * Every value is optional and null means "not recorded", which is never the same as zero. Seconds,
  * metres and repetitions here are never the main measurement, so nothing is stored twice.
  */
-data class SetMeasures(
+data class SetMeasures
+    @JvmOverloads
+    constructor(
     val seconds: Long? = null,
     val metres: Double? = null,
     val repetitions: Int? = null,
@@ -22,6 +25,8 @@ data class SetMeasures(
     val targetMetres: Double? = null,
     /** 0.35: how the distance of a run inside a workout is known. */
     val distanceSource: DistanceSource? = null,
+    /** 0.41: help that made the exercise lighter. Never added weight and never a negative one. */
+    val assistance: Assistance? = null,
 ) {
     init {
         require(seconds == null || seconds in 1..43200) { "Check the time." }
@@ -39,6 +44,36 @@ data class SetMeasures(
 
     companion object {
         val NONE = SetMeasures()
+    }
+}
+
+/** 0.41: how a bodyweight exercise was made easier. Unknown strength stays unknown. */
+data class Assistance(
+    val kind: Kind,
+    /** The help set on a machine. Never given for a band, whose pull in kilograms is not known. */
+    val kilograms: Double? = null,
+    /** The athlete's own name for the band. */
+    val band: String? = null,
+) {
+    enum class Kind(val label: String) {
+        BAND("Band"),
+        MACHINE("Machine"),
+        OTHER("Other help"),
+    }
+
+    init {
+        require(kilograms == null || kind == Kind.MACHINE && kilograms > 0 && kilograms <= 300) {
+            "Enter the help set on the machine, up to 300 kg."
+        }
+        require(
+            band == null ||
+                kind == Kind.BAND &&
+                    band == band.trim() &&
+                    band.length in 1..40 &&
+                    band.none { it < ' ' }
+        ) {
+            "Name the band in 1 to 40 characters."
+        }
     }
 }
 

@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.strength
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.isJavaBlank
@@ -33,7 +34,9 @@ data class StrengthProgramme(
         RECOVERY_ASSESSMENT,
     }
 
-    data class Settings(
+    data class Settings
+    @JvmOverloads
+    constructor(
         private val goal: GymProgramme.Goal?,
         private val priority: GymProgramme.Priority?,
         private val experience: GymProgramme.Experience?,
@@ -41,6 +44,8 @@ data class StrengthProgramme(
         private val frequency: Int,
         private val sessionMinutes: Int,
         private var equipment: Set<ExerciseMetadata.Equipment>?,
+        /** 0.41: what differs from day to day, and the athlete's wishes. Null for none. */
+        private val week: TrainingWeek? = null,
     ) {
         init {
             if (goal == null) throw NullPointerException()
@@ -55,6 +60,9 @@ data class StrengthProgramme(
                     sessionMinutes in 20..120
             ) {
                 "Choose 1–6 available days and 20–120 minutes."
+            }
+            require(week == null || !week.isEmpty() && days!!.containsAll(week.days.keys)) {
+                "A day with its own choices must be a training day."
             }
         }
 
@@ -72,8 +80,12 @@ data class StrengthProgramme(
 
         fun equipment(): Set<ExerciseMetadata.Equipment> = equipment!!
 
+        fun week(): TrainingWeek? = week
+
         override fun toString(): String =
-            "Settings[goal=$goal, priority=$priority, experience=$experience, days=$days, frequency=$frequency, sessionMinutes=$sessionMinutes, equipment=$equipment]"
+            "Settings[goal=$goal, priority=$priority, experience=$experience, days=$days, frequency=$frequency, sessionMinutes=$sessionMinutes, equipment=$equipment" +
+                (if (week != null) ", week=$week" else "") +
+                "]"
     }
 
     data class Workout(

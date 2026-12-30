@@ -32,6 +32,8 @@ object UserBackupDataJson {
         val goals: org.racedaydreams.domain.strength.StrengthGoals,
         /** Saved session structures (root 17+); an older backup has none. */
         val structures: List<org.racedaydreams.domain.strength.StructureTemplate>,
+        /** Training places (root 20+); an older backup has none. */
+        val places: List<org.racedaydreams.domain.strength.TrainingPlace>,
         internal val payload: JsonObject,
     ) {
         val programming =
@@ -103,6 +105,7 @@ object UserBackupDataJson {
         val season = section("season")?.let { SeasonArchiveJson.decode(it) }
         val goals = StrengthGoalArchiveJson.decode(section("strengthGoals"))
         val structures = StructureTemplateJson.decode(section("structureTemplates"))
+        val places = TrainingWeekJson.decodePlaces(section("trainingPlaces"))
         val support = section("support")?.let { SupportArchiveJson.decode(it) }
         val release = section("release08")?.let { Release08ArchiveJson.decode(it) }
         // Protect original optional fields, payload strings, fingerprints and retained row
@@ -125,6 +128,7 @@ object UserBackupDataJson {
             season,
             goals,
             structures,
+            places,
             JsonText.copy(data),
         )
     }
@@ -234,6 +238,7 @@ object UserBackupDataJson {
             StrengthGoalArchiveJson.element(org.racedaydreams.domain.strength.StrengthGoals.EMPTY)
         }
         fill("structureTemplates") { StructureTemplateJson.element(emptyList()) }
+        fill("trainingPlaces") { TrainingWeekJson.element(emptyList()) }
         return JsonObject(values)
     }
 

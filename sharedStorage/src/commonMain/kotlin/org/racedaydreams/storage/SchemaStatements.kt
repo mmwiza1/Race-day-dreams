@@ -169,5 +169,15 @@ internal object SchemaStatements {
                 "DROP TABLE wellbeing_adjustments",
                 "ALTER TABLE wellbeing_adjustments_next RENAME TO wellbeing_adjustments",
             ),
+            // 0.41: places, and what a gym timer is for. A new column is empty in every older row,
+            // which reads as what the app did before.
+            listOf(
+                "CREATE TABLE training_places (id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 65536))",
+                "ALTER TABLE gym_rest_preferences ADD COLUMN starts_itself INTEGER",
+                "ALTER TABLE gym_rest_preferences ADD COLUMN ready_seconds INTEGER",
+                "ALTER TABLE gym_rest_preferences ADD COLUMN own_rest INTEGER",
+                "ALTER TABLE gym_rest_timers ADD COLUMN purpose TEXT",
+                "ALTER TABLE gym_rest_timers ADD COLUMN slot_id TEXT",
+            ),
         )
 }

@@ -1,0 +1,32 @@
+package org.racedaydreams.data
+
+// Added in 0.41 so the 0.38 witness beside it can carry the section it never knew. Never used by the app.
+
+import android.database.sqlite.SQLiteDatabase
+import kotlinx.serialization.json.Json
+import kotlinx.serialization.json.jsonObject
+import org.json.JSONObject
+import org.racedaydreams.domain.strength.TrainingPlace
+import org.racedaydreams.storage.SqliteTrainingPlaces
+import org.racedaydreams.storage.TrainingWeekJson
+
+/** Android's way into the shared training places and their backup section (root 20+). */
+object AndroidTrainingPlaces {
+    @JvmStatic
+    fun store(db: SQLiteDatabase) = SqliteTrainingPlaces(AndroidSqlConnection { db })
+
+    @JvmStatic
+    fun exportData(db: SQLiteDatabase): JSONObject =
+        JSONObject(TrainingWeekJson.element(store(db).all()).toString())
+
+    /** Full validation before any database change; a backup made before 0.41 has none. */
+    @JvmStatic
+    fun validate(section: JSONObject?): List<TrainingPlace> =
+        TrainingWeekJson.decodePlaces(
+            section?.let { Json.parseToJsonElement(it.toString()).jsonObject }
+        )
+
+    @JvmStatic
+    fun restore(db: SQLiteDatabase, places: List<TrainingPlace>) =
+        store(db).replaceFromBackup(places)
+}

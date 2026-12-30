@@ -1,11 +1,14 @@
 package org.racedaydreams.domain.strength
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import kotlin.math.max
 import kotlin.math.min
 
 /** Existing advisory monotonic countdown; never changes workout actuals or prescriptions. */
-data class GymRestTimer(
+data class GymRestTimer
+@JvmOverloads
+constructor(
     private val executionId: String,
     private val triggerId: String,
     private val phase: Phase,
@@ -13,7 +16,21 @@ data class GymRestTimer(
     private val observedMillis: Long,
     private val remainingMillis: Long,
     private val durationMillis: Long,
+    /** 0.41: what is being timed. One timer runs at a time in a workout. */
+    private val purpose: Purpose = Purpose.REST,
+    /** 0.41: the exercise it belongs to, when it belongs to one. */
+    private val slotId: String? = null,
 ) {
+    enum class Purpose {
+        REST,
+        /** Time to get into position before an exercise. */
+        READY,
+        /** A planned time counted down. */
+        EXERCISE,
+        /** Time counted up: what has gone from the longest time a timer can run. */
+        STOPWATCH,
+    }
+
     enum class Phase {
         RUNNING,
         PAUSED,
@@ -35,15 +52,24 @@ data class GymRestTimer(
         override fun toString(): String = "Clock[epoch=$epoch, millis=$millis]"
     }
 
-    data class Preferences(
+    data class Preferences
+    @JvmOverloads
+    constructor(
         private val defaultSeconds: Int,
         private val suggestAfterSet: Boolean,
         private val notifications: Boolean,
         private val vibration: Boolean,
         private val audio: Boolean,
+        /** 0.41: rest starts by itself after a saved set. Off unless the athlete asks for it. */
+        private val startsItself: Boolean = false,
+        /** 0.41: seconds to get ready before a timed exercise; 0 for none. */
+        private val readySeconds: Int = 0,
+        /** 0.41: the athlete's own rest instead of the planned one. */
+        private val ownRest: Boolean = false,
     ) {
         init {
             require(defaultSeconds in 0..1800) { "Choose 0–30 minutes of optional rest." }
+            require(readySeconds in 0..60) { "Choose up to 60 seconds to get ready." }
         }
 
         fun defaultSeconds(): Int = defaultSeconds
@@ -56,8 +82,14 @@ data class GymRestTimer(
 
         fun audio(): Boolean = audio
 
+        fun startsItself(): Boolean = startsItself
+
+        fun readySeconds(): Int = readySeconds
+
+        fun ownRest(): Boolean = ownRest
+
         override fun toString(): String =
-            "Preferences[defaultSeconds=$defaultSeconds, suggestAfterSet=$suggestAfterSet, notifications=$notifications, vibration=$vibration, audio=$audio]"
+            "Preferences[defaultSeconds=$defaultSeconds, suggestAfterSet=$suggestAfterSet, notifications=$notifications, vibration=$vibration, audio=$audio, startsItself=$startsItself, readySeconds=$readySeconds, ownRest=$ownRest]"
 
         companion object {
             @JvmStatic fun defaults(): Preferences = Preferences(90, true, false, false, false)
@@ -67,6 +99,7 @@ data class GymRestTimer(
     init {
         requireRestId(executionId, "rest workout")
         requireRestId(triggerId, "rest start")
+        if (slotId != null) requireRestId(slotId, "exercise slot")
         Clock(epoch, observedMillis)
         require(
             !(observedMillis > Long.MAX_VALUE - durationMillis ||
@@ -93,6 +126,13 @@ data class GymRestTimer(
     fun remainingMillis(): Long = remainingMillis
 
     fun durationMillis(): Long = durationMillis
+
+    fun purpose(): Purpose = purpose
+
+    fun slotId(): String? = slotId
+
+    /** Time gone since the start, without pauses. */
+    fun elapsedMillis(): Long = durationMillis - remainingMillis
 
     fun secondsRemaining(): Long = (remainingMillis + 999) / 1000
 
@@ -153,10 +193,23 @@ data class GymRestTimer(
     }
 
     private fun transition(next: Phase, now: Clock, remaining: Long, duration: Long): GymRestTimer =
-        GymRestTimer(executionId, triggerId, next, now.epoch(), now.millis(), remaining, duration)
+        GymRestTimer(
+            executionId,
+            triggerId,
+            next,
+            now.epoch(),
+            now.millis(),
+            remaining,
+            duration,
+            purpose,
+            slotId,
+        )
 
     override fun toString(): String =
-        "GymRestTimer[executionId=$executionId, triggerId=$triggerId, phase=$phase, epoch=$epoch, observedMillis=$observedMillis, remainingMillis=$remainingMillis, durationMillis=$durationMillis]"
+        "GymRestTimer[executionId=$executionId, triggerId=$triggerId, phase=$phase, epoch=$epoch, observedMillis=$observedMillis, remainingMillis=$remainingMillis, durationMillis=$durationMillis" +
+            (if (purpose != Purpose.REST) ", purpose=$purpose" else "") +
+            (if (slotId != null) ", slotId=$slotId" else "") +
+            "]"
 
     companion object {
         /**
@@ -164,11 +217,21 @@ data class GymRestTimer(
          */
         @JvmStatic
         fun suggestedSeconds(prescribedSeconds: Int?, preferences: Preferences): Int =
-            prescribedSeconds ?: preferences.defaultSeconds()
+            if (preferences.ownRest()) preferences.defaultSeconds()
+            else prescribedSeconds ?: preferences.defaultSeconds()
 
         @JvmStatic
-        fun start(execution: String, trigger: String, seconds: Int, now: Clock): GymRestTimer {
-            require(seconds in 0..1800) { "Choose 0–30 minutes." }
+        @JvmOverloads
+        fun start(
+            execution: String,
+            trigger: String,
+            seconds: Int,
+            now: Clock,
+            purpose: Purpose = Purpose.REST,
+            slotId: String? = null,
+        ): GymRestTimer {
+            if (purpose == Purpose.REST) require(seconds in 0..1800) { "Choose 0–30 minutes." }
+            else require(seconds in 1..LONGEST_SECONDS) { "Choose up to 60 minutes." }
             return GymRestTimer(
                 execution,
                 trigger,
@@ -177,8 +240,12 @@ data class GymRestTimer(
                 now.millis(),
                 seconds * 1000L,
                 seconds * 1000L,
+                purpose,
+                slotId,
             )
         }
+
+        const val LONGEST_SECONDS = 3600
     }
 }
 

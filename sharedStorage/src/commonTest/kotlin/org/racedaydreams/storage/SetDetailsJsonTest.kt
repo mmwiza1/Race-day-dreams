@@ -223,4 +223,49 @@ class SetDetailsJsonTest {
             StrengthEvidenceJson.decodeAcceptedSession(text.replace("\"calories\":0", bad))
         }
     }
+
+    /** 0.41: help is its own fact: never a negative weight, and a band has no kilograms. */
+    @Test
+    fun helpRoundTripsAndIsNeverWeight() {
+        val pullUp = ExerciseCatalog.definition("pull-up")!!.exercise()
+        fun with(id: String, help: Assistance) =
+            StrengthSession.SetEntry.measured(
+                id,
+                8,
+                0.0,
+                null,
+                false,
+                null,
+                null,
+                null,
+                SetMeasures(assistance = help),
+            )
+        val saved =
+            StrengthSession(
+                "s",
+                Instants.ofEpochSecond(1794218400),
+                Offsets.ofTotalSeconds(0),
+                Durations.ofMinutes(30),
+                null,
+                null,
+                listOf(
+                    StrengthSession.ExerciseSets(
+                        pullUp,
+                        listOf(
+                            with("a", Assistance(Assistance.Kind.BAND, band = "Green")),
+                            with("b", Assistance(Assistance.Kind.MACHINE, 22.5)),
+                            with("c", Assistance(Assistance.Kind.BAND)),
+                        ),
+                    )
+                ),
+            )
+        val text = StrengthEvidenceJson.encodeSession(saved)
+        assertEquals(saved, StrengthEvidenceJson.decodeSession(text))
+        assertEquals(saved, StrengthEvidenceJson.decodeAcceptedSession(text))
+        assertFails { Assistance(Assistance.Kind.BAND, 20.0) }
+        assertFails { Assistance(Assistance.Kind.MACHINE, -20.0) }
+        assertFails {
+            StrengthEvidenceJson.decodeSession(text.replace("\"kg\":22.5", "\"kg\":-22.5"))
+        }
+    }
 }
