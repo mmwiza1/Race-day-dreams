@@ -11,10 +11,7 @@ import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.StrengthExercise
 
 /** Favourites and recent exercises first; excluded ones only when searched for. */
-fun exerciseMatches(state: CoachUiState, query: String): List<StrengthExercise> =
-    exerciseFindings(state, query).rows
-
-private fun exerciseFindings(state: CoachUiState, query: String): ExerciseSearch.Found {
+internal fun exerciseFindings(state: CoachUiState, query: String): ExerciseSearch.Found {
     val recent =
         state.strengthSessions
             .sortedByDescending { it.startedAt() }
