@@ -20,15 +20,18 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import org.racedaydreams.domain.coaching.PlanFeasibility
 import org.racedaydreams.domain.coaching.goalAt
 import org.racedaydreams.domain.presentation.UnfinishedWork
 import org.racedaydreams.domain.time.Instant
 
+private val READ_AGAIN_MILLIS = listOf(0L, 500, 2_000, 5_000)
+
 /**
  * UX26-005: the unfinished training on this device, read again whenever a [keys] value changes and
- * each time the screen is shown, so a saved or discarded item never lingers. A failed read shows
- * nothing here; each discipline's own screen still reports its state.
+ * each time the screen is shown, so a saved or discarded item never lingers. A failed read is tried
+ * again; each discipline's own screen still reports its state.
  */
 @Composable
 fun rememberUnfinishedWork(
@@ -37,14 +40,18 @@ fun rememberUnfinishedWork(
 ): List<UnfinishedWork> {
     val found by
         produceState(emptyList<UnfinishedWork>(), *keys) {
-            value =
+            // 0.41 (OUT-01): a failed read is not "nothing unfinished". What was shown stays, and
+            // it
+            // is read again, a few times, before the discipline's own screen is left to report it.
+            for (wait in READ_AGAIN_MILLIS) {
+                delay(wait)
                 try {
-                    read()
+                    value = read()
+                    break
                 } catch (cancelled: CancellationException) {
                     throw cancelled
-                } catch (_: Exception) {
-                    emptyList()
-                }
+                } catch (_: Exception) {}
+            }
         }
     return found
 }

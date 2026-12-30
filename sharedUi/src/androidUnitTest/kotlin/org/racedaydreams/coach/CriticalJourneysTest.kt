@@ -56,6 +56,8 @@ class CriticalJourneysTest {
             }
         }
 
+        /** What a locked phone would be told, as last planned. */
+        var planned: List<GymBlockAlert> = emptyList()
         val gym = SqliteGymExecutions(db, ::now, PortableLegacyStrengthFingerprint)
         val programmes = SqliteStrengthProgramming(db, ::now) { today() }
         val drafts = SqliteConcreteStrengthProgrammes(db, ::now) { today() }
@@ -96,6 +98,7 @@ class CriticalJourneysTest {
                 { ZoneOffset.UTC },
                 ::id,
                 Dispatchers.Unconfined,
+                { alerts, _ -> planned = alerts },
             )
         val lifecycle =
             SqliteDataLifecycle(
@@ -951,6 +954,10 @@ class CriticalJourneysTest {
         val runs = stored.exercises().single { RunSegment.matches(it.exercise().id()) }
         assertEquals(block.rounds!!, runs.sets().size)
         assertTrue(runs.sets().all { it.distanceMetres() == 400.0 })
+        // Read back by blocks: every set is inside its block and none is shown twice.
+        val inside = RecordedOrder.inBlock(stored, stored.blocks().single().setIds)
+        assertEquals(stored.exercises().sumOf { it.sets().size }, inside.sumOf { it.sets.size })
+        assertEquals(emptyList(), RecordedOrder.outside(stored))
         // Running inside a workout is never strength work.
         assertFalse(ExerciseCatalog.countsTowardsStrengthAnalytics(runs.exercise().id()))
         assertTrue(HyroxAssessment.efforts(listOf(stored)).isNotEmpty())
@@ -1271,6 +1278,84 @@ class CriticalJourneysTest {
         assertEquals(app.gym.recentActual(5), restored.gym.recentActual(5))
         restored.act { restored.model.refresh() }
         assertTrue(restored.state.restPreferences.startsItself())
+    }
+
+    /** 0.41 K: signals planned for a locked phone, and time to set up; neither does the work. */
+    @Test
+    fun blocksPlanTheirSignalsAndSetUpTimeWaits() {
+        val app = App()
+        app.act { app.model.refresh() }
+        app.act { app.model.builder.newBuilder() }
+        repeat(2) {
+            app.act {
+                app.model.builder.builderAddBlock(
+                    WorkoutBlock.Kind.INTERVALS,
+                    WorkoutBlock.Purpose.CONDITIONING,
+                )
+            }
+        }
+        app.act { app.model.builder.builderTitle("Two blocks") }
+        val (first, second) = app.state.builder.structure!!.blocks
+        for (block in listOf(first, second)) {
+            app.act {
+                app.model.builder.builderChangeBlock(
+                    block.copy(
+                        rounds = 3,
+                        workSeconds = 40,
+                        restSeconds = 20,
+                        transitionSeconds = if (block == first) 60 else 0,
+                    )
+                )
+            }
+            for (id in listOf("burpee", "plank")) app.act {
+                assertTrue(
+                    app.model.builder.builderPutSlot(
+                        null,
+                        ExerciseCatalog.definition(id)!!.exercise(),
+                        if (id == "plank") GymSlotInput(sets = "1", seconds = "40")
+                        else GymSlotInput(sets = "1", minimumReps = "5", maximumReps = "10"),
+                        block.id,
+                    ),
+                    app.state.error,
+                )
+            }
+        }
+        app.act { app.model.builder.startBuilder {} }
+        app.act { app.model.blocks.startBlock(first.id) }
+        assertEquals(emptyList(), app.planned, "notifications are off")
+        app.act {
+            app.model.restPreferences(
+                app.state.restPreferences.copy(notifications = true, startsItself = true)
+            )
+        }
+        assertEquals(listOf(40L, 60, 100, 120, 160), app.planned.map { it.inMillis / 1000 })
+        assertEquals("Plank", app.planned[1].title)
+        assertEquals(listOf(true), app.planned.filter { it.end }.map { it == app.planned.last() })
+
+        seconds += 50
+        app.act { app.model.pause() }
+        assertEquals(emptyList(), app.planned, "a paused workout announces nothing")
+        seconds += 500
+        app.act { app.model.resume() }
+        assertEquals(10_000, app.planned.first().inMillis)
+
+        seconds += 130
+        app.act { app.model.blocks.endBlock(BlockOutcome.COMPLETED) }
+        assertEquals(emptyList(), app.planned)
+        assertEquals(GymRestTimer.Purpose.SETUP, app.state.restTimer!!.purpose())
+        assertEquals(60, app.state.restTimer!!.secondsRemaining())
+        seconds += 90
+        app.act { runBlocking { app.model.observeWorkoutTime() } }
+        assertEquals(GymRestTimer.Phase.COMPLETE, app.state.restTimer!!.phase())
+        assertNull(app.execution.openBlock(), "the next block waits for the athlete")
+        app.act { app.model.restAction("setup") }
+        app.act { app.model.blocks.startBlock(second.id) }
+        assertEquals(GymRestTimer.Phase.SKIPPED, app.state.restTimer!!.phase())
+        assertEquals(5, app.planned.size)
+        assertTrue(app.execution.actualSets().isEmpty(), "no timer records anything")
+        app.act { app.model.saveCues(BlockCues(sound = true, countdown = true, colour = false)) }
+        app.act { app.model.refresh() }
+        assertEquals(BlockCues(sound = true, countdown = true, colour = false), app.state.cues)
     }
 
     @Test

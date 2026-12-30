@@ -320,6 +320,25 @@ data class BlockClock(
     }
 
     companion object {
+        /**
+         * 0.41: when this block changes next, each with how it stands then, soonest first; the last
+         * is the end of its time. For signals planned ahead, such as on a locked phone.
+         */
+        fun changes(
+            block: WorkoutBlock,
+            elapsedMillis: Long,
+            adjustmentSeconds: Int = 0,
+            slots: List<GymWorkoutDefinition.Slot> = emptyList(),
+        ): List<Pair<Long, BlockClock>> = buildList {
+            var now = at(block, elapsedMillis, adjustmentSeconds, slots)
+            var wait = 0L
+            while (now.phase != Phase.TIME_UP) {
+                wait += now.remainingMillis ?: break
+                now = at(block, elapsedMillis + wait, adjustmentSeconds, slots)
+                add(wait to now)
+            }
+        }
+
         @JvmStatic
         @JvmOverloads
         fun at(

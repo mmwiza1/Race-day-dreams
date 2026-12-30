@@ -30,6 +30,7 @@ internal class GymNowCore(
     val ticks: GymWorkoutSessionCoordinator.TickSource,
     val restNow: () -> GymRestTimer.Clock,
     val syncRestAlert: (GymRestTimer?, GymRestTimer.Preferences) -> Unit,
+    private val syncBlockAlerts: (List<GymBlockAlert>, GymRestTimer.Preferences) -> Unit,
     val now: () -> Instant,
     val offsetAt: (Instant) -> ZoneOffset,
     val newId: () -> String,
@@ -220,6 +221,14 @@ internal class GymNowCore(
                                 else current
                             }
                         try {
+                            // After every change of the workout, so nothing old is announced.
+                            tools.preferences().let { chosen ->
+                                syncBlockAlerts(
+                                    if (chosen.notifications()) GymBlockAlerts.of(view?.observed())
+                                    else emptyList(),
+                                    chosen,
+                                )
+                            }
                             val completed = view?.accepted()?.execution()
                             if (
                                 completed?.status() == GymExecution.Status.FINISHED &&

@@ -29,6 +29,8 @@ constructor(
         READY_STOPWATCH,
         /** A planned time counted down. */
         EXERCISE,
+        /** Time to set up between two blocks; it never starts the next one. */
+        SETUP,
         /** Time counted up: what has gone from the longest time a timer can run. */
         STOPWATCH;
 

@@ -98,6 +98,7 @@ stap:30 min
 stap:Review suggested workout
 wait:4
 pages:q-gen-30:3
+stap:reps
 stap:Find alternative
 wait:1
 pages:q-swap:2

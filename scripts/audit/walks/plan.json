@@ -1,21 +1,26 @@
 {
  "android": [
   {
-   "name": "release",
+   "name": "gym",
    "api": 35,
-   "walks": "seed d040"
+   "walks": "k041-gym"
   },
   {
-   "name": "screens",
+   "name": "plan",
    "api": 35,
-   "walks": "seed e040"
+   "walks": "k041-plan"
   }
  ],
  "ios": [
   {
-   "name": "new",
+   "name": "gym",
    "device": "iPhone-17",
-   "walks": "i040-gym"
+   "walks": "k041-gym c001-tread"
+  },
+  {
+   "name": "plan",
+   "device": "iPhone-17",
+   "walks": "k041-plan k041-run"
   }
  ]
 }

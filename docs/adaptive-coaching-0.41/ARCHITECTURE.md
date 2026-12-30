@@ -250,3 +250,24 @@ One search, extended in place: `ExerciseSearch`. Both phones use it in the exerc
 | Cuban rotations | Not in the catalogue and not yet described. Nothing is offered in its place |
 
 Checks: `ExerciseNames041Test` (names, order, owner's five, slips, speed under 25 ms), storage on each phone's own SQLite, backup and restore, one journey through Gym Now with real storage. The Android device tests compile; they run in the release checks. iPhone code is not compiled yet.
+
+## As built in K: timers, screens and open findings
+
+**Timers.** No third clock. `GymRestTimer` gained one purpose, *set up*; `BlockClock.changes` lists a block's coming changes from the same calculation that draws the clock.
+
+- **Set-up time.** Between two blocks the planned time can be counted down. It begins by itself only when the athlete chose that rest does. The next block never starts by itself.
+- **One set of signals** (`BlockCues`) for rest, get ready, exercise, set-up and blocks: sound, vibration, a count of the last three seconds, and colour. Colour is on by default; the others are off.
+- **Locked phone**, only with notifications on. iPhone: the next 29 changes and the end, planned ahead and made again after every change of the workout. Android: only the end of the block. Its alarm may come minutes late, and a late "Plank" would name the wrong exercise. On Android it stays quiet while a run is being recorded, like the rest alert.
+- Pausing, ending or discarding clears what was planned. Nothing runs in the background, and no timer writes a result.
+
+**Findings.**
+
+| ID | What changed |
+| --- | --- |
+| OUT-01 | A failed read of unfinished training is tried again after 0.5, 2 and 5 seconds, and no longer counts as "nothing unfinished". The cause of the one failed test is still not proven |
+| OUT-06 | Words in place of a distance are shown whole, at a normal heading size |
+| C1-27 | A suggested workout has one line for each exercise; touch opens equipment, reason and swap |
+| C1-28 | The programme builder has one menu for each block, workout and exercise |
+| C1-33 | A past workout is read block by block, with its sets inside, then any sets outside the blocks. iPhone did not show blocks there at all; both phones now share the page (`RecordedWorkout`) |
+
+Not a finding of the campaign, but the same page: iPhone now also shows the notes of a past workout.

@@ -37,6 +37,8 @@ class SharedGymNowCoordinator(
     offsetAt: (Instant) -> ZoneOffset,
     newId: () -> String,
     ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
+    /** 0.41: plans the open block's signals for a locked phone; an empty list clears them. */
+    syncBlockAlerts: (List<GymBlockAlert>, GymRestTimer.Preferences) -> Unit = { _, _ -> },
 ) {
     private val core =
         GymNowCore(
@@ -53,6 +55,7 @@ class SharedGymNowCoordinator(
             ticks,
             restNow,
             syncRestAlert,
+            syncBlockAlerts,
             now,
             offsetAt,
             newId,
@@ -61,7 +64,7 @@ class SharedGymNowCoordinator(
     val state: StateFlow<GymNowState> = core.mutable.asStateFlow()
     val preparation = GymNowPreparation(core)
     val substitutions = GymNowSubstitutions(core, olderProgramme)
-    val blocks = GymNowBlocks(core)
+    val blocks = GymNowBlocks(core, ::startSetUpItself, ::endSetUp)
     val builder = GymNowBuilder(core)
     val suggestions = GymNowSuggestions(core, builder, preparation)
 
@@ -429,6 +432,13 @@ class SharedGymNowCoordinator(
         }
     }
 
+    /** The next block has begun, so its set-up time is over. */
+    private fun endSetUp() {
+        val execution = core.coordinator.view().accepted()?.execution() ?: return
+        if (core.tools.timer(execution.id())?.purpose() == GymRestTimer.Purpose.SETUP)
+            skipRunningRest()
+    }
+
     private fun skipRunningRest() {
         val execution = core.coordinator.view().accepted()?.execution() ?: return
         val now = core.restNow()
@@ -473,6 +483,7 @@ class SharedGymNowCoordinator(
                                 timed.id(),
                             )
                         }
+                        "setup" -> setUpTimer(execution, now)
                         "ready-over" -> {
                             val waiting = requireNotNull(old)
                             if (!waiting.purpose().ready()) waiting.observe(now)
@@ -515,6 +526,30 @@ class SharedGymNowCoordinator(
             if (previous != null) core.syncRestAlert(previous.skip(now), core.tools.preferences())
             core.syncRestAlert(next, core.tools.preferences())
         }
+
+    private fun setUpTimer(execution: GymExecution, now: GymRestTimer.Clock): GymRestTimer =
+        GymRestTimer.start(
+            execution.id(),
+            core.newId(),
+            requireNotNull(GymTimers.setUpSeconds(execution)) { "No set-up time is planned here." },
+            now,
+            GymRestTimer.Purpose.SETUP,
+        )
+
+    /** 0.41: set-up time begins by itself only when rest does; the block waits for the athlete. */
+    internal fun startSetUpItself() {
+        val execution = core.coordinator.view().accepted()?.execution() ?: return
+        val preferences = core.tools.preferences()
+        if (!preferences.startsItself() || GymTimers.setUpSeconds(execution) == null) return
+        val now = core.restNow()
+        core.tools.timer(execution.id())?.let {
+            core.syncRestAlert(it.observe(now).skip(now), preferences)
+        }
+        core.syncRestAlert(
+            core.tools.change(execution.id()) { setUpTimer(execution, now) },
+            preferences,
+        )
+    }
 
     fun nextSuperset() =
         core.command {

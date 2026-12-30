@@ -146,10 +146,15 @@ internal fun AppleGymScreen(
                 },
                 onGuide = openExercise,
                 onMobility = openRoutine,
-                onCue = { cues ->
-                    // 1057 is the short system "tink"; the silent switch still applies.
-                    if (cues.sound) platform.AudioToolbox.AudioServicesPlaySystemSound(1057u)
-                    if (cues.vibration)
+                onCue = { cues, countdown ->
+                    // 1057 is the short system "tink", 1103 a shorter tick; the silent switch
+                    // still applies. The countdown does not vibrate when it can sound, because
+                    // the system vibration lasts longer than a tick.
+                    if (cues.sound)
+                        platform.AudioToolbox.AudioServicesPlaySystemSound(
+                            if (countdown) 1103u else 1057u
+                        )
+                    if (cues.vibration && !(countdown && cues.sound))
                         platform.AudioToolbox.AudioServicesPlaySystemSound(
                             platform.AudioToolbox.kSystemSoundID_Vibrate
                         )

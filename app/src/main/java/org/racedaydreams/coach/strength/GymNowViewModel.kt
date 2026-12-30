@@ -44,6 +44,7 @@ constructor(
             Instant::now,
             { ZoneId.systemDefault().rules.getOffset(it) },
             { UUID.randomUUID().toString() },
+            syncBlockAlerts = alerts::syncBlock,
         )
     val state = shared.state
 

@@ -1,0 +1,32 @@
+# 0.41 on iPhone, what nobody has seen yet: the three run charts, the route by pace and Dream Route (OUT-02).
+== k-charts seed=hybrid audit
+tab:Calendar
+tapx:List
+stap:km
+wait:3
+stap:Pace
+wait:2
+down
+shot:k-chart-pace
+top
+stap:Heart rate
+wait:2
+down
+shot:k-chart-heart
+top
+stap:Elevation
+wait:2
+down
+shot:k-chart-elevation
+top
+stap:Route
+wait:2
+down
+shot:k-chart-route
+stap:By pace
+wait:1
+shot:k-chart-route-pace
+top
+stap:Dream Route
+wait:3
+pages:k-chart-dream:2

@@ -68,6 +68,14 @@ fun GymRestControls(
                             else if (timer.purpose() == GymRestTimer.Purpose.STOPWATCH)
                                 restDuration(timer.elapsedMillis() / 1000)
                             else restDuration(timer.secondsRemaining()),
+                            color =
+                                timerColour(
+                                    timer.secondsRemaining().takeIf {
+                                        timer.phase() == GymRestTimer.Phase.RUNNING &&
+                                            timer.purpose() != GymRestTimer.Purpose.STOPWATCH
+                                    },
+                                    cues ?: BlockCues(colour = false),
+                                ),
                             style =
                                 MaterialTheme.typography.headlineMedium.copy(
                                     fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
@@ -117,6 +125,8 @@ fun GymRestControls(
                                 when (purpose) {
                                     GymRestTimer.Purpose.REST ->
                                         "Rest complete — continue when ready"
+                                    GymRestTimer.Purpose.SETUP ->
+                                        "Set-up time is over. Start when you are ready."
                                     GymRestTimer.Purpose.EXERCISE -> "Time is up"
                                     GymRestTimer.Purpose.STOPWATCH ->
                                         "Stopped at 60 minutes, the longest it runs"
@@ -228,16 +238,7 @@ fun GymRestControls(
                     }
                 }
                 if (cues != null) {
-                    RestToggle("Sound on this screen when a timer changes", cues.sound, enabled) {
-                        onCuesChange(cues.copy(sound = it))
-                    }
-                    RestToggle(
-                        "Vibrate on this screen when a timer changes",
-                        cues.vibration,
-                        enabled,
-                    ) {
-                        onCuesChange(cues.copy(vibration = it))
-                    }
+                    TimerCueChoices(cues, enabled, onCuesChange)
                 }
                 RestToggle("Show rest suggestions", prefs.suggestAfterSet(), enabled) {
                     onPreferencesChange(prefs.copy(suggestAfterSet = it))
@@ -299,6 +300,7 @@ private fun timerTitle(purpose: GymRestTimer.Purpose): String =
         GymRestTimer.Purpose.REST -> "Rest · time left"
         GymRestTimer.Purpose.READY,
         GymRestTimer.Purpose.READY_STOPWATCH -> "Get ready"
+        GymRestTimer.Purpose.SETUP -> "Set up · time left"
         GymRestTimer.Purpose.EXERCISE -> "Exercise · time left"
         GymRestTimer.Purpose.STOPWATCH -> "Stopwatch"
     }
@@ -311,5 +313,7 @@ fun gymTimerAlert(purpose: GymRestTimer.Purpose): Pair<String, String> =
                 "Continue when you are ready. Rest is guidance, not a requirement."
         GymRestTimer.Purpose.READY,
         GymRestTimer.Purpose.READY_STOPWATCH -> "Go" to "Your exercise time is running."
+        GymRestTimer.Purpose.SETUP ->
+            "Set-up time is over" to "Start the next block when you are ready."
         else -> "Time is up" to "Record what you did when you are ready."
     }

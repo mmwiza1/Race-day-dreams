@@ -420,19 +420,27 @@ internal fun LiveHeroDistance(
                 style = MaterialTheme.typography.labelLarge,
                 color = colours.onSurfaceVariant,
             )
-            Text(
-                figure(distance, 0.36f, colours.onSurfaceVariant),
-                style =
-                    MaterialTheme.typography.displayLarge.copy(
-                        fontSize = size.sp,
-                        lineHeight = (size * 1.05f).sp,
-                        fontWeight = FontWeight.Bold,
-                        letterSpacing = (-1.5).sp,
-                        fontFeatureSettings = "tnum",
-                    ),
-                maxLines = 1,
-                softWrap = false,
-            )
+            // OUT-06: words instead of a figure are read whole, not cut like a value and its unit.
+            if (distance.none { it.isDigit() })
+                Text(
+                    distance,
+                    style = MaterialTheme.typography.headlineSmall,
+                    fontWeight = FontWeight.Bold,
+                )
+            else
+                Text(
+                    figure(distance, 0.36f, colours.onSurfaceVariant),
+                    style =
+                        MaterialTheme.typography.displayLarge.copy(
+                            fontSize = size.sp,
+                            lineHeight = (size * 1.05f).sp,
+                            fontWeight = FontWeight.Bold,
+                            letterSpacing = (-1.5).sp,
+                            fontFeatureSettings = "tnum",
+                        ),
+                    maxLines = 1,
+                    softWrap = false,
+                )
         }
     }
 }

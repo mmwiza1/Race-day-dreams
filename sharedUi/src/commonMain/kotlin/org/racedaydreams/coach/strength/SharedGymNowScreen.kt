@@ -3,6 +3,7 @@
 package org.racedaydreams.coach.strength
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -46,6 +47,8 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.disabled
 import androidx.compose.ui.semantics.onClick
 import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.stateDescription
 import androidx.compose.ui.semantics.text
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -1221,22 +1224,33 @@ private fun GeneratedExerciseCard(
     val colours = MaterialTheme.colorScheme
     val large = LocalDensity.current.fontScale >= 1.5f
     val name = slot.exercise().name()
+    // 0.41 (C1-27): one line each, so the whole workout is seen at once; touch for the rest.
+    var details by rememberSaveable(slot.id()) { mutableStateOf(false) }
     Surface(
         shape = RoundedCornerShape(20.dp),
         color = colours.surfaceContainerLow,
         modifier = Modifier.fillMaxWidth().testTag("generated-exercise-$number"),
     ) {
         Column(
-            Modifier.padding(CoachSpace.Card),
+            Modifier.padding(horizontal = CoachSpace.Card, vertical = CoachSpace.Related),
             verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
         ) {
             Row(
+                Modifier.fillMaxWidth()
+                    .heightIn(min = CoachSpace.Touch)
+                    .clickable(
+                        onClickLabel = if (details) "Show less" else "Show details",
+                        role = Role.Button,
+                    ) {
+                        details = !details
+                    }
+                    .semantics { stateDescription = if (details) "Expanded" else "Collapsed" },
                 horizontalArrangement = Arrangement.spacedBy(CoachSpace.Card),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Box(
-                    Modifier.size(56.dp)
-                        .clip(RoundedCornerShape(14.dp))
+                    Modifier.size(44.dp)
+                        .clip(RoundedCornerShape(12.dp))
                         .background(colours.surfaceContainerHighest)
                         .clearAndSetSemantics {},
                     contentAlignment = Alignment.Center,
@@ -1257,13 +1271,10 @@ private fun GeneratedExerciseCard(
                         style = MaterialTheme.typography.titleMedium,
                         fontWeight = FontWeight.Bold,
                     )
-                    equipment?.let {
-                        Text(
-                            "Equipment: $it",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = colours.onSurfaceVariant,
-                        )
-                    }
+                    if (large)
+                        slotBadge(slot, inBlock)?.let { (value, caption) ->
+                            Text("$value $caption", style = MaterialTheme.typography.bodyMedium)
+                        }
                 }
                 if (!large)
                     slotBadge(slot, inBlock)?.let { (value, caption) ->
@@ -1278,42 +1289,39 @@ private fun GeneratedExerciseCard(
                         )
                     }
             }
-            if (large)
-                slotBadge(slot, inBlock)?.let { (value, caption) ->
-                    PrescriptionBadge(
-                        value,
-                        caption,
-                        if (inBlock) null
-                        else
-                            org.racedaydreams.domain.presentation.StrengthPrescriptionText
-                                .instructions(slot)
-                                .first(),
+            if (details) {
+                equipment?.let {
+                    Text(
+                        "Equipment: $it",
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colours.onSurfaceVariant,
                     )
                 }
-            SharedCompactWorkoutTarget(slot, formatTarget)
-            reason?.let {
-                Text(
-                    it,
-                    style = MaterialTheme.typography.bodySmall,
-                    color = colours.onSurfaceVariant,
+                SharedCompactWorkoutTarget(slot, formatTarget)
+                reason?.let {
+                    Text(
+                        it,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = colours.onSurfaceVariant,
+                    )
+                }
+                // Compact on screen; read in full so the exercise it replaces is clear.
+                StrengthChipAction(
+                    "Replace",
+                    Glyph.SWAP,
+                    findAlternative,
+                    enabled,
+                    Modifier.clearAndSetSemantics {
+                        text = androidx.compose.ui.text.AnnotatedString("Find alternative to $name")
+                        role = Role.Button
+                        onClick {
+                            findAlternative()
+                            true
+                        }
+                        if (!enabled) disabled()
+                    },
                 )
             }
-            // Compact on screen; read in full so the exercise it replaces is clear.
-            StrengthChipAction(
-                "Replace",
-                Glyph.SWAP,
-                findAlternative,
-                enabled,
-                Modifier.clearAndSetSemantics {
-                    text = androidx.compose.ui.text.AnnotatedString("Find alternative to $name")
-                    role = Role.Button
-                    onClick {
-                        findAlternative()
-                        true
-                    }
-                    if (!enabled) disabled()
-                },
-            )
         }
     }
 }

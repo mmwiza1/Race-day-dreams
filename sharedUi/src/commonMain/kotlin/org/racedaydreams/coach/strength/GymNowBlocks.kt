@@ -10,9 +10,18 @@ import org.racedaydreams.domain.time.*
 import org.racedaydreams.storage.*
 
 /** Timed blocks, rounds, and runs and stations while a workout is open. */
-class GymNowBlocks internal constructor(private val core: GymNowCore) {
+class GymNowBlocks
+internal constructor(
+    private val core: GymNowCore,
+    private val blockDone: () -> Unit,
+    private val blockStarted: () -> Unit,
+) {
     /** 0.34: starts a block. Its clock is the workout's own active time, so a pause stops it. */
-    fun startBlock(blockId: String) = core.command { core.coordinator.startBlock(blockId) }
+    fun startBlock(blockId: String) =
+        core.command {
+            core.coordinator.startBlock(blockId)
+            blockStarted()
+        }
 
     fun skipBlock(blockId: String) = core.command { core.coordinator.skipBlock(blockId) }
 
@@ -23,6 +32,7 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
                 outcome,
                 enteredWhole(partialRepetitions, "repetitions of the unfinished round"),
             )
+            blockDone()
             core.mutable.update { it.copy(round = null, part = null) }
         }
 

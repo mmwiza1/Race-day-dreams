@@ -32,7 +32,7 @@ internal fun LiveBlocks(
     state: GymNowState,
     execution: GymExecution,
     enabled: Boolean,
-    onCue: ((BlockCues) -> Unit)?,
+    onCue: ((BlockCues, Boolean) -> Unit)?,
 ) {
     val plan = execution.prescription()?.structure() ?: return
     val open = execution.openBlock()
@@ -62,6 +62,7 @@ internal fun LiveBlocks(
                     .joinToString("\n") { stationLine(it, next, 0, state) },
                 style = MaterialTheme.typography.bodyMedium,
             )
+            SetUpTime(model, state, execution, enabled)
             Button(
                 onClick = { model.blocks.startBlock(next.id) },
                 enabled = enabled,
@@ -78,6 +79,48 @@ internal fun LiveBlocks(
             }
         } else Text("Finish the workout, or add another exercise.")
         BlockOverview(execution, plan)
+    }
+}
+
+/** 0.41: the planned time to set up before the next block. The block never starts by itself. */
+@Composable
+private fun SetUpTime(
+    model: SharedGymNowCoordinator,
+    state: GymNowState,
+    execution: GymExecution,
+    enabled: Boolean,
+) {
+    val seconds = GymTimers.setUpSeconds(execution) ?: return
+    val timer = state.restTimer?.takeIf { it.purpose() == GymRestTimer.Purpose.SETUP }
+    when (timer?.phase()) {
+        GymRestTimer.Phase.RUNNING,
+        GymRestTimer.Phase.PAUSED -> {
+            val left = timer.secondsRemaining()
+            Text("Time to set up", style = MaterialTheme.typography.labelLarge)
+            Text(
+                WorkoutBlockText.countdown(timer.remainingMillis()),
+                style =
+                    MaterialTheme.typography.headlineMedium.copy(
+                        fontWeight = FontWeight.Bold,
+                        fontFeatureSettings = "tnum",
+                    ),
+                color = timerColour(left, state.cues),
+                modifier = Modifier.testTag("live-setup-clock"),
+            )
+        }
+        GymRestTimer.Phase.COMPLETE ->
+            Text(
+                "Set-up time is over. Start when you are ready.",
+                Modifier.semantics { liveRegion = LiveRegionMode.Polite },
+            )
+        else ->
+            OutlinedButton(
+                onClick = { model.restAction("setup") },
+                enabled = enabled,
+                modifier = Modifier.heightIn(min = 48.dp).testTag("live-start-setup"),
+            ) {
+                Text("Time ${WorkoutBlockText.time(seconds)} to set up")
+            }
     }
 }
 
@@ -144,7 +187,7 @@ private fun OpenBlock(
     block: WorkoutBlock,
     progress: BlockProgress,
     enabled: Boolean,
-    onCue: ((BlockCues) -> Unit)?,
+    onCue: ((BlockCues, Boolean) -> Unit)?,
 ) {
     var ending by rememberSaveable(block.id) { mutableStateOf(false) }
     val clock =
@@ -159,13 +202,8 @@ private fun OpenBlock(
         block.kind == WorkoutBlock.Kind.EMOM || block.kind == WorkoutBlock.Kind.INTERVALS
     val timeUp = clock.phase == BlockClock.Phase.TIME_UP
     val stage = Triple(block.id, clock.interval, clock.phase)
-    var signalled by remember(block.id) { mutableStateOf(stage) }
-    LaunchedEffect(stage) {
-        if (signalled != stage) {
-            signalled = stage
-            if (enabled && (state.cues.sound || state.cues.vibration)) onCue?.invoke(state.cues)
-        }
-    }
+    val left = clock.remainingMillis?.let { (it + 999) / 1000 }
+    key(block.id) { TimerCues(stage, left, state.cues, enabled, onCue) }
     val slots = execution.slots().filter { it.id() in block.slotIds }
     fun done(id: String) =
         execution.actualSets().count { it.slotId() == id && it.actual().countsAsWorkingSet() }
@@ -205,6 +243,7 @@ private fun OpenBlock(
                     fontWeight = FontWeight.Bold,
                     fontFeatureSettings = "tnum",
                 ),
+            color = timerColour(left, state.cues),
             maxLines = 1,
             softWrap = false,
             modifier = Modifier.testTag("live-block-clock"),
@@ -381,15 +420,10 @@ private fun OpenBlock(
             )
         }
         if (block.kind.clocked() && onCue != null)
-            WhyDetails("Sound and vibration") {
-                BlockCheck("Sound when it changes", state.cues.sound, enabled) {
-                    model.saveCues(state.cues.copy(sound = it))
-                }
-                BlockCheck("Vibrate when it changes", state.cues.vibration, enabled) {
-                    model.saveCues(state.cues.copy(vibration = it))
-                }
+            WhyDetails("Signals") {
+                TimerCueChoices(state.cues, enabled, model::saveCues)
                 Text(
-                    "These work while this workout is on the screen. The time stays right when the phone is locked.",
+                    "The time stays right on a locked phone. With notifications on in Timer settings, an iPhone also tells you at each change. An Android phone tells you when the block is over, sometimes late.",
                     style = MaterialTheme.typography.bodySmall,
                 )
             }
@@ -697,6 +731,8 @@ fun WorkoutBlockResults(
     blocks: List<BlockRecord>,
     compared: Map<String, ConditioningAnalytics.Attempt> = emptyMap(),
     session: StrengthSession? = null,
+    /** 0.41: what was done inside a block, under its result. */
+    inside: @Composable (BlockRecord) -> Unit = {},
 ) {
     if (blocks.isEmpty()) return
     Column(
@@ -734,6 +770,7 @@ fun WorkoutBlockResults(
                             attempt.improvement,
                         )
                     )
+                inside(record)
             }
         }
     }

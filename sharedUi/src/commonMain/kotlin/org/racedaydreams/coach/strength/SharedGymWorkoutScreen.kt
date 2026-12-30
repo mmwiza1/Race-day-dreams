@@ -80,7 +80,7 @@ fun SharedGymWorkoutScreen(
     /** 0.28 UX26-015: the exercise's existing guide artwork; null on platforms without it. */
     exerciseThumbnail: (@Composable (String) -> Unit)? = null,
     /** 0.34: gives the chosen signal when an interval or block changes; null hides the choice. */
-    onCue: ((org.racedaydreams.storage.BlockCues) -> Unit)? = null,
+    onCue: ((org.racedaydreams.storage.BlockCues, countdown: Boolean) -> Unit)? = null,
 ) {
     var chooseExercise by rememberSaveable { mutableStateOf(false) }
     var confirmRemoval by rememberSaveable { mutableStateOf<String?>(null) }
@@ -94,20 +94,24 @@ fun SharedGymWorkoutScreen(
             execution?.status() == GymExecution.Status.DISCARDED
     // 0.41: one signal when a timer that ran on this screen ends, or getting ready is over.
     val timerStage = state.restTimer?.let { Triple(it.triggerId(), it.purpose(), it.phase()) }
-    var signalledTimer by remember { mutableStateOf(timerStage) }
-    LaunchedEffect(timerStage) {
-        val before = signalledTimer
-        signalledTimer = timerStage
-        if (
-            active &&
-                before != null &&
-                timerStage != null &&
-                before.third == org.racedaydreams.domain.strength.GymRestTimer.Phase.RUNNING &&
-                before.first == timerStage.first &&
-                timerStage.third == org.racedaydreams.domain.strength.GymRestTimer.Phase.COMPLETE &&
-                (state.cues.sound || state.cues.vibration)
-        )
-            onCue?.invoke(state.cues)
+    TimerCues(
+        timerStage,
+        state.restTimer
+            ?.takeIf {
+                it.phase() == org.racedaydreams.domain.strength.GymRestTimer.Phase.RUNNING &&
+                    it.purpose() != org.racedaydreams.domain.strength.GymRestTimer.Purpose.STOPWATCH
+            }
+            ?.secondsRemaining(),
+        state.cues,
+        active,
+        onCue,
+    ) { before, after ->
+        val old = before as? Triple<*, *, *>
+        val new = after as? Triple<*, *, *>
+        old != null &&
+            old.first == new?.first &&
+            old.third == org.racedaydreams.domain.strength.GymRestTimer.Phase.RUNNING &&
+            new?.third == org.racedaydreams.domain.strength.GymRestTimer.Phase.COMPLETE
     }
     val slot = execution?.slots()?.firstOrNull { it.id() == execution.selectedSlotId() }
     var effortDetails by rememberSaveable(execution?.id(), slot?.id()) { mutableStateOf(false) }
