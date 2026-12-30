@@ -48,8 +48,25 @@ class UserExperience029Test {
     }
 
     private fun await(text: String) =
-        compose.waitUntil(40_000) {
-            compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+        try {
+            compose.waitUntil(40_000) {
+                compose.onAllNodesWithText(text).fetchSemanticsNodes().isNotEmpty()
+            }
+        } catch (late: ComposeTimeoutException) {
+            // Say what was there instead: a report without it cannot tell a slow page from a fault.
+            val draft =
+                SqliteClimbing(
+                        AndroidSqlConnection.forApplication(
+                            context.applicationContext as android.app.Application
+                        )
+                    )
+                    .draft()
+                    ?.id
+            throw AssertionError(
+                "\"$text\" did not appear. Unfinished climb: $draft. Activity: ${scenario?.state}. " +
+                    compose.onRoot().printToString().take(8000),
+                late,
+            )
         }
 
     private fun click(text: String) {

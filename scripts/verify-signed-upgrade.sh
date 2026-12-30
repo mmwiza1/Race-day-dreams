@@ -50,8 +50,13 @@ test "$new_code" -gt "$old_code" || fail "versionCode $old_code -> $new_code doe
 echo "SIGNED_UPGRADE both APKs are $pkg, signed by $pin; versionCode $old_code -> $new_code"
 
 # 2. Install the published baseline and seed it.
-adb root >/dev/null
-adb wait-for-device
+# The emulator now and then drops the connection while adb changes to root (0.26.1, 0.28, 0.40).
+for _ in 1 2 3 4 5; do
+    adb root >/dev/null 2>&1 || true
+    adb wait-for-device
+    test "$(adb shell id -u 2>/dev/null | tr -d '\r')" != 0 || break
+    sleep 3
+done
 test "$(adb shell id -u | tr -d '\r')" = 0 || fail 'the emulator does not provide adb root'
 adb uninstall "$pkg" >/dev/null 2>&1 || true
 adb install "$baseline" | grep -q Success || fail 'the baseline did not install'
