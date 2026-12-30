@@ -19,9 +19,12 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.40 built, release checks next
+## Current checkpoint — 0.40.0-test1 / 58 published
 
-- State of every finding and the handover table: `docs/reliability-0.40/README.md`. Pull request #126. Then the owner decides about #125 and `main` protection.
+- Published and verified on 30 December 2026: PRs #126 and #127, `99c0648a8`. Evidence, and how to avoid the stopped first publication: `docs/reliability-0.40/PUBLICATION_EVIDENCE.md`. Findings: `docs/reliability-0.40/README.md`.
+- **Do not begin 0.41 without the owner's word.** Its scope and order: `docs/reliability-0.40/ROADMAP.md`. It also takes the unfinished-work notice that is not read again after a failure.
+- With the owner: closing PR #125 (its changes came with #126), protecting `main` (`docs/assurance/GITHUB_SETTINGS.md`), letting the gate check the pictures, the phone checklist.
+- The next update test starts from 0.40.0.
 
 ## Previous checkpoint — campaign 001 closed; CI piece, then 0.40
 
