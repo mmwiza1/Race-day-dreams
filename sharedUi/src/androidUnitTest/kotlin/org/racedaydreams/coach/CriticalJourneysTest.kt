@@ -796,6 +796,158 @@ class CriticalJourneysTest {
         assertFalse(planner.state.value.temporaryUndo)
     }
 
+    private fun rows(db: SqlDatabase, columns: Map<String, List<String>>) =
+        columns.mapValues { (table, names) ->
+            db.query("SELECT ${names.joinToString { "\"$it\"" }} FROM \"$table\" ORDER BY rowid")
+                .map { it.toString() }
+        }
+
+    private fun columns(db: SqlDatabase) =
+        db.query(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%' ORDER BY name"
+            )
+            .map { (it[0] as SqlValue.Text).value }
+            .associateWith { table ->
+                db.query("PRAGMA table_info(\"$table\")").map { (it[1] as SqlValue.Text).value }
+            }
+
+    /** 0.41 L: a database written by the published 0.40 app, with the six reference sessions. */
+    @Test
+    fun whatThePublished040AppSavedIsKeptAndUsed() {
+        val file = java.nio.file.Files.createTempFile("from-040", ".db").toFile()
+        java.util.zip
+            .GZIPInputStream(
+                java.io.File("../scripts/audit/seeds/six-sessions.sqlite.gz").inputStream()
+            )
+            .use { from -> file.outputStream().use { from.copyTo(it) } }
+        val db = JdbcDatabase("jdbc:sqlite:$file")
+        assertEquals("[Integer(value=26)]", db.query("PRAGMA user_version").single().toString())
+        val before = columns(db)
+        val kept = rows(db, before)
+        val app = App(db)
+        assertEquals(kept, rows(db, before), "The update changes no row")
+        app.act { app.model.refresh() }
+        val history = app.gym.recentActual(20)
+        assertEquals(6, history.size)
+        assertTrue(history.any { it.blocks().isNotEmpty() })
+
+        // The old history feeds a new kind of programme, which survives a restart.
+        val planner = planner(app)
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        val park = place()
+        val settings =
+            StrengthProgramme.Settings(
+                GymProgramme.Goal.GENERAL,
+                GymProgramme.Priority.STRENGTH_FIRST,
+                GymProgramme.Experience.INTERMEDIATE,
+                days,
+                2,
+                45,
+                ExerciseMetadata.Equipment.entries.toSet(),
+                weekAt(null, days, listOf("THURSDAY=park"), listOf(park)),
+            )
+        val draft =
+            settle(planner) { generate("After 0.40", today(), 4, settings, null, false, {}) }
+                .draft!!
+        settle(planner) { activate(draft, "accept", {}) }
+        process = "after-restart"
+        db.close()
+        val again = App(JdbcDatabase("jdbc:sqlite:$file"))
+        again.act { again.model.refresh() }
+        assertEquals(history, again.gym.recentActual(20))
+        val current = again.programmes.currentReference()!!
+        assertEquals(
+            settings,
+            again.programmes.programme(current.id(), current.revision())!!.settings(),
+        )
+
+        // And all of it travels in a backup.
+        var bytes = ByteArray(0)
+        again.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        assertEquals(history, restored.gym.recentActual(20))
+        again.db.close()
+        file.delete()
+    }
+
+    private fun place() =
+        TrainingPlace(
+            "park",
+            "River park",
+            TrainingPlace.Kind.PARK,
+            setOf(ExerciseMetadata.Equipment.PULL_UP_BAR),
+        )
+
+    /** Stops at one write, as when the phone kills the app or the storage is full. */
+    private class Cut(private val db: SqlDatabase) : SqlDatabase by db {
+        var at = 0
+        var written = 0
+
+        override fun execute(sql: String, arguments: List<SqlValue>) {
+            if (at > 0 && ++written == at) throw StorageException("Cut short")
+            db.execute(sql, arguments)
+        }
+    }
+
+    /** 0.41 L: whichever write is the last, what 0.41 stores is there completely or not at all. */
+    @Test
+    fun aWriteCutShortLeavesEverythingAsItWas() {
+        val cut = Cut(JdbcDatabase("jdbc:sqlite::memory:"))
+        val app = App(cut)
+        app.act { app.model.refresh() }
+        val planner = planner(app)
+        fun wait() = runBlocking {
+            withTimeout(20_000) { while (planner.state.value.busy) delay(5) }
+        }
+        fun everyCut(what: String, action: () -> Unit) {
+            val all = columns(cut)
+            val before = rows(cut, all)
+            for (at in 1..500) {
+                cut.at = at
+                cut.written = 0
+                runCatching(action)
+                wait()
+                val reached = cut.written >= at
+                cut.at = 0
+                if (!reached) {
+                    assertTrue(at > 1, "$what wrote nothing")
+                    assertNotEquals(before, rows(cut, all), what)
+                    return
+                }
+                assertEquals(before, rows(cut, all), "$what, cut at write $at")
+            }
+            fail("$what never finished")
+        }
+        val places = SqliteTrainingPlaces(cut)
+        val names = SqliteStrengthChoices(cut)
+        everyCut("A place") { places.save(place()) }
+        everyCut("Two names") { names.saveNames("chest-supported-row", listOf("One", "Two")) }
+        everyCut("Other names") { names.saveNames("chest-supported-row", listOf("Three", "Four")) }
+
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        val settings =
+            StrengthProgramme.Settings(
+                GymProgramme.Goal.GENERAL,
+                GymProgramme.Priority.STRENGTH_FIRST,
+                GymProgramme.Experience.INTERMEDIATE,
+                days,
+                2,
+                45,
+                ExerciseMetadata.Equipment.entries.toSet(),
+                weekAt(null, days, listOf("THURSDAY=park"), listOf(place())),
+            )
+        val draft =
+            settle(planner) { generate("Cut", today(), 6, settings, null, false, {}) }.draft!!
+        everyCut("Accepting a programme") { planner.activate(draft, "accept", {}) }
+        val change =
+            settle(planner) {
+                prepareTemporary(TemporaryChange.Wish(2, sessions = 1, minutes = 20)) {}
+            }
+        everyCut("Accepting other weeks") { planner.activate(change.draft!!, "busy", {}) }
+        everyCut("Removing a place") { places.delete("park") }
+    }
+
     private fun planner(app: App): SharedStrengthGenerationCoordinator {
         val retained = arrayOfNulls<String>(1)
         return SharedStrengthGenerationCoordinator(
