@@ -720,6 +720,47 @@ class CriticalJourneysTest {
         assertEquals(2, app.execution.blocks().single().intervals.size)
     }
 
+    /** 0.41 J: a busy week is previewed, started, and put back, through real storage. */
+    @Test
+    fun aFewDifferentWeeksCanBePutBack() {
+        val app = App()
+        app.act { app.model.refresh() }
+        val planner = planner(app)
+        val settings =
+            StrengthProgramme.Settings(
+                GymProgramme.Goal.GENERAL,
+                GymProgramme.Priority.STRENGTH_FIRST,
+                GymProgramme.Experience.INTERMEDIATE,
+                setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY),
+                2,
+                45,
+                emptySet(),
+            )
+        val draft =
+            settle(planner) { generate("Busy", today(), 6, settings, null, false, {}) }.draft!!
+        settle(planner) { activate(draft, "accept", {}) }
+        fun stored() =
+            app.programmes.currentReference()!!.let {
+                app.programmes.programme(it.id(), it.revision())!!
+            }
+        fun shape(p: StrengthProgramme) =
+            p.workouts().map { w -> w.date() to w.definition().slots() }
+        val original = stored()
+        assertFalse(planner.state.value.temporaryUndo)
+        val preview =
+            settle(planner) {
+                prepareTemporary(TemporaryChange.Wish(2, sessions = 1, minutes = 20)) {}
+            }
+        assertEquals(shape(original), shape(stored()), "A preview changes nothing")
+        settle(planner) { activate(preview.draft!!, "busy", {}) }
+        assertEquals(original.workouts().size - 2, stored().workouts().size)
+        assertTrue(planner.state.value.temporaryUndo)
+        val back = settle(planner) { prepareTemporaryUndo {} }
+        settle(planner) { activate(back.draft!!, "back", {}) }
+        assertEquals(shape(original), shape(stored()))
+        assertFalse(planner.state.value.temporaryUndo)
+    }
+
     private fun planner(app: App): SharedStrengthGenerationCoordinator {
         val retained = arrayOfNulls<String>(1)
         return SharedStrengthGenerationCoordinator(

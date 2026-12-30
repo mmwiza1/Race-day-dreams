@@ -68,6 +68,15 @@ fun SharedStrengthGenerationScreen(
             }
         }
     }
+    var temporary by rememberSaveable { mutableStateOf(false) }
+    if (temporary)
+        TemporaryWeeksDialog(model.places, state, { temporary = false }) { wish ->
+            model.prepareTemporary(wish) {
+                temporary = false
+                workoutId = null
+                section = "preview"
+            }
+        }
     fun back() {
         if (!enabled) return
         when {
@@ -157,6 +166,21 @@ fun SharedStrengthGenerationScreen(
                         ) {
                             Text("Change future workouts")
                         }
+                        OutlinedButton(onClick = { temporary = true }, enabled = enabled) {
+                            Text("A few different weeks")
+                        }
+                        if (state.temporaryUndo)
+                            TextButton(
+                                onClick = {
+                                    model.prepareTemporaryUndo {
+                                        workoutId = null
+                                        section = "preview"
+                                    }
+                                },
+                                enabled = enabled,
+                            ) {
+                                Text("Put the original weeks back")
+                            }
                     }
                 Text("Templates", style = MaterialTheme.typography.titleLarge)
                 StrengthProgrammeTemplates.all().forEach { template ->

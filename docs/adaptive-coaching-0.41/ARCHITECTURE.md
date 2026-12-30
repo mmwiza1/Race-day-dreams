@@ -214,3 +214,18 @@ Checks: `LongRunDevelopment041Test` (experience, weekly distance, guards at four
 - Unchanged and checked: running days, races, hard leg days next to hard runs, session lengths.
 
 Checks: `StrengthMonths041Test`; the recorded output of `CoachingBaseline025Test` was renewed for strength first. `Assurance036Test` now also accepts "a lighter week" as a stated reason for a short workout, because long programmes can hold one without a history.
+
+## As built in J
+
+No second recovery engine. `HybridCoordination` still decides what is worth saying, `NoteLifecycle` how often, and a change goes through the usual preview, start and version history.
+
+- **Strength first and hard days in a row.** It keeps leg work beside hard runs, by choice. When that makes three or more demanding leg days in a row, one session a week without a goal lift now trains the upper body. Two leg sessions always stay. In the reference season the longest row falls from four to three; squat goal sets do not change. Leg work the day before a hard run stays at 17 times in 26 weeks: that is what strength first asks for, and the notes say so. Balanced and running first have none.
+- **Fewer repeats.** A pattern of fixed training days comes back as a reminder after 28 days (was 14), a missing rest day after 14 (was 7), and only one old note a week. Race notes, new notes and changed notes are not held back. Unanswered full notes on Home over the reference season: balanced 31 to 21, strength first 54 to 38. No note is lost; it stays as one quiet line.
+- **A few different weeks** (`TemporaryChange`): one to four weeks from today with fewer workouts, less time, another place or only some equipment. It uses the same rules as "Less time or another place" for one day. Sessions that stay cover goal lifts first, then the most muscles, then distance from hard runs. Later weeks, the usual choices and finished workouts do not change. A preview is shown first. *Put the original weeks back* restores what was planned, except finished, past or since edited workouts.
+- A workout with timed blocks that cannot be shortened or lacks equipment stays, and the preview says so.
+- **Missed sessions, tiredness, races** keep their present rules: at most one make-up, fewer sets or rest by choice, easing by race priority.
+- **Newer results.** *Change choices and plan future workouts again* already uses recorded workouts, including weight earned on bodyweight exercises. Nothing replans by itself.
+
+**Reference season** (`OwnerSeason041Test`): three half marathons in May 2027 (days assumed: 2, 16 and 30), three gym sessions, a goal of 100 kg × 10 squats. For every priority: at most three hard leg days in a row, squats in each of the first 16 weeks, three different sessions a week, a longest run of 16 to 21 km, no hard leg work within two days of a race. With four runs and three gym sessions on seven days there is no free day; the coach offers one and does not take it. The season with a HYROX race on 3 July is synthetic. No result is promised.
+
+Checks: `TemporaryChange041Test`, `OwnerSeason041Test`, `NoteLifecycleTest`, one journey with real storage in `CriticalJourneysTest`. `Generation025Test` said strength first never changes a session; it now allows one a week with two leg sessions left. The new dialog has not been looked at as a picture yet (K).

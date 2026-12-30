@@ -330,7 +330,8 @@ internal class Generation(
         // Upper body next to a demanding run, but never every lower session of the week (F25-14).
         // A session that practises a lower-body goal keeps that lift and changes the rest (0.37).
         val nextToRun =
-            if (settings.priority() == GymProgramme.Priority.STRENGTH_FIRST) emptyList()
+            if (settings.priority() == GymProgramme.Priority.STRENGTH_FIRST)
+                listOfNotNull(betweenHardLegDays(days, beside))
             else
                 days.indices.filter { i ->
                     // A day with chosen muscles stays as chosen; the clash is said, not changed.
@@ -404,6 +405,40 @@ internal class Generation(
             upperDays.getOrPut(days[i].getDayOfWeek() to it) { linkedSetOf() } += number
         }
         return result.sortedBy { it.date().toEpochDay() }
+    }
+
+    /**
+     * 0.41: strength first keeps its leg work beside hard runs, but not three demanding leg days in
+     * a row when one session without a goal lift can train the upper body instead. Two sessions
+     * with leg work always stay.
+     */
+    private fun betweenHardLegDays(days: List<LocalDate>, beside: List<Int>): Int? {
+        val lower = days.indices.filter { week[it].lower && it !in beside }
+        if (runs.isEmpty() || lower.size < 3) return null
+        fun row(without: Int?): Int {
+            val hard =
+                (runs + lowerDates + lower.filter { it != without }.map { days[it] })
+                    .map { it.toEpochDay() }
+                    .toSet()
+            val first = days.minOf { it.toEpochDay() } - 3
+            var length = 0
+            return (first..first + 12).maxOf { day ->
+                length = if (day in hard) length + 1 else 0
+                length
+            }
+        }
+        val now = row(null)
+        if (now < 3) return null
+        return lower
+            .filter {
+                !week[it].legGoal &&
+                    week[it].shape.template == FULL &&
+                    focus(days[it].getDayOfWeek()).isEmpty()
+            }
+            .map { it to row(it) }
+            .filter { it.second < now }
+            .minByOrNull { it.second }
+            ?.first
     }
 
     private fun workout(

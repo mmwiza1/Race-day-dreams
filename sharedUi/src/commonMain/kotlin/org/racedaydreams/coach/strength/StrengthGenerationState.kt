@@ -29,6 +29,10 @@ data class StrengthGenerationState(
     val page: Int = 0,
     val more: Boolean = false,
     val current: StrengthProgrammingRepository.Reference? = null,
+    /** 0.41: sessions a week in the current programme. */
+    val currentSessions: Int? = null,
+    /** 0.41: a temporary change can still be put back. */
+    val temporaryUndo: Boolean = false,
     val historyOpen: Boolean = false,
     val historyPage: Int = 0,
     val history: List<StrengthProgrammingRepository.Summary> = emptyList(),

@@ -43,9 +43,13 @@ object NoteLifecycle {
 
     /** A race this close makes an old answer worth asking about again. */
     const val RACE_DAYS = 14L
-    /** Two weeks without a rest day matters more the longer it lasts. */
-    const val REST_REMINDER_DAYS = 7L
+    /** A missing rest day matters more the longer it lasts, but not every week (0.41). */
+    const val REST_REMINDER_DAYS = 14L
     const val REMINDER_DAYS = 14L
+    /** 0.41: the same training days clash every week, so that is not news again so soon. */
+    const val WEEKLY_REMINDER_DAYS = 28L
+    /** 0.41: old notes take turns; only one of them is repeated in a week. */
+    const val REMINDER_GAP_DAYS = 7L
     /** Not seen for this long, a weekly clash is news again. */
     const val FORGOTTEN_DAYS = 28L
     private const val MOST = 40
@@ -71,8 +75,19 @@ object NoteLifecycle {
         today: LocalDate,
     ): List<Shown> {
         val known = records.associateBy { it.key }
-        return notes
-            .map { Shown(it, standing(it, known[it.key], it.key in kept, basis, today)) }
+        val shown =
+            notes.map { Shown(it, standing(it, known[it.key], it.key in kept, basis, today)) }
+        // Something shown in full within the last days leaves no room for an old note again.
+        val day = today.toEpochDay()
+        val recent = records.any { it.lastFull < day && day - it.lastFull < REMINDER_GAP_DAYS }
+        var room = !recent
+        return shown
+            .map {
+                val repeated =
+                    it.standing == Standing.REMINDER && known[it.advice.key]?.lastFull != day
+                if (!repeated || it.advice.kind == Kind.NO_REST_DAY) it
+                else if (room) it.also { room = false } else it.copy(standing = Standing.OPEN)
+            }
             .sortedBy { if (it.standing == Standing.TODAY) 0 else if (it.standing.full) 1 else 2 }
     }
 
@@ -103,7 +118,12 @@ object NoteLifecycle {
         return when {
             (note.kind == Kind.RACE_NEAR || note.kind == Kind.AFTER_RACE) && note.date == today ->
                 Standing.TODAY
-            since >= if (note.kind == Kind.NO_REST_DAY) REST_REMINDER_DAYS else REMINDER_DAYS ->
+            since >=
+                when {
+                    note.kind == Kind.NO_REST_DAY -> REST_REMINDER_DAYS
+                    note.weekly -> WEEKLY_REMINDER_DAYS
+                    else -> REMINDER_DAYS
+                } ->
                 Standing.REMINDER
             else -> Standing.OPEN
         }

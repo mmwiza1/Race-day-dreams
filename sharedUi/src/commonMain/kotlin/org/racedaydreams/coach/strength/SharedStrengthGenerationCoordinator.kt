@@ -130,6 +130,18 @@ class SharedStrengthGenerationCoordinator(
             saved = rows.take(20),
             more = rows.size > 20,
             current = programmes.currentReference(),
+            temporaryUndo =
+                programmes
+                    .currentReference()
+                    ?.takeIf { it.owner() == StrengthProgrammingRepository.Owner.AUTHORED }
+                    ?.let { temporaryUndo(programmes.reviewRevision(it)) != null } == true,
+            currentSessions =
+                programmes
+                    .currentReference()
+                    ?.takeIf { it.owner() == StrengthProgrammingRepository.Owner.AUTHORED }
+                    ?.let { programmes.programme(it.id(), it.revision()) }
+                    ?.settings()
+                    ?.frequency(),
             protectedWorkoutIds = baseReview?.let { programmeProtectedIds(it) } ?: emptySet(),
             baseProgramme = baseReview?.programme(),
             accepted = preserved != null && preserved == value.draft?.programme(),
@@ -297,6 +309,85 @@ class SharedStrengthGenerationCoordinator(
                 notice = "Changes to future workouts saved for you to review.",
             )
         }
+
+    private fun temporaryInputs(review: StrengthProgrammingRepository.RevisionReview) =
+        TemporaryChange.Inputs(
+            today(),
+            now(),
+            programmeProtectedIds(review),
+            exclusions.exclusions().map { it.exerciseId() }.toSet() +
+                user.choices().filter { it.archived() }.map { it.exerciseId() },
+            user
+                .choices()
+                .filter { it.favourite() && !it.archived() }
+                .map { it.exerciseId() }
+                .toSet(),
+            programmes.customExercises().associate { it.exercise().id()!! to it.equipment() },
+            goals.goals().active.mapNotNull { it.exerciseId }.toSet(),
+            if (focus.load() != PrimaryFocus.STRENGTH)
+                coaching
+                    .current()
+                    ?.plan()
+                    ?.workouts()
+                    .orEmpty()
+                    .filter { RunConflicts.demanding(it.category()) }
+                    .map { it.date() }
+                    .toSet()
+            else emptySet(),
+        )
+
+    /** 0.41: a preview of a few different weeks. Nothing changes until it is started. */
+    fun prepareTemporary(wish: TemporaryChange.Wish, done: () -> Unit) =
+        command(done) { before ->
+            val expected = before.current ?: error("Start a programme first.")
+            val review = programmes.reviewRevision(expected)
+            val made =
+                TemporaryChange.propose(review.programme(), wish, temporaryInputs(review))
+            saveTemporary(before, expected, made.proposal, made.summary.joinToString(" "))
+        }
+
+    /** A preview with the original workouts of the last temporary change put back. */
+    fun prepareTemporaryUndo(done: () -> Unit) =
+        command(done) { before ->
+            val expected = before.current ?: error("Start a programme first.")
+            val review = programmes.reviewRevision(expected)
+            val proposal =
+                temporaryUndo(review) ?: error("There is nothing left to put back.")
+            saveTemporary(
+                before,
+                expected,
+                proposal,
+                "The original workouts are back in this preview. Finished workouts stay as they are.",
+            )
+        }
+
+    private fun saveTemporary(
+        before: StrengthGenerationState,
+        expected: StrengthProgrammingRepository.Reference,
+        proposal: StrengthProgrammeEditor.Proposal,
+        notice: String,
+    ): StrengthGenerationState {
+        val draft =
+            ConcreteStrengthProgrammeDraft(id(), 1, expected, proposal.proposed(), emptyList())
+        repository.save(draft, 0)
+        return before.copy(draft = draft, notice = notice)
+    }
+
+    private fun temporaryUndo(
+        review: StrengthProgrammingRepository.RevisionReview
+    ): StrengthProgrammeEditor.Proposal? {
+        val current = review.programme()
+        var version = current
+        repeat(TemporaryChange.REVISIONS_BACK) {
+            if (version.parentRevision() == 0) return null
+            val parent =
+                programmes.programme(version.id(), version.parentRevision()) ?: return null
+            if (TemporaryChange.isTemporary(version))
+                return TemporaryChange.undo(current, version, parent, temporaryInputs(review))
+            version = parent
+        }
+        return null
+    }
 
     fun generate(
         name: String,
