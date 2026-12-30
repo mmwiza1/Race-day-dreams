@@ -87,8 +87,25 @@ class RunSummaryPresentationTest {
                 it(layouts)
             }
             val layout = layouts.single()
-            assertFalse("Cut at text x$size", layout.hasVisualOverflow)
-            assertEquals(layout.layoutInput.text.length, layout.getLineEnd(layout.lineCount - 1))
+            val text = layout.layoutInput.text.text
+            val space = words.fetchSemanticsNode().size
+            assertEquals(text.length, layout.getLineEnd(layout.lineCount - 1))
+            assertTrue(
+                "Lower part cut at text x$size",
+                layout.getLineBottom(layout.lineCount - 1) <= space.height + 1f,
+            )
+            for (line in 0 until layout.lineCount) {
+                assertFalse("Shortened at text x$size", layout.isLineEllipsized(line))
+                assertTrue(
+                    "Wider than its place at text x$size",
+                    layout.getLineRight(line) <= space.width + 1f,
+                )
+                val end = layout.getLineEnd(line)
+                assertTrue(
+                    "A word is split at text x$size",
+                    end == text.length || text[end - 1] == ' ',
+                )
+            }
         }
     }
 

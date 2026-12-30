@@ -20,9 +20,18 @@ public final class StrengthProgrammingJsonTest extends AndroidTestCase {
                 var plan = plan(goal, experience);
                 assertEquals(
                         plan, StrengthProgrammingJson.read(StrengthProgrammingJson.write(plan)));
+                // 0.41: the steady aims have no harder block near the end, and eight main weeks
+                // (experienced) are two blocks of four.
+                boolean steady =
+                        EnumSet.of(
+                                        GymProgramme.Goal.MOBILITY,
+                                        GymProgramme.Goal.BALANCE,
+                                        GymProgramme.Goal.MAINTAIN)
+                                .contains(goal);
                 int expectedBlocks =
-                        experience == GymProgramme.Experience.BEGINNER
-                                        && goal != GymProgramme.Goal.STRENGTH
+                        steady && experience != GymProgramme.Experience.EXPERIENCED
+                                        || experience == GymProgramme.Experience.BEGINNER
+                                                && goal != GymProgramme.Goal.STRENGTH
                                 ? 3
                                 : 4;
                 assertEquals(expectedBlocks, plan.blocks().size());
