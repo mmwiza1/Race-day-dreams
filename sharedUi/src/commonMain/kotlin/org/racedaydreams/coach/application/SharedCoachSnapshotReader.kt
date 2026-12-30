@@ -259,6 +259,8 @@ class SharedCoachSnapshotReader(
                         coaching.proposals().filter { it.baseVersionId() == currentPlan?.id() },
                     strengthPlannedDates = sources.strengthLinks(),
                     strengthSessions = strength,
+                    imports = sources.imports().associateBy { it.id },
+                    savedWorkouts = sources.savedWorkouts(),
                     partialStrengthSessions = sources.partialStrengthSessionIds(),
                     exercises = coaching.exercises(),
                     runResponses = responses,

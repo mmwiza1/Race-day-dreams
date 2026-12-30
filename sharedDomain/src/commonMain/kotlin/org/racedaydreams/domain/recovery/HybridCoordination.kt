@@ -11,6 +11,8 @@ import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseMetadata.BodyArea
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.domain.wellbeing.AcceptedAdjustment.Option
+import org.racedaydreams.domain.workouts.ImportedWorkout
+import org.racedaydreams.domain.workouts.WorkoutFocus
 
 /**
  * 0.30: how running, strength and climbing share a week. It adds no fatigue score and never
@@ -177,8 +179,18 @@ object HybridCoordination {
             copy(demands = demands + Demand.LOWER_BODY + Demand.HIGH_INTENSITY)
         else this
 
-    fun strength(session: StrengthSession): Session {
+    /** [import] is what a health app and the athlete said about it, when it came from one. */
+    fun strength(session: StrengthSession, import: ImportedWorkout? = null): Session {
         val date = CalendarDates.atOffset(session.startedAt(), session.offset())
+        if (session.exercises().isEmpty() && session.blocks().isEmpty())
+            return Session(
+                Sport.STRENGTH,
+                session.id(),
+                date,
+                import?.chosenKind?.label ?: "Strength workout",
+                undetailed(session.rpe(), import),
+                done = true,
+            )
         val sets =
             session.exercises().map { block ->
                 block.exercise() to
@@ -186,8 +198,29 @@ object HybridCoordination {
             }
         return strength(session.id(), date, "Strength workout", sets)
             .with(session.blocks().filter { it.outcome != BlockOutcome.SKIPPED }.map { it.block })
-            .copy(done = true)
+            .let {
+                val open = session.remembered().isNotEmpty() && it.demands.isEmpty()
+                it.copy(done = true, demands = if (open) setOf(Demand.GENERAL) else it.demands)
+            }
     }
+
+    /**
+     * 0.42: training happened, but not what it consisted of. It is neither heavy leg work nor rest
+     * unless the athlete says how hard it was and which muscles it was for.
+     */
+    private fun undetailed(effort: Double?, import: ImportedWorkout?): Set<Demand> {
+        if (effort != null && effort <= LIGHT_EFFORT) return emptySet()
+        val out = mutableSetOf(Demand.GENERAL)
+        if (effort == null || effort < HARD_EFFORT) return out
+        val focus = import?.answers?.focus
+        if (focus == WorkoutFocus.LOWER || focus == WorkoutFocus.FULL) out += Demand.LOWER_BODY
+        if (focus == WorkoutFocus.UPPER || focus == WorkoutFocus.FULL) out += Demand.UPPER_BODY
+        if (import?.chosenKind?.conditioning == true) out += Demand.HIGH_INTENSITY
+        return out
+    }
+
+    private const val LIGHT_EFFORT = 4.0
+    private const val HARD_EFFORT = 7.0
 
     /**
      * Climbing always uses the grip and upper body. A harder grade or more attempts is not read as

@@ -945,13 +945,14 @@ internal fun ReportRecentWorkouts(
             )
         for (workout in report.recent) DashboardRow(
             title =
-                workout.exerciseNames.take(3).joinToString(", ") +
+                workout.exerciseNames.take(3).joinToString(", ").ifEmpty { "Strength workout" } +
                     if (workout.exerciseNames.size > 3) " +${workout.exerciseNames.size - 3}"
                     else "",
             detail =
                 listOfNotNull(
                         format.friendlyDate(workout.date),
-                        plural(workout.workingSets, "working set"),
+                        if (workout.workingSets == 0) "No sets recorded"
+                        else plural(workout.workingSets, "working set"),
                         workout.durationMinutes?.let(format::minutes),
                     )
                     .joinToString(" · "),

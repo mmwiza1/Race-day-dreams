@@ -73,6 +73,12 @@ interface CoachSnapshotSources {
 
     fun strengthLinks(): Map<String, LocalDate>
 
+    /** 0.42: gym workouts from the health app, without their measurements. */
+    fun imports(): List<org.racedaydreams.domain.workouts.ImportedWorkout> = emptyList()
+
+    /** 0.42: gym workouts saved for another day. */
+    fun savedWorkouts(): List<org.racedaydreams.domain.strength.GymWorkoutDefinition> = emptyList()
+
     /** UX26-013: finished strength workouts saved as partially completed (finished early). */
     fun partialStrengthSessionIds(): Set<String> = emptySet()
 

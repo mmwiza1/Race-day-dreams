@@ -23,22 +23,22 @@ Checked before the merge. **Done** needs a proof; anything else needs the owner'
 | D5 | Foreground-only refusals recover | done | Marker kept, tried again after 2 minutes on the next opening; no background permission |
 | E1 | iPhone equivalent; only readings attached to the workout | done | `HealthKitGymSource`: samples attached to the workout, or by the same source strictly during it. Compiled here; runs on Apple in K |
 | E2 | Signing and both iPhone files unchanged | open |  |
-| F1 | Add exercise details in the present form, all listed measurements | open |  |
-| F2 | All block formats; saved or planned workout as a start, never as done | open |  |
-| F3 | Partial details without invented results | open |  |
-| F4 | Draft survives; no duplicates on retry | open |  |
-| G1 | Measurements shown clearly, active and total calories apart | open |  |
-| G2 | Cards only where they say something, swipe and buttons | open |  |
-| G3 | Heart rate limits respected and explained | open |  |
-| G4 | Heart rate per part only with real times | open |  |
-| G5 | Same analytics as native workouts | open |  |
-| H1 | Suggested plan link, confirm, change, remove | open |  |
-| H2 | Four kinds of completeness kept apart | open |  |
-| H3 | Recovery with uncertainty; optional effort and focus | open |  |
-| H4 | Duplicates in the five listed cases | open |  |
-| H5 | No circular writing | open |  |
-| I1 | Present screens, no new tab; source shown | open |  |
-| I2 | Settings: choice, permissions, state, limits | open |  |
+| F1 | Add exercise details in the present form, all listed measurements | done | `HistoricalStrengthFormTest`; the same form as other past workouts |
+| F2 | All block formats; saved or planned workout as a start, never as done | done | `HistoricalStarts`, `HistoricalBlocks`; a start only fills a reminder list |
+| F3 | Partial details without invented results | done | `RememberedExercise`: never a set, record or volume; `ImportedWorkoutsContract` |
+| F4 | Draft survives; no duplicates on retry | done | Draft store tests; saving twice and saving after a source deletion each give one workout |
+| G1 | Measurements shown clearly, active and total calories apart | done | `ImportedWorkoutSection`; unknown values are left out, never zero |
+| G2 | Cards only where they say something, swipe and buttons | done | `GymAnalysis` uses the run cards; no card without data |
+| G3 | Heart rate limits respected and explained | done | Shown beside the chart; heart rate is read by no coaching rule |
+| G4 | Heart rate per part only with real times | done | `WorkoutAnalysisTest`: only parts timed by the watch |
+| G5 | Same analytics as native workouts | done | Same `StrengthSession`, `StrengthVolume` and `DashboardAnalytics` |
+| H1 | Suggested plan link, confirm, change, remove | done | `ImportedPlanMatch`, `linkImported`; `WorkoutAnalysisTest` |
+| H2 | Four kinds of completeness kept apart | done | `WorkoutDetail`; `WorkoutAnalysisTest` |
+| H3 | Recovery with uncertainty; optional effort and focus | done | `HybridCoordination`, `TrainingRecovery`, `GymPattern`; `WorkoutAnalysisTest` |
+| H4 | Duplicates in the five listed cases | done | `ImportedWorkoutsContract`, `GymImport042Test`; questions in history and Health |
+| H5 | No circular writing | done | `ImportedWorkoutsContract`: imports never written; a workout the health app has is not added |
+| I1 | Present screens, no new tab; source shown | done | Home, history, record, Strength, week overview |
+| I2 | Settings: choice, permissions, state, limits | done | `GymImportPanel` under Health and recovery on both phones |
 | I3 | Accessibility list | open |  |
 | J1 | Release reconciliation in the gate | open |  |
 | J2 | Patch release principle | open |  |

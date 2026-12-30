@@ -69,6 +69,10 @@ data class CoachUiState(
     val proposals: List<AdjustmentProposal> = emptyList(),
     val strengthPlannedDates: Map<String, LocalDate> = emptyMap(),
     val strengthSessions: List<StrengthSession> = emptyList(),
+    /** 0.42: gym workouts from the health app, as described there and by the athlete. */
+    val imports: Map<String, org.racedaydreams.domain.workouts.ImportedWorkout> = emptyMap(),
+    /** 0.42: the athlete's saved gym workouts. */
+    val savedWorkouts: List<org.racedaydreams.domain.strength.GymWorkoutDefinition> = emptyList(),
     /** UX26-013: IDs of strength workouts saved as partially completed. */
     val partialStrengthSessions: Set<String> = emptySet(),
     val exercises: List<StrengthExercise> = StrengthExercise.starters(),

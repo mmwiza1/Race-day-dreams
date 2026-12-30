@@ -39,6 +39,8 @@ data class PastBlockEntry(
     val transitions: String = "",
     /** Positions of the draft's exercises that were in the block. */
     val exercises: Set<Int> = emptySet(),
+    /** False until the athlete says how a planned block ended. */
+    val answered: Boolean = true,
 )
 
 /** 0.34: blocks of a workout entered or corrected afterwards. Pure rules, shared by the form. */
@@ -46,7 +48,31 @@ object HistoricalBlocks {
     /** Blocks whose exercises carry targets were prescribed; only their results can change. */
     fun prescribed(record: BlockRecord): Boolean = record.stations.any { it.target() != null }
 
-    fun entry(record: BlockRecord, groups: List<StrengthSession.ExerciseSets>): PastBlockEntry {
+    /** 0.42: a planned block as a start. How it went is left for the athlete to say. */
+    fun planned(
+        block: WorkoutBlock,
+        outline: GymWorkoutDefinition,
+        exercises: List<StrengthExercise>,
+    ): PastBlockEntry {
+        val own =
+            outline.slots().filter { it.id() in block.slotIds }.map { it.exercise().id() }.toSet()
+        return PastBlockEntry(
+            block.title,
+            block.kind,
+            clockText(block.seconds),
+            block.rounds?.toString().orEmpty(),
+            clockText(block.workSeconds),
+            clockText(block.restSeconds),
+            exercises = exercises.indices.filter { exercises[it].id() in own }.toSet(),
+            answered = false,
+        )
+    }
+
+    fun entry(
+        record: BlockRecord,
+        groups: List<StrengthSession.ExerciseSets>,
+        remembered: List<StrengthExercise> = emptyList(),
+    ): PastBlockEntry {
         val block = record.block
         return PastBlockEntry(
             block.title,
@@ -64,7 +90,14 @@ object HistoricalBlocks {
             record.partialRepetitions?.toString().orEmpty(),
             clockText(record.elapsedSeconds?.toInt()),
             clockText(record.transitionSeconds),
-            groups.indices.filter { i -> groups[i].sets().any { it.id() in record.setIds } }.toSet(),
+            groups.indices
+                .filter { i -> groups[i].sets().any { it.id() in record.setIds } }
+                .toSet() +
+                remembered.indices
+                    .filter { i ->
+                        record.stations.any { it.exercise().id() == remembered[i].id() }
+                    }
+                    .map { groups.size + it },
         )
     }
 
@@ -78,7 +111,10 @@ object HistoricalBlocks {
         groups: List<StrengthSession.ExerciseSets>,
         others: List<BlockRecord>,
         newId: () -> String,
+        /** 0.42: exercises without sets, counted on after [groups] in [PastBlockEntry]. */
+        remembered: List<StrengthExercise> = emptyList(),
     ): BlockRecord {
+        require(entry.answered) { "Say how this block ended." }
         val rounds = whole(entry.rounds, "rounds done")
         val partial = whole(entry.partial, "reps of the unfinished round")
         val elapsed = time(entry.elapsed, "time taken")
@@ -111,7 +147,10 @@ object HistoricalBlocks {
         require(entry.title.isNotBlank()) { "Name the block, for example “Block 1”." }
         val taken = others.flatMap { it.setIds }.toSet()
         val own = entry.exercises.sorted().mapNotNull(groups::getOrNull)
-        require(own.isNotEmpty()) { "Choose the exercises that were in this block." }
+        val bare = entry.exercises.sorted().mapNotNull { remembered.getOrNull(it - groups.size) }
+        require(own.isNotEmpty() || bare.isNotEmpty()) {
+            "Choose the exercises that were in this block."
+        }
         require(own.none { group -> group.sets().any { it.id() in taken } }) {
             "One of these exercises is already in another block."
         }
@@ -119,10 +158,9 @@ object HistoricalBlocks {
         val kind = entry.kind
         val interval = intervals(kind)
         val stations =
-            own.map { group ->
-                val kept =
-                    original?.stations?.firstOrNull { it.exercise() == group.exercise() }?.id()
-                GymWorkoutDefinition.Slot(kept ?: newId(), group.exercise(), null, null)
+            (own.map { it.exercise() } + bare).map { exercise ->
+                val kept = original?.stations?.firstOrNull { it.exercise() == exercise }?.id()
+                GymWorkoutDefinition.Slot(kept ?: newId(), exercise, null, null)
             }
         // The same exercise twice in one block still needs two identities.
         val unique =
@@ -261,7 +299,7 @@ internal fun HistoricalBlockSection(form: HistoricalStrengthForm, enabled: Boole
         }
         OutlinedButton(
             onClick = { editing = "" },
-            enabled = enabled && form.groups.isNotEmpty() && blocks.size < 20,
+            enabled = enabled && form.blockExercises.isNotEmpty() && blocks.size < 20,
             modifier = Modifier.heightIn(min = 48.dp).testTag("past-block-add"),
         ) {
             Text("Add a block")
@@ -282,8 +320,9 @@ private fun PastBlockDialog(
 ) {
     var entry by remember {
         mutableStateOf(
-            original?.let { HistoricalBlocks.entry(it, form.groups) }
-                ?: PastBlockEntry(title = "Block ${count + 1}")
+            original?.let {
+                HistoricalBlocks.entry(it, form.groups, form.remembered.map { r -> r.exercise })
+            } ?: PastBlockEntry(title = "Block ${count + 1}")
         )
     }
     var problem by remember { mutableStateOf<String?>(null) }
@@ -301,6 +340,23 @@ private fun PastBlockDialog(
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
                 problem?.let { SemanticCard(Tile.Warning) { Text(it) } }
+                val outline = form.outline
+                if (original == null && outline?.structure() != null) {
+                    Text("Start from a planned block", style = MaterialTheme.typography.labelLarge)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        outline.structure()!!.blocks.forEach { block ->
+                            OutlinedButton({
+                                entry =
+                                    HistoricalBlocks.planned(block, outline, form.blockExercises)
+                            }) {
+                                Text(block.title)
+                            }
+                        }
+                    }
+                }
                 if (!fixed) {
                     Entry("Name", entry.title, KeyboardType.Text) {
                         entry = entry.copy(title = it.take(60))
@@ -353,8 +409,8 @@ private fun PastBlockDialog(
                             }
                     }
                     Text("Exercises in this block", style = MaterialTheme.typography.labelLarge)
-                    form.groups.forEachIndexed { index, group ->
-                        BlockCheck(group.exercise().name(), index in entry.exercises, true) {
+                    form.blockExercises.forEachIndexed { index, exercise ->
+                        BlockCheck(exercise.name(), index in entry.exercises, true) {
                             entry =
                                 entry.copy(
                                     exercises =
@@ -379,8 +435,8 @@ private fun PastBlockDialog(
                         }
                         .forEach { option ->
                             CoachFilterChip(
-                                option == entry.outcome,
-                                { entry = entry.copy(outcome = option) },
+                                entry.answered && option == entry.outcome,
+                                { entry = entry.copy(outcome = option, answered = true) },
                                 { Text(option.label) },
                             )
                         }
@@ -405,7 +461,7 @@ private fun PastBlockDialog(
                 val runs =
                     original?.stations?.any { BlockParts.isRun(it) } == true ||
                         entry.exercises.any {
-                            RunSegment.matches(form.groups.getOrNull(it)?.exercise()?.id())
+                            RunSegment.matches(form.blockExercises.getOrNull(it)?.id())
                         }
                 if (runs && original?.segments.isNullOrEmpty())
                     Entry(

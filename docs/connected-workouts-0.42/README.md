@@ -7,10 +7,13 @@
 | A Reconciliation, research, architecture | Done |
 | B Coaching corrections | Done: [what changed](COACHING.md) |
 | C Model, storage, backup | Done: storage 28, backup 21, tested on real SQLite |
-| D Android import | Done: [how it works and what is proven](IMPORT.md). The switch in Settings comes with I |
+| D Android import | Done: [how it works and what is proven](IMPORT.md). The switch is under Health and recovery |
 | E iPhone import | Done in code and compiled; its tests run on Apple in K |
-| F Adding exercise details | Next |
-| G to K | Not started |
+| F Adding exercise details | Done |
+| G Measurements and analysis | Done |
+| H Plan links, recovery, duplicates, writing back | Done |
+| I Screens and settings | Built on both phones; accessibility check next |
+| J, K | Not started |
 
 ## 0.41, set right
 

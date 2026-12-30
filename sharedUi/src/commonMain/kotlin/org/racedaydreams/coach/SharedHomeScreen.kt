@@ -120,6 +120,7 @@ private fun RunningTodayScreen(
         { presentation.dateOf?.invoke(it)?.let(presentation.shortDate) ?: "earlier" },
         openUnfinished,
     )
+    org.racedaydreams.coach.health.RecentImportCard(state, currentDate, quick)
     val today = state.currentPlan?.plan()?.workouts()?.firstOrNull { it.date() == currentDate }
     val completed =
         today != null &&

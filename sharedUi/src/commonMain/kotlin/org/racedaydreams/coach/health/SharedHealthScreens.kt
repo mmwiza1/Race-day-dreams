@@ -38,6 +38,8 @@ class HealthScreenActions(
     val zone: LocalZone,
     /** Null where nothing can be added to the health app. */
     val export: HealthExportActions? = null,
+    /** 0.42: gym workouts recorded by a watch or another app. */
+    val gym: GymImportActions? = null,
 )
 
 private enum class HealthGroup(
@@ -135,6 +137,16 @@ fun SharedHealthOverview(
         }
     }
     HealthAccessPanel(state, actions)
+    actions.gym?.let {
+        GymImportPanel(
+            it,
+            actions.provider,
+            actions.hidesRefusal,
+            actions.manage,
+            actions.moment,
+            presentation.friendlyDate,
+        )
+    }
     actions.export?.let { HealthExportPanel(actions.provider, it) }
     QuietNote(CONTEXT_NOTE)
 }

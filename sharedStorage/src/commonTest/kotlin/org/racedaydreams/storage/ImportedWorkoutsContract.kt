@@ -270,4 +270,45 @@ abstract class ImportedWorkoutsContract {
         assertEquals(listOf("a"), imports.all().map { it.recordId })
         assertNull(imports.state())
     }
+
+    @Test
+    fun savingDetailsTwiceGivesOneWorkoutAndRemovingThemKeepsTheImport() = using {
+        receive(watch("a"))
+        val import = imports.all().single()
+        coaching.saveStrength(details(import, 60.0))
+        coaching.saveStrength(details(import, 80.0))
+        val session = coaching.strength().single()
+        assertEquals(80.0, session.exercises().single().sets().single().kilograms())
+        assertEquals(1, session.remembered().size)
+        // What is only remembered is never a set: one working set, not four.
+        assertEquals(1, WorkoutAnalysis.muscles(session).sumOf { it.sets }.toInt())
+        coaching.deleteStrength(import.id)
+        assertTrue(coaching.strength().single().exercises().isEmpty())
+    }
+
+    @Test
+    fun aWorkoutTheHealthAppAlreadyHasIsNotWrittenThere() = using {
+        receive(watch("a"))
+        val import = imports.all().single()
+        coaching.saveStrength(native(details(import), "mine"))
+        val exports = SqliteHealthExports(db) { now }
+        assertTrue(exports.workouts().any { it.id.contains("mine") })
+        imports.answer(
+            import.id,
+            ImportedAnswers(sameAs = WorkoutTwin(WorkoutTwin.Kind.STRENGTH, "mine")),
+        )
+        assertTrue(exports.workouts().isEmpty())
+    }
+
+    @Test
+    fun detailsSavedAfterTheSourceIsGoneAreKeptOnce() = using {
+        receive(watch("a"))
+        val typed = details(imports.all().single())
+        receive(removed = setOf("a"))
+        assertTrue(imports.all().isEmpty())
+        repeat(2) { coaching.saveStrength(typed) }
+        val kept = coaching.strength().single()
+        assertFalse(ImportedWorkouts.owns(kept.id()!!))
+        assertEquals(typed.exercises(), kept.exercises())
+    }
 }

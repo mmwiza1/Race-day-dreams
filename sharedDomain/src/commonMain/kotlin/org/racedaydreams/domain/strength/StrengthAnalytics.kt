@@ -65,6 +65,17 @@ object StrengthAnalytics {
 
     @JvmStatic
     fun context(session: StrengthSession): Context {
+        // 0.42: which muscles worked is unknown, which is neither light nor hard leg work.
+        if (session.exercises().isEmpty())
+            return Context(
+                null,
+                session.rpe().let {
+                    if (it == null) "Effort not recorded"
+                    else if (it >= 7) "Hard" else if (it <= 3) "Light" else "Moderate"
+                },
+                null,
+                Immutable.list("No sets are recorded, so nothing is assumed about your muscles."),
+            )
         var lower = 0
         var upper = 0
         val sessionEffort = session.rpe()

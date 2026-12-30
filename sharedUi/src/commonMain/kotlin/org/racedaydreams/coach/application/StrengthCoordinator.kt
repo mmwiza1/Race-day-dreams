@@ -12,6 +12,7 @@ import org.racedaydreams.domain.strength.StrengthProgrammingRepository
 import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
+import org.racedaydreams.domain.workouts.ImportedWorkouts
 import org.racedaydreams.storage.SqliteCoachingContext
 import org.racedaydreams.storage.SqliteStrengthChoices
 
@@ -170,14 +171,43 @@ class StrengthCoordinator(
 
     fun deleteStrength(id: String, onSuccess: () -> Unit = {}) =
         operations.submit(
-            "Strength workout removed; PB history has been recalculated.",
+            if (ImportedWorkouts.owns(id)) "Exercise details removed. The workout itself stays."
+            else "Strength workout removed; PB history has been recalculated.",
             onSuccess,
         ) {
             coaching.transaction(
                 object : CoachingTransaction {
                     override fun run() {
                         coaching.deleteStrength(id)
+                        // 0.42: the workout from the health app is still there, and still planned.
+                        if (!ImportedWorkouts.owns(id)) development.deleteStrengthLink(id)
+                    }
+                }
+            )
+        }
+
+    /**
+     * 0.42: the athlete says which planned session an imported workout was, or that it was none.
+     */
+    fun linkImported(id: String, workoutId: String?) =
+        operations.submit(
+            if (workoutId == null) "No longer linked to your programme."
+            else "Linked. The planned exercises are not marked as done."
+        ) {
+            coaching.transaction(
+                object : CoachingTransaction {
+                    override fun run() {
+                        require(ImportedWorkouts.owns(id))
                         development.deleteStrengthLink(id)
+                        if (workoutId == null) return
+                        val reference = requireNotNull(programming.currentReference())
+                        val planned =
+                            programming
+                                .programme(reference.id(), reference.revision())
+                                ?.workouts()
+                                ?.firstOrNull { it.id() == workoutId }
+                        requireNotNull(planned) { "This planned session changed. Choose again." }
+                        development.linkGym(id, planned.date(), reference.key(), planned.id())
                     }
                 }
             )

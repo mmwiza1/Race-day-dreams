@@ -105,7 +105,13 @@ object TrainingRecovery {
                 )
                     demanding++
             }
-            if (working == 0 && !(conditioned && session.rpe() != null)) continue
+            // 0.42: an imported workout without details counts by its effort, or stays unknown.
+            val undetailed = session.exercises().isEmpty() && session.blocks().isEmpty()
+            if (undetailed && session.rpe() == null) {
+                unknownEffort++
+                continue
+            }
+            if (working == 0 && !undetailed && !(conditioned && session.rpe() != null)) continue
             val recordedEffort = session.rpe() != null || effort > 0
             if (recordedEffort) knownEffort++ else unknownEffort++
             val exposure =

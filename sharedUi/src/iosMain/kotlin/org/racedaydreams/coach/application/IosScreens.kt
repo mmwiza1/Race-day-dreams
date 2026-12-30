@@ -20,18 +20,21 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.toLocalDateTime
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.activity.SharedShoesScreen
+import org.racedaydreams.coach.health.ImportedText
 import org.racedaydreams.coach.health.appleHealthStatusText
 import org.racedaydreams.coach.strength.SharedHistoricalPbScreen
 import org.racedaydreams.coach.strength.SharedHistoricalStrengthForm
 import org.racedaydreams.coach.strength.SharedStrengthAnalyticsScreen
 import org.racedaydreams.coach.strength.SharedStrengthRecordsScreen
 import org.racedaydreams.coach.strength.SharedTrainingRecoveryContent
+import org.racedaydreams.coach.strength.historicalStarts
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.presentation.AthleteLanguage
 import org.racedaydreams.domain.presentation.BackupText
 import org.racedaydreams.domain.presentation.CalendarData
 import org.racedaydreams.domain.settings.PrimaryFocus
 import org.racedaydreams.domain.strength.StrengthMeasurementPolicy
+import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.health.body.BodyMetric
 import org.racedaydreams.recording.AppleRecordingClock
 import org.racedaydreams.reminders.KotlinxReminderCalendar
@@ -230,6 +233,7 @@ internal fun IosRouteScreen(
                         id,
                         edit = { nav.open(IosRoute.StrengthLog(id)) },
                         openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
+                        session = session,
                     ) {
                         nav.back()
                     }
@@ -649,6 +653,7 @@ internal fun IosRouteScreen(
                 route.activityId,
                 edit = { nav.open(IosRoute.StrengthLog(route.activityId)) },
                 openExercise = { nav.open(IosRoute.ExerciseProgress(it)) },
+                session = session,
             ) {
                 nav.back()
             }
@@ -739,6 +744,20 @@ internal fun IosRouteScreen(
                                     }
                                 },
                             draft = draft,
+                            source =
+                                state.imports[editing?.id()]?.let {
+                                    ImportedText.summary(it, AppleCalendarDates::label)
+                                },
+                            starts =
+                                remember(state.gymProgramme, state.savedWorkouts, editing) {
+                                    state.historicalStarts(
+                                        editing?.let {
+                                            CalendarDates.atOffset(it.startedAt(), it.offset())
+                                        } ?: route.plannedDate ?: AppleCalendarDates.today(),
+                                        editing?.id(),
+                                    )
+                                },
+                            dateLabel = AppleCalendarDates::label,
                         )
                     }
                 }
@@ -800,6 +819,8 @@ private fun IosHome(
             open = { route ->
                 nav.open(
                     when {
+                        route.startsWith("strength/source/") ->
+                            IosRoute.StrengthRecord(route.removePrefix("strength/source/"))
                         route == "gym" || route == "gym-programme-templates" -> IosRoute.Programmes
                         route == "exercises" || route == "strength/pbs" -> IosRoute.Exercises
                         route.startsWith("history") -> IosRoute.StrengthHistory
@@ -876,6 +897,8 @@ internal fun iosQuickRoute(state: CoachUiState, route: String): IosRoute? =
         route == "calendar" -> IosRoute.Calendar()
         route == "gym-programme-templates" -> IosRoute.Programmes
         route == "bouldering" -> IosRoute.Bouldering
+        route.startsWith("strength/source/") ->
+            IosRoute.StrengthRecord(route.removePrefix("strength/source/"))
         route.startsWith("activity/") -> IosRoute.Activity(route.removePrefix("activity/"))
         route.startsWith("gym/session/") -> {
             IosRoute.Calendar(strengthId = route.removePrefix("gym/session/"))

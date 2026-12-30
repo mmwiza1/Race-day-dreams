@@ -70,7 +70,7 @@ fun HealthExportPanel(provider: String, actions: HealthExportActions) {
         WhyDetails(
             "Only workouts you finish after turning this on are added: the type, start and end, and a run's distance. Heart rate, calories and routes are never added. " +
                 "If you correct or delete a workout here, its copy in $provider is corrected or deleted too. Imported runs are never added back, and this app never changes what other apps saved. " +
-                "If a watch also records the same strength or climbing session, $provider will show both.",
+                "If a watch also records the same strength or climbing session, $provider will show both, unless you imported it here first and said it is the same workout.",
             "How this works",
         )
     }

@@ -65,6 +65,22 @@ fun RecordedWorkout(
             )
             outside.forEach { sets(it) }
         }
+        val remembered = session.remembered()
+        if (remembered.isNotEmpty()) {
+            Text(
+                "Also done",
+                style = MaterialTheme.typography.titleMedium,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(
+                "Not every set is known, so these do not count for records, volume or progress.",
+                style = MaterialTheme.typography.bodySmall,
+            )
+            for (entry in remembered) {
+                Text(entry.exercise.name(), style = MaterialTheme.typography.titleSmall)
+                Text(rememberedText(entry, mass), style = MaterialTheme.typography.bodyMedium)
+            }
+        }
     }
 }
 
