@@ -29,7 +29,9 @@ tap:Gym now
 stap:Build my own workout
 stap:Workout name
 type:Audit legs
+wait:1
 hide
+wait:2
 stap:Add exercise
 stap:Back Squat
 wait:1

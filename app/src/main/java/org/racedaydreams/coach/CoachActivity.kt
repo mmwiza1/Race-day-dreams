@@ -117,6 +117,8 @@ class CoachActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        // The full-phone page must not open the database, which this check reads (C1-35).
+        if (!::model.isInitialized) return
         // At most a daily check, only for builds signed with the release key; never a background
         // job.
         org.racedaydreams.update.AppUpdateCoordinator.get(this).onAppStarted()

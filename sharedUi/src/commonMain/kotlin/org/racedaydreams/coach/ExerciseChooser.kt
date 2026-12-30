@@ -54,54 +54,65 @@ fun ExerciseChooser(
     val dragged by list.interactionSource.collectIsDraggedAsState()
     LaunchedEffect(dragged) { if (dragged) focus.clearFocus() }
     LaunchedEffect(query) { list.scrollToItem(0) }
-    Column(
-        modifier.fillMaxSize().imePadding().padding(horizontal = CoachSpace.Screen),
-        verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
-    ) {
-        Row(
-            Modifier.fillMaxWidth().padding(top = CoachSpace.Related),
-            verticalAlignment = Alignment.CenterVertically,
+    BoxWithConstraints(modifier.fillMaxSize().imePadding()) {
+        // On a very small screen the keyboard left no room for a single result. The title gives way
+        // while typing; it comes back with the first drag of the list, which closes the keyboard.
+        val roomForTitle = maxHeight >= ROOM_FOR_TITLE
+        Column(
+            Modifier.fillMaxSize().padding(horizontal = CoachSpace.Screen),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Related),
         ) {
-            Text(
-                title,
-                Modifier.weight(1f).semantics { heading() },
-                style = MaterialTheme.typography.titleLarge,
-            )
-            TextButton(onClick = onDismiss, modifier = Modifier.heightIn(min = CoachSpace.Touch)) {
-                Text("Cancel")
-            }
-        }
-        CoachExerciseSearch(query) { query = it }
-        LazyColumn(
-            Modifier.weight(1f).fillMaxWidth().testTag("exercise-chooser-list"),
-            state = list,
-            contentPadding = PaddingValues(bottom = CoachSpace.Screen),
-        ) {
-            item(key = "count") {
-                Text(
-                    when {
-                        found.rows.isEmpty() -> "No matching exercises. Try another name."
-                        query.isBlank() ->
-                            "${exerciseCount(found.rows.size)}. Recent and favourites come first."
-                        found.similar ->
-                            "Nothing is spelled like that. ${exerciseCount(found.rows.size, "similar")}:"
-                        else -> exerciseCount(found.rows.size, "matching")
-                    },
-                    Modifier.fillMaxWidth()
-                        .padding(vertical = CoachSpace.Tiny)
-                        .testTag("exercise-chooser-count")
-                        .semantics { liveRegion = LiveRegionMode.Polite },
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                )
-            }
-            items(found.rows, key = { it.id() }) { exercise ->
-                ExerciseChoiceRow(exercise, exercise.id() in excluded) { onChoose(exercise) }
-                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+            if (roomForTitle)
+                Row(
+                    Modifier.fillMaxWidth().padding(top = CoachSpace.Related),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Text(
+                        title,
+                        Modifier.weight(1f).semantics { heading() },
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    TextButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.heightIn(min = CoachSpace.Touch),
+                    ) {
+                        Text("Cancel")
+                    }
+                }
+            CoachExerciseSearch(query) { query = it }
+            LazyColumn(
+                Modifier.weight(1f).fillMaxWidth().testTag("exercise-chooser-list"),
+                state = list,
+                contentPadding = PaddingValues(bottom = CoachSpace.Screen),
+            ) {
+                item(key = "count") {
+                    Text(
+                        when {
+                            found.rows.isEmpty() -> "No matching exercises. Try another name."
+                            query.isBlank() ->
+                                "${exerciseCount(found.rows.size)}. Recent and favourites come first."
+                            found.similar ->
+                                "Nothing is spelled like that. ${exerciseCount(found.rows.size, "similar")}:"
+                            else -> exerciseCount(found.rows.size, "matching")
+                        },
+                        Modifier.fillMaxWidth()
+                            .padding(vertical = CoachSpace.Tiny)
+                            .testTag("exercise-chooser-count")
+                            .semantics { liveRegion = LiveRegionMode.Polite },
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    )
+                }
+                items(found.rows, key = { it.id() }) { exercise ->
+                    ExerciseChoiceRow(exercise, exercise.id() in excluded) { onChoose(exercise) }
+                    HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                }
             }
         }
     }
 }
+
+private val ROOM_FOR_TITLE = 300.dp
 
 /** [ExerciseChooser] over the whole screen. */
 @Composable

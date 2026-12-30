@@ -5,6 +5,16 @@
    "name": "gps",
    "api": 35,
    "walks": "seed g040"
+  },
+  {
+   "name": "drafts",
+   "api": 35,
+   "walks": "seed d040"
+  },
+  {
+   "name": "screens",
+   "api": 35,
+   "walks": "seed e040"
   }
  ]
 }

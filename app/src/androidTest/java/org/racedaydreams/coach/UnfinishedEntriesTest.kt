@@ -124,7 +124,9 @@ class UnfinishedEntriesTest {
         compose.onNodeWithContentDescription("Set 1 options").assertExists()
         compose.onNode(hasSetTextAction() and hasText("7")).assertExists()
         press("Add set")
+        press("Save exercise")
         press("Finish workout")
+        compose.waitUntil(20_000) { saved != null }
         assertEquals(listOf(5, 7), saved!!.exercises().single().sets().map { it.reps() })
         reopen()
         compose.onNodeWithText(NOTICE).assertDoesNotExist()
@@ -223,7 +225,10 @@ class UnfinishedEntriesTest {
     @Test
     fun theFullPhonePageSaysTheTrainingIsSafeAndOffersAnotherTry() {
         var again = 0
-        show { FullPhonePage { again++ } }
+        // The page scrolls by itself, so it is not put inside another scrolling page.
+        compose.setContent {
+            RaceDayTheme(darkTheme = false, dynamicColour = false) { FullPhonePage { again++ } }
+        }
         compose.onNodeWithText("Your training is safe", substring = true).assertExists()
         press("Try again")
         assertEquals(1, again)
