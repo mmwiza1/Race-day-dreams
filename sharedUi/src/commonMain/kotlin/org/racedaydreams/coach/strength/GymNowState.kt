@@ -51,6 +51,10 @@ data class GymBuilderDraft(
     val savedRevision: Int? = null,
     /** 0.34: the blocks and their time; null for an ordinary workout. */
     val structure: WorkoutStructure? = null,
+    /** 0.40: changed, and since then neither saved nor started. Kept when the app is closed. */
+    val unfinished: Boolean = false,
+    /** Opened again with earlier, unfinished work in it. */
+    val resumed: Boolean = false,
 ) {
     fun layout(): WorkoutLayout = WorkoutLayout(slots, structure)
 

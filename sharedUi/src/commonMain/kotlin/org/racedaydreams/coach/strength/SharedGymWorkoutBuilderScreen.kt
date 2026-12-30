@@ -36,14 +36,18 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.racedaydreams.coach.ChartHue
+import org.racedaydreams.coach.CoachCard
 import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachTextInput
@@ -206,6 +210,22 @@ fun SharedGymWorkoutBuilderScreen(
             "Choose the exercises and targets you want. Actual sets are entered when you train.",
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        if (draft.resumed)
+            CoachCard {
+                Text(
+                    "Your unfinished workout is back. Carry on, or start again.",
+                    Modifier.testTag("builder-resumed").semantics {
+                        liveRegion = LiveRegionMode.Polite
+                    },
+                )
+                TextButton(
+                    { confirmReset = true },
+                    Modifier.heightIn(min = 48.dp),
+                    enabled = enabled,
+                ) {
+                    Text("Start again")
+                }
+            }
         if (state.loading) CoachLoading("Loading your workout…")
         state.error?.let { error -> SemanticCard(Tile.Warning) { Text(error) } }
         state.notice?.let { notice -> SemanticCard(Tile.Insight) { Text(notice) } }

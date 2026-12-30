@@ -72,9 +72,11 @@ class CoachActivity : ComponentActivity() {
             setContent {
                 org.racedaydreams.coach.theme.RaceDayTheme {
                     Surface(Modifier.fillMaxSize()) {
-                        FullPhonePage {
-                            finish()
-                            startActivity(intent)
+                        Box(Modifier.safeDrawingPadding()) {
+                            FullPhonePage {
+                                finish()
+                                startActivity(intent)
+                            }
                         }
                     }
                 }

@@ -241,11 +241,13 @@ fun SharedGymNowScreen(
                         }
                     GymOptionTile(
                         "Build my own workout",
-                        "Choose exercises, sets and targets, or a saved structure",
+                        if (state.builder.unfinished)
+                            "Continue ${state.builder.title.ifBlank { "the workout" }}, which you have not finished"
+                        else "Choose exercises, sets and targets, or a saved structure",
                         Glyph.LIST,
                         mutable,
                     ) {
-                        model.builder.newBuilder()
+                        model.builder.openBuilder()
                         onBuild()
                     }
                     GymOptionTile(
@@ -462,7 +464,7 @@ fun SharedGymNowScreen(
                     Text("No favourite workouts on this page yet.")
                     OutlinedButton(
                         onClick = {
-                            model.builder.newBuilder()
+                            model.builder.openBuilder()
                             onBuild()
                         },
                         enabled = mutable,

@@ -98,6 +98,13 @@ class CoachingScreenshotTest {
     @Before
     fun seed() {
         awaitClosedHosts()
+        // Entries another test left unfinished would open its pages differently.
+        InstrumentationRegistry.getInstrumentation()
+            .targetContext
+            .getSharedPreferences(org.racedaydreams.data.TypedDraftStore.NAME, 0)
+            .edit()
+            .clear()
+            .commit()
         fixtureFontScale = shell("settings get system font_scale").trim()
         EveningReminders(context, FeatureStore(context)).cancelAllScheduled()
         SqliteUserPreferencesRepository(context).clear()

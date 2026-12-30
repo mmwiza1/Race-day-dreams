@@ -10,11 +10,6 @@
    "name": "drafts",
    "api": 35,
    "walks": "seed d040"
-  },
-  {
-   "name": "screens",
-   "api": 35,
-   "walks": "seed e040"
   }
  ]
 }

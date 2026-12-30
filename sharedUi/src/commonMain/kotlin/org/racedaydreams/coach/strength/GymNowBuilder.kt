@@ -14,6 +14,13 @@ class GymNowBuilder internal constructor(private val core: GymNowCore) {
         publishBuilder(core.drafts.newBuilderDraft())
     }
 
+    /** Opens the builder: with the work left unfinished there, or else empty (0.40, C1-31). */
+    fun openBuilder() {
+        if (core.mutable.value.busy || core.mutable.value.view?.pending() != null) return
+        val draft = core.mutable.value.builder
+        if (draft.unfinished) publishBuilder(draft.copy(resumed = true)) else newBuilder()
+    }
+
     fun editFavourite(definition: GymWorkoutDefinition) {
         if (core.mutable.value.busy || core.mutable.value.view?.pending() != null) return
         publishBuilder(
@@ -196,7 +203,13 @@ class GymNowBuilder internal constructor(private val core: GymNowCore) {
         core.command(
             onSuccess = {
                 val current = core.mutable.value.builder
-                publishBuilder(current.copy(savedRevision = current.revision))
+                publishBuilder(
+                    current.copy(
+                        savedRevision = current.revision,
+                        unfinished = false,
+                        resumed = false,
+                    )
+                )
                 core.mutable.update {
                     it.copy(
                         notice =
@@ -220,7 +233,10 @@ class GymNowBuilder internal constructor(private val core: GymNowCore) {
         }
 
     fun startBuilder(onReady: () -> Unit) =
-        core.start(onReady) {
+        core.start({
+            publishBuilder(core.mutable.value.builder.copy(unfinished = false, resumed = false))
+            onReady()
+        }) {
             core.coordinator.start(
                 core.newId(),
                 GymExecution.Origin.CUSTOM,
@@ -259,7 +275,12 @@ class GymNowBuilder internal constructor(private val core: GymNowCore) {
                     "Workout draft",
                     next.slots,
                 )
-            publishBuilder(next)
+            publishBuilder(
+                next.copy(
+                    unfinished =
+                        next.slots.isNotEmpty() || next.title.isNotBlank() || next.structure != null
+                )
+            )
             return true
         } catch (error: IllegalArgumentException) {
             core.mutable.update { it.copy(error = error.message) }
@@ -271,6 +292,7 @@ class GymNowBuilder internal constructor(private val core: GymNowCore) {
         core.mutable.update { it.copy(builder = draft, error = null, notice = null) }
         core.retained["gym.builder.title"] = draft.title
         core.retained["gym.builder.saved"] = draft.savedRevision
+        core.retained["gym.builder.unfinished"] = if (draft.unfinished) 1 else null
         if (draft.slots.isNotEmpty())
             core.retained["gym.builder.payload"] =
                 FrozenGymWorkoutJson.encode(

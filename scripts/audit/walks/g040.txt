@@ -20,12 +20,9 @@ shot:g-gps-finish
 maybe:Save recorded run
 wait:4
 shot:g-gps-after
-tab:Home
-stap:Activity calendar
-wait:3
-stap:Recorded run
-wait:5
 shot:g-run-top
+pages:g-run-splits:3
+top
 stap:Pace
 wait:2
 shot:g-run-pace
@@ -51,3 +48,23 @@ wait:2
 stap:By pace
 wait:1
 shot:g-run-route-dark
+== e-programme seed=hybrid android
+tab:Strength
+stap:Create gym programme
+stap:Plan it for me
+wait:1
+stap:Show programme preview
+wait:12
+stap:Start this programme
+wait:2
+tap:Start programme
+wait:4
+relaunch
+wait:2
+tab:Strength
+stap:Gym programme
+wait:2
+shot:e-programme
+stap:Change future workouts
+wait:4
+pages:e-change-future:2

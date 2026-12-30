@@ -60,7 +60,8 @@ internal class GymNowDrafts(
     fun newBuilderDraft() = GymBuilderDraft(newId(), createdAt = now())
 
     fun readBuilder(): GymBuilderDraft {
-        val draft = readBuilderExercises()
+        val draft =
+            readBuilderExercises().copy(unfinished = retained["gym.builder.unfinished"] == 1)
         val stored = retained["gym.builder.structure"] as? String ?: return draft
         return try {
             draft.copy(structure = WorkoutStructureJson.readStructure(stored)).also { it.layout() }
