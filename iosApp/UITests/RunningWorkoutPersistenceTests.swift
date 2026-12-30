@@ -168,7 +168,9 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         addBenchSet("42")
         tap("Save exercise", in: app)
         tap("Finish workout", in: app)
-        XCTAssertTrue(reveal("42.0 kg total × 5 reps", in: app))
+        // 0.41: a finished workout shows its sets in the same table as the live one.
+        XCTAssertTrue(reveal("Load (kg) 42 total", in: app))
+        XCTAssertTrue(control("Reps 5", in: app).exists)
         tap("Edit or delete workout", in: app)
         tap("Delete workout", in: app)
         let alert = app.alerts["Delete this workout?"]
@@ -364,6 +366,15 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         let cancel = control("Cancel", in: app)
         if cancel.exists && cancel.frame.width > 1 && cancel.isHittable {
             cancel.tap()
+            // The picker can ignore the first tap as well (PR run 52792735656). Tap again only while
+            // it is still open; the cancelled message below is still required.
+            let cancelled = control("GPX export cancelled.", in: app)
+            var retries = 0
+            while !cancelled.waitForExistence(timeout: 20) && retries < 2 {
+                guard cancel.exists && cancel.isHittable else { break }
+                cancel.tap()
+                retries += 1
+            }
         } else {
             // Files can open directly in On My iPhone, with Save but no Cancel.
             let sheetHeader = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.09))
