@@ -3809,7 +3809,7 @@ class CoachingScreenshotTest {
         node.assertIsDisplayed()
         val viewport =
             compose
-                .onNode(hasScrollAction() and hasAnyDescendant(hasTestTag(descendantTag)))
+                .onNode(pageScroll and hasAnyDescendant(hasTestTag(descendantTag)))
                 .fetchSemanticsNode()
         assertFullyInside(node, viewport.boundsInRoot)
     }
@@ -5135,7 +5135,7 @@ class CoachingScreenshotTest {
                 else hasText(text)
             val heading = compose.onNode(target)
             heading.assertIsDisplayed()
-            val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
+            val container = compose.onNode(pageScroll and hasAnyDescendant(target))
             val range =
                 container.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
             Assert.assertTrue(
@@ -5357,6 +5357,10 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
     }
 
+    private val pageScroll =
+        hasScrollAction() and
+            SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)
+
     private fun alignHeading(text: String) {
         // The strength logger also names the current exercise in its exercise switcher (a
         // selected chip), so when a heading with this text exists, align that heading.
@@ -5367,8 +5371,8 @@ class CoachingScreenshotTest {
             else hasText(text)
         val heading = compose.onNode(target)
         heading.performScrollTo()
-        // The page's vertical scroll, not the switcher's horizontal row of exercise chips.
-        val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
+        // The page's vertical scroll, not a row of chips or the run cards, which move sideways.
+        val container = compose.onNode(pageScroll and hasAnyDescendant(target))
         var previousTop: Float? = null
         repeat(8) {
             compose.waitForIdle()
