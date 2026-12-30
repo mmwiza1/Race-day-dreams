@@ -31,6 +31,8 @@ constructor(
      * that starts from the runner's own evidence. The baseline is then a cautious projection.
      */
     private val seasonWeeks: Int? = null,
+    /** 0.42: missed runs now and then, or null when nothing special is known about them. */
+    private val followThrough: RunFollowThrough? = null,
 ) {
 
     init {
@@ -64,6 +66,8 @@ constructor(
     fun completedRace(): PostRaceRecovery.CompletedRace? = completedRace
 
     fun seasonWeeks(): Int? = seasonWeeks
+
+    fun followThrough(): RunFollowThrough? = followThrough
 
     companion object {
         /**

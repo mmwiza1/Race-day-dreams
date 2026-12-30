@@ -386,7 +386,7 @@ class ClosedLoop041Test {
                         asked,
                         slot.supersetGroup(),
                     ),
-                    history.takeLast(20),
+                    history.takeLast(40),
                     instant(day),
                 )
             when (advice.action()) {

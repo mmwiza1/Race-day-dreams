@@ -1029,9 +1029,10 @@ class SharedStrengthGenerationCoordinator(
     private fun progressionAdvice(slot: GymWorkoutDefinition.Slot) =
         StrengthTargetProgression.review(
             slot,
-            recentActual(20),
+            recentActual(40),
             now(),
             goals.guide(slot.exercise().id()),
+            goals.levelNotes(null),
         )
 
     fun reviewProgression(workoutId: String, slotId: String) = command { before ->
@@ -1045,13 +1046,14 @@ class SharedStrengthGenerationCoordinator(
             "Earlier, completed and active workouts cannot be changed."
         }
         val slot = workout.definition().slots().first { it.id() == slotId }
-        val history = recentActual(20)
+        val history = recentActual(40)
         val advice =
             StrengthTargetProgression.review(
                 slot,
                 history,
                 now(),
                 goals.guide(slot.exercise().id()),
+                goals.levelNotes(draft.programme()),
             )
         before.copy(
             progressionReview =

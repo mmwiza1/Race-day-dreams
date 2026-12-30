@@ -172,10 +172,10 @@ class StrengthMonths041Test {
             programme(12).workouts()[0].definition().slots().first {
                 it.exercise().measurement() == StrengthExercise.MeasurementProfile.LOAD_REPS
             }
-        fun advice(load: (Int) -> Double) =
+        fun advice(workouts: Int = 8, load: (Int) -> Double) =
             StrengthTargetProgression.review(
                 slot,
-                (0 until 10).map { i ->
+                (0 until workouts).map { i ->
                     val day = start.plusDays(i * 4L)
                     StrengthSession(
                         "s$i",
@@ -200,9 +200,19 @@ class StrengthMonths041Test {
                         ),
                     )
                 },
-                Instants.ofEpochSecond(start.plusDays(38).toEpochDay() * 86400 + 18 * 3600),
+                Instants.ofEpochSecond(
+                    start.plusDays(workouts * 4L).toEpochDay() * 86400 + 18 * 3600
+                ),
             )
         assertTrue("level for at least" in advice { 60.0 }.reason())
         assertFalse("level for at least" in advice { 60.0 + it }.reason())
+        // 0.42: said when it becomes true, then once in four weeks with another idea.
+        val said = (4..40).filter { n -> "level for at least" in advice(n) { 60.0 }.reason() }
+        assertEquals(8, said.first())
+        assertTrue(said.size in 5..7, "$said")
+        assertTrue(said.zipWithNext().all { (a, b) -> (b - a) * 4 >= 14 }, "$said")
+        assertEquals(3, said.map { n -> advice(n) { 60.0 }.reason() }.distinct().size)
+        // A lighter week on purpose is not a failed attempt and does not start the count again.
+        assertFalse("level for at least" in advice(8) { if (it == 7) 48.0 else 60.0 }.reason())
     }
 }

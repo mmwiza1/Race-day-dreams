@@ -256,7 +256,9 @@ object StrengthGoalCoaching {
      * on what came before. One or two poor sessions never count, and neither does a break.
      */
     private fun plateau(workouts: List<List<StrengthGoalEvidence.Comparable>>): Boolean =
-        level(workouts.map { sets -> sets.first().date.toEpochDay() to sets.map { it.set } })
+        level(
+            attempts(workouts.map { sets -> sets.first().date.toEpochDay() to sets.map { it.set } })
+        )
 
     /**
      * 0.41: the same rule for an exercise without a goal, so months at one weight are said and not
@@ -292,9 +294,51 @@ object StrengthGoalCoaching {
             (1 until same.size).lastOrNull {
                 same[it].first - same[it - 1].first >= ProgrammeAdaptation.REBUILD_GAP_DAYS
             } ?: 0
-        if (!level(same.drop(gap))) return null
-        return "Your results have been level for at least $PLATEAU_WEEKS weeks, which happens to everyone. One change at a time can help: one more repetition in your first set, an easier week, or another repetition range for a few weeks."
+        val attempts = attempts(same.drop(gap))
+        if (!level(attempts)) return null
+        // 0.42: said when it becomes true and then at most once in four weeks, each time with
+        // another thing to try. In between nothing has changed, so nothing is repeated. The weeks
+        // are fixed on the calendar, so the answer does not depend on how much history is read.
+        val before = attempts.dropLast(1)
+        val period = attempts.last().first / LEVEL_REPEAT_DAYS
+        val news =
+            !level(before) ||
+                before.last().first / LEVEL_REPEAT_DAYS != period &&
+                    level(
+                        before.filter { it.first <= attempts.last().first - LEVEL_REPEAT_DAYS / 2 }
+                    )
+        if (!news) return null
+        return "Your results have been level for at least $PLATEAU_WEEKS weeks, which happens to everyone. ${LEVEL_IDEAS[(period % LEVEL_IDEAS.size).toInt()]}"
     }
+
+    private const val LEVEL_REPEAT_DAYS = 28L
+
+    /** One thing to try at a time. */
+    private val LEVEL_IDEAS =
+        listOf(
+            "Next time, try one more repetition in your first set.",
+            "An easier week with the same weight and fewer sets often helps. Then try again.",
+            "Another repetition range for three or four weeks can help, or a similar exercise. If keeping this level suits you, nothing needs to change.",
+        )
+
+    /** A planned easier workout is lighter for no more repetitions. It is no attempt to improve. */
+    private fun attempts(
+        workouts: List<Pair<Long, List<StrengthSession.SetEntry>>>
+    ): List<Pair<Long, List<StrengthSession.SetEntry>>> {
+        val out = mutableListOf<Pair<Long, List<StrengthSession.SetEntry>>>()
+        for (workout in workouts) {
+            val before = out.lastOrNull()?.second
+            val easier =
+                before != null &&
+                    workout.second.maxOf { it.kilograms() } <
+                        before.maxOf { it.kilograms() } * EASIER &&
+                    workout.second.maxOf { it.reps() } <= before.maxOf { it.reps() }
+            if (!easier) out += workout
+        }
+        return out
+    }
+
+    private const val EASIER = .92
 
     private fun level(workouts: List<Pair<Long, List<StrengthSession.SetEntry>>>): Boolean {
         if (workouts.size <= PLATEAU_WORKOUTS) return false

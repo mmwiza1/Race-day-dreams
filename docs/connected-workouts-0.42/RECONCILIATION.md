@@ -7,11 +7,11 @@ Checked before the merge. **Done** needs a proof; anything else needs the owner'
 | A1 | 0.41 reconciled; wrong sentence corrected or reported | partly | [README](README.md): the release page itself cannot be edited from here |
 | A2 | Research with four levels of certainty | done | [RESEARCH](RESEARCH.md) |
 | A3 | Baseline and plan before changes | done | [ARCHITECTURE](ARCHITECTURE.md) |
-| B1 | C1-05: first 5K prepared for the time it takes | open |  |
-| B2 | Occasional missed runs do not shrink the plan; repeated ones may | open |  |
-| B3 | Plateau advice rarer, grounded, actionable | open |  |
-| B4 | Strength first: conflicts reduced, explained, alternatives offered; three scenarios compared | open |  |
-| B5 | No new coaching redesign | open |  |
+| B1 | C1-05: first 5K prepared for the time it takes | done | [COACHING](COACHING.md), `FirstFiveK042Test` |
+| B2 | Occasional missed runs do not shrink the plan; repeated ones may | done | [COACHING](COACHING.md), `FirstFiveK042Test`, `RunningYear041Test` |
+| B3 | Plateau advice rarer, grounded, actionable | done | [COACHING](COACHING.md), `StrengthMonths041Test` |
+| B4 | Strength first: conflicts reduced, explained, alternatives offered; three scenarios compared | done | [COACHING](COACHING.md), `Priorities042Test` |
+| B5 | No new coaching redesign | done | Bands and no equipment stay an open improvement; nothing else was added |
 | C1 | Imported workout holds every listed fact; missing differs from zero | open |  |
 | C2 | Provider facts and athlete entries apart; refresh never overwrites | open |  |
 | C3 | Change, deletion, unavailable source defined | open |  |

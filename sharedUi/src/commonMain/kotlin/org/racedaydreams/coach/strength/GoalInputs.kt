@@ -6,6 +6,7 @@ import org.racedaydreams.coach.trainingSessions
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
 import org.racedaydreams.domain.wellbeing.CheckInGuidance
+import org.racedaydreams.domain.wellbeing.Feeling
 import org.racedaydreams.storage.*
 
 /** 0.33: the facts goal guidance reads, gathered once for screens that hold the app state. */
@@ -45,6 +46,16 @@ internal class GoalInputs(
     private val season = SqliteSeason(database)
 
     fun goals(): StrengthGoals = store.goals()
+
+    /** 0.42: whether a level result needs a word: not when keeping it is the aim or explained. */
+    fun levelNotes(programme: StrengthProgramme?): Boolean =
+        programme?.settings()?.goal() != GymProgramme.Goal.MAINTAIN &&
+            season.season().races.none {
+                it.date.toEpochDay() - today().toEpochDay() in -14L..14L
+            } &&
+            CheckInGuidance.current(season.checkIns(), today()).let {
+                it == null || it.feeling == Feeling.GOOD
+            }
 
     private fun history() = recentActual(HISTORY)
 

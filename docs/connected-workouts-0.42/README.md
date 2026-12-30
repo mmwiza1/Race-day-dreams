@@ -5,8 +5,9 @@
 | Checkpoint | State |
 | --- | --- |
 | A Reconciliation, research, architecture | Done |
-| B Coaching corrections | Next |
-| C to K | Not started |
+| B Coaching corrections | Done: [what changed](COACHING.md) |
+| C Model, storage, backup | Next |
+| D to K | Not started |
 
 ## 0.41, set right
 

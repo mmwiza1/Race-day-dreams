@@ -55,8 +55,10 @@ object StrengthTargetProgression {
         history: List<StrengthSession>,
         asOf: Instant,
         guide: StrengthGoalCoaching.Guide?,
+        /** 0.42: false while holding a level is the aim, or a race or poor health explains it. */
+        levelNotes: Boolean = true,
     ): Advice {
-        if (guide == null) return review(slot, history, asOf)
+        if (guide == null) return review(slot, history, asOf, levelNotes)
         val target = slot.target()
         val seconds = target?.seconds()?.toInt()
         val low = seconds ?: target?.minimumReps()
@@ -75,7 +77,8 @@ object StrengthTargetProgression {
                     seconds != null,
                     history,
                 )
-        val result = review(slot, evidence?.sessions ?: history, asOf)
+        // The goal itself says when it has been level.
+        val result = review(slot, evidence?.sessions ?: history, asOf, false)
         if (
             evidence?.unclear == true &&
                 result.action() == StrengthProgressionAdvisor.Action.REDUCE_OR_SIMPLIFY
@@ -105,6 +108,13 @@ object StrengthTargetProgression {
         slot: GymWorkoutDefinition.Slot,
         history: List<StrengthSession>,
         asOf: Instant,
+    ): Advice = review(slot, history, asOf, true)
+
+    private fun review(
+        slot: GymWorkoutDefinition.Slot,
+        history: List<StrengthSession>,
+        asOf: Instant,
+        levelNotes: Boolean,
     ): Advice {
         val target = slot.target()
         val exercise = slot.exercise()
@@ -241,7 +251,10 @@ object StrengthTargetProgression {
             return Advice(
                 StrengthProgressionAdvisor.Action.HOLD,
                 "Two recent comparable sessions at the top of the task with recorded effort, or three without recorded effort, are needed. Missing effort is not assumed to be easy." +
-                    (StrengthGoalCoaching.levelNote(exercise, history, asOf)?.let { " $it" } ?: ""),
+                    (if (levelNotes) StrengthGoalCoaching.levelNote(exercise, history, asOf)
+                        else null)
+                        ?.let { " $it" }
+                        .orEmpty(),
                 null,
                 ids,
             )

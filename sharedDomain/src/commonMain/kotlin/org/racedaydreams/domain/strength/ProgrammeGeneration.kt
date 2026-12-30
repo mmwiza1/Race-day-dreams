@@ -520,6 +520,26 @@ internal class Generation(
         )
     }
 
+    /** 0.42 (B4): the compromise in words, and a day that would avoid it when there is one. */
+    private fun beforeRunNote(): String {
+        val hard = runs.map { it.getDayOfWeek() }.toSet()
+        val clear =
+            DayOfWeek.entries.filter { day ->
+                day !in settings.days() &&
+                    day !in hard &&
+                    DayOfWeek.entries[(day.ordinal + 1) % 7] !in hard
+            }
+        val other =
+            if (clear.isEmpty()) ""
+            else
+                " ${clear.take(2).joinToString(" or ") { RunConflicts.dayName(it) }} would avoid it."
+        return (if (settings.priority() == GymProgramme.Priority.STRENGTH_FIRST)
+            "You chose strength first, so it stays, and that run may feel harder."
+        else "Your chosen days leave no better place.") +
+            other +
+            " You can also separate the sessions, choose upper-body muscles for that day or reduce gym effort; nothing has been removed."
+    }
+
     private fun besideRace(date: LocalDate) = ProgrammeAdaptation.besideRace(date, races.keys)
 
     private fun relation(date: LocalDate): String? =
@@ -642,8 +662,7 @@ internal class Generation(
             "Lower-body strength on ${RunConflicts.dayName(key.first)} is ${key.second} ${RunConflicts.weekPhrase(found, weeks)}. " +
                 if (key.second.startsWith("the day after"))
                     "Review recovery and reduce gym effort if needed; nothing has been removed."
-                else
-                    "Consider separating sessions or reducing gym effort; nothing has been removed."
+                else beforeRunNote()
         val consecutive = linkedMapOf<DayOfWeek, MutableSet<Int>>()
         for (day in lowerDates) if (day.minusDays(1) in lowerDates)
             consecutive.getOrPut(day.getDayOfWeek()) { linkedSetOf() } +=
