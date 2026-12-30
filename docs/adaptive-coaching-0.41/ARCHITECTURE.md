@@ -201,3 +201,16 @@ choices: "coach decides" first, the rest folded away. Storage: B is proved alone
 | 10 km and both marathon runners | unchanged | unchanged |
 
 Checks: `LongRunDevelopment041Test` (experience, weekly distance, guards at four distances). Two older tests named 16 km as the limit; they now state the new limits, with the 45 % and half-of-the-week rules as they were.
+
+## As built in I
+
+- **Blocks.** Development of eight weeks or more is worked in blocks of four to six weeks. Before, up to 22 weeks were one block, composed once.
+- **What stays:** the main lifts, goal lifts and favourites, and everything within a block. **What changes:** in every second block some smaller exercises take the next choice of their slot; the block after returns to the first, so results stay comparable. Someone new keeps all exercises.
+- **Planned progress:** with the aim strength, the first block uses 6 to 8 repetitions in the leading lift, then 4 to 6, then 3 to 5. An exercise may gain a set from block to block, as before.
+- **Earned progress:** weight is never planned ahead. It still comes from recorded sets (two sessions with effort, three without). New: when results stay level for three weeks and four workouts, the advice says so and names three small changes. The rule is the one goals already had, now for every exercise.
+- **Easier weeks.** A demanding programme (strength or power beyond beginner, or four sessions a week) ends a block with an easier week once eight weeks have passed without one. A race nearby already eases and replaces it. Comfortable programmes get none by calendar. Eight weeks is our choice.
+- **Strength first** (aims strength, muscle, general and power; not for beginners; from 45 minutes): the leading lift gets its sets, up to five, before smaller exercises join. In a full gym the first two lifts hold about a quarter to a third more sets, in the same time and under the same session, muscle and weekly limits. The price is fewer smaller exercises, sometimes the single-leg one. Aims for running, climbing, HYROX, balance and maintenance do not change. One workout alone (Gym now) does not change.
+- **Maintenance** stays at two sets.
+- Unchanged and checked: running days, races, hard leg days next to hard runs, session lengths.
+
+Checks: `StrengthMonths041Test`; the recorded output of `CoachingBaseline025Test` was renewed for strength first. `Assurance036Test` now also accepts "a lighter week" as a stated reason for a short workout, because long programmes can hold one without a history.

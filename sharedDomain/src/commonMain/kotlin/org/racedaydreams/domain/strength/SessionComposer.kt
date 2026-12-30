@@ -62,6 +62,10 @@ internal object SessionComposer {
         placements: List<StrengthGoalPolicy.Placement> = emptyList(),
         muscleRoom: (BodyArea) -> Int = { Int.MAX_VALUE },
         before: Map<String, Int> = emptyMap(),
+        /** 0.41: which development block this is, and whether another one follows it. */
+        part: Int = 0,
+        more: Boolean = false,
+        programme: Boolean = false,
     ): Session {
         val settings = athlete.settings
         val selection =
@@ -73,6 +77,8 @@ internal object SessionComposer {
                 athlete.favourites,
                 athlete.excluded,
                 shape.singleLeg,
+                // Someone new keeps practising the same exercises.
+                if (settings.experience() == GymProgramme.Experience.BEGINNER) 0 else part,
             )
         val loaded = mutableListOf<String>()
         val chosen =
@@ -120,9 +126,10 @@ internal object SessionComposer {
                     phase,
                     goal,
                     extra = goal == null && slot?.extra == true,
+                    building = more && part == 0,
                 )
             }
-        return fitted(athlete, lifts, phase, muscleRoom, before, selection.notes + loaded, selection.missing)
+        return fitted(athlete, lifts, phase, muscleRoom, before, selection.notes + loaded, selection.missing, programme)
     }
 
     /** Chosen exercises, in order, with the same targets and the same length rule. */
@@ -162,6 +169,7 @@ internal object SessionComposer {
         before: Map<String, Int>,
         notes: List<String>,
         missing: List<String>,
+        programme: Boolean = false,
     ): Session {
         val limits =
             SessionLength.Limits(
@@ -170,6 +178,7 @@ internal object SessionComposer {
                 athlete.goals.maintenance || athlete.settings.goal() == GymProgramme.Goal.MAINTAIN,
                 muscleRoom,
                 before,
+                programme,
             )
         val fitted = SessionLength.fit(lifts, limits)
         return Session(
@@ -196,10 +205,11 @@ internal object SessionComposer {
         phase: Phase,
         goal: StrengthGoalPolicy.Placement?,
         extra: Boolean,
+        building: Boolean = false,
     ): Lift {
         val exercise = ExerciseCatalog.definition(id)!!.exercise()
         val usual =
-            target(athlete.settings, exercise, first, kind == ProgrammeSlots.Kind.MAIN, phase)
+            target(athlete.settings, exercise, first, kind == ProgrammeSlots.Kind.MAIN, phase, building)
         val dose =
             goal?.let {
                 athlete.goals.dose(
@@ -253,6 +263,8 @@ internal object SessionComposer {
         first: Boolean,
         mainSlot: Boolean,
         phase: Phase,
+        /** 0.41: an earlier block of a long programme: more repetitions first, heavier later. */
+        building: Boolean = false,
     ): GymWorkoutDefinition.Target {
         val id = exercise.id()!!
         val beginner = settings.experience() == GymProgramme.Experience.BEGINNER
@@ -273,7 +285,12 @@ internal object SessionComposer {
                 beginner ->
                     if (goal == GymProgramme.Goal.STRENGTH) if (primary) 5..8 else 6..10 else 8..12
                 goal == GymProgramme.Goal.STRENGTH ->
-                    if (intense) 3..5 else if (primary) 4..6 else 5..8
+                    when {
+                        intense -> 3..5
+                        primary && building -> 6..8
+                        primary -> 4..6
+                        else -> 5..8
+                    }
                 goal == GymProgramme.Goal.POWER -> 3..5
                 goal == GymProgramme.Goal.SUPPORT_RUNNING -> if (primary) 5..8 else 8..12
                 goal == GymProgramme.Goal.MUSCLE -> if (intense) 6..10 else 8..12

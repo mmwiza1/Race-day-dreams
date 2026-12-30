@@ -476,6 +476,8 @@ internal object ProgrammeSlots {
         favourites: Set<String>,
         excluded: Set<String>,
         singleLeg: Boolean = false,
+        /** 0.41: the development block; a later one may use other smaller exercises. */
+        block: Int = 0,
     ): Selection {
         val chosen = mutableListOf<Pair<Slot, String>>()
         val used = mutableSetOf<String>()
@@ -503,6 +505,7 @@ internal object ProgrammeSlots {
                     used,
                     chosen.map { it.second },
                     notes,
+                    block,
                 )
             var slot = next
             var id = choose(slot)
@@ -574,6 +577,7 @@ internal object ProgrammeSlots {
         used: Set<String>,
         session: List<String>,
         notes: MutableList<String>,
+        block: Int,
     ): String? {
         val ordered = LinkedHashSet<String>(slot.preferred)
         for (role in slot.roles) ordered += catalogueByRole[role].orEmpty()
@@ -659,8 +663,12 @@ internal object ProgrammeSlots {
             if (samePattern(id, anchor)) return id
         }
         if (!slot.rotate) return anchor
-        val window = minOf(pool.size, 3)
-        return pool[sessionOrdinal % window]
+        // Every second block takes the next one along, also among the slot's other named exercises.
+        // The block after it returns to the first, so results stay comparable over the months.
+        val other = block % 2
+        val named = pool.count { it in slot.preferred }
+        val window = maxOf(minOf(pool.size, 3), minOf(named, 3 + other))
+        return pool[(sessionOrdinal + other) % window]
     }
 
     /** A free-standing row is harder to hold still than one with a hand on a bench or chair. */

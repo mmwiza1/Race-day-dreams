@@ -102,7 +102,9 @@ data class ProgrammeOverview(
                     .groupingBy { it }
                     .eachCount()
                     .maxByOrNull { it.value }
-                    ?.key,
+                    ?.key
+                    ?: "some weeks are planned lighter"
+                        .takeIf { workouts.any { "A lighter week" in it.notes().orEmpty() } },
             )
         }
     }

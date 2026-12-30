@@ -86,7 +86,30 @@ class StrengthProgrammeGenerator {
 
     fun generate(request: Request): StrengthProgramme = Generation(request, phases(request)).run()
 
-    internal data class PhaseLength(val phase: Phase, val weeks: Int)
+    internal data class PhaseLength(
+        val phase: Phase,
+        val weeks: Int,
+        /** 0.41: which development block this is, and whether another one follows it. */
+        val part: Int = 0,
+        val more: Boolean = false,
+    )
+
+    /**
+     * 0.41: long development is worked in blocks of four to six weeks. Coaching judgement: long
+     * enough to progress in the same exercises, short enough not to repeat them for months.
+     */
+    private fun development(weeks: Int): List<PhaseLength> {
+        var count = (weeks + LONGEST_BLOCK - 1) / LONGEST_BLOCK
+        if (count > 1 && weeks / count < SHORTEST_BLOCK) count--
+        return List(count) { i ->
+            PhaseLength(
+                Phase.DEVELOPMENT,
+                weeks * (i + 1) / count - weeks * i / count,
+                i,
+                i < count - 1,
+            )
+        }
+    }
 
     private fun phases(request: Request): List<PhaseLength> {
         val weeks = request.weeks()
@@ -112,14 +135,19 @@ class StrengthProgrammeGenerator {
                 !(settings.goal() == GymProgramme.Goal.SUPPORT_RUNNING &&
                     settings.priority() == GymProgramme.Priority.RUNNING_FIRST)
         val intensify = if (weeks >= 8 && appropriate) 2 else 0
-        if (remaining > intensify) result.add(PhaseLength(Phase.DEVELOPMENT, remaining - intensify))
+        if (remaining > intensify) result += development(remaining - intensify)
         if (intensify > 0) result.add(PhaseLength(Phase.INTENSIFICATION, intensify))
         if (recoveryWeeks > 0) result.add(PhaseLength(Phase.RECOVERY_ASSESSMENT, 1))
         return result
     }
 
     internal companion object {
-        fun title(p: Phase): String = p.name.lowercase().replace('_', ' ')
+        const val LONGEST_BLOCK = 6
+        const val SHORTEST_BLOCK = 4
+
+        fun title(p: PhaseLength): String =
+            p.phase.name.lowercase().replace('_', ' ') +
+                if (p.part > 0 || p.more) " ${p.part + 1}" else ""
 
         fun phaseExplanation(p: Phase): String =
             when (p) {

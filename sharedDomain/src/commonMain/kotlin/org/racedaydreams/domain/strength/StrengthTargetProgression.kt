@@ -240,7 +240,8 @@ object StrengthTargetProgression {
         if (!withEffort && !withoutEffort)
             return Advice(
                 StrengthProgressionAdvisor.Action.HOLD,
-                "Two recent comparable sessions at the top of the task with recorded effort, or three without recorded effort, are needed. Missing effort is not assumed to be easy.",
+                "Two recent comparable sessions at the top of the task with recorded effort, or three without recorded effort, are needed. Missing effort is not assumed to be easy." +
+                    (StrengthGoalCoaching.levelNote(exercise, history, asOf)?.let { " $it" } ?: ""),
                 null,
                 ids,
             )

@@ -62,7 +62,7 @@ internal class Generation(
     /** Composing is repeated for the same week shape only when something about it changes. */
     private val composed =
         mutableMapOf<
-            Triple<Phase, List<SessionComposer.Shape>, List<Settings>>,
+            Triple<PhaseLength, List<SessionComposer.Shape>, List<Settings>>,
             List<SessionComposer.Session>,
         >()
 
@@ -114,6 +114,7 @@ internal class Generation(
                 races.keys.sortedBy { it.toEpochDay() },
                 request.start(),
                 request.weeks(),
+                blockEnds(),
             )
         notes += adjustments.notes
         val blocks = mutableListOf<Block>()
@@ -121,12 +122,12 @@ internal class Generation(
         for ((number, phase) in phases.withIndex()) {
             val start = request.start().plusWeeks(index.toLong())
             val workouts =
-                (0 until phase.weeks).flatMap { week(index + it, phase.phase, adjustments) }
+                (0 until phase.weeks).flatMap { week(index + it, phase, adjustments) }
             blocks +=
                 Block(
                     "${request.id()}-block-$number",
                     phase.phase,
-                    StrengthProgrammeGenerator.title(phase.phase),
+                    StrengthProgrammeGenerator.title(phase),
                     start,
                     phase.weeks,
                     workouts,
@@ -150,6 +151,15 @@ internal class Generation(
             if (notes.size <= 100) notes.toList()
             else notes.take(99) + "${notes.size - 99} more notes are kept with the dated workouts.",
         )
+    }
+
+    /** The last week of every development block that another one follows. */
+    private fun blockEnds(): List<Int> {
+        var week = 0
+        return phases.mapNotNull {
+            week += it.weeks
+            if (it.more) week - 1 else null
+        }
     }
 
     private fun usualWeek(): List<Planned> {
@@ -237,15 +247,15 @@ internal class Generation(
 
     /** The week's sessions in order, each knowing how much the others leave for every muscle. */
     private fun compose(
-        phase: Phase,
+        phase: PhaseLength,
         shapes: List<SessionComposer.Shape>,
         kits: List<Settings>,
     ): List<SessionComposer.Session> =
         composed.getOrPut(Triple(phase, shapes, kits)) {
-            val position = phases.indexOfFirst { it.phase == phase }
+            val position = phases.indexOf(phase)
             val before =
                 if (position <= 0) null
-                else compose(phases[position - 1].phase, usualShapes(), kits)
+                else compose(phases[position - 1], usualShapes(), kits)
             val done = mutableMapOf<BodyArea, Int>()
             val limit =
                 ProgrammeTime.maxWeeklyMuscleSets(
@@ -264,7 +274,7 @@ internal class Generation(
                 SessionComposer.compose(
                         athlete.on(kits[i]),
                         shape,
-                        phase,
+                        phase.phase,
                         placements(i, shape).filter { available(it.exerciseId, kits[i]) },
                         ::room,
                         before
@@ -273,6 +283,9 @@ internal class Generation(
                             ?.lifts
                             ?.associate { it.id to it.sets }
                             .orEmpty(),
+                        phase.part,
+                        phase.more,
+                        programme = true,
                     )
                     .also { session ->
                         for ((area, sets) in session.lifts.directSets()) done[area] =
@@ -308,7 +321,7 @@ internal class Generation(
 
     private fun week(
         number: Int,
-        phase: Phase,
+        phase: PhaseLength,
         adjustments: ProgrammeAdaptation.WeekAdjustments,
     ): List<Workout> {
         val first = request.start().plusWeeks(number.toLong())
@@ -378,7 +391,7 @@ internal class Generation(
             days.indices.map { i ->
                 workout(
                     number,
-                    phase,
+                    phase.phase,
                     adjustments,
                     days[i],
                     week[i],
@@ -575,6 +588,14 @@ internal class Generation(
         }
         notes +=
             "Original planning heuristics: adjust effort and volume to your experience; prescriptions are not actual sets."
+        if (phases.any { it.more })
+            notes +=
+                "The main weeks are worked in blocks of four to six weeks. Your main lifts stay the same, so you can see them improve. " +
+                    (if (settings.experience() == GymProgramme.Experience.BEGINNER)
+                        "The smaller exercises stay too, because practice helps most now."
+                    else
+                        "Some smaller exercises change with a new block and come back in the one after; favourites stay when they fit.") +
+                    " Weights are never planned ahead: they follow what you record."
         if (settings.goal() == GymProgramme.Goal.POWER)
             notes +=
                 if (settings.experience() == GymProgramme.Experience.BEGINNER)
@@ -669,7 +690,7 @@ internal class Generation(
     }
 
     private fun ordinaryPhase() =
-        phases.firstOrNull { it.phase == Phase.DEVELOPMENT }?.phase ?: phases.first().phase
+        phases.firstOrNull { it.phase == Phase.DEVELOPMENT } ?: phases.first()
 
     /**
      * Which major muscle group gets less than [WEEKLY_FLOOR] direct sets, when that is avoidable.
