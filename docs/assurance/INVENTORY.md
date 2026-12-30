@@ -14,8 +14,8 @@ It continues the audit's lists ([features](../post-0.35-comprehensive-product-au
 | — changed since 0.39.0 | 17 |
 | Pages, dialogs and other surfaces | 178 |
 | — never walked on at least one platform | 27 |
-| — walked, but their feature has changed since that walk | 0 |
-| — evidence may still count, if unchanged code is proved | 151 |
+| — walked, but their feature has changed since that walk | 10 |
+| — evidence may still count, if unchanged code is proved | 141 |
 | Journeys | 28 |
 | — not yet finished on both platforms | 9 |
 
