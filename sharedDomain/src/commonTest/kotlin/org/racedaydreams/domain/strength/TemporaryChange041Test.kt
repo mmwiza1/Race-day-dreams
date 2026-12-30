@@ -7,8 +7,8 @@ import org.racedaydreams.domain.time.*
 
 /** 0.41 J: a few different weeks are reviewed, limited to those weeks and can be put back. */
 class TemporaryChange041Test {
-    private val start = LocalDate.parse("2027-01-04")
-    private val at = start.atTime(6, 0).toInstant(ZoneOffset.UTC)
+    private val start = CalendarDates.of(2027, 1, 4)
+    private val at = Instants.ofEpochSecond(start.toEpochDay() * 86400 + 6 * 3600)
 
     private val programme =
         StrengthProgrammeGenerator()
@@ -39,7 +39,7 @@ class TemporaryChange041Test {
             )
 
     private fun inputs(day: LocalDate, protected: Set<String> = emptySet()) =
-        TemporaryChange.Inputs(day, at.plusSeconds(3600), protected)
+        TemporaryChange.Inputs(day, later(at, 3600), protected)
 
     private fun slots(p: StrengthProgramme) =
         p.workouts().associate { it.date() to it.definition().slots() }

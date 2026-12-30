@@ -6,8 +6,8 @@ import org.racedaydreams.domain.time.*
 
 /** 0.41 H: the long run follows the runner, not one number for everybody. */
 class LongRunDevelopment041Test {
-    private val start = LocalDate.parse("2027-01-04")
-    private val race = LocalDate.parse("2027-06-20")
+    private val start = CalendarDates.of(2027, 1, 4)
+    private val race = CalendarDates.of(2027, 6, 20)
 
     private fun plan(
         distance: RaceDistance,

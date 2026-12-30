@@ -7,7 +7,7 @@ import org.racedaydreams.domain.time.*
 
 /** 0.41 I: months of strength move on, for a stated reason, and keep what should be kept. */
 class StrengthMonths041Test {
-    private val start = LocalDate.parse("2027-01-04")
+    private val start = CalendarDates.of(2027, 1, 4)
 
     private fun programme(
         weeks: Int,
@@ -23,7 +23,7 @@ class StrengthMonths041Test {
             .generate(
                 StrengthProgrammeGenerator.Request(
                     "p",
-                    start.atTime(6, 0).toInstant(ZoneOffset.UTC),
+                    Instants.ofEpochSecond(start.toEpochDay() * 86400 + 6 * 3600),
                     "Months",
                     StrengthProgramme.Settings(
                         goal,
@@ -179,8 +179,8 @@ class StrengthMonths041Test {
                     val day = start.plusDays(i * 4L)
                     StrengthSession(
                         "s$i",
-                        day.atTime(18, 0).toInstant(ZoneOffset.UTC),
-                        ZoneOffset.UTC,
+                        Instants.ofEpochSecond(day.toEpochDay() * 86400 + 18 * 3600),
+                        Offsets.ofTotalSeconds(0),
                         Durations.ofMinutes(45),
                         null,
                         null,
@@ -200,7 +200,7 @@ class StrengthMonths041Test {
                         ),
                     )
                 },
-                start.plusDays(38).atTime(18, 0).toInstant(ZoneOffset.UTC),
+                Instants.ofEpochSecond(start.plusDays(38).toEpochDay() * 86400 + 18 * 3600),
             )
         assertTrue("level for at least" in advice { 60.0 }.reason())
         assertFalse("level for at least" in advice { 60.0 + it }.reason())

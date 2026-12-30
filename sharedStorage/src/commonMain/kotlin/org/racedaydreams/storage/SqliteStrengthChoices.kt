@@ -133,7 +133,7 @@ class SqliteStrengthChoices(private val database: SqlDatabase) {
     fun replaceNamesFromBackup(names: Map<String, List<String>>) =
         database.transaction {
             database.execute("DELETE FROM exercise_names")
-            names.forEach(::writeNames)
+            names.forEach { (id, own) -> writeNames(id, own) }
         }
 
     private fun writeNames(exerciseId: String, names: List<String>) =

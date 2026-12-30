@@ -9,7 +9,8 @@ import org.racedaydreams.domain.time.*
 
 /** 0.41 C: help, most in a time, a time to finish in, and exercises with their own rules. */
 class FlexibleMeasurements041Test {
-    private val at = Instant.parse("2026-12-30T10:00:00Z")
+    private val at =
+        Instants.ofEpochSecond(CalendarDates.of(2026, 12, 30).toEpochDay() * 86400 + 10 * 3600)
 
     private fun exercise(id: String) = ExerciseCatalog.definition(id)!!.exercise()
 
@@ -19,8 +20,8 @@ class FlexibleMeasurements041Test {
     private fun session(id: String, day: Long, exercise: String, set: StrengthSession.SetEntry) =
         StrengthSession(
             id,
-            at.plusSeconds(day * 86400),
-            ZoneOffset.UTC,
+            later(at, day * 86400),
+            Offsets.ofTotalSeconds(0),
             Durations.ofSeconds(1800),
             null,
             "",
@@ -79,15 +80,15 @@ class FlexibleMeasurements041Test {
                 ),
             )
         val best =
-            StrengthRecords.best(StrengthRecords.progression(sessions, at.plusSeconds(99 * 86400)))
+            StrengthRecords.best(StrengthRecords.progression(sessions, later(at, 99 * 86400)))
                 .filter { it.key()!!.kind() == StrengthRecords.Kind.BODYWEIGHT_REPETITIONS }
                 .associate { it.key()!!.assistance()?.words() to it.value() }
         assertEquals(
             mapOf(null to 4.0, "with band: green" to 13.0, "with 20 kg of help" to 9.0),
             best,
         )
-        val snapshot = StrengthAnalyticsEngine.snapshot(sessions, at.plusSeconds(99 * 86400))
-        val today = LocalDate.of(2027, 1, 10)
+        val snapshot = StrengthAnalyticsEngine.snapshot(sessions, later(at, 99 * 86400))
+        val today = CalendarDates.of(2027, 1, 10)
         fun view(variant: String?) =
             ExerciseAnalytics.build(snapshot, "pull-up", exercise("pull-up"), variant, today)
         val plain = view(null)
@@ -114,7 +115,7 @@ class FlexibleMeasurements041Test {
         fun fastest(id: String, reps: Int, kg: Double = 0.0) =
             StrengthRecords.progression(
                     listOf(session("s", 0, id, set("s", reps, SetMeasures(seconds = 200), kg))),
-                    at.plusSeconds(9999),
+                    later(at, 9999),
                 )
                 .filter { it.key()!!.kind() == StrengthRecords.Kind.FASTEST_REPETITIONS }
                 .map { it.value() }

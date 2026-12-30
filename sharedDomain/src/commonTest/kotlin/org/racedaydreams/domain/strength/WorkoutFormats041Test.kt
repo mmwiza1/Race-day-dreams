@@ -11,8 +11,9 @@ import org.racedaydreams.domain.time.*
 
 /** 0.41 G: every way of training is made by the coach, fits its time, and keeps its rules. */
 class WorkoutFormats041Test {
-    private val at = Instant.parse("2026-12-30T10:00:00Z")
-    private val start = LocalDate.parse("2027-01-04")
+    private val at =
+        Instants.ofEpochSecond(CalendarDates.of(2026, 12, 30).toEpochDay() * 86400 + 10 * 3600)
+    private val start = CalendarDates.of(2027, 1, 4)
     private val gym = GymNowWorkouts.capabilities(setOf("full gym"))
     private val park =
         setOf(ExerciseMetadata.Equipment.PULL_UP_BAR, ExerciseMetadata.Equipment.LONG_BAND)
@@ -25,7 +26,7 @@ class WorkoutFormats041Test {
     ) =
         ConditioningProgramme.Inputs(
             at,
-            LocalDate.parse("2026-12-30"),
+            CalendarDates.of(2026, 12, 30),
             races = races,
             demandingRuns = runs,
             protectedIds = protected,

@@ -3,12 +3,12 @@
   {
    "name": "gym",
    "api": 35,
-   "walks": "k041-gym"
+   "walks": "seed seed-six k041-gym"
   },
   {
    "name": "plan",
    "api": 35,
-   "walks": "k041-plan"
+   "walks": "seed k041-plan"
   }
  ],
  "ios": [

@@ -8,8 +8,9 @@ import org.racedaydreams.domain.time.*
 
 /** 0.41 D: different places in one programme, equipment as it really is, bands and added weight. */
 class TrainingPlaces041Test {
-    private val at = Instant.parse("2026-12-30T10:00:00Z")
-    private val start = LocalDate.parse("2027-01-04")
+    private val at =
+        Instants.ofEpochSecond(CalendarDates.of(2026, 12, 30).toEpochDay() * 86400 + 10 * 3600)
+    private val start = CalendarDates.of(2027, 1, 4)
     private val gym = GymNowWorkouts.capabilities(setOf("full gym"))
     private val home = setOf(Equipment.DUMBBELLS, Equipment.BENCH, Equipment.MINI_BAND)
     private val park =
@@ -120,7 +121,7 @@ class TrainingPlaces041Test {
                             ),
                             StrengthGoal.Priority.PRIMARY,
                             at,
-                            ZoneOffset.UTC,
+                            Offsets.ofTotalSeconds(0),
                         )
                     )
                 ),
@@ -195,8 +196,8 @@ class TrainingPlaces041Test {
     ) =
         StrengthSession(
             id,
-            at.plusSeconds(day * 86400),
-            ZoneOffset.UTC,
+            later(at, day * 86400),
+            Offsets.ofTotalSeconds(0),
             Durations.ofSeconds(1800),
             null,
             "",

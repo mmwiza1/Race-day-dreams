@@ -9,8 +9,9 @@ import org.racedaydreams.domain.time.*
 
 /** 0.41 E: muscles to favour or spare, by day or always, and what each aim really changes. */
 class MuscleWishes041Test {
-    private val at = Instant.parse("2026-12-30T10:00:00Z")
-    private val start = LocalDate.parse("2027-01-04")
+    private val at =
+        Instants.ofEpochSecond(CalendarDates.of(2026, 12, 30).toEpochDay() * 86400 + 10 * 3600)
+    private val start = CalendarDates.of(2027, 1, 4)
     private val gym = GymNowWorkouts.capabilities(setOf("full gym"))
     private val monday = DayOfWeek.MONDAY
     private val wednesday = DayOfWeek.WEDNESDAY

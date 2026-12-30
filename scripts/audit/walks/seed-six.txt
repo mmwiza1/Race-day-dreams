@@ -1,0 +1,21 @@
+# Campaign 001: the owner's six reference sessions on the real screens. The data comes from ReferenceWorkouts001Test.
+== seed-six seed=empty android
+host:push six-sessions.zip /sdcard/Download/six-sessions.zip
+stap:Record my runs
+relaunch
+nav:Settings
+stap:Data and storage
+stap:Choose backup to restore
+wait:4
+a host:picker
+tapx:six-sessions.zip
+wait:4
+maybe:Validate and replace
+maybe:Check and replace
+wait:15
+maybe:OK
+relaunch
+a maybe:Record my runs
+tab:Home
+shot:six-home
+host:save six-sessions
