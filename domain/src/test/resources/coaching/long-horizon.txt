@@ -241,7 +241,8 @@ PHASE RACE 2027-05-09..2027-05-09
 2027-03-20|EASY_RUN|10.7 km|null
   RUN|10.7 km|null|RPE 3.0|pace null..null
 2027-03-21|LONG_RUN|26.3 km|null
-  RUN|26.3 km|null|RPE 3.0|pace null..null
+  RUN|22.3 km|null|RPE 3.0|pace null..null
+  RUN|4.0 km|null|RPE 5.0|pace null..null
 2027-03-23|RACE_PACE_RUN|10.7 km|null
   WARM_UP|2.7 km|null|RPE 3.0|pace null..null
   RUN|7.0 km|null|RPE 6.0|pace null..null
@@ -261,7 +262,8 @@ PHASE RACE 2027-05-09..2027-05-09
 2027-04-03|EASY_RUN|10.7 km|null
   RUN|10.7 km|null|RPE 3.0|pace null..null
 2027-04-04|LONG_RUN|26.3 km|null
-  RUN|26.3 km|null|RPE 3.0|pace null..null
+  RUN|22.3 km|null|RPE 3.0|pace null..null
+  RUN|4.0 km|null|RPE 5.0|pace null..null
 2027-04-06|TEMPO_THRESHOLD_RUN|8.6 km|null
   WARM_UP|2.1 km|null|RPE 3.0|pace null..null
   RUN|1.6 km|null|RPE 6.0|pace null..null
@@ -285,7 +287,8 @@ PHASE RACE 2027-05-09..2027-05-09
 2027-04-17|EASY_RUN|10.7 km|null
   RUN|10.7 km|null|RPE 3.0|pace null..null
 2027-04-18|LONG_RUN|26.3 km|null
-  RUN|26.3 km|null|RPE 3.0|pace null..null
+  RUN|22.3 km|null|RPE 3.0|pace null..null
+  RUN|4.0 km|null|RPE 5.0|pace null..null
 2027-04-20|RACE_PACE_RUN|9.5 km|null
   WARM_UP|3.5 km|null|RPE 3.0|pace null..null
   RUN|5.0 km|null|RPE 6.0|pace null..null

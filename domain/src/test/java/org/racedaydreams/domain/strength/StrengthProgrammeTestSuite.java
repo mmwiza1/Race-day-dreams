@@ -106,7 +106,16 @@ public final class StrengthProgrammeTestSuite {
                                 GymProgramme.Experience.BEGINNER,
                                 GymProgramme.Priority.BALANCED,
                                 2,
-                                19,
+                                9,
+                                ALL));
+        rejects(
+                () ->
+                        settings(
+                                GymProgramme.Goal.GENERAL,
+                                GymProgramme.Experience.BEGINNER,
+                                GymProgramme.Priority.BALANCED,
+                                2,
+                                181,
                                 ALL));
         var p = generate(settings, 6);
         rejects(() -> p.blocks().clear());
@@ -971,7 +980,13 @@ public final class StrengthProgrammeTestSuite {
                                             roles.contains(ExerciseMetadata.Role.HORIZONTAL_PULL),
                                             "running support preserves pulling maintenance");
                                 }
-                                if (equipment.equals(ALL)) {
+                                // 0.41: twenty minutes of mobility or balance has no room for a
+                                // row.
+                                boolean noRoom =
+                                        minutes == 20
+                                                && (goal == GymProgramme.Goal.MOBILITY
+                                                        || goal == GymProgramme.Goal.BALANCE);
+                                if (equipment.equals(ALL) && !noRoom) {
                                     var weeklyRoles =
                                             p.workouts().stream()
                                                     .flatMap(w -> w.definition().slots().stream())
@@ -1103,7 +1118,14 @@ public final class StrengthProgrammeTestSuite {
                         .filter(w -> RunConflicts.lowerBody(w.definition().slots()))
                         .allMatch(w -> w.notes().contains("demanding run")),
                 "dated conflict evidence not truncated");
-        check(plans + honestFailures == 2430, "simulator covers full configuration space");
+        int all =
+                GymProgramme.Goal.values().length
+                        * GymProgramme.Experience.values().length
+                        * GymProgramme.Priority.values().length
+                        * 6
+                        * 3
+                        * setups.size();
+        check(plans + honestFailures == all, "simulator covers full configuration space");
         check(
                 honestFailures == 0,
                 "every setup, even none at all, has a programme that says what it lacks");

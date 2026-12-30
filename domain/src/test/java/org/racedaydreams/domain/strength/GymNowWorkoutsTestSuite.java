@@ -27,16 +27,21 @@ public final class GymNowWorkoutsTestSuite {
         reject(
                 () -> request(30, Set.of(), GymNowWorkouts.Focus.FULL_BODY),
                 "Unknown equipment is not silently treated as a full gym");
-        // 0.36: any length from 20 minutes to two hours can be asked for.
+        // 0.41: any length from 10 minutes to three hours can be asked for.
         ok(
                 request(20, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY).minutes() == 20,
                 "Twenty-minute one-off is supported");
+        for (int edge : new int[] {10, 180})
+            ok(
+                    request(edge, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY).minutes()
+                            == edge,
+                    "The shortest and longest gym session are supported");
         reject(
-                () -> request(15, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
+                () -> request(9, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
                 "Unsupported duration needs a supported choice");
         reject(
-                () -> request(121, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
-                "More than two hours is not a gym session");
+                () -> request(181, Set.of("bodyweight"), GymNowWorkouts.Focus.FULL_BODY),
+                "More than three hours is not a gym session");
         reject(
                 () -> request(45, Set.of("unknown-machine"), GymNowWorkouts.Focus.UPPER),
                 "Unknown equipment must be reviewed");
@@ -132,7 +137,10 @@ public final class GymNowWorkoutsTestSuite {
                                                 .contains("does not change a programme"),
                                         "Programme independence is explicit");
                                 var ids = new HashSet<String>();
-                                boolean lower = false, upper = false, pull = false;
+                                boolean lower = false,
+                                        upper = false,
+                                        pull = false,
+                                        upperBody = false;
                                 for (var slot : definition.slots()) {
                                     ok(
                                             ids.add(slot.exercise().id()),
@@ -151,6 +159,9 @@ public final class GymNowWorkoutsTestSuite {
                                             slot.exercise().region()
                                                     == StrengthExercise.Region.LOWER;
                                     upper |= upper(metadata);
+                                    upperBody |=
+                                            slot.exercise().region()
+                                                    == StrengthExercise.Region.UPPER;
                                     pull |= pulling(metadata);
                                     if (experience == GymProgramme.Experience.BEGINNER)
                                         ok(
@@ -160,8 +171,13 @@ public final class GymNowWorkoutsTestSuite {
                                                         + " technical lifts");
                                 }
                                 if (focus == GymNowWorkouts.Focus.FULL_BODY)
+                                    // 0.41: a mobility session has shoulder and upper-back work,
+                                    // which is not always a press or a pull.
                                     ok(
-                                            lower && upper,
+                                            lower
+                                                    && (upper
+                                                            || goal == GymProgramme.Goal.MOBILITY
+                                                                    && upperBody),
                                             "Full body really includes upper and lower work");
                                 if (focus == GymNowWorkouts.Focus.UPPER)
                                     ok(
