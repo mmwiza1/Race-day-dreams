@@ -15,8 +15,15 @@ stap:Add exercise
 wait:1
 stap:Back Squat
 wait:1
+stap:Minimum repetitions
+type:6
+hide
+stap:Maximum repetitions
+type:8
+hide
 stap:Save exercise
 wait:1
+see:Back Squat
 shot:i-build-before
 relaunch
 wait:2
@@ -25,6 +32,9 @@ tap:Gym now
 shot:i-build-tile
 stap:Build my own workout
 wait:1
+shot:i-build-back
+see:Your unfinished workout is back
+see:Back Squat
 pages:i-build-after:2
 == i-library seed=hybrid ios
 tab:Home
@@ -38,6 +48,16 @@ tapx:List
 stap:km
 wait:3
 pages:i-run:4
+top
+stapx:Pace
+wait:2
+shot:i-card-pace
+stapx:Heart rate
+wait:2
+shot:i-card-heart
+stapx:Elevation
+wait:2
+shot:i-card-height
 host:theme dark
 wait:2
 top
