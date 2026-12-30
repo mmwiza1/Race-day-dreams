@@ -169,6 +169,15 @@ class SqliteImportedWorkouts(private val database: SqlDatabase) : ImportedWorkou
         return ImportedWorkouts.sessions(saved, imports, reading(saved, imports).counted)
     }
 
+    /** Which of these count, and what the athlete still has to answer. */
+    fun reading(imports: List<ImportedWorkout>): ImportedWorkouts.Reading =
+        reading(
+            readActualStrengthRows(database).map {
+                StrengthEvidenceJson.decodeSession(it.single().sqlText())
+            },
+            imports,
+        )
+
     fun reading(
         saved: List<StrengthSession>,
         imports: List<ImportedWorkout>,

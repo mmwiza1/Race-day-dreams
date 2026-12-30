@@ -54,6 +54,7 @@ class CoachActivity : ComponentActivity() {
             override fun onStart(owner: LifecycleOwner) {
                 model.healthOperations.foregroundChanged(true)
                 model.healthSignals.foreground()
+                model.gymImport.foreground()
             }
 
             override fun onStop(owner: LifecycleOwner) =

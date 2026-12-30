@@ -22,6 +22,8 @@ data class WorkoutImportState(
 data class SourceWorkout(
     val workout: ImportedWorkout,
     val unread: Set<WorkoutMeasures.Kind> = emptySet(),
+    /** Reading failed although it is allowed, so it is worth trying again. */
+    val interrupted: Boolean = false,
 )
 
 data class WorkoutChange(

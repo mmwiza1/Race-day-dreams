@@ -12,16 +12,16 @@ Checked before the merge. **Done** needs a proof; anything else needs the owner'
 | B3 | Plateau advice rarer, grounded, actionable | done | [COACHING](COACHING.md), `StrengthMonths041Test` |
 | B4 | Strength first: conflicts reduced, explained, alternatives offered; three scenarios compared | done | [COACHING](COACHING.md), `Priorities042Test` |
 | B5 | No new coaching redesign | done | Bands and no equipment stay an open improvement; nothing else was added |
-| C1 | Imported workout holds every listed fact; missing differs from zero | open |  |
-| C2 | Provider facts and athlete entries apart; refresh never overwrites | open |  |
-| C3 | Change, deletion, unavailable source defined | open |  |
-| C4 | Safe repeatable migration and backup; all older data kept | open |  |
-| D1 | Android kinds mapped, original kept, athlete can refine | open |  |
-| D2 | First, incremental, historical, repeated import; changes, deletions, permissions, interruption, bad markers, odd records | open |  |
-| D3 | Optional reading missing never stops a workout | open |  |
-| D4 | Samsung scenario: what is proven how | open |  |
-| D5 | Foreground-only refusals recover | open |  |
-| E1 | iPhone equivalent; only readings attached to the workout | open |  |
+| C1 | Imported workout holds every listed fact; missing differs from zero | done | `ImportedWorkout`, `WorkoutMeasures`; contract tests |
+| C2 | Provider facts and athlete entries apart; refresh never overwrites | done | Provider facts and `ImportedAnswers` stored apart; merge tests |
+| C3 | Change, deletion, unavailable source defined | done | `ImportedWorkoutMerge`: edited, re-identified, deleted, hidden refusal; tests |
+| C4 | Safe repeatable migration and backup; all older data kept | done | Storage 28, backup 21; migration tests, upgrade fixture seeded (signed upgrade runs in K) |
+| D1 | Android kinds mapped, original kept, athlete can refine | done | `HealthConnectGymSource`; answer `kind`; "Other workout" waits for the athlete |
+| D2 | First, incremental, historical, repeated import; changes, deletions, permissions, interruption, bad markers, odd records | done | `GymWorkoutImportTest` (12), `HealthConnectGymSourceTest` (9), `GymImport042Test` (6) |
+| D3 | Optional reading missing never stops a workout | done | A refused or broken reading is marked unread; the workout is saved |
+| D4 | Samsung scenario: what is proven how | done | [Table](IMPORT.md) |
+| D5 | Foreground-only refusals recover | done | Marker kept, tried again after 2 minutes on the next opening; no background permission |
+| E1 | iPhone equivalent; only readings attached to the workout | done | `HealthKitGymSource`: samples attached to the workout, or by the same source strictly during it. Compiled here; runs on Apple in K |
 | E2 | Signing and both iPhone files unchanged | open |  |
 | F1 | Add exercise details in the present form, all listed measurements | open |  |
 | F2 | All block formats; saved or planned workout as a start, never as done | open |  |

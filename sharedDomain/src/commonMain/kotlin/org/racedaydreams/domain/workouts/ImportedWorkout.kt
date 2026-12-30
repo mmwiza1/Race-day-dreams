@@ -87,6 +87,25 @@ data class WorkoutMeasures(
         val NONE = WorkoutMeasures()
         const val MAX_SAMPLES = 1500
 
+        /** A total given for part of a workout, or for a stretch of time. */
+        data class Amount(val from: Long, val to: Long, val value: Double)
+
+        /**
+         * What the source wrote for this workout and nothing else: amounts inside its time, each
+         * moment once. A total for the whole day never fits, so it is never taken for a workout.
+         */
+        fun within(from: Long, to: Long, amounts: List<Amount>): Double? {
+            val taken = mutableListOf<Amount>()
+            for (amount in amounts.sortedByDescending { it.to - it.from }) {
+                val inside = amount.from >= from - SLACK_SECONDS && amount.to <= to + SLACK_SECONDS
+                val free = taken.none { minOf(it.to, amount.to) - maxOf(it.from, amount.from) > 1 }
+                if (inside && free) taken += amount
+            }
+            return taken.takeIf { it.isNotEmpty() }?.sumOf { it.value }
+        }
+
+        private const val SLACK_SECONDS = 60L
+
         /**
          * Impossible values are dropped one by one, never the workout. A long recording is thinned
          * evenly for the chart; average and highest come from every reading.
@@ -205,6 +224,10 @@ data class ImportedWorkout(
     val chosenKind: ImportedKind
         get() = answers.kind ?: kind
 
+    /** Nobody has said yet what it was. */
+    val unknown: Boolean
+        get() = answers.kind == null && kind == ImportedKind.OTHER
+
     /** The form in which counts, calendar, effort and history read it when no detail is known. */
     fun session(): StrengthSession =
         StrengthSession(
@@ -265,16 +288,22 @@ object ImportedWorkouts {
                 .thenByDescending { it.answers.separateFrom.size }
                 .thenByDescending { it.seconds }
                 .thenBy { it.id }
+        val answers = imports.associate { it.id to it.answers }
+        // "Two workouts" holds both ways, whichever of them was asked about.
+        fun apart(item: ImportedWorkout, other: WorkoutTwin) =
+            other in item.answers.separateFrom ||
+                other.kind == WorkoutTwin.Kind.IMPORT &&
+                    twin(item) in answers[other.id]?.separateFrom.orEmpty()
         val known = others.map { it.twin }.toSet() + imports.map { twin(it) }
         for (item in imports.filterNot { it.answers.removed }.sortedWith(order)) {
             // An answer about something deleted since then no longer holds.
             if (item.answers.sameAs != null && item.answers.sameAs in known) continue
+            // "Other workout" could be anything, so only the athlete makes it gym training.
+            if (item.unknown && item.id !in withDetails) continue
             val from = item.start.getEpochSecond()
             val to = item.end.getEpochSecond()
             val open =
-                spans.firstOrNull {
-                    it.twin !in item.answers.separateFrom && overlaps(from, to, it.from, it.to)
-                }
+                spans.firstOrNull { !apart(item, it.twin) && overlaps(from, to, it.from, it.to) }
             if (open != null) questions += TwinQuestion(item.id, open.twin)
             else {
                 counted += item.id
