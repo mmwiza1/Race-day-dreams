@@ -1,10 +1,31 @@
 {
- "ios": [],
  "android": [
   {
-   "name": "gps",
+   "name": "release",
    "api": 35,
-   "walks": "seed g040"
+   "walks": "seed d040"
+  },
+  {
+   "name": "screens",
+   "api": 35,
+   "walks": "seed e040"
+  }
+ ],
+ "ios": [
+  {
+   "name": "new",
+   "device": "iPhone-17",
+   "walks": "i040"
+  },
+  {
+   "name": "crash-a",
+   "device": "iPhone-17",
+   "walks": "c001-crash"
+  },
+  {
+   "name": "crash-d",
+   "device": "iPhone-17",
+   "walks": "c001-crash"
   }
  ]
 }

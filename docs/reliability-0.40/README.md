@@ -69,6 +69,6 @@ workflows to one commit, so that run cannot reuse older evidence.
 | A | Done | #124 merged as `1242c7cf0` |
 | B | Built and checked | #125 is green and open; it waits for the owner's merge approval. Its commits are the base of this branch. `main` still waits for the owner: [two minutes](../assurance/GITHUB_SETTINGS.md) |
 | C | Done | This page |
-| D to G | Built and walked on Android | One pull request, #126. iPhone pictures come from the release build, so no Mac builds the app twice |
+| D to G | Built and walked on Android | One pull request, #126. Android walks: runs 52643702461, 52647315612, 52650596077. iPhone shared tests with the crash guard: run 52641848515. iPhone pictures come from the release build, so no Mac builds the app twice |
 | H, I | Done | `workout-references`; [ROADMAP.md](ROADMAP.md) |
 | J | Open | Version 58. Next: mark #126 ready, full run, rehearsal, iPhone walk (`i040`, `c001-crash`), merge, verify |

@@ -84,7 +84,7 @@ internal class SampleSeries(activity: ActivityRecord) {
         if (samples.size - 1 > first) segments.add(Segment(first, samples.size - 1))
         if (quality == SampleQuality.UNCERTAIN)
             reasons.add(
-                "Pause/discontinuity markers or gaps over 30 seconds split the samples into continuous sections. No split or effort crosses them."
+                "Splits and best efforts never cross a pause or a gap of more than 30 seconds."
             )
         val lastDistance = samples.last().distanceMetres()
         val total = activity.distanceMetres()
