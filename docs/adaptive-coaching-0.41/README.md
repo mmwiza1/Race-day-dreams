@@ -11,8 +11,8 @@ The app recommends. The athlete decides. The plan adapts.
 | --- | --- |
 | A Research, baseline, architecture | Done, 30 December 2026. No app code changed |
 | B Stored form | Done. One shared model for places, day-by-day wishes, exercise rules, most-in-a-time, time to finish, help and timer purpose. Database 27, backup 20. 0.40 plans, seasons and stored rows come out identical |
-| C Measurements, assisted and weighted, exercise timers | Next |
-| D Places, equipment, bands | |
+| C Measurements, assisted and weighted, exercise timers | Done in shared code and on Android; the iPhone code is written but not compiled yet. Generated plans are still identical to 0.40 |
+| D Places, equipment, bands | Next |
 | E Muscles and aims | |
 | F Length first | |
 | G Structured workouts, block timers | |

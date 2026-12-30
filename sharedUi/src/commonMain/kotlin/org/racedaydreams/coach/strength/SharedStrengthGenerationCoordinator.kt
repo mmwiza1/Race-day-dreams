@@ -974,13 +974,7 @@ class SharedStrengthGenerationCoordinator(
             withSlots(
                 workout,
                 workout.definition().slots().map {
-                    if (it.id() == slot.id())
-                        GymWorkoutDefinition.Slot(
-                            it.id(),
-                            it.exercise(),
-                            fresh.proposedTarget(),
-                            it.supersetGroup(),
-                        )
+                    if (it.id() == slot.id()) it.copy(target = fresh.proposedTarget())
                     else it
                 },
             )

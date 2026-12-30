@@ -179,12 +179,7 @@ object GymWorkoutAdapter {
         }
         val slots =
             previous.slots().map {
-                GymWorkoutDefinition.Slot(
-                    it.id(),
-                    it.exercise(),
-                    it.target()?.withoutLoadReference(),
-                    it.supersetGroup(),
-                )
+                it.copy(target = it.target()?.withoutLoadReference())
             }
         return PreparedWorkout(
             GymWorkoutDefinition(
@@ -237,12 +232,7 @@ object GymWorkoutAdapter {
             records
                 .flatMap { it.stations }
                 .map {
-                    GymWorkoutDefinition.Slot(
-                        it.id(),
-                        it.exercise(),
-                        it.target()?.withoutLoadReference(),
-                        it.supersetGroup(),
-                    )
+                    it.copy(target = it.target()?.withoutLoadReference())
                 }
         return GymWorkoutDefinition(
             workoutId,

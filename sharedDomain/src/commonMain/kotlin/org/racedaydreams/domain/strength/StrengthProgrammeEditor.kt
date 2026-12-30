@@ -366,13 +366,7 @@ object StrengthProgrammeEditor {
                 d.slots().map { slot ->
                     val target = slot.target()
                     if (target == null || target.sets() == 1) slot
-                    else
-                        GymWorkoutDefinition.Slot(
-                            slot.id(),
-                            slot.exercise(),
-                            target.oneSetFewer(),
-                            slot.supersetGroup(),
-                        )
+                    else slot.copy(target = target.oneSetFewer())
                 }
             StrengthProgramme.Workout(
                 old.id(),

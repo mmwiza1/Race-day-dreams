@@ -126,3 +126,13 @@ choices: "coach decides" first, the rest folded away. Storage: B is proved alone
 - New JSON fields are written only when used. A phone on 0.40 cannot open a version 20 backup and says so, as with every earlier format step.
 - Checks: every schema from 1 to 26 upgraded with its rows kept and opened twice; a failed step leaves 26 untouched; backups 1 to 20 read; ten planning result files equal to 0.40 byte for byte. The Android device tests are compiled only; they run in the release checks.
 - Not used by coaching yet: C to G switch each part on.
+
+## As built in C
+
+- **Help** (`SetMeasures.assistance`) is offered on ten bodyweight exercises and on a person's own bodyweight exercises. Never beside added weight: weighted pull-ups, dips, push-ups and so on stay their own exercises, so bodyweight, loaded and assisted are three histories.
+- `StrengthRecords.Key.assistance` separates records by the band's name (upper or lower case does not matter) or the machine's kilograms. An unnamed band has no record. A helped set is never evidence for progression or a goal of the exercise without help. Exercise analytics shows each kind of help as its own view.
+- **Most in a time** (`Target.mostInSeconds`): the time is held and the result is typed. Records use the existing "most repetitions in" kind. **Finish within** (`withinSeconds`) is a cap, not a reason to rush: the text says to stop at the time. "Fastest" records exist for whole tens from 20 on strength exercises with body weight only, never for loaded lifts, jumps or ropes.
+- **Rules of an exercise in a block** work live: `WorkoutBlocks.due` leaves out an exercise at its set limit, counts a choice as one, and never waits for an optional exercise. `GymExecution` uses the same rules for unfinished work.
+- **Timers**: still one `GymRestTimer` per workout. Get ready leads into a countdown or stopwatch by itself, counted from the moment getting ready ended. Rest starts by itself only if chosen, never inside a block with its own clock. A measured time goes into the form only when tapped; nothing is saved by a timer.
+- Limits of the phones: get ready moves on by itself while the workout is on the screen. If the phone is locked in those seconds, the time is still right on return, but the end of the exercise is not announced until then. Android may deliver alerts late to save battery.
+- Checks: `FlexibleMeasurements041Test`, the journey `helpAndTimedEffortsAreRecordedWithTheTimers` (real storage, backup and restore), all shared suites. Device sound, vibration and locked screen: checklist T1 to T4.

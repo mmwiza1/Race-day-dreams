@@ -448,13 +448,11 @@ class GymNowPreparation internal constructor(private val core: GymNowCore) {
         val block = execution.prescription()?.structure()?.block(open.blockId) ?: return null
         if (block.kind == WorkoutBlock.Kind.SETS) return null
         val counts =
-            block.slotIds.map { id ->
-                execution.actualSets().count {
-                    it.slotId() == id && it.actual().countsAsWorkingSet()
-                }
-            }
+            WorkoutBlocks.due(block, execution.slots(), execution.actualSets())
+                .filterNot { it.finished || it.optional }
+                .map { it.done }
         // Between rounds the round's rest applies; within a round, the rest between exercises.
-        return if (counts.toSet().size == 1) block.restSeconds else block.stationRestSeconds ?: 0
+        return if (counts.toSet().size <= 1) block.restSeconds else block.stationRestSeconds ?: 0
     }
 
     internal fun restSecondsAfterLastSet(

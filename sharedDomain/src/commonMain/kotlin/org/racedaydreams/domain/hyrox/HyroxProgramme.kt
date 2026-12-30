@@ -672,12 +672,7 @@ object HyroxProgramme {
                 while (target.sets() > 2) target = target.oneSetFewer()
                 if (target == slot.target()) slot
                 else
-                    GymWorkoutDefinition.Slot(
-                        slot.id(),
-                        slot.exercise(),
-                        target,
-                        slot.supersetGroup(),
-                    )
+                    slot.copy(target = target)
             }
         if (slots == workout.definition().slots()) return null
         return StrengthProgramme.Workout(

@@ -7,6 +7,7 @@ import kotlinx.datetime.TimeZone
 import kotlinx.datetime.offsetAt
 import org.racedaydreams.coach.strength.GymNowRetainedState
 import org.racedaydreams.coach.strength.SharedGymNowCoordinator
+import org.racedaydreams.coach.strength.gymTimerAlert
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.Offsets
@@ -71,14 +72,16 @@ private class AppleGymRestAlerts {
         if (
             !preferences.notifications() ||
                 timer == null ||
+                timer.purpose() == GymRestTimer.Purpose.STOPWATCH ||
                 timer.phase() != GymRestTimer.Phase.RUNNING
         )
             return
         if (timer.remainingMillis() <= 0) return
         val content =
             UNMutableNotificationContent().apply {
-                setTitle("Rest complete")
-                setBody("Start your next set when you are ready.")
+                val (title, body) = gymTimerAlert(timer.purpose())
+                setTitle(title)
+                setBody(body)
                 if (preferences.audio()) setSound(UNNotificationSound.defaultSound())
             }
         val trigger =

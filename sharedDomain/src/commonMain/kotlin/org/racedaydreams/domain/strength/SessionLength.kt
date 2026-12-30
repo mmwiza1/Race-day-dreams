@@ -33,21 +33,17 @@ internal data class Lift(
     ): Lift =
         copy(
             target =
-                GymWorkoutDefinition.Target(
-                    sets,
-                    target.minimumReps(),
-                    target.maximumReps(),
-                    target.seconds(),
-                    target.metres(),
-                    if (minimumEffort == null || maximumEffort == null) null
-                    else
-                        GymWorkoutDefinition.EffortRange(
-                            GymWorkoutDefinition.EffortScale.RPE,
-                            minimumEffort,
-                            maximumEffort,
-                        ),
-                    target.restSeconds(),
-                    null,
+                target.copy(
+                    sets = sets,
+                    effort =
+                        if (minimumEffort == null || maximumEffort == null) null
+                        else
+                            GymWorkoutDefinition.EffortRange(
+                                GymWorkoutDefinition.EffortScale.RPE,
+                                minimumEffort,
+                                maximumEffort,
+                            ),
+                    referenceLoadKg = null,
                 )
         )
 }

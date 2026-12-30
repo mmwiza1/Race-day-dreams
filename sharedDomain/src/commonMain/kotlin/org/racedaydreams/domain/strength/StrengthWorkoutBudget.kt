@@ -27,6 +27,7 @@ object StrengthWorkoutBudget {
         val metres = target.metres()
         val working =
             target.seconds()
+                ?: target.mostInSeconds()?.toLong()
                 ?: if (metres != null) {
                     val value = metres * 2
                     val whole = floor(value)

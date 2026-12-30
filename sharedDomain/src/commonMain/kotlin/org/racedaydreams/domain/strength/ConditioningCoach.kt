@@ -1491,20 +1491,15 @@ object ConditioningCoach {
                 val target = before.target()!!
                 slot.copy(
                     target =
-                        Target(
-                            target.sets(),
-                            target.minimumReps(),
-                            target.maximumReps(),
-                            target.seconds(),
-                            target.metres(),
-                            EffortRange(
-                                EffortScale.RPE,
-                                effort.first.toDouble(),
-                                effort.last.toDouble(),
-                            ),
-                            target.restSeconds(),
-                            null,
-                            target.calories(),
+                        target.copy(
+                            effort =
+                                EffortRange(
+                                    EffortScale.RPE,
+                                    effort.first.toDouble(),
+                                    effort.last.toDouble(),
+                                ),
+                            referenceLoadKg = null,
+                            ladder = emptyList(),
                         )
                 )
             },
@@ -1524,16 +1519,12 @@ object ConditioningCoach {
         reps: IntRange? = minimumReps()?.let { it..maximumReps()!! },
         seconds: Long? = seconds(),
     ) =
-        Target(
-            sets,
-            reps?.first,
-            reps?.last,
-            seconds,
-            metres(),
-            effort(),
-            restSeconds(),
-            referenceLoadKg(),
-            calories(),
+        copy(
+            sets = sets,
+            minimumReps = reps?.first,
+            maximumReps = reps?.last,
+            seconds = seconds,
+            ladder = emptyList(),
         )
 
     private fun eased(item: Built): Built {

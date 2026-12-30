@@ -59,13 +59,7 @@ fun SharedProgrammeProgressionContent(
         } else review.advice.reason()
     val suggestedSlot =
         if (target == null) review.slot
-        else
-            GymWorkoutDefinition.Slot(
-                review.slot.id(),
-                review.slot.exercise(),
-                target,
-                review.slot.supersetGroup(),
-            )
+        else review.slot.copy(target = target)
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         LazyColumn(
             Modifier.fillMaxSize().padding(horizontal = 20.dp).testTag("progression-review"),

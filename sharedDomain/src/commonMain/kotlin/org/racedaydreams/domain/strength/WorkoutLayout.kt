@@ -46,7 +46,7 @@ data class WorkoutLayout(val slots: List<Slot>, val structure: WorkoutStructure?
             return arranged(
                 structure,
                 slots.toMutableList().also {
-                    it[at] = Slot(slot.id(), slot.exercise(), slot.target(), it[at].supersetGroup())
+                    it[at] = slot.copy(supersetGroup = it[at].supersetGroup())
                 },
             )
         val plan = structure ?: return WorkoutLayout(slots + slot)
@@ -68,7 +68,7 @@ data class WorkoutLayout(val slots: List<Slot>, val structure: WorkoutStructure?
     fun duplicate(slotId: String, newId: () -> String): WorkoutLayout {
         val at = slots.indexOfFirst { it.id() == slotId }
         if (at < 0) return this
-        val copy = Slot(newId(), slots[at].exercise(), slots[at].target(), null)
+        val copy = slots[at].copy(id = newId(), supersetGroup = null)
         val rows = slots.toMutableList().also { it.add(at + 1, copy) }
         val block = structure?.blockOf(slotId) ?: return WorkoutLayout(rows)
         return arranged(
@@ -156,12 +156,7 @@ data class WorkoutLayout(val slots: List<Slot>, val structure: WorkoutStructure?
             slots
                 .filter { it.id() in source.slotIds }
                 .map { slot ->
-                    Slot(
-                        newId(),
-                        slot.exercise(),
-                        slot.target(),
-                        slot.supersetGroup()?.let { groups.getOrPut(it, newId) },
-                    )
+                    slot.copy(id = newId(), supersetGroup = slot.supersetGroup()?.let { groups.getOrPut(it, newId) })
                 }
         val copy = source.copy(id = newId(), slotIds = copies.map { it.id() })
         return arranged(

@@ -39,7 +39,7 @@ object StrengthRecords {
         /** 0.34: heaviest load carried, pushed or pulled over exactly one distance. */
         LOAD_FOR_DISTANCE,
 
-        /** 0.35: least time for exactly one number of repetitions (and load). Wall balls only. */
+        /** 0.35: least time for exactly one number of repetitions (and load). Wall balls and body weight. */
         FASTEST_REPETITIONS,
     }
 
@@ -88,7 +88,11 @@ object StrengthRecords {
         private val sledIncluded: Boolean? = null,
         /** 0.35: the wall ball target; null when not recorded. */
         private val targetMetres: Double? = null,
+        /** 0.41: the help used. Helped and unhelped sets never share a history. */
+        private val assistance: Assistance? = null,
     ) {
+        fun assistance(): Assistance? = assistance
+
         fun metres(): Double? = metres
 
         fun seconds(): Long? = seconds
@@ -123,6 +127,7 @@ object StrengthRecords {
                 (seconds?.let { ", seconds=$it" } ?: "") +
                 (sledIncluded?.let { ", sledIncluded=$it" } ?: "") +
                 (targetMetres?.let { ", targetMetres=$it" } ?: "") +
+                (assistance?.let { ", assistance=$it" } ?: "") +
                 "]"
     }
 
@@ -238,7 +243,17 @@ object StrengthRecords {
                     if (metres > 0 && metres % 500 == 0.0)
                         fixed(Kind.FASTEST_DISTANCE, seconds!!.toDouble(), metres, null)
                 }
-                if (seconds != null && set.reps() > 0 && exercise.id() == "wall-ball")
+                // 0.41: a whole number of tens done against the clock with body weight only. Hurrying
+                // a loaded lift is never a record, and other counts are where the clock stopped.
+                if (
+                    seconds != null &&
+                        set.reps() > 0 &&
+                        (exercise.id() == "wall-ball" ||
+                            counts &&
+                                exercise.mode() == StrengthExercise.Mode.BODYWEIGHT &&
+                                set.reps() >= 20 &&
+                                set.reps() % 10 == 0)
+                )
                     award(
                         result,
                         best,
@@ -305,6 +320,7 @@ object StrengthRecords {
                 seconds,
                 fact.set.measures()?.sledIncluded,
                 fact.set.measures()?.targetMetres,
+                fact.set.measures()?.assistance?.identity(),
             )
         val earlier = best[key]
         if (value <= 0 || earlier != null && !better(kind, value, earlier)) return
@@ -360,6 +376,7 @@ object StrengthRecords {
             key.targetMetres()?.let {
                 "${org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)} m target"
             },
+            key.assistance()?.words(),
         )
 
     /** Kinds counted as new personal bests in summaries; the others are detail records. */

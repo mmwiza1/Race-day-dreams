@@ -393,6 +393,7 @@ object StrengthSetFacts {
                                 ExerciseMeasurements.isMachine(exercise.id())) &&
                                 !set.warmUp() &&
                                 validStage &&
+                                set.measures()?.assistance?.comparable() != false &&
                                 !RopeEquipment.isSpecialistExercise(exercise.id()) &&
                                 (ExerciseConfigurations.of(exercise.id()).isEmpty() ||
                                     ExerciseConfigurations.find(

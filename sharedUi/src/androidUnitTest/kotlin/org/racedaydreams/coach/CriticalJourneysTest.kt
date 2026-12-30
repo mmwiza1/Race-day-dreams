@@ -859,6 +859,84 @@ class CriticalJourneysTest {
         assertEquals("", cleared.state.builder.title)
     }
 
+    /** 0.41 C: help, a timed trial, the timers and automatic rest, from the builder to a backup. */
+    @Test
+    fun helpAndTimedEffortsAreRecordedWithTheTimers() {
+        val app = App()
+        app.act { app.model.refresh() }
+        app.act { app.model.builder.newBuilder() }
+        app.act { app.model.builder.builderTitle("Pull and push") }
+        fun put(id: String, input: GymSlotInput) =
+            app.act {
+                assertTrue(
+                    app.model.builder.builderPutSlot(
+                        null,
+                        ExerciseCatalog.definition(id)!!.exercise(),
+                        input,
+                    )
+                )
+            }
+        put(
+            "pull-up",
+            GymSlotInput(sets = "2", minimumReps = "6", maximumReps = "8", restSeconds = "75"),
+        )
+        put("push-up", GymSlotInput(sets = "1", mostIn = "0:40"))
+        app.act { app.model.builder.startBuilder {} }
+        val (pull, push) = app.execution.slots()
+        assertEquals(40, push.target()!!.mostInSeconds())
+
+        app.act { app.model.select(pull.id()) }
+        app.act {
+            app.model.restPreferences(
+                app.state.restPreferences.copy(startsItself = true, readySeconds = 10)
+            )
+        }
+        app.act {
+            app.model.updateForm {
+                it.copy(
+                    repetitions = "8",
+                    measures = MeasureDraft(help = Assistance.Kind.BAND, helpDetail = "Green"),
+                )
+            }
+        }
+        app.act { app.model.saveSet() }
+        assertEquals(75, app.state.restTimer!!.secondsRemaining(), "rest began by itself")
+        assertEquals("Green", app.state.form.measures.helpDetail, "the same band is still on")
+
+        app.act { app.model.select(push.id()) }
+        app.act { app.model.restAction("time") }
+        assertEquals(GymRestTimer.Purpose.READY, app.state.restTimer!!.purpose())
+        seconds += 12
+        app.act { runBlocking { app.model.observeWorkoutTime() } }
+        assertEquals(GymRestTimer.Purpose.EXERCISE, app.state.restTimer!!.purpose())
+        assertEquals(38, app.state.restTimer!!.secondsRemaining())
+        seconds += 60
+        app.act { runBlocking { app.model.observeWorkoutTime() } }
+        assertEquals(GymRestTimer.Phase.COMPLETE, app.state.restTimer!!.phase())
+        assertEquals(1, app.execution.actualSets().size, "a timer never records anything")
+        app.model.useTimedSeconds()
+        assertEquals("40", app.state.form.measures.time)
+        app.act { app.model.updateForm { it.copy(repetitions = "31") } }
+        app.act { app.model.saveSet() }
+        app.act { app.model.finish(early = true) }
+
+        val stored = app.gym.recentActual(5).single()
+        val (pulled, pushed) = stored.exercises().map { it.sets().single() }
+        assertEquals(Assistance(Assistance.Kind.BAND, band = "Green"), pulled.measures()!!.assistance)
+        assertEquals(31 to 40L, pushed.reps() to pushed.measures()!!.seconds)
+        val kinds =
+            StrengthRecords.progression(listOf(stored), now()).map { it.key()!!.kind() }.toSet()
+        assertTrue(StrengthRecords.Kind.REPETITIONS_IN_TIME in kinds)
+
+        var bytes = ByteArray(0)
+        app.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        assertEquals(app.gym.recentActual(5), restored.gym.recentActual(5))
+        restored.act { restored.model.refresh() }
+        assertTrue(restored.state.restPreferences.startsItself())
+    }
+
     @Test
     fun runsAndStationsAreRecordedOneAtATime() {
         val app = App()

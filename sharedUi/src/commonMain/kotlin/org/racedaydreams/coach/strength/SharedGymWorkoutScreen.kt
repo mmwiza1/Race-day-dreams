@@ -11,6 +11,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -91,6 +92,23 @@ fun SharedGymWorkoutScreen(
     val terminal =
         execution?.status() == GymExecution.Status.FINISHED ||
             execution?.status() == GymExecution.Status.DISCARDED
+    // 0.41: one signal when a timer that ran on this screen ends, or getting ready is over.
+    val timerStage = state.restTimer?.let { Triple(it.triggerId(), it.purpose(), it.phase()) }
+    var signalledTimer by remember { mutableStateOf(timerStage) }
+    LaunchedEffect(timerStage) {
+        val before = signalledTimer
+        signalledTimer = timerStage
+        if (
+            active &&
+                before != null &&
+                timerStage != null &&
+                before.third == org.racedaydreams.domain.strength.GymRestTimer.Phase.RUNNING &&
+                before.first == timerStage.first &&
+                timerStage.third == org.racedaydreams.domain.strength.GymRestTimer.Phase.COMPLETE &&
+                (state.cues.sound || state.cues.vibration)
+        )
+            onCue?.invoke(state.cues)
+    }
     val slot = execution?.slots()?.firstOrNull { it.id() == execution.selectedSlotId() }
     var effortDetails by rememberSaveable(execution?.id(), slot?.id()) { mutableStateOf(false) }
     val currentSets =
@@ -580,6 +598,7 @@ fun SharedGymWorkoutScreen(
                             org.racedaydreams.domain.strength.WorkoutBlocks.nextStation(
                                     slotBlock,
                                     execution.actualSets(),
+                                    slots,
                                 )
                                 ?.let { id -> slots.firstOrNull { it.id() == id } }
                                 ?.takeIf { it.id() != slot.id() }
@@ -652,7 +671,9 @@ fun SharedGymWorkoutScreen(
                         state.form.repetitions.isBlank() &&
                         state.form.seconds.isBlank() &&
                         state.form.metres.isBlank() &&
-                        state.form.measures.copy(sledIncluded = null, target = "").isBlank()
+                        state.form.measures
+                            .copy(sledIncluded = null, target = "", help = null, helpDetail = "")
+                            .isBlank()
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
                     verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
@@ -686,9 +707,10 @@ fun SharedGymWorkoutScreen(
                                                     .number(it)
                                             } ?: it.metres,
                                         measures =
-                                            repeat.mainCalories()?.let { shown ->
-                                                it.measures.copy(calories = shown.toString())
-                                            } ?: it.measures,
+                                            (repeat.mainCalories()?.let { shown ->
+                                                    it.measures.copy(calories = shown.toString())
+                                                } ?: it.measures)
+                                                .withHelpOf(repeat.measures()),
                                     )
                                 }
                             },

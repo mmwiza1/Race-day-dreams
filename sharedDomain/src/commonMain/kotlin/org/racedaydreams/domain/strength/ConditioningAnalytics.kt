@@ -215,6 +215,20 @@ object ConditioningAnalytics {
                             .distinct()
                             .joinToString(","),
                     )
+                    // 0.41: named only when used, so earlier results still compare.
+                    .plus(
+                        listOfNotNull(
+                            target.mostInSeconds()?.let { "most in $it" },
+                            target.withinSeconds()?.let { "within $it" },
+                            slot.rule()?.toString(),
+                        )
+                    )
+                    .plus(
+                        done
+                            .mapNotNull { it.set.measures()?.assistance?.identity()?.words() }
+                            .distinct()
+                            .sorted()
+                    )
                     .joinToString(":")
             }
         return "$DEFINITION|${block.kind}|${block.seconds}|${block.rounds}|$stations"

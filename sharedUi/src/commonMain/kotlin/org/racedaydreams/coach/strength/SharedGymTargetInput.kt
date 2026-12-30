@@ -5,6 +5,7 @@ import org.racedaydreams.domain.presentation.EntryNumbers
 import org.racedaydreams.domain.presentation.MassText
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.StrengthExercise
+import org.racedaydreams.domain.strength.StrengthMeasurementPolicy
 
 data class GymSlotInput(
     val open: Boolean = false,
@@ -22,7 +23,26 @@ data class GymSlotInput(
     val calories: String = "",
     /** 0.34: "10, 8, 6" or "10x65, 8x70"; blank for the same repetitions every set. */
     val ladder: String = "",
-)
+    /** 0.41: as many repetitions as possible in this time; blank for a number to do. */
+    val mostIn: String = "",
+    /** 0.41: the time to finish one set's work in; blank for none. */
+    val within: String = "",
+    /** 0.41: in a timed block, stop after this many sets; blank for no limit. */
+    val maximumSets: String = "",
+    val optional: Boolean = false,
+    /** 0.41: exercises of a block with the same word are a choice. */
+    val oneOf: String = "",
+) {
+    companion object {
+        /** What the editor starts from for the parts of a slot that are written as text. */
+        fun clock(seconds: Int?): String =
+            when {
+                seconds == null -> ""
+                seconds < 60 -> seconds.toString()
+                else -> "${seconds / 60}:${(seconds % 60).toString().padStart(2, '0')}"
+            }
+    }
+}
 
 /** 0.34: the typed ladder, with any loads converted from [unit]. */
 fun ladderSteps(text: String, unit: MassUnit): List<GymWorkoutDefinition.LadderStep> =
@@ -86,13 +106,17 @@ fun gymSlotFromInput(
                         require(it.size in 2..30) { "A ladder has 2 to 30 sets." }
                     }
                 else emptyList()
+            val most =
+                input.mostIn.takeIf { profile.usesReps() && steps.isEmpty() && it.isNotBlank() }
             GymWorkoutDefinition.Target(
                 if (steps.isNotEmpty()) steps.size else whole(input.sets, "working sets"),
                 if (steps.isNotEmpty()) steps.minOf { it.repetitions }
-                else if (profile.usesReps()) whole(input.minimumReps, "minimum repetitions")
+                else if (profile.usesReps() && most == null)
+                    whole(input.minimumReps, "minimum repetitions")
                 else null,
                 if (steps.isNotEmpty()) steps.maxOf { it.repetitions }
-                else if (profile.usesReps()) whole(input.maximumReps, "maximum repetitions")
+                else if (profile.usesReps() && most == null)
+                    whole(input.maximumReps, "maximum repetitions")
                 else null,
                 if (profile.usesDuration()) wholeLong(input.seconds, "duration in seconds")
                 else null,
@@ -111,9 +135,18 @@ fun gymSlotFromInput(
                 else null,
                 if (profile.usesCalories()) whole(input.calories, "machine calories") else null,
                 steps,
+                most?.let { StrengthMeasurementPolicy.seconds(it.trim()).toInt() },
+                input.within
+                    .takeIf { most == null && !profile.usesDuration() && it.isNotBlank() }
+                    ?.let { StrengthMeasurementPolicy.seconds(it.trim()).toInt() },
             )
         }
-    return GymWorkoutDefinition.Slot(slotId ?: newId(), exercise, target, null)
+    val maximumSets = optionalWhole(input.maximumSets, "sets at most")
+    val oneOf = input.oneOf.trim().ifEmpty { null }
+    val rule =
+        if (maximumSets == null && !input.optional && oneOf == null) null
+        else GymWorkoutDefinition.SlotRule(maximumSets, input.optional, oneOf)
+    return GymWorkoutDefinition.Slot(slotId ?: newId(), exercise, target, null, rule)
 }
 
 private fun number(value: String, label: String): Double =

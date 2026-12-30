@@ -303,6 +303,8 @@ object StrengthProgressionAdvisor {
         !set.warmUp() &&
             !set.dropSet() &&
             set.setting() == null &&
+            // 0.41: a helped set says nothing about the exercise without help.
+            set.measures()?.assistance == null &&
             ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())
 
     /** Sessions needed when effort was recorded; one session never establishes progression. */

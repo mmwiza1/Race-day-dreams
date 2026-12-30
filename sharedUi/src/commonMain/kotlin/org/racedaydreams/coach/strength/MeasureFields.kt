@@ -26,12 +26,20 @@ data class MeasureDraft(
     val target: String = "",
     /** How the distance of a run is known. */
     val source: DistanceSource? = null,
+    /** 0.41: what made a bodyweight exercise easier; null for no help. */
+    val help: Assistance.Kind? = null,
+    /** The band's name, or the kilograms set on the machine. */
+    val helpDetail: String = "",
 ) {
     fun isBlank(): Boolean = this == MeasureDraft()
 
     /** The equipment, which usually stays the same for the next set; never a result. */
     fun equipment(): MeasureDraft =
-        MeasureDraft(sledIncluded = sledIncluded, target = target, source = source)
+        MeasureDraft(sledIncluded = sledIncluded, target = target, source = source, help = help, helpDetail = helpDetail)
+
+    /** The same help as an earlier set, or none if it had none. */
+    fun withHelpOf(measures: SetMeasures?): MeasureDraft =
+        of(measures).let { copy(help = it.help, helpDetail = it.helpDetail) }
 
     /** The typed values, or an [IllegalArgumentException] that names the field to correct. */
     fun parse(exercise: StrengthExercise, yards: Boolean = false): SetMeasures? {
@@ -65,8 +73,23 @@ data class MeasureDraft(
                     requireNotNull(EntryNumbers.decimal(it)) { "Target height: enter a number." }
                 },
                 source.takeIf { Extra.DISTANCE_SOURCE in offered },
+                help?.takeIf { Extra.ASSISTANCE in offered }?.let(::assistance),
             )
             .takeUnless { it.isEmpty() }
+    }
+
+    private fun assistance(kind: Assistance.Kind): Assistance {
+        val typed = helpDetail.trim()
+        return when {
+            typed.isEmpty() -> Assistance(kind)
+            kind == Assistance.Kind.BAND -> Assistance(kind, band = typed)
+            kind == Assistance.Kind.MACHINE ->
+                Assistance(
+                    kind,
+                    requireNotNull(EntryNumbers.decimal(typed)) { "Help: enter the kilograms." },
+                )
+            else -> Assistance(kind)
+        }
     }
 
     fun problem(exercise: StrengthExercise): String? =
@@ -86,13 +109,15 @@ data class MeasureDraft(
             sledIncluded?.toString().orEmpty(),
             target,
             source?.name.orEmpty(),
+            help?.name.orEmpty(),
+            helpDetail,
         )
 
     companion object {
         const val METRES_PER_YARD = 0.9144
 
         fun of(values: List<String>): MeasureDraft =
-            if (values.size !in 5..7) MeasureDraft()
+            if (values.size !in 5..9) MeasureDraft()
             else
                 MeasureDraft(
                     values[0],
@@ -102,6 +127,8 @@ data class MeasureDraft(
                     values[4].toBooleanStrictOrNull(),
                     values.getOrElse(5) { "" },
                     DistanceSource.entries.firstOrNull { it.name == values.getOrNull(6) },
+                    Assistance.Kind.entries.firstOrNull { it.name == values.getOrNull(7) },
+                    values.getOrElse(8) { "" },
                 )
 
         fun of(measures: SetMeasures?, yards: Boolean = false): MeasureDraft =
@@ -119,6 +146,11 @@ data class MeasureDraft(
                     measures.sledIncluded,
                     measures.targetMetres?.let { StrengthPrescriptionText.number(it) }.orEmpty(),
                     measures.distanceSource,
+                    measures.assistance?.kind,
+                    measures.assistance?.let { help ->
+                        help.band ?: help.kilograms?.let { StrengthPrescriptionText.number(it) }
+                    }
+                        .orEmpty(),
                 )
 
         /** "75" stays readable as "1:15"; the entry accepts both. */
@@ -249,6 +281,7 @@ internal fun MeasureFields(
                 else pair[0](Modifier.fillMaxWidth())
             }
         }
+        if (Extra.ASSISTANCE in offered) HelpFields(draft, enabled, update)
         if (Extra.DISTANCE_SOURCE in offered)
             Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny)) {
                 Text("How do you know the distance?", style = MaterialTheme.typography.labelLarge)
@@ -295,5 +328,43 @@ internal fun MeasureFields(
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                 )
             }
+    }
+}
+
+/** 0.41: "Did anything help?" Help is never weight, and an unnamed band is simply not compared. */
+@Composable
+private fun HelpFields(draft: MeasureDraft, enabled: Boolean, update: (MeasureDraft) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny)) {
+        Text("Did anything take some of your weight?", style = MaterialTheme.typography.labelLarge)
+        FlowRow(
+            Modifier.selectableGroup().testTag("measure-help"),
+            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+        ) {
+            (listOf(null) + Assistance.Kind.entries).forEach { kind ->
+                CoachFilterChip(
+                    selected = draft.help == kind,
+                    onClick = { update(draft.copy(help = kind, helpDetail = "")) },
+                    label = { Text(kind?.label ?: "No help") },
+                    enabled = enabled,
+                )
+            }
+        }
+        if (draft.help == Assistance.Kind.BAND || draft.help == Assistance.Kind.MACHINE)
+            StrengthEntryField(
+                if (draft.help == Assistance.Kind.BAND) "Which band? (optional)"
+                else "Help set on the machine · kg (optional)",
+                draft.helpDetail,
+                { update(draft.copy(helpDetail = it)) },
+                if (draft.help == Assistance.Kind.BAND) KeyboardType.Text else KeyboardType.Decimal,
+                Modifier.fillMaxWidth().testTag("measure-help-detail"),
+                enabled,
+            )
+        if (draft.help != null)
+            Text(
+                "Results with help are kept apart from results without it. Bands are compared only with the same name, because a colour differs between makers.",
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
     }
 }

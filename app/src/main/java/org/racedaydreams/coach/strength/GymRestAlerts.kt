@@ -83,7 +83,11 @@ internal class GymRestAlerts(private val context: Context) {
         val alarm = context.getSystemService(AlarmManager::class.java)
         val pending = intent(timer)
         alarm.cancel(pending)
-        if (preferences.notifications() && timer.phase() == GymRestTimer.Phase.RUNNING) {
+        if (
+            preferences.notifications() &&
+                timer.purpose() != GymRestTimer.Purpose.STOPWATCH &&
+                timer.phase() == GymRestTimer.Phase.RUNNING
+        ) {
             val deadline = timer.observedMillis() + timer.remainingMillis()
             alarm.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, deadline, pending)
         }
@@ -125,6 +129,10 @@ class GymRestAlarmReceiver : BroadcastReceiver() {
                     AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build(),
                 )
                 manager.createNotificationChannel(channel)
+                val (title, text) =
+                    gymTimerAlert(
+                        store.timer(execution)?.purpose() ?: GymRestTimer.Purpose.REST
+                    )
                 val open =
                     PendingIntent.getActivity(
                         context,
@@ -136,10 +144,8 @@ class GymRestAlarmReceiver : BroadcastReceiver() {
                     61011,
                     Notification.Builder(context, channelId)
                         .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                        .setContentTitle("Rest time complete")
-                        .setContentText(
-                            "Continue when you are ready. Rest is guidance, not a requirement."
-                        )
+                        .setContentTitle(title)
+                        .setContentText(text)
                         .setContentIntent(open)
                         .setAutoCancel(true)
                         .setVisibility(Notification.VISIBILITY_PRIVATE)

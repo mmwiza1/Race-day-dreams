@@ -129,13 +129,7 @@ internal fun AppleGymScreen(
                                     if (!notify || session.reminders.requestPermission()) {
                                         val prefs = model.state.value.restPreferences
                                         model.restPreferences(
-                                            GymRestTimer.Preferences(
-                                                prefs.defaultSeconds(),
-                                                prefs.suggestAfterSet(),
-                                                notify,
-                                                prefs.vibration(),
-                                                prefs.audio(),
-                                            )
+                                            prefs.copy(notifications = notify)
                                         )
                                     } else alertError = "Notification access is off."
                                 } catch (cancelled: CancellationException) {
@@ -146,6 +140,10 @@ internal fun AppleGymScreen(
                             }
                         },
                         showVibrationPreference = false,
+                        slot = slot,
+                        onUseTime = model::useTimedSeconds,
+                        cues = state.cues,
+                        onCuesChange = model::saveCues,
                     )
                     alertError?.let { Text(it) }
                 },

@@ -317,14 +317,7 @@ class SharedStrengthProgrammeCoordinator(
             val rows = day.slots().toMutableList()
             val index = rows.indexOfFirst { old -> old.id() == slot.id() }
             if (index < 0) rows.add(slot)
-            else
-                rows[index] =
-                    GymWorkoutDefinition.Slot(
-                        slot.id(),
-                        slot.exercise(),
-                        slot.target(),
-                        rows[index].supersetGroup(),
-                    )
+            else rows[index] = slot.copy(supersetGroup = rows[index].supersetGroup())
             it.replaceDay(
                 blockId,
                 StrengthProgrammeDraft.Day(day.id(), day.weekday(), day.title(), rows, day.notes()),

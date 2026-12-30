@@ -115,6 +115,13 @@ object StrengthTargetProgression {
                 null,
                 emptyList(),
             )
+        if (target?.mostInSeconds() != null)
+            return Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                "The time stays the same, so your results can be compared. Progress is more good repetitions in it.",
+                null,
+                emptyList(),
+            )
         val canonical = ExerciseCatalog.definition(exercise.id())
         if (
             target == null ||
@@ -303,16 +310,7 @@ object StrengthTargetProgression {
             return Advice(
                 established.action(),
                 established.reason(),
-                GymWorkoutDefinition.Target(
-                    target.sets(),
-                    target.minimumReps(),
-                    target.maximumReps(),
-                    null,
-                    null,
-                    effort,
-                    target.restSeconds(),
-                    established.suggestedKilograms(),
-                ),
+                target.copy(referenceLoadKg = established.suggestedKilograms()),
                 ids,
             )
         }
@@ -345,15 +343,12 @@ object StrengthTargetProgression {
                 "Two recent exact-exercise sessions reached the intended task at recorded effort. A small rep/time/distance increase at the same proven load is optional; do not assume added load is equivalent."
             else
                 "Effort was not recorded. Three recent exact-exercise sessions reached the intended task, so a small rep/time/distance increase at the same load is optional, based on the task alone. Keep the target if those sets felt hard.",
-            GymWorkoutDefinition.Target(
-                target.sets(),
-                low,
-                high,
-                seconds,
-                metres,
-                effort,
-                target.restSeconds(),
-                reference,
+            target.copy(
+                minimumReps = low,
+                maximumReps = high,
+                seconds = seconds,
+                metres = metres,
+                referenceLoadKg = reference,
             ),
             ids,
         )

@@ -121,8 +121,18 @@ internal fun stationLine(
                 "${target.sets()} × ${StrengthPrescriptionText.task(target, slot.exercise().id())}"
             else -> StrengthPrescriptionText.task(target, slot.exercise().id())
         }
+    val rule = slot.rule()
     return "${slot.exercise().name()} · $task" +
-        load?.let { " · ${MassText.label(it, state.massUnit)}" }.orEmpty()
+        load?.let { " · ${MassText.label(it, state.massUnit)}" }.orEmpty() +
+        rule
+            ?.maximumSets
+            ?.let {
+                if (done >= it) " · finished, ${plural(it, "set")} at most"
+                else " · ${plural(it, "set")} at most"
+            }
+            .orEmpty() +
+        rule?.oneOf?.let { " · choose one: $it" }.orEmpty() +
+        if (rule?.optional == true) " · optional" else ""
 }
 
 @Composable
@@ -285,7 +295,9 @@ private fun OpenBlock(
                     ) {
                         Text("Count the round only")
                     }
-                if (progress.rounds > WorkoutBlocks.recordedRounds(block, execution.actualSets()))
+                if (progress.rounds > 
+                    WorkoutBlocks.recordedRounds(block, execution.actualSets(), slots)
+                )
                     TextButton(
                         onClick = { model.blocks.countRound(-1) },
                         enabled = enabled,

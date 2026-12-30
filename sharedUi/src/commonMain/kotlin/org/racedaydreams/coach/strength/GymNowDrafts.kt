@@ -20,7 +20,7 @@ internal class GymNowDrafts(
     fun readForm(slotId: String): GymSetDraft {
         val values = retained.strings("gym.form.$slotId") ?: return newForm()
         // Keep both prior draft shapes readable. The twelfth value is optional on older drafts.
-        return if (values.size in setOf(8, 11, 12, 17, 18, 19))
+        return if (values.size in setOf(8, 11, 12, 17, 18, 19, 20, 21))
             GymSetDraft(
                 values[0],
                 values[1],

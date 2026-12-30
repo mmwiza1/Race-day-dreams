@@ -60,6 +60,15 @@ Do not post pictures or diagnostics with your own health data in this public rep
 | D3 | A strength goal for three or four weeks | Steps up only after complete sets |
 | D4 | The plan after a missed week | An easier return, offered and not forced |
 
+## Timers of 0.41, on Android and on iPhone
+
+| # | Do | Expect | Keep |
+| --- | --- | --- | --- |
+| T1 | Get ready 10 seconds, then a 40-second exercise, screen on, sound and vibration chosen | One signal at "Go" and one at the end | Any missing or double signal |
+| T2 | Rest of 2 minutes with alerts on, phone locked | An alert at the end | Seconds late |
+| T3 | Stopwatch, lock the phone for a minute, return, stop | The minute is counted | Difference from a watch |
+| T4 | A call or music during T2 | Music goes on; the time stays right | What stopped, if anything did |
+
 ## Friends with an iPhone
 
 The published iPhone files are **unsigned**. An iPhone opens them only after someone signs them. A free Apple Account can sign for seven days; Apple Health and widgets that read the app's data may not work that way. A

@@ -21,6 +21,8 @@ object StrengthPrescriptionText {
         val task =
             if (target.ladder().isNotEmpty()) "a ladder: ${ladder(target)} repetitions"
             else if (target.calories() != null) "${target.calories()} machine calories"
+            else if (target.mostInSeconds() != null)
+                "as many good repetitions as possible in ${duration(target.mostInSeconds()!!.toLong())}"
             else if (target.minimumReps() != null)
                 range(target.minimumReps()!!.toDouble(), target.maximumReps()!!.toDouble()) +
                     (if (target.maximumReps() == 1) " repetition" else " repetitions")
@@ -29,6 +31,11 @@ object StrengthPrescriptionText {
         lines.add(
             "Complete ${target.sets()}${if(target.sets()==1) " set of " else " sets of "}$task."
         )
+        target.withinSeconds()?.let {
+            lines.add(
+                "Finish within ${duration(it.toLong())}, as quickly as good form allows. Stop at the time if any is left."
+            )
+        }
         target.restSeconds()?.let {
             lines.add(
                 if (it == 0) "No rest is set between sets."
@@ -187,6 +194,22 @@ object StrengthPrescriptionText {
             current?.sets()?.let { number(it.toDouble()) },
             next?.sets()?.let { number(it.toDouble()) },
         )
+        if (current?.mostInSeconds() != null || next?.mostInSeconds() != null)
+            row(
+                rows,
+                "most-in-time",
+                "Most repetitions in",
+                current?.mostInSeconds()?.let { duration(it.toLong()) },
+                next?.mostInSeconds()?.let { duration(it.toLong()) },
+            )
+        if (current?.withinSeconds() != null || next?.withinSeconds() != null)
+            row(
+                rows,
+                "within",
+                "Finish within",
+                current?.withinSeconds()?.let { duration(it.toLong()) },
+                next?.withinSeconds()?.let { duration(it.toLong()) },
+            )
         if (current?.minimumReps() != null || next?.minimumReps() != null)
             row(rows, "repetitions", "Repetitions", reps(current), reps(next))
         if (current?.seconds() != null || next?.seconds() != null)
@@ -277,11 +300,13 @@ object StrengthPrescriptionText {
     fun task(target: GymWorkoutDefinition.Target, exerciseId: String? = null): String =
         when {
             target.ladder().isNotEmpty() -> "ladder of ${ladder(target)} reps"
+            target.mostInSeconds() != null ->
+                "most reps in ${duration(target.mostInSeconds()!!.toLong())}"
             target.minimumReps() != null -> "${reps(target)} reps"
             target.seconds() != null -> duration(target.seconds()!!)
             target.calories() != null -> "${target.calories()} calories"
             else -> number(target.metres()!!) + " m" + distanceQualifier(exerciseId)
-        }
+        } + target.withinSeconds()?.let { " within ${duration(it.toLong())}" }.orEmpty()
 
     /** "10, 8, 6, 8, 10". */
     @JvmStatic

@@ -124,6 +124,7 @@ object WorkoutDuration {
         return sides *
             when {
                 target?.seconds() != null -> target.seconds()!!.toInt()
+                target?.mostInSeconds() != null -> target.mostInSeconds()!!
                 target?.calories() != null -> target.calories()!! * 6
                 metres != null -> maxOf(10, (metres * secondsPerMetre(slot)).toInt())
                 target?.minimumReps() != null ->
@@ -165,6 +166,7 @@ object WorkoutDuration {
         val maxReps = maxOf(minReps, target?.maximumReps() ?: minReps)
         val seconds =
             target?.seconds()?.toInt()
+                ?: target?.mostInSeconds()
                 ?: target?.calories()?.let { it * 6 }
                 ?: if (target?.minimumReps() == null && measurement.usesDuration()) 30 else null
         val metres =

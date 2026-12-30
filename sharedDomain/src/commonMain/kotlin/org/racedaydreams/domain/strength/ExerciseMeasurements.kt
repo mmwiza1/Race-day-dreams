@@ -75,6 +75,26 @@ data class Assistance(
             "Name the band in 1 to 40 characters."
         }
     }
+
+    /**
+     * Only the same named band, or the same kilograms on a machine, may be compared. A colour says
+     * nothing about another maker's band, so a band without a name has no history of its own.
+     */
+    fun comparable(): Boolean = band != null || kilograms != null
+
+    /** The same help however its name was typed. */
+    fun identity(): Assistance = if (band == null) this else copy(band = band.lowercase())
+
+    /** "with the green band", "with 20 kg of help". */
+    fun words(): String =
+        when {
+            kilograms != null ->
+                "with ${org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(kilograms)} kg of help"
+            band != null -> "with band: $band"
+            kind == Kind.BAND -> "with a band"
+            kind == Kind.MACHINE -> "with a machine's help"
+            else -> "with help"
+        }
 }
 
 /**
@@ -90,6 +110,8 @@ object ExerciseMeasurements {
         SLED_INCLUDED,
         TARGET_HEIGHT,
         DISTANCE_SOURCE,
+        /** 0.41: a band or machine that makes a bodyweight exercise easier. */
+        ASSISTANCE,
     }
 
     private val timeDistanceCalories =
@@ -125,6 +147,23 @@ object ExerciseMeasurements {
             "sandbag-walking-lunge",
         )
 
+    /** 0.41: bodyweight exercises commonly done with a band, a machine or a hand taking weight. */
+    private val assistable =
+        setOf(
+            "pull-up",
+            "chin-up",
+            "neutral-grip-pull-up",
+            "dip",
+            "push-up",
+            "pistol-squat",
+            "shrimp-squat",
+            "sissy-squat",
+            "nordic-hamstring-curl",
+            "reverse-nordic",
+        )
+
+    @JvmStatic fun canBeAssisted(id: String?): Boolean = id in assistable
+
     @JvmStatic fun isMachine(id: String?): Boolean = id in machines
 
     /** Every measurement [id] can be recorded by, the usual one first. */
@@ -159,6 +198,13 @@ object ExerciseMeasurements {
         val profile = exercise.measurement()
         val out = linkedSetOf<Extra>()
         if (!profile.usesDuration()) out += Extra.TIME
+        // A person's own exercise is not known, so it may always say what helped.
+        if (
+            exercise.mode() == StrengthExercise.Mode.BODYWEIGHT &&
+                profile.usesReps() &&
+                (canBeAssisted(id) || ExerciseCatalog.definition(id) == null)
+        )
+            out += Extra.ASSISTANCE
         when {
             id in machines -> {
                 if (MeasurementProfile.DISTANCE in profiles(id) && !profile.usesDistance())
@@ -198,6 +244,9 @@ object ExerciseMeasurements {
             measures.metres != null && profile.usesDistance() -> "The distance is already recorded."
             measures.repetitions != null && profile.usesReps() ->
                 "The repetitions are already recorded."
+            measures.assistance != null &&
+                (exercise.mode() != StrengthExercise.Mode.BODYWEIGHT || !profile.usesReps()) ->
+                "Help is recorded on the bodyweight exercise, never beside added weight."
             else -> null
         }
     }

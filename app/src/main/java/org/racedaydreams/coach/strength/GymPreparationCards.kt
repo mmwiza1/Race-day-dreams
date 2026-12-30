@@ -27,15 +27,7 @@ internal fun GymRestCard(
     val notificationPermission =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
             model.restPreferences(
-                model.state.value.restPreferences.let {
-                    GymRestTimer.Preferences(
-                        it.defaultSeconds(),
-                        it.suggestAfterSet(),
-                        granted,
-                        it.vibration(),
-                        it.audio(),
-                    )
-                }
+                model.state.value.restPreferences.copy(notifications = granted)
             )
         }
     GymRestControls(
@@ -56,15 +48,11 @@ internal fun GymRestCard(
             )
                 notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
             else
-                model.restPreferences(
-                    GymRestTimer.Preferences(
-                        prefs.defaultSeconds(),
-                        prefs.suggestAfterSet(),
-                        value,
-                        prefs.vibration(),
-                        prefs.audio(),
-                    )
-                )
+                model.restPreferences(prefs.copy(notifications = value))
         },
+        slot = slot,
+        onUseTime = model.shared::useTimedSeconds,
+        cues = state.cues,
+        onCuesChange = model.shared::saveCues,
     )
 }

@@ -82,7 +82,12 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
         val execution = core.mutable.value.view?.observed() ?: return null
         val open = execution.openBlock() ?: return null
         val block = execution.prescription()?.structure()?.block(open.blockId) ?: return null
-        return block.slotIds.mapNotNull { id ->
+        // 0.41: an exercise at its set limit has left the round; one of a choice stands for it.
+        val due =
+            WorkoutBlocks.due(block, execution.slots(), execution.actualSets()).filterNot {
+                it.finished
+            }
+        return due.map { it.slotId }.mapNotNull { id ->
             execution
                 .slots()
                 .firstOrNull { it.id() == id }
@@ -168,6 +173,8 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
                         sledIncluded = last?.measures()?.sledIncluded,
                         target = MeasureDraft.of(last?.measures()).target,
                         source = last?.measures()?.distanceSource,
+                        help = MeasureDraft.of(last?.measures()).help,
+                        helpDetail = MeasureDraft.of(last?.measures()).helpDetail,
                     ),
                 setting = last?.setting().orEmpty(),
                 loadBasis = last?.loadBasis()?.name.orEmpty(),

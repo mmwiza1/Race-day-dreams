@@ -25,10 +25,14 @@ constructor(
         REST,
         /** Time to get into position before an exercise. */
         READY,
+        /** The same before a time that is counted up. */
+        READY_STOPWATCH,
         /** A planned time counted down. */
         EXERCISE,
         /** Time counted up: what has gone from the longest time a timer can run. */
-        STOPWATCH,
+        STOPWATCH;
+
+        fun ready(): Boolean = this == READY || this == READY_STOPWATCH
     }
 
     enum class Phase {
@@ -133,6 +137,31 @@ constructor(
 
     /** Time gone since the start, without pauses. */
     fun elapsedMillis(): Long = durationMillis - remainingMillis
+
+    /**
+     * 0.41: the timer that follows getting ready. It counts from the moment getting ready ended, even
+     * if the app was not on the screen then. Starting before that begins it now.
+     */
+    fun afterReady(trigger: String, seconds: Int?, now: Clock): GymRestTimer {
+        require(purpose.ready()) { "Nothing follows this timer." }
+        val counted = purpose == Purpose.READY && seconds != null
+        val ended =
+            when {
+                epoch != now.epoch() -> now.millis()
+                phase == Phase.RUNNING -> minOf(now.millis(), observedMillis + remainingMillis)
+                phase == Phase.COMPLETE -> minOf(now.millis(), observedMillis)
+                else -> now.millis()
+            }
+        return start(
+                executionId,
+                trigger,
+                if (counted) seconds!! else LONGEST_SECONDS,
+                Clock(now.epoch(), ended),
+                if (counted) Purpose.EXERCISE else Purpose.STOPWATCH,
+                slotId,
+            )
+            .observe(now)
+    }
 
     fun secondsRemaining(): Long = (remainingMillis + 999) / 1000
 

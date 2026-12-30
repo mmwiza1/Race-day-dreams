@@ -276,23 +276,8 @@ object SessionPlan {
             }
         if (target == null || target.ladder().isNotEmpty() || target.sets() == sets)
             return if (slot.supersetGroup() == null) slot
-            else GymWorkoutDefinition.Slot(slot.id(), slot.exercise(), target, null)
-        return GymWorkoutDefinition.Slot(
-            slot.id(),
-            slot.exercise(),
-            GymWorkoutDefinition.Target(
-                sets,
-                target.minimumReps(),
-                target.maximumReps(),
-                target.seconds(),
-                target.metres(),
-                target.effort(),
-                target.restSeconds(),
-                target.referenceLoadKg(),
-                target.calories(),
-            ),
-            null,
-        )
+            else slot.copy(supersetGroup = null)
+        return slot.copy(target = target.copy(sets = sets), supersetGroup = null)
     }
 }
 

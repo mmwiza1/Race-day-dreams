@@ -188,7 +188,13 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                 target = target.withoutLoadReference()
         }
         val changed =
-            GymWorkoutDefinition.Slot(slotId, replacement, target, original.supersetGroup())
+            GymWorkoutDefinition.Slot(
+                slotId,
+                replacement,
+                target,
+                original.supersetGroup(),
+                original.rule(),
+            )
         val slots = state.slots().map { if (it.id() == slotId) changed else it }
         state =
             withEvent(
