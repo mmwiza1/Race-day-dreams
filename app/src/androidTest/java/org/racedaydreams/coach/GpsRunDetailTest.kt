@@ -111,7 +111,13 @@ abstract class GpsRunDetailFixture {
                 }
             }
         }
-        await("Your recorded route")
+        await("Distance splits")
+    }
+
+    /** Opens one analysis card by its name, as a tap does. */
+    protected fun card(key: String) {
+        compose.onNodeWithTag("analysis-tab-$key").performScrollTo().performClick()
+        settle()
     }
 
     protected fun await(text: String) =
@@ -130,7 +136,7 @@ abstract class GpsRunDetailFixture {
      * again until the page has moved; here a scroll waits for [settle], so it would never return.
      */
     protected fun SemanticsNodeInteraction.reach(): SemanticsNodeInteraction {
-        val page = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))
+        val page = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
         repeat(5) {
             val view = page.fetchSemanticsNode().boundsInRoot
             val node = fetchSemanticsNode()
@@ -157,7 +163,7 @@ abstract class GpsRunDetailFixture {
     /** The page as consecutive screens, and how many screens down each part starts. */
     protected fun capture(name: String) {
         compose.waitForIdle()
-        val page = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsActions.ScrollBy))
+        val page = compose.onNode(SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange))
         val screen = page.fetchSemanticsNode().size.height
         val range = page.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
         val total = (range.maxValue() + screen) / screen
@@ -165,8 +171,7 @@ abstract class GpsRunDetailFixture {
             listOf(
                 "Moving time",
                 "Elapsed time",
-                "Recorded heart rate",
-                "Your recorded route",
+                "Highest heart rate",
                 "Distance splits",
                 "Shoe and your notes",
                 "Technical data source",
@@ -206,13 +211,12 @@ class GpsRunDetailTest : GpsRunDetailFixture() {
     fun figuresComeFirstAndEverythingElseStaysReachable() {
         show(record())
         await("Distance splits")
-        // Summary, then heart rate, then route, then splits; moving and elapsed are both named.
+        // Summary, then heart rate, then the first card, which is splits; moving and elapsed are both named.
         val order =
             listOf(
                 "Moving time",
                 "Elapsed time, including pauses",
-                "Recorded heart rate",
-                "Your recorded route",
+                "Highest heart rate",
                 "Distance splits",
                 "Compare and look back",
                 "Shoe and your notes",

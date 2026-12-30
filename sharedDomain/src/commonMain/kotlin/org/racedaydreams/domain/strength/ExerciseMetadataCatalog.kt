@@ -838,7 +838,8 @@ object ExerciseMetadataCatalog {
             areas(UPPER_BACK, LATS),
             areas(BICEPS, TRUNK),
             BEGINNER_FRIENDLY,
-            setup(SECURE_LOW_BAR),
+            // A bar that can be set at hip height. A pull-up bar cannot (0.40, C1-17).
+            alternatives(set(SECURE_LOW_BAR), set(SQUAT_RACK, BARBELL), set(SMITH_MACHINE)),
         )
         define(
             out,

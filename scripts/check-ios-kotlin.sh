@@ -12,6 +12,8 @@ compiler_sha256=4935d8c8da90a2d2a8ff51da7d2c264c0d6026e1d35a8f169e218d9209965678
 plugin_sha256=634f5c17bed5854548208f2901071f2ead5993ffad25b34fea1668ee9e314b53
 grep -q "org.jetbrains.kotlin.multiplatform' version '$version'" build.gradle ||
     { echo "The Kotlin version changed: update the version and both checksums in $0" >&2; exit 1; }
+# The interface code can fill the compiler's default space for compiled code, which stops it with a virtual machine error.
+export JAVA_OPTS="${JAVA_OPTS:-} -XX:ReservedCodeCacheSize=512M"
 store="${RDD_KONAN_DIR:-$HOME/.konan}"
 home="$store/kotlin-native-prebuilt-linux-x86_64-$version"
 plugin="$store/kotlin-compose-compiler-plugin-embeddable-$version.jar"

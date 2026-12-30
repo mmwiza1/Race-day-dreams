@@ -106,7 +106,7 @@ class GymAssociationScreenTest {
                     object : ViewModelProvider.Factory {
                         @Suppress("UNCHECKED_CAST")
                         override fun <T : ViewModel> create(modelClass: Class<T>): T =
-                            GymNowViewModel(app, SavedStateHandle()) as T
+                            GymNowViewModel(app, MemoryDrafts()) as T
                     },
                 )[GymNowViewModel::class.java]
         }

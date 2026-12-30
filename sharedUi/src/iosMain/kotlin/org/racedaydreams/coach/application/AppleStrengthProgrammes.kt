@@ -13,6 +13,7 @@ private enum class ProgrammePage {
     OVERVIEW,
     BUILDER,
     TEMPLATES,
+    CHANGE,
     CUSTOM,
 }
 
@@ -46,7 +47,7 @@ internal fun AppleStrengthProgrammes(
     }
     LaunchedEffect(page, reviewDraftId) {
         when {
-            page != ProgrammePage.TEMPLATES -> author.reload()
+            page != ProgrammePage.TEMPLATES && page != ProgrammePage.CHANGE -> author.reload()
             reviewDraftId != null -> generator.open(reviewDraftId) {}
             else -> generator.reload()
         }
@@ -72,6 +73,7 @@ internal fun AppleStrengthProgrammes(
                     AppleCalendarDates::label,
                     { page = ProgrammePage.BUILDER },
                     coach.olderGymVersions,
+                    { page = ProgrammePage.CHANGE },
                 )
             else
                 SharedNoProgramme(
@@ -92,7 +94,8 @@ internal fun AppleStrengthProgrammes(
                 onCreateCustom = { page = ProgrammePage.CUSTOM },
                 onTemplates = { page = ProgrammePage.TEMPLATES },
             )
-        ProgrammePage.TEMPLATES ->
+        ProgrammePage.TEMPLATES,
+        ProgrammePage.CHANGE ->
             SharedStrengthGenerationScreen(
                 generator,
                 generated,
@@ -103,6 +106,7 @@ internal fun AppleStrengthProgrammes(
                 onBack = { if (reviewDraftId == null) leave() else onBack() },
                 onActivated = activated,
                 buildOwn = { page = ProgrammePage.BUILDER }.takeIf { reviewDraftId == null },
+                changeFuture = page == ProgrammePage.CHANGE,
             )
         ProgrammePage.CUSTOM ->
             SharedCustomStrengthExerciseScreen(

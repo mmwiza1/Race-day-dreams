@@ -235,7 +235,7 @@ class PrimaryFocusOnboardingTest {
 
         // Home starts the workout; logging it afterwards by hand is on the session itself.
         compose.onNodeWithText("Log this workout by hand").performScrollTo().performClick()
-        await("Hide workout form")
+        await("Log a past workout")
         compose
             .onNodeWithText(
                 "Planned strength · ${friendlyDate(LocalDate.now())}. Log what you actually did."

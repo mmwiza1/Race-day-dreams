@@ -74,7 +74,7 @@ fun SharedGymAssociationCard(
                 style = MaterialTheme.typography.titleMedium,
             )
             Text(
-                "Programme version ${proposal.programmeRevision()} · ${proposal.prescribedExerciseCount()} planned exercises"
+                "Programme version ${proposal.programmeRevision()} · ${proposal.prescribedExerciseCount()} planned ${if (proposal.prescribedExerciseCount() == 1) "exercise" else "exercises"}"
             )
             Button(
                 onClick = {
@@ -146,7 +146,9 @@ fun SharedGymAssociationCard(
                         }
                     } else {
                         proposal.prescription()!!.exercises().forEach { target ->
-                            Text("${target.exerciseId().replace('-',' ')} · ${target.sets()} sets")
+                            Text(
+                                "${target.exerciseId().replace('-',' ')} · ${if (target.sets() == 1) "1 set" else "${target.sets()} sets"}"
+                            )
                         }
                     }
                     Text(

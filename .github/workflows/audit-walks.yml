@@ -1,7 +1,8 @@
 # Walks the app as a person would on an iPhone simulator and an Android emulator, with invented data, and keeps
 # the pictures. It has no secret, cannot write to the repository and is not part of any release check.
 # files: "published" (scripts/audit/published.sha256; versions after 0.38 have no published simulator app, so give the CI
-# run number instead), "branch" (built here, for looking while work goes on) or the number of a CI
+# run number instead), "branch" (this source, for looking while work goes on: the iPhone app of an earlier check is
+# used if it still fits, scripts/audit/ios_app.py, and otherwise built here) or the number of a CI
 # run, whose release files are walked unchanged.
 name: Product audit walks
 on:
@@ -32,23 +33,30 @@ jobs:
     outputs:
       ios: ${{ steps.p.outputs.ios }}
       android: ${{ steps.p.outputs.android }}
+      ios_run: ${{ steps.app.outputs.run }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - id: p
         run: python3 -c "import json;p=json.load(open('scripts/audit/walks/plan.json'));w='${{ inputs.platform || 'both' }}';[print(f'{k}={json.dumps(p[k] if w in (k,\"both\") else [])}') for k in ('ios','android')]" >> "$GITHUB_OUTPUT"
+      # Build once: an empty answer, for whatever reason, means that the next job builds the app.
+      - id: app
+        if: inputs.files == 'branch' && steps.p.outputs.ios != '[]'
+        timeout-minutes: 3
+        continue-on-error: true
+        run: python3 scripts/audit/ios_app.py find found >> "$GITHUB_OUTPUT" 2> >(tee -a "$GITHUB_STEP_SUMMARY" >&2)
   ios-app:
     needs: plan
-    if: inputs.files == 'branch' && needs.plan.outputs.ios != '[]'
+    if: inputs.files == 'branch' && needs.plan.outputs.ios != '[]' && !needs.plan.outputs.ios_run
     # Intel: Apple silicon runners are often cancelled unstarted (see multiplatform.yml, apple-device).
     runs-on: macos-26-intel
     timeout-minutes: 60
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with: {distribution: temurin, java-version: '17'}
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
         timeout-minutes: 10
       - run: |
           set -euo pipefail
@@ -58,7 +66,7 @@ jobs:
             ARCHS=arm64 CODE_SIGNING_ALLOWED=NO CONFIGURATION_BUILD_DIR="$PWD/out" \
             RDD_FRAMEWORK_DIRECTORY="$PWD/sharedUi/build/bin/iosSimulatorArm64/debugFramework" -quiet build
           ditto -c -k --keepParent out/RaceDayDreams.app app.zip
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: {name: branch-ios, path: app.zip, retention-days: 7}
   android-app:
     needs: plan
@@ -66,18 +74,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-java@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      - uses: actions/setup-java@b6effb05e454b25005698d916606bdc6ffcbf961 # v5.7.0
         with: {distribution: temurin, java-version: '17'}
-      - uses: android-actions/setup-android@v3
+      - uses: android-actions/setup-android@9fc6c4e9069bf8d3d10b2204b1fb8f6ef7065407 # v3.2.2
         with: {packages: platform-tools, log-accepted-android-sdk-licenses: false}
-      - uses: gradle/actions/setup-gradle@v4
+      - uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4.4.3
       - run: |
           set -euo pipefail
           sh scripts/retry.sh 3 sdkmanager 'platforms;android-36' 'build-tools;35.0.0'
           ./gradlew :app:assembleRelease
           cp app/build/outputs/apk/release/app-release-unsigned.apk .
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         with: {name: branch-android, path: app-release-unsigned.apk, retention-days: 7}
   ios:
     needs: [plan, ios-app]
@@ -92,8 +100,9 @@ jobs:
     env:
       DEVELOPER_DIR: /Applications/Xcode_26.6.app/Contents/Developer
       TEST_RUNNER_AUDIT_DIR: /tmp/rdd-audit
+      WHICH: ${{ needs.plan.outputs.ios_run || inputs.files || 'published' }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: Fetch the simulator app
         run: |
           set -euo pipefail
@@ -109,6 +118,9 @@ jobs:
             grep "$file" scripts/audit/published.sha256 | shasum -a 256 -c; mv "$file" app.zip
           fi
           ditto -x -k app.zip /tmp/published
+          mkdir -p /tmp/rdd-audit
+          { echo "files: $WHICH"; echo "app source: $(cat got/source-commit.txt 2>/dev/null || echo see files)"; echo "walk scripts: $(git rev-parse HEAD)"; shasum -a 256 app.zip; } | tee /tmp/rdd-audit/app.txt
+          python3 scripts/audit/ios_app.py check /tmp/published/RaceDayDreams.app | tee -a /tmp/rdd-audit/app.txt
       - name: Walk
         run: |
           set -euo pipefail
@@ -135,7 +147,7 @@ jobs:
           touch /tmp/rdd-audit/stop; tail -30 /tmp/rdd-audit/xcode.txt; grep -E "^==|FAILED|DONE" /tmp/rdd-audit/log.txt
           # A walker that stopped early must not look like a finished one.
           grep -q "WALKS DONE" /tmp/rdd-audit/log.txt
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: walk-ios-${{ matrix.part.name }}
@@ -151,7 +163,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
       - name: Fetch the app
         run: |
           set -euo pipefail
@@ -171,7 +183,7 @@ jobs:
           fi
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
           sudo udevadm control --reload-rules; sudo udevadm trigger --name-match=kvm
-      - uses: reactivecircus/android-emulator-runner@v2
+      - uses: reactivecircus/android-emulator-runner@a421e43855164a8197daf9d8d40fe71c6996bb0d # v2.38.0
         with:
           api-level: ${{ matrix.part.api }}
           arch: x86_64
@@ -180,7 +192,7 @@ jobs:
           emulator-options: -no-window -gpu software -no-snapshot -noaudio -no-boot-anim
           disable-animations: true
           script: sh scripts/audit/run-android-walks.sh ${{ matrix.part.walks }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
         if: always()
         with:
           name: walk-android-${{ matrix.part.name }}

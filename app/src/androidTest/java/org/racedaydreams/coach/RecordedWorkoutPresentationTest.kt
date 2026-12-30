@@ -100,7 +100,7 @@ class RecordedWorkoutPresentationTest {
         compose.onNode(hasText("Elapsed average pace") and hasText("6:00/km")).assertExists()
         // 0.29 UX26-006/007: no moving figures without a pause, no empty heart-rate section.
         compose.onNodeWithText("Average moving pace").assertDoesNotExist()
-        compose.onNodeWithText("Recorded heart rate").assertDoesNotExist()
+        compose.onNodeWithTag("recorded-heart-rate").assertDoesNotExist()
     }
 
     private fun run(id: String, metres: Double): ActivityRecord {

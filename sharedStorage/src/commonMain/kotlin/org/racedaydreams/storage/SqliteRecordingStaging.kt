@@ -185,28 +185,7 @@ class SqliteRecordingStaging(private val database: SqlDatabase) {
 
     data class Pause(val start: Long, val duration: Long, val metres: Double)
 
-    fun pauses(id: String): List<Pause> {
-        val points = points(id)
-        var start: Long? = null
-        return buildList {
-            for (event in readRecordingEvents(database, id)) {
-                if (event.type() in listOf("PAUSE", "AUTO_PAUSE")) start = event.monotonicMillis()
-                if (event.type() !in listOf("RESUME", "AUTO_RESUME", "FINISH")) continue
-                start?.let { at ->
-                    add(
-                        Pause(
-                            at,
-                            (event.monotonicMillis() - at).coerceAtLeast(0),
-                            points
-                                .lastOrNull { it.fix().monotonicMillis() <= at }
-                                ?.cumulativeMetres() ?: 0.0,
-                        )
-                    )
-                }
-                start = null
-            }
-        }
-    }
+    fun pauses(id: String): List<Pause> = recordingPauses(database, id, points(id))
 
     /** The activity a finished recording was saved as. */
     fun savedActivity(id: String): String? =
@@ -265,5 +244,31 @@ class SqliteRecordingStaging(private val database: SqlDatabase) {
 
     private companion object {
         val unfinishedStates = setOf("ACTIVE", "PAUSED", "RECOVERABLE")
+    }
+}
+
+/** Pauses somebody chose or auto-pause made, each at the last position before it. */
+internal fun recordingPauses(
+    database: SqlDatabase,
+    id: String,
+    points: List<RunMetricsEngine.Point>,
+): List<SqliteRecordingStaging.Pause> {
+    var start: Long? = null
+    return buildList {
+        for (event in readRecordingEvents(database, id)) {
+            if (event.type() in listOf("PAUSE", "AUTO_PAUSE")) start = event.monotonicMillis()
+            if (event.type() !in listOf("RESUME", "AUTO_RESUME", "FINISH")) continue
+            start?.let { at ->
+                add(
+                    SqliteRecordingStaging.Pause(
+                        at,
+                        (event.monotonicMillis() - at).coerceAtLeast(0),
+                        points.lastOrNull { it.fix().monotonicMillis() <= at }?.cumulativeMetres()
+                            ?: 0.0,
+                    )
+                )
+            }
+            start = null
+        }
     }
 }

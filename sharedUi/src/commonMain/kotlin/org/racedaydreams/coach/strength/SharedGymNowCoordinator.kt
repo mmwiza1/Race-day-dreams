@@ -70,7 +70,8 @@ class SharedGymNowCoordinator(
 
     fun updateForm(update: (GymSetDraft) -> GymSetDraft) = core.updateForm(update)
 
-    fun historicalLogDraft(editingId: String?) = HistoricalLogDraft(core.retained, editingId)
+    fun historicalLogDraft(editingId: String?, plannedDay: String? = null) =
+        HistoricalLogDraft(core.retained, editingId, plannedDay)
 
     private var displayJob: Job? = null
 

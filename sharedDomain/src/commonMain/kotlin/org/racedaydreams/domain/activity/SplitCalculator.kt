@@ -71,10 +71,7 @@ object SplitCalculator {
                 )
             )
         }
-        if (missing)
-            reasons.add(
-                "Some distance splits could not be derived because their full interval was not continuously recorded."
-            )
+        if (missing) reasons.add("Some splits are missing because the recording had a gap there.")
         reasons.add(
             "Splits use observed elapsed time, including stationary time within continuously recorded sections. Boundaries are interpolated between nearby recorded points. Heart-rate/cadence values are means of available samples, not invented complete recordings."
         )

@@ -661,7 +661,9 @@ private fun CalendarEntryRow(
                             ?: it.duration()?.let { time -> "${time.getSeconds() / 60} min" }
                     }
             }
-        val text = "${entry.label()}${volume?.let{" · $it"}?:""} · $status"
+        val text =
+            listOfNotNull(entry.label(), volume, status.takeIf { it != entry.label() })
+                .joinToString(" · ")
         val muted =
             entry.state() == CalendarData.State.NOT_COMPLETED ||
                 entry.state() == CalendarData.State.SKIPPED ||

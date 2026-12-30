@@ -74,7 +74,9 @@ fun SharedRunManagement(
                     "This recording's GPS was incomplete, so its distance is not counted and cannot be corrected.",
                     style = MaterialTheme.typography.bodySmall,
                 )
-            CoachForm(form) { CoachTextInput(MOVING_TIME, time, { time = it }) }
+            CoachForm(form) {
+                CoachTextInput(MOVING_TIME, time, { time = it }, keyboard = ClockKeyboard)
+            }
             FormMessage(form)
             Button(
                 onClick = {

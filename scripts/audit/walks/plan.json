@@ -1,4 +1,21 @@
 {
- "ios": [{"name": "backup3", "device": "iPhone-17", "walks": "c001-backup"}],
- "android": []
+ "android": [
+  {
+   "name": "release",
+   "api": 35,
+   "walks": "seed d040"
+  },
+  {
+   "name": "screens",
+   "api": 35,
+   "walks": "seed e040"
+  }
+ ],
+ "ios": [
+  {
+   "name": "new",
+   "device": "iPhone-17",
+   "walks": "i040"
+  }
+ ]
 }

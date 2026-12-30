@@ -8,6 +8,9 @@ spec = importlib.util.spec_from_file_location('evidence', ROOT / 'scripts/test-e
 evidence = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(evidence)
 SUITES = evidence.SUITES
+spec = importlib.util.spec_from_file_location('ios_app', ROOT / 'scripts/audit/ios_app.py')
+ios_app = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(ios_app)
 WORKFLOWS = {path: (ROOT / path).read_text() for path in (evidence.ANDROID, evidence.MULTIPLATFORM)}
 NOW = datetime.datetime(2026, 12, 23, tzinfo=datetime.timezone.utc)
 REPOSITORY, TESTED = 'owner/app', 'a' * 40
@@ -199,6 +202,75 @@ class EvidenceTest(unittest.TestCase):
         self.assertEqual({'commit', 'run', 'job', 'finished', 'url'}, set(found['ios']))
         self.assertEqual({}, self.search(['ios'], runs, jobs, ['iosApp/RaceDayDreams.swift']))
         self.assertEqual({}, self.search(['ios'], [a_run(id=3, head_repository={'full_name': 'x/y'})], jobs))
+
+
+class WalkAppTest(unittest.TestCase):
+    """A walk may open the iPhone app an earlier check built. Every doubt builds a new one."""
+    VERSION = ('1.2.0', '9')
+
+    def artifact(self, commit=TESTED, kind=0x0100000C, damaged=False, **info):
+        import hashlib, io, plistlib, struct, zipfile
+        plist = {'CFBundleIdentifier': 'org.racedaydreams.ios', 'DTPlatformName': 'iphonesimulator', 'DTXcodeBuild': '17F113',
+                 'CFBundleShortVersionString': '1.2.0', 'CFBundleVersion': '9', **info}
+        app, outer = io.BytesIO(), io.BytesIO()
+        with zipfile.ZipFile(app, 'w') as z:
+            z.writestr('RaceDayDreams.app/Info.plist', plistlib.dumps(plist))
+            z.writestr('RaceDayDreams.app/RaceDayDreams', struct.pack('>I', 0xCFFAEDFE) + struct.pack('<I', kind))
+        with zipfile.ZipFile(outer, 'w') as z:
+            z.writestr(ios_app.ZIP, app.getvalue() + (b'x' if damaged else b''))
+            z.writestr('simulator-app.sha256', hashlib.sha256(app.getvalue()).hexdigest() + '  a.zip')
+            z.writestr('source-commit.txt', commit + '\n')
+        return outer.getvalue()
+
+    def found(self, content=None, changed=(), job=None, workflows=None, listed=None):
+        one = {'name': ios_app.ARTIFACT, 'id': 7, 'expired': False, 'workflow_run': {'head_sha': TESTED}}
+
+        def api(path):
+            if '/jobs?' in path:
+                return {'jobs': [a_job(ios_app.APP, **(job or {}))]}
+            return {'artifacts': [one] if listed is None else listed} if '/artifacts?' in path else {'workflow_runs': [a_run()]}
+        run, _ = ios_app.find(REPOSITORY, self.VERSION, NOW, api, a_git(changed, workflows),
+                              lambda repository, number: content or self.artifact(), lambda text: None)
+        self.assertNotIn('ios-app', SUITES)
+        return run
+
+    def test_a_fitting_app_is_used_and_tests_or_documents_do_not_matter(self):
+        self.assertEqual(1, self.found())
+        self.assertEqual(1, self.found(changed=['docs/a.md', 'iosApp/UITests/A.swift', 'sharedUi/src/commonTest/kotlin/A.kt', 'app/src/main/java/A.kt']))
+
+    def test_every_doubt_builds_a_new_app(self):
+        for path in ('sharedUi/src/commonMain/kotlin/A.kt', 'iosApp/RaceDayDreams.swift', 'app/src/main/res/drawable-nodpi/a.webp',
+                     'app/src/main/assets/a.json', 'gradle.properties', 'sharedUi/build.gradle', 'new/thing.kt'):
+            self.assertIsNone(self.found(changed=[path]), path)
+        for job in ({'conclusion': 'failure'}, {'conclusion': 'cancelled'}, {'completed_at': '2026-12-01T00:00:00Z'},
+                    {'steps': {'Build the iOS simulator application': 'skipped'}}):
+            self.assertIsNone(self.found(job=job), job)
+        other = {evidence.MULTIPLATFORM: WORKFLOWS[evidence.MULTIPLATFORM].replace('17F113', '17F999')}
+        self.assertIsNone(self.found(changed=[evidence.MULTIPLATFORM], workflows=other))
+        self.assertIsNone(self.found(listed=[]))
+        self.assertIsNone(self.found(listed=[{'name': ios_app.ARTIFACT, 'id': 7, 'expired': True, 'workflow_run': {'head_sha': TESTED}}]))
+        for content in (b'not a zip', self.artifact(commit='b' * 40), self.artifact(kind=0x01000007), self.artifact(damaged=True),
+                        self.artifact(DTXcodeBuild='1'), self.artifact(DTPlatformName='iphoneos'), self.artifact(CFBundleVersion='8')):
+            self.assertIsNone(self.found(content))
+
+    def test_the_mac_checks_system_and_processor(self):
+        info = {'MinimumOSVersion': '16.0'}
+        self.assertEqual('', ios_app.fits(info, '26.5', 'arm64', {'arm64'}))
+        self.assertIn('needs iOS', ios_app.fits(info, '15.4', 'arm64', {'arm64'}))
+        self.assertIn('this Mac', ios_app.fits(info, '26.5', 'arm64', {'x86_64'}))
+
+    def test_it_is_a_choice_for_walks_and_never_evidence_for_a_release(self):
+        for path in ('scripts/validation-plan.py', 'scripts/release-gate.py', 'scripts/release-artifacts.py', evidence.ANDROID, evidence.MULTIPLATFORM):
+            self.assertNotIn('audit/ios_app', (ROOT / path).read_text(), path)
+        walks = (ROOT / '.github/workflows/audit-walks.yml').read_text()
+        self.assertNotIn('secrets.', walks)
+        self.assertNotIn('write', re.search(r'\npermissions:\n(  .*\n)+', walks)[0])
+
+    def test_every_outside_step_is_fixed_to_one_commit(self):
+        for path in (ROOT / '.github/workflows').glob('*.y*ml'):
+            for used in re.findall(r'uses: (.+)', path.read_text()):
+                if not used.startswith('./'):
+                    self.assertRegex(used, r'^[\w./-]+@[0-9a-f]{40} # v[\d.]+$', path.name)
 
 
 if __name__ == '__main__':

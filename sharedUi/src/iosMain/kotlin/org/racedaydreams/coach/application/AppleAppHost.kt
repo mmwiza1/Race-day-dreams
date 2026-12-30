@@ -145,7 +145,10 @@ internal const val RESTORE_DURING_RECORDING =
     "A run is being recorded or saved. Finish or discard it, then restore the backup."
 
 /** First in the app delegate, so the whole launch is covered. Installing twice does nothing. */
-fun installAppleDiagnostics() = AppleDiagnostics.install()
+fun installAppleDiagnostics() {
+    AppleDiagnostics.install()
+    ScreenReaderGuard.install()
+}
 
 fun installAppleNotificationRouting() = AppleNotificationRouting.install()
 

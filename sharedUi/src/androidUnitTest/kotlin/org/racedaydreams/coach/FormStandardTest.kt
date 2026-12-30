@@ -52,6 +52,34 @@ class FormStandardTest {
         )
     }
 
+    /**
+     * 0.40, C1-29: sentences the campaign found that describe the app's workings, not the training.
+     */
+    @Test
+    fun sentencesThatWereNotPlainDoNotComeBack() {
+        val words =
+            screens +
+                File(root, "sharedDomain/src/commonMain/kotlin").walkTopDown().filter {
+                    it.extension == "kt"
+                }
+        val refused =
+            listOf(
+                "No neighbouring conflict",
+                "available evidence;",
+                "Measurement changes",
+                "not medical readiness advice",
+                "Available-sample HR",
+                "Pace unavailable",
+            )
+        assertEquals(
+            emptyList(),
+            words.flatMap { file ->
+                val source = file.readText()
+                refused.filter { it in source }.map { "${file.name}: $it" }
+            },
+        )
+    }
+
     @Test
     fun wrappedChipsAndButtonsKeepSpaceBetweenLines() {
         val touching =

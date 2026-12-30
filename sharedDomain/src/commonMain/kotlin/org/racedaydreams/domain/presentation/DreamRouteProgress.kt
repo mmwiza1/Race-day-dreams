@@ -75,6 +75,19 @@ data class DreamRouteProgress(
     companion object {
         const val MARATHON_METRES = 42195.0
 
+        /**
+         * The course and start are kept as first assigned. The distance shown is the run's own,
+         * which the person may have corrected since (0.40).
+         */
+        fun shown(saved: DreamRoutes.Assignment, metres: Double): DreamRoutes.Assignment =
+            if (metres <= 0 || abs(saved.coveredMetres() - metres) < 1) saved
+            else
+                DreamRoutes.Assignment(
+                    saved.routeId(),
+                    min(saved.startMetres(), max(0.0, MARATHON_METRES - metres)),
+                    metres,
+                )
+
         @JvmStatic
         fun of(assignment: DreamRoutes.Assignment): DreamRouteProgress {
             val distance = assignment.coveredMetres()

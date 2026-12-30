@@ -39,6 +39,7 @@ import org.racedaydreams.widgets.TrainingWidgets
 class CoachActivity : ComponentActivity() {
     private lateinit var model: CoachViewModel
     // All gym destinations share one session coordinator, created only when Strength needs it.
+    private val typedDrafts by lazy { org.racedaydreams.data.TypedDraftStore(this) }
     private val gymModel by lazy { ViewModelProvider(this)[GymNowViewModel::class.java] }
     private val boulderingModel by lazy {
         ViewModelProvider(this)[org.racedaydreams.coach.climbing.BoulderingViewModel::class.java]
@@ -67,6 +68,21 @@ class CoachActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        if (!RoomToOpen.available(noBackupFilesDir)) {
+            setContent {
+                org.racedaydreams.coach.theme.RaceDayTheme {
+                    Surface(Modifier.fillMaxSize()) {
+                        Box(Modifier.safeDrawingPadding()) {
+                            FullPhonePage {
+                                finish()
+                                startActivity(intent)
+                            }
+                        }
+                    }
+                }
+            }
+            return
+        }
         model = ViewModelProvider(this)[CoachViewModel::class.java]
         ProcessLifecycleOwner.get().lifecycle.addObserver(processForeground)
         if (savedInstanceState == null && intent.getBooleanExtra(EXTRA_DATA_DELETED, false))
@@ -82,15 +98,20 @@ class CoachActivity : ComponentActivity() {
         setContent {
             org.racedaydreams.coach.theme.RaceDayTheme {
                 Surface(Modifier.fillMaxSize()) {
-                    CoachApp(
-                        model,
-                        { gymModel },
-                        { programmeModel },
-                        { boulderingModel },
-                        openUpdatesRequest,
-                        reminderRequest,
-                        widgetRequest,
-                    )
+                    CompositionLocalProvider(
+                        LocalTypedDrafts provides typedDrafts,
+                        LocalExerciseThumbnail provides { ExerciseLibraryThumbnail(it) },
+                    ) {
+                        CoachApp(
+                            model,
+                            { gymModel },
+                            { programmeModel },
+                            { boulderingModel },
+                            openUpdatesRequest,
+                            reminderRequest,
+                            widgetRequest,
+                        )
+                    }
                 }
             }
         }
@@ -98,6 +119,8 @@ class CoachActivity : ComponentActivity() {
 
     override fun onStart() {
         super.onStart()
+        // The full-phone page must not open the database, which this check reads (C1-35).
+        if (!::model.isInitialized) return
         // At most a daily check, only for builds signed with the release key; never a background
         // job.
         org.racedaydreams.update.AppUpdateCoordinator.get(this).onAppStarted()
@@ -113,7 +136,7 @@ class CoachActivity : ComponentActivity() {
     }
 
     override fun onStop() {
-        model.flushDraft()
+        if (::model.isInitialized) model.flushDraft()
         super.onStop()
     }
 
@@ -125,7 +148,7 @@ class CoachActivity : ComponentActivity() {
     override fun onResume() {
         super.onResume()
         // Recheck permissions and data after returning from Android settings or a document picker.
-        if (hasResumed) model.refresh()
+        if (hasResumed && ::model.isInitialized) model.refresh()
         hasResumed = true
     }
 }

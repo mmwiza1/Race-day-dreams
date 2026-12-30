@@ -2,6 +2,7 @@ package org.racedaydreams.coach
 
 import kotlin.test.*
 import org.racedaydreams.domain.*
+import org.racedaydreams.domain.race.AfterRace
 import org.racedaydreams.domain.time.CalendarDates
 import org.racedaydreams.domain.time.DayOfWeek
 
@@ -47,6 +48,31 @@ class GoalSetupTest {
         assertFailsWith<IllegalArgumentException> { setup(wanted).check(today) }
         setup(wanted, eligible = true).check(today)
         setup(wanted, keeps = true).check(today)
+    }
+
+    @Test
+    fun afterARaceEachChoiceFillsTheFormAndTheOldRaceIsGone() {
+        val raced =
+            setup(
+                GoalSetup.first()
+                    .copy(event = true, raceName = "Spring 5K", raceDate = "2027-02-28")
+            )
+        assertFailsWith<IllegalArgumentException> { raced.check(today) }
+        assertEquals(raced.answers, raced.next(AfterRace.Choice.RECOVER))
+        val keep = raced.next(AfterRace.Choice.MAINTAIN)
+        assertEquals(TrainingStrategy.ZONE_2, keep.strategy)
+        val build = raced.next(AfterRace.Choice.FITNESS)
+        assertEquals(TrainingStrategy.DISTANCE_FIRST, build.strategy)
+        for (answers in listOf(keep, build)) {
+            val profile = setup(answers).profile(today)
+            assertEquals(RaceDistance.GENERAL_FITNESS, profile.raceGoal().distance())
+            assertNull(profile.raceGoal().raceDate())
+            assertEquals(raced.answers.runningDays, profile.preferences().runningDays())
+        }
+        // A new race needs its own date before anything can be saved.
+        val next = raced.next(AfterRace.Choice.NEW_RACE)
+        assertEquals("", next.raceDate)
+        assertFailsWith<IllegalArgumentException> { setup(next).check(today) }
     }
 
     @Test

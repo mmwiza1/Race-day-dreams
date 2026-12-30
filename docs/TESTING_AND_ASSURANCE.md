@@ -135,7 +135,7 @@ go without one.**
 | 2. **Reused iPhone result** | Only Android code, Android tests, host tests or documents changed since |
 | 3. **Packaging a new IPA** (`apple-device`) | A file that goes into the app changed. A corrected iPhone test alone does not need it |
 | 4. **Checking a promoted IPA** | Every release: commit, version, contents and checksums, even if nothing was rebuilt |
-| 5. **Simulator app for our own use** | Built by `apple-shared` whenever it runs, kept as `experimental-ios-simulator-app`, and used by the walks |
+| 5. **Simulator app for our own use** | Built by `apple-shared` whenever it runs, kept as `experimental-ios-simulator-app`. Walks use it whenever it still fits and build one only otherwise: [how](assurance/VISUAL_VERIFICATION.md#v-1-as-built-29-december-2026) |
 | 6. **Simulator app for the public** | **No longer published**, from the next release. Older ones stay where they are |
 
 Public iPhone files are the standard unsigned IPA, the experimental widget IPA and the unsigned ZIP. Both IPAs come from one build.

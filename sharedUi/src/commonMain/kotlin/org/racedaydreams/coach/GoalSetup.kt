@@ -1,6 +1,7 @@
 package org.racedaydreams.coach
 
 import org.racedaydreams.domain.*
+import org.racedaydreams.domain.race.AfterRace
 import org.racedaydreams.domain.time.DayOfWeek
 import org.racedaydreams.domain.time.LocalDate
 
@@ -35,6 +36,20 @@ data class GoalSetup(
                 answers.copy(distance = distance, event = false, mode = GoalMode.FINISH)
             else -> answers.copy(distance = distance)
         }
+
+    /** Answers for what comes after the last race; the person still reviews and saves them. */
+    fun next(choice: AfterRace.Choice): GoalFormDraft {
+        val fitness =
+            choose(RaceDistance.GENERAL_FITNESS).copy(raceName = "", raceDate = "", targetTime = "")
+        return when (choice) {
+            AfterRace.Choice.RECOVER -> answers
+            AfterRace.Choice.MAINTAIN -> fitness
+            // The generator holds general fitness level unless Distance First is chosen.
+            AfterRace.Choice.FITNESS -> fitness.copy(strategy = TrainingStrategy.DISTANCE_FIRST)
+            AfterRace.Choice.NEW_RACE ->
+                answers.copy(event = true, raceName = "", raceDate = "", targetTime = "")
+        }
+    }
 
     val canNameRace: Boolean
         get() = answers.distance.isRunningRace() || answers.event

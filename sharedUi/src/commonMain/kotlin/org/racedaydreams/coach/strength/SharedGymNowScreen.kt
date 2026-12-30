@@ -68,6 +68,7 @@ import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
+import org.racedaydreams.coach.plural
 import org.racedaydreams.domain.presentation.WorkoutBlockText
 import org.racedaydreams.domain.strength.ConditioningCoach
 import org.racedaydreams.domain.strength.EquipmentChoices
@@ -165,7 +166,7 @@ fun SharedGymNowScreen(
                     style = MaterialTheme.typography.titleLarge,
                 )
                 Text(
-                    "${saved.actualSetCount()} recorded sets · ${requireNotNull(saved.status()).name.lowercase().replace('_', ' ')}"
+                    "${plural(saved.actualSetCount(), "recorded set")} · ${requireNotNull(saved.status()).name.lowercase().replace('_', ' ')}"
                 )
                 Text(
                     if (attached)
@@ -240,11 +241,13 @@ fun SharedGymNowScreen(
                         }
                     GymOptionTile(
                         "Build my own workout",
-                        "Choose exercises, sets and targets, or a saved structure",
+                        if (state.builder.unfinished)
+                            "Continue ${state.builder.title.ifBlank { "the workout" }}, which you have not finished"
+                        else "Choose exercises, sets and targets, or a saved structure",
                         Glyph.LIST,
                         mutable,
                     ) {
-                        model.builder.newBuilder()
+                        model.builder.openBuilder()
                         onBuild()
                     }
                     GymOptionTile(
@@ -461,7 +464,7 @@ fun SharedGymNowScreen(
                     Text("No favourite workouts on this page yet.")
                     OutlinedButton(
                         onClick = {
-                            model.builder.newBuilder()
+                            model.builder.openBuilder()
                             onBuild()
                         },
                         enabled = mutable,
@@ -543,7 +546,7 @@ fun SharedGymNowScreen(
                         GymSessionRow(
                             formatRecordedDate(actual.startedAt()),
                             actual.exercises().joinToString(" · ") { it.exercise().name() },
-                            "${actual.exercises().sumOf { it.sets().size }} recorded sets in the original workout",
+                            "${plural(actual.exercises().sumOf { it.sets().size }, "recorded set")} in the original workout",
                         )
                         GymRowAction("Repeat workout", mayStart) {
                             model.repeatPrevious(actual.id(), onWorkout)
@@ -1158,7 +1161,9 @@ private fun GeneratedExerciseCard(
                         .clearAndSetSemantics {},
                     contentAlignment = Alignment.Center,
                 ) {
-                    if (thumbnail != null) thumbnail(slot.exercise().id())
+                    val picture =
+                        thumbnail ?: org.racedaydreams.coach.LocalExerciseThumbnail.current
+                    if (picture != null) picture(slot.exercise().id())
                     else
                         Text(
                             "$number",

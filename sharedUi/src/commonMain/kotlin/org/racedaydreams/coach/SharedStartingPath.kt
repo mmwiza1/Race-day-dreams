@@ -5,6 +5,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.unit.dp
 
@@ -19,6 +20,8 @@ fun SharedStartingPath(
     strength: () -> Unit,
     hybrid: () -> Unit,
     bouldering: () -> Unit,
+    /** Opens the page that restores a backup (C1-41). */
+    restore: (() -> Unit)? = null,
 ) = CoachPage {
     CoachHeading("Make today yours")
     Text(
@@ -50,6 +53,13 @@ fun SharedStartingPath(
         "Start with your running goal and add gym days when you choose.",
         hybrid,
     )
+    if (restore != null)
+        TextButton(
+            onClick = restore,
+            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp).testTag("start-restore"),
+        ) {
+            Text("I have a backup")
+        }
 }
 
 @Composable

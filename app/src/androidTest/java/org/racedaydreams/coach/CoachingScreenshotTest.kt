@@ -98,6 +98,7 @@ class CoachingScreenshotTest {
     @Before
     fun seed() {
         awaitClosedHosts()
+        forgetUnfinishedEntries()
         fixtureFontScale = shell("settings get system font_scale").trim()
         EveningReminders(context, FeatureStore(context)).cancelAllScheduled()
         SqliteUserPreferencesRepository(context).clear()
@@ -756,12 +757,13 @@ class CoachingScreenshotTest {
         // The detail title is available before the retained GPS projection is published.
         // Wait for the real route/story content, as in the long-route flow below, before
         // capturing or scrolling its merged semantics. Do not capture a loading frame.
+        openRunCard("ROUTE")
         await("Route story")
         await("Your recorded route")
         capture("activity-detail")
         alignHeading("Your recorded route")
         capture("post-run-route")
-        compose.onNodeWithTag("run-detail-compare").performScrollTo().performClick()
+        openRunCard("DREAM_ROUTE")
         compose.waitUntil(20000) {
             compose
                 .onAllNodes(hasText("Dream Route ·", substring = true))
@@ -777,6 +779,7 @@ class CoachingScreenshotTest {
                 .text
         alignHeading(dreamHeading)
         capture("dream-route")
+        compose.onNodeWithTag("run-detail-compare").performScrollTo().performClick()
         compose.onNodeWithText("Compare this run").performScrollTo().performClick()
         alignHeading("Compare this run")
         capture("run-comparison")
@@ -949,8 +952,6 @@ class CoachingScreenshotTest {
         back()
         compose.onNodeWithText("Log a past workout").performScrollTo().performClick()
         compose.waitForIdle()
-        await("Log a past workout")
-        click("Log a past workout")
         compose.onNodeWithText("Copy all sets from last time").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("Last time").assertIsDisplayed()
         compose.onNode(hasText("Log a past workout") and isHeading()).assertIsDisplayed()
@@ -959,7 +960,7 @@ class CoachingScreenshotTest {
         compose.onNodeWithTag("exercise-search").performTextReplacement("Plank")
         compose.onNode(hasText("Plank") and hasClickAction() and !hasSetTextAction()).performClick()
         compose
-            .onNodeWithText("Duration (seconds or m:ss)")
+            .onNodeWithText("Duration (minutes:seconds)")
             .performScrollTo()
             .performTextReplacement("1:30")
         compose.waitForIdle()
@@ -2538,15 +2539,16 @@ class CoachingScreenshotTest {
             // This fixture has genuine retained samples. Wait for both asynchronous
             // analyses ABOVE Dream Routes before positioning the target card.
             try {
+                openRunCard("ROUTE")
                 await("Route story")
-                compose.onNodeWithText("Route story").performScrollTo().assertIsDisplayed()
+                compose.onNodeWithText("Route story").scrollPageTo().assertIsDisplayed()
                 compose.waitUntil(20000) {
                     compose
                         .onAllNodes(hasText("Fastest complete kilometre:", substring = true))
                         .fetchSemanticsNodes()
                         .isNotEmpty()
                 }
-                compose.onNodeWithText("Long-run durability").performScrollTo().assertIsDisplayed()
+                compose.onNodeWithText("Long-run durability").scrollPageTo().assertIsDisplayed()
                 compose.waitUntil(20000) {
                     compose
                         .onAllNodes(hasText("Late-run pace change:", substring = true))
@@ -2564,7 +2566,7 @@ class CoachingScreenshotTest {
                     failure,
                 )
             }
-            compose.onNodeWithTag("run-detail-compare").performScrollTo().performClick()
+            openRunCard("DREAM_ROUTE")
             await("Dream Route · ${route.name()}")
             // Later sections start collapsed, so the page would end before the landmarks heading
             // could reach the top of the capture. Open the next one, as a reader would.
@@ -2809,6 +2811,7 @@ class CoachingScreenshotTest {
                     "settings put system font_scale ${if (suffix == "-large-font") "2.0" else "1.0"}"
                 )
                 shell("cmd uimode night ${if (suffix == "-dark") "yes" else "no"}")
+                forgetUnfinishedEntries()
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 await("Your strength training")
                 compose.onNodeWithText("Create gym programme").performScrollTo().performClick()
@@ -2911,6 +2914,7 @@ class CoachingScreenshotTest {
                     "settings put system font_scale ${if (suffix == "-large-font") "2.0" else "1.0"}"
                 )
                 shell("cmd uimode night ${if (suffix == "-dark") "yes" else "no"}")
+                forgetUnfinishedEntries()
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 await("Your strength training")
                 // Large-font navigation intentionally replaces wrapped labels with TalkBack names.
@@ -3074,6 +3078,7 @@ class CoachingScreenshotTest {
                     "settings put system font_scale ${if (suffix == "-large-font") "2.0" else "1.0"}"
                 )
                 shell("cmd uimode night ${if (suffix == "-dark") "yes" else "no"}")
+                forgetUnfinishedEntries()
                 scenario = ActivityScenario.launch(CoachActivity::class.java)
                 await("Your strength training")
                 compose
@@ -3658,14 +3663,14 @@ class CoachingScreenshotTest {
             compose.onNode(hasScrollToIndexAction()).performScrollToNode(hasText("Recorded run"))
             compose.onAllNodesWithText("Recorded run")[0].performClick()
             await("Run detail")
-            await("Your recorded route")
+            await("Distance splits")
             alignHeading("Recorded summary")
             compose.onNodeWithTag("run-summary-metrics").assertIsDisplayed()
             capture("run-summary-refined$suffix")
             alignHeading("Distance splits")
             compose
                 .onNodeWithTag("run-split-2")
-                .performScrollTo()
+                .scrollPageTo()
                 .performClick()
                 .assert(
                     SemanticsMatcher.expectValue(
@@ -3674,7 +3679,7 @@ class CoachingScreenshotTest {
                     )
                 )
             val selectedSplit = compose.onNodeWithTag("run-split-2")
-            selectedSplit.performScrollTo()
+            selectedSplit.scrollPageTo()
             assertFullyVisibleInScroll(selectedSplit, "run-split-2")
             capture("run-splits-refined$suffix")
         }
@@ -3801,7 +3806,7 @@ class CoachingScreenshotTest {
         node.assertIsDisplayed()
         val viewport =
             compose
-                .onNode(hasScrollAction() and hasAnyDescendant(hasTestTag(descendantTag)))
+                .onNode(pageScroll and hasAnyDescendant(hasTestTag(descendantTag)))
                 .fetchSemanticsNode()
         assertFullyInside(node, viewport.boundsInRoot)
     }
@@ -5127,7 +5132,7 @@ class CoachingScreenshotTest {
                 else hasText(text)
             val heading = compose.onNode(target)
             heading.assertIsDisplayed()
-            val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
+            val container = compose.onNode(pageScroll and hasAnyDescendant(target))
             val range =
                 container.fetchSemanticsNode().config[SemanticsProperties.VerticalScrollAxisRange]
             Assert.assertTrue(
@@ -5339,6 +5344,60 @@ class CoachingScreenshotTest {
         compose.waitForIdle()
     }
 
+    /** The run's analysis is one card at a time; its named chip opens each. */
+    private fun openRunCard(key: String) {
+        val tag = "analysis-tab-$key"
+        compose.waitUntil(20000) {
+            compose.onAllNodesWithTag(tag).fetchSemanticsNodes().isNotEmpty()
+        }
+        // The page first, then the row: a tap on a chip that is off the screen opens nothing, and
+        // the next card already exists unseen beside the open one.
+        compose.onNodeWithTag(tag).scrollPageTo().performScrollTo().performClick()
+        compose.waitForIdle()
+        compose.onNodeWithTag(tag).assertIsSelected()
+    }
+
+    /**
+     * The app opens again at what was left unfinished (0.40). Each capture that starts from a first
+     * page therefore begins without the entries an earlier test or launch left.
+     */
+    private fun forgetUnfinishedEntries() {
+        InstrumentationRegistry.getInstrumentation()
+            .targetContext
+            .getSharedPreferences(org.racedaydreams.data.TypedDraftStore.NAME, 0)
+            .edit()
+            .clear()
+            .commit()
+    }
+
+    /**
+     * Brings a node inside a run card onto the screen. `performScrollTo` moves only the nearest
+     * scrolling parent, which for these cards is the sideways one.
+     */
+    private fun SemanticsNodeInteraction.scrollPageTo(): SemanticsNodeInteraction {
+        val page = compose.onNode(pageScroll and hasAnyDescendant(hasTestTag("analysis-cards")))
+        repeat(12) {
+            compose.waitForIdle()
+            val view = page.fetchSemanticsNode().boundsInRoot
+            val node = fetchSemanticsNode()
+            val start = node.positionInRoot.y
+            val end = start + node.size.height
+            val move =
+                when {
+                    start < view.top -> start - view.top
+                    end > view.bottom -> minOf(end - view.bottom, start - view.top)
+                    else -> return this
+                }
+            page.performSemanticsAction(SemanticsActions.ScrollBy) { it(0f, move) }
+        }
+        compose.waitForIdle()
+        return this
+    }
+
+    private val pageScroll =
+        hasScrollAction() and
+            SemanticsMatcher.keyIsDefined(SemanticsProperties.VerticalScrollAxisRange)
+
     private fun alignHeading(text: String) {
         // The strength logger also names the current exercise in its exercise switcher (a
         // selected chip), so when a heading with this text exists, align that heading.
@@ -5349,8 +5408,8 @@ class CoachingScreenshotTest {
             else hasText(text)
         val heading = compose.onNode(target)
         heading.performScrollTo()
-        // The page's vertical scroll, not the switcher's horizontal row of exercise chips.
-        val container = compose.onNode(hasScrollAction() and hasAnyDescendant(target))
+        // The page's vertical scroll, not a row of chips or the run cards, which move sideways.
+        val container = compose.onNode(pageScroll and hasAnyDescendant(target))
         var previousTop: Float? = null
         repeat(8) {
             compose.waitForIdle()

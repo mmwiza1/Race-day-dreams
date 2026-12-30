@@ -3,10 +3,12 @@ package org.racedaydreams.coach
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
 import java.time.Instant
 import java.time.LocalDate
 import java.util.UUID
+import org.racedaydreams.coach.strength.HistoricalLogDraft
 import org.racedaydreams.coach.strength.SharedHistoricalStrengthForm
 import org.racedaydreams.domain.strength.StrengthSession
 
@@ -22,6 +24,15 @@ internal fun StrengthForm(
     done: () -> Unit,
 ) {
     val today = LocalDate.now()
+    val store = LocalTypedDrafts.current
+    val draft =
+        remember(store, editing?.id(), plannedDate) {
+            store?.let { HistoricalLogDraft(it, editing?.id(), plannedDate?.toString()) }
+        }
+    val saved = {
+        draft?.clear()
+        done()
+    }
     SharedHistoricalStrengthForm(
         state = s,
         editing = editing,
@@ -40,8 +51,9 @@ internal fun StrengthForm(
             )
         },
         setUnit = { model.settings.setting("mass.unit", it.name) },
-        save = { model.strength.saveStrength(it, done, plannedDate) },
+        save = { model.strength.saveStrength(it, saved, plannedDate) },
         savePlates = model.settings::plates,
+        draft = draft,
         onChanged = onDraftChanged,
         onLeave = onLeave,
         backHandler = { enabled, ask -> BackHandler(enabled, ask) },

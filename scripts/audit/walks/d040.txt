@@ -1,0 +1,119 @@
+# 0.40 Checkpoint D: the same swipe that lost the entries in campaign 001, and a full phone.
+== y-log seed=hybrid allow=1 android
+tab:Strength
+tap:Log a past workout
+wait:1
+stap:Log a past workout
+wait:1
+stap:Fill in last
+wait:1
+stap:Save exercise
+wait:2
+pages:y-log-before:2
+home
+shell:ids() { dumpsys activity recents | grep 'Recent #' | grep racedaydreams | sed 's/.*Task{[^ ]* #\([0-9]*\).*/\1/'; }; echo tasks: $(ids); for t in $(ids); do am stack remove $t || am task remove $t || cmd activity task remove $t; done 2>&1 | head -4; sleep 3; echo left: $(ids); echo running as $(pidof org.racedaydreams)
+shot:y-recents
+shell:if dumpsys activity recents | grep 'Recent #' | grep -q racedaydreams; then input keyevent KEYCODE_APP_SWITCH; sleep 3; input swipe 540 1100 540 100 250; sleep 3; input keyevent KEYCODE_HOME; echo swiped by hand; fi; echo still listed: $(dumpsys activity recents | grep 'Recent #' | grep -c racedaydreams); echo running as $(pidof org.racedaydreams)
+open
+wait:3
+shot:y-log-opened
+tab:Strength
+tap:Log a past workout
+wait:1
+maybe:Log a past workout
+wait:2
+pages:y-log-after:3
+== y-build seed=hybrid allow=1 android
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+stap:Workout name
+type:Audit legs
+wait:1
+hide
+wait:2
+stap:Add exercise
+stap:Back Squat
+wait:1
+stap:Minimum repetitions
+type:6
+hide
+stap:Maximum repetitions
+type:8
+hide
+stap:Save exercise
+wait:2
+pages:y-build-before:3
+home
+shell:ids() { dumpsys activity recents | grep 'Recent #' | grep racedaydreams | sed 's/.*Task{[^ ]* #\([0-9]*\).*/\1/'; }; echo tasks: $(ids); for t in $(ids); do am stack remove $t || am task remove $t || cmd activity task remove $t; done 2>&1 | head -4; sleep 3; echo left: $(ids); echo running as $(pidof org.racedaydreams)
+shot:y-recents
+shell:if dumpsys activity recents | grep 'Recent #' | grep -q racedaydreams; then input keyevent KEYCODE_APP_SWITCH; sleep 3; input swipe 540 1100 540 100 250; sleep 3; input keyevent KEYCODE_HOME; echo swiped by hand; fi; echo still listed: $(dumpsys activity recents | grep 'Recent #' | grep -c racedaydreams); echo running as $(pidof org.racedaydreams)
+open
+wait:3
+shot:y-build-opened
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+wait:2
+pages:y-build-after:3
+== t-treadmill seed=hybrid audit
+host:sql select count(*) from activities
+a tab:Home
+a stap:Run now
+i tapx:Record
+wait:2
+a stap:Treadmill run
+i stap:Log an indoor treadmill run
+wait:1
+stap:Distance (km)
+type:5.0
+i tapx:Close
+a back
+a back
+wait:2
+i tapx:Record
+wait:2
+a stap:Treadmill run
+i maybe:Log an indoor treadmill run
+wait:1
+shot:tread-again
+stap:Distance (km)
+clear
+type:5.0
+hide
+stap:Duration
+type:32:00
+hide
+shot:tread-filled
+stap:Save treadmill run
+wait:3
+pages:treadmill-saved:3
+host:sql select count(*) from activities
+relaunch
+wait:2
+tab:Calendar
+tapx:List
+wait:1
+shot:tread-list
+== f-zero seed=hybrid android
+shell:logcat -b all -c
+shell:n=$(df /data | tail -1 | awk '{print $4}'); fallocate -l $((n-0))K /data/local/tmp/fill; dd if=/dev/zero of=/data/local/tmp/fill2 bs=4096 2>&1 | tail -1; df /data | tail -1
+shell:am force-stop org.racedaydreams; am start -W -n org.racedaydreams/.coach.CoachActivity | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof org.racedaydreams); dumpsys window | grep mCurrentFocus
+shell:logcat -b crash -d | cut -c1-200 | head -45
+shot:full-page
+shell:logcat -d | grep -iE "racedaydreams|No space|ENOSPC|disk is full|SQLITE_FULL" | grep -v "WindowManager" | cut -c1-230 | head -40
+shell:rm -f /data/local/tmp/fill /data/local/tmp/fill2; df /data | tail -1
+relaunch
+host:sql PRAGMA integrity_check
+shot:f-zero-after
+== f-2mb seed=hybrid android
+shell:logcat -b all -c
+shell:n=$(df /data | tail -1 | awk '{print $4}'); fallocate -l $((n-2048))K /data/local/tmp/fill; df /data | tail -1
+shell:am force-stop org.racedaydreams; am start -W -n org.racedaydreams/.coach.CoachActivity | tr '\n' ' '; sleep 8; echo; echo RUNNING $(pidof org.racedaydreams); dumpsys window | grep mCurrentFocus
+shell:logcat -b crash -d | cut -c1-200 | head -45
+shot:full-page
+shell:logcat -d | grep -iE "racedaydreams|No space|ENOSPC|disk is full|SQLITE_FULL" | grep -v "WindowManager" | cut -c1-230 | head -40
+shell:rm -f /data/local/tmp/fill /data/local/tmp/fill2; df /data | tail -1
+relaunch
+host:sql PRAGMA integrity_check
+shot:f-2mb-after

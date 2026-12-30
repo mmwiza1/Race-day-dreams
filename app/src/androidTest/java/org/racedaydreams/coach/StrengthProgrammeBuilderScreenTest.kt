@@ -31,7 +31,7 @@ class StrengthProgrammeBuilderScreenTest {
     private val stores = mutableListOf<ViewModelStore>()
     private val models = mutableListOf<StrengthProgrammeViewModel>()
     private lateinit var model: StrengthProgrammeViewModel
-    private lateinit var retained: SavedStateHandle
+    private lateinit var retained: MemoryDrafts
     private val repository
         get() = SqliteStrengthProgrammingRepository(app)
 
@@ -151,7 +151,7 @@ class StrengthProgrammeBuilderScreenTest {
         assertEquals(setOf("strength.programme.draft"), retained.keys())
         lateinit var reopened: StrengthProgrammeViewModel
         compose.runOnIdle {
-            reopened = create(SavedStateHandle(mapOf("strength.programme.draft" to saved.id())))
+            reopened = create(MemoryDrafts(mapOf("strength.programme.draft" to saved.id())))
         }
         compose.waitUntil(20_000) { !reopened.state.value.loading && !reopened.state.value.busy }
         assertNull(reopened.state.value.error)
@@ -422,7 +422,7 @@ class StrengthProgrammeBuilderScreenTest {
     }
 
     private fun install(largeDark: Boolean = false) {
-        retained = SavedStateHandle()
+        retained = MemoryDrafts()
         compose.runOnIdle { model = create(retained) }
         compose.setContent {
             val density = LocalDensity.current
@@ -439,7 +439,7 @@ class StrengthProgrammeBuilderScreenTest {
         await { true }
     }
 
-    private fun create(handle: SavedStateHandle): StrengthProgrammeViewModel {
+    private fun create(handle: MemoryDrafts): StrengthProgrammeViewModel {
         val store = ViewModelStore().also { stores.add(it) }
         return ViewModelProvider(
                 store,

@@ -86,7 +86,7 @@ class ExerciseSubstitutionContractTest {
                 it.exercise().id() == "push-up"
             }
         assertTrue(known.measurementChanged())
-        assertTrue(known.explanation().contains("review a fresh target"))
+        assertTrue(known.explanation().contains("start with a new target"))
         assertTrue(known.explanation().contains("not a starting-load recommendation"))
     }
 
@@ -173,7 +173,7 @@ class ExerciseSubstitutionContractTest {
             assertTrue(
                 choices.all {
                     it.explanation().contains("Previous loads do not transfer") ||
-                        it.explanation().contains("previous targets and loads do not transfer")
+                        it.explanation().contains("previous loads do not transfer")
                 }
             )
         }

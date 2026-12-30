@@ -9,7 +9,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,16 +36,12 @@ import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachSpace
-import org.racedaydreams.coach.CoachTextInput
 import org.racedaydreams.coach.DestructiveConfirmation
 import org.racedaydreams.coach.Glyph
 import org.racedaydreams.coach.GlyphIcon
-import org.racedaydreams.coach.HostDialogTitle
 import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.coach.WhyDetails
-import org.racedaydreams.coach.hostDialogKeyboard
-import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.preparation.PreparationText
 import org.racedaydreams.domain.presentation.WorkoutBlockText
 import org.racedaydreams.domain.strength.ConditioningAnalytics
@@ -1111,79 +1106,52 @@ private fun GymExercisePicker(
     onDismiss: () -> Unit,
     onChoose: (StrengthExercise) -> Unit,
 ) {
-    var query by rememberSaveable { mutableStateOf("") }
     val recent =
         remember(state.recent) {
             state.recent.flatMap { it.exercises().map { row -> row.exercise().id() } }.distinct()
         }
-    val candidates =
-        remember(
-            state.exercises,
-            query,
-            recent,
-            state.favouriteExerciseIds,
-            state.archivedExerciseIds,
-            state.excludedExerciseIds,
-        ) {
-            ExerciseSearch.search(
-                    ExerciseCatalog.selectable(
-                        state.exercises,
-                        state.favouriteExerciseIds + recent,
-                    ),
-                    query,
-                    state.favouriteExerciseIds,
-                    recent,
-                    state.archivedExerciseIds,
-                )
-                .filter { query.isNotBlank() || it.id() !in state.excludedExerciseIds }
-                .take(8)
-        }
-    val keyboard = rememberHostDialogKeyboard()
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { HostDialogTitle("Add an exercise", keyboard) },
-        text = {
-            Column(
-                Modifier.verticalScroll(rememberScrollState()).hostDialogKeyboard(keyboard),
-                verticalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                CoachTextInput("Exercise name or alias", query, { query = it })
-                Text(
-                    "Recent and favourite exercises appear first. Search to explore all.",
-                    style = MaterialTheme.typography.bodySmall,
-                )
-                if (
-                    candidates.isEmpty() &&
-                        query.isNotBlank() &&
-                        !"run".contains(query.trim(), true)
-                )
-                    Text("No matching exercises.")
-                (candidates +
-                        listOfNotNull(
-                            org.racedaydreams.domain.hyrox.RunSegment.exercise.takeIf {
-                                it.name().contains(query.trim(), true)
-                            }
-                        ))
-                    .forEach { exercise ->
-                        TextButton(
-                            onClick = { onChoose(exercise) },
-                            modifier = Modifier.fillMaxWidth().heightIn(min = 48.dp),
-                        ) {
-                            Column(Modifier.fillMaxWidth()) {
-                                Text(exercise.name())
-                                // The added run is not a catalogue exercise.
-                                if (exercise != org.racedaydreams.domain.hyrox.RunSegment.exercise)
-                                    Text(
-                                        org.racedaydreams.coach.gymExerciseContext(exercise),
-                                        style = MaterialTheme.typography.bodySmall,
-                                    )
-                            }
-                        }
-                    }
-            }
+    org.racedaydreams.coach.ExerciseChooserDialog(
+        "Add an exercise",
+        { query ->
+            chooserFindings(
+                state.exercises,
+                query,
+                state.favouriteExerciseIds,
+                recent,
+                state.archivedExerciseIds,
+                state.excludedExerciseIds,
+            )
         },
-        confirmButton = { TextButton(onClick = onDismiss) { Text("Cancel") } },
+        state.excludedExerciseIds,
+        onDismiss,
+        key = listOf(state.exercises, recent),
+        onChoose = onChoose,
     )
+}
+
+/** What the live workout and the builder offer: the catalogue, and the run as the last row. */
+internal fun chooserFindings(
+    exercises: List<StrengthExercise>,
+    query: String,
+    favourites: Set<String>,
+    recent: List<String>,
+    archived: Set<String>,
+    excluded: Set<String>,
+    keep: List<String> = emptyList(),
+    run: Boolean = true,
+): org.racedaydreams.coach.ExerciseFindings {
+    val offered = ExerciseCatalog.selectable(exercises, favourites + recent + keep)
+    val runRow =
+        org.racedaydreams.domain.hyrox.RunSegment.exercise.takeIf {
+            run && it.name().contains(query.trim(), true)
+        }
+    val found =
+        ExerciseSearch.search(offered, query, favourites, recent, archived).filter {
+            query.isNotBlank() || it.id() !in excluded
+        }
+    val similar = ExerciseSearch.approximate(offered, query)
+    return if (runRow != null && similar) org.racedaydreams.coach.ExerciseFindings(listOf(runRow))
+    else org.racedaydreams.coach.ExerciseFindings(found + listOfNotNull(runRow), similar)
 }
 
 /** Entry label for the count, naming the counting rule ("per side", total pulls). */

@@ -46,7 +46,10 @@ class CriticalJourneysTest {
 
     @AfterTest fun close() = scope.cancel()
 
-    private inner class App(val db: SqlDatabase = JdbcDatabase("jdbc:sqlite::memory:")) {
+    private inner class App(
+        val db: SqlDatabase = JdbcDatabase("jdbc:sqlite::memory:"),
+        val typed: MutableMap<String, Any?> = mutableMapOf(),
+    ) {
         init {
             ApplicationSchema.open(db) {
                 ApplicationSchema.NewInstallation(start.toString(), "journeys")
@@ -70,7 +73,7 @@ class CriticalJourneysTest {
                 gym::recentActual,
                 gym::finishedActualIds,
                 object : GymNowRetainedState {
-                    val values = mutableMapOf<String, Any?>()
+                    val values = typed
 
                     override fun get(key: String): Any? = values[key]
 
@@ -818,6 +821,42 @@ class CriticalJourneysTest {
         assertEquals(1, waiting().size, "Returning to it must not start another")
         again.act { again.model.discardUnfinished(again.gym.unfinished().single().id()!!) }
         assertEquals(emptyList(), waiting())
+    }
+
+    /** 0.40, C1-31: a workout being built is still there after the app was closed. */
+    @Test
+    fun aHalfBuiltWorkoutComesBackUntilItIsStartedOrClearedAway() {
+        val first = App()
+        first.act { first.model.refresh() }
+        first.act { first.model.builder.openBuilder() }
+        assertFalse(first.state.builder.resumed)
+        first.act { first.model.builder.builderTitle("Legs") }
+        first.act {
+            assertTrue(
+                first.model.builder.builderPutSlot(
+                    null,
+                    ExerciseCatalog.definition("push-up")!!.exercise(),
+                    GymSlotInput(sets = "3", minimumReps = "6", maximumReps = "8"),
+                )
+            )
+        }
+        val again = App(first.db, first.typed)
+        again.act { again.model.refresh() }
+        assertTrue(again.state.builder.unfinished)
+        again.act { again.model.builder.openBuilder() }
+        assertTrue(again.state.builder.resumed)
+        assertEquals("Legs", again.state.builder.title)
+        assertEquals("push-up", again.state.builder.slots.single().exercise().id())
+        assertEquals(0, first.gym.recentActual(10).size, "a draft is not training")
+        again.act { again.model.builder.startBuilder {} }
+        val started = App(first.db, first.typed)
+        started.act { started.model.refresh() }
+        assertFalse(started.state.builder.unfinished)
+        started.act { started.model.builder.builderTitle("Next") }
+        started.act { started.model.builder.newBuilder() }
+        val cleared = App(first.db, first.typed)
+        assertFalse(cleared.state.builder.unfinished)
+        assertEquals("", cleared.state.builder.title)
     }
 
     @Test

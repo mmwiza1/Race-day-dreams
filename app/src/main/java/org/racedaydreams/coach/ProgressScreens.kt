@@ -311,7 +311,12 @@ private fun ResultEditor(state: CoachUiState, model: CoachViewModel, onDone: () 
         describeActivity = ::displayActivityDate,
         formatDistance = { formatDistance(it, state) },
         newId = { UUID.randomUUID().toString() },
-        saveResult = { model.runningEvidence.saveResult(it, onDone) },
+        saveResult = { result, saved ->
+            model.runningEvidence.saveResult(result) {
+                saved()
+                onDone()
+            }
+        },
     )
 }
 

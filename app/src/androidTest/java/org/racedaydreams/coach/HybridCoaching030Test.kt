@@ -333,10 +333,12 @@ class HybridCoaching030Test {
         click("Climb")
         click("Start bouldering session")
         clickTag("climbing-add-problem")
-        // One try on a new problem is a flash, unless the climber says otherwise.
+        // Nothing is chosen for the climber, and nothing can be saved until it is (C1-12).
         awaitTag("outcome-FLASH")
-        compose.onNodeWithTag("outcome-FLASH").bring().assertIsSelected()
-        capture("12-flash-by-default")
+        compose.onNodeWithTag("outcome-FLASH").bring().assertIsNotSelected()
+        compose.onNodeWithTag("climbing-save-problem").assertIsNotEnabled()
+        compose.onNodeWithTag("outcome-FLASH").performClick().assertIsSelected()
+        capture("12-flash-chosen")
         clickTag("problem-project-${project.id}")
         // This one was tried before, so the same single try is a send.
         compose.onNodeWithTag("outcome-FLASH").bring().assertIsNotEnabled()

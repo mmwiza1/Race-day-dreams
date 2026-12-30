@@ -48,6 +48,8 @@ fun SpontaneousAssociation(state: CoachUiState, model: CoachViewModel, activity:
     {model.settings.startingPath("hybrid"){choose("baseline")}},
     // PA26-009: climbing needs no running or gym setup; Home then keeps Bouldering one tap away.
     {model.settings.primaryFocus(PrimaryFocus.STRENGTH){choose("home");choose("bouldering")}},
+    // C1-41: restoring lives in Settings; Back returns to these choices.
+    {choose("settings")},
 )
 
 @Composable

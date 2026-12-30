@@ -123,6 +123,7 @@ internal fun IosRouteScreen(
                 onRestoreFailed = { services.restoreOutcome(BackupText.restoreFailed(it)) },
                 lastOpened = services.settingsSection,
                 openWidgets = { nav.open(IosRoute.Widgets) },
+                openExercises = { nav.open(IosRoute.Exercises) },
                 deleteData = services.deleteData,
                 training = {
                     ActionGroup(null) {
@@ -685,7 +686,12 @@ internal fun IosRouteScreen(
             if (route.activityId != null && editing == null) Text("This workout is unavailable.")
             else
                 key(route.activityId) {
-                    val draft = remember { session.gym.historicalLogDraft(route.activityId) }
+                    val draft = remember {
+                        session.gym.historicalLogDraft(
+                            route.activityId,
+                            route.plannedDate?.toString(),
+                        )
+                    }
                     val saved = {
                         draft.clear()
                         nav.back()
@@ -781,6 +787,7 @@ private fun IosHome(
                     nav.open(IosRoute.Bouldering)
                 }
             },
+            restore = { nav.open(IosRoute.Settings) },
         )
     } else if (state.primaryFocus == PrimaryFocus.STRENGTH && state.strengthToday != null) {
         val today = AppleCalendarDates.today()

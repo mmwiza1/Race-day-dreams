@@ -36,6 +36,7 @@ fun SharedStrengthGenerationScreen(
     onActivated: () -> Unit,
     initialDraftId: String? = null,
     buildOwn: (() -> Unit)? = null,
+    changeFuture: Boolean = false,
 ) {
     val hostBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current
     var section by rememberSaveable { mutableStateOf("library") }
@@ -51,13 +52,29 @@ fun SharedStrengthGenerationScreen(
     // The goal that sent the athlete back to the form, so the form can point at what it needs.
     var reconsider by remember { mutableStateOf<MissingGoal?>(null) }
     val enabled = !state.busy && !state.loading
+    // C1-25: opened from the programme's own page to change it, so its review comes first.
+    var asked by rememberSaveable { mutableStateOf(false) }
+    LaunchedEffect(changeFuture, enabled, state.current) {
+        if (
+            changeFuture &&
+                !asked &&
+                enabled &&
+                state.current?.owner() == StrengthProgrammingRepository.Owner.AUTHORED
+        ) {
+            asked = true
+            model.prepareFuture {
+                workoutId = null
+                section = "preview"
+            }
+        }
+    }
     fun back() {
         if (!enabled) return
         when {
             section == "preview" && workoutId != null -> workoutId = null
             section == "preview" -> {
                 model.close()
-                if (initialDraftId != null) onBack() else section = "library"
+                if (initialDraftId != null || changeFuture) onBack() else section = "library"
             }
             section == "configure" -> section = "library"
             else -> onBack()

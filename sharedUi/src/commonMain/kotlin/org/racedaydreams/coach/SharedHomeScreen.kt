@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.datetime.TimeZone
 import org.racedaydreams.domain.WorkoutCategory
 import org.racedaydreams.domain.activity.ActivityRecord
+import org.racedaydreams.domain.race.AfterRace
 import org.racedaydreams.domain.time.LocalDate
 
 /** Real locale/zone/route presentation, supplied by the platform without changing stored data. */
@@ -157,6 +158,7 @@ private fun RunningTodayScreen(
     val climbing = (climbed || plannedClimb != null) && hasRoute("bouldering")
     val intended = state.intendedStrengthDay(currentDate, currentDate)
     // UX-01: a goal without a programme is a missing step, not a rest day.
+    val afterRace = AfterRace.of(state.season, state.profile?.raceGoal()?.distance(), currentDate)
     val noPlan = state.profile != null && state.currentPlan == null && !state.loading
     val needsRace = state.profile?.needsHyroxRace() == true && hasRoute("races")
 
@@ -235,6 +237,10 @@ private fun RunningTodayScreen(
                         }
                 )
             )
+        } else if (noPlan && !climbing && afterRace != null) {
+            HeroTitle("What comes next?")
+            AfterRaceWords(afterRace, presentation.friendlyDate)
+            HeroPrimaryAction(Discipline.RUNNING, "Choose what comes next") { quick("goals") }
         } else if (noPlan && !climbing) {
             HeroTitle(if (needsRace) "Add your HYROX race" else "Create your running plan")
             Text(
@@ -386,6 +392,10 @@ private fun RunningTodayScreen(
                 }
             }
         }
+
+    // C1-04: after the last race nothing is planned, so ask rather than fall silent.
+    if (afterRace != null && !(noPlan && !climbing && today == null))
+        AfterRaceCard(afterRace, presentation.friendlyDate) { quick("goals") }
 
     // 3. The race the plan builds towards: a milestone, high enough to motivate.
     state.profile?.raceGoal()?.let { goal ->

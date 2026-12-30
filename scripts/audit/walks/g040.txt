@@ -1,0 +1,58 @@
+# 0.40 Checkpoint G: records a run with GPS, then opens every analysis card.
+== g-gps seed=hybrid android allow=1
+host:privacy grant location
+host:location 51.5000,-0.1200
+tab:Home
+stap:Run now
+tap:Free run
+wait:2
+maybe:Start recording
+wait:2
+host:route 9 51.5000,-0.1200 51.5040,-0.1200 51.5040,-0.1140
+wait:102
+host:route 6 51.5040,-0.1140 51.5000,-0.1140 51.5000,-0.1190
+wait:138
+tap:Pause
+wait:8
+tap:Resume
+wait:3
+tap:Finish & save
+wait:2
+shot:g-gps-finish
+maybe:Save recorded run
+wait:4
+shot:g-gps-after
+shot:g-run-top
+pages:g-run-splits:3
+top
+stap:Pace
+wait:2
+down
+shot:g-run-pace
+top
+stap:Route
+wait:2
+down
+shot:g-run-route
+stap:By pace
+wait:1
+shot:g-run-route-pace
+top
+stap:Dream Route
+wait:3
+pages:g-run-dream:3
+host:theme dark
+relaunch
+wait:2
+tab:Calendar
+tapx:List
+wait:1
+stap:1.
+wait:4
+shot:g-run-dark
+stap:Route
+wait:2
+stap:By pace
+wait:1
+down
+shot:g-run-route-dark

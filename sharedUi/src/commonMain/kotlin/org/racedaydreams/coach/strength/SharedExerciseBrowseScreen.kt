@@ -587,7 +587,10 @@ fun SharedExerciseBrowseScreen(
                         if (shortcut == "For you" && query.isBlank() && !metadataFilter)
                             "A few useful starting points"
                         else
-                            "${rows.size} ${if (approximate) "similar" else "matching"} ${if (rows.size == 1) "exercise" else "exercises"}",
+                            org.racedaydreams.coach.exerciseCount(
+                                rows.size,
+                                if (approximate) "similar" else "matching",
+                            ),
                     glyph = Glyph.LIST,
                     hue = ChartHue.PLUM,
                 )

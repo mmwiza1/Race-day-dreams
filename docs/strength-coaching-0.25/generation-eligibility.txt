@@ -49,7 +49,7 @@ eligible after: 288
 
 ## By equipment (before -> after)
 - full gym: 27 -> 284
-- barbell, rack, bench, pull-up bar: 17 -> 108
+- barbell, rack, bench, pull-up bar: 17 -> 109
 - dumbbells and bench: 13 -> 99
 - dumbbells, bench, bands, anchor, step: 14 -> 120
 - kettlebells: 9 -> 71
@@ -57,7 +57,7 @@ eligible after: 288
 
 ## Selected in the simulation matrix
 matrix: every goal x experience x the equipment profiles above x 2-5 sessions x 20/45/75 minutes, no running
-distinct exercises selected: 89 (before 8D the generator could select at most 27)
+distinct exercises selected: 90 (before 8D the generator could select at most 27)
 - SQUAT (8): back-squat, bodyweight-squat, front-squat, goblet-squat, leg-press, sissy-squat, squat-pulse, static-squat-hold
 - HINGE (7): back-extension-forty-five-degree, cable-pull-through, deadlift, kettlebell-sumo-deadlift, romanian-deadlift, single-leg-rdl, trap-bar-deadlift
 - HIP_EXTENSION (3): glute-bridge, hip-thrust, single-leg-glute-bridge
@@ -65,7 +65,7 @@ distinct exercises selected: 89 (before 8D the generator could select at most 27
 - UNILATERAL (3): reverse-lunge, reverse-lunge-bodyweight, split-squat
 - HORIZONTAL_PUSH (8): bench-press, close-grip-bench-press, dumbbell-bench-press, dumbbell-floor-press, incline-push-up, kettlebell-floor-press, knee-push-up, push-up
 - VERTICAL_PUSH (5): bench-dip, dumbbell-shoulder-press, overhead-press, pike-push-up, tall-kneeling-overhead-press
-- HORIZONTAL_PULL (6): banded-row, barbell-row, dumbbell-row, seated-cable-row, single-arm-kettlebell-gorilla-row, standing-bilateral-staggered-stance-dumbbell-row
+- HORIZONTAL_PULL (7): banded-row, barbell-row, dumbbell-row, inverted-row, seated-cable-row, single-arm-kettlebell-gorilla-row, standing-bilateral-staggered-stance-dumbbell-row
 - VERTICAL_PULL (2): lat-pulldown, pull-up
 - HAMSTRING (3): lying-leg-curl, seated-leg-curl, swiss-ball-leg-curl
 - CALF (4): seated-calf-raise, seated-dumbbell-calf-raise, single-leg-calf-raise-bodyweight, standing-calf-raise
@@ -75,7 +75,7 @@ distinct exercises selected: 89 (before 8D the generator could select at most 27
 - POWER (3): box-jump, kettlebell-swing, squat-jump
 - ISOLATION (20): banded-curl, barbell-curl, cable-curl, cable-lateral-raise, cable-rear-delt-fly, concentration-curl, dumbbell-curl, dumbbell-fly, dumbbell-overhead-extension, front-raise, hammer-curl, lateral-raise, leg-extension, rear-delt-fly, reverse-nordic, rope-pressdown, side-lying-hip-abduction, single-leg-leg-extension, skull-crusher, triceps-pressdown
 
-eligible but never selected in this matrix: 199
+eligible but never selected in this matrix: 198
 
 ## Additions approved by the issue #65 review and Part 8E.3
 alternating-superman, anchored-band-flutter-kick, anchored-band-straight-leg-hold, banded-clamshell, banded-pause-squat, barbell-reverse-lunge, bench-bird-dog-row, bodyweight-curtsy-lunge, bodyweight-deficit-reverse-lunge, bodyweight-forward-lunge, bodyweight-lateral-lunge, bodyweight-split-squat, bodyweight-tibialis-raise, cable-rear-delt-fly, clamshell, double-elevated-single-leg-hip-thrust, dumbbell-forward-lunge, dumbbell-side-bend, dumbbell-walking-lunge, dynamic-plank-leg-raise, foot-elevated-single-leg-glute-bridge, half-kneeling-pallof-press, half-kneeling-single-arm-press, high-plank, incline-machine-chest-press, kettlebell-sumo-deadlift, lateral-squat-walk, long-lever-plank, medicine-ball-dead-bug, pike-push-up, plank-walkout, prone-swimmer, prone-trunk-extension, q-rope-alternating-hammer-curl, q-rope-alternating-triceps-pressdown, q-rope-low-anchor-squat, q-rope-split-stance-chest-press, reverse-clamshell, sandbag-deadlift, sandbag-front-squat, sandbag-row, seated-knee-tuck, single-arm-dumbbell-bench-press, single-arm-kettlebell-gorilla-row, single-leg-plank, stability-ball-rollout, standing-bilateral-staggered-stance-dumbbell-row, standing-dumbbell-arnold-press, standing-single-arm-staggered-stance-dumbbell-row, stationary-split-squat, tall-kneeling-overhead-press, toe-touch-crunch, wall-supported-alternating-dumbbell-curl, wall-supported-dumbbell-curl, wall-supported-hammer-curl, zottman-curl

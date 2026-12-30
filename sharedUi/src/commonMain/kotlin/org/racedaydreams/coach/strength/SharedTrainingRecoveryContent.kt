@@ -95,7 +95,7 @@ fun SharedTrainingRecoveryContent(
                     else if (review.reviewToday())
                         "Recent recorded training or corroborating personal trends suggest reviewing today's effort. This is supporting context, not a recovery diagnosis."
                     else
-                        "The available records do not establish a reason to reduce your programme. Missing training or effort stays unknown."
+                        "Nothing you recorded suggests doing less. Workouts and effort you did not record are not counted."
                 )
                 TextButton(
                     onClick = { evidence = !evidence },

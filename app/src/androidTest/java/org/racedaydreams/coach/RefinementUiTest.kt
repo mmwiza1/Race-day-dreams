@@ -237,8 +237,6 @@ class RefinementUiTest {
         compose.onNodeWithText("Strength").performClick()
         await("Log a past workout")
         compose.onNodeWithText("Log a past workout").performScrollTo().performClick()
-        await("Log a past workout")
-        compose.onNodeWithText("Log a past workout").performClick()
         enter("Weight (kg)", "80")
         enter("Reps", "5")
         compose.onNodeWithText("Add set").performScrollTo().performClick()

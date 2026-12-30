@@ -18,6 +18,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import org.racedaydreams.domain.*
 import org.racedaydreams.domain.coaching.PlanFeasibility
+import org.racedaydreams.domain.race.AfterRace
 import org.racedaydreams.domain.time.DayOfWeek
 
 /**
@@ -88,6 +89,14 @@ fun SharedGoalSetup(
                                 Text("Discard these answers")
                             }
                         }
+                    }
+                val raced =
+                    remember(state.season, saved) {
+                        AfterRace.of(state.season, saved?.raceGoal()?.distance(), dates.today())
+                    }
+                if (step == 0 && raced != null)
+                    AfterRaceChoices(raced) {
+                        if (it == AfterRace.Choice.RECOVER) exit() else change(setup.next(it))
                     }
                 when (step) {
                     0 -> GoalStep(setup, editing, ::change, dates.today())
@@ -219,6 +228,7 @@ private fun ApproachStep(setup: GoalSetup, change: (GoalFormDraft) -> Unit) {
                 answers.targetTime,
                 { change(answers.copy(targetTime = it)) },
                 supporting = "H:MM:SS or MM:SS, for example 1:59:59",
+                keyboard = ClockKeyboard,
             )
             pacePreview(answers)?.let { QuietNote(it) }
         }

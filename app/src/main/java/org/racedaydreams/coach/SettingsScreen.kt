@@ -42,6 +42,7 @@ fun SettingsScreen(
     healthContext: () -> Unit = {},
     storage: (() -> Unit)? = null,
     widgets: () -> Unit = {},
+    exercises: () -> Unit = {},
     exportComplete: (() -> Unit)? = null,
 ) = CoachPage {
     SettingsIntroduction()
@@ -129,6 +130,7 @@ fun SettingsScreen(
 
     SettingsPageLink(SettingsCategory.WIDGETS, widgets)
     GlossarySettingsRow()
+    SettingsPageLink(SettingsCategory.EXERCISES, exercises)
 
     SettingsSection(SettingsCategory.DATA, model.settingsSection) {
         val recording by org.racedaydreams.recording.RunRecordingService.running.collectAsState()

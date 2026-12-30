@@ -289,7 +289,7 @@ private fun PastBlockDialog(
     var problem by remember { mutableStateOf<String?>(null) }
     val fixed = original != null && HistoricalBlocks.prescribed(original)
     val interval = HistoricalBlocks.intervals(entry.kind)
-    val clock = KeyboardType.Text
+    val clock = ClockKeyboard
     AlertDialog(
         onDismissRequest = onDismiss,
         title = {
@@ -302,7 +302,9 @@ private fun PastBlockDialog(
             ) {
                 problem?.let { SemanticCard(Tile.Warning) { Text(it) } }
                 if (!fixed) {
-                    Entry("Name", entry.title, clock) { entry = entry.copy(title = it.take(60)) }
+                    Entry("Name", entry.title, KeyboardType.Text) {
+                        entry = entry.copy(title = it.take(60))
+                    }
                     FlowRow(
                         Modifier.selectableGroup(),
                         horizontalArrangement = Arrangement.spacedBy(8.dp),

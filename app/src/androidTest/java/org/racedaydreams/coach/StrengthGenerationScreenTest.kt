@@ -84,7 +84,7 @@ class StrengthGenerationScreenTest {
             SqliteConcreteStrengthProgrammeDraftRepository(app).save(draft, 0)
             draft
         }
-        compose.runOnIdle { model = create(SavedStateHandle()) }
+        compose.runOnIdle { model = create(MemoryDrafts()) }
         compose.setContent {
             MaterialTheme {
                 StrengthGenerationScreen(model, {}, { activations++ }, initialDraftId = value.id())
@@ -155,7 +155,7 @@ class StrengthGenerationScreenTest {
             edited.programme().workouts().first().definition().slots()[1],
         )
         lateinit var reopened: StrengthGenerationViewModel
-        val handle = SavedStateHandle(mapOf("strength.concrete.draft" to old.id()))
+        val handle = MemoryDrafts(mapOf("strength.concrete.draft" to old.id()))
         compose.runOnIdle { reopened = create(handle) }
         compose.waitUntil(20_000) { !reopened.state.value.loading && !reopened.state.value.busy }
         assertEquals(edited, reopened.state.value.draft)
@@ -1143,7 +1143,7 @@ class StrengthGenerationScreenTest {
     }
 
     private fun install(largeDark: Boolean = false, dark: Boolean = largeDark) {
-        compose.runOnIdle { model = create(SavedStateHandle()) }
+        compose.runOnIdle { model = create(MemoryDrafts()) }
         compose.setContent {
             val density = LocalDensity.current
             CompositionLocalProvider(
@@ -1167,7 +1167,7 @@ class StrengthGenerationScreenTest {
         await { true }
     }
 
-    private fun create(handle: SavedStateHandle): StrengthGenerationViewModel {
+    private fun create(handle: MemoryDrafts): StrengthGenerationViewModel {
         val store = ViewModelStore().also { stores.add(it) }
         return ViewModelProvider(
                 store,

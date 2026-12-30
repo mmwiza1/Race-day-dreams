@@ -66,6 +66,7 @@ fun AppleSettingsScreen(
     onRestoreFailed: (String?) -> Unit,
     lastOpened: MutableState<String?>? = null,
     openWidgets: () -> Unit = {},
+    openExercises: () -> Unit = {},
     deleteData: () -> Unit = {},
     training: @Composable () -> Unit = {},
     health: @Composable () -> Unit = {},
@@ -238,6 +239,7 @@ fun AppleSettingsScreen(
         }
         SettingsPageLink(SettingsCategory.WIDGETS, openWidgets)
         org.racedaydreams.coach.GlossarySettingsRow()
+        SettingsPageLink(SettingsCategory.EXERCISES, openExercises)
         SettingsSection(SettingsCategory.DATA, lastOpened) {
             SharedBackupSettings(
                 busy = state.busy || exporting || importing,

@@ -88,8 +88,12 @@ fun SharedProgressDashboard(
 ) = CoachPage {
     val today = presentation.currentDate()
     // 0.31.1: "How am I doing this week?" comes first; longer periods answer "Am I improving?".
-    var periodName by rememberSaveable { mutableStateOf(Period.THIS_WEEK.name) }
-    val period = Period.valueOf(periodName)
+    var periodName by rememberSaveable { mutableStateOf<String?>(null) }
+    val period =
+        periodName?.let(Period::valueOf)
+            ?: if (startsWithThisWeek(state.activities.map { dateAt(it.start()) }, today))
+                Period.THIS_WEEK
+            else Period.FOUR_WEEKS
     val overview =
         remember(state.activities, today, period, dateAt, TimeZone.currentSystemDefault().id) {
             DashboardAnalytics.running(state.activities, today, period, dateAt)
@@ -497,8 +501,9 @@ fun SharedProgressDashboard(
         // 0.25 Part 8F.3: historical strength analytics from the shared snapshot, with its own
         // reporting periods (including this week and all history).
         ProgressTab.STRENGTH -> {
-            var rangeName by rememberSaveable { mutableStateOf(StrengthReport.Range.WEEK.name) }
-            val range = StrengthReport.Range.valueOf(rangeName)
+            var rangeName by rememberSaveable { mutableStateOf<String?>(null) }
+            val range =
+                rangeName?.let(StrengthReport.Range::valueOf) ?: firstStrengthRange(state, today)
             val snapshot = rememberStrengthSnapshot(state, today, requireNotNull(asOf))
             val report = snapshot?.let { rememberStrengthReport(it, today, range) }
             val format = strengthFormat
@@ -908,6 +913,27 @@ internal fun programmeLinks(s: CoachUiState): Map<String, String> {
         .associate { it.prescribedSessionId() to it.actualSessionId() }
 }
 
+/**
+ * The first look at training is this week, unless this week is still empty and there is something
+ * earlier: on a Monday morning every chart was blank (C1-23).
+ */
+internal fun startsWithThisWeek(days: List<LocalDate>, today: LocalDate): Boolean {
+    val monday = today.toEpochDay() - (today.getDayOfWeek().getValue() - 1)
+    return days.isEmpty() || days.any { it.toEpochDay() >= monday }
+}
+
+private fun firstStrengthRange(state: CoachUiState, today: LocalDate): StrengthReport.Range =
+    if (
+        startsWithThisWeek(
+            state.strengthSessions.map {
+                org.racedaydreams.domain.activity.ActivityDates.deviceDate(it.startedAt())
+            },
+            today,
+        )
+    )
+        StrengthReport.Range.WEEK
+    else StrengthReport.Range.FOUR_WEEKS
+
 /** The strength report period matching a running period, for the hybrid overview. */
 internal fun strengthRange(period: Period): StrengthReport.Range =
     when (period) {
@@ -979,8 +1005,8 @@ fun SharedStrengthDashboard(
     // 0.25 Part 8F.2: an action-oriented dashboard. What is next, what was trained and how it
     // went, where the work went, what to consider, then recent PBs and workouts. Every figure is
     // from one analytics snapshot shared with Progress and the exercise pages.
-    var rangeName by rememberSaveable { mutableStateOf(StrengthReport.Range.WEEK.name) }
-    val range = StrengthReport.Range.valueOf(rangeName)
+    var rangeName by rememberSaveable { mutableStateOf<String?>(null) }
+    val range = rangeName?.let(StrengthReport.Range::valueOf) ?: firstStrengthRange(state, today)
     // 0.25 Part 8G (F25-33): null while a large history is analysed off the main thread.
     val snapshot = rememberStrengthSnapshot(state, today, asOf)
     val report = snapshot?.let { rememberStrengthReport(it, today, range) }

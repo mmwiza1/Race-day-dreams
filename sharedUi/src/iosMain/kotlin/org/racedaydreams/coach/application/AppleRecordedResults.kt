@@ -90,7 +90,12 @@ internal fun AppleRecordedResults(
                 },
                 formatDistance = { distanceLabel(it, imperial) },
                 newId = { NSUUID().UUIDString },
-                saveResult = { session.services.runningEvidence.saveResult(it) { editing = false } },
+                saveResult = { result, saved ->
+                    session.services.runningEvidence.saveResult(result) {
+                        saved()
+                        editing = false
+                    }
+                },
             )
         }
         (state.error ?: state.message)?.let { Text(it) }

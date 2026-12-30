@@ -125,17 +125,32 @@ fun SharedManualBaselineScreen(
                     KeyboardType.Decimal,
                 )
             if (correct || baseline.recent5k() == null || saved.recent5k() != null)
-                BaselineField("Recent 5K result (MM:SS or H:MM:SS)", five, { five = it })
+                BaselineField(
+                    "Recent 5K result (MM:SS or H:MM:SS)",
+                    five,
+                    { five = it },
+                    keyboard = ClockKeyboard,
+                )
             if (correct || baseline.recent10k() == null || saved.recent10k() != null)
-                BaselineField("Recent 10K result", ten, { ten = it })
+                BaselineField("Recent 10K result", ten, { ten = it }, keyboard = ClockKeyboard)
             if (correct || baseline.recentHalf() == null || saved.recentHalf() != null)
-                BaselineField("Recent half-marathon result", half, { half = it })
+                BaselineField(
+                    "Recent half-marathon result",
+                    half,
+                    { half = it },
+                    keyboard = ClockKeyboard,
+                )
             if (
                 correct ||
                     baseline.easyPaceSecondsPerKm() == null ||
                     saved.easyPaceSecondsPerKm() != null
             )
-                BaselineField("Approximate easy pace (MM:SS/$unit)", easy, { easy = it })
+                BaselineField(
+                    "Approximate easy pace (MM:SS/$unit)",
+                    easy,
+                    { easy = it },
+                    keyboard = ClockKeyboard,
+                )
             if (correct || baseline.consistentWeeks() == null || saved.consistentWeeks() != null)
                 BaselineField(
                     "Weeks running consistently",

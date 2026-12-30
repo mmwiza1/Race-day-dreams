@@ -53,6 +53,20 @@ fun NavGraphBuilder.strengthGraph(
             },
         )
     }
+    composable("gym-programme-change") {
+        val generation: StrengthGenerationViewModel =
+            androidx.lifecycle.viewmodel.compose.viewModel()
+        StrengthGenerationScreen(
+            generation,
+            onBack = { nav.popBackStack() },
+            onActivated = {
+                model.refresh()
+                programmeModel().reload()
+                if (!nav.popBackStack("gym", false)) nav.navigate("gym") { launchSingleTop = true }
+            },
+            changeFuture = true,
+        )
+    }
     composable("strength/recovery") {
         val recovery: TrainingRecoveryViewModel = androidx.lifecycle.viewmodel.compose.viewModel()
         TrainingRecoveryScreen(recovery, onBack = { nav.popBackStack() }) {
@@ -228,6 +242,7 @@ fun NavGraphBuilder.strengthGraph(
             readState(),
             create = { nav.navigate("gym-programme-templates") },
             author = { nav.navigate("gym-programme-builder") },
+            change = { nav.navigate("gym-programme-change") },
         ) {
             nav.navigate("gym/session/${Uri.encode(it)}")
         }

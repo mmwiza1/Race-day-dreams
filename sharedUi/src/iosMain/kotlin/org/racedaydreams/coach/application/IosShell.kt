@@ -11,12 +11,14 @@ package org.racedaydreams.coach.application
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.safeDrawingPadding
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.uikit.OnFocusBehavior
+import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.ComposeUIViewController
 import kotlin.concurrent.AtomicInt
 import kotlin.native.ref.WeakReference
@@ -41,6 +43,7 @@ import org.racedaydreams.coach.theme.roles
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.settings.AccentColour
 import org.racedaydreams.domain.settings.ColourDiscipline
+import org.racedaydreams.domain.strength.TechniqueIllustrations
 import org.racedaydreams.recording.RecordingFinalisation
 import platform.CoreGraphics.CGRectMake
 import platform.Foundation.NSProcessInfo
@@ -741,6 +744,15 @@ private fun IosHostedRoute(
                                     }
                                 CompositionLocalProvider(
                                     LocalHostProvidesNavigation provides true,
+                                    LocalTypedDrafts provides AppleTypedDrafts,
+                                    org.racedaydreams.coach.LocalExerciseThumbnail provides
+                                        { exercise ->
+                                            AppleGuidanceImage(
+                                                TechniqueIllustrations.forExercise(exercise),
+                                                Modifier.size(56.dp),
+                                                decorative = true,
+                                            ) {}
+                                        },
                                     LocalHostScrollToTopRequests provides presenter.scrollRequests,
                                     LocalHostConfirmations provides presentation.first,
                                     LocalHostDateInput provides presentation.second,

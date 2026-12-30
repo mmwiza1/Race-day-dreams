@@ -37,7 +37,6 @@ import androidx.compose.ui.test.performSemanticsAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.dp
-import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.ViewModelStore
@@ -157,7 +156,7 @@ class GymNowScreenTest {
         assertTrue(io { CoachingStore(application).strength().isEmpty() })
 
         click("Add exercise")
-        compose.onNodeWithText("Exercise name or alias").performTextInput("bench press")
+        compose.onNodeWithTag("exercise-search").performTextInput("bench press")
         click(requireNotNull(ExerciseCatalog.definition("bench-press")).exercise().name())
         await { execution()?.slots()?.size == 1 }
         val originalInputId = model.state.value.form.id
@@ -228,7 +227,7 @@ class GymNowScreenTest {
         click("Start open workout")
         await { execution()?.origin() == GymExecution.Origin.FREE }
         click("Add exercise")
-        compose.onNodeWithText("Exercise name or alias").performTextInput("rowing machine")
+        compose.onNodeWithTag("exercise-search").performTextInput("rowing machine")
         click("Rowing machine")
         await { execution()?.slots()?.size == 1 }
         compose.onNodeWithText("Actual duration · seconds").performScrollTo().assertIsDisplayed()
@@ -238,7 +237,7 @@ class GymNowScreenTest {
         click("Save actual set")
         await { execution()?.actualSets()?.size == 1 }
         click("Add exercise")
-        compose.onNodeWithText("Exercise name or alias").performTextInput("carioca")
+        compose.onNodeWithTag("exercise-search").performTextInput("carioca")
         click("Carioca")
         await { execution()?.slots()?.size == 2 }
         compose.runOnIdle { model.shared.select(execution()!!.slots().last().id()) }
@@ -715,7 +714,7 @@ class GymNowScreenTest {
         click("Build my own workout")
         enter("Workout name", "Bench practice")
         click("Add exercise")
-        enter("Search by name or alias", "bench press")
+        compose.onNodeWithTag("exercise-search").performTextInput("bench press")
         click(requireNotNull(ExerciseCatalog.definition("bench-press")).exercise().name())
         // Keep the editor's three-set default. Targets remain separate from entered actuals.
         enter("Minimum repetitions", "5")
@@ -872,7 +871,7 @@ class GymNowScreenTest {
 
     @Test
     fun explicitPausedRecoveryRetainsTimedActualsAndUnsubmittedFormAtLargeTextInDarkMode() {
-        val retained = SavedStateHandle()
+        val retained = MemoryDrafts()
         install(retained, largeDark = true)
         click("Start open workout")
         await { execution()?.origin() == GymExecution.Origin.FREE }
@@ -898,10 +897,7 @@ class GymNowScreenTest {
 
         // A fresh feature ViewModel receives only Android-saveable draft values. It must not
         // silently adopt the old execution clock or count the unfinished stage as training.
-        val nextHandle =
-            compose.runOnIdle {
-                SavedStateHandle(retained.keys().associateWith { retained.get<Any?>(it) })
-            }
+        val nextHandle = compose.runOnIdle { retained.reopened() }
         compose.runOnIdle { shown.value = null }
         compose.waitForIdle()
         awaitReady()
@@ -957,7 +953,7 @@ class GymNowScreenTest {
         click("Start open workout")
         await { execution() != null }
         click("Add exercise")
-        compose.onNodeWithText("Exercise name or alias").performTextInput("bench press")
+        compose.onNodeWithTag("exercise-search").performTextInput("bench press")
         click(requireNotNull(ExerciseCatalog.definition("bench-press")).exercise().name())
         await { execution()?.slots()?.size == 1 }
         assertTrue(execution()!!.actualSets().isEmpty())
@@ -1035,7 +1031,7 @@ class GymNowScreenTest {
     }
 
     private fun install(
-        retained: SavedStateHandle = SavedStateHandle(),
+        retained: MemoryDrafts = MemoryDrafts(),
         largeDark: Boolean = false,
         darkTheme: Boolean = largeDark,
     ) {
@@ -1081,7 +1077,7 @@ class GymNowScreenTest {
         awaitReady()
     }
 
-    private fun createModel(retained: SavedStateHandle): GymNowViewModel {
+    private fun createModel(retained: MemoryDrafts): GymNowViewModel {
         val store = ViewModelStore()
         stores.add(store)
         val factory =

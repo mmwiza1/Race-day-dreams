@@ -47,6 +47,7 @@ fun NavGraphBuilder.settingsGraph(
             { nav.navigate("progress/health") },
             { nav.navigate("settings/storage") },
             { nav.navigate("settings/widgets") },
+            { nav.navigate("exercises") },
             exportComplete,
         )
     }

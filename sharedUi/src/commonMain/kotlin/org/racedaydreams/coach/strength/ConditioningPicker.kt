@@ -93,7 +93,8 @@ internal fun ConditioningChoices(
         }
         if (pattern.isNotEmpty())
             Text(
-                "Repeat the exercises of each block at a pace you can keep until its time is up. Rest when you need to; there is no number of rounds to reach.",
+                "Repeat the exercises of each block at a pace you can keep until its time is up. Rest when you need to; there is no number of rounds to reach. " +
+                    "At your level the blocks add up to at most ${ConditioningCoach.clockLimit(GymProgramme.Experience.valueOf(experience)) / 60} minutes, so a longer workout is not filled.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )

@@ -99,8 +99,13 @@ echo "UPGRADE_CHECK seeded 9000 with data fingerprint $fingerprint"
 # job's authentic check against the published APK). Root is needed only to read app-private data.
 seed_out=${RDD_UPGRADE_SEED_OUT:-}
 if [ -n "$seed_out" ]; then
-    adb root >/dev/null
-    adb wait-for-device
+    # The emulator now and then drops the connection while adb changes to root (0.26.1, 0.28, 0.40).
+    for _ in 1 2 3 4 5; do
+        adb root >/dev/null 2>&1 || true
+        adb wait-for-device
+        test "$(adb shell id -u 2>/dev/null | tr -d '\r')" != 0 || break
+        sleep 3
+    done
     test "$(adb shell id -u | tr -d '\r')" = 0
     adb shell am force-stop "$pkg"
     rm -rf "$work/seed"

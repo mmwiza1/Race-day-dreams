@@ -10,7 +10,12 @@ import org.racedaydreams.storage.StrengthEvidenceJson
  * process death. One draft per target: a new workout, or each edited workout by id. A draft is
  * input only; nothing here is workout evidence until the user taps Finish workout.
  */
-class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: String?) {
+class HistoricalLogDraft(
+    private val store: GymNowRetainedState,
+    editingId: String?,
+    /** A planned day has its own draft, so its workout never opens with another day's entries. */
+    plannedDay: String? = null,
+) {
     data class Snapshot(
         val date: String,
         val minutes: String,
@@ -31,7 +36,7 @@ class HistoricalLogDraft(private val store: GymNowRetainedState, editingId: Stri
         val blocks: List<org.racedaydreams.domain.strength.BlockRecord> = emptyList(),
     )
 
-    private val prefix = "log.${editingId ?: "new"}."
+    private val prefix = "log.${editingId ?: plannedDay?.let { "day-$it" } ?: "new"}."
 
     /** The saved draft, or null when there is none or it can no longer be read. */
     fun read(exercises: List<StrengthExercise>): Snapshot? {
