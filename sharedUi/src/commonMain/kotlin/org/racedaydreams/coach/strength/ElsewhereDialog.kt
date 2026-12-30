@@ -11,8 +11,9 @@ import androidx.compose.ui.platform.testTag
 import org.racedaydreams.coach.*
 import org.racedaydreams.domain.strength.ExerciseMetadata.Equipment
 import org.racedaydreams.domain.strength.StrengthProgramme
+import org.racedaydreams.domain.strength.TrainingWeek
 
-/** 0.41: one planned workout with other equipment today. The programme and the places stay. */
+/** 0.41: one planned workout with other equipment or less time today. The programme and the places stay. */
 @Composable
 internal fun ElsewhereDialog(
     model: SharedGymNowCoordinator,
@@ -23,6 +24,7 @@ internal fun ElsewhereDialog(
     dismiss: () -> Unit,
 ) {
     val usual = state.programme?.settings()?.on(workout.date().getDayOfWeek())?.equipment().orEmpty()
+    var minutes by rememberSaveable { mutableStateOf<Int?>(null) }
     var place by rememberSaveable { mutableStateOf<String?>(null) }
     var equipment by rememberSaveable { mutableStateOf(usual.map { it.name }) }
     val preview = state.elsewhere?.takeIf { it.sessionId == workout.id() }
@@ -32,7 +34,7 @@ internal fun ElsewhereDialog(
     }
     AlertDialog(
         onDismissRequest = ::close,
-        title = { Text("Train somewhere else today") },
+        title = { Text("Less time or another place") },
         text = {
             key(preview != null) {
                 Column(
@@ -44,6 +46,16 @@ internal fun ElsewhereDialog(
                         Text(
                             "Changes ${workout.definition().title()} for today only. Your programme and places stay as they are."
                         )
+                        Text("Time today", style = MaterialTheme.typography.titleSmall)
+                        MinutesChoice(
+                            minutes,
+                            !state.busy,
+                            "As planned · about ${workout.estimatedMinutes()} min",
+                            TrainingWeek.MINUTES,
+                        ) {
+                            minutes = it
+                        }
+                        Text("Place today", style = MaterialTheme.typography.titleSmall)
                         PlaceChoice(model.places, place, !state.busy, "Choose equipment") {
                             place = it?.id
                             if (it != null) equipment = it.equipment.map { item -> item.name }
@@ -58,11 +70,15 @@ internal fun ElsewhereDialog(
                         }
                     } else {
                         val result = preview.result
-                        if (result.changes.isEmpty())
-                            Text("Everything in this workout can be done here. Nothing changes.")
+                        result.minutes?.let {
+                            Text("About $it min", style = MaterialTheme.typography.titleMedium)
+                        }
+                        if (result.changes.isEmpty() && result.fewer.isEmpty())
+                            Text("Everything in this workout can be done today. Nothing changes.")
                         else {
                             if (result.kept > 0)
                                 Text("${exerciseCount(result.kept)} stay as planned.")
+                            result.fewer.forEach { Text(it) }
                             result.changes.forEach { change ->
                                 Column {
                                     Text(
@@ -74,7 +90,7 @@ internal fun ElsewhereDialog(
                                 }
                             }
                             Text(
-                                "Weights and personal bests do not carry over between exercises. Finishing this still completes the planned workout."
+                                "${if (result.changes.any { it.to != null }) "Weights and personal bests do not carry over between exercises. " else ""}Finishing this still completes the planned workout."
                             )
                         }
                     }
@@ -88,6 +104,7 @@ internal fun ElsewhereDialog(
                         model.previewElsewhere(
                             workout.id()!!,
                             equipment.map(Equipment::valueOf).toSet(),
+                            minutes,
                         )
                     },
                     enabled = !state.busy,

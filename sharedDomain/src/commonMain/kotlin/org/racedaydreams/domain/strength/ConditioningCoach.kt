@@ -87,7 +87,7 @@ object ConditioningCoach {
             get() = capabilities ?: place ?: GymNowWorkouts.capabilities(equipment)
 
         init {
-            require(minutes in 15..180) { "Choose 15 minutes to 3 hours." }
+            require(minutes in TrainingWeek.MINUTES) { "Choose 10 minutes to 3 hours." }
             require(equipment.isNotEmpty() || capabilities != null) {
                 "Choose the equipment you have."
             }
@@ -565,6 +565,7 @@ object ConditioningCoach {
 
     private fun plan(minutes: Int): Plan =
         when {
+            minutes < 15 -> Plan(120, 60, 1)
             minutes < 25 -> Plan(180, 120, 1)
             minutes < 40 -> Plan(300, 180, 2)
             minutes < 55 -> Plan(360, 240, 2)

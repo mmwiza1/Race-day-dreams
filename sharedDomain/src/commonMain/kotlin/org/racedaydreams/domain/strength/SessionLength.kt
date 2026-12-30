@@ -210,7 +210,10 @@ internal object SessionLength {
                     else -> Limit.EXERCISES
                 }
             }
-        return Fitted(chosen.filterNotNull(), used, limit, muscle)
+        val work = used - ProgrammeTime.warmUpSeconds(minutes)
+        val shown =
+            work + ProgrammeTime.warmUpSeconds(WorkoutDuration.warmUpLength(work, minutes))
+        return Fitted(chosen.filterNotNull(), shown, limit, muscle)
     }
 
     /** The sentence for a session under its target, or null when it needs none. */

@@ -285,9 +285,13 @@ internal object SessionComposer {
         val rest =
             when {
                 mobility -> 30
-                endurance && !power -> if (accessory) 45 else 60
+                endurance && !power ->
+                    (if (accessory) 45 else 60) -
+                        if (settings.sessionMinutes() <= ProgrammeTime.SHORTEST) 15 else 0
                 power -> if (phase == Phase.INTENSIFICATION) 210 else 180
-                accessory -> if (heavy) 90 else 60
+                accessory -> if (heavy && settings.sessionMinutes() > ProgrammeTime.SHORT) 90 else 60
+                // Ten or fifteen minutes: moderate loads that need no long rest.
+                settings.sessionMinutes() <= ProgrammeTime.SHORT -> if (heavy && primary) 90 else 60
                 // Twenty minutes hold a leg, a push and a pull exercise only with shorter rests.
                 settings.sessionMinutes() <= 20 -> if (heavy && primary) 120 else 90
                 beginner -> 90

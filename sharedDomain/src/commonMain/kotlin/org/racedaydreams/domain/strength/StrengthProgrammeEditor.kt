@@ -372,7 +372,10 @@ object StrengthProgrammeEditor {
             StrengthProgramme.Workout(
                 old.id(),
                 old.date(),
-                StrengthWorkoutBudget.workoutMinutes(slots, programme.settings().sessionMinutes()),
+                StrengthWorkoutBudget.workoutMinutes(
+                    slots,
+                    programme.settings().on(old.date().getDayOfWeek()).sessionMinutes(),
+                ),
                 GymWorkoutDefinition(d.id(), d.revision() + 1, at, d.title(), slots),
                 old.notes(),
             )

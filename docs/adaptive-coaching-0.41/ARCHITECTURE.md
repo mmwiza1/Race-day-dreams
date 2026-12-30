@@ -158,3 +158,13 @@ choices: "coach decides" first, the rest folded away. Storage: B is proved alone
 - **Screens**: one section in the programme form, "Muscles to spare today" in Gym now, and main and helping muscles apart in both previews. Not yet looked at as pictures (K).
 - **Different from D**: nothing unless one of these is chosen. The eligibility report of 0.25 was regenerated because it covers every aim.
 - Checks: `MuscleWishes041Test`, `Composition036Test`, the journey `aProgrammeKeepsTheMusclesChosenForItsDays`.
+
+## As built in F
+
+- **Lengths**: 10 to 60 in fives, 75, 90, or any own value from 10 to 180 (`MinutesChoice.kt`, one control for programmes, days, Gym now and the block builder). HYROX keeps its own 20 to 120. A day can have its own length; `Settings.on(day)` carries it into generation, editing and estimates.
+- **Ten and fifteen minutes are built as such**: at most three or four exercises, rests of 30 to 90 seconds, no barbell to load, and legs with upper body. In ten minutes only one exercise needs lighter sets first, so the general warm-up is one minute; from 15 minutes it stays three. Jumps take the place of a leg exercise. These numbers are our choice.
+- **Never over, never padded**: the check covers 16 lengths, 11 aims, 3 levels, with and without equipment. Clearly shorter workouts say why.
+- **One time everywhere**: a very small workout showed two different times (9 and 11 minutes in 0.40, for example). It now has the warm-up of a short workout wherever it is shown. Workouts saved with the older estimate are still recognised; otherwise such a programme would have been refused on loading.
+- **Less time today**: `TodayWorkout.within` keeps the planned order, repetitions, effort and first exercise; it cuts sets and long rests, then small exercises. It is previewed, started and finished like "another place", in the same dialog, and the programme stays as it is. Timed blocks are not squeezed: the app says how many blocks fit.
+- **Different from E**: only lengths that were refused before, and the shown time of very small workouts.
+- Checks: `SessionTimes041Test`, the journey `aShortDayAndAWorkoutInLessTime`.

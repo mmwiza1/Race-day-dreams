@@ -107,6 +107,10 @@ fun ColumnScope.SharedGenerationConfiguration(
                     .map { it.getValue() }
             )
         }
+    var dayMinutes by
+        rememberSaveable(templateId, initial?.id()) {
+            mutableStateOf(DayMinutes.of(initial?.settings()?.week()))
+        }
     var muscles by
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(MuscleChoices.of(initial?.settings()?.week()))
@@ -209,7 +213,7 @@ fun ColumnScope.SharedGenerationConfiguration(
     ) {
         minutes = it
     }
-    GenerationField(minutes, { minutes = it }, "Workout length · minutes (20–120)", enabled, true)
+    GenerationField(minutes, { minutes = it }, "Workout length · minutes (10–180)", enabled, true)
     Text("Available days · choose at least $frequency")
     if (initial == null && chosenDays.isNotEmpty())
         Text(
@@ -232,7 +236,31 @@ fun ColumnScope.SharedGenerationConfiguration(
             )
         }
     }
-    MuscleSection(muscles, days.sorted().map { weekday(it) }, weekdayLabel, enabled) {
+    val training = days.sorted().map { weekday(it) }
+    ExpandableSection(
+        title = "Different times on different days",
+        summary =
+            training
+                .mapNotNull { day ->
+                    DayMinutes.on(dayMinutes, day)?.let { "${weekdayLabel(day)}: $it min" }
+                }
+                .joinToString()
+                .ifEmpty { "Every day uses the length above" },
+        tag = "programme-day-minutes",
+    ) {
+        training.forEach { day ->
+            Text(weekdayLabel(day), style = MaterialTheme.typography.titleSmall)
+            MinutesChoice(
+                DayMinutes.on(dayMinutes, day),
+                enabled,
+                "Length above",
+                TrainingWeek.MINUTES,
+            ) {
+                dayMinutes = DayMinutes.with(dayMinutes, day, it)
+            }
+        }
+    }
+    MuscleSection(muscles, training, weekdayLabel, enabled) {
         muscles = it
     }
     if (wanted.isNotEmpty() && wanted.any { it.name !in equipment })
@@ -325,15 +353,15 @@ fun ColumnScope.SharedGenerationConfiguration(
                     GymProgramme.Experience.valueOf(experience),
                     days.map { weekday(it) }.toSet(),
                     frequency,
-                    wholeIn("Workout length · minutes (20–120)", minutes, "Enter whole minutes."),
+                    wholeIn("Workout length · minutes (10–180)", minutes, "Enter whole minutes."),
                     equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
                     MuscleChoices.onto(
-                        weekAt(
+                        DayMinutes.onto(weekAt(
                             initial?.settings()?.week(),
                             days.map { weekday(it) }.toSet(),
                             at,
                             places?.state?.value?.places.orEmpty(),
-                        ),
+                        ), dayMinutes, days.map { weekday(it) }.toSet()),
                         muscles,
                         days.map { weekday(it) }.toSet(),
                     ),

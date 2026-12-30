@@ -446,8 +446,9 @@ internal class Generation(
             lifts.mapIndexed { i, lift ->
                 GymWorkoutDefinition.Slot("slot-$i", lift.exercise, lift.target, null)
             }
-        val minutes = StrengthWorkoutBudget.workoutMinutes(slots, settings.sessionMinutes())
-        if (minutes * 100 >= settings.sessionMinutes() * SessionLength.TARGET_PERCENT)
+        val asked = settings.on(date.getDayOfWeek()).sessionMinutes()
+        val minutes = StrengthWorkoutBudget.workoutMinutes(slots, asked)
+        if (minutes * 100 >= asked * SessionLength.TARGET_PERCENT)
             shorter = null
         val place =
             settings.week()?.days?.get(date.getDayOfWeek())?.placeName?.let { " Planned for: $it." }

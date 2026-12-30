@@ -119,7 +119,7 @@ class SharedGymNowCoordinator(
 
     fun startPlanned(sessionId: String, onReady: () -> Unit) = startPlanned(sessionId, null, onReady)
 
-    /** 0.41: [today] is this workout as previewed for other equipment; null starts it as planned. */
+    /** 0.41: [today] is this workout as previewed for other equipment or less time; null starts it as planned. */
     fun startPlanned(sessionId: String, today: Elsewhere?, onReady: () -> Unit) {
         val selected = core.mutable.value.programme
         core.start({
@@ -168,6 +168,8 @@ class SharedGymNowCoordinator(
     fun previewElsewhere(
         sessionId: String,
         equipment: Set<ExerciseMetadata.Equipment>,
+        /** The time there is today; null keeps the planned length. */
+        minutes: Int? = null,
     ) {
         val state = core.mutable.value
         core.mutable.update { it.copy(elsewhere = null) }
@@ -191,7 +193,7 @@ class SharedGymNowCoordinator(
                     excluded + MuscleWishes.exercises(settings.spare()),
                     state.favouriteExerciseIds,
                     custom,
-                )
+                ).let { if (minutes == null) it else TodayWorkout.within(it, minutes) }
             core.mutable.update { it.copy(elsewhere = Elsewhere(sessionId, prepared.definition(), result)) }
         }
     }

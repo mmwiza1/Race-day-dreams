@@ -614,6 +614,65 @@ class CriticalJourneysTest {
         )
     }
 
+    /** 0.41 F: a length for each day, and a planned workout done in the time there really is. */
+    @Test
+    fun aShortDayAndAWorkoutInLessTime() {
+        val app = App()
+        app.act { app.model.refresh() }
+        val planner = planner(app)
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        val chosen = DayMinutes.with(emptyList(), DayOfWeek.THURSDAY, 20)
+        val settings =
+            StrengthProgramme.Settings(
+                GymProgramme.Goal.STRENGTH,
+                GymProgramme.Priority.STRENGTH_FIRST,
+                GymProgramme.Experience.INTERMEDIATE,
+                days,
+                2,
+                60,
+                ExerciseMetadata.Equipment.entries.toSet(),
+                DayMinutes.onto(null, chosen, days),
+            )
+        val draft =
+            settle(planner) { generate("Times", today(), 4, settings, null, false, {}) }.draft!!
+        settle(planner) { activate(draft, "accept", {}) }
+        fun stored() =
+            app.programmes.currentReference()!!.let {
+                app.programmes.programme(it.id(), it.revision())!!
+            }
+        val before = stored()
+        assertEquals(settings, before.settings())
+        assertEquals(chosen, DayMinutes.of(before.settings().week()))
+        for (workout in before.workouts()) assertTrue(
+            workout.estimatedMinutes() <=
+                if (workout.date().dayOfWeek == DayOfWeek.THURSDAY) 20 else 60
+        )
+        val monday = before.workouts().first { it.date().dayOfWeek == DayOfWeek.MONDAY }
+        app.act { app.model.refresh() }
+        app.act {
+            app.model.previewElsewhere(monday.id()!!, settings.equipment(), 25)
+        }
+        val preview = app.state.elsewhere!!
+        assertTrue(preview.result.minutes!! <= 25)
+        app.act { app.model.startPlanned(monday.id()!!, preview) {} }
+        assertEquals(preview.result.definition.slots(), app.execution.slots())
+        assertEquals(preview.planned, app.execution.prescription(), "The plan is kept")
+
+        val again = App(app.db)
+        again.act { again.model.refresh() }
+        again.act { again.model.recover(again.gym.unfinished().single().id()!!) {} }
+        assertEquals(preview.result.definition.slots(), again.execution.slots())
+        again.act { again.model.resume() }
+        again.act { again.model.select(again.execution.slots()[0].id()) }
+        again.act { again.model.updateForm { it.copy(kilograms = "60", repetitions = "5") } }
+        again.act { again.model.saveSet() }
+        seconds += 1500
+        again.act { again.model.finish(true) }
+        again.act { again.model.refresh() }
+        assertTrue(monday.id() in again.state.completedProgrammeSessions)
+        assertEquals(before, stored())
+    }
+
     private fun planner(app: App): SharedStrengthGenerationCoordinator {
         val retained = arrayOfNulls<String>(1)
         return SharedStrengthGenerationCoordinator(

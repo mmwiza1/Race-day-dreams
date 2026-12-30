@@ -494,8 +494,8 @@ class SharedStrengthGenerationCoordinator(
             )
         }
 
-    private fun sessionMinutes(): Int =
-        mutable.value.draft?.programme()?.settings()?.sessionMinutes() ?: 45
+    private fun sessionMinutes(day: DayOfWeek): Int =
+        mutable.value.draft?.programme()?.settings()?.on(day)?.sessionMinutes() ?: 45
 
     private fun withSlots(
         workout: StrengthProgramme.Workout,
@@ -522,7 +522,7 @@ class SharedStrengthGenerationCoordinator(
             workout.id(),
             workout.date(),
             if (ready.structure == null)
-                StrengthWorkoutBudget.workoutMinutes(ready.slots, sessionMinutes())
+                StrengthWorkoutBudget.workoutMinutes(ready.slots, sessionMinutes(workout.date().getDayOfWeek()))
             else WorkoutDuration.estimatedMinutes(next),
             next,
             workout.notes(),

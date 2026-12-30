@@ -57,9 +57,9 @@ data class StrengthProgramme(
                 days!!.isNotEmpty() &&
                     frequency in 1..6 &&
                     frequency <= days!!.size &&
-                    sessionMinutes in 20..120
+                    sessionMinutes in TrainingWeek.MINUTES
             ) {
-                "Choose 1–6 available days and 20–120 minutes."
+                "Choose 1–6 available days and 10–180 minutes."
             }
             require(week == null || !week.isEmpty() && days!!.containsAll(week.days.keys)) {
                 "A day with its own choices must be a training day."
@@ -91,13 +91,16 @@ data class StrengthProgramme(
         fun on(day: DayOfWeek): Settings {
             val own = week?.days?.get(day) ?: return this
             val kit = own.equipment ?: equipment!!
+            val time = own.minutes ?: sessionMinutes
             if (own.favour.isEmpty() && own.spare.isEmpty())
-                return if (kit == equipment) this else copy(equipment = kit)
+                return if (kit == equipment && time == sessionMinutes) this
+                else copy(equipment = kit, sessionMinutes = time)
             // A ready choice such as "Lower body" only decides the kind of session.
             val chosen = MuscleWishes.emphasis(own.favour)
             // What a day says wins over what the whole week says.
             return copy(
                     equipment = kit,
+                    sessionMinutes = time,
                     week =
                         TrainingWeek(
                                 favour = if (chosen.isEmpty()) favour() - own.spare else chosen,

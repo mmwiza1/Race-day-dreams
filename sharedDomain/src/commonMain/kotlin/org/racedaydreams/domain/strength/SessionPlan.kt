@@ -10,7 +10,7 @@ object SessionPlan {
     const val SHORTEST_BLOCK = 60
     private const val STEP = 30
 
-    val PRESET_MINUTES: List<Int> = listOf(20, 30, 45, 60, 75, 90)
+    val PRESET_MINUTES: List<Int> = (10..60 step 5) + listOf(75, 90)
 
     /** A plan that fills less of the chosen time than this says why, however it was made. */
     const val TARGET_PERCENT: Int = 85

@@ -80,7 +80,10 @@ data class ProgrammeOverview(
                 minutes.min(),
                 minutes.max(),
                 requested,
-                minutes.count { it * 100 < requested * SessionPlan.TARGET_PERCENT },
+                workouts.count {
+                    val asked = programme.settings().on(it.date().getDayOfWeek()).sessionMinutes()
+                    it.estimatedMinutes() * 100 < asked * SessionPlan.TARGET_PERCENT
+                },
                 workouts.size,
                 counts.entries
                     .sortedWith(compareBy({ -it.value.size }, { ids.indexOf(it.value.first()) }))

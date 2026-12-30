@@ -72,6 +72,7 @@ import org.racedaydreams.coach.chartAccent
 import org.racedaydreams.coach.plural
 import org.racedaydreams.domain.presentation.WorkoutBlockText
 import org.racedaydreams.domain.strength.MuscleWishes
+import org.racedaydreams.domain.strength.TrainingWeek
 import org.racedaydreams.domain.strength.ConditioningCoach
 import org.racedaydreams.domain.strength.EquipmentChoices
 import org.racedaydreams.domain.strength.ExerciseCatalog
@@ -239,7 +240,7 @@ fun SharedGymNowScreen(
                                     contentColor = LocalContentColor.current
                                 ),
                         ) {
-                            Text("Train somewhere else today")
+                            Text("Less time or another place today")
                         }
                     }
                     else GymStartAction(GENERATE, mutable, Glyph.SPARK) { section = GENERATE }
@@ -407,7 +408,7 @@ fun SharedGymNowScreen(
                                             GymRowAction("Start this session", mayStart) {
                                                 model.startPlanned(session.id, onWorkout)
                                             }
-                                            GymRowAction("Train somewhere else today", mayStart) {
+                                            GymRowAction("Less time or another place today", mayStart) {
                                                 elsewhereId = session.id
                                             }
                                         }
@@ -786,21 +787,9 @@ private fun OneOffWorkoutPicker(
                 )
         }
         Text("Available time", style = MaterialTheme.typography.titleMedium)
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        ) {
-            (SessionPlan.PRESET_MINUTES + minutes).distinct().sorted().forEach { value ->
-                CoachFilterChip(
-                    selected = minutes == value,
-                    onClick = {
-                        minutes = value
-                        showPreview = false
-                    },
-                    enabled = enabled,
-                    label = { Text("$value min") },
-                )
-            }
+        MinutesChoice(minutes, enabled, none = null, allowed = TrainingWeek.MINUTES) {
+            if (it != null) minutes = it
+            showPreview = false
         }
         if (conditioning) {
             ExpandableSection(

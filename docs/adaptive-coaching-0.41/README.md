@@ -14,8 +14,8 @@ The app recommends. The athlete decides. The plan adapts.
 | C Measurements, assisted and weighted, exercise timers | Done in shared code and on Android; the iPhone code is written but not compiled yet. Generated plans are still identical to 0.40 |
 | D Places, equipment, bands | Done in shared code and on Android; the iPhone Settings row is written but not compiled yet. Plans differ from 0.40 only where bands are chosen |
 | E Muscles and aims | Done in shared code for both phones. Six new aims, muscles to train more or to spare, always or by day. Plans without these choices are identical to D |
-| F Length first | Next |
-| G Structured workouts, block timers | |
+| F Length first | Done in shared code for both phones. 10 to 180 minutes, a length for each day, and a planned workout in less time today |
+| G Structured workouts, block timers | Next |
 | H Running over months | |
 | I Strength over months | |
 | J Hybrid, adaptation, owner's scenario | |

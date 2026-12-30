@@ -334,10 +334,15 @@ internal object ProgrammeSlots {
                         val pullFirst =
                             settings.sessionMinutes() <= 20 &&
                                 sessionOrdinal % 2 == if (powerSlot != null) 0 else 1
+                        val jumpsOnly =
+                            powerSlot != null &&
+                                settings.sessionMinutes() <= ProgrammeTime.SHORT
                         listOfNotNull(
                             powerSlot,
-                            shortLower,
+                            // Ten or fifteen minutes hold jumps and one lift: then the upper body goes first.
+                            shortLower.takeIf { !jumpsOnly },
                             if (pullFirst) firstPull else firstPush,
+                            shortLower.takeIf { jumpsOnly },
                             if (pullFirst) firstPush else firstPull,
                             if (running) lowerFollow else coreSlot,
                             if (running) coreSlot else lowerFollow,
@@ -634,7 +639,14 @@ internal object ProgrammeSlots {
         val pool =
             if (settings.sessionMinutes() <= 20)
                 ranked.sortedWith(
-                    compareBy<String> { ProgrammeTime.barbell(it) }
+                    // 0.41: in ten minutes only one exercise, done with both legs,
+                    // has time for lighter sets.
+                    compareBy<String> {
+                            settings.sessionMinutes() <= ProgrammeTime.SHORTEST &&
+                                (session.isNotEmpty() || Role.UNILATERAL in slot.roles) &&
+                                ProgrammeTime.rampUp(it)
+                        }
+                        .thenBy { ProgrammeTime.barbell(it) }
                         .thenBy {
                             Role.UNILATERAL !in slot.roles &&
                                 ExerciseConventions.count(it) == ExerciseConventions.Count.EACH_SIDE

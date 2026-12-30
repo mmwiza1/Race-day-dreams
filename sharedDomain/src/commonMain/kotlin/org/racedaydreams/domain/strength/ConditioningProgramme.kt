@@ -91,7 +91,7 @@ object ConditioningProgramme {
                                     workout.definition().id(),
                                     inputs.now,
                                     ConditioningCoach.Request(
-                                        settings.sessionMinutes(),
+                                        settings.on(day.getDayOfWeek()).sessionMinutes(),
                                         emptySet(),
                                         settings.experience(),
                                         objective,

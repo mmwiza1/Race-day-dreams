@@ -68,8 +68,13 @@ object StrengthWorkoutBudget {
 
     /** True when the saved minutes are today's estimate for one of the warm-up lengths. */
     internal fun isEstimate(workout: StrengthProgramme.Workout): Boolean =
-        listOf(20, 45, 75).any {
-            workout.expectedMinutes() == workoutMinutes(workout.definition().slots(), it)
+        workout.expectedMinutes().let { saved ->
+            val slots = workout.definition().slots()
+            // Before 0.41 a very small workout kept the warm-up of the length asked for.
+            listOf(10, 20, 45, 75).any {
+                saved == workoutMinutes(slots, it) ||
+                    it >= 20 && saved == WorkoutDuration.minutesWithWarmUpOf(slots, it)
+            }
         }
 
     @JvmStatic
