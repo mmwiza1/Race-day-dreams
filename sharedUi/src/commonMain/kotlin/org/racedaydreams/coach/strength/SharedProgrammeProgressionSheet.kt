@@ -57,9 +57,7 @@ fun SharedProgrammeProgressionContent(
             val count = review.advice.supportingSessionIds().size
             "Based on $count comparable recorded ${if (count == 1) "workout" else "workouts"} and their recorded effort."
         } else review.advice.reason()
-    val suggestedSlot =
-        if (target == null) review.slot
-        else review.slot.copy(target = target)
+    val suggestedSlot = if (target == null) review.slot else review.slot.copy(target = target)
     Surface(Modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
         LazyColumn(
             Modifier.fillMaxSize().padding(horizontal = 20.dp).testTag("progression-review"),

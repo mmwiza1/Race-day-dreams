@@ -12,8 +12,8 @@ import org.racedaydreams.domain.strength.StrengthExercise.MeasurementProfile
  * metres and repetitions here are never the main measurement, so nothing is stored twice.
  */
 data class SetMeasures
-    @JvmOverloads
-    constructor(
+@JvmOverloads
+constructor(
     val seconds: Long? = null,
     val metres: Double? = null,
     val repetitions: Int? = null,

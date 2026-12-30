@@ -66,9 +66,7 @@ internal fun FormatSection(
     ExpandableSection(
         title = "How you like to train",
         summary =
-            (listOfNotNull(
-                    preferred.takeIf { it.isNotEmpty() }?.joinToString { it.label }
-                ) +
+            (listOfNotNull(preferred.takeIf { it.isNotEmpty() }?.joinToString { it.label }) +
                     days.mapNotNull { day ->
                         FormatChoices.on(chosen, day)?.let { "${dayLabel(day)}: ${it.label}" }
                     })
@@ -93,10 +91,7 @@ internal fun FormatSection(
         preferred
             .sortedBy { it.ordinal }
             .forEach {
-                Text(
-                    "${it.label}: ${it.explanation}",
-                    style = MaterialTheme.typography.bodySmall,
-                )
+                Text("${it.label}: ${it.explanation}", style = MaterialTheme.typography.bodySmall)
             }
         Text(
             "The coach spreads these over the week and keeps the strength days your goal needs. You can also decide for a single day.",

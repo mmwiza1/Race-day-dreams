@@ -3,8 +3,8 @@ package org.racedaydreams.domain.strength
 import org.racedaydreams.domain.strength.ExerciseMetadata.Equipment
 
 /**
- * 0.41: one planned workout done with other equipment today. The programme, the place it was planned
- * for and every other workout stay as they are; only the workout that is started differs.
+ * 0.41: one planned workout done with other equipment today. The programme, the place it was
+ * planned for and every other workout stay as they are; only the workout that is started differs.
  */
 object TodayWorkout {
     data class Change(val from: String, val to: String?, val why: String)
@@ -117,7 +117,8 @@ object TodayWorkout {
         if (before <= minutes) return result.copy(minutes = before)
         val blocks = planned.structure()
         if (blocks != null) throw IllegalArgumentException(blocksWithin(planned, blocks, minutes))
-        val longestRest = if (minutes <= ProgrammeTime.SHORT) 90 else if (minutes <= 30) 120 else 180
+        val longestRest =
+            if (minutes <= ProgrammeTime.SHORT) 90 else if (minutes <= 30) 120 else 180
         val slots =
             planned.slots().map { slot ->
                 val target = slot.target()
@@ -138,7 +139,8 @@ object TodayWorkout {
             sets[index] = minOf(to, wanted(index))
             if (!fits()) sets[index] = old
         }
-        val (small, big) = slots.indices.partition { ProgrammeTime.accessory(slots[it].exercise().id()!!) }
+        val (small, big) =
+            slots.indices.partition { ProgrammeTime.accessory(slots[it].exercise().id()!!) }
         for (group in listOf(big, small)) {
             for (index in group) raise(index, 2)
             for (round in 3..group.maxOfOrNull(::wanted).let { it ?: 0 }) for (index in group) if (

@@ -173,9 +173,13 @@ internal object ProgrammeAdaptation {
                         .map { ((it.toEpochDay() - start.toEpochDay()).floorDiv(7L)).toInt() }
                         .filter { it <= week }
                         .maxOrNull()
-                val last = listOfNotNull(byWeek.keys.filter { it < week }.maxOrNull(), race).maxOrNull()
+                val last =
+                    listOfNotNull(byWeek.keys.filter { it < week }.maxOrNull(), race).maxOrNull()
                 val since = if (last == null) week + 1 + history.continuousWeeks else week - last
-                if (since < EASE_AFTER_WEEKS || races.any { it.toEpochDay() in monday - 7..monday + 13 })
+                if (
+                    since < EASE_AFTER_WEEKS ||
+                        races.any { it.toEpochDay() in monday - 7..monday + 13 }
+                )
                     continue
                 byWeek[week] = WeekKind.LIGHTER
                 eased += week + 1

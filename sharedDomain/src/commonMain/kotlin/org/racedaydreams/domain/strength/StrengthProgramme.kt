@@ -99,16 +99,16 @@ data class StrengthProgramme(
             val chosen = MuscleWishes.emphasis(own.favour)
             // What a day says wins over what the whole week says.
             return copy(
-                    equipment = kit,
-                    sessionMinutes = time,
-                    week =
-                        TrainingWeek(
-                                favour = if (chosen.isEmpty()) favour() - own.spare else chosen,
-                                spare = own.spare + (spare() - chosen),
-                                formats = week.formats,
-                            )
-                            .takeIf { !it.isEmpty() },
-                )
+                equipment = kit,
+                sessionMinutes = time,
+                week =
+                    TrainingWeek(
+                            favour = if (chosen.isEmpty()) favour() - own.spare else chosen,
+                            spare = own.spare + (spare() - chosen),
+                            formats = week.formats,
+                        )
+                        .takeIf { !it.isEmpty() },
+            )
         }
 
         /** Everything there is on at least one training day. */

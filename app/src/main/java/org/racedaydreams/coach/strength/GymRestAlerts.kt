@@ -130,9 +130,7 @@ class GymRestAlarmReceiver : BroadcastReceiver() {
                 )
                 manager.createNotificationChannel(channel)
                 val (title, text) =
-                    gymTimerAlert(
-                        store.timer(execution)?.purpose() ?: GymRestTimer.Purpose.REST
-                    )
+                    gymTimerAlert(store.timer(execution)?.purpose() ?: GymRestTimer.Purpose.REST)
                 val open =
                     PendingIntent.getActivity(
                         context,

@@ -113,6 +113,8 @@ internal fun AppleExerciseLibrary(
                                 }
                             },
                             customMetadata = metadata?.get(id),
+                            onAddName = strength::addExerciseName,
+                            onRemoveName = strength::removeExerciseName,
                             illustration = { exercise ->
                                 TechniqueIllustrations.forExercise(exercise)?.let { art ->
                                     { AppleGuidanceArtwork(art) }

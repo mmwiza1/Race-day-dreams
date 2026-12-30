@@ -229,3 +229,24 @@ No second recovery engine. `HybridCoordination` still decides what is worth sayi
 **Reference season** (`OwnerSeason041Test`): three half marathons in May 2027 (days assumed: 2, 16 and 30), three gym sessions, a goal of 100 kg × 10 squats. For every priority: at most three hard leg days in a row, squats in each of the first 16 weeks, three different sessions a week, a longest run of 16 to 21 km, no hard leg work within two days of a race. With four runs and three gym sessions on seven days there is no free day; the coach offers one and does not take it. The season with a HYROX race on 3 July is synthetic. No result is promised.
 
 Checks: `TemporaryChange041Test`, `OwnerSeason041Test`, `NoteLifecycleTest`, one journey with real storage in `CriticalJourneysTest`. `Generation025Test` said strength first never changes a session; it now allows one a week with two leg sessions left. The new dialog has not been looked at as a picture yet (K).
+
+## As built in K1: finding exercises
+
+One search, extended in place: `ExerciseSearch`. Both phones use it in the exercise library, Gym Now, the workout builder, the programme builders, goals, past workouts, historical PBs, workout history and the list of alternatives.
+
+- **Same words** (`ExerciseWords`). Abbreviations (DB, KB, RDL, OHP, single leg as SL), British and American words, joined or split words, plurals and hyphens are read alike, in what is typed and in every name. Only words with the same meaning are joined.
+- **Other names** (`ExerciseOtherNames`): about 90 exercises gained names that gyms use. Each was read against the exercise's guide by the developer; no coach or outside source checked them. A test proves that no name leads to two exercises and that every name finds its exercise first.
+- **Order.** Exact name, then exact other name or own name, then the same words in another order, then parts of a name. After that, under its own heading *Related*, what only shares equipment, movement or muscles. If nothing has the name, the list says so. Similar spellings still appear only when nothing else is found.
+- **Own names.** On an exercise's page, under *Other names*. Up to ten each. A name another exercise already has is refused, because one name must lead to one history. The exercise's name, records and history never change. Stored in the new table `exercise_names` (database 27) and in backup 20 as `exerciseNames`.
+- **Pictures** now also in the historical PB search, which uses the same list page as the others.
+- **Alternatives** in a live workout can be searched, but only the comparable ones. Search never adds an unsuitable exercise there.
+
+| What was looked for | Decision |
+| --- | --- |
+| Dumbbell incline row | Existing: Chest-Supported Row, dumbbells on an incline bench. The name was missing |
+| Kettlebell marches | Existing: Suitcase March and Overhead March. The first allowed only a dumbbell; it now allows a kettlebell too |
+| Dumbbell plank pull-through | Existing: Plank Dumbbell Pull-Through. Word order |
+| Plate squat thrust | Not certain. Squat Thrust has no plate, Plate Squat to Overhead Press has no jump back. Both are shown as related, neither as the answer. In the register until described |
+| Cuban rotations | Not in the catalogue and not yet described. Nothing is offered in its place |
+
+Checks: `ExerciseNames041Test` (names, order, owner's five, slips, speed under 25 ms), storage on each phone's own SQLite, backup and restore, one journey through Gym Now with real storage. The Android device tests compile; they run in the release checks. iPhone code is not compiled yet.

@@ -58,8 +58,7 @@ class TemporaryChange041Test {
             else {
                 assertTrue(new.estimatedMinutes() <= 30, "${new.date()}")
                 for (slot in new.definition().slots()) assertTrue(
-                    ExerciseMetadataCatalog.find(slot.exercise().id())!!
-                        .equipment()
+                    ExerciseMetadataCatalog.find(slot.exercise().id())!!.equipment()
                         .availableWith(setOf(Equipment.DUMBBELLS)),
                     slot.exercise().name(),
                 )
@@ -72,11 +71,7 @@ class TemporaryChange041Test {
         val goal = programme.workouts()[2].definition().slots()[0].exercise().id()!!
         val wish = TemporaryChange.Wish(1, sessions = 1)
         val made =
-            TemporaryChange.propose(
-                programme,
-                wish,
-                inputs(start).copy(goalLifts = setOf(goal)),
-            )
+            TemporaryChange.propose(programme, wish, inputs(start).copy(goalLifts = setOf(goal)))
         val week =
             made.proposal.proposed().workouts().filter {
                 it.date().toEpochDay() < start.toEpochDay() + 7
@@ -95,10 +90,7 @@ class TemporaryChange041Test {
                 .proposed()
         // Three planned in the week, one finished: two stay. The window ends on Monday, where the
         // next week starts and has one session inside it.
-        assertEquals(
-            2,
-            after.workouts().count { it.date().toEpochDay() < start.toEpochDay() + 7 },
-        )
+        assertEquals(2, after.workouts().count { it.date().toEpochDay() < start.toEpochDay() + 7 })
         assertTrue(after.workouts().any { it.id() == done })
         assertEquals(
             3,

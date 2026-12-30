@@ -157,6 +157,7 @@ class SharedStrengthGenerationCoordinator(
             favourites =
                 choices.filter { it.favourite() && !it.archived() }.map { it.exerciseId() }.toSet(),
             archived = choices.filter { it.archived() }.map { it.exerciseId() }.toSet(),
+            ownNames = user.names(),
             excluded = exclusions.exclusions().map { it.exerciseId() }.toSet(),
         )
     }
@@ -341,8 +342,7 @@ class SharedStrengthGenerationCoordinator(
         command(done) { before ->
             val expected = before.current ?: error("Start a programme first.")
             val review = programmes.reviewRevision(expected)
-            val made =
-                TemporaryChange.propose(review.programme(), wish, temporaryInputs(review))
+            val made = TemporaryChange.propose(review.programme(), wish, temporaryInputs(review))
             saveTemporary(before, expected, made.proposal, made.summary.joinToString(" "))
         }
 
@@ -351,8 +351,7 @@ class SharedStrengthGenerationCoordinator(
         command(done) { before ->
             val expected = before.current ?: error("Start a programme first.")
             val review = programmes.reviewRevision(expected)
-            val proposal =
-                temporaryUndo(review) ?: error("There is nothing left to put back.")
+            val proposal = temporaryUndo(review) ?: error("There is nothing left to put back.")
             saveTemporary(
                 before,
                 expected,
@@ -380,8 +379,7 @@ class SharedStrengthGenerationCoordinator(
         var version = current
         repeat(TemporaryChange.REVISIONS_BACK) {
             if (version.parentRevision() == 0) return null
-            val parent =
-                programmes.programme(version.id(), version.parentRevision()) ?: return null
+            val parent = programmes.programme(version.id(), version.parentRevision()) ?: return null
             if (TemporaryChange.isTemporary(version))
                 return TemporaryChange.undo(current, version, parent, temporaryInputs(review))
             version = parent
@@ -625,7 +623,10 @@ class SharedStrengthGenerationCoordinator(
             workout.id(),
             workout.date(),
             if (ready.structure == null)
-                StrengthWorkoutBudget.workoutMinutes(ready.slots, sessionMinutes(workout.date().getDayOfWeek()))
+                StrengthWorkoutBudget.workoutMinutes(
+                    ready.slots,
+                    sessionMinutes(workout.date().getDayOfWeek()),
+                )
             else WorkoutDuration.estimatedMinutes(next),
             next,
             workout.notes(),
@@ -1098,8 +1099,7 @@ class SharedStrengthGenerationCoordinator(
             withSlots(
                 workout,
                 workout.definition().slots().map {
-                    if (it.id() == slot.id()) it.copy(target = fresh.proposedTarget())
-                    else it
+                    if (it.id() == slot.id()) it.copy(target = fresh.proposedTarget()) else it
                 },
             )
         }

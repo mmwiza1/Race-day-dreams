@@ -14,7 +14,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -55,6 +55,7 @@ import org.racedaydreams.coach.HostDialogTitle
 import org.racedaydreams.coach.LibraryChipScrollRow
 import org.racedaydreams.coach.LibraryOpenIcon
 import org.racedaydreams.coach.Panel
+import org.racedaydreams.coach.RelatedExercisesHeading
 import org.racedaydreams.coach.ScreenHeader
 import org.racedaydreams.coach.SectionLabel
 import org.racedaydreams.coach.accent
@@ -173,9 +174,10 @@ fun SharedExerciseBrowseScreen(
         }
     val advancedMetadataFilter = area != null || role != null || equipment != null
     val metadataFilter = advancedMetadataFilter || quickCategory != "All"
-    val rows =
+    val found =
         remember(
             state.exercises,
+            state.exerciseNames,
             query,
             favourites,
             recent,
@@ -191,14 +193,15 @@ fun SharedExerciseBrowseScreen(
             relevant,
             customMetadata,
         ) {
-            ExerciseSearch.search(
+            ExerciseSearch.find(
                     ExerciseCatalog.selectable(state.exercises, favourites + recent + programmed),
                     query,
                     favourites,
                     recent,
                     if (showArchived || shortcut == "Excluded") emptySet() else archived,
+                    state.exerciseNames,
                 )
-                .filter { exercise ->
+                .only { exercise ->
                     val id = exercise.id()
                     val personal =
                         when (shortcut) {
@@ -245,10 +248,9 @@ fun SharedExerciseBrowseScreen(
         }
     val hasFilters = shortcut != "For you" || query.isNotBlank() || metadataFilter || showArchived
 
-    val approximate =
-        remember(rows, query, state.exercises) {
-            rows.isNotEmpty() && ExerciseSearch.approximate(state.exercises, query)
-        }
+    val rows = found.rows
+    val approximate = found.similar && rows.isNotEmpty()
+    val relatedFrom = found.relatedFrom
     // Scrolling to the results puts the keyboard away, so it never covers them (UX26-018).
     val list = androidx.compose.foundation.lazy.rememberLazyListState()
     val focus = androidx.compose.ui.platform.LocalFocusManager.current
@@ -588,7 +590,7 @@ fun SharedExerciseBrowseScreen(
                             "A few useful starting points"
                         else
                             org.racedaydreams.coach.exerciseCount(
-                                rows.size,
+                                relatedFrom ?: rows.size,
                                 if (approximate) "similar" else "matching",
                             ),
                     glyph = Glyph.LIST,
@@ -634,7 +636,13 @@ fun SharedExerciseBrowseScreen(
                     )
             }
         }
-        items(rows, key = { "exercise:${it.id()}" }) { exercise ->
+        itemsIndexed(rows, key = { _, it -> "exercise:${it.id()}" }) { index, exercise ->
+            if (index == relatedFrom)
+                RelatedExercisesHeading(
+                    index,
+                    rows.size - index,
+                    Modifier.padding(bottom = CoachSpace.Related),
+                )
             // Borderless, large-radius rows led by the exercise thumbnail (no nested outlines).
             Card(
                 onClick = { open(exercise.id()) },

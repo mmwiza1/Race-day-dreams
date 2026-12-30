@@ -300,8 +300,9 @@ private fun OpenBlock(
                     ) {
                         Text("Count the round only")
                     }
-                if (progress.rounds > 
-                    WorkoutBlocks.recordedRounds(block, execution.actualSets(), slots)
+                if (
+                    progress.rounds >
+                        WorkoutBlocks.recordedRounds(block, execution.actualSets(), slots)
                 )
                     TextButton(
                         onClick = { model.blocks.countRound(-1) },

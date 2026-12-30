@@ -18,17 +18,19 @@ internal object MuscleChoices {
     val offered = BodyArea.entries - BodyArea.NECK
 
     fun of(week: TrainingWeek?): List<String> =
-        week?.let {
-            keys(EVERY_DAY, it.favour, it.spare) +
-                it.days.flatMap { (day, own) -> keys(day.name, own.favour, own.spare) }
-        }
+        week
+            ?.let {
+                keys(EVERY_DAY, it.favour, it.spare) +
+                    it.days.flatMap { (day, own) -> keys(day.name, own.favour, own.spare) }
+            }
             .orEmpty()
 
     private fun keys(day: String, favour: Set<BodyArea>, spare: Set<BodyArea>) =
         favour.map { "$day+${it.name}" } + spare.map { "$day-${it.name}" }
 
     fun areas(from: List<String>, day: String, sign: Char): Set<BodyArea> =
-        from.filter { it.startsWith("$day$sign") }
+        from
+            .filter { it.startsWith("$day$sign") }
             .map { BodyArea.valueOf(it.substringAfter(sign)) }
             .toSet()
 
@@ -38,8 +40,7 @@ internal object MuscleChoices {
         if (key in from) return from - key
         // A ready choice such as "Push" gives way to the muscles picked by hand.
         val ready = MuscleWishes.preset(areas(from, day, '+')) != null
-        val kept =
-            if (sign == '+' && ready) from.filterNot { it.startsWith("$day+") } else from
+        val kept = if (sign == '+' && ready) from.filterNot { it.startsWith("$day+") } else from
         return kept - "$day${if (sign == '+') '-' else '+'}${area.name}" + key
     }
 
@@ -71,20 +72,16 @@ internal object MuscleChoices {
     fun summary(from: List<String>, day: String): String? =
         listOfNotNull(
                 areas(from, day, '+').takeIf { it.isNotEmpty() }?.let(MuscleWishes::title),
-                areas(from, day, '-').takeIf { it.isNotEmpty() }?.let {
-                    "spare ${MuscleWishes.words(it)}"
-                },
+                areas(from, day, '-')
+                    .takeIf { it.isNotEmpty() }
+                    ?.let { "spare ${MuscleWishes.words(it)}" },
             )
             .joinToString(", ")
             .ifEmpty { null }
 }
 
 @Composable
-internal fun MuscleChips(
-    chosen: Set<BodyArea>,
-    enabled: Boolean,
-    onToggle: (BodyArea) -> Unit,
-) =
+internal fun MuscleChips(chosen: Set<BodyArea>, enabled: Boolean, onToggle: (BodyArea) -> Unit) =
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
         verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
@@ -150,7 +147,9 @@ private fun DayMuscles(
     val spare = MuscleChoices.areas(wishes, day, '-')
     val preset = MuscleWishes.preset(favour)
     var picking by
-        rememberSaveable(day) { mutableStateOf(favour.isNotEmpty() && preset == null || spare.isNotEmpty()) }
+        rememberSaveable(day) {
+            mutableStateOf(favour.isNotEmpty() && preset == null || spare.isNotEmpty())
+        }
     FlowRow(
         horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
         verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),

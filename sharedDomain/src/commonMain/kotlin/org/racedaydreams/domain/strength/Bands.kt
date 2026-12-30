@@ -37,8 +37,7 @@ object Bands {
     @JvmStatic fun suiting(id: String): Set<Equipment> = kinds[id].orEmpty()
 
     /** True when a band is the resistance, so it is a stronger band that makes it harder. */
-    @JvmStatic
-    fun resists(id: String): Boolean = id in kinds && id != "shoulder-pass-through"
+    @JvmStatic fun resists(id: String): Boolean = id in kinds && id != "shoulder-pass-through"
 
     /** Two sets were done with the same band, as far as the athlete said. */
     internal fun name(set: StrengthSession.SetEntry): String? =

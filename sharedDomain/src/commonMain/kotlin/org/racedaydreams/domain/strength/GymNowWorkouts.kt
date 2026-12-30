@@ -158,7 +158,10 @@ object GymNowWorkouts {
                 excluded,
                 goals.forOneSession(),
                 createdAt?.let {
-                    LoadedBodyweight.earned(history, CalendarDates.atOffset(it, Offsets.ofTotalSeconds(0)))
+                    LoadedBodyweight.earned(
+                        history,
+                        CalendarDates.atOffset(it, Offsets.ofTotalSeconds(0)),
+                    )
                 } ?: emptyMap(),
             )
         val template =

@@ -123,8 +123,7 @@ object NoteLifecycle {
                     note.kind == Kind.NO_REST_DAY -> REST_REMINDER_DAYS
                     note.weekly -> WEEKLY_REMINDER_DAYS
                     else -> REMINDER_DAYS
-                } ->
-                Standing.REMINDER
+                } -> Standing.REMINDER
             else -> Standing.OPEN
         }
     }

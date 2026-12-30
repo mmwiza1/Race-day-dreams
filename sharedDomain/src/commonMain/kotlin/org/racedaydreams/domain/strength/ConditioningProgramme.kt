@@ -49,8 +49,7 @@ object ConditioningProgramme {
         var kept = 0
         val blocks =
             programme.blocks().map { block ->
-                if (block.phase() == StrengthProgramme.Phase.RECOVERY_ASSESSMENT)
-                    return@map block
+                if (block.phase() == StrengthProgramme.Phase.RECOVERY_ASSESSMENT) return@map block
                 val chosen =
                     block
                         .workouts()
@@ -85,8 +84,7 @@ object ConditioningProgramme {
                     block.workouts().map { workout ->
                         if (workout.id() !in chosen) workout
                         else {
-                            val made =
-                                conditioning(programme, workout, objective, inputs)
+                            val made = conditioning(programme, workout, objective, inputs)
                             if (made == null) workout else made.also { changed++ }
                         }
                     }
@@ -165,16 +163,15 @@ object ConditioningProgramme {
     }
 
     /** The format of each day that has one other than ordinary sets. */
-    private fun plan(
-        programme: StrengthProgramme,
-        inputs: Inputs,
-    ): Map<DayOfWeek, WorkoutFormat> {
+    private fun plan(programme: StrengthProgramme, inputs: Inputs): Map<DayOfWeek, WorkoutFormat> {
         val settings = programme.settings()
         val week = settings.week() ?: return emptyMap()
         val days =
-            programme.workouts().map { it.date().getDayOfWeek() }.distinct().sortedBy {
-                it.getValue()
-            }
+            programme
+                .workouts()
+                .map { it.date().getDayOfWeek() }
+                .distinct()
+                .sortedBy { it.getValue() }
         val own = days.mapNotNull { day -> week.days[day]?.format?.let { day to it } }.toMap()
         val wishes = week.formats.sortedBy { it.ordinal }
         val conditioning = wishes.filter { it.conditioning }
@@ -191,9 +188,10 @@ object ConditioningProgramme {
                             own.values.count { it.conditioning },
                     )
                     .coerceAtLeast(0)
-        val late = open.takeLast(room).withIndex().associate { (index, day) ->
-            day to conditioning[index % conditioning.size]
-        }
+        val late =
+            open.takeLast(room).withIndex().associate { (index, day) ->
+                day to conditioning[index % conditioning.size]
+            }
         val early =
             if (strength.isEmpty()) emptyMap()
             else
@@ -237,7 +235,8 @@ object ConditioningProgramme {
         goalLifts: Set<String>,
         plan: Map<DayOfWeek, WorkoutFormat>,
     ): Boolean {
-        val here = workout.definition().slots().map { it.exercise().id() }.filter { it in goalLifts }
+        val here =
+            workout.definition().slots().map { it.exercise().id() }.filter { it in goalLifts }
         if (here.isEmpty()) return true
         fun week(date: LocalDate) = (date.toEpochDay() - block.start().toEpochDay()) / 7
         val others =
@@ -325,8 +324,7 @@ object ConditioningProgramme {
             inputs.context.goals,
             spareLegs =
                 if (day in inputs.demandingRuns) "A demanding run is on the same day"
-                else if (day.plusDays(1) in inputs.demandingRuns)
-                    "A demanding run is the next day"
+                else if (day.plusDays(1) in inputs.demandingRuns) "A demanding run is the next day"
                 else null,
             spareGrip =
                 if (day in inputs.climbs || day.plusDays(1) in inputs.climbs) "Climbing is close"
@@ -354,7 +352,9 @@ object ConditioningProgramme {
         )
     }
 
-    /** The day's strength exercises in a little less time, then a short block to leave out or do. */
+    /**
+     * The day's strength exercises in a little less time, then a short block to leave out or do.
+     */
     private fun withFinisher(
         programme: StrengthProgramme,
         workout: StrengthProgramme.Workout,
@@ -368,10 +368,7 @@ object ConditioningProgramme {
         if (left < 15) return null
         val strength =
             try {
-                TodayWorkout.within(
-                        TodayWorkout.Result(workout.definition(), emptyList(), 0),
-                        left,
-                    )
+                TodayWorkout.within(TodayWorkout.Result(workout.definition(), emptyList(), 0), left)
                     .definition
             } catch (nothingFits: IllegalArgumentException) {
                 return null
@@ -451,18 +448,19 @@ object ConditioningProgramme {
         for (steps in choices) {
             val target = lead.target()!!
             val next =
-                slots.map {
-                    if (it != lead) it
-                    else
-                        it.copy(
-                            target =
-                                GymWorkoutDefinition.Target.ladder(
-                                    steps.map { reps -> GymWorkoutDefinition.LadderStep(reps) },
-                                    target.effort(),
-                                    target.restSeconds(),
-                                )
-                        )
-                }
+                slots
+                    .map {
+                        if (it != lead) it
+                        else
+                            it.copy(
+                                target =
+                                    GymWorkoutDefinition.Target.ladder(
+                                        steps.map { reps -> GymWorkoutDefinition.LadderStep(reps) },
+                                        target.effort(),
+                                        target.restSeconds(),
+                                    )
+                            )
+                    }
                     .toMutableList()
             fun minutes() = StrengthWorkoutBudget.workoutMinutes(next, settings.sessionMinutes())
             // The longer sets take their time from small exercises, which keep two sets.

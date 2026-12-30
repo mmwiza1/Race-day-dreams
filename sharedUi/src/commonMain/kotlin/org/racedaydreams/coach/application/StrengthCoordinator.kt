@@ -5,6 +5,7 @@ import org.racedaydreams.domain.coaching.CoachingTransaction
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseExclusionRepository
 import org.racedaydreams.domain.strength.HistoricalStrengthRecord
+import org.racedaydreams.domain.strength.OwnExerciseNames
 import org.racedaydreams.domain.strength.StrengthExercise
 import org.racedaydreams.domain.strength.StrengthProgrammeEditor
 import org.racedaydreams.domain.strength.StrengthProgrammingRepository
@@ -109,6 +110,24 @@ class StrengthCoordinator(
 
     fun exerciseChoice(id: String, favourite: Boolean, archived: Boolean) =
         operations.submit { choices.save(SqliteStrengthChoices.Choice(id, favourite, archived)) }
+
+    /** 0.41: gives an exercise one more name of the athlete's own to be found by. */
+    fun addExerciseName(id: String, name: String) =
+        operations.submit {
+            val own = choices.names()
+            val exercises = coaching.exercises()
+            val exercise =
+                requireNotNull(exercises.firstOrNull { it.id() == id }) {
+                    "Exercise is no longer available."
+                }
+            OwnExerciseNames.problem(exercises, exercise, name, own)?.let {
+                throw IllegalArgumentException(it)
+            }
+            choices.saveNames(id, OwnExerciseNames.tidy(own[id].orEmpty() + name))
+        }
+
+    fun removeExerciseName(id: String, name: String) =
+        operations.submit { choices.saveNames(id, choices.names()[id].orEmpty() - name) }
 
     fun acknowledgePb(id: String) = operations.submit { choices.acknowledge(id) }
 

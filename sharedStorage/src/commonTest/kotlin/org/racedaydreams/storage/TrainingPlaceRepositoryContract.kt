@@ -30,6 +30,30 @@ abstract class TrainingPlaceRepositoryContract {
     private val park = place("park", "Green \"park\"")
 
     @Test
+    fun ownExerciseNamesAreKeptAndTravelInABackup() = storage { db ->
+        val choices = SqliteStrengthChoices(db)
+        assertTrue(choices.names().isEmpty())
+        choices.saveNames("row", listOf("Coach's row", "Ålesund \"row\""))
+        choices.saveNames("plank", listOf("Board"))
+        choices.saveNames("plank", listOf("The board"))
+        choices.save(SqliteStrengthChoices.Choice("row", true, false))
+        val names =
+            mapOf("row" to listOf("Coach's row", "Ålesund \"row\""), "plank" to listOf("The board"))
+        assertEquals(names, SqliteStrengthChoices(db).names())
+        val section = ExerciseNamesJson.element(names)
+        choices.saveNames("row", emptyList())
+        assertEquals(setOf("plank"), choices.names().keys)
+        choices.replaceNamesFromBackup(ExerciseNamesJson.decode(section))
+        assertEquals(names, choices.names())
+        choices.replaceNamesFromBackup(ExerciseNamesJson.decode(null))
+        assertTrue(choices.names().isEmpty())
+        assertFails {
+            ExerciseNamesJson.element(mapOf("row" to listOf("Coach's row", "coachs rows")))
+        }
+        assertFails { ExerciseNamesJson.element(mapOf("row" to listOf("x".repeat(61)))) }
+    }
+
+    @Test
     fun placesAreSavedChangedRemovedAndNamedOnce() = storage { db ->
         val places = SqliteTrainingPlaces(db)
         assertTrue(places.all().isEmpty())
@@ -78,18 +102,18 @@ abstract class TrainingPlaceRepositoryContract {
             }
             repeat(2) { ApplicationSchema.open(db) { error("Not a new installation") } }
             val tools = SqliteGymTools(db)
-            assertEquals(
-                GymRestTimer.Preferences(75, true, true, false, true),
-                tools.preferences(),
-            )
+            assertEquals(GymRestTimer.Preferences(75, true, true, false, true), tools.preferences())
             val timer = tools.timer("workout")!!
             assertEquals(GymRestTimer.Purpose.REST, timer.purpose())
             assertNull(timer.slotId())
             assertEquals(60000, timer.remainingMillis())
             assertTrue(SqliteTrainingPlaces(db).all().isEmpty())
             val stored = GymToolsPayloadJson.element(tools.snapshot()).toString()
-            for (key in listOf("startsItself", "readySeconds", "ownRest", "purpose", "slot"))
-                assertFalse("\"$key\"" in stored, key)
+            for (key in
+                listOf("startsItself", "readySeconds", "ownRest", "purpose", "slot")) assertFalse(
+                "\"$key\"" in stored,
+                key,
+            )
 
             val chosen = GymRestTimer.Preferences(60, true, true, true, true, true, 10, true)
             tools.preferences(chosen)
@@ -136,13 +160,7 @@ abstract class TrainingPlaceRepositoryContract {
 
         val exercise = ExerciseCatalog.definition("bench-press")!!.exercise()
         fun slot(target: GymWorkoutDefinition.Target, rule: GymWorkoutDefinition.SlotRule?) =
-            GymWorkoutDefinition.Slot(
-                "s",
-                exercise,
-                target,
-                null,
-                rule,
-            )
+            GymWorkoutDefinition.Slot("s", exercise, target, null, rule)
         val plain = GymWorkoutDefinition.Target(3, 8, 10, null, null, null, 60, null)
         val timed =
             GymWorkoutDefinition.Target(

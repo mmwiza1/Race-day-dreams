@@ -24,6 +24,7 @@ class BackupEnvelopeJsonTest {
             "strengthGoals" to 16,
             "structureTemplates" to 17,
             "trainingPlaces" to 20,
+            "exerciseNames" to 20,
         )
 
     // These are envelope fixtures, not substitutes for the complete application-row validator.

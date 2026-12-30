@@ -760,6 +760,10 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         db.execSQL(
                 "CREATE TABLE training_places (id TEXT PRIMARY KEY NOT NULL,"
                         + " payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 65536))");
+        db.execSQL(
+                "CREATE TABLE exercise_names (exercise_id TEXT NOT NULL,"
+                        + " name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 60),"
+                        + " PRIMARY KEY(exercise_id, name))");
         db.execSQL("ALTER TABLE gym_rest_preferences ADD COLUMN starts_itself INTEGER");
         db.execSQL("ALTER TABLE gym_rest_preferences ADD COLUMN ready_seconds INTEGER");
         db.execSQL("ALTER TABLE gym_rest_preferences ADD COLUMN own_rest INTEGER");

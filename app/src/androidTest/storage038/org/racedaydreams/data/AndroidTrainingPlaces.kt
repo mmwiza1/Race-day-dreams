@@ -7,10 +7,12 @@ import kotlinx.serialization.json.Json
 import kotlinx.serialization.json.jsonObject
 import org.json.JSONObject
 import org.racedaydreams.domain.strength.TrainingPlace
+import org.racedaydreams.storage.ExerciseNamesJson
+import org.racedaydreams.storage.SqliteStrengthChoices
 import org.racedaydreams.storage.SqliteTrainingPlaces
 import org.racedaydreams.storage.TrainingWeekJson
 
-/** Android's way into the shared training places and their backup section (root 20+). */
+/** Android's way into the places and own exercise names of a backup (root 20+). */
 object AndroidTrainingPlaces {
     @JvmStatic
     fun store(db: SQLiteDatabase) = SqliteTrainingPlaces(AndroidSqlConnection { db })
@@ -29,4 +31,18 @@ object AndroidTrainingPlaces {
     @JvmStatic
     fun restore(db: SQLiteDatabase, places: List<TrainingPlace>) =
         store(db).replaceFromBackup(places)
+
+    private fun choices(db: SQLiteDatabase) = SqliteStrengthChoices(AndroidSqlConnection { db })
+
+    @JvmStatic
+    fun exportNames(db: SQLiteDatabase): JSONObject =
+        JSONObject(ExerciseNamesJson.element(choices(db).names()).toString())
+
+    @JvmStatic
+    fun validateNames(section: JSONObject?): Map<String, List<String>> =
+        ExerciseNamesJson.decode(section?.let { Json.parseToJsonElement(it.toString()).jsonObject })
+
+    @JvmStatic
+    fun restoreNames(db: SQLiteDatabase, names: Map<String, List<String>>) =
+        choices(db).replaceNamesFromBackup(names)
 }

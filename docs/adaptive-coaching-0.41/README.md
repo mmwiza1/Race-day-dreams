@@ -19,5 +19,6 @@ The app recommends. The athlete decides. The plan adapts.
 | H Running over months | Done: long runs that follow the runner, no extra weekly distance |
 | I Strength over months | Done: blocks of four to six weeks, easier weeks when due, strength first that shows, level results said |
 | J Hybrid, adaptation, owner's scenario | Done in shared code for both phones: shorter rows of hard leg days for strength first, fewer repeated notes, a few different weeks that can be put back, the reference season as a test |
-| K Exercise search, screens, timer screens, open findings | Next |
+| K1 Exercise search and own names | Done in shared code for both phones; the iPhone wiring is not compiled yet |
+| K Screens, timer screens, open findings | Next |
 | L Simulations, real storage, release | |

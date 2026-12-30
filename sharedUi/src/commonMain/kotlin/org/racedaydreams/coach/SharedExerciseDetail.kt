@@ -38,6 +38,9 @@ fun SharedExerciseDetail(
     shortDate: ((org.racedaydreams.domain.time.LocalDate) -> String)? = null,
     /** The exercise's artwork, or null where it has none; shown when the page opens. */
     illustration: (@Composable (String) -> (@Composable () -> Unit)?)? = null,
+    /** 0.41: adds or removes a name of the athlete's own; null hides them. */
+    onAddName: ((String, String) -> Unit)? = null,
+    onRemoveName: (String, String) -> Unit = { _, _ -> },
 ) {
     val e = state.exercises.firstOrNull { it.id() == id } ?: return
     var section by
@@ -138,6 +141,13 @@ fun SharedExerciseDetail(
                         org.racedaydreams.coach.strength.CustomExerciseMetadataSummary(it)
                     }
                 }
+                if (onAddName != null)
+                    OwnExerciseNamesPanel(
+                        state,
+                        e,
+                        { onAddName(e.id(), it) },
+                        { onRemoveName(e.id(), it) },
+                    )
                 CoachButton(if (choice?.favourite() == true) "Unfavourite" else "Favourite") {
                     onExerciseChoice(
                         e.id(),

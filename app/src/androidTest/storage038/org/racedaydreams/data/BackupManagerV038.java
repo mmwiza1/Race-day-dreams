@@ -192,6 +192,8 @@ public final class BackupManagerV038 {
                         "Version-eight backup is missing its gym execution evidence.");
             if (((Integer) version) >= 20 && !envelope.getJSONObject("data").has("trainingPlaces"))
                 throw new IOException("This backup is missing its training places.");
+            if (((Integer) version) >= 20 && !envelope.getJSONObject("data").has("exerciseNames"))
+                throw new IOException("This backup is missing its exercise names.");
             if (((Integer) version) >= 17
                     && !envelope.getJSONObject("data").has("structureTemplates"))
                 throw new IOException("This backup is missing its saved session structures.");

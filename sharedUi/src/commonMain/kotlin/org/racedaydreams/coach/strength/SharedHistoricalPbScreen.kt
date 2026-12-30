@@ -28,6 +28,7 @@ fun SharedHistoricalPbScreen(
     save: (HistoricalStrengthRecord, done: () -> Unit) -> Unit,
     delete: (String) -> Unit,
     onWorkoutHistory: () -> Unit,
+    ownNames: Map<String, List<String>> = emptyMap(),
 ) {
     // null: no form; "": a new entry; otherwise the id of the entry being edited.
     var editing by remember { mutableStateOf<String?>(null) }
@@ -60,6 +61,7 @@ fun SharedHistoricalPbScreen(
                     busy = busy,
                     save = { record -> save(record) { editing = null } },
                     cancel = { editing = null },
+                    ownNames = ownNames,
                 )
             }
         if (records.isEmpty()) Text("No historical PBs yet.")
@@ -144,6 +146,7 @@ fun HistoricalPbForm(
     busy: Boolean,
     save: (HistoricalStrengthRecord) -> Unit,
     cancel: () -> Unit,
+    ownNames: Map<String, List<String>> = emptyMap(),
 ) {
     var exercise by remember { mutableStateOf(existing?.exercise()) }
     var load by remember {
@@ -165,7 +168,7 @@ fun HistoricalPbForm(
     }
     var date by remember { mutableStateOf((existing?.date() ?: today).toString()) }
     var notes by remember { mutableStateOf(existing?.notes().orEmpty()) }
-    var query by remember { mutableStateOf("") }
+    var choosing by remember { mutableStateOf(false) }
     val form = rememberFormState()
     val choices =
         remember(exercises, existing) {
@@ -184,24 +187,26 @@ fun HistoricalPbForm(
             )
             val selected = exercise
             if (selected == null) {
-                CoachTextInput("Find an exercise", query, { query = it })
-                val needle = query.trim().lowercase()
-                if (needle.isNotEmpty())
-                    ExerciseSearch.search(choices, needle, emptySet(), emptyList(), emptySet())
-                        .take(8)
-                        .forEach { choice ->
-                            TextButton(
-                                onClick = {
-                                    exercise = choice
-                                    load = ""
-                                    measure = ""
-                                    form.clear()
-                                },
-                                modifier = Modifier.heightIn(min = CoachSpace.Touch),
-                            ) {
-                                Text(choice.name())
-                            }
-                        }
+                OutlinedButton(
+                    onClick = { choosing = true },
+                    modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+                ) {
+                    Text("Find an exercise")
+                }
+                if (choosing)
+                    ExerciseChooserDialog(
+                        "Choose exercise",
+                        { ExerciseFindings(ExerciseSearch.find(choices, it, own = ownNames)) },
+                        emptySet(),
+                        { choosing = false },
+                        key = listOf(choices, ownNames),
+                    ) {
+                        exercise = it
+                        choosing = false
+                        load = ""
+                        measure = ""
+                        form.clear()
+                    }
             } else {
                 Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
                     Text(

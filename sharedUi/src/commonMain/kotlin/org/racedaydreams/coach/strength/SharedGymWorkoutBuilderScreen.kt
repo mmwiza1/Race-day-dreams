@@ -328,6 +328,7 @@ fun SharedGymWorkoutBuilderScreen(
                     .flatMap { session -> session.exercises().map { it.exercise().id() } }
                     .distinct(),
             archived = state.archivedExerciseIds,
+            ownNames = state.exerciseNames,
             excluded = state.excludedExerciseIds,
             error = state.error,
             blockKind =
@@ -389,6 +390,7 @@ fun SharedGymSlotEditor(
     favourites: Set<String>,
     recent: List<String>,
     archived: Set<String>,
+    ownNames: Map<String, List<String>>,
     excluded: Set<String>,
     error: String?,
     formatExercise: (StrengthExercise) -> String,
@@ -495,11 +497,12 @@ fun SharedGymSlotEditor(
                             excluded,
                             listOfNotNull(slot?.exercise()?.id()),
                             run = allowExerciseChange,
+                            own = ownNames,
                         )
                     },
                     excluded,
                     onDismiss,
-                    key = exercises,
+                    key = listOf(exercises, ownNames),
                 ) { exercise ->
                     // Different exercises have different loading relationships. No target or
                     // reference moves over merely because they share an equipment type.

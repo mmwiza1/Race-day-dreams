@@ -27,7 +27,11 @@ class LongRunDevelopment041Test {
                 .take(runs)
                 .toSet()
         return CoachingFixtures.generate(
-            CoachingFixtures.profile(distance, race, CoachingFixtures.prefs(days, long = DayOfWeek.SUNDAY)),
+            CoachingFixtures.profile(
+                distance,
+                race,
+                CoachingFixtures.prefs(days, long = DayOfWeek.SUNDAY),
+            ),
             CoachingFixtures.manual(start, weeklyKm, runs.toDouble(), longest, consistent),
             start,
         )
@@ -72,7 +76,10 @@ class LongRunDevelopment041Test {
                     }
                 if (month.isNotEmpty()) {
                     val before = month.maxOf { it.distanceKm()!! }
-                    assertTrue(km <= before * 1.10 + .06 && km <= before + 1.56, "$label $before $km")
+                    assertTrue(
+                        km <= before * 1.10 + .06 && km <= before + 1.56,
+                        "$label $before $km",
+                    )
                 }
             }
             val far = longs.filter { race.toEpochDay() - it.date().toEpochDay() < 7 }
@@ -87,9 +94,7 @@ class LongRunDevelopment041Test {
         assertTrue(steady.isNotEmpty())
         for (run in steady) {
             val before =
-                longs(plan).filter {
-                    run.date().toEpochDay() - it.date().toEpochDay() in 1L..30L
-                }
+                longs(plan).filter { run.date().toEpochDay() - it.date().toEpochDay() in 1L..30L }
             assertTrue(run.distanceKm()!! <= before.maxOf { it.distanceKm()!! } + .3)
             assertEquals(run.distanceKm()!!, run.segments().sumOf { it.distanceKm()!! }, .05)
             assertTrue("a little quicker" in run.note()!!)

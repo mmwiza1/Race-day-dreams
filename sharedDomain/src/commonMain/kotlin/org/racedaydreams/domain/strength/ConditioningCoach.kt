@@ -1001,8 +1001,12 @@ object ConditioningCoach {
         if (request.capabilities == null)
             built.forEach { item -> item.last?.let { notes += "${item.block.title}: $it" } }
         if (untimed(type, request))
-            notes += "The rounds have no clock to beat ${if (type == Type.EASY) "today" else "while you are new to this"}, so you can keep good form."
-        if (request.style.steps(true).isNotEmpty() && slots.none { it.target()!!.ladder().isNotEmpty() })
+            notes +=
+                "The rounds have no clock to beat ${if (type == Type.EASY) "today" else "while you are new to this"}, so you can keep good form."
+        if (
+            request.style.steps(true).isNotEmpty() &&
+                slots.none { it.target()!!.ladder().isNotEmpty() }
+        )
             notes += "There isn't time for rounds with changing repetitions, so they stay the same."
         goalLeftOut(type, slots, request, context)?.let { notes += it }
         if (unused * 100 > total * (100 - SessionPlan.TARGET_PERCENT)) {
@@ -1248,9 +1252,8 @@ object ConditioningCoach {
             if (untimed(type, request)) WorkoutBlock.Kind.ROUNDS
             else request.style.kind ?: recommendedKind(type, request.experience)
         // More than two exercises in one minute leave no rest.
-        if (request.style == Style.EMOM_TOGETHER) while (chosen.size > 2) chosen.removeAt(
-            chosen.lastIndex
-        )
+        if (request.style == Style.EMOM_TOGETHER)
+            while (chosen.size > 2) chosen.removeAt(chosen.lastIndex)
         while (true) {
             val block = block(id, chosen, type, request, effort, kind, seconds, work)
             if (block != null)
@@ -1368,7 +1371,9 @@ object ConditioningCoach {
                             )
                         )
                     }
-                    .lastOrNull { it.block.seconds!! <= seconds && workSeconds(it.block, it.slots) <= work }
+                    .lastOrNull {
+                        it.block.seconds!! <= seconds && workSeconds(it.block, it.slots) <= work
+                    }
             WorkoutBlock.Kind.INTERVALS -> {
                 val off = if (beginner) 30 else 20
                 val rounds =
@@ -1586,7 +1591,9 @@ object ConditioningCoach {
                 fresh.slots,
                 fresh.movements,
                 earlier.size >= 2 &&
-                    earlier.take(2).all { (session, record) -> finished(record) && !hard(session) } &&
+                    earlier.take(2).all { (session, record) ->
+                        finished(record) && !hard(session)
+                    } &&
                     fresh.slots.any { it.exercise().measurement().usesLoad() },
             )
         val latest = again(fresh, last, effort)
@@ -1795,9 +1802,9 @@ object ConditioningCoach {
                     else
                         slot.copy(
                             target =
-                                slot.target()!!.resized(
-                                    seconds = (if (sides) work / 2 else work).toLong()
-                                )
+                                slot
+                                    .target()!!
+                                    .resized(seconds = (if (sides) work / 2 else work).toLong())
                         )
                 },
                 item.movements,
@@ -1811,8 +1818,12 @@ object ConditioningCoach {
             val slots =
                 item.slots.zip(item.movements).map { (slot, movement) ->
                     val target = slot.target()!!
-                    if (target.maximumReps() != 10 || movement == Movement.CARDIO ||
-                        holdLegs && movement in legs) slot
+                    if (
+                        target.maximumReps() != 10 ||
+                            movement == Movement.CARDIO ||
+                            holdLegs && movement in legs
+                    )
+                        slot
                     else {
                         more = true
                         slot.copy(target = target.resized(reps = 10..12))

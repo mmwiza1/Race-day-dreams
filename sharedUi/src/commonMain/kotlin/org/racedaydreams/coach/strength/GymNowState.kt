@@ -105,6 +105,8 @@ data class GymNowState(
     val favouriteExerciseIds: Set<String> = emptySet(),
     val excludedExerciseIds: Set<String> = emptySet(),
     val archivedExerciseIds: Set<String> = emptySet(),
+    /** 0.41: the athlete's own names for exercises, by exercise. */
+    val exerciseNames: Map<String, List<String>> = emptyMap(),
     val view: GymWorkoutSessionCoordinator.View? = null,
     val form: GymSetDraft,
     val builder: GymBuilderDraft,

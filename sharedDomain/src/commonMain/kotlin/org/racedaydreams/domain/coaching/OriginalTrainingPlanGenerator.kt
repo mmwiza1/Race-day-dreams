@@ -201,7 +201,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 RaceDistance.FIVE_K -> 8.0
                 else -> 0.0
             }
-        // 0.41: a runner with a settled habit goes on developing the long run after the foundation, as far
+        // 0.41: a runner with a settled habit goes on developing the long run after the foundation,
+        // as far
         // as their own weeks, the 30-day guide, the time it takes and the usual ceiling allow. The
         // minimum above used to work as a ceiling: long half-marathon plans stopped at 16 km.
         // Someone new, returning, or running less than usual keeps the minimum.

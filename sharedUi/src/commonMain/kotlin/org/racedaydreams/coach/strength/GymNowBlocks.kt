@@ -87,27 +87,28 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
             WorkoutBlocks.due(block, execution.slots(), execution.actualSets()).filterNot {
                 it.finished
             }
-        return due.map { it.slotId }.mapNotNull { id ->
-            execution
-                .slots()
-                .firstOrNull { it.id() == id }
-                ?.let { slot ->
-                    val done =
-                        execution.actualSets().filter { row ->
-                            row.slotId() == id && row.actual().countsAsWorkingSet()
-                        }
-                    RoundEntry(
-                        id,
-                        slot.exercise(),
-                        roundForm(
-                            slot,
-                            done.lastOrNull()?.actual(),
-                            done.size,
-                            core.mutable.value.massUnit,
-                        ),
-                    )
-                }
-        }
+        return due.map { it.slotId }
+            .mapNotNull { id ->
+                execution
+                    .slots()
+                    .firstOrNull { it.id() == id }
+                    ?.let { slot ->
+                        val done =
+                            execution.actualSets().filter { row ->
+                                row.slotId() == id && row.actual().countsAsWorkingSet()
+                            }
+                        RoundEntry(
+                            id,
+                            slot.exercise(),
+                            roundForm(
+                                slot,
+                                done.lastOrNull()?.actual(),
+                                done.size,
+                                core.mutable.value.massUnit,
+                            ),
+                        )
+                    }
+            }
     }
 
     /**
@@ -377,9 +378,8 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
     fun otherChoices(slotId: String): List<GymWorkoutDefinition.Slot> {
         val execution = core.mutable.value.view?.observed() ?: return emptyList()
         val block =
-            execution.openBlock()?.let {
-                execution.prescription()?.structure()?.block(it.blockId)
-            } ?: return emptyList()
+            execution.openBlock()?.let { execution.prescription()?.structure()?.block(it.blockId) }
+                ?: return emptyList()
         val own = execution.slots().filter { it.id() in block.slotIds }
         val group = own.firstOrNull { it.id() == slotId }?.rule()?.oneOf ?: return emptyList()
         return own.filter { it.id() != slotId && it.rule()?.oneOf == group }
@@ -396,12 +396,7 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
             RoundEntry(
                 to,
                 slot.exercise(),
-                roundForm(
-                    slot,
-                    done.lastOrNull()?.actual(),
-                    done.size,
-                    core.mutable.value.massUnit,
-                ),
+                roundForm(slot, done.lastOrNull()?.actual(), done.size, core.mutable.value.massUnit),
             )
         core.mutable.update { state ->
             state.copy(round = state.round?.map { if (it.slotId == from) entry else it })

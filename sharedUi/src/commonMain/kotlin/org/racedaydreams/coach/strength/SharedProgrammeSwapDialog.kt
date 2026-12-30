@@ -243,6 +243,7 @@ fun SharedProgrammeSwapDialog(
             favourites = emptySet(),
             recent = emptyList(),
             archived = emptySet(),
+            ownNames = emptyMap(),
             excluded = emptySet(),
             error = state.error,
             formatExercise = presentation.formatExercise,

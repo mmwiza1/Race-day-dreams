@@ -13,7 +13,10 @@ import org.racedaydreams.domain.strength.ExerciseMetadata.Equipment
 import org.racedaydreams.domain.strength.StrengthProgramme
 import org.racedaydreams.domain.strength.TrainingWeek
 
-/** 0.41: one planned workout with other equipment or less time today. The programme and the places stay. */
+/**
+ * 0.41: one planned workout with other equipment or less time today. The programme and the places
+ * stay.
+ */
 @Composable
 internal fun ElsewhereDialog(
     model: SharedGymNowCoordinator,
@@ -23,7 +26,8 @@ internal fun ElsewhereDialog(
     onWorkout: () -> Unit,
     dismiss: () -> Unit,
 ) {
-    val usual = state.programme?.settings()?.on(workout.date().getDayOfWeek())?.equipment().orEmpty()
+    val usual =
+        state.programme?.settings()?.on(workout.date().getDayOfWeek())?.equipment().orEmpty()
     var minutes by rememberSaveable { mutableStateOf<Int?>(null) }
     var place by rememberSaveable { mutableStateOf<String?>(null) }
     var equipment by rememberSaveable { mutableStateOf(usual.map { it.name }) }
@@ -62,8 +66,7 @@ internal fun ElsewhereDialog(
                         }
                         ExpandableSection(
                             title = "Only this equipment today",
-                            summary =
-                                equipmentSummary(equipment.map(Equipment::valueOf).toSet()),
+                            summary = equipmentSummary(equipment.map(Equipment::valueOf).toSet()),
                             tag = "elsewhere-equipment",
                         ) {
                             EquipmentGroups(equipment, !state.busy) { equipment = it }

@@ -51,7 +51,8 @@ class OwnerSeason041Test {
         for (priority in GymProgramme.Priority.entries) {
             val s = season(priority)
             var row = 0
-            val rows = s.days.map { day -> (if (day.demandingLegs) row + 1 else 0).also { row = it } }
+            val rows =
+                s.days.map { day -> (if (day.demandingLegs) row + 1 else 0).also { row = it } }
             assertTrue(rows.max() <= 3, "$priority: ${rows.max()} hard leg days in a row")
             // Weeks that are neither lighter, race nor recovery weeks practise the squat.
             val squats = (0 until 16).map { w -> s.week(w).sumOf { it.sets("back-squat") } }
@@ -62,7 +63,8 @@ class OwnerSeason041Test {
                 assertEquals(3, gyms.size, "$priority week $w")
                 assertEquals(
                     3,
-                    gyms.map { g -> g.definition().slots().map { it.exercise().id() } }
+                    gyms
+                        .map { g -> g.definition().slots().map { it.exercise().id() } }
                         .distinct()
                         .size,
                 )
@@ -77,7 +79,9 @@ class OwnerSeason041Test {
         }
     }
 
-    /** The priorities really differ, and strength first does not cost the rest between hard days. */
+    /**
+     * The priorities really differ, and strength first does not cost the rest between hard days.
+     */
     @Test
     fun prioritiesDiffer() {
         fun legs(p: GymProgramme.Priority) =
@@ -94,11 +98,7 @@ class OwnerSeason041Test {
         val s = season(GymProgramme.Priority.BALANCED)
         val today = s.days[20].date
         val notes =
-            HybridCoordination.review(
-                seasonSessions(s.days, today),
-                RaceSeason(halves),
-                today,
-            )
+            HybridCoordination.review(seasonSessions(s.days, today), RaceSeason(halves), today)
         val rest = notes.first { it.kind == HybridCoordination.Kind.NO_REST_DAY }
         assertTrue(rest.choices.isNotEmpty())
         assertTrue("Keep it as planned" in rest.options)

@@ -14,7 +14,9 @@ import org.racedaydreams.coach.*
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.ExerciseMetadata.Equipment
 
-/** 0.41: fewer sessions, less time or other equipment for a few weeks, reviewed before it starts. */
+/**
+ * 0.41: fewer sessions, less time or other equipment for a few weeks, reviewed before it starts.
+ */
 @Composable
 internal fun TemporaryWeeksDialog(
     places: TrainingPlaces,

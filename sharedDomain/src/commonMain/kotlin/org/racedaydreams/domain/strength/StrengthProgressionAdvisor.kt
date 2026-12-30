@@ -123,11 +123,9 @@ object StrengthProgressionAdvisor {
             )
                 for (set in block.sets()) if (
                     comparable(block.exercise(), set) &&
-                        (observations.isEmpty() && sets.isEmpty() ||
-                            setup(set) == configuration)
+                        (observations.isEmpty() && sets.isEmpty() || setup(set) == configuration)
                 ) {
-                    if (observations.isEmpty() && sets.isEmpty())
-                        configuration = setup(set)
+                    if (observations.isEmpty() && sets.isEmpty()) configuration = setup(set)
                     sets.add(set)
                 }
             if (sets.isNotEmpty()) {

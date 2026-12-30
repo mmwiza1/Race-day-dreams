@@ -563,8 +563,7 @@ constructor(
                     sets.count {
                         choice.any { other ->
                             it.slotId() == other.id() && it.exercise() == other.exercise()
-                        } &&
-                            it.actual().countsAsWorkingSet()
+                        } && it.actual().countsAsWorkingSet()
                     }
                 if (performed < expected) return true
             }

@@ -102,7 +102,8 @@ internal object SessionComposer {
         val kinds = chosen.associate { (slot, id) -> id to slot }
         val lower = lower(shape.template)
         val ids =
-            athlete.goals.wishing(settings).arrange(chosen.map { it.second }, placements, lower) { area ->
+            athlete.goals.wishing(settings).arrange(chosen.map { it.second }, placements, lower) {
+                area ->
                 StrengthGoalPolicy.directExercise(area, settings.experience()) {
                     ProgrammeSlots.eligible(it, settings, athlete.excluded)
                 }
@@ -129,7 +130,16 @@ internal object SessionComposer {
                     building = more && part == 0,
                 )
             }
-        return fitted(athlete, lifts, phase, muscleRoom, before, selection.notes + loaded, selection.missing, programme)
+        return fitted(
+            athlete,
+            lifts,
+            phase,
+            muscleRoom,
+            before,
+            selection.notes + loaded,
+            selection.missing,
+            programme,
+        )
     }
 
     /** Chosen exercises, in order, with the same targets and the same length rule. */
@@ -209,7 +219,14 @@ internal object SessionComposer {
     ): Lift {
         val exercise = ExerciseCatalog.definition(id)!!.exercise()
         val usual =
-            target(athlete.settings, exercise, first, kind == ProgrammeSlots.Kind.MAIN, phase, building)
+            target(
+                athlete.settings,
+                exercise,
+                first,
+                kind == ProgrammeSlots.Kind.MAIN,
+                phase,
+                building,
+            )
         val dose =
             goal?.let {
                 athlete.goals.dose(
@@ -306,7 +323,8 @@ internal object SessionComposer {
                     (if (accessory) 45 else 60) -
                         if (settings.sessionMinutes() <= ProgrammeTime.SHORTEST) 15 else 0
                 power -> if (phase == Phase.INTENSIFICATION) 210 else 180
-                accessory -> if (heavy && settings.sessionMinutes() > ProgrammeTime.SHORT) 90 else 60
+                accessory ->
+                    if (heavy && settings.sessionMinutes() > ProgrammeTime.SHORT) 90 else 60
                 // Ten or fifteen minutes: moderate loads that need no long rest.
                 settings.sessionMinutes() <= ProgrammeTime.SHORT -> if (heavy && primary) 90 else 60
                 // Twenty minutes hold a leg, a push and a pull exercise only with shorter rests.

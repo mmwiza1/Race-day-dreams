@@ -275,8 +275,7 @@ object SessionPlan {
                 "The ${slot.exercise().name()} ladder has ${target.sets()} steps, so the block needs ${target.sets()} rounds."
             }
         if (target == null || target.ladder().isNotEmpty() || target.sets() == sets)
-            return if (slot.supersetGroup() == null) slot
-            else slot.copy(supersetGroup = null)
+            return if (slot.supersetGroup() == null) slot else slot.copy(supersetGroup = null)
         return slot.copy(target = target.copy(sets = sets), supersetGroup = null)
     }
 }

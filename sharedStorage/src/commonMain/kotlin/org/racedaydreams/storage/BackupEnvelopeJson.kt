@@ -159,7 +159,7 @@ object BackupEnvelopeJson {
             15 to listOf("season"),
             16 to listOf("strengthGoals"),
             17 to listOf("structureTemplates"),
-            20 to listOf("trainingPlaces"),
+            20 to listOf("trainingPlaces", "exerciseNames"),
         )
 
     /** Same original root budgets; standalone gym limits must not narrow whole-backup support. */

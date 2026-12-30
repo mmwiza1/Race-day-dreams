@@ -62,7 +62,8 @@ object TemporaryChange {
         require(window.isNotEmpty()) {
             "There are no planned workouts left to change in these weeks."
         }
-        val left = if (wish.sessions == null) emptySet() else leftOut(previous, wish, window, inputs)
+        val left =
+            if (wish.sessions == null) emptySet() else leftOut(previous, wish, window, inputs)
         val stays = mutableListOf<String>()
         val changed = mutableMapOf<String, StrengthProgramme.Workout>()
         for (workout in window) if (workout.id() !in left) {
@@ -279,7 +280,9 @@ object TemporaryChange {
         workout
             .definition()
             .slots()
-            .flatMap { TrainingClassification.find(it.exercise().id())?.coachingPrimary().orEmpty() }
+            .flatMap {
+                TrainingClassification.find(it.exercise().id())?.coachingPrimary().orEmpty()
+            }
             .toSet()
 
     private fun besideRun(workout: StrengthProgramme.Workout, inputs: Inputs) =

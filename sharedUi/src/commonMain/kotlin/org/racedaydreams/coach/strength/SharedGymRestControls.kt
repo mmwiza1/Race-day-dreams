@@ -139,45 +139,47 @@ fun GymRestControls(
                             Text("Use ${restDuration(measured.toLong())} for this set")
                         }
                     }
-                if (purpose == GymRestTimer.Purpose.REST || !idle) FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                ) {
-                    if (timer.phase() == GymRestTimer.Phase.RUNNING)
-                        OutlinedButton(onClick = { onAction("pause") }, enabled = enabled) {
+                if (purpose == GymRestTimer.Purpose.REST || !idle)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        if (timer.phase() == GymRestTimer.Phase.RUNNING)
+                            OutlinedButton(onClick = { onAction("pause") }, enabled = enabled) {
+                                Text(
+                                    if (purpose == GymRestTimer.Purpose.STOPWATCH) "Stop"
+                                    else "Pause $word"
+                                )
+                            }
+                        if (
+                            timer.phase() in
+                                listOf(GymRestTimer.Phase.PAUSED, GymRestTimer.Phase.INTERRUPTED)
+                        )
+                            OutlinedButton(onClick = { onAction("resume") }, enabled = enabled) {
+                                Text("Resume $word")
+                            }
+                        OutlinedButton(onClick = { onAction("reset") }, enabled = enabled) {
+                            Text("Reset $word")
+                        }
+                        if (purpose != GymRestTimer.Purpose.STOPWATCH) {
+                            OutlinedButton(onClick = { onAction("+30") }, enabled = enabled) {
+                                Text("Add 30 seconds")
+                            }
+                            OutlinedButton(onClick = { onAction("-30") }, enabled = enabled) {
+                                Text("Remove 30 seconds")
+                            }
+                        }
+                        if (purpose.ready())
+                            TextButton(onClick = { onAction("ready-over") }, enabled = enabled) {
+                                Text("Start now")
+                            }
+                        TextButton(onClick = { onAction("skip") }, enabled = enabled) {
                             Text(
-                                if (purpose == GymRestTimer.Purpose.STOPWATCH) "Stop"
-                                else "Pause $word"
+                                if (purpose == GymRestTimer.Purpose.REST) "Skip rest"
+                                else "End timer"
                             )
                         }
-                    if (
-                        timer.phase() in
-                            listOf(GymRestTimer.Phase.PAUSED, GymRestTimer.Phase.INTERRUPTED)
-                    )
-                        OutlinedButton(onClick = { onAction("resume") }, enabled = enabled) {
-                            Text("Resume $word")
-                        }
-                    OutlinedButton(onClick = { onAction("reset") }, enabled = enabled) {
-                        Text("Reset $word")
                     }
-                    if (purpose != GymRestTimer.Purpose.STOPWATCH) {
-                        OutlinedButton(onClick = { onAction("+30") }, enabled = enabled) {
-                            Text("Add 30 seconds")
-                        }
-                        OutlinedButton(onClick = { onAction("-30") }, enabled = enabled) {
-                            Text("Remove 30 seconds")
-                        }
-                    }
-                    if (purpose.ready())
-                        TextButton(onClick = { onAction("ready-over") }, enabled = enabled) {
-                            Text("Start now")
-                        }
-                    TextButton(onClick = { onAction("skip") }, enabled = enabled) {
-                        Text(
-                            if (purpose == GymRestTimer.Purpose.REST) "Skip rest" else "End timer"
-                        )
-                    }
-                }
             }
             TextButton(
                 onClick = { details = !details },
@@ -198,18 +200,12 @@ fun GymRestControls(
                         CoachFilterChip(
                             selected = prefs.defaultSeconds() == value,
                             enabled = enabled,
-                            onClick = {
-                                onPreferencesChange(prefs.copy(defaultSeconds = value))
-                            },
+                            onClick = { onPreferencesChange(prefs.copy(defaultSeconds = value)) },
                             label = { Text(restDuration(value.toLong())) },
                         )
                     }
                 }
-                RestToggle(
-                    "Use my rest instead of the workout's",
-                    prefs.ownRest(),
-                    enabled,
-                ) {
+                RestToggle("Use my rest instead of the workout's", prefs.ownRest(), enabled) {
                     onPreferencesChange(prefs.copy(ownRest = it))
                 }
                 RestToggle("Start rest when I save a set", prefs.startsItself(), enabled) {
@@ -235,7 +231,11 @@ fun GymRestControls(
                     RestToggle("Sound on this screen when a timer changes", cues.sound, enabled) {
                         onCuesChange(cues.copy(sound = it))
                     }
-                    RestToggle("Vibrate on this screen when a timer changes", cues.vibration, enabled) {
+                    RestToggle(
+                        "Vibrate on this screen when a timer changes",
+                        cues.vibration,
+                        enabled,
+                    ) {
                         onCuesChange(cues.copy(vibration = it))
                     }
                 }

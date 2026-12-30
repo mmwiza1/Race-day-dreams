@@ -96,7 +96,9 @@ internal object SessionLength {
                 runningFirst,
                 settings.sessionMinutes(),
             )
-        /** 0.41: strength first gives the leading main lift its sets before anything smaller joins. */
+        /**
+         * 0.41: strength first gives the leading main lift its sets before anything smaller joins.
+         */
         val strengthFirst =
             programme &&
                 settings.sessionMinutes() >= 45 &&
@@ -121,8 +123,7 @@ internal object SessionLength {
                     settings.sessionMinutes(),
                     first && lift.main,
                 )
-            if (strengthFirst && first && lift.main)
-                limit = maxOf(limit, 5)
+            if (strengthFirst && first && lift.main) limit = maxOf(limit, 5)
             if (phase == StrengthProgramme.Phase.FOUNDATION) limit = maxOf(2, limit - 1)
             before[lift.id]?.let { limit = minOf(limit, it + 1) }
             return limit
@@ -238,8 +239,7 @@ internal object SessionLength {
                 }
             }
         val work = used - ProgrammeTime.warmUpSeconds(minutes)
-        val shown =
-            work + ProgrammeTime.warmUpSeconds(WorkoutDuration.warmUpLength(work, minutes))
+        val shown = work + ProgrammeTime.warmUpSeconds(WorkoutDuration.warmUpLength(work, minutes))
         return Fitted(chosen.filterNotNull(), shown, limit, muscle)
     }
 

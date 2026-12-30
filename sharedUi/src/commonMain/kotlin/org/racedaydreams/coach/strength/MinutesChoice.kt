@@ -38,12 +38,7 @@ internal fun MinutesChoice(
         verticalArrangement = Arrangement.spacedBy(8.dp),
     ) {
         if (none != null)
-            CoachFilterChip(
-                minutes == null,
-                { onChange(null) },
-                { Text(none) },
-                enabled = enabled,
-            )
+            CoachFilterChip(minutes == null, { onChange(null) }, { Text(none) }, enabled = enabled)
         (SessionPlan.PRESET_MINUTES + listOfNotNull(minutes)).distinct().sorted().forEach { value ->
             CoachFilterChip(
                 minutes == value,

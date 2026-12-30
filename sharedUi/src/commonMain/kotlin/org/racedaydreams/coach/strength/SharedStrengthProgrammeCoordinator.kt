@@ -30,6 +30,7 @@ data class ProgrammeAuthoringState(
     val exercises: List<StrengthExercise> = emptyList(),
     val customExercises: Map<String, CustomStrengthExercise> = emptyMap(),
     val favourites: Set<String> = emptySet(),
+    val ownNames: Map<String, List<String>> = emptyMap(),
     val recent: List<String> = emptyList(),
     val archived: Set<String> = emptySet(),
     val excluded: Set<String> = emptySet(),
@@ -74,6 +75,7 @@ class SharedStrengthProgrammeCoordinator(
             favourites =
                 user.filter { it.favourite() && !it.archived() }.map { it.exerciseId() }.toSet(),
             archived = user.filter { it.archived() }.map { it.exerciseId() }.toSet(),
+            ownNames = choices.names(),
             excluded = exclusions.exclusions().map { it.exerciseId() }.toSet(),
             recent =
                 recentActual(10)

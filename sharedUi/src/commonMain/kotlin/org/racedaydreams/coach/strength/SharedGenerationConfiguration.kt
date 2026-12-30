@@ -264,12 +264,8 @@ fun ColumnScope.SharedGenerationConfiguration(
             }
         }
     }
-    FormatSection(formats, training, weekdayLabel, enabled) {
-        formats = it
-    }
-    MuscleSection(muscles, training, weekdayLabel, enabled) {
-        muscles = it
-    }
+    FormatSection(formats, training, weekdayLabel, enabled) { formats = it }
+    MuscleSection(muscles, training, weekdayLabel, enabled) { muscles = it }
     if (wanted.isNotEmpty() && wanted.any { it.name !in equipment })
         SemanticCard(Tile.Insight) {
             Text(

@@ -11,21 +11,25 @@ import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.StrengthExercise
 
 /** Favourites and recent exercises first; excluded ones only when searched for. */
-fun exerciseMatches(state: CoachUiState, query: String): List<StrengthExercise> {
+fun exerciseMatches(state: CoachUiState, query: String): List<StrengthExercise> =
+    exerciseFindings(state, query).rows
+
+private fun exerciseFindings(state: CoachUiState, query: String): ExerciseSearch.Found {
     val recent =
         state.strengthSessions
             .sortedByDescending { it.startedAt() }
             .flatMap { it.exercises().map { it.exercise().id() } }
             .distinct()
     val inUse = recent + state.exerciseChoices.filter { it.favourite() }.map { it.exerciseId() }
-    return ExerciseSearch.search(
+    return ExerciseSearch.find(
             ExerciseCatalog.selectable(state.exercises, inUse),
             query,
             state.exerciseChoices.filter { it.favourite() }.map { it.exerciseId() }.toSet(),
             recent,
             state.exerciseChoices.filter { it.archived() }.map { it.exerciseId() }.toSet(),
+            state.exerciseNames,
         )
-        .filter { candidate ->
+        .only { candidate ->
             query.isNotBlank() ||
                 state.exerciseExclusions.none { it.exerciseId() == candidate.id() }
         }
@@ -63,15 +67,10 @@ fun ExercisePicker(
     if (menu)
         ExerciseChooserDialog(
             "Choose exercise",
-            { query ->
-                ExerciseFindings(
-                    exerciseMatches(state, query).filter(eligible),
-                    ExerciseSearch.approximate(state.exercises, query),
-                )
-            },
+            { query -> ExerciseFindings(exerciseFindings(state, query).only(eligible)) },
             state.exerciseExclusions.map { it.exerciseId() }.toSet(),
             { menu = false },
-            key = state.exercises,
+            key = listOf(state.exercises, state.exerciseNames),
         ) {
             menu = false
             onSelect(it.id())

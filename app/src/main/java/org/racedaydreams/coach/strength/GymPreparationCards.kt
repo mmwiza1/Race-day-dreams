@@ -26,9 +26,7 @@ internal fun GymRestCard(
     val timer = state.restTimer
     val notificationPermission =
         rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-            model.restPreferences(
-                model.state.value.restPreferences.copy(notifications = granted)
-            )
+            model.restPreferences(model.state.value.restPreferences.copy(notifications = granted))
         }
     GymRestControls(
         prefs = prefs,
@@ -47,8 +45,7 @@ internal fun GymRestCard(
                         PackageManager.PERMISSION_GRANTED
             )
                 notificationPermission.launch(Manifest.permission.POST_NOTIFICATIONS)
-            else
-                model.restPreferences(prefs.copy(notifications = value))
+            else model.restPreferences(prefs.copy(notifications = value))
         },
         slot = slot,
         onUseTime = model.shared::useTimedSeconds,

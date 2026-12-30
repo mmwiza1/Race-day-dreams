@@ -38,24 +38,25 @@ class MuscleWishes041Test {
         settings: StrengthProgramme.Settings,
         goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
     ) =
-        StrengthProgrammeGenerator().generate(
-            StrengthProgrammeGenerator.Request(
-                "p",
-                at,
-                "Wishes",
-                settings,
-                start,
-                8,
-                null,
-                PrimaryFocus.STRENGTH,
-                emptySet(),
-                null,
-                emptySet(),
-                emptySet(),
-                false,
-                goals = goals,
+        StrengthProgrammeGenerator()
+            .generate(
+                StrengthProgrammeGenerator.Request(
+                    "p",
+                    at,
+                    "Wishes",
+                    settings,
+                    start,
+                    8,
+                    null,
+                    PrimaryFocus.STRENGTH,
+                    emptySet(),
+                    null,
+                    emptySet(),
+                    emptySet(),
+                    false,
+                    goals = goals,
+                )
             )
-        )
 
     private fun StrengthProgramme.on(day: DayOfWeek) =
         workouts().filter { it.date().getDayOfWeek() == day }
@@ -74,7 +75,8 @@ class MuscleWishes041Test {
 
     @Test
     fun aFavouriteGetsMoreAndTheWholeBodyStays() {
-        for (area in listOf(BodyArea.CHEST, BodyArea.CALVES, BodyArea.BICEPS, BodyArea.HAMSTRINGS)) {
+        for (area in
+            listOf(BodyArea.CHEST, BodyArea.CALVES, BodyArea.BICEPS, BodyArea.HAMSTRINGS)) {
             val usual = programme(settings())
             val more = programme(settings(TrainingWeek(favour = setOf(area))))
             assertTrue(more.sets(area) > usual.sets(area), "$area ${usual.sets(area)}")
@@ -97,7 +99,11 @@ class MuscleWishes041Test {
                 setOf(BodyArea.FOREARMS, BodyArea.BICEPS),
             )) for (days in listOf(setOf(monday, friday), DayOfWeek.entries.take(4).toSet())) {
             val made = programme(settings(TrainingWeek(spare = spare), days = days))
-            assertTrue(made.workouts().all { w -> w.main().none { m -> m.primaryAreas().any { it in spare } } })
+            assertTrue(
+                made.workouts().all { w ->
+                    w.main().none { m -> m.primaryAreas().any { it in spare } }
+                }
+            )
             assertTrue(made.workouts().all { it.definition().slots().size >= 2 })
             assertTrue(made.tradeoffs().any { "not a rest for an injury" in it })
         }
@@ -116,7 +122,11 @@ class MuscleWishes041Test {
         val made = programme(settings(week))
         for (w in made.on(monday)) {
             assertEquals("Lower body", w.definition().title())
-            assertTrue(w.main().none { it.primaryAreas().any { a -> a == BodyArea.CHEST || a == BodyArea.LATS } })
+            assertTrue(
+                w.main().none {
+                    it.primaryAreas().any { a -> a == BodyArea.CHEST || a == BodyArea.LATS }
+                }
+            )
         }
         for (w in made.on(wednesday)) {
             assertEquals("Chest + Triceps", w.definition().title())
@@ -124,8 +134,16 @@ class MuscleWishes041Test {
             assertTrue(w.main().any { BodyArea.TRICEPS in it.primaryAreas() })
             assertTrue(w.main().none { it.primaryRole() == Role.SQUAT })
         }
-        assertTrue(made.on(friday).all { w -> w.main().none { BodyArea.QUADS in it.primaryAreas() } })
-        assertTrue(made.on(friday).all { w -> w.main().any { BodyArea.CHEST in it.primaryAreas() || BodyArea.SHOULDERS in it.primaryAreas() } })
+        assertTrue(
+            made.on(friday).all { w -> w.main().none { BodyArea.QUADS in it.primaryAreas() } }
+        )
+        assertTrue(
+            made.on(friday).all { w ->
+                w.main().any {
+                    BodyArea.CHEST in it.primaryAreas() || BodyArea.SHOULDERS in it.primaryAreas()
+                }
+            }
+        )
     }
 
     @Test
@@ -156,7 +174,12 @@ class MuscleWishes041Test {
             StrengthGoal(
                 "squat",
                 StrengthGoalKind.LOAD_AND_REPETITIONS,
-                StrengthGoalTarget.Performance("back-squat", 100.0, ExerciseConventions.Load.TOTAL, 10),
+                StrengthGoalTarget.Performance(
+                    "back-squat",
+                    100.0,
+                    ExerciseConventions.Load.TOTAL,
+                    10,
+                ),
                 StrengthGoal.Priority.PRIMARY,
                 at,
                 Offsets.ofTotalSeconds(0),
@@ -164,10 +187,20 @@ class MuscleWishes041Test {
         val goals = StrengthGoalPolicy.of(StrengthGoals(listOf(goal)), emptyList(), at, start)
         val spare = settings(TrainingWeek(spare = setOf(BodyArea.QUADS)))
         val made = programme(spare, goals)
-        assertTrue(made.workouts().none { w -> w.definition().slots().any { it.exercise().id() == "back-squat" } })
+        assertTrue(
+            made.workouts().none { w ->
+                w.definition().slots().any { it.exercise().id() == "back-squat" }
+            }
+        )
         assertTrue(made.tradeoffs().any { "a muscle you want to spare" in it })
         val missing =
-            MissingGoal.of(listOf(goal), emptyList(), gym, emptySet(), spared = { MuscleWishes.sparedAlways(it, spare) })
+            MissingGoal.of(
+                listOf(goal),
+                emptyList(),
+                gym,
+                emptySet(),
+                spared = { MuscleWishes.sparedAlways(it, spare) },
+            )
         assertEquals(MissingGoal.Reason.SPARED, missing.single().reason)
         // Spared on one day only, the goal keeps the others.
         val once =
@@ -175,7 +208,11 @@ class MuscleWishes041Test {
                 settings(TrainingWeek(mapOf(friday to TrainingDay(spare = setOf(BodyArea.QUADS))))),
                 goals,
             )
-        assertTrue(once.workouts().any { w -> w.definition().slots().any { it.exercise().id() == "back-squat" } })
+        assertTrue(
+            once.workouts().any { w ->
+                w.definition().slots().any { it.exercise().id() == "back-squat" }
+            }
+        )
     }
 
     @Test
@@ -186,27 +223,59 @@ class MuscleWishes041Test {
             val made =
                 programme(
                     settings(goal = goal, minutes = minutes).let {
-                        StrengthProgramme.Settings(goal, it.priority(), experience, it.days(), 3, minutes, gym)
+                        StrengthProgramme.Settings(
+                            goal,
+                            it.priority(),
+                            experience,
+                            it.days(),
+                            3,
+                            minutes,
+                            gym,
+                        )
                     }
                 )
             for (w in made.workouts()) {
                 assertTrue(w.estimatedMinutes() <= minutes, "$goal $minutes")
-                assertTrue(w.definition().slots().size >= 2, "$goal $minutes $experience ${w.definition().slots().map { it.exercise().id() }}")
+                assertTrue(
+                    w.definition().slots().size >= 2,
+                    "$goal $minutes $experience ${w.definition().slots().map { it.exercise().id() }}",
+                )
             }
             if (minutes == 45 && experience == GymProgramme.Experience.INTERMEDIATE) {
-                val week = made.workouts().drop(9).take(3).map { w -> w.definition().slots().map { it.exercise().id() to it.target() } }
+                val week =
+                    made.workouts().drop(9).take(3).map { w ->
+                        w.definition().slots().map { it.exercise().id() to it.target() }
+                    }
                 assertNull(seen.put(week, goal), "$goal is the same as another aim")
                 val roles = made.workouts().map { w -> w.main().map { it.primaryRole() } }
                 when (goal) {
                     Goal.SUPPORT_CLIMBING ->
-                        assertTrue(roles.all { r -> Role.CORE in r && r.count { it == Role.HORIZONTAL_PULL || it == Role.VERTICAL_PULL } == 1 && r.any { it == Role.SCAPULAR_CONTROL || it == Role.EXTERNAL_ROTATION } }, "$roles")
+                        assertTrue(
+                            roles.all { r ->
+                                Role.CORE in r &&
+                                    r.count {
+                                        it == Role.HORIZONTAL_PULL || it == Role.VERTICAL_PULL
+                                    } == 1 &&
+                                    r.any {
+                                        it == Role.SCAPULAR_CONTROL || it == Role.EXTERNAL_ROTATION
+                                    }
+                            },
+                            "$roles",
+                        )
                     Goal.SUPPORT_HYROX -> {
                         // Every week, not every workout: heavier weeks may leave one out.
-                        assertTrue(roles.chunked(3).all { w -> w.any { Role.CARRY in it } }, "$roles")
+                        assertTrue(
+                            roles.chunked(3).all { w -> w.any { Role.CARRY in it } },
+                            "$roles",
+                        )
                         assertTrue(roles.count { Role.CARRY in it } * 3 >= roles.size * 2, "$roles")
                     }
                     Goal.BALANCE -> assertTrue(roles.all { Role.HIP_STABILITY in it }, "$roles")
-                    Goal.MOBILITY -> assertTrue(roles.all { r -> r.count { it == Role.DYNAMIC_MOBILITY } >= 3 }, "$roles")
+                    Goal.MOBILITY ->
+                        assertTrue(
+                            roles.all { r -> r.count { it == Role.DYNAMIC_MOBILITY } >= 3 },
+                            "$roles",
+                        )
                     else -> {}
                 }
             }
@@ -234,7 +303,10 @@ class MuscleWishes041Test {
                 )
             assertTrue(
                 made.definition().slots().none {
-                    MuscleWishes.spared(it.exercise().id(), setOf(BodyArea.FOREARMS, BodyArea.BICEPS))
+                    MuscleWishes.spared(
+                        it.exercise().id(),
+                        setOf(BodyArea.FOREARMS, BodyArea.BICEPS),
+                    )
                 }
             )
             assertTrue(made.limitations().any { "as you asked" in it })

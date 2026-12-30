@@ -13,7 +13,6 @@ import org.racedaydreams.coach.gymExerciseContext
 import org.racedaydreams.coach.strength.*
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.presentation.StrengthPrescriptionText
-import org.racedaydreams.domain.strength.GymRestTimer
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
@@ -128,9 +127,7 @@ internal fun AppleGymScreen(
                                     alertError = null
                                     if (!notify || session.reminders.requestPermission()) {
                                         val prefs = model.state.value.restPreferences
-                                        model.restPreferences(
-                                            prefs.copy(notifications = notify)
-                                        )
+                                        model.restPreferences(prefs.copy(notifications = notify))
                                     } else alertError = "Notification access is off."
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled

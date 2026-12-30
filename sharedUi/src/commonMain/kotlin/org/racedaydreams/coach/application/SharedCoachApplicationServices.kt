@@ -177,8 +177,7 @@ class SharedCoachApplicationServices<File>(
             today,
             newId,
         )
-    val trainingPlaces =
-        org.racedaydreams.coach.strength.TrainingPlaces(database, scope, newId)
+    val trainingPlaces = org.racedaydreams.coach.strength.TrainingPlaces(database, scope, newId)
     val preparation = PreparationSettingsCoordinator(repositories.settings, scope, now)
 
     init {

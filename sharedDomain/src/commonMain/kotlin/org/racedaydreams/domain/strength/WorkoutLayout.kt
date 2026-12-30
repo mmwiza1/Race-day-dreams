@@ -156,7 +156,10 @@ data class WorkoutLayout(val slots: List<Slot>, val structure: WorkoutStructure?
             slots
                 .filter { it.id() in source.slotIds }
                 .map { slot ->
-                    slot.copy(id = newId(), supersetGroup = slot.supersetGroup()?.let { groups.getOrPut(it, newId) })
+                    slot.copy(
+                        id = newId(),
+                        supersetGroup = slot.supersetGroup()?.let { groups.getOrPut(it, newId) },
+                    )
                 }
         val copy = source.copy(id = newId(), slotIds = copies.map { it.id() })
         return arranged(

@@ -419,17 +419,16 @@ object WorkoutBlocks {
     ): List<Due> {
         val working = sets.filter { it.actual().countsAsWorkingSet() }
         val rules = slots.associate { it.id() to it.rule() }
-        return stations(block, rules)
-            .map { ids ->
-                val own = working.filter { it.slotId() in ids }
-                val shown = own.lastOrNull()?.slotId() ?: ids.first()
-                Due(
-                    shown,
-                    own.size,
-                    ids.mapNotNull { rules[it]?.maximumSets }.maxOrNull(),
-                    ids.all { rules[it]?.optional == true },
-                )
-            }
+        return stations(block, rules).map { ids ->
+            val own = working.filter { it.slotId() in ids }
+            val shown = own.lastOrNull()?.slotId() ?: ids.first()
+            Due(
+                shown,
+                own.size,
+                ids.mapNotNull { rules[it]?.maximumSets }.maxOrNull(),
+                ids.all { rules[it]?.optional == true },
+            )
+        }
     }
 
     data class Due(

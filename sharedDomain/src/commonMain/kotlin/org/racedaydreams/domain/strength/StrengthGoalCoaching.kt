@@ -280,7 +280,8 @@ object StrengthGoalCoaching {
                             .filter { StrengthProgressionAdvisor.comparable(exercise, it) }
                 }
                 .filter { it.second.isNotEmpty() }
-        val setup = StrengthProgressionAdvisor.setup((workouts.lastOrNull() ?: return null).second[0])
+        val setup =
+            StrengthProgressionAdvisor.setup((workouts.lastOrNull() ?: return null).second[0])
         val same =
             workouts
                 .map { (day, sets) ->

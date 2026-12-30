@@ -498,6 +498,7 @@ fun SharedStrengthProgrammeBuilderScreen(
             favourites = state.favourites,
             recent = state.recent,
             archived = state.archived,
+            ownNames = state.ownNames,
             excluded = state.excluded,
             error = state.error,
             allowOpen = false,

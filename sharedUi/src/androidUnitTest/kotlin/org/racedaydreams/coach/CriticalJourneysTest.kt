@@ -507,7 +507,8 @@ class CriticalJourneysTest {
                 weekAt(null, days, listOf("THURSDAY=park"), planner.places.state.value.places),
             )
         val draft =
-            settle(planner) { generate("Two places", today(), 4, settings, null, false, {}) }.draft!!
+            settle(planner) { generate("Two places", today(), 4, settings, null, false, {}) }
+                .draft!!
         settle(planner) { activate(draft, "accept", {}) }
         fun stored() =
             app.programmes.currentReference()!!.let {
@@ -520,7 +521,9 @@ class CriticalJourneysTest {
             equipment: Set<ExerciseMetadata.Equipment>,
         ) =
             slots.all {
-                ExerciseMetadataCatalog.require(it.exercise().id()!!).equipment().availableWith(equipment)
+                ExerciseMetadataCatalog.require(it.exercise().id()!!)
+                    .equipment()
+                    .availableWith(equipment)
             }
         val outside = before.workouts().filter { it.date().dayOfWeek == DayOfWeek.THURSDAY }
         assertEquals(4, outside.size)
@@ -547,8 +550,7 @@ class CriticalJourneysTest {
         again.act { again.model.recover(again.gym.unfinished().single().id()!!) {} }
         again.act { again.model.resume() }
         assertTrue(fits(again.execution.slots(), hotel))
-        val loaded =
-            again.execution.slots().first { it.exercise().measurement().usesLoad() }
+        val loaded = again.execution.slots().first { it.exercise().measurement().usesLoad() }
         again.act { again.model.select(loaded.id()) }
         again.act { again.model.updateForm { it.copy(kilograms = "12", repetitions = "10") } }
         again.act { again.model.saveSet() }
@@ -576,7 +578,8 @@ class CriticalJourneysTest {
         app.act { app.model.refresh() }
         val planner = planner(app)
         val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
-        var chosen = MuscleChoices.toggle(emptyList(), "ALL", '-', ExerciseMetadata.BodyArea.FOREARMS)
+        var chosen =
+            MuscleChoices.toggle(emptyList(), "ALL", '-', ExerciseMetadata.BodyArea.FOREARMS)
         chosen = MuscleChoices.choose(chosen, "MONDAY", MuscleWishes.Preset.LOWER)
         chosen = MuscleChoices.toggle(chosen, "THURSDAY", '+', ExerciseMetadata.BodyArea.CHEST)
         val week = MuscleChoices.onto(null, chosen, days)
@@ -649,9 +652,7 @@ class CriticalJourneysTest {
         )
         val monday = before.workouts().first { it.date().dayOfWeek == DayOfWeek.MONDAY }
         app.act { app.model.refresh() }
-        app.act {
-            app.model.previewElsewhere(monday.id()!!, settings.equipment(), 25)
-        }
+        app.act { app.model.previewElsewhere(monday.id()!!, settings.equipment(), 25) }
         val preview = app.state.elsewhere!!
         assertTrue(preview.result.minutes!! <= 25)
         app.act { app.model.startPlanned(monday.id()!!, preview) {} }
@@ -721,6 +722,37 @@ class CriticalJourneysTest {
     }
 
     /** 0.41 J: a busy week is previewed, started, and put back, through real storage. */
+    /** 0.41 K1: an own name finds the exercise in Gym Now, and still does after a restore. */
+    @Test
+    fun anOwnExerciseNameIsFoundAndRestored() {
+        val app = App()
+        SqliteStrengthChoices(app.db).saveNames("chest-supported-row", listOf("Sam's row"))
+        app.act { app.model.refresh() }
+        fun found(from: App, words: String) =
+            chooserFindings(
+                from.state.exercises,
+                words,
+                emptySet(),
+                emptyList(),
+                emptySet(),
+                emptySet(),
+                own = from.state.exerciseNames,
+            )
+        assertEquals("chest-supported-row", found(app, "sams row").rows.first().id())
+        assertEquals(1, found(app, "sams row").named)
+        val near = found(app, "plate squat thrust")
+        assertEquals(0, near.named)
+        assertTrue(near.related > 0)
+
+        var bytes = ByteArray(0)
+        app.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        restored.act { restored.model.refresh() }
+        assertEquals("chest-supported-row", found(restored, "Sam’s Rows").rows.first().id())
+        assertEquals(app.state.exerciseNames, restored.state.exerciseNames)
+    }
+
     @Test
     fun aFewDifferentWeeksCanBePutBack() {
         val app = App()
@@ -1223,7 +1255,10 @@ class CriticalJourneysTest {
 
         val stored = app.gym.recentActual(5).single()
         val (pulled, pushed) = stored.exercises().map { it.sets().single() }
-        assertEquals(Assistance(Assistance.Kind.BAND, band = "Green"), pulled.measures()!!.assistance)
+        assertEquals(
+            Assistance(Assistance.Kind.BAND, band = "Green"),
+            pulled.measures()!!.assistance,
+        )
         assertEquals(31 to 40L, pushed.reps() to pushed.measures()!!.seconds)
         val kinds =
             StrengthRecords.progression(listOf(stored), now()).map { it.key()!!.kind() }.toSet()

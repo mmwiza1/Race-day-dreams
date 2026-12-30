@@ -117,9 +117,13 @@ class SharedGymNowCoordinator(
 
     val places = TrainingPlaces(core.database, core.scope, core.newId, core.ioDispatcher)
 
-    fun startPlanned(sessionId: String, onReady: () -> Unit) = startPlanned(sessionId, null, onReady)
+    fun startPlanned(sessionId: String, onReady: () -> Unit) =
+        startPlanned(sessionId, null, onReady)
 
-    /** 0.41: [today] is this workout as previewed for other equipment or less time; null starts it as planned. */
+    /**
+     * 0.41: [today] is this workout as previewed for other equipment or less time; null starts it
+     * as planned.
+     */
     fun startPlanned(sessionId: String, today: Elsewhere?, onReady: () -> Unit) {
         val selected = core.mutable.value.programme
         core.start({
@@ -148,7 +152,10 @@ class SharedGymNowCoordinator(
         }
     }
 
-    private fun prepare(selected: StrengthProgramme?, sessionId: String): GymWorkoutAdapter.PreparedWorkout {
+    private fun prepare(
+        selected: StrengthProgramme?,
+        sessionId: String,
+    ): GymWorkoutAdapter.PreparedWorkout {
         val reference = core.programming.currentReference()
         require(
             selected != null &&
@@ -187,14 +194,17 @@ class SharedGymNowCoordinator(
                 }
             val result =
                 TodayWorkout.with(
-                    prepared.definition(),
-                    settings,
-                    equipment,
-                    excluded + MuscleWishes.exercises(settings.spare()),
-                    state.favouriteExerciseIds,
-                    custom,
-                ).let { if (minutes == null) it else TodayWorkout.within(it, minutes) }
-            core.mutable.update { it.copy(elsewhere = Elsewhere(sessionId, prepared.definition(), result)) }
+                        prepared.definition(),
+                        settings,
+                        equipment,
+                        excluded + MuscleWishes.exercises(settings.spare()),
+                        state.favouriteExerciseIds,
+                        custom,
+                    )
+                    .let { if (minutes == null) it else TodayWorkout.within(it, minutes) }
+            core.mutable.update {
+                it.copy(elsewhere = Elsewhere(sessionId, prepared.definition(), result))
+            }
         }
     }
 

@@ -35,7 +35,13 @@ class TrainingPlaces(
 
     fun reload() = change {}
 
-    fun save(id: String?, name: String, kind: TrainingPlace.Kind, equipment: Set<Equipment>, done: (TrainingPlace) -> Unit) {
+    fun save(
+        id: String?,
+        name: String,
+        kind: TrainingPlace.Kind,
+        equipment: Set<Equipment>,
+        done: (TrainingPlace) -> Unit,
+    ) {
         val place =
             try {
                 TrainingPlace(id ?: newId(), name.trim(), kind, equipment)
@@ -65,7 +71,9 @@ class TrainingPlaces(
             } catch (problem: IllegalArgumentException) {
                 mutable.update { it.copy(error = problem.message) }
             } catch (_: Exception) {
-                mutable.update { it.copy(error = "Your places could not be read or saved. Try again.") }
+                mutable.update {
+                    it.copy(error = "Your places could not be read or saved. Try again.")
+                }
             }
         }
     }
@@ -165,7 +173,9 @@ internal fun PlacesDialog(places: TrainingPlaces, dismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = { if (form) form = false else dismiss() },
         title = {
-            Text(if (!form) "Training places" else if (id == null) "Add a place" else "Change place")
+            Text(
+                if (!form) "Training places" else if (id == null) "Add a place" else "Change place"
+            )
         },
         text = {
             key(form) {

@@ -35,7 +35,13 @@ data class MeasureDraft(
 
     /** The equipment, which usually stays the same for the next set; never a result. */
     fun equipment(): MeasureDraft =
-        MeasureDraft(sledIncluded = sledIncluded, target = target, source = source, help = help, helpDetail = helpDetail)
+        MeasureDraft(
+            sledIncluded = sledIncluded,
+            target = target,
+            source = source,
+            help = help,
+            helpDetail = helpDetail,
+        )
 
     /** The same help as an earlier set, or none if it had none. */
     fun withHelpOf(measures: SetMeasures?): MeasureDraft =
@@ -147,9 +153,10 @@ data class MeasureDraft(
                     measures.targetMetres?.let { StrengthPrescriptionText.number(it) }.orEmpty(),
                     measures.distanceSource,
                     measures.assistance?.kind,
-                    measures.assistance?.let { help ->
-                        help.band ?: help.kilograms?.let { StrengthPrescriptionText.number(it) }
-                    }
+                    measures.assistance
+                        ?.let { help ->
+                            help.band ?: help.kilograms?.let { StrengthPrescriptionText.number(it) }
+                        }
                         .orEmpty(),
                 )
 

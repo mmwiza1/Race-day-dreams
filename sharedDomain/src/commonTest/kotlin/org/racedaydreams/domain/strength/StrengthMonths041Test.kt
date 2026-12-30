@@ -83,7 +83,9 @@ class StrengthMonths041Test {
                 assertEquals(
                     1,
                     weeks
-                        .map { w -> w.map { d -> d.definition().slots().map { it.exercise().id() } } }
+                        .map { w ->
+                            w.map { d -> d.definition().slots().map { it.exercise().id() } }
+                        }
                         .toSet()
                         .size,
                 )
@@ -97,9 +99,9 @@ class StrengthMonths041Test {
     fun strengthBeginsWithMoreRepetitionsAndGetsHeavier() {
         val blocks = programme(20).blocks()
         val first =
-            blocks.filter { it.phase() != Phase.FOUNDATION }.map {
-                it.workouts()[0].definition().slots()[0].target()!!
-            }
+            blocks
+                .filter { it.phase() != Phase.FOUNDATION }
+                .map { it.workouts()[0].definition().slots()[0].target()!! }
         assertEquals(8, first.first().maximumReps())
         assertEquals(5, first.last().maximumReps())
         assertTrue(first.zipWithNext().all { (a, b) -> a.maximumReps()!! >= b.maximumReps()!! })
@@ -121,8 +123,10 @@ class StrengthMonths041Test {
         assertTrue(steady.tradeoffs().none { "lighter (one fewer set" in it })
         // A race close to the end of a block eases training by itself.
         val raced = programme(26, race = start.plusWeeks(12).plusDays(6))
-        for (note in raced.tradeoffs().filter { "lighter (one fewer set" in it })
-            assertFalse("Week 13 " in note || "Week 14 " in note, note)
+        for (note in raced.tradeoffs().filter { "lighter (one fewer set" in it }) assertFalse(
+            "Week 13 " in note || "Week 14 " in note,
+            note,
+        )
     }
 
     @Test
@@ -151,7 +155,12 @@ class StrengthMonths041Test {
 
     @Test
     fun maintenanceStaysSmall() {
-        val p = programme(26, GymProgramme.Goal.MAINTAIN, priority = GymProgramme.Priority.STRENGTH_FIRST)
+        val p =
+            programme(
+                26,
+                GymProgramme.Goal.MAINTAIN,
+                priority = GymProgramme.Priority.STRENGTH_FIRST,
+            )
         assertTrue(
             p.workouts().all { w -> w.definition().slots().all { it.target()!!.sets() <= 2 } }
         )

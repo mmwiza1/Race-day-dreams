@@ -46,10 +46,13 @@ object MuscleWishes {
 
     fun title(areas: Set<BodyArea>): String =
         preset(areas)?.label
-            ?: areas.sorted().map { it.label() }.let { names ->
-                if (names.size <= 3) names.joinToString(" + ")
-                else names.take(3).joinToString(" + ") + " and more"
-            }
+            ?: areas
+                .sorted()
+                .map { it.label() }
+                .let { names ->
+                    if (names.size <= 3) names.joinToString(" + ")
+                    else names.take(3).joinToString(" + ") + " and more"
+                }
 
     fun words(areas: Set<BodyArea>): String =
         (preset(areas)?.label ?: areas.sorted().joinToString { it.label() }).lowercase()
@@ -94,6 +97,7 @@ object MuscleWishes {
                 BodyArea.TRICEPS,
                 BodyArea.FOREARMS,
             )
+
     private val bigLeg = setOf(BodyArea.QUADS, BodyArea.HAMSTRINGS, BodyArea.GLUTES)
     private val bigUpper =
         setOf(BodyArea.CHEST, BodyArea.SHOULDERS, BodyArea.UPPER_BACK, BodyArea.LATS)

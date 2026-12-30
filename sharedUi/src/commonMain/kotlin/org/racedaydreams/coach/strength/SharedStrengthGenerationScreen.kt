@@ -549,6 +549,7 @@ fun SharedStrengthGenerationScreen(
             favourites = state.favourites,
             recent = emptyList(),
             archived = state.archived,
+            ownNames = state.ownNames,
             excluded = state.excluded,
             error = state.error,
             formatExercise = presentation.formatExercise,

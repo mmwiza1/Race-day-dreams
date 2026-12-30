@@ -71,8 +71,6 @@ import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
 import org.racedaydreams.coach.plural
 import org.racedaydreams.domain.presentation.WorkoutBlockText
-import org.racedaydreams.domain.strength.MuscleWishes
-import org.racedaydreams.domain.strength.TrainingWeek
 import org.racedaydreams.domain.strength.ConditioningCoach
 import org.racedaydreams.domain.strength.EquipmentChoices
 import org.racedaydreams.domain.strength.ExerciseCatalog
@@ -80,9 +78,11 @@ import org.racedaydreams.domain.strength.ExerciseMetadata
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
 import org.racedaydreams.domain.strength.GymNowWorkouts
 import org.racedaydreams.domain.strength.GymProgramme
+import org.racedaydreams.domain.strength.MuscleWishes
 import org.racedaydreams.domain.strength.ReviewedAlternatives
 import org.racedaydreams.domain.strength.SessionPlan
 import org.racedaydreams.domain.strength.SuggestedSetup
+import org.racedaydreams.domain.strength.TrainingWeek
 import org.racedaydreams.domain.strength.WorkoutBlock
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
@@ -242,8 +242,7 @@ fun SharedGymNowScreen(
                         ) {
                             Text("Less time or another place today")
                         }
-                    }
-                    else GymStartAction(GENERATE, mutable, Glyph.SPARK) { section = GENERATE }
+                    } else GymStartAction(GENERATE, mutable, Glyph.SPARK) { section = GENERATE }
                 }
                 SectionLabel(
                     "Other ways to start",
@@ -408,7 +407,10 @@ fun SharedGymNowScreen(
                                             GymRowAction("Start this session", mayStart) {
                                                 model.startPlanned(session.id, onWorkout)
                                             }
-                                            GymRowAction("Less time or another place today", mayStart) {
+                                            GymRowAction(
+                                                "Less time or another place today",
+                                                mayStart,
+                                            ) {
                                                 elsewhereId = session.id
                                             }
                                         }
@@ -688,11 +690,9 @@ private fun OneOffWorkoutPicker(
     var placeId by rememberSaveable { mutableStateOf<String?>(null) }
     var placeKit by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var placeName by rememberSaveable { mutableStateOf("") }
-    val there =
-        placeId?.let { placeKit.map(ExerciseMetadata.Equipment::valueOf).toSet() }
+    val there = placeId?.let { placeKit.map(ExerciseMetadata.Equipment::valueOf).toSet() }
     // A place answers for itself; the chips then only repeat it.
-    val labels =
-        (there?.let { SuggestedSetup(equipment = it).labels() } ?: equipment).toSet()
+    val labels = (there?.let { SuggestedSetup(equipment = it).labels() } ?: equipment).toSet()
     val equipmentWords =
         if (placeId != null) "At $placeName"
         else
@@ -805,35 +805,36 @@ private fun OneOffWorkoutPicker(
                     showPreview = false
                 }
                 if (placeId == null)
-                OutlinedButton(
-                    onClick = {
-                        equipment = listOf("bodyweight")
-                        showPreview = false
-                    },
-                    enabled = enabled,
-                ) {
-                    Text(
-                        if (EquipmentChoices.bodyweightOnly(equipment)) "Bodyweight only selected"
-                        else "No equipment / Bodyweight only"
-                    )
-                }
-                if (placeId == null)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                ) {
-                    GYM_EQUIPMENT.forEach { value ->
-                        CoachFilterChip(
-                            selected = EquipmentChoices.selected(value, equipment),
-                            onClick = {
-                                equipment = EquipmentChoices.toggle(equipment, value)
-                                showPreview = false
-                            },
-                            enabled = enabled,
-                            label = { Text(EquipmentChoices.label(value)) },
+                    OutlinedButton(
+                        onClick = {
+                            equipment = listOf("bodyweight")
+                            showPreview = false
+                        },
+                        enabled = enabled,
+                    ) {
+                        Text(
+                            if (EquipmentChoices.bodyweightOnly(equipment))
+                                "Bodyweight only selected"
+                            else "No equipment / Bodyweight only"
                         )
                     }
-                }
+                if (placeId == null)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    ) {
+                        GYM_EQUIPMENT.forEach { value ->
+                            CoachFilterChip(
+                                selected = EquipmentChoices.selected(value, equipment),
+                                onClick = {
+                                    equipment = EquipmentChoices.toggle(equipment, value)
+                                    showPreview = false
+                                },
+                                enabled = enabled,
+                                label = { Text(EquipmentChoices.label(value)) },
+                            )
+                        }
+                    }
             }
             ExpandableSection(
                 title = "Muscles to spare today",
@@ -900,35 +901,36 @@ private fun OneOffWorkoutPicker(
                     showPreview = false
                 }
                 if (placeId == null)
-                OutlinedButton(
-                    onClick = {
-                        equipment = listOf("bodyweight")
-                        showPreview = false
-                    },
-                    enabled = enabled,
-                ) {
-                    Text(
-                        if (EquipmentChoices.bodyweightOnly(equipment)) "Bodyweight only selected"
-                        else "No equipment / Bodyweight only"
-                    )
-                }
-                if (placeId == null)
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                ) {
-                    GYM_EQUIPMENT.forEach { value ->
-                        CoachFilterChip(
-                            selected = EquipmentChoices.selected(value, equipment),
-                            onClick = {
-                                equipment = EquipmentChoices.toggle(equipment, value)
-                                showPreview = false
-                            },
-                            enabled = enabled,
-                            label = { Text(EquipmentChoices.label(value)) },
+                    OutlinedButton(
+                        onClick = {
+                            equipment = listOf("bodyweight")
+                            showPreview = false
+                        },
+                        enabled = enabled,
+                    ) {
+                        Text(
+                            if (EquipmentChoices.bodyweightOnly(equipment))
+                                "Bodyweight only selected"
+                            else "No equipment / Bodyweight only"
                         )
                     }
-                }
+                if (placeId == null)
+                    FlowRow(
+                        horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
+                    ) {
+                        GYM_EQUIPMENT.forEach { value ->
+                            CoachFilterChip(
+                                selected = EquipmentChoices.selected(value, equipment),
+                                onClick = {
+                                    equipment = EquipmentChoices.toggle(equipment, value)
+                                    showPreview = false
+                                },
+                                enabled = enabled,
+                                label = { Text(EquipmentChoices.label(value)) },
+                            )
+                        }
+                    }
             }
 
             ExpandableSection(

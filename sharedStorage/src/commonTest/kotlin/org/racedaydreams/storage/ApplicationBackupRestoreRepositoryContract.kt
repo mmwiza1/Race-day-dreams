@@ -362,7 +362,8 @@ abstract class ApplicationBackupRestoreRepositoryContract {
                     "season" to 15,
                     "strengthGoals" to 16,
                     "structureTemplates" to 17,
-            "trainingPlaces" to 20,
+                    "trainingPlaces" to 20,
+                    "exerciseNames" to 20,
                 )
             val old =
                 JsonObject(
@@ -404,6 +405,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
                     envelope(JsonObject(data - "strengthGoals")),
                     envelope(JsonObject(data - "structureTemplates")),
                     envelope(JsonObject(data - "trainingPlaces")),
+                    envelope(JsonObject(data - "exerciseNames")),
                     envelope(JsonObject(data - "gymTools")),
                     envelope(
                         JsonObject(

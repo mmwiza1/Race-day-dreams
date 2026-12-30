@@ -40,6 +40,7 @@ data class StrengthGenerationState(
     val historicalProgramme: StrengthProgramme? = null,
     val exercises: List<StrengthExercise> = emptyList(),
     val favourites: Set<String> = emptySet(),
+    val ownNames: Map<String, List<String>> = emptyMap(),
     val excluded: Set<String> = emptySet(),
     val archived: Set<String> = emptySet(),
     /** UX26-004: strength days chosen during setup; a new programme starts from them. */

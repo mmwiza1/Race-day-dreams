@@ -139,8 +139,8 @@ constructor(
     fun elapsedMillis(): Long = durationMillis - remainingMillis
 
     /**
-     * 0.41: the timer that follows getting ready. It counts from the moment getting ready ended, even
-     * if the app was not on the screen then. Starting before that begins it now.
+     * 0.41: the timer that follows getting ready. It counts from the moment getting ready ended,
+     * even if the app was not on the screen then. Starting before that begins it now.
      */
     fun afterReady(trigger: String, seconds: Int?, now: Clock): GymRestTimer {
         require(purpose.ready()) { "Nothing follows this timer." }

@@ -723,6 +723,7 @@ class UpgradePathTest {
         workouts.savePreference(GymExecutionRepository.Preference(benchmark.id(), 1, true))
         structures().save(savedStructure(created))
         places().save(park())
+        StrengthUserStore(context).saveNames("romanian-deadlift", listOf("Upgrade hinge"))
 
         fun run(id: String, definition: GymWorkoutDefinition, day: Long, act: GymExecutionEngine.((Long) -> GymExecution.Tick) -> Unit) {
             val start = today.minusDays(day).atTime(18, 0).toInstant(ZoneOffset.UTC)
@@ -772,6 +773,10 @@ class UpgradePathTest {
         assertEquals(benchmark(created), workouts.favouriteWorkouts(10).single { it.id() == "upgrade-benchmark" })
         assertEquals(listOf(savedStructure(created)), structures().all())
         assertEquals(listOf(park()), places().all())
+        assertEquals(
+            mapOf("romanian-deadlift" to listOf("Upgrade hinge")),
+            StrengthUserStore(context).names(),
+        )
         val history = CoachingStore(context).strength()
         val stations = history.single { it.id() == "upgrade-stations" }
         assertEquals(listOf(BlockOutcome.COMPLETED, BlockOutcome.PARTIAL), stations.blocks().map { it.outcome })

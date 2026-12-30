@@ -39,7 +39,10 @@ object StrengthRecords {
         /** 0.34: heaviest load carried, pushed or pulled over exactly one distance. */
         LOAD_FOR_DISTANCE,
 
-        /** 0.35: least time for exactly one number of repetitions (and load). Wall balls and body weight. */
+        /**
+         * 0.35: least time for exactly one number of repetitions (and load). Wall balls and body
+         * weight.
+         */
         FASTEST_REPETITIONS,
     }
 
@@ -243,7 +246,8 @@ object StrengthRecords {
                     if (metres > 0 && metres % 500 == 0.0)
                         fixed(Kind.FASTEST_DISTANCE, seconds!!.toDouble(), metres, null)
                 }
-                // 0.41: a whole number of tens done against the clock with body weight only. Hurrying
+                // 0.41: a whole number of tens done against the clock with body weight only.
+                // Hurrying
                 // a loaded lift is never a record, and other counts are where the clock stopped.
                 if (
                     seconds != null &&

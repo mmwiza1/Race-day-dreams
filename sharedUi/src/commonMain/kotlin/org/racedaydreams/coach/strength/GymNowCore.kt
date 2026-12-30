@@ -81,6 +81,7 @@ internal class GymNowCore(
         val favouriteIds: Set<String>,
         val archivedIds: Set<String>,
         val excludedIds: Set<String>,
+        val exerciseNames: Map<String, List<String>>,
         val nativeRecentIds: Set<String>,
         val completedProgrammeSessions: Set<String>,
         val nearbyDemandingRunDates: Set<LocalDate>,
@@ -147,6 +148,7 @@ internal class GymNowCore(
             choices.filter { it.favourite() }.map { it.exerciseId() }.toSet(),
             choices.filter { it.archived() }.map { it.exerciseId() }.toSet(),
             exclusions.exclusions().map { it.exerciseId() }.toSet(),
+            userChoices.names(),
             finishedActualIds(recent.map { it.id() }),
             reference?.let { completedGymSessions(database, it.id()) } ?: emptySet(),
             nearbyDemandingRunDates(),
@@ -263,6 +265,7 @@ internal class GymNowCore(
                                 fresh?.archivedIds ?: previous.archivedExerciseIds,
                             excludedExerciseIds =
                                 fresh?.excludedIds ?: previous.excludedExerciseIds,
+                            exerciseNames = fresh?.exerciseNames ?: previous.exerciseNames,
                             view = snapshot,
                             association = associations.view(),
                             nativeRecentIds = fresh?.nativeRecentIds ?: previous.nativeRecentIds,

@@ -87,7 +87,8 @@ class WorkoutFormats041Test {
             for ((before, after) in plain.workouts().zip(result.programme.workouts())) {
                 if (before.date().getDayOfWeek() != DayOfWeek.FRIDAY && before != after)
                     wrong += "other day $label"
-                if (after.estimatedMinutes() > minutes) wrong += "time $label ${after.estimatedMinutes()}"
+                if (after.estimatedMinutes() > minutes)
+                    wrong += "time $label ${after.estimatedMinutes()}"
                 val needs = after.definition().slots().map { it.exercise().id() }
                 if (
                     needs.any {
@@ -106,15 +107,21 @@ class WorkoutFormats041Test {
             }
         }
         assertEquals(emptyList(), wrong)
-        for (format in WorkoutFormat.entries - WorkoutFormat.SETS)
-            assertTrue((made[format] ?: 0) >= 20, "$format was made ${made[format]} times")
+        for (format in WorkoutFormat.entries - WorkoutFormat.SETS) assertTrue(
+            (made[format] ?: 0) >= 20,
+            "$format was made ${made[format]} times",
+        )
     }
 
     @Test
     fun aParkWithBandsAndABarGetsItsOwnWorkoutIn25Minutes() {
         val result =
             ConditioningProgramme.formats(
-                    programme(TrainingWeek(formats = setOf(WorkoutFormat.AMRAP)), 25, equipment = park),
+                    programme(
+                        TrainingWeek(formats = setOf(WorkoutFormat.AMRAP)),
+                        25,
+                        equipment = park,
+                    ),
                     inputs(),
                 )
                 .programme
@@ -137,9 +144,10 @@ class WorkoutFormats041Test {
                 )
                 .programme
         val fridays =
-            result.workouts().filter { it.date().getDayOfWeek() == DayOfWeek.FRIDAY }.map {
-                it.definition()
-            }
+            result
+                .workouts()
+                .filter { it.date().getDayOfWeek() == DayOfWeek.FRIDAY }
+                .map { it.definition() }
         fun ids(d: GymWorkoutDefinition) = d.slots().map { it.exercise().id() }
         assertEquals(ids(fridays[0]), ids(fridays[3]))
         assertNotEquals(ids(fridays[0]), ids(fridays[4]))
@@ -177,7 +185,10 @@ class WorkoutFormats041Test {
         val monday =
             ConditioningProgramme.formats(plain, inputs()).programme.workouts()[0].definition()
         val blocks = monday.structure()!!.blocks
-        assertEquals(listOf(WorkoutBlock.Kind.SETS, WorkoutBlock.Kind.TIMED), blocks.map { it.kind })
+        assertEquals(
+            listOf(WorkoutBlock.Kind.SETS, WorkoutBlock.Kind.TIMED),
+            blocks.map { it.kind },
+        )
         assertTrue(blocks[1].optional)
         assertEquals(
             plain.workouts()[0].definition().slots()[0].exercise(),
@@ -255,11 +266,17 @@ class WorkoutFormats041Test {
                 ConditioningCoach.suggest(
                     "w",
                     at,
-                    ConditioningCoach.Request(minutes, setOf("full gym"), level, style = Style.FOR_TIME),
+                    ConditioningCoach.Request(
+                        minutes,
+                        setOf("full gym"),
+                        level,
+                        style = Style.FOR_TIME,
+                    ),
                 )
-            for (block in race.definition().structure()!!.blocks.filter {
-                it.kind == WorkoutBlock.Kind.FOR_TIME
-            }) {
+            for (block in
+                race.definition().structure()!!.blocks.filter {
+                    it.kind == WorkoutBlock.Kind.FOR_TIME
+                }) {
                 val own = race.definition().slots().filter { it.id() in block.slotIds }
                 val likely = WorkoutDuration.blockSeconds(block.copy(seconds = null), own)
                 assertTrue(block.seconds!! >= likely && block.seconds!! <= likely * 4 / 3 + 30)
@@ -276,10 +293,12 @@ class WorkoutFormats041Test {
                         ),
                     )
                     .definition()
-            for (block in together.structure()!!.blocks.filter { it.kind == WorkoutBlock.Kind.EMOM }) {
+            for (block in
+                together.structure()!!.blocks.filter { it.kind == WorkoutBlock.Kind.EMOM }) {
                 assertFalse(block.alternating)
                 val own = together.slots().filter { it.id() in block.slotIds }
-                val one = block.copy(kind = WorkoutBlock.Kind.ROUNDS, rounds = 1, workSeconds = null)
+                val one =
+                    block.copy(kind = WorkoutBlock.Kind.ROUNDS, rounds = 1, workSeconds = null)
                 assertTrue(WorkoutDuration.blockSeconds(one, own) <= 48, "$own")
             }
         }

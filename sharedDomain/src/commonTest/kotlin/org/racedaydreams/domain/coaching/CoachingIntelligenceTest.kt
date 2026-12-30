@@ -231,7 +231,8 @@ class CoachingIntelligenceTest {
             for ((index, week) in weeks.withIndex()) {
                 val (km, long) = week
                 // The share, or a useful 16 km half-marathon long run within 45% of the week. Since
-                // 0.41 it may pass 16 km after the foundation, still within 45% and the phase's part
+                // 0.41 it may pass 16 km after the foundation, still within 45% and the phase's
+                // part
                 // of the 19 km ceiling.
                 val useful = if (index < weeks.size / 2) 19.0 * .9 else 19.0
                 if (long > 0 && km > 0)

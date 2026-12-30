@@ -999,6 +999,7 @@ fun SharedGymWorkoutScreen(
             onShowMore = model.substitutions::showMoreSubstitutions,
             onReplace = model.substitutions::replaceForToday,
             exerciseContext = formatExercise,
+            ownNames = state.exerciseNames,
         )
     }
 
@@ -1142,11 +1143,12 @@ private fun GymExercisePicker(
                 recent,
                 state.archivedExerciseIds,
                 state.excludedExerciseIds,
+                own = state.exerciseNames,
             )
         },
         state.excludedExerciseIds,
         onDismiss,
-        key = listOf(state.exercises, recent),
+        key = listOf(state.exercises, recent, state.exerciseNames),
         onChoose = onChoose,
     )
 }
@@ -1161,6 +1163,7 @@ internal fun chooserFindings(
     excluded: Set<String>,
     keep: List<String> = emptyList(),
     run: Boolean = true,
+    own: Map<String, List<String>> = emptyMap(),
 ): org.racedaydreams.coach.ExerciseFindings {
     val offered = ExerciseCatalog.selectable(exercises, favourites + recent + keep)
     val runRow =
@@ -1168,12 +1171,18 @@ internal fun chooserFindings(
             run && it.name().contains(query.trim(), true)
         }
     val found =
-        ExerciseSearch.search(offered, query, favourites, recent, archived).filter {
+        ExerciseSearch.find(offered, query, favourites, recent, archived, own).only {
             query.isNotBlank() || it.id() !in excluded
         }
-    val similar = ExerciseSearch.approximate(offered, query)
-    return if (runRow != null && similar) org.racedaydreams.coach.ExerciseFindings(listOf(runRow))
-    else org.racedaydreams.coach.ExerciseFindings(found + listOfNotNull(runRow), similar)
+    return when {
+        runRow == null -> org.racedaydreams.coach.ExerciseFindings(found)
+        found.similar -> org.racedaydreams.coach.ExerciseFindings(listOf(runRow))
+        else ->
+            org.racedaydreams.coach.ExerciseFindings(
+                found.rows.take(found.named) + runRow + found.rows.drop(found.named),
+                named = found.named + 1,
+            )
+    }
 }
 
 /** Entry label for the count, naming the counting rule ("per side", total pulls). */

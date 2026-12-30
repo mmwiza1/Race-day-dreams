@@ -187,4 +187,5 @@ private fun StrengthSavedNotice() {
         busy = s.busy,
         save = { model.strength.saveHistorical(it, done) },
         cancel = done,
+        ownNames = s.exerciseNames,
     )

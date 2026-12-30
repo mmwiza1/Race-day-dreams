@@ -177,10 +177,7 @@ object GymWorkoutAdapter {
         require(previous.actualSets().any { !it.actual().warmUp() }) {
             "This execution has no working evidence to repeat."
         }
-        val slots =
-            previous.slots().map {
-                it.copy(target = it.target()?.withoutLoadReference())
-            }
+        val slots = previous.slots().map { it.copy(target = it.target()?.withoutLoadReference()) }
         return PreparedWorkout(
             GymWorkoutDefinition(
                 workoutId,
@@ -231,9 +228,7 @@ object GymWorkoutAdapter {
         val slots =
             records
                 .flatMap { it.stations }
-                .map {
-                    it.copy(target = it.target()?.withoutLoadReference())
-                }
+                .map { it.copy(target = it.target()?.withoutLoadReference()) }
         return GymWorkoutDefinition(
             workoutId,
             1,

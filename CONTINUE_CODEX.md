@@ -22,7 +22,7 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 ## Current checkpoint — 0.41 Adaptive Coaching 2.0, in development
 
 - Branch `feature/0.41-adaptive-coaching`, one draft pull request. Start with `docs/adaptive-coaching-0.41/README.md`: it has the state of each checkpoint, the owner's three briefs, research, baseline, architecture.
-- **A to J are done; K1, exercise search, is next, then the rest of K.** Database 27, backup 20. See "As built in B" to "As built in J" in `ARCHITECTURE.md` there.
+- **A to J and K1, exercise search, are done; the rest of K is next.** Database 27, backup 20. See "As built in B" to "As built in K1" in `ARCHITECTURE.md` there.
 - Merge and publication as 0.41.0-test1 / 59 are authorised once the brief's requirements are met. Do not begin 0.42.
 - The update test starts from the published 0.40.0.
 

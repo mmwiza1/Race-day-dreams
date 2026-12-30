@@ -999,6 +999,7 @@ class SharedBackupEnvelopeTest {
             "strengthGoals" to 16,
             "structureTemplates" to 17,
             "trainingPlaces" to 20,
+            "exerciseNames" to 20,
         )
 
     @Before
@@ -1131,6 +1132,7 @@ class SharedBackupEnvelopeTest {
                 envelope(JSONObject(before).apply { remove("strengthGoals") }, 20),
                 envelope(JSONObject(before).apply { remove("structureTemplates") }, 20),
                 envelope(JSONObject(before).apply { remove("trainingPlaces") }, 20),
+                envelope(JSONObject(before).apply { remove("exerciseNames") }, 20),
             )
         for (bytes in bad) {
             assertTrue(runCatching { original.inspect(ByteArrayInputStream(bytes)) }.isFailure)

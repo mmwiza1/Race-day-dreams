@@ -20,6 +20,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.racedaydreams.domain.hyrox.RunSegment
+import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.StrengthExercise
 
 /** The host's small exercise picture, by exercise id; null draws rows without pictures. */
@@ -30,7 +31,35 @@ fun exerciseCount(count: Int, kind: String = ""): String =
     "$count ${if (kind.isEmpty()) "" else "$kind "}${if (count == 1) "exercise" else "exercises"}"
 
 /** What a search found; [similar] when nothing is spelled like the words typed. */
-class ExerciseFindings(val rows: List<StrengthExercise>, val similar: Boolean = false)
+class ExerciseFindings(
+    val rows: List<StrengthExercise>,
+    val similar: Boolean = false,
+    /** The first rows are called what was typed; the others are only related (0.41). */
+    val named: Int = rows.size,
+) {
+    constructor(found: ExerciseSearch.Found) : this(found.rows, found.similar, found.named)
+
+    val related: Int
+        get() = if (similar) 0 else rows.size - named
+}
+
+/** Between what is called that and what only has to do with it. */
+@Composable
+fun RelatedExercisesHeading(named: Int, related: Int, modifier: Modifier = Modifier) =
+    Column(modifier.fillMaxWidth().padding(vertical = CoachSpace.Related)) {
+        Text(
+            "Related: ${exerciseCount(related)}",
+            Modifier.testTag("related-exercises").semantics { heading() },
+            style = MaterialTheme.typography.titleMedium,
+        )
+        Text(
+            if (named == 0)
+                "No exercise has this name. These use some of the same words, equipment or muscles."
+            else "Other exercises with some of the same words, equipment or muscles.",
+            style = MaterialTheme.typography.bodyMedium,
+            color = MaterialTheme.colorScheme.onSurfaceVariant,
+        )
+    }
 
 /**
  * The one page on which an exercise is chosen, wherever that happens: logging, a live workout, the
@@ -93,7 +122,8 @@ fun ExerciseChooser(
                                 "${exerciseCount(found.rows.size)}. Recent and favourites come first."
                             found.similar ->
                                 "Nothing is spelled like that. ${exerciseCount(found.rows.size, "similar")}:"
-                            else -> exerciseCount(found.rows.size, "matching")
+                            found.named == 0 -> "No exercise is called that."
+                            else -> exerciseCount(found.named, "matching")
                         },
                         Modifier.fillMaxWidth()
                             .padding(vertical = CoachSpace.Tiny)
@@ -103,10 +133,15 @@ fun ExerciseChooser(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
-                items(found.rows, key = { it.id() }) { exercise ->
+                val row: @Composable (StrengthExercise) -> Unit = { exercise ->
                     ExerciseChoiceRow(exercise, exercise.id() in excluded) { onChoose(exercise) }
                     HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                 }
+                val first = found.rows.size - found.related
+                items(found.rows.take(first), key = { it.id() }) { row(it) }
+                if (found.related > 0)
+                    item(key = "related") { RelatedExercisesHeading(first, found.related) }
+                items(found.rows.drop(first), key = { it.id() }) { row(it) }
             }
         }
     }

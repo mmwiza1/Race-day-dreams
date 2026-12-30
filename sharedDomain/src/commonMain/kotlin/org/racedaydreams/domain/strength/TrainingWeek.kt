@@ -49,10 +49,13 @@ data class TrainingDay(
 ) {
     init {
         require(minutes == null || minutes in TrainingWeek.MINUTES) { TrainingWeek.MINUTES_WORDS }
-        require((placeId == null) == (placeName == null) && (placeId == null || equipment != null)) {
+        require(
+            (placeId == null) == (placeName == null) && (placeId == null || equipment != null)
+        ) {
             "A day at a place needs its name and equipment."
         }
-        if (placeId != null) TrainingPlace(placeId, placeName!!, TrainingPlace.Kind.OWN, equipment!!)
+        if (placeId != null)
+            TrainingPlace(placeId, placeName!!, TrainingPlace.Kind.OWN, equipment!!)
         requireApart(favour, spare)
     }
 

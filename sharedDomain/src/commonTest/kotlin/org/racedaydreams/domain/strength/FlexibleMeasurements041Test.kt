@@ -32,7 +32,8 @@ class FlexibleMeasurements041Test {
     @Test
     fun helpIsOnlyForBodyweightExercisesAndNeverBesideWeight() {
         assertTrue(
-            ExerciseMeasurements.Extra.ASSISTANCE in ExerciseMeasurements.extras(exercise("pull-up"))
+            ExerciseMeasurements.Extra.ASSISTANCE in
+                ExerciseMeasurements.extras(exercise("pull-up"))
         )
         for (id in listOf("weighted-pull-up", "bench-press", "plank")) {
             assertFalse(
@@ -74,17 +75,11 @@ class FlexibleMeasurements041Test {
                     "e",
                     4,
                     "pull-up",
-                    set(
-                        "e",
-                        9,
-                        SetMeasures(assistance = Assistance(Assistance.Kind.MACHINE, 20.0)),
-                    ),
+                    set("e", 9, SetMeasures(assistance = Assistance(Assistance.Kind.MACHINE, 20.0))),
                 ),
             )
         val best =
-            StrengthRecords.best(
-                    StrengthRecords.progression(sessions, at.plusSeconds(99 * 86400))
-                )
+            StrengthRecords.best(StrengthRecords.progression(sessions, at.plusSeconds(99 * 86400)))
                 .filter { it.key()!!.kind() == StrengthRecords.Kind.BODYWEIGHT_REPETITIONS }
                 .associate { it.key()!!.assistance()?.words() to it.value() }
         assertEquals(
@@ -131,26 +126,26 @@ class FlexibleMeasurements041Test {
     @Test
     fun mostInATimeAndATimeToFinishInReadPlainlyAndAreTimed() {
         val most = Target(2, null, null, null, null, null, 60, null, mostInSeconds = 40)
-        assertEquals(
-            "most reps in 40 seconds",
-            StrengthPrescriptionText.task(most, "push-up"),
-        )
+        assertEquals("most reps in 40 seconds", StrengthPrescriptionText.task(most, "push-up"))
         val within = Target(1, 100, 100, null, null, null, null, null, withinSeconds = 300)
         assertTrue("within 5 minutes" in StrengthPrescriptionText.task(within, "push-up"))
         assertTrue(
             StrengthPrescriptionText.instructions(Slot("s", exercise("push-up"), within, null))
                 .any { "Finish within 5 minutes" in it }
         )
-        val short = WorkoutDuration.estimatedMinutes(listOf(Slot("s", exercise("push-up"), most, null)))
+        val short =
+            WorkoutDuration.estimatedMinutes(listOf(Slot("s", exercise("push-up"), most, null)))
         val long =
             WorkoutDuration.estimatedMinutes(
-                listOf(
-                    Slot("s", exercise("push-up"), most.copy(mostInSeconds = 240), null)
-                )
+                listOf(Slot("s", exercise("push-up"), most.copy(mostInSeconds = 240), null))
             )
         assertTrue(long >= short + 5, "$short $long")
         val advice =
-            StrengthTargetProgression.review(Slot("s", exercise("push-up"), most, null), emptyList(), at)
+            StrengthTargetProgression.review(
+                Slot("s", exercise("push-up"), most, null),
+                emptyList(),
+                at,
+            )
         assertEquals(StrengthProgressionAdvisor.Action.HOLD, advice.action())
         assertNull(advice.proposedTarget())
     }
@@ -204,8 +199,7 @@ class FlexibleMeasurements041Test {
     @Test
     fun gettingReadyLeadsIntoTheExerciseFromTheMomentItEnded() {
         fun clock(ms: Long, epoch: String = "boot") = GymRestTimer.Clock(epoch, ms)
-        val ready =
-            GymRestTimer.start("w", "t", 10, clock(0), GymRestTimer.Purpose.READY, "slot")
+        val ready = GymRestTimer.start("w", "t", 10, clock(0), GymRestTimer.Purpose.READY, "slot")
         val late = ready.afterReady("u", 40, clock(15_000))
         assertEquals(GymRestTimer.Purpose.EXERCISE, late.purpose())
         assertEquals(35, late.secondsRemaining())

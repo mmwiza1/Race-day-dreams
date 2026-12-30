@@ -1336,6 +1336,7 @@ class TrainingPlaceSchemaTest(unittest.TestCase):
                 self.assertEqual(27,db.execute('PRAGMA user_version').fetchone()[0])
                 self.assertEqual([(1,75,1,1,0,1,None,None,None)] if has else [],db.execute('SELECT * FROM gym_rest_preferences').fetchall())
                 self.assertEqual(0,db.execute('SELECT COUNT(*) FROM training_places').fetchone()[0])
+                self.assertEqual(0,db.execute('SELECT COUNT(*) FROM exercise_names').fetchone()[0])
                 self.assertEqual([],db.execute('PRAGMA foreign_key_check').fetchall())
                 self.assertEqual('ok',db.execute('PRAGMA integrity_check').fetchone()[0]);db.close()
     def test_failed_migration_keeps_schema_twenty_six(self):

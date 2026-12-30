@@ -145,7 +145,7 @@ internal object ProgrammeSlots {
             "side-lying-hip-abduction",
             "lateral-squat-walk",
         )
-    private val biceps = 
+    private val biceps =
         listOf("dumbbell-curl", "hammer-curl", "cable-curl", "barbell-curl", "banded-curl")
     private val triceps =
         listOf("triceps-pressdown", "rope-pressdown", "dumbbell-overhead-extension")
@@ -335,11 +335,11 @@ internal object ProgrammeSlots {
                             settings.sessionMinutes() <= 20 &&
                                 sessionOrdinal % 2 == if (powerSlot != null) 0 else 1
                         val jumpsOnly =
-                            powerSlot != null &&
-                                settings.sessionMinutes() <= ProgrammeTime.SHORT
+                            powerSlot != null && settings.sessionMinutes() <= ProgrammeTime.SHORT
                         listOfNotNull(
                             powerSlot,
-                            // Ten or fifteen minutes hold jumps and one lift: then the upper body goes first.
+                            // Ten or fifteen minutes hold jumps and one lift: then the upper body
+                            // goes first.
                             shortLower.takeIf { !jumpsOnly },
                             if (pullFirst) firstPull else firstPush,
                             shortLower.takeIf { jumpsOnly },

@@ -85,6 +85,9 @@ interface CoachSnapshotSources {
 
     fun exerciseChoices(): List<SqliteStrengthChoices.Choice>
 
+    /** The athlete's own names for exercises (0.41). */
+    fun exerciseNames(): Map<String, List<String>> = emptyMap()
+
     fun exerciseExclusions(): List<ExerciseExclusionRepository.Exclusion>
 
     fun acknowledgedPbs(): Set<String>

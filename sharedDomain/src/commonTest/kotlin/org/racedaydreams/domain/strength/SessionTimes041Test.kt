@@ -20,27 +20,27 @@ class SessionTimes041Test {
         equipment: Set<ExerciseMetadata.Equipment> = gym,
         week: TrainingWeek? = null,
         priority: GymProgramme.Priority = GymProgramme.Priority.STRENGTH_FIRST,
-    ) =
-        StrengthProgramme.Settings(goal, priority, level, days.toSet(), 3, minutes, equipment, week)
+    ) = StrengthProgramme.Settings(goal, priority, level, days.toSet(), 3, minutes, equipment, week)
 
     private fun programme(settings: StrengthProgramme.Settings) =
-        StrengthProgrammeGenerator().generate(
-            StrengthProgrammeGenerator.Request(
-                "p",
-                at,
-                "Times",
-                settings,
-                start,
-                4,
-                null,
-                PrimaryFocus.STRENGTH,
-                emptySet(),
-                null,
-                emptySet(),
-                emptySet(),
-                false,
+        StrengthProgrammeGenerator()
+            .generate(
+                StrengthProgrammeGenerator.Request(
+                    "p",
+                    at,
+                    "Times",
+                    settings,
+                    start,
+                    4,
+                    null,
+                    PrimaryFocus.STRENGTH,
+                    emptySet(),
+                    null,
+                    emptySet(),
+                    emptySet(),
+                    false,
+                )
             )
-        )
 
     private fun areas(workout: GymWorkoutDefinition) = MuscleWishes.coverage(workout).first.toSet()
 
@@ -52,28 +52,41 @@ class SessionTimes041Test {
         }
         val legs = setOf(BodyArea.QUADS, BodyArea.GLUTES, BodyArea.HAMSTRINGS)
         val upper = setOf(BodyArea.CHEST, BodyArea.SHOULDERS, BodyArea.UPPER_BACK, BodyArea.LATS)
-        for (minutes in (10..60 step 5) + listOf(17, 75, 90, 150, 180)) for (goal in Goal.entries) for (level in
-            GymProgramme.Experience.entries) for (equipment in listOf(gym, emptySet())) {
+        for (minutes in (10..60 step 5) + listOf(17, 75, 90, 150, 180)) for (goal in
+            Goal.entries) for (level in GymProgramme.Experience.entries) for (equipment in
+            listOf(gym, emptySet())) {
             val made = programme(settings(minutes, goal, level, equipment))
             for (w in made.workouts()) {
-                val label = "$minutes $goal $level ${equipment.size} ${w.definition().slots().map { it.exercise().id() }}"
+                val label =
+                    "$minutes $goal $level ${equipment.size} ${w.definition().slots().map { it.exercise().id() }}"
                 val slots = w.definition().slots()
                 check(w.estimatedMinutes() <= minutes, "$label ${w.estimatedMinutes()}")
-                check(w.estimatedMinutes() == WorkoutDuration.estimatedMinutes(slots, minutes), "estimate $label")
+                check(
+                    w.estimatedMinutes() == WorkoutDuration.estimatedMinutes(slots, minutes),
+                    "estimate $label",
+                )
                 check(slots.size >= 2, label)
                 // Said whenever clearly less than the time is used; never filled up with more.
                 if (w.estimatedMinutes() * 100 < minutes * 85)
-                    check("of $minutes minutes" in w.notes().orEmpty() || "week" in w.notes().orEmpty().lowercase(), "$label ${w.notes()}")
+                    check(
+                        "of $minutes minutes" in w.notes().orEmpty() ||
+                            "week" in w.notes().orEmpty().lowercase(),
+                        "$label ${w.notes()}",
+                    )
                 if (minutes <= 15 && goal != Goal.MOBILITY) {
                     check(areas(w.definition()).any { it in legs || it in upper }, label)
                     check(slots.none { ProgrammeTime.barbell(it.exercise().id()!!) }, label)
                 }
             }
             // Over the week a short programme still trains legs and upper body.
-            // Balance is legs and trunk, and climbing support is the upper body, when time is short.
+            // Balance is legs and trunk, and climbing support is the upper body, when time is
+            // short.
             if (minutes <= 15 && goal != Goal.BALANCE && goal != Goal.SUPPORT_CLIMBING) {
                 val week = made.workouts().take(3).flatMap { areas(it.definition()) }.toSet()
-                check(week.any { it in legs } && week.any { it in upper }, "$minutes $goal $level $week")
+                check(
+                    week.any { it in legs } && week.any { it in upper },
+                    "$minutes $goal $level $week",
+                )
             }
         }
         assertEquals(emptyList(), wrong.distinct().take(25))
@@ -102,11 +115,16 @@ class SessionTimes041Test {
     @Test
     fun lessTimeTodayKeepsTheBigExercisesAndThePlannedTargets() {
         val planned = programme(settings(60, Goal.STRENGTH)).workouts()[5].definition()
-        val same = TodayWorkout.within(TodayWorkout.Result(planned, emptyList(), planned.slots().size), 90)
+        val same =
+            TodayWorkout.within(TodayWorkout.Result(planned, emptyList(), planned.slots().size), 90)
         assertEquals(planned, same.definition)
         var before = Int.MAX_VALUE
         for (minutes in listOf(45, 30, 25, 20, 15, 10)) {
-            val today = TodayWorkout.within(TodayWorkout.Result(planned, emptyList(), planned.slots().size), minutes)
+            val today =
+                TodayWorkout.within(
+                    TodayWorkout.Result(planned, emptyList(), planned.slots().size),
+                    minutes,
+                )
             assertTrue(today.minutes!! <= minutes)
             val slots = today.definition.slots()
             // The first lift is what the day is about.
@@ -148,10 +166,14 @@ class SessionTimes041Test {
     fun timedBlocksAreNeverSquashed() {
         val made =
             ConditioningCoach.suggest(
-                "c",
-                at,
-                ConditioningCoach.Request(60, setOf("full gym"), GymProgramme.Experience.INTERMEDIATE),
-            )
+                    "c",
+                    at,
+                    ConditioningCoach.Request(
+                        60,
+                        setOf("full gym"),
+                        GymProgramme.Experience.INTERMEDIATE,
+                    ),
+                )
                 .definition()
         val problem =
             assertFailsWith<IllegalArgumentException> {

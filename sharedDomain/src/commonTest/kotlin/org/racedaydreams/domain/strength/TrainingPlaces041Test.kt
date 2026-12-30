@@ -17,8 +17,7 @@ class TrainingPlaces041Test {
     private val days = setOf(DayOfWeek.MONDAY, DayOfWeek.WEDNESDAY, DayOfWeek.FRIDAY)
 
     private fun place(name: String, equipment: Set<Equipment>) =
-        TrainingDay()
-            .at(TrainingPlace(name.lowercase(), name, TrainingPlace.Kind.OWN, equipment))
+        TrainingDay().at(TrainingPlace(name.lowercase(), name, TrainingPlace.Kind.OWN, equipment))
 
     private fun settings(
         equipment: Set<Equipment>,
@@ -41,25 +40,26 @@ class TrainingPlaces041Test {
         history: List<StrengthSession> = emptyList(),
         goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
     ) =
-        StrengthProgrammeGenerator().generate(
-            StrengthProgrammeGenerator.Request(
-                "p",
-                at,
-                "Three places",
-                settings,
-                start,
-                8,
-                null,
-                PrimaryFocus.STRENGTH,
-                emptySet(),
-                null,
-                emptySet(),
-                emptySet(),
-                false,
-                goals = goals,
-                history = history,
+        StrengthProgrammeGenerator()
+            .generate(
+                StrengthProgrammeGenerator.Request(
+                    "p",
+                    at,
+                    "Three places",
+                    settings,
+                    start,
+                    8,
+                    null,
+                    PrimaryFocus.STRENGTH,
+                    emptySet(),
+                    null,
+                    emptySet(),
+                    emptySet(),
+                    false,
+                    goals = goals,
+                    history = history,
+                )
             )
-        )
 
     private fun ids(workout: StrengthProgramme.Workout) =
         workout.definition().slots().map { it.exercise().id()!! }
@@ -187,7 +187,12 @@ class TrainingPlaces041Test {
         assertTrue("banded-pause-squat" !in gymIds)
     }
 
-    private fun session(id: String, day: Long, exercise: String, sets: List<StrengthSession.SetEntry>) =
+    private fun session(
+        id: String,
+        day: Long,
+        exercise: String,
+        sets: List<StrengthSession.SetEntry>,
+    ) =
         StrengthSession(
             id,
             at.plusSeconds(day * 86400),
@@ -196,23 +201,26 @@ class TrainingPlaces041Test {
             null,
             "",
             listOf(
-                StrengthSession.ExerciseSets(ExerciseCatalog.definition(exercise)!!.exercise(), sets)
+                StrengthSession.ExerciseSets(
+                    ExerciseCatalog.definition(exercise)!!.exercise(),
+                    sets,
+                )
             ),
         )
 
     private fun sets(id: String, reps: Int, band: String? = null, helped: Boolean = false) =
         (1..3).map {
             StrengthSession.SetEntry.measured(
-                "$id-$it",
-                reps,
-                0.0,
-                8.0,
-                false,
-                null,
-                null,
-                null,
-                if (helped) SetMeasures(assistance = Assistance(Assistance.Kind.BAND)) else null,
-            )
+                    "$id-$it",
+                    reps,
+                    0.0,
+                    8.0,
+                    false,
+                    null,
+                    null,
+                    null,
+                    if (helped) SetMeasures(assistance = Assistance(Assistance.Kind.BAND)) else null,
+                )
                 .withDetails(band, false, null, null)
         }
 
@@ -231,11 +239,16 @@ class TrainingPlaces041Test {
         assertTrue(easy.isNotEmpty())
         assertTrue(easy.all { it.target()!!.referenceLoadKg() == null })
         for (hard in
-            listOf(planned(6), planned(11, helped = true), planned(11, kit = setOf(Equipment.PULL_UP_BAR)))) {
+            listOf(
+                planned(6),
+                planned(11, helped = true),
+                planned(11, kit = setOf(Equipment.PULL_UP_BAR)),
+            )) {
             assertTrue(hard.none { it.exercise().id() == "weighted-pull-up" })
             assertTrue(hard.any { it.exercise().id() == "pull-up" })
         }
-        val records = StrengthRecords.progression(listOf(session("a", 0, "pull-up", sets("a", 11))), at)
+        val records =
+            StrengthRecords.progression(listOf(session("a", 0, "pull-up", sets("a", 11))), at)
         assertTrue(records.none { "weighted-pull-up" in it.toString() })
     }
 
@@ -251,7 +264,11 @@ class TrainingPlaces041Test {
                     20,
                     null,
                     null,
-                    GymWorkoutDefinition.EffortRange(GymWorkoutDefinition.EffortScale.RPE, 7.0, 8.0),
+                    GymWorkoutDefinition.EffortRange(
+                        GymWorkoutDefinition.EffortScale.RPE,
+                        7.0,
+                        8.0,
+                    ),
                     60,
                     null,
                 ),

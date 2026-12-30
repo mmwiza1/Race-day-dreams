@@ -49,6 +49,7 @@ class UserBackupDataJsonTest {
             "strengthGoals" to 16,
             "structureTemplates" to 17,
             "trainingPlaces" to 20,
+            "exerciseNames" to 20,
         )
 
     @Test

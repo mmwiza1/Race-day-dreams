@@ -115,6 +115,35 @@ class SqliteStrengthChoices(private val database: SqlDatabase) {
         }
     }
 
+    /** 0.41: the athlete's own names, by exercise (schema 27). */
+    fun names(): Map<String, List<String>> =
+        database
+            .query("SELECT exercise_id,name FROM exercise_names ORDER BY rowid")
+            .groupBy({ it[0].sqlText() }, { it[1].sqlText() })
+
+    fun saveNames(exerciseId: String, names: List<String>) =
+        database.transaction {
+            database.execute(
+                "DELETE FROM exercise_names WHERE exercise_id=?",
+                listOf(SqlValue.Text(exerciseId)),
+            )
+            writeNames(exerciseId, names)
+        }
+
+    fun replaceNamesFromBackup(names: Map<String, List<String>>) =
+        database.transaction {
+            database.execute("DELETE FROM exercise_names")
+            names.forEach(::writeNames)
+        }
+
+    private fun writeNames(exerciseId: String, names: List<String>) =
+        names.forEach {
+            database.execute(
+                "INSERT INTO exercise_names(exercise_id,name) VALUES(?,?)",
+                listOf(SqlValue.Text(exerciseId), SqlValue.Text(it)),
+            )
+        }
+
     fun acknowledged(): Set<String> =
         database
             .query("SELECT id FROM pb_acknowledgements ORDER BY id")

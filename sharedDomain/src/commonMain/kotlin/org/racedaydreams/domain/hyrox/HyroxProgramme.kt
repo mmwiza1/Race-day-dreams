@@ -659,9 +659,7 @@ object HyroxProgramme {
             workout.definition().slots().map { slot ->
                 var target = slot.target() ?: return@map slot
                 while (target.sets() > 2) target = target.oneSetFewer()
-                if (target == slot.target()) slot
-                else
-                    slot.copy(target = target)
+                if (target == slot.target()) slot else slot.copy(target = target)
             }
         if (slots == workout.definition().slots()) return null
         return StrengthProgramme.Workout(

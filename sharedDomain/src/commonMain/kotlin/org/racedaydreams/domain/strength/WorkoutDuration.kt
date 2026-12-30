@@ -38,12 +38,13 @@ object WorkoutDuration {
         maxOf(1, (slots.sumOf(::slotSeconds) + ProgrammeTime.warmUpSeconds(length) + 30) / 60)
 
     /**
-     * 0.41: the session length whose warm-up belongs to [work]. Ten minutes of content
-     * have a short warm-up even when more time was asked for, so every screen names one time.
+     * 0.41: the session length whose warm-up belongs to [work]. Ten minutes of content have a short
+     * warm-up even when more time was asked for, so every screen names one time.
      */
     internal fun warmUpLength(work: Int, requested: Int?): Int {
         val natural = lengthOf(work)
-        return if (requested == null || natural <= ProgrammeTime.SHORTEST) minOf(natural, requested ?: natural)
+        return if (requested == null || natural <= ProgrammeTime.SHORTEST)
+            minOf(natural, requested ?: natural)
         else requested
     }
 

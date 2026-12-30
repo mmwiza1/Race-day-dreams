@@ -77,6 +77,10 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
                 "trainingPlaces",
                 TrainingWeekJson.element(SqliteTrainingPlaces(database).all()),
             )
+            section(
+                "exerciseNames",
+                ExerciseNamesJson.element(SqliteStrengthChoices(database).names()),
+            )
             val root = JsonObject(values)
             require(JsonText.bytes(root) <= BackupEnvelopeJson.MAX_BYTES) {
                 "Complete app backup exceeds 32 MiB."
