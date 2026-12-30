@@ -67,7 +67,7 @@ workflows to one commit, so that run cannot reuse older evidence.
 | Run | Commit | Result |
 | --- | --- | --- |
 | 52654470934 | `c2845ba84` | Ran as a draft. One domain test expected an older sentence; corrected |
-| 52657439161 | `77da56f48` | Android 9 and 16: one outdated picture test. Android 15: seven. Three scrolled the sideways run cards instead of the page; four did not expect 0.40 to reopen an unfinished programme preview. Test steps corrected, no check removed |
+| 52657439161 | `77da56f48` | Android 9 and 16: one outdated picture test. Android 15: seven. Three scrolled the sideways run cards instead of the page; four did not expect 0.40 to reopen an unfinished programme preview. Test steps corrected, no check removed. **Both iPhone jobs passed** and are reused, because only Android tests and documents changed after them |
 
 For the next release: run the picture tour (`CoachingScreenshotTest`) before marking a pull request ready. The draft checks leave it out.
 
