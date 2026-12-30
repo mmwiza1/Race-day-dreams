@@ -14,7 +14,7 @@
 | H Plan links, recovery, duplicates, writing back | Done |
 | I Screens and settings | Done; its screen test runs in K |
 | J Release management | Done: [what 0.41 cost and what changed](EFFICIENCY.md) |
-| K Assurance and publication | In progress |
+| K Assurance and publication | [Checked and written up](ASSURANCE.md); release checks and publication next |
 
 ## 0.41, set right
 

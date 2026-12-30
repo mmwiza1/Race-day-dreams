@@ -1,7 +1,7 @@
 # Outstanding
 
 **The one list of what is still open.** Other pages keep the history; this one says what is true now. A line leaves only when its last column is met, with a link to the proof in [RECORD.md](RECORD.md).
-Last changed: 30 December 2026, after 0.41.0-test1 / 59 was published.
+Last changed: 30 December 2026, for 0.42.0-test1 / 60.
 
 **A missing picture is never a passed check.** iPhone pages without a picture, and charts nobody has seen, count as *not verified* in every report and score, even when shared tests pass or Android looks right.
 
@@ -10,7 +10,6 @@ Last changed: 30 December 2026, after 0.41.0-test1 / 59 was published.
 | ID | What | Weight | Release | Closed when |
 | --- | --- | --- | --- | --- |
 | **OUT-02** | **iPhone run charts were never seen.** The pictures show the headings of Pace, Heart rate and Elevation; the charts are below the edge. Nor is there a picture of the route in pace colours or of the Dream Route card. Shared tests pass **In 0.41:** the three iPhone charts were seen in light and read right (run 52769785122). A recorded route, plain and by pace, and a chart in dark were seen in run 52805290872. The pace chart at the largest text reads right (run 52827311827). **Still not seen: the Dream Route card on iPhone** (off until chosen in Settings; 0.41 did not change it). `k041-route.txt` is ready for it; no session is started for this one picture | Low | The next ordinary iPhone run | Pictures of the three charts, a recorded route by pace and the Dream Route card, in light, dark and largest text; one chart touched and read |
-| **OUT-07** | **A first 5K plan can stop short of the time the race takes (C1-05).** A complete beginner reaches 24 minutes in eight weeks; many need 35 to 45 minutes for 5 km. Planned for 0.41, not done and noticed after publication | Medium | **0.42**, moved by the owner; no 0.41.1 | One session, walking included, comes near the expected time, or the plan says plainly what it leads to. Shown in a simulation, after a look at the research |
 | **OUT-04** | The recorded GPS run was tried on an earlier 0.40 build (run 52650596077), not on the published file | Low | A real phone | Phone checks C1 and C2 on the published app |
 | **OUT-05** | Reading a long plan with VoiceOver (C1-34). The cause is guarded and tested, but not tried on a real iPhone | High if it fails | A real iPhone | Phone check I7, ten times without closing |
 
@@ -19,6 +18,7 @@ Last changed: 30 December 2026, after 0.41.0-test1 / 59 was published.
 | ID | What | Closed when |
 | --- | --- | --- |
 | **REL-01** | Health Connect, Samsung Health and Apple Health with real data | [Checklist](campaign-001/DEVICE_CHECKLIST.md) A2 to A7, I8 |
+| **G1 to G10** | Gym workouts from a real watch (0.42). Tested only with invented records | [Checklist](campaign-001/DEVICE_CHECKLIST.md#d2-gym-workouts-from-the-watch) D2 |
 | **REL-02** | Timers, notifications, widgets, battery, long recordings. From 0.41 also the get-ready, exercise and block timers: sound, vibration and locked screen | Checklist A8 to A13, B, C, D, I3 to I5; the timer checks are added with 0.41 |
 | **REL-04** | **GPS recording, normally and while saving power. Required before any public release**, see below | Checklist C1 to C8 on Android; I4, I9 and I10 on iPhone |
 | | Restoring a whole history on iPhone | Checklist I6 |
@@ -26,6 +26,8 @@ Last changed: 30 December 2026, after 0.41.0-test1 / 59 was published.
 ## Planned work
 
 The findings of campaign 001 that remain are listed once, with their release, in the [roadmap](../reliability-0.40/ROADMAP.md#findings-left-after-040). REL-03, tests that fail now and then, is watched at every release.
+
+**Moved past 0.42 by the owner on 30 December 2026:** C1-09, known security notices in tools that only run on build machines, waits for a build tool update of its own. C1-30, the Overhead Dumbbell Lunge picture with two dumbbells instead of one, waits for the next approved pictures.
 
 ## Being watched
 

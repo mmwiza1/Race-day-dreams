@@ -1,6 +1,6 @@
 # Checks only a phone can do
 
-For the newest published version, now 0.40.0-test1 / 58. What each line closes: [outstanding](../OUTSTANDING.md). **Before you start:** make a complete backup (Settings, Data and storage) and keep it outside the app. If something goes wrong, export diagnostics straight away and note the time.
+For the newest published version, now 0.42.0-test1 / 60. What each line closes: [outstanding](../OUTSTANDING.md). **Before you start:** make a complete backup (Settings, Data and storage) and keep it outside the app. If something goes wrong, export diagnostics straight away and note the time.
 **Checks marked ⚠ delete or replace data.** Do them with throwaway data where you can: a second phone, or a phone where the app holds nothing you want to keep. If you must use your own, first make the complete backup, copy it off the phone, and look at the number of workouts and runs in it.
 Do not post pictures or diagnostics with your own health data in this public repository.
 
@@ -59,6 +59,23 @@ Do not post pictures or diagnostics with your own health data in this public rep
 | D2 | Imports after a restart and after a Health Connect update | Correct, no doubles |
 | D3 | A strength goal for three or four weeks | Steps up only after complete sets |
 | D4 | The plan after a missed week | An easier return, offered and not forced |
+
+### D2. Gym workouts from the watch
+
+New in 0.42, about ten minutes at home after a normal gym session. Samsung Health must be allowed to write to Health Connect (Samsung Health, Settings, Health Connect).
+
+| # | Do | Expect | Keep |
+| ---: | --- | --- | --- |
+| G1 | Record a gym session on the Galaxy Watch, for example "Weight machines" or "Circuit training" | The watch saves it | The name of the kind you chose |
+| G2 | Open Samsung Health on the phone and wait until the session is there | Same length | |
+| G3 | In the app: Settings, Health and recovery, Gym workouts, turn on, allow | The session appears once. If not, wait five minutes and import again | Picture; **diagnostics if it does not appear** |
+| G4 | Open it. Look at length, heart rate and calories | Same as in Samsung Health. What is missing is left out, never 0 | What is missing |
+| G5 | Add the exercises with sets, repetitions and weight. Close the app halfway once | The form carries on where you were | |
+| G6 | Link it to the planned workout, if there is one | Linked. The planned exercises are not marked as done | |
+| G7 | Import again | Still one workout, with your sets | |
+| G8 | Look at the exercise in Progress | Sets and a new best where there is one | |
+| G9 | Close the app completely, open it again; the next day once more | Everything is still there | |
+| G10 | Finish a workout inside the app while the watch records too | A question whether both are the same, not two workouts | Picture of the question |
 
 ## Timers of 0.41, on Android and on iPhone
 

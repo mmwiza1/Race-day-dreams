@@ -108,7 +108,8 @@ Settings already leads to the catalogue it will extend, so no second library is 
 | Finding | Release |
 | --- | --- |
 | C1-01, 02, 03, 07, 15, 16, 27, 28, 33 | Done in 0.41, published 30 December 2026 |
-| C1-05, a first 5K plan stops short of the time the race takes | **Not done in 0.41.** Moved to 0.42 by the owner |
-| C1-08, 09, 20, 30 | 0.42 |
+| C1-05, a first 5K plan stops short of the time the race takes | Done in 0.42 |
+| C1-08, 20 | Done in 0.42 |
+| C1-09, 30 | Moved past 0.42 by the owner, 30 December 2026: a build tool update, and the next approved pictures |
 | REL-01, REL-02, REL-04 | A real phone. REL-04, GPS also while saving power, is required before any public release |
 | REL-03 | Watched at every release |
