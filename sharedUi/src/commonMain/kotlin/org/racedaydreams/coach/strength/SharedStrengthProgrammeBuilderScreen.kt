@@ -650,6 +650,14 @@ private fun ProgrammeSettingsDialog(
                         minutes.toIntOrNull()
                             ?: throw IllegalArgumentException("Enter a whole session length."),
                         equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
+                        weekAt(
+                            draft.settings().week(),
+                            days.map(presentation.weekday).toSet(),
+                            draft.settings().week()?.days.orEmpty().mapNotNull { (day, own) ->
+                                own.placeId?.let { "${day.name}=$it" }
+                            },
+                            emptyList(),
+                        ),
                     ),
                 )
             }

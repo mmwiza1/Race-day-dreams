@@ -81,6 +81,13 @@ data class PartEntry(
     val outcome: BlockPart.Outcome = BlockPart.Outcome.COMPLETED,
 )
 
+/** A preview only: starting it changes neither the programme nor any place. */
+data class Elsewhere(
+    val sessionId: String,
+    val planned: GymWorkoutDefinition,
+    val result: TodayWorkout.Result,
+)
+
 data class GymNowState(
     val restPreferences: GymRestTimer.Preferences = GymRestTimer.Preferences.defaults(),
     val restTimer: GymRestTimer? = null,
@@ -107,6 +114,8 @@ data class GymNowState(
     val generatedMissingGoals: List<MissingGoal> = emptyList(),
     /** 0.36 (UX-11): what a new suggestion can start from, and where that came from. */
     val suggested: SuggestedSetup = SuggestedSetup(),
+    /** 0.41: a planned workout as it would be with other equipment today. */
+    val elsewhere: Elsewhere? = null,
     val finishEarlyRequired: Boolean = false,
     val substitution: GymSwapState? = null,
     val association: GymAssociationCoordinator.View? = null,

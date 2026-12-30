@@ -460,6 +460,115 @@ class CriticalJourneysTest {
         assertEquals(third.id(), restored.state.programme!!.id())
     }
 
+    /**
+     * 0.41: gym on one day and a park on the other, then one gym workout done in a hotel room. The
+     * programme, the places and every other day stay as they were.
+     */
+    @Test
+    fun aProgrammeTrainsInTwoPlacesAndOneWorkoutSomewhereElse() {
+        val app = App()
+        app.act { app.model.refresh() }
+        val planner = planner(app)
+        val gym =
+            TrainingPlace(
+                "gym",
+                "City gym",
+                TrainingPlace.Kind.GYM,
+                ExerciseMetadata.Equipment.entries.toSet(),
+            )
+        val park =
+            TrainingPlace(
+                "park",
+                "River park",
+                TrainingPlace.Kind.PARK,
+                setOf(ExerciseMetadata.Equipment.PULL_UP_BAR),
+            )
+        val added = mutableListOf<TrainingPlace>()
+        for (place in listOf(gym, park)) planner.places.save(
+            place.id,
+            place.name,
+            place.kind,
+            place.equipment,
+            added::add,
+        )
+        runBlocking { withTimeout(20_000) { while (added.size < 2) delay(5) } }
+        assertEquals(setOf(gym, park), planner.places.state.value.places.toSet())
+
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        val settings =
+            StrengthProgramme.Settings(
+                GymProgramme.Goal.GENERAL,
+                GymProgramme.Priority.STRENGTH_FIRST,
+                GymProgramme.Experience.INTERMEDIATE,
+                days,
+                2,
+                45,
+                gym.equipment,
+                weekAt(null, days, listOf("THURSDAY=park"), planner.places.state.value.places),
+            )
+        val draft =
+            settle(planner) { generate("Two places", today(), 4, settings, null, false, {}) }.draft!!
+        settle(planner) { activate(draft, "accept", {}) }
+        fun stored() =
+            app.programmes.currentReference()!!.let {
+                app.programmes.programme(it.id(), it.revision())!!
+            }
+        val before = stored()
+        assertEquals(settings, before.settings())
+        fun fits(
+            slots: List<GymWorkoutDefinition.Slot>,
+            equipment: Set<ExerciseMetadata.Equipment>,
+        ) =
+            slots.all {
+                ExerciseMetadataCatalog.require(it.exercise().id()!!).equipment().availableWith(equipment)
+            }
+        val outside = before.workouts().filter { it.date().dayOfWeek == DayOfWeek.THURSDAY }
+        assertEquals(4, outside.size)
+        assertTrue(outside.all { fits(it.definition().slots(), park.equipment) })
+
+        val monday = before.workouts().first { it.date().dayOfWeek == DayOfWeek.MONDAY }
+        val hotel = setOf(ExerciseMetadata.Equipment.DUMBBELLS)
+        assertFalse(fits(monday.definition().slots(), hotel))
+        app.act { app.model.refresh() }
+        app.act { app.model.previewElsewhere(monday.id()!!, hotel) }
+        val preview = app.state.elsewhere!!
+        assertTrue(preview.result.changes.isNotEmpty())
+        assertNull(app.state.view?.observed(), "A preview starts nothing")
+        app.act { app.model.startPlanned(monday.id()!!, preview) {} }
+        assertNull(app.state.elsewhere)
+        assertEquals(GymExecution.Origin.PLANNED, app.execution.origin())
+        assertTrue(fits(app.execution.slots(), hotel))
+        assertEquals(preview.planned, app.execution.prescription(), "The plan itself is kept")
+
+        // The changed workout is what a restart brings back, and what is finished.
+        process = "after-restart"
+        val again = App(app.db)
+        again.act { again.model.refresh() }
+        again.act { again.model.recover(again.gym.unfinished().single().id()!!) {} }
+        again.act { again.model.resume() }
+        assertTrue(fits(again.execution.slots(), hotel))
+        val loaded =
+            again.execution.slots().first { it.exercise().measurement().usesLoad() }
+        again.act { again.model.select(loaded.id()) }
+        again.act { again.model.updateForm { it.copy(kilograms = "12", repetitions = "10") } }
+        again.act { again.model.saveSet() }
+        seconds += 1800
+        again.act { again.model.finish(true) }
+        again.act { again.model.refresh() }
+        assertTrue(monday.id() in again.state.completedProgrammeSessions)
+        assertEquals(before, stored())
+
+        // Taking the park away leaves the programme's own copy.
+        var gone = false
+        planner.places.remove("park") { gone = true }
+        runBlocking { withTimeout(20_000) { while (!gone) delay(5) } }
+        assertEquals(before, stored())
+        assertEquals(
+            settings.week(),
+            weekAt(settings.week(), days, listOf("THURSDAY=park"), listOf(gym)),
+        )
+    }
+
     private fun planner(app: App): SharedStrengthGenerationCoordinator {
         val retained = arrayOfNulls<String>(1)
         return SharedStrengthGenerationCoordinator(

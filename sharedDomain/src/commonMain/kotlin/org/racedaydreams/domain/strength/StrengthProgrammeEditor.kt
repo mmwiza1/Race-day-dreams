@@ -243,7 +243,8 @@ object StrengthProgrammeEditor {
             from.exercise() == context.original() &&
                 context.goal() == programme.settings().goal() &&
                 context.experience() == programme.settings().experience() &&
-                context.availableEquipment() == programme.settings().equipment()
+                context.availableEquipment() ==
+                    programme.settings().on(original.date().getDayOfWeek()).equipment()
         ) {
             "Review alternatives using the programme's current context."
         }

@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.strength
 
+import kotlin.jvm.JvmOverloads
 import org.racedaydreams.domain.coaching.Immutable
 
 /**
@@ -175,7 +176,12 @@ data class ExerciseMetadata(
         HURDLES(EquipmentGroup.OTHER, specialistOnly = true),
         FIXED_HANDHOLD(EquipmentGroup.OTHER, specialistOnly = true),
         FIXED_COUNTER(EquipmentGroup.OTHER, specialistOnly = true),
-        TOWEL(EquipmentGroup.OTHER, specialistOnly = true);
+        TOWEL(EquipmentGroup.OTHER, specialistOnly = true),
+        // 0.41: kinds of band. RESISTANCE_BAND stays "a band of any kind", so a broad label or an
+        // older choice keeps its meaning and never claims to know which kind there is.
+        LONG_BAND(EquipmentGroup.RESISTANCE_BANDS, specialistOnly = true),
+        MINI_BAND(EquipmentGroup.RESISTANCE_BANDS, specialistOnly = true),
+        TUBE_BAND(EquipmentGroup.RESISTANCE_BANDS, specialistOnly = true);
 
         fun group(): EquipmentGroup = equipmentGroup
 
@@ -195,7 +201,13 @@ data class ExerciseMetadata(
         }
     }
 
-    data class EquipmentRequirement(private var alternatives: List<Set<Equipment>>?) {
+    data class EquipmentRequirement
+    @JvmOverloads
+    constructor(
+        private var alternatives: List<Set<Equipment>>?,
+        /** 0.41: kinds of band that suit this exercise where a setup asks for a band. */
+        private val bands: Set<Equipment> = emptySet(),
+    ) {
         init {
             require(alternatives != null && alternatives!!.isNotEmpty()) {
                 "At least one complete equipment setup is required."
@@ -221,7 +233,29 @@ data class ExerciseMetadata(
             if (available == null) throw NullPointerException("available equipment")
             for (item in available) if (item == null)
                 throw IllegalArgumentException("Equipment must be known.")
-            return alternatives!!.any { available.containsAll(it) }
+            val kit = kit(available)
+            return alternatives!!.any { kit.containsAll(it) }
+        }
+
+        fun bands(): Set<Equipment> = bands
+
+        /**
+         * [available], counting a named band of a suitable kind as the band a setup asks for, and a
+         * dumbbell or kettlebell that a belt can carry as its plate.
+         */
+        fun kit(available: Set<Equipment>): Set<Equipment> {
+            val band = bands.any { it in available }
+            val onBelt =
+                Equipment.DIP_BELT in available &&
+                    (Equipment.DUMBBELLS in available || Equipment.KETTLEBELLS in available) &&
+                    alternatives!!.any { Equipment.DIP_BELT in it }
+            return if (!band && !onBelt) available
+            else
+                available +
+                    listOfNotNull(
+                        Equipment.RESISTANCE_BAND.takeIf { band },
+                        Equipment.WEIGHT_PLATE.takeIf { onBelt },
+                    )
         }
 
         override fun toString(): String = "EquipmentRequirement[alternatives=$alternatives]"

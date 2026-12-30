@@ -242,6 +242,7 @@ fun SharedStrengthGenerationScreen(
                     state.chosenDays,
                     reconsider?.takeIf { state.draft != null },
                     state.suggested,
+                    model.places,
                 ) { name, start, weeks, settings, recovery ->
                     val compatibleTemplate =
                         templateId?.takeIf {
@@ -642,6 +643,7 @@ private fun ColumnScope.GenerationConfiguration(
     chosenDays: Set<org.racedaydreams.domain.time.DayOfWeek>,
     reconsider: MissingGoal?,
     suggested: SuggestedSetup,
+    places: TrainingPlaces,
     generate: (String, LocalDate, Int, StrengthProgramme.Settings, Boolean) -> Unit,
 ) =
     SharedGenerationConfiguration(
@@ -656,5 +658,6 @@ private fun ColumnScope.GenerationConfiguration(
         chosenDays = chosenDays,
         reconsider = reconsider,
         suggested = suggested,
+        places = places,
         generate = generate,
     )

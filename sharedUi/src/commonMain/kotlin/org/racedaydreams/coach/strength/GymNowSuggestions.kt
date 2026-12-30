@@ -112,6 +112,7 @@ internal constructor(
                     request.experience,
                     GymProgramme.Priority.STRENGTH_FIRST,
                     GymProgramme.Effort.RPE,
+                    place = request.place,
                 )
             core.mutable.update {
                 it.copy(
@@ -237,6 +238,7 @@ internal constructor(
                             core.mutable.value.favouriteExerciseIds,
                             excluded,
                             goals.policy,
+                            core.mutable.value.recent,
                         )
                         .let { it.copy(limitations = goals.notes + it.limitations()) }
                 }
@@ -269,7 +271,7 @@ internal constructor(
         MissingGoal.of(
                 policy.goals,
                 suggestion.definition().slots().map { it.exercise().id() },
-                GymNowWorkouts.capabilities(request.equipment()),
+                request.available(),
                 excluded,
             )
             .filter { it.reason == MissingGoal.Reason.EQUIPMENT }

@@ -82,6 +82,20 @@ data class StrengthProgramme(
 
         fun week(): TrainingWeek? = week
 
+        /** 0.41: these settings as they are on [day]: its own equipment, or the usual. */
+        fun on(day: DayOfWeek): Settings {
+            val own = week?.days?.get(day)?.equipment ?: return this
+            return if (own == equipment) this else copy(equipment = own)
+        }
+
+        /** Everything there is on at least one training day. */
+        fun allEquipment(): Set<ExerciseMetadata.Equipment> =
+            if (week == null) equipment!! else days!!.flatMap { on(it).equipment() }.toSet()
+
+        fun with(week: TrainingWeek?): Settings = copy(week = week?.takeIf { !it.isEmpty() })
+
+        fun with(equipment: Set<ExerciseMetadata.Equipment>): Settings = copy(equipment = equipment)
+
         override fun toString(): String =
             "Settings[goal=$goal, priority=$priority, experience=$experience, days=$days, frequency=$frequency, sessionMinutes=$sessionMinutes, equipment=$equipment" +
                 (if (week != null) ", week=$week" else "") +

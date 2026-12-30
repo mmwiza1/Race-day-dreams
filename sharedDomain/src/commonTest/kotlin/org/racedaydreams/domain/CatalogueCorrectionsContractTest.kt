@@ -682,9 +682,9 @@ class CatalogueCorrectionsContractTest {
         // Appended, so the stored names and positions of every earlier value are unchanged.
         assertEquals(
             listOf("SUSPENSION_TRAINER", "ENDLESS_ROPE_MACHINE", "INCLINE_CHEST_PRESS_MACHINE"),
-            Equipment.entries.dropLast(16).takeLast(3).map { it.name },
+            Equipment.entries.dropLast(19).takeLast(3).map { it.name },
         )
-        assertEquals("SKI_ERG", Equipment.entries[Equipment.entries.size - 20].name)
+        assertEquals("SKI_ERG", Equipment.entries[Equipment.entries.size - 23].name)
     }
 
     @Test

@@ -51,6 +51,8 @@ object GymNowWorkouts {
         private val effort: GymProgramme.Effort?,
         private var muscleGroups: Set<MuscleGroup> = emptySet(),
         val variant: Int = 0,
+        /** 0.41: what is really at the athlete's chosen place, instead of the chips. */
+        val place: Set<Equipment>? = null,
     ) {
         init {
             require(!equipment.isNullOrEmpty()) {
@@ -83,8 +85,10 @@ object GymNowWorkouts {
                 setOf(DayOfWeek.MONDAY),
                 1,
                 minutes,
-                capabilities(equipment()),
+                available(),
             )
+
+        fun available(): Set<Equipment> = place ?: capabilities(equipment())
 
         fun muscleGroups(): Set<MuscleGroup> = muscleGroups
 
@@ -140,11 +144,20 @@ object GymNowWorkouts {
         favourites: Set<String> = emptySet(),
         excluded: Set<String> = emptySet(),
         goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
+        history: List<StrengthSession> = emptyList(),
     ): Suggestion {
         if (request.muscleGroups().isNotEmpty())
             return focusedWorkout(workoutId, createdAt, request, favourites, excluded, goals)
         val athlete =
-            SessionComposer.Athlete(request.settings(), favourites, excluded, goals.forOneSession())
+            SessionComposer.Athlete(
+                request.settings(),
+                favourites,
+                excluded,
+                goals.forOneSession(),
+                createdAt?.let {
+                    LoadedBodyweight.earned(history, CalendarDates.atOffset(it, Offsets.ofTotalSeconds(0)))
+                } ?: emptyMap(),
+            )
         val template =
             when (request.focus()) {
                 Focus.FULL_BODY -> "Full body"
@@ -297,7 +310,7 @@ object GymNowWorkouts {
         goals: StrengthGoalPolicy,
     ): Suggestion {
         val selected = MuscleGroup.entries.filter { it in request.muscleGroups() }
-        val equipment = capabilities(request.equipment())
+        val equipment = request.available()
         val candidates =
             ExerciseCatalog.definitions().mapNotNull { definition ->
                 val id = definition.exercise().id()
@@ -482,7 +495,7 @@ object GymNowWorkouts {
                     slot.exercise(),
                     request.goal(),
                     request.experience(),
-                    capabilities(request.equipment()),
+                    request.available(),
                     excluded + used,
                     favourites,
                     emptySet(),

@@ -143,7 +143,7 @@ object StrengthTargetProgression {
                 )
         val evidence = mutableListOf<Evidence>()
         val seen = mutableSetOf<String>()
-        var configuration: String? = null
+        var configuration: Any? = null
         for (session in recent) {
             if (
                 session
@@ -163,11 +163,12 @@ object StrengthTargetProgression {
                     block.exercise().mode() == exercise.mode()
             )
                 for (set in block.sets()) if (
-                    StrengthProgressionAdvisor.evidence(block.exercise(), set) &&
+                    StrengthProgressionAdvisor.comparable(block.exercise(), set) &&
                         (evidence.isEmpty() && sets.isEmpty() ||
-                            set.configuration() == configuration)
+                            StrengthProgressionAdvisor.setup(set) == configuration)
                 ) {
-                    if (evidence.isEmpty() && sets.isEmpty()) configuration = set.configuration()
+                    if (evidence.isEmpty() && sets.isEmpty())
+                        configuration = StrengthProgressionAdvisor.setup(set)
                     sets.add(set)
                 }
             if (sets.isNotEmpty()) evidence.add(Evidence(session, sets))
@@ -316,6 +317,13 @@ object StrengthTargetProgression {
         }
         var low = target.minimumReps()
         var high = target.maximumReps()
+        if (Bands.resists(exercise.id()) && high != null && high >= Bands.ENOUGH)
+            return Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                "Every set reached $high repetitions. ${Bands.harder(exercise.id(), latest[0].setting())}",
+                null,
+                ids,
+            )
         var seconds = target.seconds()
         var metres = target.metres()
         if (high != null && high < 500) {

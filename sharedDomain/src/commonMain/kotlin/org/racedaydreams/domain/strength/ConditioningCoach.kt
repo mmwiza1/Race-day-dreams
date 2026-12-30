@@ -78,9 +78,11 @@ object ConditioningCoach {
         val capabilities: Set<Equipment>? = null,
         /** 0.34.1: timed blocks of these lengths, done at the athlete's own pace. */
         val pattern: SessionPlan.Preset? = null,
+        /** 0.41: what the chosen place has, instead of the chips. */
+        val place: Set<Equipment>? = null,
     ) {
         internal val kit: Set<Equipment>
-            get() = capabilities ?: GymNowWorkouts.capabilities(equipment)
+            get() = capabilities ?: place ?: GymNowWorkouts.capabilities(equipment)
 
         init {
             require(minutes in 15..180) { "Choose 15 minutes to 3 hours." }
@@ -1085,6 +1087,7 @@ object ConditioningCoach {
                         GymProgramme.Priority.STRENGTH_FIRST,
                         GymProgramme.Effort.RPE,
                         variant = request.variant,
+                        place = request.place,
                     ),
                     favourites,
                     excluded,

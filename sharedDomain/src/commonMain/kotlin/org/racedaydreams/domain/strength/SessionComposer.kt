@@ -18,7 +18,12 @@ internal object SessionComposer {
         val favourites: Set<String> = emptySet(),
         val excluded: Set<String> = emptySet(),
         val goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
-    )
+        /** 0.41: bodyweight exercises that have become easy, and their weighted version. */
+        val loaded: Map<String, String> = emptyMap(),
+    ) {
+        fun on(there: Settings) =
+            if (there == settings) this else Athlete(there, favourites, excluded, goals, loaded)
+    }
 
     /** Which session of the week this is. Ordinals alternate squat and hinge, push and pull. */
     data class Shape(
@@ -69,10 +74,29 @@ internal object SessionComposer {
                 athlete.excluded,
                 shape.singleLeg,
             )
-        val kinds = selection.slots.associate { (slot, id) -> id to slot }
+        val loaded = mutableListOf<String>()
+        val chosen =
+            selection.slots.map { (slot, id) ->
+                val weighted = athlete.loaded[id]
+                if (
+                    weighted == null ||
+                        selection.slots.any { it.second == weighted } ||
+                        placements.any { it.exerciseId == id || it.exerciseId == weighted } ||
+                        !ProgrammeSlots.eligible(weighted, settings, athlete.excluded) ||
+                        !ExerciseMetadataCatalog.require(weighted)
+                            .suitability()
+                            .appropriateFor(settings.experience())
+                )
+                    slot to id
+                else {
+                    loaded += LoadedBodyweight.note(id, weighted)
+                    slot to weighted
+                }
+            }
+        val kinds = chosen.associate { (slot, id) -> id to slot }
         val lower = lower(shape.template)
         val ids =
-            athlete.goals.arrange(selection.slots.map { it.second }, placements, lower) { area ->
+            athlete.goals.arrange(chosen.map { it.second }, placements, lower) { area ->
                 StrengthGoalPolicy.directExercise(area, settings.experience()) {
                     ProgrammeSlots.eligible(it, settings, athlete.excluded)
                 }
@@ -95,7 +119,7 @@ internal object SessionComposer {
                     extra = goal == null && slot?.extra == true,
                 )
             }
-        return fitted(athlete, lifts, phase, muscleRoom, before, selection.notes, selection.missing)
+        return fitted(athlete, lifts, phase, muscleRoom, before, selection.notes + loaded, selection.missing)
     }
 
     /** Chosen exercises, in order, with the same targets and the same length rule. */
@@ -203,6 +227,23 @@ internal object SessionComposer {
      * Starting sets, repetitions, effort and rest. The first loaded lift is the most specific to
      * the goal; smaller exercises use more repetitions and less rest. No load is invented.
      */
+    /** 0.41: the usual target for one exercise that takes another's place, with as many sets. */
+    fun targetFor(
+        settings: Settings,
+        exercise: StrengthExercise,
+        sets: Int,
+        scale: GymProgramme.Effort,
+    ) =
+        target(
+                settings,
+                exercise,
+                first = false,
+                mainSlot = !ProgrammeTime.accessory(exercise.id()),
+                Phase.DEVELOPMENT,
+            )
+            .copy(sets = sets)
+            .withScale(scale)
+
     private fun target(
         settings: Settings,
         exercise: StrengthExercise,

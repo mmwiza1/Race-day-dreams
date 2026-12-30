@@ -136,3 +136,14 @@ choices: "coach decides" first, the rest folded away. Storage: B is proved alone
 - **Timers**: still one `GymRestTimer` per workout. Get ready leads into a countdown or stopwatch by itself, counted from the moment getting ready ended. Rest starts by itself only if chosen, never inside a block with its own clock. A measured time goes into the form only when tapped; nothing is saved by a timer.
 - Limits of the phones: get ready moves on by itself while the workout is on the screen. If the phone is locked in those seconds, the time is still right on return, but the end of the exercise is not announced until then. Android may deliver alerts late to save battery.
 - Checks: `FlexibleMeasurements041Test`, the journey `helpAndTimedEffortsAreRecordedWithTheTimers` (real storage, backup and restore), all shared suites. Device sound, vibration and locked screen: checklist T1 to T4.
+
+## As built in D
+
+- **Places** live in `SqliteTrainingPlaces`; one shared editor (`TrainingPlaces.kt`) is used by Settings, the programme form and Gym now. What a kind of place often has is only a start: the athlete confirms each item. A programme keeps its own copy per day, so changing or removing a place never rewrites a programme.
+- **Per day**: `Settings.on(day)` gives the settings of one weekday. The generator, editors, substitutions and conditioning all read equipment through it. A goal exercise goes to a day whose place can train it, and a missing goal is judged over all days together.
+- **Somewhere else today**: `TodayWorkout` proposes the closest possible exercise for each one that cannot be done, or leaves it out. Starting it saves the workout exactly as planned and then changes what is done today (`changeForToday`), before the first set. The stored prescription must still equal the programme: that check stays. Timed workouts that would lose an exercise are refused with a reason.
+- **Bars**: overhead bar, low bar and parallel bars are separate. An overhead bar never counts for inverted rows.
+- **Bands**: long loop, short loop, band with handles, or any kind. Each exercise names the kinds that suit it. Bands never get kilograms; progress compares sets with the same band name. From 20 repetitions the advice is a stronger band.
+- **Added weight**: the coach offers the weighted form of a pull-up, chin-up, dip or push-up only after enough unhelped repetitions (10, 10, 12, 20) in at least two sets of two workouts within 56 days, and only with a vest or a belt with something to hang on it. The numbers are our choice, not a finding.
+- **Different from 0.40**: only with bands chosen (banded pause squat before the bodyweight squat, and similar), and a vest is now a possible setup for the weighted bodyweight exercises. Comparison files without bands are identical.
+- Checks: `TrainingPlaces041Test`, the journey `aProgrammeTrainsInTwoPlacesAndOneWorkoutSomewhereElse` (real storage, restart, finish, place removed).

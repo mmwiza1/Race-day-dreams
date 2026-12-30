@@ -47,6 +47,7 @@ class SharedStrengthGenerationCoordinator(
     private val newId: () -> String,
     private val ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
 ) {
+    val places = TrainingPlaces(database, scope, newId, ioDispatcher)
     private val user = SqliteStrengthChoices(database)
     private val activities = SqliteActivities(database, now)
     private val baselines = SqliteBaselines(database, now)
@@ -99,7 +100,7 @@ class SharedStrengthGenerationCoordinator(
                             programme.workouts().flatMap { workout ->
                                 workout.definition().slots().map { it.exercise().id() }
                             },
-                            programme.settings().equipment(),
+                            programme.settings().allEquipment(),
                             turnedOff,
                             { customNames[it] },
                         )
@@ -801,7 +802,16 @@ class SharedStrengthGenerationCoordinator(
             review.original,
             settings.goal(),
             settings.experience(),
-            settings.equipment(),
+            settings
+                .on(
+                    draft
+                        .programme()
+                        .workouts()
+                        .first { it.id() == review.workoutId }
+                        .date()
+                        .getDayOfWeek()
+                )
+                .equipment(),
             exclusions.exclusions().map { it.exerciseId() }.toSet() +
                 choices.filter { it.archived() }.map { it.exerciseId() },
             choices.filter { it.favourite() && !it.archived() }.map { it.exerciseId() }.toSet(),

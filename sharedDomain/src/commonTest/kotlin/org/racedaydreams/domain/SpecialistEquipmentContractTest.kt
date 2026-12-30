@@ -36,6 +36,9 @@ class SpecialistEquipmentContractTest {
                 Equipment.FIXED_HANDHOLD,
                 Equipment.FIXED_COUNTER,
                 Equipment.TOWEL,
+                Equipment.LONG_BAND,
+                Equipment.MINI_BAND,
+                Equipment.TUBE_BAND,
             ),
             Equipment.entries.filter { it.specialist() }.toSet(),
         )

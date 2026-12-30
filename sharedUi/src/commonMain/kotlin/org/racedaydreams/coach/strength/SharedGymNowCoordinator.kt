@@ -115,24 +115,26 @@ class SharedGymNowCoordinator(
             )
         }
 
-    fun startPlanned(sessionId: String, onReady: () -> Unit) {
+    val places = TrainingPlaces(core.database, core.scope, core.newId, core.ioDispatcher)
+
+    fun startPlanned(sessionId: String, onReady: () -> Unit) = startPlanned(sessionId, null, onReady)
+
+    /** 0.41: [today] is this workout as previewed for other equipment; null starts it as planned. */
+    fun startPlanned(sessionId: String, today: Elsewhere?, onReady: () -> Unit) {
         val selected = core.mutable.value.programme
-        core.start(onReady) {
-            val reference = core.programming.currentReference()
-            require(
-                selected != null &&
-                    reference?.owner() == StrengthProgrammingRepository.Owner.AUTHORED &&
-                    reference.id() == selected.id() &&
-                    reference.revision() == selected.revision()
-            ) {
-                "The programme changed. Review the refreshed session before starting."
-            }
-            val programme =
-                core.programming.programme(reference.id(), reference.revision())
-                    ?: error("The preserved programme is missing.")
-            val prepared = GymWorkoutAdapter.fromAuthoredProgramme(programme, sessionId)
+        core.start({
+            core.mutable.update { it.copy(elsewhere = null) }
+            onReady()
+        }) {
+            val prepared = prepare(selected, sessionId)
             require(sessionId !in completedGymSessions(core.database, prepared.source().id())) {
                 "This programmed session is already completed."
+            }
+            require(
+                today == null ||
+                    today.sessionId == sessionId && today.planned == prepared.definition()
+            ) {
+                "The programme changed. Look at today's changes again."
             }
             core.coordinator.start(
                 core.newId(),
@@ -141,8 +143,57 @@ class SharedGymNowCoordinator(
                 prepared.source(),
                 core.offsetAt(core.now()),
             )
+            // The workout stays linked to its plan; only what is done today differs.
+            if (today != null) core.coordinator.changeForToday(today.result.definition.slots())
         }
     }
+
+    private fun prepare(selected: StrengthProgramme?, sessionId: String): GymWorkoutAdapter.PreparedWorkout {
+        val reference = core.programming.currentReference()
+        require(
+            selected != null &&
+                reference?.owner() == StrengthProgrammingRepository.Owner.AUTHORED &&
+                reference.id() == selected.id() &&
+                reference.revision() == selected.revision()
+        ) {
+            "The programme changed. Review the refreshed session before starting."
+        }
+        val programme =
+            core.programming.programme(reference.id(), reference.revision())
+                ?: error("The preserved programme is missing.")
+        return GymWorkoutAdapter.fromAuthoredProgramme(programme, sessionId)
+    }
+
+    /** Shows what would change in one planned workout with [equipment]. Nothing is saved. */
+    fun previewElsewhere(
+        sessionId: String,
+        equipment: Set<ExerciseMetadata.Equipment>,
+    ) {
+        val state = core.mutable.value
+        core.mutable.update { it.copy(elsewhere = null) }
+        core.command {
+            val prepared = prepare(state.programme, sessionId)
+            val excluded =
+                core.exclusions.exclusions().map { it.exerciseId() }.toSet() +
+                    state.archivedExerciseIds
+            val custom =
+                core.programming.customExercises().associate {
+                    it.exercise().id()!! to it.equipment()
+                }
+            val result =
+                TodayWorkout.with(
+                    prepared.definition(),
+                    state.programme!!.settings(),
+                    equipment,
+                    excluded,
+                    state.favouriteExerciseIds,
+                    custom,
+                )
+            core.mutable.update { it.copy(elsewhere = Elsewhere(sessionId, prepared.definition(), result)) }
+        }
+    }
+
+    fun closeElsewhere() = core.mutable.update { it.copy(elsewhere = null) }
 
     fun startFavourite(definition: GymWorkoutDefinition, onReady: () -> Unit) =
         core.start(onReady) {

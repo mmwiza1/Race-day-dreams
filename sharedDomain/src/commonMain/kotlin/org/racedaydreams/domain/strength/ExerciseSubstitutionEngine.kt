@@ -291,8 +291,9 @@ object ExerciseSubstitutionEngine {
     ): Set<Equipment> {
         var best: Set<Equipment>? = null
         var cost = Int.MAX_VALUE
+        val available = metadata.equipment().kit(context.availableEquipment())
         for (setup in metadata.equipment().alternatives()) {
-            if (!context.availableEquipment().containsAll(setup)) continue
+            if (!available.containsAll(setup)) continue
             val candidateCost = equipmentChangeCost(setup, original, context.reason())
             if (
                 best == null ||

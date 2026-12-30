@@ -39,6 +39,7 @@ internal object ProgrammeSlots {
             "goblet-squat",
             "kettlebell-goblet-squat",
             "leg-press",
+            "banded-pause-squat",
             "bodyweight-squat",
         )
     private val hinge =
@@ -48,6 +49,7 @@ internal object ProgrammeSlots {
             "single-leg-rdl",
             "cable-pull-through",
             "hip-thrust",
+            "banded-glute-bridge",
             "glute-bridge",
         )
     private val hingeAccessory =
@@ -59,6 +61,7 @@ internal object ProgrammeSlots {
             "lying-leg-curl",
             "hip-thrust",
             "single-leg-glute-bridge",
+            "banded-glute-bridge",
             "glute-bridge",
         )
     private val squatAccessory =
@@ -73,7 +76,13 @@ internal object ProgrammeSlots {
             "bodyweight-split-squat",
         )
     private val hipExtension =
-        listOf("hip-thrust", "barbell-glute-bridge", "single-leg-glute-bridge", "glute-bridge")
+        listOf(
+            "hip-thrust",
+            "barbell-glute-bridge",
+            "single-leg-glute-bridge",
+            "banded-glute-bridge",
+            "glute-bridge",
+        )
     private val pushHorizontal =
         listOf(
             "bench-press",
@@ -136,7 +145,8 @@ internal object ProgrammeSlots {
             "side-lying-hip-abduction",
             "lateral-squat-walk",
         )
-    private val biceps = listOf("dumbbell-curl", "hammer-curl", "cable-curl", "barbell-curl")
+    private val biceps = 
+        listOf("dumbbell-curl", "hammer-curl", "cable-curl", "barbell-curl", "banded-curl")
     private val triceps =
         listOf("triceps-pressdown", "rope-pressdown", "dumbbell-overhead-extension")
     private val shoulderAccessory =

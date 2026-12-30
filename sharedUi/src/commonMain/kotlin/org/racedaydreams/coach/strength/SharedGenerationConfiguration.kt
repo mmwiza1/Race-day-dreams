@@ -36,6 +36,8 @@ fun ColumnScope.SharedGenerationConfiguration(
     reconsider: MissingGoal? = null,
     /** 0.36 (UX-11): the current programme's choices, or what recent workouts show. */
     suggested: SuggestedSetup = SuggestedSetup(),
+    /** 0.41: where the athlete trains; null leaves the choice out. */
+    places: TrainingPlaces? = null,
     generate: (String, LocalDate, Int, StrengthProgramme.Settings, Boolean) -> Unit,
 ) {
     val template =
@@ -109,6 +111,15 @@ fun ColumnScope.SharedGenerationConfiguration(
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(
                 (initial?.settings()?.equipment() ?: suggested.equipment).map { it.name }
+            )
+        }
+    /** Day and place, as "MONDAY=id". */
+    var at by
+        rememberSaveable(templateId, initial?.id()) {
+            mutableStateOf(
+                initial?.settings()?.week()?.days.orEmpty().mapNotNull { (day, own) ->
+                    own.placeId?.let { "${day.name}=$it" }
+                }
             )
         }
     val wanted = reconsider?.needs.orEmpty()
@@ -242,52 +253,39 @@ fun ColumnScope.SharedGenerationConfiguration(
     // Grouped under short headings (barbells, machines, benches and other) so the long list
     // scans quickly. Every option and its meaning are unchanged.
     if (showEquipment) {
-        FlowRow(
-            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-        ) {
-            OutlinedButton(
-                onClick = {
-                    equipment = GymNowWorkouts.capabilities(setOf("full gym")).map { it.name }
-                },
-                enabled = enabled,
-            ) {
-                Text("Select a full gym")
-            }
-            TextButton(onClick = { equipment = emptyList() }, enabled = enabled) {
-                Text("Clear equipment")
-            }
-        }
-        ExerciseMetadata.Equipment.values()
-            .groupBy { it.group() }
-            .toList()
-            .sortedBy { (group, _) -> EQUIPMENT_GROUP_ORDER.indexOf(group) }
-            .forEach { (group, items) ->
-                val chosen = items.count { it.name in equipment }
-                Text(
-                    "${equipmentGroupTitle(group)} · $chosen of ${items.size}",
-                    style = MaterialTheme.typography.labelLarge,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.semantics { heading() },
-                )
-                FlowRow(
-                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                ) {
-                    items.forEach { item ->
-                        CoachFilterChip(
-                            item.name in equipment,
-                            {
-                                equipment =
-                                    if (item.name in equipment) equipment - item.name
-                                    else equipment + item.name
-                            },
-                            enabled = enabled,
-                            label = { Text(formatLabel(item.name)) },
-                        )
+        EquipmentGroups(equipment, enabled) { equipment = it }
+    }
+    places?.let { saved ->
+        val known by saved.state.collectAsState()
+        LaunchedEffect(saved) { saved.reload() }
+        val shown = days.sorted().map { weekday(it) }
+        ExpandableSection(
+            title = "Different places on different days",
+            summary =
+                shown
+                    .mapNotNull { day ->
+                        val id = placeOf(at, day) ?: return@mapNotNull null
+                        val name =
+                            known.places.firstOrNull { it.id == id }?.name
+                                ?: initial?.settings()?.week()?.days?.get(day)?.placeName
+                        name?.let { "${weekdayLabel(day)}: $it" }
                     }
+                    .joinToString()
+                    .ifEmpty { "Every day uses the equipment above" },
+            tag = "programme-places",
+        ) {
+            Text(
+                "Exercises on a day fit the place you choose for it. Each exercise keeps its own weights and personal bests."
+            )
+            shown.forEach { day ->
+                Text(weekdayLabel(day), style = MaterialTheme.typography.titleSmall)
+                PlaceChoice(saved, placeOf(at, day), enabled, "Equipment above") { place ->
+                    at =
+                        at.filterNot { it.startsWith("${day.name}=") } +
+                            listOfNotNull(place?.let { "${day.name}=${it.id}" })
                 }
             }
+        }
     }
     Row(
         Modifier.fillMaxWidth()
@@ -322,6 +320,12 @@ fun ColumnScope.SharedGenerationConfiguration(
                     frequency,
                     wholeIn("Workout length · minutes (20–120)", minutes, "Enter whole minutes."),
                     equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
+                    weekAt(
+                        initial?.settings()?.week(),
+                        days.map { weekday(it) }.toSet(),
+                        at,
+                        places?.state?.value?.places.orEmpty(),
+                    ),
                 )
             generate(
                 name,
@@ -336,6 +340,36 @@ fun ColumnScope.SharedGenerationConfiguration(
             )
         }
     }
+}
+
+internal fun placeOf(at: List<String>, day: DayOfWeek): String? =
+    at.firstOrNull { it.startsWith("${day.name}=") }?.substringAfter('=')
+
+/**
+ * The week with each day's chosen place as it is now. A place that was removed since keeps the copy
+ * the programme already has; everything else about a day stays.
+ */
+internal fun weekAt(
+    before: TrainingWeek?,
+    training: Set<DayOfWeek>,
+    at: List<String>,
+    places: List<TrainingPlace>,
+): TrainingWeek? {
+    val days =
+        training
+            .associateWith { day ->
+                val old = before?.days?.get(day) ?: TrainingDay.NONE
+                val id = placeOf(at, day)
+                val place = places.firstOrNull { it.id == id }
+                when {
+                    place != null -> old.at(place)
+                    id != null && id == old.placeId -> old
+                    old.placeId == null -> old
+                    else -> old.copy(placeId = null, placeName = null, equipment = null)
+                }
+            }
+            .filterValues { !it.isEmpty() }
+    return (before ?: TrainingWeek.NONE).copy(days = days).takeIf { !it.isEmpty() }
 }
 
 @Composable
@@ -379,31 +413,3 @@ private fun GenerationChoices(
         }
     }
 }
-
-private val EQUIPMENT_GROUP_ORDER =
-    listOf(
-        ExerciseMetadata.EquipmentGroup.BARBELL,
-        ExerciseMetadata.EquipmentGroup.DUMBBELLS,
-        ExerciseMetadata.EquipmentGroup.KETTLEBELLS,
-        ExerciseMetadata.EquipmentGroup.PULL_UP_BAR,
-        ExerciseMetadata.EquipmentGroup.CABLES,
-        ExerciseMetadata.EquipmentGroup.SMITH_MACHINE,
-        ExerciseMetadata.EquipmentGroup.MACHINES,
-        ExerciseMetadata.EquipmentGroup.RESISTANCE_BANDS,
-        ExerciseMetadata.EquipmentGroup.SLED,
-        ExerciseMetadata.EquipmentGroup.OTHER,
-    )
-
-private fun equipmentGroupTitle(group: ExerciseMetadata.EquipmentGroup): String =
-    when (group) {
-        ExerciseMetadata.EquipmentGroup.BARBELL -> "Barbells"
-        ExerciseMetadata.EquipmentGroup.DUMBBELLS -> "Dumbbells"
-        ExerciseMetadata.EquipmentGroup.KETTLEBELLS -> "Kettlebells"
-        ExerciseMetadata.EquipmentGroup.PULL_UP_BAR -> "Bars"
-        ExerciseMetadata.EquipmentGroup.CABLES -> "Cables"
-        ExerciseMetadata.EquipmentGroup.SMITH_MACHINE -> "Smith machine"
-        ExerciseMetadata.EquipmentGroup.MACHINES -> "Machines"
-        ExerciseMetadata.EquipmentGroup.RESISTANCE_BANDS -> "Bands"
-        ExerciseMetadata.EquipmentGroup.SLED -> "Sled"
-        ExerciseMetadata.EquipmentGroup.OTHER -> "Benches, racks and other"
-    }

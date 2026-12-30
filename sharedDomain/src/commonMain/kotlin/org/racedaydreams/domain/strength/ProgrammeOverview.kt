@@ -60,13 +60,15 @@ data class ProgrammeOverview(
                 }
             val counts =
                 ids.groupBy { it.id() }.filterKeys(ExerciseCatalog::countsTowardsStrengthAnalytics)
-            val available = programme.settings().equipment()
+            val available = programme.settings().allEquipment()
             val used =
                 ids.map { it.id() }
                     .distinct()
-                    .mapNotNull { ExerciseMetadataCatalog.find(it)?.equipment()?.alternatives() }
-                    .flatMap { setups ->
-                        setups.filter { available.containsAll(it) }.minByOrNull { it.size }
+                    .mapNotNull { ExerciseMetadataCatalog.find(it)?.equipment() }
+                    .flatMap { needs ->
+                        val setups = needs.alternatives()
+                        val kit = needs.kit(available)
+                        setups.filter { kit.containsAll(it) }.minByOrNull { it.size }
                             ?: setups.first()
                     }
                     .toSet()

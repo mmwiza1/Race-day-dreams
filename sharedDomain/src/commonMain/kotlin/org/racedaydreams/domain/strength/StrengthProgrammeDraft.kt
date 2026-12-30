@@ -164,7 +164,7 @@ data class StrengthProgrammeDraft(
                         }
                         requiredEquipment = metadata.equipment()
                     }
-                    require(requiredEquipment.availableWith(settings().equipment())) {
+                    require(requiredEquipment.availableWith(settings().on(day.weekday()).equipment())) {
                         "Confirm the complete equipment setup for each exercise."
                     }
                 }
