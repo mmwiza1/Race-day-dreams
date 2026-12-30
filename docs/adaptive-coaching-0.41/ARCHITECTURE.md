@@ -168,3 +168,17 @@ choices: "coach decides" first, the rest folded away. Storage: B is proved alone
 - **Less time today**: `TodayWorkout.within` keeps the planned order, repetitions, effort and first exercise; it cuts sets and long rests, then small exercises. It is previewed, started and finished like "another place", in the same dialog, and the programme stays as it is. Timed blocks are not squeezed: the app says how many blocks fit.
 - **Different from E**: only lengths that were refused before, and the shown time of very small workouts.
 - Checks: `SessionTimes041Test`, the journey `aShortDayAndAWorkoutInLessTime`.
+
+## As built in G
+
+- **One list of ways to train** (`WorkoutFormat`): strength sets, with a ladder, a pyramid or a finisher; circuit, timed blocks, AMRAP, EMOM taking turns, EMOM with the same work each minute, intervals, for time. The programme form offers it for the week and for each day; Gym now has the same block types.
+- `ConditioningProgramme.formats` works on a finished programme, so there is still one generator. A day's own choice counts. A general wish leaves the strength days the goal needs (two, or one for general fitness). Race weeks, easier weeks, done workouts and the only practice of a goal lift stay as they are; the overview says how many and why.
+- **Four weeks of the same exercises.** A conditioning day used to change with each phase, or never. Now weeks 1 and 2 are equal, weeks 3 and 4 ask one step more, then the exercises change. Four weeks is our choice. The step is planned, not earned, and the workout says to keep the earlier numbers if it was hard.
+- **One thing at a time**: repetitions first, then rounds, or five seconds from rest to work in intervals, or two repetitions in an EMOM. A ladder keeps its steps and only the athlete's weight rises. Timed blocks and AMRAP show the rounds recorded last time.
+- **For time** only when asked, with a time to stop at about a quarter above the estimate. Someone new, or very tired, gets the same rounds without a clock.
+- **Ladder or pyramid on a strength day**: the first big lift that is not a goal lift. Small exercises give up sets, and at most two exercises are left out, by name, to stay inside the time.
+- **Limits and choices under a clock** (`WorkoutBlocks.turn`): an exercise that had its sets gives its turns away; a choice has one turn and shows all its exercises; when all are finished the time is free. It follows from the plan alone, so nothing is assumed about what was done. In a recorded round the athlete can say "I did ... instead".
+- **R7, 30 December**: the three-set limit in a 14-minute block is tested with another exercise in place of the Cuban rotation, which is not in the catalogue and not yet described.
+- **Corrected**: in 40-second intervals a machine showed a 60-second target.
+- Compared with 0.40: programmes with a conditioning day differ; sessions without one do not.
+- Checks: `WorkoutFormats041Test` (11 formats, 4 lengths, 3 levels, 3 places, 3 goals), the journey `aWayOfTrainingChosenForADayIsPlannedAndDone`.

@@ -5,7 +5,7 @@ import org.racedaydreams.domain.strength.ExerciseMetadata.BodyArea
 import org.racedaydreams.domain.strength.TrainingDay
 import org.racedaydreams.domain.strength.TrainingPlace
 import org.racedaydreams.domain.strength.TrainingWeek
-import org.racedaydreams.domain.strength.WorkoutBlock
+import org.racedaydreams.domain.strength.WorkoutFormat
 import org.racedaydreams.domain.time.DayOfWeek
 import org.racedaydreams.storage.GymStoredJson.array
 import org.racedaydreams.storage.GymStoredJson.child
@@ -125,7 +125,7 @@ object TrainingWeekJson {
             days,
             set(value, "favour"),
             set(value, "spare"),
-            set<WorkoutBlock.Kind>(value, "formats"),
+            set<WorkoutFormat>(value, "formats"),
         )
     }
 
@@ -147,7 +147,7 @@ object TrainingWeekJson {
             if ("equipment" in value) set(value, "equipment") else null,
             set<BodyArea>(value, "favour"),
             set<BodyArea>(value, "spare"),
-            if ("format" in value) choice<WorkoutBlock.Kind>(value, "format") else null,
+            if ("format" in value) choice<WorkoutFormat>(value, "format") else null,
         )
     }
 

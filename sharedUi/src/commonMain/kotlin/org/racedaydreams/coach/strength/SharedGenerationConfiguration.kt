@@ -111,6 +111,10 @@ fun ColumnScope.SharedGenerationConfiguration(
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(DayMinutes.of(initial?.settings()?.week()))
         }
+    var formats by
+        rememberSaveable(templateId, initial?.id()) {
+            mutableStateOf(FormatChoices.of(initial?.settings()?.week()))
+        }
     var muscles by
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(MuscleChoices.of(initial?.settings()?.week()))
@@ -260,6 +264,9 @@ fun ColumnScope.SharedGenerationConfiguration(
             }
         }
     }
+    FormatSection(formats, training, weekdayLabel, enabled) {
+        formats = it
+    }
     MuscleSection(muscles, training, weekdayLabel, enabled) {
         muscles = it
     }
@@ -346,6 +353,18 @@ fun ColumnScope.SharedGenerationConfiguration(
     FormMessage(form.message ?: externalError)
     StrengthPrimaryButton("Show programme preview", enabled) {
         form.submit("Review these preferences.") {
+            fun chosen(training: Set<DayOfWeek>): TrainingWeek? {
+                val placed =
+                    weekAt(
+                        initial?.settings()?.week(),
+                        training,
+                        at,
+                        places?.state?.value?.places.orEmpty(),
+                    )
+                val timed = DayMinutes.onto(placed, dayMinutes, training)
+                val formed = FormatChoices.onto(timed, formats, training)
+                return MuscleChoices.onto(formed, muscles, training)
+            }
             val settings =
                 StrengthProgramme.Settings(
                     GymProgramme.Goal.valueOf(goal),
@@ -355,16 +374,7 @@ fun ColumnScope.SharedGenerationConfiguration(
                     frequency,
                     wholeIn("Workout length · minutes (10–180)", minutes, "Enter whole minutes."),
                     equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
-                    MuscleChoices.onto(
-                        DayMinutes.onto(weekAt(
-                            initial?.settings()?.week(),
-                            days.map { weekday(it) }.toSet(),
-                            at,
-                            places?.state?.value?.places.orEmpty(),
-                        ), dayMinutes, days.map { weekday(it) }.toSet()),
-                        muscles,
-                        days.map { weekday(it) }.toSet(),
-                    ),
+                    chosen(days.map { weekday(it) }.toSet()),
                 )
             generate(
                 name,

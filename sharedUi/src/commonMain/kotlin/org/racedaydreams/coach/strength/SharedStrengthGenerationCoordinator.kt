@@ -372,7 +372,7 @@ class SharedStrengthGenerationCoordinator(
                 require(start == base.programme().start()) {
                     "The programme keeps its original start date."
                 }
-            val candidate =
+            val composed =
                 org.racedaydreams.domain.diagnostics.Diagnostics.measure(
                     org.racedaydreams.domain.diagnostics.DiagnosticSubsystem.STRENGTH,
                     "strength_programme_generation",
@@ -413,6 +413,18 @@ class SharedStrengthGenerationCoordinator(
                             )
                         )
                 }
+            // 0.41: the ways of training chosen for the week or for single days.
+            val candidate =
+                if (settings.week() == null) composed
+                else
+                    ConditioningProgramme.formats(
+                            composed,
+                            conditioningInputs(
+                                base?.let(::programmeProtectedIds).orEmpty(),
+                                favourites,
+                            ),
+                        )
+                        .programme
             val proposal =
                 base?.let {
                     StrengthProgrammeEditor.replaceFuture(
@@ -608,6 +620,30 @@ class SharedStrengthGenerationCoordinator(
         }
         val old = before.draft ?: error("Open a preview first.")
         val programme = old.programme()
+        val protected =
+            if (programme.parentRevision() > 0)
+                programmeProtectedIds(programmes.reviewRevision(old.before()!!))
+            else emptySet()
+        val result =
+            ConditioningProgramme.weekly(
+                programme,
+                objective,
+                conditioningInputs(protected, before.favourites),
+            )
+        val next = old.withProgramme(result.programme, old.substitutions())
+        repository.save(next, old.revision())
+        before.copy(
+            draft = next,
+            notice =
+                "${result.changed} ${if (result.changed == 1) "workout is" else "workouts are"} now conditioning. Every other workout is unchanged.",
+        )
+    }
+
+    /** What a programme's conditioning days need to know, gathered once. */
+    private fun conditioningInputs(
+        protected: Set<String>,
+        favourites: Set<String>,
+    ): ConditioningProgramme.Inputs {
         val planned = climbing.sessions().map { HybridCoordination.climb(it).date }
         val climbs =
             season
@@ -623,31 +659,17 @@ class SharedStrengthGenerationCoordinator(
                 .map(HybridCoordination::run)
                 .filter { HybridCoordination.Demand.LOWER_BODY in it.demands }
                 .map { it.date }
-        val result =
-            ConditioningProgramme.weekly(
-                programme,
-                objective,
-                ConditioningProgramme.Inputs(
-                    now(),
-                    today(),
-                    goals.conditioning(emptyList()),
-                    runs.toSet(),
-                    (planned + climbs).toSet(),
-                    season.season().races.map { it.date }.toSet(),
-                    if (programme.parentRevision() > 0)
-                        programmeProtectedIds(programmes.reviewRevision(old.before()!!))
-                    else emptySet(),
-                    exclusions.exclusions().map { it.exerciseId() }.toSet() +
-                        user.choices().filter { it.archived() }.map { it.exerciseId() },
-                    before.favourites,
-                ),
-            )
-        val next = old.withProgramme(result.programme, old.substitutions())
-        repository.save(next, old.revision())
-        before.copy(
-            draft = next,
-            notice =
-                "${result.changed} ${if (result.changed == 1) "workout is" else "workouts are"} now conditioning. Every other workout is unchanged.",
+        return ConditioningProgramme.Inputs(
+            now(),
+            today(),
+            goals.conditioning(emptyList()),
+            runs.toSet(),
+            (planned + climbs).toSet(),
+            season.season().races.map { it.date }.toSet(),
+            protected,
+            exclusions.exclusions().map { it.exerciseId() }.toSet() +
+                user.choices().filter { it.archived() }.map { it.exerciseId() },
+            favourites,
         )
     }
 

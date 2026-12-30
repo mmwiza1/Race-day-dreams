@@ -45,7 +45,7 @@ data class TrainingDay(
     val equipment: Set<Equipment>? = null,
     val favour: Set<BodyArea> = emptySet(),
     val spare: Set<BodyArea> = emptySet(),
-    val format: WorkoutBlock.Kind? = null,
+    val format: WorkoutFormat? = null,
 ) {
     init {
         require(minutes == null || minutes in TrainingWeek.MINUTES) { TrainingWeek.MINUTES_WORDS }
@@ -73,7 +73,7 @@ data class TrainingWeek(
     val favour: Set<BodyArea> = emptySet(),
     val spare: Set<BodyArea> = emptySet(),
     /** Preferred ways to train; empty leaves the choice to the coach. */
-    val formats: Set<WorkoutBlock.Kind> = emptySet(),
+    val formats: Set<WorkoutFormat> = emptySet(),
 ) {
     init {
         requireApart(favour, spare)

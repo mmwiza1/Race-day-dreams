@@ -124,11 +124,11 @@ abstract class TrainingPlaceRepositoryContract {
                 mapOf(
                     DayOfWeek.MONDAY to
                         TrainingDay(minutes = 15, spare = setOf(BodyArea.CHEST)).at(home),
-                    DayOfWeek.FRIDAY to TrainingDay(format = WorkoutBlock.Kind.AMRAP),
+                    DayOfWeek.FRIDAY to TrainingDay(format = WorkoutFormat.AMRAP),
                 ),
                 setOf(BodyArea.GLUTES),
                 emptySet(),
-                setOf(WorkoutBlock.Kind.EMOM),
+                setOf(WorkoutFormat.EMOM),
             )
         val written = TrainingWeekJson.week(week)
         assertEquals(week, TrainingWeekJson.week(written))

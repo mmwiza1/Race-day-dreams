@@ -373,6 +373,41 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
             },
         )
 
+    /** 0.41: the other exercises the athlete can do instead of [slotId], when it is a choice. */
+    fun otherChoices(slotId: String): List<GymWorkoutDefinition.Slot> {
+        val execution = core.mutable.value.view?.observed() ?: return emptyList()
+        val block =
+            execution.openBlock()?.let {
+                execution.prescription()?.structure()?.block(it.blockId)
+            } ?: return emptyList()
+        val own = execution.slots().filter { it.id() in block.slotIds }
+        val group = own.firstOrNull { it.id() == slotId }?.rule()?.oneOf ?: return emptyList()
+        return own.filter { it.id() != slotId && it.rule()?.oneOf == group }
+    }
+
+    /** 0.41: records this round for another exercise of the same choice. */
+    fun chooseStation(from: String, to: String) {
+        val slot = otherChoices(from).firstOrNull { it.id() == to } ?: return
+        val done =
+            core.mutable.value.view!!.observed()!!.actualSets().filter {
+                it.slotId() == to && it.actual().countsAsWorkingSet()
+            }
+        val entry =
+            RoundEntry(
+                to,
+                slot.exercise(),
+                roundForm(
+                    slot,
+                    done.lastOrNull()?.actual(),
+                    done.size,
+                    core.mutable.value.massUnit,
+                ),
+            )
+        core.mutable.update { state ->
+            state.copy(round = state.round?.map { if (it.slotId == from) entry else it })
+        }
+    }
+
     fun changeRound(entry: RoundEntry) {
         if (core.mutable.value.busy) return
         core.mutable.update { state ->

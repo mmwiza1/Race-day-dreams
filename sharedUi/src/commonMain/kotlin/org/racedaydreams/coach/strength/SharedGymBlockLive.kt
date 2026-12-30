@@ -152,6 +152,7 @@ private fun OpenBlock(
             block,
             progress.elapsedMillis(execution.activeMillis()),
             progress.adjustmentSeconds,
+            execution.slots(),
         )
     val current = WorkoutBlocks.adjusted(block, progress)
     val intervals =
@@ -213,17 +214,21 @@ private fun OpenBlock(
                 "${WorkoutBlockText.countdown(clock.blockRemainingMillis!!)} left in this block",
                 style = MaterialTheme.typography.bodyMedium,
             )
-        val turn = slots.firstOrNull { it.id() == clock.slotId }
-        if (turn != null) {
-            val following =
-                block.slotIds[(block.slotIds.indexOf(turn.id()) + 1) % block.slotIds.size]
+        fun named(ids: List<String>) =
+            slots
+                .filter { it.id() in ids }
+                .joinToString(" or ") {
+                    it.exercise().name() + if (it.rule()?.optional == true) " (optional)" else ""
+                }
+                .ifEmpty { "Rest. The planned sets are over." }
+        if (clock.interval != null && WorkoutBlocks.takesTurns(block)) {
             Text(
                 (if (clock.phase == BlockClock.Phase.REST) "Just done: " else "Now: ") +
-                    turn.exercise().name(),
+                    named(clock.choices),
                 style = MaterialTheme.typography.titleMedium,
             )
             if (clock.interval!! + 1 < current.rounds!!)
-                Text("Next: ${slots.first { it.id() == following }.exercise().name()}")
+                Text("Next: ${named(WorkoutBlocks.turn(block, slots, clock.interval!! + 1))}")
         }
         val counted = !intervals && block.kind != WorkoutBlock.Kind.SETS
         if (counted)
@@ -653,6 +658,15 @@ internal fun RoundDialog(model: SharedGymNowCoordinator, state: GymNowState) {
                     rows.forEach { row ->
                         val name = row.exercise.name()
                         Text(name, style = MaterialTheme.typography.titleMedium)
+                        model.blocks.otherChoices(row.slotId).forEach { other ->
+                            TextButton(
+                                onClick = { model.blocks.chooseStation(row.slotId, other.id()!!) },
+                                enabled = enabled,
+                                modifier = Modifier.heightIn(min = 48.dp),
+                            ) {
+                                Text("I did ${other.exercise().name()} instead")
+                            }
+                        }
                         BlockCheck("Left out this round", row.skipped, enabled) {
                             model.blocks.changeRound(row.copy(skipped = it))
                         }

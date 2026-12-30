@@ -57,8 +57,24 @@ object ConditioningCoach {
         CIRCUIT("Circuits", WorkoutBlock.Kind.ROUNDS),
         TIMED("Timed blocks", WorkoutBlock.Kind.TIMED),
         AMRAP("AMRAP", WorkoutBlock.Kind.AMRAP),
-        EMOM("EMOM", WorkoutBlock.Kind.EMOM),
+        EMOM("EMOM, taking turns", WorkoutBlock.Kind.EMOM),
         INTERVALS("Intervals", WorkoutBlock.Kind.INTERVALS),
+        EMOM_TOGETHER("EMOM, all each minute", WorkoutBlock.Kind.EMOM),
+        FOR_TIME("For time", WorkoutBlock.Kind.FOR_TIME),
+        LADDER("Ladder", WorkoutBlock.Kind.ROUNDS),
+        PYRAMID("Pyramid", WorkoutBlock.Kind.ROUNDS);
+
+        /** 0.41: repetitions of the main exercise from round to round, longest first. */
+        internal fun steps(beginner: Boolean): List<List<Int>> =
+            when (this) {
+                LADDER ->
+                    if (beginner) listOf(listOf(12, 10, 8), listOf(12, 10))
+                    else listOf(listOf(12, 10, 8, 6), listOf(10, 8, 6), listOf(10, 8))
+                PYRAMID ->
+                    if (beginner) listOf(listOf(10, 12, 10), listOf(8, 10))
+                    else listOf(listOf(10, 8, 6, 8, 10), listOf(10, 8, 10))
+                else -> emptyList()
+            }
     }
 
     data class Request(
@@ -82,6 +98,8 @@ object ConditioningCoach {
         val place: Set<Equipment>? = null,
         /** 0.41: muscles that get no main work today. */
         val spare: Set<ExerciseMetadata.BodyArea> = emptySet(),
+        /** 0.41: one planned step up, for the later weeks of a programme's block. */
+        val ahead: Boolean = false,
     ) {
         internal val kit: Set<Equipment>
             get() = capabilities ?: place ?: GymNowWorkouts.capabilities(equipment)
@@ -517,6 +535,10 @@ object ConditioningCoach {
         effort: IntRange,
         kind: WorkoutBlock.Kind,
         sets: Int,
+        /** The work part of one interval. */
+        interval: Int? = null,
+        /** Several exercises share each minute. */
+        together: Boolean = false,
     ): Target {
         val measurement = ExerciseCatalog.definition(id)!!.exercise().measurement()
         val beginner = experience == GymProgramme.Experience.BEGINNER
@@ -527,7 +549,9 @@ object ConditioningCoach {
                 val machine = movement == Movement.CARDIO
                 val seconds =
                     when {
+                        together -> if (sides) 8 else 15
                         kind == WorkoutBlock.Kind.EMOM -> if (sides) 15 else 40
+                        interval != null -> if (sides) interval / 2 else interval
                         machine && type == Type.STRENGTH_AND_CARDIO -> 90
                         machine -> if (beginner) 45 else 60
                         sides -> 15
@@ -541,7 +565,8 @@ object ConditioningCoach {
                     null,
                     null,
                     null,
-                    if (beginner || kind == WorkoutBlock.Kind.EMOM) 20.0 else 40.0,
+                    if (together) 10.0
+                    else if (beginner || kind == WorkoutBlock.Kind.EMOM) 20.0 else 40.0,
                     range,
                     null,
                     null,
@@ -549,6 +574,8 @@ object ConditioningCoach {
             else -> {
                 val count =
                     when {
+                        // Two exercises leave about half of the minute to rest.
+                        together -> if (sides) 2..3 else 4..5
                         movement == Movement.CARDIO -> if (sides) 10..10 else 20..20
                         // Leaves at least 20 seconds of the minute to rest.
                         kind == WorkoutBlock.Kind.EMOM -> if (sides) 5..6 else 8..10
@@ -606,6 +633,8 @@ object ConditioningCoach {
         val movements: List<Movement>,
         /** True when only a heavier weight, which the athlete chooses, is left to change. */
         val heavier: Boolean = false,
+        /** 0.41: what was recorded last time, for a block measured by rounds or time. */
+        val last: String? = null,
     )
 
     /**
@@ -969,6 +998,12 @@ object ConditioningCoach {
                 notes +=
                     "${ready.joinToString(" and ") { it.block.title }}: you have repeated this at its highest repetitions. If it still feels controlled, choose a slightly heavier weight."
             }
+        if (request.capabilities == null)
+            built.forEach { item -> item.last?.let { notes += "${item.block.title}: $it" } }
+        if (untimed(type, request))
+            notes += "The rounds have no clock to beat ${if (type == Type.EASY) "today" else "while you are new to this"}, so you can keep good form."
+        if (request.style.steps(true).isNotEmpty() && slots.none { it.target()!!.ladder().isNotEmpty() })
+            notes += "There isn't time for rounds with changing repetitions, so they stay the same."
         goalLeftOut(type, slots, request, context)?.let { notes += it }
         if (unused * 100 > total * (100 - SessionPlan.TARGET_PERCENT)) {
             val work = built.sumOf { workSeconds(it.block, it.slots) }
@@ -1062,6 +1097,38 @@ object ConditioningCoach {
             .flatMap { it.equipment().alternatives()?.firstOrNull().orEmpty() }
             .map { it.group() }
             .toSet()
+
+    /** 0.41: a short optional block after a programme's own strength exercises. */
+    internal fun finisher(
+        request: Request,
+        context: Context,
+        used: Set<String>,
+        excluded: Set<String>,
+        favourites: Set<String>,
+        seconds: Int,
+    ): Pair<WorkoutBlock, List<Slot>>? {
+        val effort = effort(Type.LOW_IMPACT, request.experience, cap(context) != null)
+        return circuit(
+                "finisher",
+                listOf(Movement.TRUNK, Movement.CARDIO),
+                Type.LOW_IMPACT,
+                request.copy(style = Style.TIMED),
+                context,
+                effort,
+                seconds,
+                seconds,
+                used,
+                excluded + MuscleWishes.exercises(request.spare),
+                favourites,
+            )
+            ?.let {
+                it.block.copy(
+                    title = "Finisher",
+                    purpose = WorkoutBlock.Purpose.FINISHER,
+                    optional = true,
+                ) to it.slots
+            }
+    }
 
     /** Ordinary sets from the existing planner, goal lifts first, cut to the time there is. */
     private fun strengthBlock(
@@ -1177,15 +1244,28 @@ object ConditioningCoach {
             .removeAt(chosen.lastIndex)
         if (chosen.size == 2 && grip(chosen[0].second) && grip(chosen[1].second)) chosen.removeAt(1)
         if (chosen.size < 2) return null
-        val kind = request.style.kind ?: recommendedKind(type, request.experience)
+        val kind =
+            if (untimed(type, request)) WorkoutBlock.Kind.ROUNDS
+            else request.style.kind ?: recommendedKind(type, request.experience)
+        // More than two exercises in one minute leave no rest.
+        if (request.style == Style.EMOM_TOGETHER) while (chosen.size > 2) chosen.removeAt(
+            chosen.lastIndex
+        )
         while (true) {
             val block = block(id, chosen, type, request, effort, kind, seconds, work)
             if (block != null)
-                return progressed(block, type, request, context, effort, seconds, work)
+                return progressed(block, type, request, context, effort, seconds, work).let {
+                    if (request.ahead) planned(it, type, request, context, seconds, work) else it
+                }
             if (chosen.size == 2) return null
             chosen.removeAt(chosen.lastIndex)
         }
     }
+
+    /** A clock to beat suits neither someone learning the movements nor a tired day. */
+    private fun untimed(type: Type, request: Request): Boolean =
+        request.style == Style.FOR_TIME &&
+            (request.experience == GymProgramme.Experience.BEGINNER || type == Type.EASY)
 
     private fun recommendedKind(
         type: Type,
@@ -1226,12 +1306,24 @@ object ConditioningCoach {
                 slotIds,
                 seconds = 60,
             )
+        val together = request.style == Style.EMOM_TOGETHER
+        val on = if (beginner) 30 else 40
         fun slots(sets: Int) =
             chosen.mapIndexed { index, (movement, exercise) ->
                 Slot(
                     slotIds[index],
                     ExerciseCatalog.definition(exercise)!!.exercise(),
-                    target(exercise, movement, type, request.experience, effort, kind, sets),
+                    target(
+                        exercise,
+                        movement,
+                        type,
+                        request.experience,
+                        effort,
+                        kind,
+                        sets,
+                        on.takeIf { kind == WorkoutBlock.Kind.INTERVALS },
+                        together,
+                    ),
                     null,
                 )
             }
@@ -1249,8 +1341,9 @@ object ConditioningCoach {
                     )
             }
             WorkoutBlock.Kind.EMOM -> {
-                val rounds = minOf(seconds, work, 1200) / 60 / chosen.size * chosen.size
-                if (rounds < chosen.size) null
+                val turns = if (together) 1 else chosen.size
+                val rounds = minOf(seconds, work, 1200) / 60 / turns * turns
+                if (rounds < maxOf(turns, 3)) null
                 else
                     Built(
                         base.copy(
@@ -1258,14 +1351,25 @@ object ConditioningCoach {
                             seconds = null,
                             rounds = rounds,
                             workSeconds = 60,
-                            alternating = true,
+                            alternating = !together,
                         ),
                         slots(1),
                         chosen.map { it.first },
                     )
             }
+            WorkoutBlock.Kind.FOR_TIME ->
+                (2..if (beginner) 4 else 5)
+                    .map { rounds ->
+                        capped(
+                            Built(
+                                base.copy(kind = kind, seconds = null, rounds = rounds),
+                                slots(rounds),
+                                chosen.map { it.first },
+                            )
+                        )
+                    }
+                    .lastOrNull { it.block.seconds!! <= seconds && workSeconds(it.block, it.slots) <= work }
             WorkoutBlock.Kind.INTERVALS -> {
-                val on = if (beginner) 30 else 40
                 val off = if (beginner) 30 else 20
                 val rounds =
                     minOf((seconds + off) / (on + off), work / on, 30) / chosen.size * chosen.size
@@ -1299,6 +1403,32 @@ object ConditioningCoach {
                         restSeconds = round,
                         stationRestSeconds = between,
                     )
+                for (steps in request.style.steps(beginner)) {
+                    val lead =
+                        chosen.indices.firstOrNull {
+                            chosen[it].first != Movement.CARDIO &&
+                                chosen[it].first != Movement.TRUNK &&
+                                slots(1)[it].target()!!.minimumReps() != null
+                        } ?: break
+                    val stations =
+                        slots(steps.size).mapIndexed { index, slot ->
+                            if (index != lead) slot
+                            else
+                                slot.copy(
+                                    target =
+                                        Target.ladder(
+                                            steps.map { GymWorkoutDefinition.LadderStep(it) },
+                                            slot.target()!!.effort(),
+                                        )
+                                )
+                        }
+                    val candidate = of(steps.size)
+                    if (
+                        WorkoutDuration.blockSeconds(candidate, stations) <= seconds &&
+                            workSeconds(candidate, stations) <= work
+                    )
+                        return Built(candidate, stations, chosen.map { it.first })
+                }
                 val rounds =
                     (2..if (beginner) 4 else 5).lastOrNull {
                         val candidate = of(it)
@@ -1310,6 +1440,37 @@ object ConditioningCoach {
             }
         }
     }
+
+    /** A time to stop at: a quarter more than the rounds are likely to take. */
+    private fun capped(item: Built): Built {
+        val likely = WorkoutDuration.blockSeconds(item.block.copy(seconds = null), item.slots)
+        return Built(
+            item.block.copy(seconds = (likely * 5 / 4 + 29) / 30 * 30),
+            item.slots,
+            item.movements,
+            item.heavier,
+            item.last,
+        )
+    }
+
+    /** One more step than so far, planned and not earned, so it is offered with a condition. */
+    private fun planned(
+        item: Built,
+        type: Type,
+        request: Request,
+        context: Context,
+        seconds: Int,
+        work: Int,
+    ): Built {
+        val protect = context.spareLegs != null || context.spareGrip != null
+        val next = stepped(item, type, request.experience, context.spareLegs != null, protect)
+        return next.takeIf { room(it, seconds, work) } ?: item
+    }
+
+    private fun room(item: Built, seconds: Int, work: Int): Boolean =
+        (if (item.block.kind == WorkoutBlock.Kind.FOR_TIME) item.block.seconds!!
+        else WorkoutDuration.blockSeconds(item.block, item.slots)) <= seconds &&
+            workSeconds(item.block, item.slots) <= work
 
     private fun intervals(
         request: Request,
@@ -1401,6 +1562,9 @@ object ConditioningCoach {
                                 28 * DAY) &&
                         record.outcome != BlockOutcome.SKIPPED &&
                         record.block.kind == fresh.block.kind &&
+                        record.block.alternating == fresh.block.alternating &&
+                        record.stations.map { it.target()?.ladder().orEmpty().isNotEmpty() } ==
+                            fresh.slots.map { it.target()!!.ladder().isNotEmpty() } &&
                         record.stations.map { it.exercise().id() } == ids &&
                         record.stations.all { it.target() != null }
                 }
@@ -1414,11 +1578,21 @@ object ConditioningCoach {
         fun conditioned(record: BlockRecord): Boolean =
             record.block.kind != WorkoutBlock.Kind.SETS && record.outcome != BlockOutcome.SKIPPED
         fun hard(session: StrengthSession) = (session.rpe() ?: 0.0) > effort.last + .5
+        val before = lastTime(last)
+        // The steps of a ladder stay; only the athlete's weight goes up.
+        if (fresh.slots.any { it.target()!!.ladder().isNotEmpty() })
+            return Built(
+                fresh.block,
+                fresh.slots,
+                fresh.movements,
+                earlier.size >= 2 &&
+                    earlier.take(2).all { (session, record) -> finished(record) && !hard(session) } &&
+                    fresh.slots.any { it.exercise().measurement().usesLoad() },
+            )
         val latest = again(fresh, last, effort)
-        fun fits(item: Built) =
-            WorkoutDuration.blockSeconds(item.block, item.slots) <= seconds &&
-                workSeconds(item.block, item.slots) <= work
-        val repeat = if (fits(latest)) latest else fresh
+        fun fits(item: Built) = room(item, seconds, work)
+        val chosen = if (fits(latest)) latest else fresh
+        val repeat = Built(chosen.block, chosen.slots, chosen.movements, last = before)
         val recent = earlier.take(2)
         // Two such workouts in a row count too, even when they were different versions.
         val lastTwo =
@@ -1463,7 +1637,9 @@ object ConditioningCoach {
         // athlete has managed them before.
         val usual = fresh.block.rounds
         if (type != Type.INTERVALS && usual != null && repeat.block.rounds!! < usual) {
-            val step = if (repeat.block.kind == WorkoutBlock.Kind.ROUNDS) 1 else ids.size
+            val step =
+                if (repeat.block.kind.counted() || !WorkoutBlocks.takesTurns(repeat.block)) 1
+                else ids.size
             rounds(repeat, repeat.block.rounds + step).takeIf(::fits)?.let {
                 return it
             }
@@ -1479,8 +1655,31 @@ object ConditioningCoach {
             repeat.slots,
             repeat.movements,
             loaded && next === repeat && !protect,
+            before,
         )
     }
+
+    private fun WorkoutBlock.Kind.counted() =
+        this == WorkoutBlock.Kind.ROUNDS || this == WorkoutBlock.Kind.FOR_TIME
+
+    /** What the athlete recorded, never what was planned. */
+    private fun lastTime(record: BlockRecord): String? =
+        when (record.block.kind) {
+            WorkoutBlock.Kind.TIMED,
+            WorkoutBlock.Kind.AMRAP ->
+                record.rounds
+                    ?.takeIf { it > 0 && record.outcome == BlockOutcome.COMPLETED }
+                    ?.let {
+                        "you recorded $it ${if (it == 1) "round" else "rounds"} last time. Match that with good form first; one more is progress."
+                    }
+            WorkoutBlock.Kind.FOR_TIME ->
+                record.elapsedSeconds
+                    ?.takeIf { record.outcome == BlockOutcome.COMPLETED }
+                    ?.let {
+                        "it took you ${org.racedaydreams.domain.presentation.WorkoutBlockText.clock((it * 1000).toLong())} last time. Good form comes before a faster time."
+                    }
+            else -> null
+        }
 
     /** Last time's prescription with today's identities and effort. */
     private fun again(fresh: Built, last: BlockRecord, effort: IntRange): Built =
@@ -1515,11 +1714,13 @@ object ConditioningCoach {
 
     private fun rounds(item: Built, rounds: Int): Built =
         Built(
-            item.block.copy(rounds = rounds),
-            if (item.block.kind != WorkoutBlock.Kind.ROUNDS) item.slots
-            else item.slots.map { it.copy(target = it.target()!!.resized(sets = rounds)) },
-            item.movements,
-        )
+                item.block.copy(rounds = rounds),
+                if (!item.block.kind.counted()) item.slots
+                else item.slots.map { it.copy(target = it.target()!!.resized(sets = rounds)) },
+                item.movements,
+                last = item.last,
+            )
+            .let { if (it.block.kind == WorkoutBlock.Kind.FOR_TIME) capped(it) else it }
 
     private fun Target.resized(
         sets: Int = sets(),
@@ -1538,11 +1739,13 @@ object ConditioningCoach {
         val block = item.block
         return when (block.kind) {
             WorkoutBlock.Kind.ROUNDS,
+            WorkoutBlock.Kind.FOR_TIME,
             WorkoutBlock.Kind.INTERVALS ->
                 if (block.rounds!! > 2) rounds(item, block.rounds - 1) else item
-            WorkoutBlock.Kind.EMOM ->
-                if (block.rounds!! > item.slots.size) rounds(item, block.rounds - item.slots.size)
-                else item
+            WorkoutBlock.Kind.EMOM -> {
+                val turns = if (block.alternating) item.slots.size else 1
+                if (block.rounds!! > maxOf(turns, 3)) rounds(item, block.rounds - turns) else item
+            }
             else ->
                 if (block.seconds!! > 180)
                     Built(block.copy(seconds = block.seconds - 60), item.slots, item.movements)
@@ -1575,8 +1778,50 @@ object ConditioningCoach {
                 item.movements,
             )
         }
+        if (item.slots.any { it.target()!!.ladder().isNotEmpty() }) return item
+        // A little more work and a little less rest in the same minute; nothing else changes.
+        if (block.kind == WorkoutBlock.Kind.INTERVALS) {
+            val work = block.workSeconds!! + 5
+            val rest = (block.restSeconds ?: 0) - 5
+            val least = if (experience == GymProgramme.Experience.BEGINNER) 25 else 15
+            if (repetitionsOnly || rest < least) return item
+            return Built(
+                block.copy(workSeconds = work, restSeconds = rest),
+                item.slots.map { slot ->
+                    val sides =
+                        ExerciseConventions.count(slot.exercise().id()) ==
+                            ExerciseConventions.Count.EACH_SIDE
+                    if (slot.target()!!.seconds() == null) slot
+                    else
+                        slot.copy(
+                            target =
+                                slot.target()!!.resized(
+                                    seconds = (if (sides) work / 2 else work).toLong()
+                                )
+                        )
+                },
+                item.movements,
+                last = item.last,
+            )
+        }
+        // Two more repetitions still leave about 15 seconds of the minute to rest.
+        if (block.kind == WorkoutBlock.Kind.EMOM) {
+            if (!block.alternating) return item
+            var more = false
+            val slots =
+                item.slots.zip(item.movements).map { (slot, movement) ->
+                    val target = slot.target()!!
+                    if (target.maximumReps() != 10 || movement == Movement.CARDIO ||
+                        holdLegs && movement in legs) slot
+                    else {
+                        more = true
+                        slot.copy(target = target.resized(reps = 10..12))
+                    }
+                }
+            return if (more) Built(block, slots, item.movements) else item
+        }
         // Rounds in a timed block already grow as the athlete gets fitter.
-        if (block.kind != WorkoutBlock.Kind.ROUNDS) return item
+        if (!block.kind.counted()) return item
         var moved = false
         val slots =
             item.slots.zip(item.movements).map { (slot, movement) ->
@@ -1598,7 +1843,10 @@ object ConditioningCoach {
                     slot.copy(target = target.resized(reps = next))
                 }
             }
-        if (moved) return Built(block, slots, item.movements)
+        if (moved)
+            return Built(block, slots, item.movements, last = item.last).let {
+                if (block.kind == WorkoutBlock.Kind.FOR_TIME) capped(it) else it
+            }
         if (repetitionsOnly) return item
         if (type == Type.ENDURANCE && (block.stationRestSeconds ?: 0) > 30)
             return Built(block.copy(stationRestSeconds = 30), slots, item.movements)
@@ -1676,7 +1924,13 @@ object ConditioningCoach {
         if (WorkoutBlock.Kind.AMRAP in kinds)
             parts += "AMRAP means as many good rounds as you can keep steady, not a race."
         if (WorkoutBlock.Kind.EMOM in kinds)
-            parts += "Start one exercise each minute and rest for what is left of it."
+            parts +=
+                if (built.any { it.block.kind == WorkoutBlock.Kind.EMOM && !it.block.alternating })
+                    "Start the exercises together each minute and rest for what is left of it."
+                else "Start one exercise each minute and rest for what is left of it."
+        if (WorkoutBlock.Kind.FOR_TIME in kinds)
+            parts +=
+                "For time means a steady pace with good form, not a sprint. Stop at the time shown, even with rounds left."
         if (WorkoutBlock.Kind.SETS in kinds)
             parts += "Strength comes first, with full rest, while you are fresh."
         if (context.goals.goals.any { it.exerciseId != null })

@@ -673,6 +673,53 @@ class CriticalJourneysTest {
         assertEquals(before, stored())
     }
 
+    /** 0.41 G: ways of training chosen in the form reach the stored programme and the workout. */
+    @Test
+    fun aWayOfTrainingChosenForADayIsPlannedAndDone() {
+        val app = App()
+        app.act { app.model.refresh() }
+        val planner = planner(app)
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        val chosen =
+            FormatChoices.with(
+                FormatChoices.toggle(emptyList(), WorkoutFormat.SETS),
+                DayOfWeek.MONDAY,
+                WorkoutFormat.EMOM,
+            )
+        val settings =
+            StrengthProgramme.Settings(
+                GymProgramme.Goal.GENERAL,
+                GymProgramme.Priority.STRENGTH_FIRST,
+                GymProgramme.Experience.INTERMEDIATE,
+                days,
+                2,
+                30,
+                emptySet(),
+                FormatChoices.onto(null, chosen, days),
+            )
+        val draft =
+            settle(planner) { generate("Formats", today(), 4, settings, null, false, {}) }.draft!!
+        settle(planner) { activate(draft, "accept", {}) }
+        val stored =
+            app.programmes.currentReference()!!.let {
+                app.programmes.programme(it.id(), it.revision())!!
+            }
+        assertEquals(chosen.toSet(), FormatChoices.of(stored.settings().week()).toSet())
+        val monday = stored.workouts().first { it.date().dayOfWeek == DayOfWeek.MONDAY }
+        val block = monday.definition().structure()!!.blocks.first()
+        assertEquals(WorkoutBlock.Kind.EMOM, block.kind)
+        app.act { app.model.refresh() }
+        app.act { app.model.startPlanned(monday.id()!!, null) {} }
+        app.act { app.model.blocks.startBlock(block.id) }
+        seconds += 130
+        app.act { app.model.blocks.observeNow() }
+        assertEquals(0, app.execution.actualSets().size, "A clock never records a set")
+        app.act {
+            app.model.blocks.markIntervals(block.id, listOf(0, 1), IntervalResult.Outcome.COMPLETED)
+        }
+        assertEquals(2, app.execution.blocks().single().intervals.size)
+    }
+
     private fun planner(app: App): SharedStrengthGenerationCoordinator {
         val retained = arrayOfNulls<String>(1)
         return SharedStrengthGenerationCoordinator(
