@@ -724,6 +724,18 @@ class UpgradePathTest {
         structures().save(savedStructure(created))
         places().save(park())
         StrengthUserStore(context).saveNames("romanian-deadlift", listOf("Upgrade hinge"))
+        val at = java.time.Instant.parse("2026-11-18T12:00:00Z")
+        imports()
+            .commit(
+                org.racedaydreams.domain.workouts.WorkoutChange(
+                    listOf(org.racedaydreams.domain.workouts.SourceWorkout(watchWorkout()))
+                ),
+                org.racedaydreams.domain.workouts.WorkoutImportState(
+                    org.racedaydreams.domain.health.HealthImportOutcome.IMPORTED,
+                    at,
+                    at,
+                ),
+            )
 
         fun run(id: String, definition: GymWorkoutDefinition, day: Long, act: GymExecutionEngine.((Long) -> GymExecution.Tick) -> Unit) {
             val start = today.minusDays(day).atTime(18, 0).toInstant(ZoneOffset.UTC)
@@ -773,6 +785,7 @@ class UpgradePathTest {
         assertEquals(benchmark(created), workouts.favouriteWorkouts(10).single { it.id() == "upgrade-benchmark" })
         assertEquals(listOf(savedStructure(created)), structures().all())
         assertEquals(listOf(park()), places().all())
+        assertEquals(listOf(watchWorkout()), imports().all())
         assertEquals(
             mapOf("romanian-deadlift" to listOf("Upgrade hinge")),
             StrengthUserStore(context).names(),
@@ -788,6 +801,29 @@ class UpgradePathTest {
         assertEquals(listOf(false, true), best.attempts.map { it.improvement })
         assertEquals(4 to 7, best.best!!.record.rounds to best.best!!.record.partialRepetitions)
     }
+
+    private fun imports() =
+        org.racedaydreams.storage.SqliteImportedWorkouts(
+            AndroidSqlConnection.forApplication(context)
+        )
+
+    /** Marked as taken out, so that it changes none of the counts checked elsewhere. */
+    private fun watchWorkout() =
+        org.racedaydreams.domain.workouts.ImportedWorkout(
+            org.racedaydreams.domain.workouts.ImportedWorkouts.id("hc", "upgrade"),
+            "hc",
+            "upgrade",
+            "org.example.watch",
+            "Example watch",
+            org.racedaydreams.domain.workouts.ImportedKind.STRENGTH,
+            "STRENGTH_TRAINING",
+            null,
+            java.time.Instant.parse("2026-11-01T05:00:00Z"),
+            java.time.Instant.parse("2026-11-01T05:40:00Z"),
+            0,
+            org.racedaydreams.domain.workouts.WorkoutMeasures.of(2400, totalCalories = 210.0),
+            answers = org.racedaydreams.domain.workouts.ImportedAnswers(removed = true),
+        )
 
     private fun places() =
         org.racedaydreams.storage.SqliteTrainingPlaces(AndroidSqlConnection.forApplication(context))

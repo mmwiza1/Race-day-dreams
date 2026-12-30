@@ -392,7 +392,8 @@ def _invented(old, new):
     return [
         name for name in
         ('climbing_projects', 'planned_climbs', 'wellbeing_check_ins', 'wellbeing_adjustments',
-         'strength_goals', 'workout_structures', 'training_places', 'exercise_names')
+         'strength_goals', 'workout_structures', 'training_places', 'exercise_names',
+         'imported_workouts', 'imported_workout_measures')
         if name not in old['tables'] and new['tables'].get(name, {}).get('rows')
     ]
 

@@ -289,7 +289,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
         )
     }
 
-    private fun envelope(data: JsonObject, version: Int = 20) =
+    private fun envelope(data: JsonObject, version: Int = 21) =
         buildJsonObject {
                 put("format", BackupEnvelopeJson.FORMAT)
                 put("version", version)
@@ -329,7 +329,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
         val other = LocalBackupOperations(target, { at }, { error("Unexpected replacement") })
         val reviewed = owner.reviewApp(bytes(source))
         SqliteSettings(target).putSetting("old", "retain until confirmation")
-        assertEquals(20, reviewed.version)
+        assertEquals(21, reviewed.version)
         assertEquals("retain until confirmation", SqliteSettings(target).getSetting("old"))
         assertFailsWith<IllegalArgumentException> { other.restoreReviewed(reviewed) }
         owner.writeApp {
@@ -364,6 +364,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
                     "structureTemplates" to 17,
                     "trainingPlaces" to 20,
                     "exerciseNames" to 20,
+                    "importedWorkouts" to 21,
                 )
             val old =
                 JsonObject(
@@ -399,13 +400,14 @@ abstract class ApplicationBackupRestoreRepositoryContract {
             val bad =
                 listOf(
                     "{".encodeToByteArray(),
-                    envelope(data, 21),
+                    envelope(data, 22),
                     envelope(JsonObject(data - "climbing")),
                     envelope(JsonObject(data - "season")),
                     envelope(JsonObject(data - "strengthGoals")),
                     envelope(JsonObject(data - "structureTemplates")),
                     envelope(JsonObject(data - "trainingPlaces")),
                     envelope(JsonObject(data - "exerciseNames")),
+                    envelope(JsonObject(data - "importedWorkouts")),
                     envelope(JsonObject(data - "gymTools")),
                     envelope(
                         JsonObject(

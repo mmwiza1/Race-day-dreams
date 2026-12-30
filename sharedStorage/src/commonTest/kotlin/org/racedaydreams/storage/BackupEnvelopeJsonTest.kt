@@ -25,6 +25,7 @@ class BackupEnvelopeJsonTest {
             "structureTemplates" to 17,
             "trainingPlaces" to 20,
             "exerciseNames" to 20,
+            "importedWorkouts" to 21,
         )
 
     // These are envelope fixtures, not substitutes for the complete application-row validator.
@@ -43,7 +44,7 @@ class BackupEnvelopeJsonTest {
 
     @Test
     fun allFourteenSupportedVersionsRequireAndDelegateCallerValidationOnce() {
-        for (version in 1..20) {
+        for (version in 1..21) {
             var calls = 0
             val expected = data(version)
             val checked =
@@ -76,7 +77,7 @@ class BackupEnvelopeJsonTest {
         assertSame(error, assertFails { BackupEnvelopeJson.inspect(bytes()) { throw error } })
         assertSame(
             error,
-            assertFails { BackupEnvelopeJson.encode({ data(20) }, at) { throw error } },
+            assertFails { BackupEnvelopeJson.encode({ data(21) }, at) { throw error } },
         )
     }
 
@@ -84,7 +85,7 @@ class BackupEnvelopeJsonTest {
     fun exportUsesCurrentVersionAndRetainsExactLongsTextAndOptionalMetadata() {
         val data =
             JsonObject(
-                data(20) +
+                data(21) +
                     mapOf(
                         "exact" to JsonPrimitive(9007199254740993L),
                         "text" to JsonPrimitive("Recorded / 🏋️ \"\n\u0000"),
@@ -99,7 +100,7 @@ class BackupEnvelopeJsonTest {
             }
         assertEquals(1, calls)
         val checked = inspect(encoded)
-        assertEquals(20, checked.version)
+        assertEquals(21, checked.version)
         assertEquals(data, checked.snapshot)
         assertEquals("9007199254740993", checked.snapshot["exact"].toString())
     }
@@ -210,7 +211,7 @@ class BackupEnvelopeJsonTest {
     // 0.27 PA26-015
     @Test
     fun exportCarriesIntegrityAndAChangedOrRenamedFieldRejectsTheWholeFile() {
-        val data = JsonObject(data(20) + mapOf("note" to JsonPrimitive("kept")))
+        val data = JsonObject(data(21) + mapOf("note" to JsonPrimitive("kept")))
         val encoded = BackupEnvelopeJson.encode({ data }, at) {}.decodeToString()
         assertTrue(encoded.contains("\"integrity\":\"sha256:"))
         val renamed = encoded.replace("\"note\"", "\"notes\"")
@@ -229,12 +230,12 @@ class BackupEnvelopeJsonTest {
 
     @Test
     fun integrityIsIndependentOfWhitespaceSoAndroidPrettyPrintedBackupsVerify() {
-        val data = data(20)
+        val data = data(21)
         val pretty = data.toString().replace(",", ",\n  ")
         val doc =
-            """{"format":"race-day-dreams-backup","version":20,"createdAt":"$at","data":$pretty,""" +
+            """{"format":"race-day-dreams-backup","version":21,"createdAt":"$at","data":$pretty,""" +
                 """"integrity":"${BackupEnvelopeJson.integrityOf(Json.parseToJsonElement(pretty))}"}"""
-        assertEquals(20, inspect(doc.encodeToByteArray()).version)
+        assertEquals(21, inspect(doc.encodeToByteArray()).version)
     }
 
     @Test
@@ -250,7 +251,7 @@ class BackupEnvelopeJsonTest {
                 }
             }
         try {
-            val encoded = BackupEnvelopeJson.encode({ data(20) }, at) {}.decodeToString()
+            val encoded = BackupEnvelopeJson.encode({ data(21) }, at) {}.decodeToString()
             val edited = encoded.replace("\"climbing\":{}", "\"climbing\":{\"x\":1}")
             assertFailsWith<IllegalArgumentException> { inspect(edited.encodeToByteArray()) }
         } finally {

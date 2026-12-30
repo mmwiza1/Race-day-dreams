@@ -50,6 +50,7 @@ class UserBackupDataJsonTest {
             "structureTemplates" to 17,
             "trainingPlaces" to 20,
             "exerciseNames" to 20,
+            "importedWorkouts" to 21,
         )
 
     @Test
@@ -170,7 +171,7 @@ class UserBackupDataJsonTest {
 
     @Test
     fun everyOriginalEnvelopeVersionUsesCompleteParentValidationAndCanExportCurrentEmptyDefaults() {
-        for (version in 1..20) {
+        for (version in 1..21) {
             val root = JsonObject(full().filterKeys { (introduced[it] ?: 0) <= version })
             val bytes =
                 buildJsonObject {
@@ -188,7 +189,7 @@ class UserBackupDataJsonTest {
                 UserBackupDataJson.inspect(
                     UserBackupDataJson.encodeCurrent({ s.snapshot }, CoachingArchiveFixtures.at)
                 )
-            assertEquals(20, current.version)
+            assertEquals(21, current.version)
             assertTrue(current.snapshot.core.activities.isEmpty())
             assertTrue(current.snapshot.coaching!!.sessions.isEmpty())
             assertEquals(
@@ -300,7 +301,7 @@ class UserBackupDataJsonTest {
         val p = Json.parseToJsonElement(valid.decodeToString()).jsonObject
         for (bad in
             listOf(
-                change(p, "version", JsonPrimitive(21)),
+                change(p, "version", JsonPrimitive(22)),
                 change(p, "data", JsonObject(full() - "strengthEngine")),
             )) assertFails { UserBackupDataJson.inspect(bad.toString().encodeToByteArray()) }
         assertFails { UserBackupDataJson.inspect(valid.copyOf(valid.size - 1)) }

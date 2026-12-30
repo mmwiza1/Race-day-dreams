@@ -6,8 +6,9 @@
 | --- | --- |
 | A Reconciliation, research, architecture | Done |
 | B Coaching corrections | Done: [what changed](COACHING.md) |
-| C Model, storage, backup | Next |
-| D to K | Not started |
+| C Model, storage, backup | Done: storage 28, backup 21, tested on real SQLite |
+| D Android import | Next |
+| E to K | Not started |
 
 ## 0.41, set right
 

@@ -180,5 +180,11 @@ internal object SchemaStatements {
                 "ALTER TABLE gym_rest_timers ADD COLUMN purpose TEXT",
                 "ALTER TABLE gym_rest_timers ADD COLUMN slot_id TEXT",
             ),
+            // 0.42: gym workouts from a health app. What was measured is a copy, kept apart so that
+            // it stays out of backups. The import's progress uses health_import_state.
+            listOf(
+                "CREATE TABLE imported_workouts (id TEXT PRIMARY KEY NOT NULL, provider TEXT NOT NULL, record_id TEXT NOT NULL, start_seconds INTEGER NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 16384), answers TEXT CHECK(answers IS NULL OR length(CAST(answers AS BLOB)) <= 65536), UNIQUE(provider, record_id))",
+                "CREATE TABLE imported_workout_measures (id TEXT PRIMARY KEY NOT NULL REFERENCES imported_workouts(id) ON DELETE CASCADE, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 262144))",
+            ),
         )
 }

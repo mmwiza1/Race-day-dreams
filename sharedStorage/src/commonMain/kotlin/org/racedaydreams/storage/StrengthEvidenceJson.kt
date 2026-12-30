@@ -67,6 +67,7 @@ object StrengthEvidenceJson {
         )
         if (session.blocks().isNotEmpty())
             put(WorkoutStructureJson.BLOCKS, WorkoutStructureJson.records(session.blocks()))
+        if (session.remembered().isNotEmpty()) put(REMEMBERED, remembered(session.remembered()))
     }
 
     internal fun set(set: StrengthSession.SetEntry): JsonObject = buildJsonObject {
@@ -128,7 +129,48 @@ object StrengthEvidenceJson {
                 )
             },
             WorkoutStructureJson.optionalRecords(row),
+            if (REMEMBERED in row) readRemembered(GymStoredJson.array(row, REMEMBERED, 100))
+            else emptyList(),
         )
+
+    /** 0.42: written only when there is one, so every older workout keeps its exact bytes. */
+    private const val REMEMBERED = "remembered"
+
+    internal fun remembered(values: List<RememberedExercise>): JsonArray = buildJsonArray {
+        for (value in values) add(
+            buildJsonObject {
+                put("exercise", exercise(value.exercise))
+                value.sets?.let { put("sets", it) }
+                value.repetitions?.let { put("reps", it) }
+                value.kilograms?.let { put("kg", it) }
+                if (value.note.isNotEmpty()) put("note", value.note)
+            }
+        )
+    }
+
+    internal fun readRemembered(values: JsonArray): List<RememberedExercise> =
+        values.map {
+            with(GymStoredJson) {
+                val row = row(it)
+                WorkoutStructureJson.fieldsWith(
+                    row,
+                    setOf("sets", "reps", "kg", "note"),
+                    "exercise",
+                )
+                RememberedExercise(
+                    readExercise(child(row, "exercise")),
+                    if ("sets" in row) integer(row, "sets") else null,
+                    if ("reps" in row) integer(row, "reps") else null,
+                    if ("kg" in row) number(row, "kg") else null,
+                    if ("note" in row) text(row, "note", 200) else "",
+                )
+            }
+        }
+
+    fun encodeRemembered(values: List<RememberedExercise>): String = remembered(values).toString()
+
+    fun decodeRemembered(text: String): List<RememberedExercise> =
+        readRemembered(Json.parseToJsonElement(text) as JsonArray)
 
     internal fun readSet(row: JsonObject): StrengthSession.SetEntry =
         SetDetailsJson.read(row, readBaseSet(row))
@@ -158,7 +200,7 @@ object StrengthEvidenceJson {
         with(GymStoredJson) {
             WorkoutStructureJson.fieldsWith(
                 value,
-                setOf(WorkoutStructureJson.BLOCKS),
+                setOf(WorkoutStructureJson.BLOCKS, REMEMBERED),
                 "id",
                 "startedAt",
                 "offset",

@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Owns the local schema. Future versions must supply explicit, non-destructive migrations. */
 final class ProfileDatabase extends SQLiteOpenHelper {
     static final String NAME = "racedaydreams.db";
-    static final int VERSION = 27;
+    static final int VERSION = 28;
     private static ProfileDatabase shared;
 
     /** A shared helper ensures confirmed reset closes every repository's connection pool. */
@@ -76,6 +76,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateTwentyFourToTwentyFive(db);
         migrateTwentyFiveToTwentySix(db);
         migrateTwentySixToTwentySeven(db);
+        migrateTwentySevenToTwentyEight(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"
@@ -772,10 +773,25 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         // V27_SCHEMA_END
     }
 
+    private static void migrateTwentySevenToTwentyEight(SQLiteDatabase db) {
+        // V28_SCHEMA_BEGIN - gym workouts from a health app; measurements stay out of backups.
+        db.execSQL(
+                "CREATE TABLE imported_workouts (id TEXT PRIMARY KEY NOT NULL, provider TEXT NOT"
+                    + " NULL, record_id TEXT NOT NULL, start_seconds INTEGER NOT NULL, payload TEXT"
+                    + " NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 16384), answers TEXT"
+                    + " CHECK(answers IS NULL OR length(CAST(answers AS BLOB)) <= 65536),"
+                    + " UNIQUE(provider, record_id))");
+        db.execSQL(
+                "CREATE TABLE imported_workout_measures (id TEXT PRIMARY KEY NOT NULL REFERENCES"
+                        + " imported_workouts(id) ON DELETE CASCADE, payload TEXT NOT NULL"
+                        + " CHECK(length(CAST(payload AS BLOB)) <= 262144))");
+        // V28_SCHEMA_END
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Reject unsupported paths before executing any DDL or touching existing rows.
-        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 26)) {
+        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 27)) {
             throw new SQLiteException(
                     "An explicit migration is required from schema "
                             + oldVersion
@@ -808,6 +824,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         if (oldVersion <= 23) migrateTwentyThreeToTwentyFour(db);
         if (oldVersion <= 24) migrateTwentyFourToTwentyFive(db);
         if (oldVersion <= 25) migrateTwentyFiveToTwentySix(db);
-        migrateTwentySixToTwentySeven(db);
+        if (oldVersion <= 26) migrateTwentySixToTwentySeven(db);
+        migrateTwentySevenToTwentyEight(db);
     }
 }

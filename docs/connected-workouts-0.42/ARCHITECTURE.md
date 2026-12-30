@@ -28,6 +28,15 @@
 10. **Choice.** Off until the athlete turns it on. One more optional Android permission: total calories, the only kind Samsung lists.
 11. **Storage 28, backup 21.** Backups hold the workout's identity, kind, times, links and everything typed. They do **not** hold heart rate or calories; those come back with the next import. Same rule as for other health readings since 0.32.
 
+## How it is built
+
+- An import without details is read by counts, calendar and effort as a workout with no sets. Its details are saved under **the import's own identifier**, so a planned link, history and backup need nothing extra.
+- A source that writes the same recording again (new phone, edited workout) is recognised by app and start time. Details stay with it.
+- When the source corrects the times, saved details follow, unless the athlete changed the times by hand.
+- "Other workout" does not count until the athlete says what it was or adds details.
+- Two apps with the same workout: the one with details counts, the other asks.
+- An import the athlete takes out leaves a mark, so it does not come back.
+
 ## Order
 
 B coaching corrections · C model, storage, backup · D Android · E iPhone · F details form · G measurements and cards · H links, counting, duplicates · I screens and Settings · J release rules · K checks and publication.

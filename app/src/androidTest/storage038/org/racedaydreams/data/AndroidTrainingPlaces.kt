@@ -8,6 +8,8 @@ import kotlinx.serialization.json.jsonObject
 import org.json.JSONObject
 import org.racedaydreams.domain.strength.TrainingPlace
 import org.racedaydreams.storage.ExerciseNamesJson
+import org.racedaydreams.storage.ImportedWorkoutsJson
+import org.racedaydreams.storage.SqliteImportedWorkouts
 import org.racedaydreams.storage.SqliteStrengthChoices
 import org.racedaydreams.storage.SqliteTrainingPlaces
 import org.racedaydreams.storage.TrainingWeekJson
@@ -31,6 +33,30 @@ object AndroidTrainingPlaces {
     @JvmStatic
     fun restore(db: SQLiteDatabase, places: List<TrainingPlace>) =
         store(db).replaceFromBackup(places)
+
+    /** Gym workouts from a health app (root 21+). */
+    @JvmStatic
+    fun exportImported(db: SQLiteDatabase): JSONObject =
+        JSONObject(
+            ImportedWorkoutsJson.element(
+                    SqliteImportedWorkouts(AndroidSqlConnection { db }).described()
+                )
+                .toString()
+        )
+
+    @JvmStatic
+    fun validateImported(
+        section: JSONObject?
+    ): List<org.racedaydreams.domain.workouts.ImportedWorkout> =
+        ImportedWorkoutsJson.decode(
+            section?.let { Json.parseToJsonElement(it.toString()).jsonObject }
+        )
+
+    @JvmStatic
+    fun restoreImported(
+        db: SQLiteDatabase,
+        workouts: List<org.racedaydreams.domain.workouts.ImportedWorkout>,
+    ) = SqliteImportedWorkouts(AndroidSqlConnection { db }).replaceFromBackup(workouts)
 
     private fun choices(db: SQLiteDatabase) = SqliteStrengthChoices(AndroidSqlConnection { db })
 

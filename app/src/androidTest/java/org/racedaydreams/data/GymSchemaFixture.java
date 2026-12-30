@@ -28,6 +28,8 @@ final class GymSchemaFixture {
 
     /** The two timer tables get their earlier shape back; Android 9 cannot drop a column. */
     static void removeVersionTwentySevenChanges(SQLiteDatabase db) {
+        db.execSQL("DROP TABLE imported_workout_measures");
+        db.execSQL("DROP TABLE imported_workouts");
         db.execSQL("DROP TABLE training_places");
         db.execSQL("DROP TABLE exercise_names");
         db.execSQL(

@@ -82,7 +82,7 @@ public final class PrimaryFocusRepositoryTest extends AndroidTestCase {
         manager.exportTo(output);
         byte[] snapshot = output.toByteArray();
         JSONObject envelope = new JSONObject(new String(snapshot, StandardCharsets.UTF_8));
-        assertEquals(20, envelope.getInt("version"));
+        assertEquals(21, envelope.getInt("version"));
         assertEquals(
                 "strength",
                 envelope.getJSONObject("data")

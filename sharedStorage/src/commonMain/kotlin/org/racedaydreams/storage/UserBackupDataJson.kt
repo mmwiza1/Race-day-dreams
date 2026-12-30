@@ -36,6 +36,8 @@ object UserBackupDataJson {
         val places: List<org.racedaydreams.domain.strength.TrainingPlace>,
         /** The athlete's own names for exercises (root 20+), by exercise. */
         val exerciseNames: Map<String, List<String>>,
+        /** Gym workouts from a health app (root 21+), without what was measured. */
+        val importedWorkouts: List<org.racedaydreams.domain.workouts.ImportedWorkout>,
         internal val payload: JsonObject,
     ) {
         val programming =
@@ -63,6 +65,7 @@ object UserBackupDataJson {
         val coaching = section("coaching")?.let { CoachingArchiveJson.decode(it) }
         if (coaching != null) CoreBackupDataJson.validateRunningMirror(core, coaching)
         val development = section("development")?.let { DevelopmentArchiveJson.decode(it) }
+        val imported = ImportedWorkoutsJson.decode(section("importedWorkouts"))
         val choices = section("strengthState")?.let { StrengthChoicesArchiveJson.decode(it) }
         val legacy = section("gymProgramming")?.let { LegacyGymProgrammeArchiveJson.decode(it) }
         val programming =
@@ -81,7 +84,8 @@ object UserBackupDataJson {
         LegacyGymProgrammeArchiveJson.validateLinks(
             legacy ?: LegacyGymProgrammeArchiveJson.decode(null),
             development,
-            coaching?.sessions?.keys.orEmpty(),
+            // 0.42: an imported workout can be linked to the plan before it has any detail.
+            coaching?.sessions?.keys.orEmpty() + imported.map { it.id },
             programming?.programmes.orEmpty(),
         )
         val engine =
@@ -109,6 +113,7 @@ object UserBackupDataJson {
         val structures = StructureTemplateJson.decode(section("structureTemplates"))
         val places = TrainingWeekJson.decodePlaces(section("trainingPlaces"))
         val exerciseNames = ExerciseNamesJson.decode(section("exerciseNames"))
+        ImportedWorkoutsJson.requireOwners(imported, coaching?.sessions?.keys.orEmpty())
         val support = section("support")?.let { SupportArchiveJson.decode(it) }
         val release = section("release08")?.let { Release08ArchiveJson.decode(it) }
         // Protect original optional fields, payload strings, fingerprints and retained row
@@ -133,6 +138,7 @@ object UserBackupDataJson {
             structures,
             places,
             exerciseNames,
+            imported,
             JsonText.copy(data),
         )
     }
@@ -244,6 +250,7 @@ object UserBackupDataJson {
         fill("structureTemplates") { StructureTemplateJson.element(emptyList()) }
         fill("trainingPlaces") { TrainingWeekJson.element(emptyList()) }
         fill("exerciseNames") { ExerciseNamesJson.element(emptyMap()) }
+        fill("importedWorkouts") { ImportedWorkoutsJson.element(emptyList()) }
         return JsonObject(values)
     }
 

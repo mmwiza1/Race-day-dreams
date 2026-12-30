@@ -21,7 +21,16 @@ class SqliteCoachSnapshotReads(private val database: SqlDatabase, now: () -> Ins
     fun activities(today: LocalDate): List<ActivityRecord> =
         activities.coachingActivities(today, activityRows::decode)
 
-    fun strength(): List<StrengthSession> = strengthRows.decode(readActualStrengthRows(database))
+    private var training = emptyList<StrengthSession>()
+
+    /** 0.42: with imported workouts that count. The same list object while nothing changed. */
+    fun strength(): List<StrengthSession> {
+        val read =
+            SqliteImportedWorkouts(database)
+                .training(strengthRows.decode(readActualStrengthRows(database)))
+        if (read != training) training = read
+        return training
+    }
 
     data class Plans(val current: PlanVersion?, val versions: List<PlanVersion>)
 

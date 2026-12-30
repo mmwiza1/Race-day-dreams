@@ -58,9 +58,12 @@ class SqliteCoachingRepository(
 
     override fun strength(): List<StrengthSession> =
         Immutable.copyList(
-            readActualStrengthRows(database).map {
-                StrengthEvidenceJson.decodeSession(it.single().sqlText())
-            }
+            SqliteImportedWorkouts(database)
+                .training(
+                    readActualStrengthRows(database).map {
+                        StrengthEvidenceJson.decodeSession(it.single().sqlText())
+                    }
+                )
         )
 
     override fun saveExercise(exercise: StrengthExercise) =

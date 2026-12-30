@@ -144,7 +144,7 @@ class SharedBackupEnvelopeTest {
         manifest.verify(receipts)
         val parent =
             org.racedaydreams.storage.UserBackupDataJson.inspect(entries.getValue("app.json"))
-        assertEquals(20, parent.version)
+        assertEquals(21, parent.version)
         assertTrue(parent.snapshot.engine!!.executions.isEmpty())
         val inspectedPackage =
             org.racedaydreams.storage.InspectedBackupPackage.inspect(
@@ -1000,6 +1000,7 @@ class SharedBackupEnvelopeTest {
             "structureTemplates" to 17,
             "trainingPlaces" to 20,
             "exerciseNames" to 20,
+            "importedWorkouts" to 21,
         )
 
     @Before
@@ -1034,7 +1035,7 @@ class SharedBackupEnvelopeTest {
     fun originalOldCurrentAndSharedExportsPassTheSameCompleteSnapshotValidator() {
         val source = repository.exportUserData()
         assertCoreCaptureMatchesOriginal(source)
-        for (version in 1..20) {
+        for (version in 1..21) {
             val data = JSONObject(source.toString())
             for ((section, minimum) in introduced) if (version < minimum) data.remove(section)
             val bytes = envelope(data, version)
@@ -1124,15 +1125,16 @@ class SharedBackupEnvelopeTest {
         val badRows = JSONObject(before).put("settings", JSONObject().put("invalid", 42))
         val bad =
             listOf(
-                envelope(JSONObject(before), 21),
-                envelope(badRows, 20),
-                envelope(JSONObject(before).apply { remove("detailRetention") }, 20),
-                envelope(JSONObject(before).apply { remove("climbing") }, 20),
-                envelope(JSONObject(before).apply { remove("season") }, 20),
-                envelope(JSONObject(before).apply { remove("strengthGoals") }, 20),
-                envelope(JSONObject(before).apply { remove("structureTemplates") }, 20),
-                envelope(JSONObject(before).apply { remove("trainingPlaces") }, 20),
-                envelope(JSONObject(before).apply { remove("exerciseNames") }, 20),
+                envelope(JSONObject(before), 22),
+                envelope(badRows, 21),
+                envelope(JSONObject(before).apply { remove("detailRetention") }, 21),
+                envelope(JSONObject(before).apply { remove("climbing") }, 21),
+                envelope(JSONObject(before).apply { remove("season") }, 21),
+                envelope(JSONObject(before).apply { remove("strengthGoals") }, 21),
+                envelope(JSONObject(before).apply { remove("structureTemplates") }, 21),
+                envelope(JSONObject(before).apply { remove("trainingPlaces") }, 21),
+                envelope(JSONObject(before).apply { remove("exerciseNames") }, 21),
+                envelope(JSONObject(before).apply { remove("importedWorkouts") }, 21),
             )
         for (bytes in bad) {
             assertTrue(runCatching { original.inspect(ByteArrayInputStream(bytes)) }.isFailure)
