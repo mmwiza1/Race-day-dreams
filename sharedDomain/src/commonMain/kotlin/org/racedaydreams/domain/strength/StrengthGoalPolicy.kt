@@ -21,6 +21,9 @@ private constructor(
     private val recentBest: Map<String, Int>,
     /** A one-off workout: every fitting target goes into the first session that can hold it. */
     private val oneSession: Boolean = false,
+    /** 0.41: what the programme itself asks for, beside any goal. */
+    private val wished: Set<BodyArea> = emptySet(),
+    private val aim: GymProgramme.Goal? = null,
 ) {
     /** The first weekly session is closest to the goal; the second builds towards it. */
     enum class Emphasis {
@@ -55,6 +58,17 @@ private constructor(
 
     fun forOneSession() = StrengthGoalPolicy(goals, recentBest, true)
 
+    /** 0.41: with the muscles and the aim of [settings], for arranging one session. */
+    internal fun wishing(settings: StrengthProgramme.Settings): StrengthGoalPolicy {
+        val areas = MuscleWishes.emphasis(settings.favour())
+        val aim =
+            settings.goal().takeIf {
+                it == GymProgramme.Goal.SUPPORT_CLIMBING || it == GymProgramme.Goal.SUPPORT_HYROX
+            }
+        return if (areas.isEmpty() && aim == null) this
+        else StrengthGoalPolicy(goals, recentBest, oneSession, areas, aim)
+    }
+
     val isEmpty: Boolean
         get() = goals.isEmpty()
 
@@ -66,14 +80,17 @@ private constructor(
         get() = leading == StrengthGoalKind.MAINTENANCE
 
     private val climbing: Boolean
-        get() = goals.any { it.kind == StrengthGoalKind.BOULDERING_SUPPORT }
+        get() =
+            aim == GymProgramme.Goal.SUPPORT_CLIMBING ||
+                goals.any { it.kind == StrengthGoalKind.BOULDERING_SUPPORT }
 
     private val running: Boolean
         get() = goals.any { it.kind == StrengthGoalKind.RUNNING_SUPPORT }
 
     /** Muscles the athlete asked to favour. */
     val muscles: Set<BodyArea> =
-        goals.flatMap { (it.target as? StrengthGoalTarget.Muscles)?.areas ?: emptySet() }.toSet()
+        goals.flatMap { (it.target as? StrengthGoalTarget.Muscles)?.areas ?: emptySet() }.toSet() +
+            wished
 
     private val targetAreas: Set<BodyArea> =
         goals
@@ -168,7 +185,7 @@ private constructor(
         lower: Boolean? = null,
         direct: (BodyArea) -> String? = { null },
     ): List<String> {
-        if (isEmpty) return ids
+        if (isEmpty && wished.isEmpty() && aim == null) return ids
         var rest = ids.distinct()
         if (climbing) rest = forClimbing(rest)
         val (extras, mains) = rest.partition(ProgrammeTime::accessory)
@@ -463,6 +480,9 @@ private constructor(
                 StrengthGoalKind.MAXIMUM_STRENGTH -> GymProgramme.Goal.STRENGTH
                 StrengthGoalKind.MUSCLE -> GymProgramme.Goal.MUSCLE
                 StrengthGoalKind.RUNNING_SUPPORT -> GymProgramme.Goal.SUPPORT_RUNNING
+                StrengthGoalKind.MUSCULAR_ENDURANCE -> GymProgramme.Goal.ENDURANCE
+                StrengthGoalKind.MAINTENANCE -> GymProgramme.Goal.MAINTAIN
+                StrengthGoalKind.BOULDERING_SUPPORT -> GymProgramme.Goal.SUPPORT_CLIMBING
                 else -> GymProgramme.Goal.GENERAL
             }
 

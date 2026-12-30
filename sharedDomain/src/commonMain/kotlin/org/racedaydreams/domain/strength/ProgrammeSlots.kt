@@ -219,6 +219,20 @@ internal object ProgrammeSlots {
         val secondPull = if (sessionOrdinal % 2 == 0) pullV else pullH
         val firstPush = if (sessionOrdinal % 2 == 0) pushH else pushV.copyAs(Kind.MAIN)
         val secondPush = if (sessionOrdinal % 2 == 0) pushV else pushH.copyAs(Kind.SECONDARY)
+        TrainingAims.slots(
+                goal,
+                template,
+                sessionOrdinal,
+                lowerMain,
+                firstPush,
+                firstPull,
+                calfSlot,
+                coreSlot,
+                hipSlot,
+            )
+            ?.let {
+                return it
+            }
         val slots =
             when (template) {
                 "Lower" ->
@@ -526,11 +540,14 @@ internal object ProgrammeSlots {
         return id !in excluded &&
             ExerciseCatalog.definition(id) != null &&
             ExerciseCatalog.legacyDuplicateOf(id) == null &&
-            !ExerciseCatalog.excludedFromAutomaticGeneration(id) &&
+            (!ExerciseCatalog.excludedFromAutomaticGeneration(id) ||
+                TrainingAims.mobility(id, settings.goal())) &&
             !(settings.experience() == GymProgramme.Experience.BEGINNER &&
                 id in GenerationReview0311.neverABeginnerFallback) &&
-            ExerciseCatalog.countsTowardsStrengthAnalytics(id) &&
-            metadata.equipment().availableWith(settings.equipment())
+            (ExerciseCatalog.countsTowardsStrengthAnalytics(id) ||
+                TrainingAims.mobility(id, settings.goal())) &&
+            metadata.equipment().availableWith(settings.equipment()) &&
+            metadata.primaryAreas().none { it in settings.spare() }
     }
 
     private val catalogueByRole: Map<Role, List<String>> by lazy {

@@ -107,6 +107,10 @@ fun ColumnScope.SharedGenerationConfiguration(
                     .map { it.getValue() }
             )
         }
+    var muscles by
+        rememberSaveable(templateId, initial?.id()) {
+            mutableStateOf(MuscleChoices.of(initial?.settings()?.week()))
+        }
     var equipment by
         rememberSaveable(templateId, initial?.id()) {
             mutableStateOf(
@@ -228,6 +232,9 @@ fun ColumnScope.SharedGenerationConfiguration(
             )
         }
     }
+    MuscleSection(muscles, days.sorted().map { weekday(it) }, weekdayLabel, enabled) {
+        muscles = it
+    }
     if (wanted.isNotEmpty() && wanted.any { it.name !in equipment })
         SemanticCard(Tile.Insight) {
             Text(
@@ -320,11 +327,15 @@ fun ColumnScope.SharedGenerationConfiguration(
                     frequency,
                     wholeIn("Workout length · minutes (20–120)", minutes, "Enter whole minutes."),
                     equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
-                    weekAt(
-                        initial?.settings()?.week(),
+                    MuscleChoices.onto(
+                        weekAt(
+                            initial?.settings()?.week(),
+                            days.map { weekday(it) }.toSet(),
+                            at,
+                            places?.state?.value?.places.orEmpty(),
+                        ),
+                        muscles,
                         days.map { weekday(it) }.toSet(),
-                        at,
-                        places?.state?.value?.places.orEmpty(),
                     ),
                 )
             generate(

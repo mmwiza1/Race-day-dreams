@@ -50,6 +50,7 @@ fun SharedProgrammePreviewContent(
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
                     )
                 }
+                MuscleCoverage(workout.definition())
                 workout.notes()?.let { Text(it, style = MaterialTheme.typography.bodySmall) }
             }
             if (limit < block.workouts().size)

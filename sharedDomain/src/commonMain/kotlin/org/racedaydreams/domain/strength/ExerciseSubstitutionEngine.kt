@@ -279,7 +279,13 @@ object ExerciseSubstitutionEngine {
                 else 0
             GymProgramme.Goal.POWER -> overlap(original.roles(), replacement.roles())
             GymProgramme.Goal.MUSCLE -> overlap(original.primaryAreas(), replacement.primaryAreas())
-            GymProgramme.Goal.SUPPORT_RUNNING -> overlap(original.roles(), replacement.roles())
+            GymProgramme.Goal.SUPPORT_RUNNING,
+            GymProgramme.Goal.SUPPORT_CLIMBING,
+            GymProgramme.Goal.SUPPORT_HYROX,
+            GymProgramme.Goal.MOBILITY,
+            GymProgramme.Goal.BALANCE -> overlap(original.roles(), replacement.roles())
+            GymProgramme.Goal.ENDURANCE,
+            GymProgramme.Goal.MAINTAIN,
             GymProgramme.Goal.GENERAL ->
                 if (replacement.suitability() == Suitability.BEGINNER_FRIENDLY) 1 else 0
         }

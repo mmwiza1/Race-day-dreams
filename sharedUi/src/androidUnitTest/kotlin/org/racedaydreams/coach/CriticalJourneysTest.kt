@@ -569,6 +569,51 @@ class CriticalJourneysTest {
         )
     }
 
+    /** 0.41 E: muscles by day are stored, kept by a copy of the programme, and really trained. */
+    @Test
+    fun aProgrammeKeepsTheMusclesChosenForItsDays() {
+        val app = App()
+        app.act { app.model.refresh() }
+        val planner = planner(app)
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        var chosen = MuscleChoices.toggle(emptyList(), "ALL", '-', ExerciseMetadata.BodyArea.FOREARMS)
+        chosen = MuscleChoices.choose(chosen, "MONDAY", MuscleWishes.Preset.LOWER)
+        chosen = MuscleChoices.toggle(chosen, "THURSDAY", '+', ExerciseMetadata.BodyArea.CHEST)
+        val week = MuscleChoices.onto(null, chosen, days)
+        val settings =
+            StrengthProgramme.Settings(
+                GymProgramme.Goal.ENDURANCE,
+                GymProgramme.Priority.STRENGTH_FIRST,
+                GymProgramme.Experience.INTERMEDIATE,
+                days,
+                2,
+                45,
+                ExerciseMetadata.Equipment.entries.toSet(),
+                week,
+            )
+        val draft =
+            settle(planner) { generate("Muscles", today(), 4, settings, null, false, {}) }.draft!!
+        settle(planner) { activate(draft, "accept", {}) }
+        val stored =
+            app.programmes.currentReference()!!.let {
+                app.programmes.programme(it.id(), it.revision())!!
+            }
+        assertEquals(settings, stored.settings())
+        assertEquals(chosen.toSet(), MuscleChoices.of(stored.settings().week()).toSet())
+        for (workout in stored.workouts()) {
+            val main = MuscleWishes.coverage(workout.definition()).first
+            assertFalse(ExerciseMetadata.BodyArea.FOREARMS in main)
+            if (workout.date().dayOfWeek == DayOfWeek.MONDAY)
+                assertFalse(ExerciseMetadata.BodyArea.CHEST in main)
+            else assertTrue(ExerciseMetadata.BodyArea.CHEST in main)
+        }
+        // Dropping a day drops its wishes, and nothing else.
+        assertEquals(
+            setOf(DayOfWeek.MONDAY),
+            MuscleChoices.onto(week, chosen, setOf(DayOfWeek.MONDAY))!!.days.keys,
+        )
+    }
+
     private fun planner(app: App): SharedStrengthGenerationCoordinator {
         val retained = arrayOfNulls<String>(1)
         return SharedStrengthGenerationCoordinator(

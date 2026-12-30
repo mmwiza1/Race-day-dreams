@@ -124,7 +124,19 @@ class GymProgrammeModelsTest {
     @Test
     fun settingsRetainFrequencyTimeEquipmentAndStoredEnumIdentities() {
         assertEquals(
-            listOf("SUPPORT_RUNNING", "STRENGTH", "MUSCLE", "GENERAL", "POWER"),
+            listOf(
+                "SUPPORT_RUNNING",
+                "STRENGTH",
+                "MUSCLE",
+                "GENERAL",
+                "POWER",
+                "ENDURANCE",
+                "MOBILITY",
+                "BALANCE",
+                "MAINTAIN",
+                "SUPPORT_CLIMBING",
+                "SUPPORT_HYROX",
+            ),
             Goal.values().map { it.name },
         )
         assertEquals(

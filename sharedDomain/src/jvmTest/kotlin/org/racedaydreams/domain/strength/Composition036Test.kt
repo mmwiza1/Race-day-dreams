@@ -73,6 +73,10 @@ class Composition036Test {
                 )
             )
 
+    /** The aims there were when the time standard was set. */
+    private val original =
+        GymProgramme.Goal.entries.filter { it <= GymProgramme.Goal.POWER }.toSet()
+
     private class Row(val case: Case, val phase: StrengthProgramme.Phase, val minutes: Int)
 
     @Test
@@ -119,7 +123,8 @@ class Composition036Test {
         }
         val usual =
             rows.filter {
-                it.phase == StrengthProgramme.Phase.DEVELOPMENT &&
+                it.case.goal in original &&
+                    it.phase == StrengthProgramme.Phase.DEVELOPMENT &&
                     it.case.kit == "full gym" &&
                     it.case.minutes in 30..60 &&
                     it.case.priority == GymProgramme.Priority.BALANCED &&
@@ -150,6 +155,21 @@ class Composition036Test {
             "others ${share(usual - beginners.toSet())}",
         )
         assertTrue(share(beginners) >= 80, "beginners ${share(beginners)}")
+        // 0.41: the newer aims are small on purpose, mostly for beginners. A shorter workout
+        // always says so (checked above); this only keeps them from shrinking unnoticed.
+        val newer =
+            rows.filter {
+                it.case.goal !in original &&
+                    it.phase == StrengthProgramme.Phase.DEVELOPMENT &&
+                    it.case.kit == "full gym" &&
+                    it.case.minutes in 30..60 &&
+                    it.case.priority == GymProgramme.Priority.BALANCED &&
+                    it.case.frequency <= 4
+            }
+        for ((aim, of) in newer.groupBy { it.case.goal to it.case.level }) {
+            val floor = if (aim.second == GymProgramme.Experience.BEGINNER) 50 else 80
+            assertTrue(share(of) >= floor, "$aim ${share(of)}")
+        }
     }
 
     @Test

@@ -71,6 +71,7 @@ import org.racedaydreams.coach.WhyDetails
 import org.racedaydreams.coach.chartAccent
 import org.racedaydreams.coach.plural
 import org.racedaydreams.domain.presentation.WorkoutBlockText
+import org.racedaydreams.domain.strength.MuscleWishes
 import org.racedaydreams.domain.strength.ConditioningCoach
 import org.racedaydreams.domain.strength.EquipmentChoices
 import org.racedaydreams.domain.strength.ExerciseCatalog
@@ -697,6 +698,7 @@ private fun OneOffWorkoutPicker(
             "Selected: " +
                 EquipmentChoices.effective(equipment).joinToString { EquipmentChoices.label(it) }
     var focus by rememberSaveable { mutableStateOf(GymNowWorkouts.Focus.FULL_BODY.name) }
+    var spare by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var groups by rememberSaveable { mutableStateOf(emptyList<String>()) }
     var variant by rememberSaveable { mutableIntStateOf(0) }
     var goal by rememberSaveable { mutableStateOf(GymProgramme.Goal.GENERAL.name) }
@@ -723,6 +725,7 @@ private fun OneOffWorkoutPicker(
                         variant,
                         pattern = SessionPlan.Preset.entries.firstOrNull { it.name == pattern },
                         place = there,
+                        spare = spare.map(ExerciseMetadata.BodyArea::valueOf).toSet(),
                     )
                 variant++
                 error = null
@@ -741,6 +744,7 @@ private fun OneOffWorkoutPicker(
                         groups.map(GymNowWorkouts.MuscleGroup::valueOf).toSet(),
                         variant,
                         there,
+                        spare.map(ExerciseMetadata.BodyArea::valueOf).toSet(),
                     )
                 variant++
                 error = null
@@ -842,6 +846,20 @@ private fun OneOffWorkoutPicker(
                     }
                 }
             }
+            ExpandableSection(
+                title = "Muscles to spare today",
+                summary =
+                    if (spare.isEmpty()) "None"
+                    else
+                        MuscleWishes.words(spare.map(ExerciseMetadata.BodyArea::valueOf).toSet())
+                            .replaceFirstChar { it.uppercase() },
+                tag = "gym-now-spare",
+            ) {
+                MuscleChips(spare.map(ExerciseMetadata.BodyArea::valueOf).toSet(), enabled) {
+                    spare = if (it.name in spare) spare - it.name else spare + it.name
+                    showPreview = false
+                }
+            }
             ConditioningChoices(
                 objective,
                 experience,
@@ -924,6 +942,20 @@ private fun OneOffWorkoutPicker(
                 }
             }
 
+            ExpandableSection(
+                title = "Muscles to spare today",
+                summary =
+                    if (spare.isEmpty()) "None"
+                    else
+                        MuscleWishes.words(spare.map(ExerciseMetadata.BodyArea::valueOf).toSet())
+                            .replaceFirstChar { it.uppercase() },
+                tag = "gym-now-spare",
+            ) {
+                MuscleChips(spare.map(ExerciseMetadata.BodyArea::valueOf).toSet(), enabled) {
+                    spare = if (it.name in spare) spare - it.name else spare + it.name
+                    showPreview = false
+                }
+            }
             ExpandableSection(
                 title = "More choices",
                 summary =
@@ -1163,6 +1195,7 @@ private fun OneOffWorkoutPicker(
                     }
             }
         }
+        MuscleCoverage(suggestion.definition())
         suggestion.limitations().forEach { limitation ->
             Text(limitation, style = MaterialTheme.typography.bodySmall)
         }
@@ -1309,6 +1342,12 @@ private fun gymGoalLabel(goal: GymProgramme.Goal) =
         GymProgramme.Goal.MUSCLE -> "Build muscle"
         GymProgramme.Goal.GENERAL -> "General fitness"
         GymProgramme.Goal.POWER -> "Power preparation"
+        GymProgramme.Goal.ENDURANCE,
+        GymProgramme.Goal.MOBILITY,
+        GymProgramme.Goal.BALANCE,
+        GymProgramme.Goal.MAINTAIN,
+        GymProgramme.Goal.SUPPORT_CLIMBING,
+        GymProgramme.Goal.SUPPORT_HYROX -> programmeLabel(goal.name)
     }
 
 private data class PlannedSessionDisplay(

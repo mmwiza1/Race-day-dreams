@@ -53,3 +53,13 @@ Young adults: 11 to 12 weeks, three or more sessions a week, 11 to 15 minutes ea
 adults: 31 to 45 minutes, three times ([2015](https://link.springer.com/article/10.1007/s40279-015-0375-y)).
 The authors call these preliminary. **So:** short and frequent is a sensible form. No dose was looked up for stretching, so the
 app makes no claim about minutes of stretching (*our choice*).
+
+## Aims added in E
+
+| Finding | Label | What the app does with it |
+| --- | --- | --- |
+| Strength training improves range of motion about as much as stretching ([2023, 55 studies](https://pubmed.ncbi.nlm.nih.gov/36622555/), [2021, 11 trials](https://pubmed.ncbi.nlm.nih.gov/33917036/)); training with body mass alone did not clearly do so | Evidence, abstracts read | Mobility is drills **and** strength work through a range you control. With no equipment the effect is less certain |
+| Many repetitions with light loads suit local endurance; heavy loads suit strength; size is similar ([review](https://pmc.ncbi.nlm.nih.gov/articles/PMC7927075/), [2017](https://pubmed.ncbi.nlm.nih.gov/28834797/), [2021](https://pubmed.ncbi.nlm.nih.gov/33433148/)) | Evidence | Endurance: 12 to 15, and 15 to 20 for small exercises. Rests of 45 and 60 seconds are *our choice*: no review of short rests for endurance was found |
+| Climbers: a little heavy work twice a week is feasible ([review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10798940/)); one strength programme prevented shoulder and elbow injuries, but findings conflict ([review](https://pmc.ncbi.nlm.nih.gov/articles/PMC10756908/)) | Weak | One pull, no grip extras, more pressing, trunk and shoulder control. *Custom*, with no promise about injuries |
+| Counting a supporting muscle as half a set fitted the data best in one model ([Pelland, preprint](https://sportrxiv.org/index.php/server/preprint/view/460)) | A way to count, not a measured fact | Main muscles count; supporting ones are shown apart, without a number |
+| HYROX support and balance exercise choices | Custom | Legs one at a time, rows, presses, carries; and one leg, hip and trunk |

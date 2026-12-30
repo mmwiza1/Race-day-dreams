@@ -147,3 +147,14 @@ choices: "coach decides" first, the rest folded away. Storage: B is proved alone
 - **Added weight**: the coach offers the weighted form of a pull-up, chin-up, dip or push-up only after enough unhelped repetitions (10, 10, 12, 20) in at least two sets of two workouts within 56 days, and only with a vest or a belt with something to hang on it. The numbers are our choice, not a finding.
 - **Different from 0.40**: only with bands chosen (banded pause squat before the bodyweight squat, and similar), and a vest is now a possible setup for the weighted bodyweight exercises. Comparison files without bands are identical.
 - Checks: `TrainingPlaces041Test`, the journey `aProgrammeTrainsInTwoPlacesAndOneWorkoutSomewhereElse` (real storage, restart, finish, place removed).
+
+## As built in E
+
+- **Muscles** (`MuscleWishes.kt`): favourites and spared muscles are sets of main muscles in `TrainingWeek`. "Upper body", "Push" and so on are ready sets, not another stored thing. `Settings.on(day)` gives what counts on a day. A ready choice picks the kind of session; muscles chosen by hand also add direct work, through the arranger strength goals already use.
+- **Spared** is one check in `ProgrammeSlots.eligible`, repeated for kept goals, substitutions elsewhere, Gym now and conditioning. It is about main muscles only and the text says it is no rest for an injury. A ready choice for a day never cancels what is spared every day; a leg day with no leg muscle left goes back to the coach.
+- **Said, not hidden**: a spared goal exercise, a favourite that got no direct work, more legs with running first. A day the athlete chose keeps its muscles beside a hard run.
+- **Aims** (`TrainingAims.kt`): endurance, mobility, balance, maintaining, supporting climbing, supporting HYROX. Same generator, own slots where the usual ones do not suit. Mobility drills are chosen for the mobility aim only. The names are stored; old ones are unchanged and new ones come last.
+- **Shorter on purpose**: the newer aims do less, most of all for beginners, so more of their workouts end below the time asked for and say so. F looks at this again.
+- **Screens**: one section in the programme form, "Muscles to spare today" in Gym now, and main and helping muscles apart in both previews. Not yet looked at as pictures (K).
+- **Different from D**: nothing unless one of these is chosen. The eligibility report of 0.25 was regenerated because it covers every aim.
+- Checks: `MuscleWishes041Test`, `Composition036Test`, the journey `aProgrammeKeepsTheMusclesChosenForItsDays`.

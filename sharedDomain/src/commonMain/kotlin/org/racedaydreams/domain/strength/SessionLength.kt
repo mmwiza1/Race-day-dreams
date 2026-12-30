@@ -179,6 +179,8 @@ internal object SessionLength {
         if (chosen.all { it == null } && candidates.isNotEmpty())
             put(0, candidates.first().with(sets = 1))
         grow { it.main }
+        val favoured = MuscleWishes.emphasis(limits.settings.favour())
+        if (favoured.isNotEmpty()) grow { it.metadata.primaryAreas().any { a -> a in favoured } }
         for (index in candidates.indices) if (candidates[index].extra) add(index)
         grow { true }
         // Anything left out only because sets were being kept for the main lifts.

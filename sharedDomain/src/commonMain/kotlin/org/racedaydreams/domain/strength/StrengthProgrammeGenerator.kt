@@ -106,6 +106,7 @@ class StrengthProgrammeGenerator {
         remaining -= foundation + recoveryWeeks
         val appropriate =
             settings.frequency() >= 2 &&
+                settings.goal() !in TrainingAims.steady &&
                 (settings.experience() != GymProgramme.Experience.BEGINNER ||
                     settings.goal() == GymProgramme.Goal.STRENGTH && weeks >= 10) &&
                 !(settings.goal() == GymProgramme.Goal.SUPPORT_RUNNING &&

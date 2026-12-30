@@ -80,6 +80,8 @@ object ConditioningCoach {
         val pattern: SessionPlan.Preset? = null,
         /** 0.41: what the chosen place has, instead of the chips. */
         val place: Set<Equipment>? = null,
+        /** 0.41: muscles that get no main work today. */
+        val spare: Set<ExerciseMetadata.BodyArea> = emptySet(),
     ) {
         internal val kit: Set<Equipment>
             get() = capabilities ?: place ?: GymNowWorkouts.capabilities(equipment)
@@ -619,6 +621,7 @@ object ConditioningCoach {
         excluded: Set<String> = emptySet(),
         favourites: Set<String> = emptySet(),
     ): GymNowWorkouts.Suggestion {
+        val excluded = excluded + MuscleWishes.exercises(request.spare)
         fun version(variant: Int) =
             build(
                 workoutId,

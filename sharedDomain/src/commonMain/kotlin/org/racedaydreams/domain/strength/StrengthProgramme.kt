@@ -82,10 +82,30 @@ data class StrengthProgramme(
 
         fun week(): TrainingWeek? = week
 
-        /** 0.41: these settings as they are on [day]: its own equipment, or the usual. */
+        /** 0.41: muscles to favour and to spare; for one day, ask [on] first. */
+        fun favour(): Set<ExerciseMetadata.BodyArea> = week?.favour.orEmpty()
+
+        fun spare(): Set<ExerciseMetadata.BodyArea> = week?.spare.orEmpty()
+
+        /** 0.41: these settings as they are on [day]: what it says itself, or the usual. */
         fun on(day: DayOfWeek): Settings {
-            val own = week?.days?.get(day)?.equipment ?: return this
-            return if (own == equipment) this else copy(equipment = own)
+            val own = week?.days?.get(day) ?: return this
+            val kit = own.equipment ?: equipment!!
+            if (own.favour.isEmpty() && own.spare.isEmpty())
+                return if (kit == equipment) this else copy(equipment = kit)
+            // A ready choice such as "Lower body" only decides the kind of session.
+            val chosen = MuscleWishes.emphasis(own.favour)
+            // What a day says wins over what the whole week says.
+            return copy(
+                    equipment = kit,
+                    week =
+                        TrainingWeek(
+                                favour = if (chosen.isEmpty()) favour() - own.spare else chosen,
+                                spare = own.spare + (spare() - chosen),
+                                formats = week.formats,
+                            )
+                            .takeIf { !it.isEmpty() },
+                )
         }
 
         /** Everything there is on at least one training day. */

@@ -49,6 +49,7 @@ internal class Generation(
                 // From four days a week, leg work moves to two of them so that runs stay fresh.
                 settings.goal() == GymProgramme.Goal.SUPPORT_RUNNING && settings.frequency() < 4 ->
                     Split.FULL_BODY
+                settings.goal() in TrainingAims.wholeBody -> Split.FULL_BODY
                 settings.frequency() == 6 -> Split.PUSH_PULL_LEGS
                 // Five days keep two lower-body days, which push, pull and legs alone would not.
                 settings.frequency() == 5 -> null
@@ -70,6 +71,36 @@ internal class Generation(
 
     private fun settingsOn(days: List<DayOfWeek>?): List<Settings> =
         List(week.size) { i -> days?.get(i)?.let(settings::on) ?: settings }
+
+    /** 0.41: the muscles chosen for one weekday; empty when the coach decides. */
+    private fun focus(day: DayOfWeek): Set<BodyArea> {
+        val chosen = settings.week()?.days?.get(day)?.favour.orEmpty()
+        val template = MuscleWishes.template(chosen)
+        // A leg day without any leg muscle left would be empty, so the coach decides again.
+        return if (MuscleWishes.without(template, settings.on(day).spare()) == template) chosen
+        else emptySet()
+    }
+
+    /** The session of the usual week as [day] wants it. */
+    private fun shapeOn(index: Int, day: DayOfWeek?): SessionComposer.Shape {
+        val shape = week[index].shape
+        if (day == null) return shape
+        val chosen = focus(day)
+        val template =
+            if (chosen.isNotEmpty()) MuscleWishes.template(chosen)
+            else MuscleWishes.without(shape.template, settings.on(day).spare())
+        return if (template == shape.template) shape
+        else
+            shape.copy(
+                template = template,
+                lowerOrdinal =
+                    if (SessionComposer.lower(shape.template) == false) index
+                    else shape.lowerOrdinal,
+            )
+    }
+
+    private fun usualShapes() = week.indices.map { shapeOn(it, usualDays?.get(it)) }
+
     private val lowerDates = linkedSetOf<LocalDate>()
     private val besideRuns = linkedMapOf<Pair<DayOfWeek, String>, MutableSet<Int>>()
     private val upperDays = linkedMapOf<Pair<DayOfWeek, String>, MutableSet<Int>>()
@@ -129,7 +160,7 @@ internal class Generation(
                     Split.UPPER_LOWER -> if (i % 2 == 0) "Upper" else "Lower"
                     Split.PUSH_PULL_LEGS -> listOf("Push", "Pull", "Lower")[i % 3]
                     null -> listOf("Upper", "Lower", "Push", "Pull", "Lower")[i % 5]
-                }
+                }.let { MuscleWishes.without(it, settings.spare()) }
             }
         val shapes =
             templates.mapIndexed { i, template ->
@@ -214,7 +245,7 @@ internal class Generation(
             val position = phases.indexOfFirst { it.phase == phase }
             val before =
                 if (position <= 0) null
-                else compose(phases[position - 1].phase, week.map { it.shape }, kits)
+                else compose(phases[position - 1].phase, usualShapes(), kits)
             val done = mutableMapOf<BodyArea, Int>()
             val limit =
                 ProgrammeTime.maxWeeklyMuscleSets(
@@ -238,7 +269,7 @@ internal class Generation(
                         ::room,
                         before
                             ?.get(i)
-                            ?.takeIf { shape == week[i].shape }
+                            ?.takeIf { shape == shapeOn(i, usualDays?.get(i)) }
                             ?.lifts
                             ?.associate { it.id to it.sets }
                             .orEmpty(),
@@ -251,12 +282,20 @@ internal class Generation(
         }
 
     private fun available(id: String, there: Settings) =
-        there == settings ||
-            ExerciseMetadataCatalog.find(id)?.equipment()?.availableWith(there.equipment()) == true
+        there == settings && settings.spare().isEmpty() ||
+            ExerciseMetadataCatalog.find(id)?.equipment()?.availableWith(there.equipment()) == true &&
+                !MuscleWishes.spared(id, there.spare())
 
     private fun placements(index: Int, shape: SessionComposer.Shape) =
         if (shape.goalLift || shape.template == week[index].shape.template) week[index].placements
-        else week[index].placements.filterNot { StrengthGoalPolicy.lowerBody(it.exerciseId) }
+        else
+            when (SessionComposer.lower(shape.template)) {
+                null -> week[index].placements
+                true ->
+                    week[index].placements.filter { StrengthGoalPolicy.lowerBody(it.exerciseId) }
+                false ->
+                    week[index].placements.filterNot { StrengthGoalPolicy.lowerBody(it.exerciseId) }
+            }
 
     private fun trains(template: String, area: BodyArea): Boolean =
         when (template) {
@@ -281,7 +320,9 @@ internal class Generation(
             if (settings.priority() == GymProgramme.Priority.STRENGTH_FIRST) emptyList()
             else
                 days.indices.filter { i ->
-                    week[i].shape.template == FULL &&
+                    // A day with chosen muscles stays as chosen; the clash is said, not changed.
+                    focus(days[i].getDayOfWeek()).isEmpty() &&
+                        week[i].shape.template == FULL &&
                         week[i].lower &&
                         (days[i] in runs || days[i].plusDays(1) in runs)
                 }
@@ -313,6 +354,8 @@ internal class Generation(
                 kept.firstOrNull {
                     week[it].shape.template == FULL && week[it].legGoal && it !in turned
                 }
+        val reshaped =
+            days.indices.filter { shapeOn(it, days[it].getDayOfWeek()) != week[it].shape }.toSet()
         val shapes =
             week.mapIndexed { i, planned ->
                 val shape = planned.shape
@@ -320,6 +363,8 @@ internal class Generation(
                     in beside -> SessionComposer.Shape("Upper", shape.ordinal, 0)
                     in upper ->
                         SessionComposer.Shape("Upper", shape.ordinal, 0, goalLift = planned.legGoal)
+                    // Chosen muscles or spared legs decide; the rest is as usual.
+                    in reshaped -> shapeOn(i, days[i].getDayOfWeek())
                     in turned -> shape.copy(lowerOrdinal = shape.lowerOrdinal + 1)
                     singleLeg -> shape.copy(singleLeg = true)
                     else -> shape
@@ -358,7 +403,10 @@ internal class Generation(
         placements: List<StrengthGoalPolicy.Placement>,
         upper: Boolean,
     ): Workout {
-        val title = planned.title + if (upper) " (upper emphasis)" else ""
+        val chosen = focus(date.getDayOfWeek())
+        val title =
+            if (upper) planned.title + " (upper emphasis)"
+            else if (chosen.isNotEmpty()) MuscleWishes.title(chosen) else planned.title
         val recovering = !strengthOnly && date in request.recoveryDays
         val easing = races.any { (race, days) -> race.toEpochDay() - date.toEpochDay() in 0L..days }
         val kind = adjustments.byWeek[number]
@@ -458,6 +506,12 @@ internal class Generation(
             )
                 cost += if (week[index].lower && week[other].lower) 40 else 1
             cost += away(week[index], day)
+            focus(day.getDayOfWeek()).let {
+                if (
+                    it.isNotEmpty() && MuscleWishes.template(it) != week[index].shape.template
+                )
+                    cost += 200
+            }
             if (!week[index].lower) return cost
             if (day in runs) cost += weight
             if (day.plusDays(1) in runs) cost += weight
@@ -551,15 +605,18 @@ internal class Generation(
             notes +=
                 "You selected frequent gym training with running first. Working sets are deliberately limited; more days are not inherently better."
         val kits = settingsOn(usualDays)
-        val usual = compose(ordinaryPhase(), week.map { it.shape }, kits)
-        if (kits.all { it == settings })
+        val usual = compose(ordinaryPhase(), usualShapes(), kits)
+        if (kits.all { it.equipment() == settings.equipment() })
             pullingNote(settings, usual.flatMap { it.lifts })?.let { notes += it }
         else placeNotes(kits, usual)
         weeklyFloor(usual)?.let { notes += it }
         // Once for each usual session; the workouts themselves say it for their own week.
         usual.forEachIndexed { i, session ->
-            session.shortfall?.let { notes += "${week[i].title}: $it" }
+            val chosen = usualDays?.get(i)?.let(::focus).orEmpty()
+            val name = if (chosen.isEmpty()) week[i].title else MuscleWishes.title(chosen)
+            session.shortfall?.let { notes += "$name: $it" }
         }
+        muscleNotes(kits, usual)
         goals.missingMuscles(usual.flatMap { s -> s.lifts.map { it.id } })?.let { notes += it }
     }
 
@@ -578,6 +635,38 @@ internal class Generation(
         }
     }
 
+    /** 0.41: what the chosen and spared muscles mean, and where they clash with something else. */
+    private fun muscleNotes(kits: List<Settings>, usual: List<SessionComposer.Session>) {
+        TrainingAims.note(settings.goal())?.let { notes += it }
+        fun direct(sessions: List<SessionComposer.Session>) =
+            sessions.flatMap { s -> s.lifts.flatMap { it.metadata.primaryAreas() } }.toSet()
+        val untrained = mutableSetOf<BodyArea>()
+        for ((i, kit) in kits.withIndex()) if (usualDays?.get(i)?.let(::focus).orEmpty().isNotEmpty())
+            untrained += MuscleWishes.emphasis(kit.favour()) - direct(listOf(usual[i]))
+        untrained += MuscleWishes.emphasis(settings.favour()) - direct(usual)
+        if (untrained.isNotEmpty())
+            notes +=
+                "No direct work for ${MuscleWishes.words(untrained)} fits the days you chose it for. More time or other equipment may allow it."
+        val everywhere = settings.spare()
+        if (everywhere.isNotEmpty()) notes += MuscleWishes.spareNote(everywhere)
+        for (day in usualDays.orEmpty().distinct()) {
+            val own = settings.week()?.days?.get(day)?.spare.orEmpty() - everywhere
+            if (own.isNotEmpty())
+                notes += "${RunConflicts.dayName(day)}: ${MuscleWishes.spareNote(own)}"
+        }
+        for (goal in goals.goals) {
+            val id = goal.exerciseId ?: continue
+            if (kits.isEmpty() || !kits.all { MuscleWishes.spared(id, it.spare()) }) continue
+            val name = ExerciseCatalog.definition(id)?.exercise()?.name() ?: continue
+            notes +=
+                "$name is your goal, but it trains a muscle you want to spare, so it is not planned. Change one of them when you are ready."
+        }
+        val legs = kits.flatMap { MuscleWishes.emphasis(it.favour()) }.any { it in StrengthGoalPolicy.lowerAreas }
+        if (legs && settings.priority() == GymProgramme.Priority.RUNNING_FIRST)
+            notes +=
+                "You want more leg work and running first. Running wins: leg exercises come earlier in a workout, but their sets stay limited."
+    }
+
     private fun ordinaryPhase() =
         phases.firstOrNull { it.phase == Phase.DEVELOPMENT }?.phase ?: phases.first().phase
 
@@ -585,7 +674,11 @@ internal class Generation(
      * Which major muscle group gets less than [WEEKLY_FLOOR] direct sets, when that is avoidable.
      */
     private fun weeklyFloor(usual: List<SessionComposer.Session>): String? {
-        if (settings.frequency() < 2 || goals.maintenance) return null
+        if (
+            settings.frequency() < 2 ||
+                goals.maintenance ||
+                settings.goal() in TrainingAims.steady
+        ) return null
         val lifts = usual.flatMap { it.lifts }
         val short =
             listOf(

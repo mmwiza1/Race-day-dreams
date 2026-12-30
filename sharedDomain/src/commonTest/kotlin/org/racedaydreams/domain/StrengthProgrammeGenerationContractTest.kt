@@ -120,7 +120,7 @@ class StrengthProgrammeGenerationContractTest {
             }
             assertTrue(p.tradeoffs().isNotEmpty())
         }
-        assertEquals(1080, generated)
+        assertEquals(GymProgramme.Goal.entries.size * 216, generated)
     }
 
     @Test

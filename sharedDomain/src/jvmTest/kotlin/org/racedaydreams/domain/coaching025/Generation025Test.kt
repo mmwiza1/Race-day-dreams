@@ -441,7 +441,9 @@ class Generation025Test {
             val programme = generate(s)
             assertEquals(programme, generate(s))
             for (session in programme.sessions()) for (p in session.exercises()) assertTrue(
-                p.exerciseId() !in GenerationReview.retained,
+                // 0.41: mobility drills belong to the mobility aim, and only to that one.
+                p.exerciseId() !in GenerationReview.retained ||
+                    TrainingAims.mobility(p.exerciseId(), goal),
                 p.exerciseId(),
             )
         }

@@ -103,6 +103,7 @@ class SharedStrengthGenerationCoordinator(
                             programme.settings().allEquipment(),
                             turnedOff,
                             { customNames[it] },
+                            { MuscleWishes.sparedAlways(it, programme.settings()) },
                         )
                     }
                     .orEmpty(),

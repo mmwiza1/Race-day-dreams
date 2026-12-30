@@ -98,6 +98,7 @@ object ConditioningProgramme {
                                         // A new version each block, the same one within it.
                                         variant = number,
                                         capabilities = settings.on(day.getDayOfWeek()).equipment(),
+                                        spare = settings.on(day.getDayOfWeek()).spare(),
                                     ),
                                     // Today's tiredness says nothing about a workout weeks ahead.
                                     ConditioningCoach.Context(

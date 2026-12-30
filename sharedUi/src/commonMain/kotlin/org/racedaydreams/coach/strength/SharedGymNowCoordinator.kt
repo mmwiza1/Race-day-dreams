@@ -173,6 +173,9 @@ class SharedGymNowCoordinator(
         core.mutable.update { it.copy(elsewhere = null) }
         core.command {
             val prepared = prepare(state.programme, sessionId)
+            val programme = state.programme!!
+            val day = programme.workouts().first { it.id() == sessionId }.date().getDayOfWeek()
+            val settings = programme.settings().on(day)
             val excluded =
                 core.exclusions.exclusions().map { it.exerciseId() }.toSet() +
                     state.archivedExerciseIds
@@ -183,9 +186,9 @@ class SharedGymNowCoordinator(
             val result =
                 TodayWorkout.with(
                     prepared.definition(),
-                    state.programme!!.settings(),
+                    settings,
                     equipment,
-                    excluded,
+                    excluded + MuscleWishes.exercises(settings.spare()),
                     state.favouriteExerciseIds,
                     custom,
                 )

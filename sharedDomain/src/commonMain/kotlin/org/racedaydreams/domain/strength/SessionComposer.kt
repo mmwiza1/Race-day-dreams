@@ -96,13 +96,16 @@ internal object SessionComposer {
         val kinds = chosen.associate { (slot, id) -> id to slot }
         val lower = lower(shape.template)
         val ids =
-            athlete.goals.arrange(chosen.map { it.second }, placements, lower) { area ->
+            athlete.goals.wishing(settings).arrange(chosen.map { it.second }, placements, lower) { area ->
                 StrengthGoalPolicy.directExercise(area, settings.experience()) {
                     ProgrammeSlots.eligible(it, settings, athlete.excluded)
                 }
             }
         require(ids.isNotEmpty()) {
-            "No suitable exercise fits your equipment and exclusions. Review these preferences; existing programmes are unchanged."
+            if (settings.spare().isNotEmpty())
+                "Nothing suitable is left without ${MuscleWishes.words(settings.spare())}. Spare fewer muscles, or choose other equipment. Existing programmes are unchanged."
+            else
+                "No suitable exercise fits your equipment and exclusions. Review these preferences; existing programmes are unchanged."
         }
         val lifts =
             ids.mapIndexed { index, id ->
@@ -164,7 +167,7 @@ internal object SessionComposer {
             SessionLength.Limits(
                 athlete.settings,
                 phase,
-                athlete.goals.maintenance,
+                athlete.goals.maintenance || athlete.settings.goal() == GymProgramme.Goal.MAINTAIN,
                 muscleRoom,
                 before,
             )
@@ -259,8 +262,12 @@ internal object SessionComposer {
         val accessory = ProgrammeTime.accessory(id)
         val primary = first && !accessory
         val intense = phase == Phase.INTENSIFICATION && primary
+        val mobility = TrainingAims.mobility(id, goal)
+        val endurance = goal == GymProgramme.Goal.ENDURANCE
         val reps =
             when {
+                mobility -> 6..8
+                endurance && !power -> if (accessory) 15..20 else 12..15
                 power -> if (phase == Phase.INTENSIFICATION) 2..3 else 3..5
                 accessory -> if (goal == GymProgramme.Goal.MUSCLE) 10..15 else 8..12
                 beginner ->
@@ -270,11 +277,15 @@ internal object SessionComposer {
                 goal == GymProgramme.Goal.POWER -> 3..5
                 goal == GymProgramme.Goal.SUPPORT_RUNNING -> if (primary) 5..8 else 8..12
                 goal == GymProgramme.Goal.MUSCLE -> if (intense) 6..10 else 8..12
+                goal == GymProgramme.Goal.SUPPORT_CLIMBING -> if (primary) 5..8 else 6..10
+                goal in TrainingAims.steady && goal != GymProgramme.Goal.MAINTAIN -> 8..12
                 else -> 6..10
             }
         val heavy = goal == GymProgramme.Goal.STRENGTH || goal == GymProgramme.Goal.POWER
         val rest =
             when {
+                mobility -> 30
+                endurance && !power -> if (accessory) 45 else 60
                 power -> if (phase == Phase.INTENSIFICATION) 210 else 180
                 accessory -> if (heavy) 90 else 60
                 // Twenty minutes hold a leg, a push and a pull exercise only with shorter rests.
@@ -290,6 +301,7 @@ internal object SessionComposer {
                     !accessory &&
                     !beginner &&
                     !runningFirst &&
+                    goal !in TrainingAims.steady &&
                     settings.sessionMinutes() > 30 &&
                     phase != Phase.FOUNDATION &&
                     !(power && phase == Phase.INTENSIFICATION)
@@ -306,6 +318,11 @@ internal object SessionComposer {
             low--
             high--
         } else if (intense && !beginner && !runningFirst && goal != GymProgramme.Goal.POWER) low = 7
+        if (mobility) {
+            low = 3
+            high = 4
+        } else if (goal in TrainingAims.steady && goal != GymProgramme.Goal.MAINTAIN)
+            high = minOf(high, 7)
         val profile = exercise.measurement()
         return GymWorkoutDefinition.Target(
             sets,

@@ -13,8 +13,8 @@ The app recommends. The athlete decides. The plan adapts.
 | B Stored form | Done. One shared model for places, day-by-day wishes, exercise rules, most-in-a-time, time to finish, help and timer purpose. Database 27, backup 20. 0.40 plans, seasons and stored rows come out identical |
 | C Measurements, assisted and weighted, exercise timers | Done in shared code and on Android; the iPhone code is written but not compiled yet. Generated plans are still identical to 0.40 |
 | D Places, equipment, bands | Done in shared code and on Android; the iPhone Settings row is written but not compiled yet. Plans differ from 0.40 only where bands are chosen |
-| E Muscles and aims | Next |
-| F Length first | |
+| E Muscles and aims | Done in shared code for both phones. Six new aims, muscles to train more or to spare, always or by day. Plans without these choices are identical to D |
+| F Length first | Next |
 | G Structured workouts, block timers | |
 | H Running over months | |
 | I Strength over months | |
