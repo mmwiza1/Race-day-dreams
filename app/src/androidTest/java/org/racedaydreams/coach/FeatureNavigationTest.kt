@@ -114,6 +114,7 @@ class FeatureNavigationTest {
                 "strength/analytics",
                 "strength/recovery",
                 "gym-programme-review/{draftId}",
+                "gym-programme-change",
                 "strength/source/{id}",
                 "gym",
                 "gym-now",

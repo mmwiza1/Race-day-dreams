@@ -1,0 +1,44 @@
+# 0.40 on iPhone: exercise choice, a half-built workout after a restart, the library in Settings, and the run cards.
+== i-choose seed=hybrid ios
+tab:Strength
+stap:Log a past workout
+wait:1
+stap:Change exercise
+wait:1
+shot:i-choose-open
+== i-build seed=hybrid ios
+tab:Strength
+tap:Gym now
+stap:Build my own workout
+wait:1
+stap:Add exercise
+wait:1
+stap:Back Squat
+wait:1
+stap:Save exercise
+wait:1
+shot:i-build-before
+relaunch
+wait:2
+tab:Strength
+tap:Gym now
+shot:i-build-tile
+stap:Build my own workout
+wait:1
+pages:i-build-after:2
+== i-library seed=hybrid ios
+tab:Home
+tap:Settings
+stap:Exercise Library
+wait:2
+shot:i-library
+== i-run seed=planned audit
+tab:Calendar
+tapx:List
+stap:km
+wait:3
+pages:i-run:4
+host:theme dark
+wait:2
+top
+shot:i-run-dark

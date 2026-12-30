@@ -78,6 +78,9 @@ class ExerciseChooser040Test {
     fun aVeryShortScreenStillShowsAResult() {
         show(1f, 200)
         compose.onNodeWithTag("exercise-search").performTextInput("squat")
+        // The given height stands for what a keyboard leaves, so the real one must not count twice.
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
+        compose.waitForIdle()
         compose.onNodeWithText("Cancel").assertDoesNotExist()
         assertTrue(
             compose.onAllNodesWithTag("exercise-choice-name", useUnmergedTree = true)
