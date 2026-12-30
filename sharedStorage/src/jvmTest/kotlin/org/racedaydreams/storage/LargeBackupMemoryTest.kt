@@ -1,6 +1,7 @@
 package org.racedaydreams.storage
 
 import java.io.File
+import java.io.RandomAccessFile
 import java.util.concurrent.TimeUnit
 import kotlin.io.path.createTempDirectory
 import kotlin.test.*
@@ -27,12 +28,30 @@ class LargeBackupMemoryTest {
         run("restore", File(folder, "target.db"), file)
     }
 
-    private fun run(vararg arguments: Any) {
+    /** C1-20 (0.42): a history of 1,800 detailed workouts was refused before. */
+    @Test
+    fun aHistoryPast32MegabytesIsExportedAndRestoredInTheSameMemory() {
+        val source = File(folder, "source.db")
+        LargeBackup.open(source).use { it.transaction { LargeBackup.seed(it, 1800) } }
+        val file = File(folder, "backup.json")
+        run("export", source, file, memory = 192)
+        assertTrue(file.length() > BackupEnvelopeJson.MAX_BYTES, "${file.length()} bytes")
+        val target = File(folder, "target.db")
+        run("restore", target, file, memory = 192)
+        fun rows(database: File, table: String) =
+            LargeBackup.open(database).use { it.query("SELECT * FROM $table ORDER BY 1,2") }
+        for (table in listOf("strength_sessions", "strength_execution_sets")) assertEquals(
+            rows(source, table),
+            rows(target, table),
+        )
+    }
+
+    private fun run(vararg arguments: Any, memory: Int = 128) {
         val log = File(folder, "log.txt")
         val process =
             ProcessBuilder(
                     File(System.getProperty("java.home"), "bin/java").path,
-                    "-Xmx128m",
+                    "-Xmx${memory}m",
                     "-XX:+UseSerialGC",
                     "-cp",
                     System.getProperty("java.class.path"),
@@ -56,20 +75,35 @@ internal object LargeBackup {
         val (task, database, file) = arguments
         open(File(database)).use {
             when (task) {
-                "export" -> File(file).writeBytes(SqliteApplicationBackup(it).encode(at))
+                "export" -> write(it, File(file))
                 "restore" -> {
-                    SqliteApplicationBackupRestore(it) { "restored" }
-                        .replace(File(file).readBytes())
-                    check(
-                        it.query("SELECT COUNT(*) FROM strength_executions")
-                            .single()
-                            .single()
-                            .sqlLong() == 450L
-                    )
+                    read(it, File(file))
+                    check(it.query("SELECT 1 FROM strength_executions").size >= 450)
                 }
             }
         }
     }
+
+    fun write(database: SqlDatabase, file: File) =
+        file.outputStream().use {
+            SqliteApplicationBackup(database).write(file.parent, at, it::write)
+        }
+
+    fun read(database: SqlDatabase, file: File) =
+        RandomAccessFile(file, "r").use { input ->
+            val source =
+                object : BackupArchiveSource {
+                    override val size = input.length()
+
+                    override fun read(offset: Long, maximum: Int): ByteArray {
+                        input.seek(offset)
+                        return ByteArray(minOf(maximum.toLong(), size - offset).toInt())
+                            .also(input::readFully)
+                    }
+                }
+            SqliteApplicationBackupRestore(database) { "restored" }
+                .replaceValidated(UserBackupDataJson.inspect(source).snapshot)
+        }
 
     fun open(file: File) =
         JdbcDatabase("jdbc:sqlite:$file").also {
@@ -85,10 +119,10 @@ internal object LargeBackup {
             close()
         }
 
-    fun seed(database: SqlDatabase) {
-        val later = Instants.ofEpochSecond(at.getEpochSecond() + 90_000L, 0L)
+    fun seed(database: SqlDatabase, count: Int = 450) {
+        val later = Instants.ofEpochSecond(at.getEpochSecond() + 90_000L * 5, 0L)
         val workouts = SqliteGymExecutions(database, { later }, PortableLegacyStrengthFingerprint)
-        for (index in 0 until 450) {
+        for (index in 0 until count) {
             val from = index * 10_000L
             fun tick(after: Long) = GymEngineArchiveFixtures.tick(from + after)
             val engine =

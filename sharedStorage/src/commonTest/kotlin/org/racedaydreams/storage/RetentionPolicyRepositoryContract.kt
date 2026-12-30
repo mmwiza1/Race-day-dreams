@@ -93,7 +93,7 @@ abstract class RetentionPolicyRepositoryContract {
         val previous = owner.retentionPreferences()
         assertEquals(1, owner.previewRetention(policy).recordings().size)
         assertEquals(previous, owner.retentionPreferences())
-        owner.writeApp {
+        owner.writeApp("only a long backup needs a folder") {
             assertFailsWith<IllegalStateException> { owner.acknowledgeRetention(policy) }
         }
         owner.acknowledgeRetention(policy)
@@ -110,7 +110,7 @@ abstract class RetentionPolicyRepositoryContract {
         owner.acknowledgeRetention(policy)
         val preview = owner.previewRetention(policy)
         val approval = owner.approveRetentionCleanup(preview)
-        owner.writeApp {
+        owner.writeApp("only a long backup needs a folder") {
             assertFailsWith<IllegalStateException> { owner.cleanRecordingDetail(approval, "run") }
         }
         clock = later(86401)

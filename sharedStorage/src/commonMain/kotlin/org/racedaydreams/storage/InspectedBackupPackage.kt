@@ -79,17 +79,20 @@ private constructor(
                     manifest.files.getValue("recordings.zip").bytes,
                 )
             try {
-                val appBytes =
-                    ByteArray(container.entries.single { it.name == "app.json" }.bytes.toInt())
-                var offset = 0
-                val appEvidence =
-                    measured(container, "app.json") { bytes ->
-                        bytes.copyInto(appBytes, offset)
-                        offset += bytes.size
+                val app =
+                    BackupStagingFile.create(
+                        privateDirectory,
+                        manifest.files.getValue("app.json").bytes,
+                    )
+                val application =
+                    try {
+                        val appEvidence = measured(container, "app.json", app::append)
+                        val rawEvidence = measured(container, "recordings.zip", raw::append)
+                        manifest.verify(listOf(appEvidence, rawEvidence))
+                        UserBackupDataJson.inspect(app.seal())
+                    } finally {
+                        app.close()
                     }
-                val rawEvidence = measured(container, "recordings.zip", raw::append)
-                manifest.verify(listOf(appEvidence, rawEvidence))
-                val application = UserBackupDataJson.inspect(appBytes)
                 raw.seal()
                 val inspected = InspectedRecordingArchive.inspectSealed(raw)
                 return InspectedBackupPackage(application, inspected.snapshot, inspected).also {

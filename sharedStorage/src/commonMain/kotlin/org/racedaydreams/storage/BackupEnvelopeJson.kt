@@ -18,13 +18,26 @@ object BackupEnvelopeJson {
     const val FORMAT = "race-day-dreams-backup"
     const val VERSION = 21
     const val MAX_BYTES = 32 * 1024 * 1024
+
+    /** A whole file, whose long lists are written and read one row at a time ([LongBackup]). */
+    const val MAX_LONG_BYTES = 128L * 1024 * 1024
+
+    /** From here the lists go row by row: far below [MAX_BYTES], as whole copies need memory. */
+    internal const val LONG_FROM = 12L * 1024 * 1024
     private const val MAX_STRING_CHARACTERS = 1024 * 1024
 
     data class Checked<T>(val version: Int, val createdAt: Instant, val snapshot: T)
 
-    fun <T> inspect(bytes: ByteArray, validateSnapshot: (JsonObject) -> T): Checked<T> {
+    fun <T> inspect(bytes: ByteArray, validateSnapshot: (JsonObject) -> T): Checked<T> =
+        inspect(bytes, validateSnapshot) { it }
+
+    internal fun <T> inspect(
+        bytes: ByteArray,
+        validateSnapshot: (JsonObject) -> T,
+        complete: (JsonObject) -> JsonObject,
+    ): Checked<T> {
         accept(bytes.size <= MAX_BYTES) { "The backup exceeds the supported 32 MiB limit." }
-        val envelope = envelope(bytes)
+        val envelope = complete(envelope(bytes))
         accept(envelope.keys == BASE_KEYS || envelope.keys == BASE_KEYS + INTEGRITY) {
             "This backup contains missing or unsupported envelope fields."
         }
@@ -48,11 +61,13 @@ object BackupEnvelopeJson {
     }
 
     /** The text of the file is let go when this returns: the checks that follow need the memory. */
-    private fun envelope(bytes: ByteArray): JsonObject {
+    private fun envelope(bytes: ByteArray): JsonObject = strict(bytes, 32)
+
+    internal fun strict(bytes: ByteArray, depth: Int): JsonObject {
         // Android JSONTokener accepts one UTF-8 BOM at the beginning of an imported document.
         val text = bytes.decodeToString(throwOnInvalidSequence = true).removePrefix("\uFEFF")
         complexity(text)
-        StoredJsonSyntax(text, 32, Int.MAX_VALUE, MAX_STRING_CHARACTERS, ::invalid).validate()
+        StoredJsonSyntax(text, depth, Int.MAX_VALUE, MAX_STRING_CHARACTERS, ::invalid).validate()
         return Json.parseToJsonElement(text) as? JsonObject ?: invalid("root object")
     }
 
@@ -69,6 +84,17 @@ object BackupEnvelopeJson {
         inspect(bytes, validateSnapshot)
         return bytes
     }
+
+    internal fun tooLong(): Nothing =
+        throw RestoreRefusedException(
+            "The backup exceeds the supported ${MAX_LONG_BYTES / 1024 / 1024} MiB limit."
+        )
+
+    /** The document of [write] around its data, for a file that is written in pieces. */
+    internal fun opening(createdAt: Instant) =
+        "{\"format\":\"$FORMAT\",\"version\":$VERSION,\"createdAt\":\"$createdAt\",\"data\":"
+
+    internal fun closing(sha256: String) = ",\"$INTEGRITY\":\"sha256:$sha256\"}"
 
     private fun write(data: JsonObject, createdAt: Instant): ByteArray {
         val envelope = buildJsonObject {

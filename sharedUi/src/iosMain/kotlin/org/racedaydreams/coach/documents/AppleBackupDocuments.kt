@@ -20,7 +20,6 @@ import org.racedaydreams.health.HealthAvailability
 import org.racedaydreams.health.HealthSyncAttempt
 import org.racedaydreams.recording.AppleRecordingDiagnostics
 import org.racedaydreams.storage.BackupArchiveSource
-import org.racedaydreams.storage.BackupEnvelopeJson
 import org.racedaydreams.storage.BackupStagingFile
 import org.racedaydreams.storage.LocalBackupOperations
 import org.racedaydreams.storage.LocalBackupOperations.ReviewedBackup
@@ -73,7 +72,7 @@ class AppleBackupDocuments(
             ) {
                 stage(kind.filename) { directory, write ->
                     when (kind) {
-                        Kind.APP -> exports.writeApp(write)
+                        Kind.APP -> exports.writeApp(directory, write)
                         Kind.COMPLETE -> exports.writeComplete(directory, write)
                     }
                 }
@@ -262,8 +261,8 @@ class AppleBackupDocuments(
     internal suspend fun stageForUiTest(damaged: Boolean): NSURL =
         withContext(io) {
             val staged =
-                stage(Kind.APP.filename) { _, write ->
-                    exports.writeApp { bytes ->
+                stage(Kind.APP.filename) { directory, write ->
+                    exports.writeApp(directory) { bytes ->
                         // Still well-formed, so only the integrity check can refuse it.
                         if (damaged)
                             write(
@@ -323,14 +322,7 @@ class AppleBackupDocuments(
                         if (zip) {
                             exports.reviewComplete(source, NSTemporaryDirectory())
                         } else {
-                            require(fileSize <= BackupEnvelopeJson.MAX_BYTES) {
-                                "Choose an app backup no larger than 32 MiB."
-                            }
-                            val bytes = source.read(0, fileSize.toInt())
-                            check(fgetc(file) == EOF && ferror(file) == 0) {
-                                "The backup changed while it was being read."
-                            }
-                            exports.reviewApp(bytes)
+                            exports.reviewApp(source)
                         }
                 } finally {
                     fclose(file)

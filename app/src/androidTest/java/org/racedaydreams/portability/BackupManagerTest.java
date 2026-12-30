@@ -250,7 +250,7 @@ public final class BackupManagerTest extends AndroidTestCase {
         rejected(deep.toString());
         InputStream tooLarge =
                 new InputStream() {
-                    private int remaining = BackupEnvelopeJson.MAX_BYTES + 1;
+                    private int remaining = (int) BackupEnvelopeJson.MAX_LONG_BYTES + 1;
 
                     @Override
                     public int read() {

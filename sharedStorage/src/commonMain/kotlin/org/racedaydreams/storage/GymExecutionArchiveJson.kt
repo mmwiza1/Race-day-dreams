@@ -48,6 +48,7 @@ object GymExecutionArchiveJson {
         links: Map<String, GymAssociationArchiveJson.Link>,
         authored: Map<String, StrengthProgramme>,
         fingerprints: LegacyStrengthFingerprint,
+        owned: Boolean = false,
     ): Snapshot {
         val version = integer(root, "version")
         when (version) {
@@ -195,7 +196,13 @@ object GymExecutionArchiveJson {
                         authored,
                     )
                 }
-        return Snapshot(workouts, preferences, executions, associations, JsonText.copy(root))
+        return Snapshot(
+            workouts,
+            preferences,
+            executions,
+            associations,
+            if (owned) root else JsonText.copy(root),
+        )
     }
 
     /**

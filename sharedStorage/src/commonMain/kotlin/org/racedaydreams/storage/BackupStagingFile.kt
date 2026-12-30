@@ -77,7 +77,7 @@ private constructor(private val file: BackupScratchHandle, private val maximum: 
         const val BLOCK_BYTES = 32768
         const val MAX_BYTES =
             CompleteBackupManifest.MAX_RECORDINGS_ZIP_BYTES +
-                BackupEnvelopeJson.MAX_BYTES +
+                BackupEnvelopeJson.MAX_LONG_BYTES +
                 8192L +
                 1024 * 1024
 

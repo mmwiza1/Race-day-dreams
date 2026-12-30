@@ -69,7 +69,8 @@ fun SharedActiveRunPanel(
     val distance = formatDistance(s.metres())
     val elapsed = formatTime(s.elapsedMillis())
     Column(
-        Modifier.fillMaxSize()
+        Modifier.fillMaxHeight()
+            .readableWidth()
             .testTag("live-running-panel")
             .semantics { paneTitle = "Live run" }
             .padding(horizontal = CoachSpace.Inset, vertical = CoachSpace.Related),

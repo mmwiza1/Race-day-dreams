@@ -55,7 +55,10 @@ object UserBackupDataJson {
     /**
      * File callers must enter through inspect; DOM callers must validate parent syntax/size first.
      */
-    fun decode(data: JsonObject): Snapshot {
+    fun decode(data: JsonObject): Snapshot = decode(data, owned = false)
+
+    /** [owned]: nobody else holds [data], so it is kept as it is instead of being copied. */
+    internal fun decode(data: JsonObject, owned: Boolean): Snapshot {
         fun section(name: String): JsonObject? =
             if (name !in data) null
             else
@@ -97,6 +100,7 @@ object UserBackupDataJson {
                     GymExecutionArchiveJson.links(development),
                     programming?.programmes.orEmpty(),
                     PortableLegacyStrengthFingerprint,
+                    owned,
                 )
             }
         val tools =
@@ -139,12 +143,29 @@ object UserBackupDataJson {
             places,
             exerciseNames,
             imported,
-            JsonText.copy(data),
+            if (owned) data else JsonText.copy(data),
         )
     }
 
     fun inspect(bytes: ByteArray): BackupEnvelopeJson.Checked<Snapshot> =
-        BackupEnvelopeJson.inspect(bytes, ::decode)
+        BackupEnvelopeJson.inspect(bytes) { decode(it) }
+
+    /** A file of any supported size. [source] is no longer needed when this returns. */
+    fun inspect(source: BackupArchiveSource): BackupEnvelopeJson.Checked<Snapshot> {
+        val size = source.size
+        if (size >= BackupEnvelopeJson.LONG_FROM)
+            return LongBackup.inspect(source) { decode(it, owned = true) }
+        val bytes = ByteArray(size.toInt())
+        var at = 0
+        while (at < bytes.size) {
+            val part =
+                source.read(at.toLong(), minOf(BackupStagingFile.BLOCK_BYTES, bytes.size - at))
+            require(part.isNotEmpty()) { "The backup changed while it was being read." }
+            part.copyInto(bytes, at)
+            at += part.size
+        }
+        return inspect(bytes)
+    }
 
     fun element(snapshot: Snapshot): JsonObject = snapshot.payload
 

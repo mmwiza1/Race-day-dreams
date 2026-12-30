@@ -58,7 +58,7 @@ class CompleteBackupManifest private constructor(files: Map<String, Entry>) {
             // Original readers ignore unknown manifest metadata. Unknown ZIP entries still reject.
             val known =
                 listOf(
-                    "app.json" to BackupEnvelopeJson.MAX_BYTES.toLong(),
+                    "app.json" to BackupEnvelopeJson.MAX_LONG_BYTES,
                     "recordings.zip" to MAX_RECORDINGS_ZIP_BYTES,
                 )
             return CompleteBackupManifest(

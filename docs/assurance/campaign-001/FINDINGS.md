@@ -310,6 +310,7 @@
 | Advice | A maximum width in the shared page; split the largest files when they are next changed |
 | Test | Picture at tablet size |
 | Decision | Accepted. Planned for 0.42 |
+| Result | 0.42: a readable column of 840 dp on every page, now also the exercise library, the calendar and the live run. The test at tablet width runs with the release. Very large screen files are split when they are next changed |
 | Accepted when | A readable column. Proof: picture at tablet size |
 | Needs first | None |
 
@@ -329,7 +330,7 @@
 | Cause | Older versions brought in by the Android build tools |
 | Advice | Update the build tools with the next routine update |
 | Test | The same comparison |
-| Decision | Accepted. Planned for 0.42 |
+| Decision | Deferred past 0.42 by the owner, 30 Dec 2026 |
 | Accepted when | No known notices. Proof: the same comparison |
 | Needs first | None |
 | Related | SEC-01 covered the shipped library and is resolved |
@@ -489,7 +490,8 @@
 | Cause | A limit for memory |
 | Advice | Write the backup piece by piece |
 | Test | The growth test |
-| Decision | Accepted. Planned for 0.42 |
+| Decision | Owner, 30 Dec 2026: fix in 0.42 |
+| Result | Fixed in 0.42. A backup can be 128 MB; the growth test holds 3,600 detailed workouts (125 MB) in 192 MB of memory, and 900 in 64 MB. [Table](../../connected-workouts-0.42/backup-growth.tsv) |
 | Accepted when | A backup, or a way to get the data out. Proof: the growth test |
 | Needs first | None |
 
@@ -650,7 +652,7 @@
 | Cause | The picture |
 | Advice | Correct the picture |
 | Test | A second look at the picture |
-| Decision | Accepted. Planned for 0.42 |
+| Decision | Deferred past 0.42 by the owner, 30 Dec 2026 |
 | Accepted when | One dumbbell, as the guide says. Proof: a second look at the picture |
 | Needs first | Artwork |
 

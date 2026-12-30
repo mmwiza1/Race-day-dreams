@@ -39,7 +39,12 @@ Checked before the merge. **Done** needs a proof; anything else needs the owner'
 | H5 | No circular writing | done | `ImportedWorkoutsContract`: imports never written; a workout the health app has is not added |
 | I1 | Present screens, no new tab; source shown | done | Home, history, record, Strength, week overview |
 | I2 | Settings: choice, permissions, state, limits | done | `GymImportPanel` under Health and recovery on both phones |
-| I3 | Accessibility list | open |  |
+| I3 | Accessibility list | done | `ImportedWorkout042ScreenTest`: names, 48 dp, 200% text, 320 dp, tablet, dark (runs in K) |
+| C1-05 | First 5K prepared for the time it takes | done | See B1 |
+| C1-08 | Readable column on wide screens | done | `readableWidth`; `ImportedWorkout042ScreenTest` at tablet width (runs in K) |
+| C1-09 | Known notices in build tools | deferred by the owner | Owner, 30 Dec 2026, question answered "Fix C1-20 in 0.42"; none of them is in the app |
+| C1-20 | Backup above 32 MB | done | `LongBackup`; damage, equality and memory tests; [growth table](backup-growth.tsv) |
+| C1-30 | Overhead Dumbbell Lunge picture | deferred by the owner | Owner, 30 Dec 2026, same answer; waits for the next approved artwork batch |
 | J1 | Release reconciliation in the gate | open |  |
 | J2 | Patch release principle | open |  |
 | J3 | 373 walk minutes explained and process corrected | open |  |

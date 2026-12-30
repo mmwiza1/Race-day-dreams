@@ -371,7 +371,7 @@ internal fun backupZipLimits(kind: BackupZipArchive.Kind): Map<String, Long> =
         BackupZipArchive.Kind.COMPLETE ->
             linkedMapOf(
                 "manifest.json" to 8192L,
-                "app.json" to BackupEnvelopeJson.MAX_BYTES.toLong(),
+                "app.json" to BackupEnvelopeJson.MAX_LONG_BYTES,
                 "recordings.zip" to CompleteBackupManifest.MAX_RECORDINGS_ZIP_BYTES,
             )
     }

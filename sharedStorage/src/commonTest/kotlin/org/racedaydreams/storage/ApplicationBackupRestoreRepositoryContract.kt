@@ -19,6 +19,8 @@ import org.racedaydreams.domain.time.*
 abstract class ApplicationBackupRestoreRepositoryContract {
     abstract fun database(): SqlDatabase
 
+    abstract fun directory(): String
+
     private val at = GymEngineArchiveFixtures.at
     private val day = CalendarDates.of(2026, 11, 16)
     private var sequence = 0
@@ -323,6 +325,97 @@ abstract class ApplicationBackupRestoreRepositoryContract {
             assertTrue(target.query("PRAGMA foreign_key_check").isEmpty())
         }
 
+    private fun inspectLong(text: ByteArray) =
+        LongBackup.inspect(
+            object : BackupArchiveSource {
+                override val size = text.size.toLong()
+
+                override fun read(offset: Long, maximum: Int) =
+                    text.copyOfRange(offset.toInt(), minOf(text.size, offset.toInt() + maximum))
+            }
+        ) {
+            UserBackupDataJson.decode(it, owned = true)
+        }
+
+    // C1-20 (0.42)
+    @Test
+    fun aLongBackupIsTheSameDocumentAndRestoresTheSameData() = storage { source, target ->
+        full(source)
+        val whole = bytes(source)
+        assertNull(SqliteApplicationBackup(source).long(directory(), at))
+        val file = assertNotNull(SqliteApplicationBackup(source).long(directory(), at, from = 0))
+        val written = file.read(0, BackupStagingFile.BLOCK_BYTES).toMutableList()
+        while (written.size < file.size) written +=
+            file.read(written.size.toLong(), BackupStagingFile.BLOCK_BYTES).toList()
+        file.close()
+        assertEquals(whole.decodeToString(), written.toByteArray().decodeToString())
+        // The file is closed before its data is put in place, as it is after a review.
+        val parent = inspectLong(whole)
+        assertEquals(21, parent.version)
+        replacement(target).replaceValidated(parent.snapshot)
+        assertEquals(snapshot(source), snapshot(target))
+    }
+
+    @Test
+    fun aLongBackupIsReadHoweverItIsSpacedAndInAnyOlderVersion() = storage { source, _ ->
+        full(source)
+        val text = bytes(source).decodeToString()
+        val spaced =
+            Json { prettyPrint = true }
+                .encodeToString(JsonElement.serializer(), Json.parseToJsonElement(text))
+        val expected = UserBackupDataJson.inspect(text.encodeToByteArray())
+        for (same in listOf(text, "\uFEFF \n$spaced\n")) {
+            val read = inspectLong(same.encodeToByteArray())
+            assertEquals(expected.createdAt, read.createdAt)
+            assertEquals(
+                UserBackupDataJson.element(expected.snapshot),
+                UserBackupDataJson.element(read.snapshot),
+            )
+        }
+        val root = Json.parseToJsonElement(text).jsonObject
+        val old = JsonObject(root - "integrity" + ("version" to JsonPrimitive(20))).toString()
+        assertEquals(20, inspectLong(old.encodeToByteArray()).version)
+    }
+
+    @Test
+    fun aDamagedLongBackupIsRefusedWhereverTheDamageIs() = storage { source, _ ->
+        full(source)
+        val text = bytes(source).decodeToString()
+        val list = "\"executions\":["
+        val sessions = "\"strength_sessions\":["
+        assertTrue(list in text && "$sessions{" in text)
+        val damaged =
+            listOf(
+                text.replaceFirst(list, "$list,"),
+                text.replaceFirst(list, "${list}1,"),
+                text.replaceFirst(list, "$list{},"),
+                text.replaceFirst(list, "$list{]},"),
+                text.replaceFirst(list, "$list{\"a\":1,\"a\":2},"),
+                text.replaceFirst("$list{", "$list{\"extra\":true,"),
+                text.replaceFirst(list, "\"executions\":[],$list"),
+                text.replaceFirst(sessions, "\"strength\\u005fsessions\":[],$sessions"),
+                text.replaceFirst(sessions, "$sessions${"[".repeat(40)}${"]".repeat(40)},"),
+                text.replaceFirst("sha256:", "sha256:0"),
+                text + "}",
+                text.dropLast(1),
+                "",
+                "{",
+                "\"",
+            )
+        for ((index, file) in damaged.withIndex()) assertFails("Damage $index") {
+            inspectLong(file.encodeToByteArray())
+        }
+        // Cut off at places all through the file.
+        val whole = text.encodeToByteArray()
+        for (part in 1..40) assertFails("Cut $part") {
+            inspectLong(whole.copyOf((whole.size.toLong() * part / 41).toInt()))
+        }
+        val at = text.indexOf(list) + 200
+        val broken = whole.copyOf()
+        broken[text.substring(0, at).encodeToByteArray().size] = 0xc3.toByte()
+        assertFails { inspectLong(broken) }
+    }
+
     @Test
     fun reviewedReplacementCannotCrossOwnersOrOverlapAnExport() = storage { source, target ->
         val owner = LocalBackupOperations(target, { at }, { "restored-dataset-${++sequence}" })
@@ -332,7 +425,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
         assertEquals(21, reviewed.version)
         assertEquals("retain until confirmation", SqliteSettings(target).getSetting("old"))
         assertFailsWith<IllegalArgumentException> { other.restoreReviewed(reviewed) }
-        owner.writeApp {
+        owner.writeApp("only a long backup needs a folder") {
             assertFailsWith<IllegalStateException> { owner.restoreReviewed(reviewed) }
         }
         assertEquals("retain until confirmation", SqliteSettings(target).getSetting("old"))
