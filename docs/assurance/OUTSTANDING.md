@@ -3,6 +3,8 @@
 **The one list of what is still open.** Other pages keep the history; this one says what is true now. A line leaves only when its last column is met, with a link to the proof in [RECORD.md](RECORD.md).
 Last changed: 30 December 2026, after 0.40.0-test1 / 58.
 
+**A missing picture is never a passed check.** iPhone pages without a picture, and charts nobody has seen, count as *not verified* in every report and score, even when shared tests pass or Android looks right.
+
 ## Faults and unknowns
 
 | ID | What | Weight | Release | Closed when |
@@ -27,6 +29,16 @@ Last changed: 30 December 2026, after 0.40.0-test1 / 58.
 
 The findings of campaign 001 that remain are listed once, with their release, in the [roadmap](../reliability-0.40/ROADMAP.md#findings-left-after-040). REL-03, tests that fail now and then, is watched at every release.
 
+## Being watched
+
+**The release pictures check, over the next five published versions after 0.40.** Add a line for each version, also when nothing happened. It goes to the next CI efficiency review, together with V-2 and V-3.
+
+| Version | Pull request asked for new pictures | Really needed? | Extra runner minutes, and what caused the request |
+| --- | --- | --- | --- |
+| *0.41 onwards* | | | |
+
+"Not needed" means that the change could not alter any page in the set. Count only minutes that would not have been spent otherwise: the Android 15 job usually runs anyway.
+
 ## Waiting for the owner
 
 - Protecting `main`: [two minutes](GITHUB_SETTINGS.md).
@@ -44,13 +56,28 @@ A public release is the first version in an app shop, or the first offered to pe
 | Saving power | A 30-minute run with Battery Saver ("Power saving" on Samsung) on from the start, and one where it is switched on halfway. Screen locked | The same with Low Power Mode |
 | App restricted | A 30-minute run with the app's battery use left at "Optimised" | Does not exist |
 
-It passes when, in **every** row:
+**Distance, decided by the owner on 30 December 2026:**
 
-1. Distance is within 3 % of a watch or a measured course.
-2. The recording is never stopped or lost, and time goes on.
-3. If the phone itself holds back the location, the app **says so**, before the start or on the finished run. Missing parts are shown as missing. They are never filled with invented distance, pace or route.
-4. The battery used is written down. No limit is set until there are real numbers.
+| Situation | Target | Most that may be accepted |
+| --- | --- | --- |
+| Normal | Within 2 % | 2 % |
+| Saving power | Within 2 % | 3 %, provisional until there are real numbers |
 
-Android warns before the start when Battery Saver is on, and diagnostics record both settings. That is a help, not proof. If row 2 cannot meet point 1 on a phone because of its system, the owner decides, with the numbers, whether the warning is enough.
+The app-restricted run saves no power for the phone as a whole, so it is judged as normal.
+
+**Compared with what.** First choice: a course whose length is reliably measured, such as a running track (note the lane) or a certified race course. A watch that records by itself is a second comparison only: it has errors of its own.
+
+**Distance alone is never enough.** Every run must also show all of this:
+
+1. **Continuity:** no unexplained gap in the route, and time goes on.
+2. **Locked screen:** it records reliably for the whole run.
+3. **Honesty:** missing GPS is shown as missing, and never filled with invented distance, pace or route. If the phone holds back the location, the app says so.
+4. **Nothing lost:** the finished run is saved and still there after the app and the phone are restarted.
+5. The battery used is written down. No limit is set until there are real numbers.
+
+**Repeated.** One good run proves nothing. The runs must be repeated on each phone and in different places: open sky, and streets or trees. *Proposed, not yet decided: three runs for each row, and every single one is reported, not the average.*
+**The gate is not met today.** No real phone has been measured. Only the owner declares it met, with the table of runs.
+
+Android warns before the start when Battery Saver is on, and diagnostics record both settings. That is a help, not proof.
 
 Privacy, signing and shop requirements belong to the release that first goes to a shop; see [opportunities](OPPORTUNITIES.md), O-06.

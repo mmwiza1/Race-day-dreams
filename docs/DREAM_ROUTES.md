@@ -35,7 +35,7 @@ coordinates are in [dream-route-data](dream-route-data/README.md).
 4. The section starts at a random point that is saved with the run, so it usually does not begin at the start line. Correcting the distance keeps the city and the start where possible.
 5. It shows **one run**, not a journey added up over many runs. A run longer than a marathon fills the course and says how much was left over.
 
-Exact positions would need official kilometre coordinates for each course and permission to use them. A cheaper step, the app's own marks at known landmarks, is possible but not planned.
+Exact positions would need official kilometre coordinates for each course and permission to use them. Better lines, verified marks, a start at the real start line and a course over many runs are kept for later: [O-18 to O-21](assurance/OPPORTUNITIES.md).
 
 0.40 changed the place of the drawing (its own card), and iPhone shows it for imported and treadmill runs too. It did not change the courses or this calculation, which are older.
 

@@ -24,7 +24,7 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 - Published and verified on 30 December 2026: PRs #126 and #127, `99c0648a8`. Evidence, and how to avoid the stopped first publication: `docs/reliability-0.40/PUBLICATION_EVIDENCE.md`. Findings: `docs/reliability-0.40/README.md`.
 - **Do not begin 0.41 without the owner's word.** Its scope and order: `docs/reliability-0.40/ROADMAP.md`. It also takes the unfinished-work notice that is not read again after a failure.
 - **What is still open, in one list:** `docs/assurance/OUTSTANDING.md`. GPS on real phones, also while saving power, is required before any public release.
-- The gate checks the release pictures (branch `infra/release-pictures-check`; merge only with the owner's word). PR #125 is closed, not merged.
+- The gate checks the release pictures (PR #130). Fill in its table in `OUTSTANDING.md` for each of the next five published versions. PR #125 is closed, not merged.
 - With the owner: protecting `main` (`docs/assurance/GITHUB_SETTINGS.md`), the phone checklist.
 - The next update test starts from 0.40.0.
 
