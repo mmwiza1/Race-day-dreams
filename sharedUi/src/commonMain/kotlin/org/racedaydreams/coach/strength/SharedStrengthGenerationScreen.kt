@@ -137,7 +137,7 @@ fun SharedStrengthGenerationScreen(
                 when (section) {
                     "configure" -> "Your programme choices"
                     "preview" -> if (workoutId == null) "Programme preview" else "Planned workout"
-                    else -> "Create gym programme"
+                    else -> if (differentWeeks) "A few different weeks" else "Create gym programme"
                 },
             )
             if (state.busy || state.loading) CoachLoading("Working on your programme…")
@@ -151,7 +151,26 @@ fun SharedStrengthGenerationScreen(
             state.notice?.let {
                 Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
-            if (section == "library") {
+            @Composable
+            fun PutWeeksBack() =
+                TextButton(
+                    onClick = {
+                        model.prepareTemporaryUndo {
+                            workoutId = null
+                            section = "preview"
+                        }
+                    },
+                    enabled = enabled,
+                ) {
+                    Text("Put the original weeks back")
+                }
+            if (section == "library" && differentWeeks) {
+                if (state.temporaryUndo) {
+                    Text("Some weeks of your programme are changed for a while.")
+                    PutWeeksBack()
+                }
+                StrengthPrimaryButton("Choose other weeks", enabled) { temporary = true }
+            } else if (section == "library") {
                 Text(
                     "The app can plan it from your choices, or you can build it yourself. Nothing starts until you have reviewed it and chosen Start."
                 )
@@ -191,18 +210,7 @@ fun SharedStrengthGenerationScreen(
                         OutlinedButton(onClick = { temporary = true }, enabled = enabled) {
                             Text("A few different weeks")
                         }
-                        if (state.temporaryUndo)
-                            TextButton(
-                                onClick = {
-                                    model.prepareTemporaryUndo {
-                                        workoutId = null
-                                        section = "preview"
-                                    }
-                                },
-                                enabled = enabled,
-                            ) {
-                                Text("Put the original weeks back")
-                            }
+                        if (state.temporaryUndo) PutWeeksBack()
                     }
                 Text("Templates", style = MaterialTheme.typography.titleLarge)
                 StrengthProgrammeTemplates.all().forEach { template ->
