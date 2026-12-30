@@ -25,7 +25,7 @@ wait:5
 shot:k-preview
 pages:k-preview-all:3
 top
-stap:reps
+stap:Back Squat
 wait:1
 shot:k-preview-open
 stap:Find alternative
@@ -44,7 +44,7 @@ pages:k-rest-settings:3
 a maybe:Record my runs
 tab:Calendar
 tapx:List
-stap:rounds
+stap:Strength workout
 wait:2
 pages:k-past:4
 == k-names seed=hybrid audit
@@ -57,7 +57,7 @@ type:db incline row
 wait:2
 hide
 shot:k-search
-clear
+clear:20
 type:kb march
 wait:2
 hide

@@ -22,6 +22,7 @@ stap:Start this programme
 wait:2
 tap:Start programme
 wait:5
+relaunch
 tab:Strength
 pages:k-strength:3
 stap:Open programme
@@ -47,6 +48,7 @@ shot:k-elsewhere-20
 == k-places seed=hybrid audit
 tab:Home
 tap:Settings
+tap:Training
 stap:Training places
 wait:1
 shot:k-places
