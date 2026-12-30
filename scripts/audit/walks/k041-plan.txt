@@ -36,6 +36,24 @@ wait:2
 stap:A few different weeks
 wait:1
 shot:k-weeks
+tap:2 weeks
+stap:1
+tap:See these weeks
+wait:10
+pages:k-weeks-preview:2
+stap:Start this programme
+wait:2
+tapx:Start programme
+wait:5
+relaunch
+tab:Strength
+stap:Open programme
+stap:A few different weeks
+wait:2
+shot:k-weeks-undo
+stap:Put the original weeks back
+wait:10
+shot:k-weeks-back
 == k-elsewhere seed=k-active audit
 tab:Strength
 tap:Gym now

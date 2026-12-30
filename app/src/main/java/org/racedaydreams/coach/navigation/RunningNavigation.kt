@@ -155,6 +155,7 @@ fun NavGraphBuilder.runningGraph(
                         create = { nav.navigate("gym-programme-templates") },
                         author = { nav.navigate("gym-programme-builder") },
                         change = { nav.navigate("gym-programme-change") },
+                        differentWeeks = { nav.navigate("gym-programme-weeks") },
                     ) {
                         nav.navigate("gym/session/${Uri.encode(it)}")
                     }

@@ -37,6 +37,7 @@ fun SharedStrengthGenerationScreen(
     initialDraftId: String? = null,
     buildOwn: (() -> Unit)? = null,
     changeFuture: Boolean = false,
+    differentWeeks: Boolean = false,
 ) {
     val hostBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current
     var section by rememberSaveable { mutableStateOf("library") }
@@ -69,8 +70,28 @@ fun SharedStrengthGenerationScreen(
         }
     }
     var temporary by rememberSaveable { mutableStateOf(false) }
+    // Opened from the programme's own page: the choices come first, unless there are weeks to put
+    // back, when both are offered on the page.
+    LaunchedEffect(differentWeeks, enabled, state.current) {
+        if (
+            differentWeeks &&
+                !asked &&
+                enabled &&
+                state.current?.owner() == StrengthProgrammingRepository.Owner.AUTHORED
+        ) {
+            asked = true
+            temporary = !state.temporaryUndo
+        }
+    }
     if (temporary)
-        TemporaryWeeksDialog(model.places, state, { temporary = false }) { wish ->
+        TemporaryWeeksDialog(
+            model.places,
+            state,
+            {
+                temporary = false
+                if (differentWeeks && !state.temporaryUndo) onBack()
+            },
+        ) { wish ->
             model.prepareTemporary(wish) {
                 temporary = false
                 workoutId = null
@@ -83,7 +104,8 @@ fun SharedStrengthGenerationScreen(
             section == "preview" && workoutId != null -> workoutId = null
             section == "preview" -> {
                 model.close()
-                if (initialDraftId != null || changeFuture) onBack() else section = "library"
+                if (initialDraftId != null || changeFuture || differentWeeks) onBack()
+                else section = "library"
             }
             section == "configure" -> section = "library"
             else -> onBack()

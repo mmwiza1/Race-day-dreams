@@ -18,15 +18,13 @@ stap:Elevation
 wait:2
 down
 shot:k-chart-elevation
-top
+i left:314
 stap:Route
 wait:2
-down
 shot:k-chart-route
 stap:By pace
 wait:1
 shot:k-chart-route-pace
-top
 stap:Dream Route
 wait:3
 pages:k-chart-dream:2
