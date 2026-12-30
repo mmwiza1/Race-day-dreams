@@ -19,7 +19,7 @@ A coach that knows where, how long and how you want to train, and changes the pl
 - When an exercise stops improving, the app says so and what you could try.
 - Long runs keep developing with what you really run.
 - Running without a race: the plan now keeps your weekly distance. It used to shrink a little with every new plan.
-- Strength first really means it: hard runs and hard leg days are kept apart, with fewer repeated notes.
+- Strength first really means it: your main lifts get more sets, with fewer hard leg days in a row and fewer repeated notes. Leg work can still come the day before a hard run; the plan says so.
 - A finished workout shows its blocks and order again.
 
 ## Fixes
