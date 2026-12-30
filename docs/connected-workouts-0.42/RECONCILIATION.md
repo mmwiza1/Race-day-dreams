@@ -45,10 +45,10 @@ Checked before the merge. **Done** needs a proof; anything else needs the owner'
 | C1-09 | Known notices in build tools | deferred by the owner | Owner, 30 Dec 2026, question answered "Fix C1-20 in 0.42"; none of them is in the app |
 | C1-20 | Backup above 32 MB | done | `LongBackup`; damage, equality and memory tests; [growth table](backup-growth.tsv) |
 | C1-30 | Overhead Dumbbell Lunge picture | deferred by the owner | Owner, 30 Dec 2026, same answer; waits for the next approved artwork batch |
-| J1 | Release reconciliation in the gate | open |  |
-| J2 | Patch release principle | open |  |
-| J3 | 373 walk minutes explained and process corrected | open |  |
-| J4 | Outdated tests found before the full run; consumption measured | open |  |
+| J1 | Release reconciliation in the gate | done | `release-requirements.py` in the gate, `RequirementsTest`; rules in TESTING_AND_ASSURANCE |
+| J2 | Patch release principle | done | AGENTS.md, Testing and assurance |
+| J3 | 373 walk minutes explained and process corrected | done | [Minutes, causes and corrections](EFFICIENCY.md); `check-walks.py` |
+| J4 | Outdated tests found before the full run; consumption measured | done | `before-full-run.sh`, `outdated-tests.py`; [causes](EFFICIENCY.md). No earlier rule was loosened |
 | K1 | 20 synthetic scenarios, both platforms | open |  |
 | K2 | Owner gym session | open |  |
 | K3 | Coaching compared with 0.41 | open |  |

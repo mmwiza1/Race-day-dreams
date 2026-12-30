@@ -1,10 +1,4 @@
 {
  "android": [],
- "ios": [
-  {
-   "name": "route",
-   "device": "iPhone-17",
-   "walks": "k041-route"
-  }
- ]
+ "ios": []
 }

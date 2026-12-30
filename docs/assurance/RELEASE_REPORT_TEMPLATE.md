@@ -1,6 +1,17 @@
-# Two sections for every release report
+# Three sections for every release report
 
-Copy both into the release's `PUBLICATION_EVIDENCE.md` and into the report to the owner. Write "none" rather than leaving a line out.
+Copy all three into the release's `PUBLICATION_EVIDENCE.md` and into the report to the owner. Write "none" rather than leaving a line out.
+
+## Requirements
+
+From `python3 scripts/release-requirements.py` and the release's `RECONCILIATION.md`.
+
+```text
+Requirements, <version>
+- Asked for: <n>. Done: <n>
+- Partly, unverified or deferred: <each, with the date of the owner's approval>
+- Not known before publication, found afterwards: <none, or which, and why the gate missed it>
+```
 
 ## CI efficiency
 
@@ -10,6 +21,7 @@ Start with `python3 scripts/ci-report.py --branch <release branch>`. It counts e
 CI efficiency, <version>
 - Machine time, checks: <Linux> + <Mac> = <together> min. Walks: <Linux> + <Mac> min
 - Waiting: <first ready run to published>, of which publishing <min>
+- Walks: <what each proved that only a running app could show; min for pictures only>
 - Money: nothing (public repository)
 - Full runs: <n>. Failed jobs: <n, min>. Repeated jobs: <n>. Cancelled or never given a machine: <n>
 - Results reused: <check, from which run>

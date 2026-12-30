@@ -88,7 +88,14 @@ that must still fit at the largest size. Look on both platforms when the page is
 
 **In a campaign** the approved interactive coverage stays. A page only looked at is counted as **V**, or **E** if the picture is older, never as **I**.
 
-Measurements and reasons: [visual and functional verification](assurance/VISUAL_VERIFICATION.md).
+**Before a walk starts (0.42),** `scripts/audit/check-walks.py` looks at its plan, in seconds and before any emulator or Mac. Each part must say what it *proves* that only a running app can show. A part that
+only opens pages is refused, unless it says why the ordinary pictures are not enough. Words it presses that are not in the app are listed. Also:
+
+- Walk only the journeys whose code changed since the last walk that passed, not the whole list again.
+- After a failed walk, correct and repeat that part only.
+- Walk an iPhone after the Android walk of the same journey passed: most faults in a script show there first.
+
+Measurements and reasons: [visual and functional verification](assurance/VISUAL_VERIFICATION.md), [the walks of 0.41](connected-workouts-0.42/EFFICIENCY.md).
 
 ## The release pictures
 
@@ -137,6 +144,17 @@ run on `main`.
 
 **A skipped job is never a passed test.** A failure in the current run is never covered by older evidence. If the gate cannot ask GitHub, it refuses. On a draft it has another name, so that a draft
 can never satisfy a branch rule.
+
+**Every requirement of the release (0.42).** C1-05 was planned for 0.41, forgotten, and noticed only after publication. So the gate also reads the release's `docs/*/RECONCILIATION.md` with `scripts/release-requirements.py`.
+It refuses when a part of the brief, a finding planned for this version or a line of `OUTSTANDING.md` is missing from that page, or has no answer:
+
+| State | Accepted when |
+| --- | --- |
+| `done` | The last column names the proof |
+| `partly`, `unverified`, `deferred by the owner` | The last column begins with the owner's approval and its date. The line also stays in the register it came from |
+| `after the merge` | Only for publication itself |
+
+It runs inside the existing gate; there is no extra job. A pull request that does not raise the app version does not need it. The script finds what is missing, not whether an answer is true: read the proof.
 
 ## iPhone: six different things
 
@@ -200,12 +218,18 @@ Keep three things apart: **machine time** (all jobs added), **waiting time** (fi
 **Review of this policy:** after five app versions published under it, starting with 0.39, write a separate assessment: minutes and waiting time against the
 [baseline](testing-strategy/11-SAVINGS.md), what each layer found, faults that got through, and changes worth making. No further reduction happens by itself.
 
+## Before the first full run
+
+Run `scripts/before-full-run.sh`. It runs what stopped or spoiled three of the four full runs of 0.41: the release scripts, the version numbers, the older suites, both compilers, and a list of words and numbers
+that the branch took out of the app while tests still use them. Correct such a test so that it demands the new behaviour. **Never remove or weaken a check to get a pass.**
+
 ## After a failure
 
 1. Read the log. Find out whether the app, the test or the machine is at fault.
 2. Reproduce and correct it locally, then search for the same outdated wording or class in the other suites, on both platforms.
 3. Push once. Passed jobs that the correction cannot affect are reused.
-4. A job that never got a machine may be requested again. A real failure is not repeated in the hope that it passes: one repeat at most, and say so.
+4. If the correction changed only tests, tools or documents, the app is the same: repeat only the suites that failed or that the change affects. The plan decides this.
+5. A job that never got a machine may be requested again. A real failure is not repeated in the hope that it passes: one repeat at most, and say so.
 
 ## Going back
 

@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Each job is counted once, and the Stage 2 observation reports its own mistakes."""
-import importlib.util, subprocess, sys, unittest
+import importlib.util, json, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -81,6 +81,35 @@ class InventoryTest(unittest.TestCase):
         shown = [line.split('|')[2].strip() for line in page.splitlines() if line.startswith('| ') and line.split('|')[2].strip().isdigit()]
         counted = [word.strip(',:') for line in done.stdout.splitlines() for word in line.split() if word.strip(',:').isdigit()]
         self.assertEqual(counted, shown)
+
+
+
+def load(path):
+    spec = importlib.util.spec_from_file_location(Path(path).stem.replace('-', '_'), ROOT / path)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+class AvoidableWorkTest(unittest.TestCase):
+    def test_a_walk_needs_a_reason_and_more_than_looking(self):
+        walks = load('scripts/audit/check-walks.py')
+        with tempfile.TemporaryDirectory() as folder:
+            (Path(folder) / 'look.txt').write_text('tab:Home\nstap:Start\nshot:home\n')
+            (Path(folder) / 'use.txt').write_text('stap:Weight\ntype:20\nrelaunch\nsee:20 kg\n')
+            plan = lambda name, **more: {'ios': [], 'android': [{'name': 'x', 'walks': name, **more}]}
+            why = {'proves': 'A typed weight is kept after closing'}
+            self.assertEqual([], walks.refusals(plan('use', **why), Path(folder)))
+            self.assertEqual(1, len(walks.refusals(plan('use'), Path(folder))))
+            self.assertEqual(1, len(walks.refusals(plan('look', **why), Path(folder))))
+            self.assertEqual([], walks.refusals(plan('look', pictures_because='No screen test can show it', **why), Path(folder)))
+            self.assertEqual([('look', 'Start')], walks.unknown(plan('look'), 'Text("Home")', Path(folder)))
+        self.assertEqual([], walks.refusals(json.loads((walks.WALKS / 'plan.json').read_text())))
+
+    def test_a_text_that_left_the_app_is_found_in_its_tests(self):
+        outdated = load('scripts/outdated-tests.py').outdated
+        tests = {'ATest.kt': 'onNodeWithText("Rest is over, start").click()', 'BTest.kt': 'see("Still here now")'}
+        self.assertEqual([('ATest.kt', 'Rest is over')], outdated('Text("Rest is over$more")\nText("Still here now")', 'Text("Still here now")', tests))
 
 
 if __name__ == '__main__':

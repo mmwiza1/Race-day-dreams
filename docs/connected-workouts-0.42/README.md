@@ -12,8 +12,9 @@
 | F Adding exercise details | Done |
 | G Measurements and analysis | Done |
 | H Plan links, recovery, duplicates, writing back | Done |
-| I Screens and settings | Built on both phones; accessibility check next |
-| J, K | Not started |
+| I Screens and settings | Done; its screen test runs in K |
+| J Release management | Done: [what 0.41 cost and what changed](EFFICIENCY.md) |
+| K Assurance and publication | In progress |
 
 ## 0.41, set right
 

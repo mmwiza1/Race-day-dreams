@@ -101,6 +101,23 @@ def pictures(event, changed, base, branch, git=evidence.git, source=None, comple
         return title, 'missing', f'they could not be checked: {error}'
 
 
+def requirements(event, base, git=evidence.git, source=None):
+    """(title, answer, reason): everything asked for in this release is done, or left out by the owner."""
+    title = 'Every requirement of the release'
+    source = source or sibling('release-requirements')
+    try:
+        versions = sibling('app-version')
+        if event == 'pull_request' and base and \
+                versions.one(versions.NAME, git('show', f'{base}:{versions.GRADLE}')) == source.version(HERE.parent):
+            return title, 'not_needed', 'this pull request does not raise the app version'
+        found, count, later = source.problems(HERE.parent)
+        if found:
+            return title, 'missing', '; '.join(found[:6]) + (f'; and {len(found) - 6} more' if len(found) > 6 else '')
+        return title, 'passed', f'{count} requirements answered' + (f"; proved by publishing: {', '.join(later)}" if later else '')
+    except Exception as error:
+        return title, 'missing', f'the list could not be checked: {error}'
+
+
 def report(results):
     lines = ['| Check | Result | Detail |', '| --- | --- | --- |']
     for title, answer, reason in results:
@@ -131,6 +148,7 @@ def main():
                          lambda run, job: (evidence.api(f'{actions}/runs/{run}'), evidence.api(f'{actions}/jobs/{job}')),
                          base=arguments.base)
         results.append(pictures(arguments.event, changed, arguments.base, arguments.branch))
+        results.append(requirements(arguments.event, arguments.base))
     except Exception as error:
         results = [('Release gate', 'missing', f'the gate could not finish: {error!r}')]
     refused = [title for title, answer, _ in results if answer not in ACCEPTED]
