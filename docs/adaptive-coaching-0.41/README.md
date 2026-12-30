@@ -16,8 +16,8 @@ The app recommends. The athlete decides. The plan adapts.
 | E Muscles and aims | Done in shared code for both phones. Six new aims, muscles to train more or to spare, always or by day. Plans without these choices are identical to D |
 | F Length first | Done in shared code for both phones. 10 to 180 minutes, a length for each day, and a planned workout in less time today |
 | G Structured workouts, block timers | Done in shared code: eleven ways to train, for the week or a day, with limits and choices that hold while a clock runs. Signals on a locked phone follow with the timer screens in K |
-| H Running over months | Next |
-| I Strength over months | |
+| H Running over months | Done: long runs that follow the runner, no extra weekly distance |
+| I Strength over months | Next |
 | J Hybrid, adaptation, owner's scenario | |
 | K Exercise search, screens, timer screens, open findings | |
 | L Simulations, real storage, release | |

@@ -182,3 +182,22 @@ choices: "coach decides" first, the rest folded away. Storage: B is proved alone
 - **Corrected**: in 40-second intervals a machine showed a 60-second target.
 - Compared with 0.40: programmes with a conditioning day differ; sessions without one do not.
 - Checks: `WorkoutFormats041Test` (11 formats, 4 lengths, 3 levels, 3 places, 3 goals), the journey `aWayOfTrainingChosenForADayIsPlannedAndDone`.
+
+## As built in H
+
+- **16 km was a minimum that worked as a ceiling.** A runner with eight consistent weeks, not returning from a break and not running less than usual, now goes on after the foundation: up to the share of the week, the 30-day guide, the time limit, the phase's part of the usual ceiling (19 km, or 21 km from 40 km a week) and the taper. All those limits existed. Eight weeks is our choice.
+- Everyone else keeps the 0.40 plan: someone new, returning, or with fewer consistent weeks.
+- **No extra weekly distance.** The largest weeks are the same to within 0.2 km. The kilometres move from the other runs to the long run.
+- **When distance stops growing, content grows.** Near a half or full marathon a long run no longer than the recent ones ends with a steady fifth (4 km at most), every other week, by effort. Not in an easier week, the taper or after hard legs, and only for runners who already have a structured session.
+- **Looked at and left alone**: phases, easier fourth week, one hard session a week, taper (race week 56 % under the busiest week in the owner's scenario, inside the 41 to 60 % of the research), recovery between races, restart after a break, run/walk plans.
+- **After the last race** nothing is planned until the athlete chooses (0.40). "Keep my running where it is" already holds the current weekly distance with a lighter fourth week.
+
+| Largest week / longest run, km | 0.40 | 0.41 |
+| --- | --- | --- |
+| Owner's scenario, four runs | 40.0 / 16.0 | 39.9 / 18.0 |
+| Owner's scenario, three runs | 39.0 / 17.6 | 39.0 / 19.0 |
+| Half marathon, 24 weeks | 34.0 / 16.0 | 34.0 / 17.0 |
+| Half marathon, ill for a week | 36.4 / 16.4 | 36.5 / 18.3 |
+| 10 km and both marathon runners | unchanged | unchanged |
+
+Checks: `LongRunDevelopment041Test` (experience, weekly distance, guards at four distances). Two older tests named 16 km as the limit; they now state the new limits, with the 45 % and half-of-the-week rules as they were.
