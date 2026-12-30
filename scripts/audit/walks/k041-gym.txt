@@ -11,6 +11,7 @@ stap:Start Block 1
 wait:3
 shot:k-block-running
 pages:k-block:3
+top
 stap:Signals
 wait:1
 down
@@ -57,6 +58,7 @@ type:db incline row
 wait:2
 hide
 shot:k-search
+tap:Search exercises
 clear:20
 type:kb march
 wait:2

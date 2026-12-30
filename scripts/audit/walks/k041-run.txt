@@ -28,3 +28,43 @@ shot:k-chart-route-pace
 stap:Dream Route
 wait:3
 pages:k-chart-dream:2
+# OUT-03: half-typed values outlive the app, and are gone once saved.
+== k-tread seed=hybrid audit
+i tapx:Record
+a tab:Home
+a stap:Run now
+wait:2
+a stap:Treadmill run
+i stap:Log an indoor treadmill run
+wait:1
+stap:Distance (km)
+type:5.0
+hide
+wait:2
+relaunch
+wait:2
+a tab:Home
+a stap:Run now
+i tapx:Record
+wait:2
+a maybe:Treadmill run
+i maybe:Log an indoor treadmill run
+wait:1
+see:Your unsaved entries were restored
+shot:k-tread-back
+stap:Duration
+type:32:00
+hide
+stap:Save treadmill run
+wait:3
+relaunch
+wait:2
+a tab:Home
+a stap:Run now
+i tapx:Record
+wait:2
+a maybe:Treadmill run
+i maybe:Log an indoor treadmill run
+wait:1
+unseen:Your unsaved entries were restored
+shot:k-tread-empty
