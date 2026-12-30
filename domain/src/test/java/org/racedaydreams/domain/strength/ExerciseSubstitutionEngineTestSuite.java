@@ -228,7 +228,8 @@ public final class ExerciseSubstitutionEngineTestSuite {
                         .get(0);
         ok(bench.measurementChanged(), "A different measurement profile needs a fresh target");
         ok(
-                bench.explanation().contains("previous targets and loads do not transfer"),
+                bench.explanation().contains("start with a new target")
+                        && bench.explanation().contains("previous loads do not transfer"),
                 "No barbell load or target is transferred to bodyweight");
         var dumbbell =
                 ExerciseSubstitutionEngine.rank(
