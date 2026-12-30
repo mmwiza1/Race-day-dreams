@@ -21,7 +21,7 @@ Last changed: 30 December 2026, after 0.40.0-test1 / 58.
 | ID | What | Closed when |
 | --- | --- | --- |
 | **REL-01** | Health Connect, Samsung Health and Apple Health with real data | [Checklist](campaign-001/DEVICE_CHECKLIST.md) A2 to A7, I8 |
-| **REL-02** | Timers, notifications, widgets, battery, long recordings | Checklist A8 to A13, B, C, D, I3 to I5 |
+| **REL-02** | Timers, notifications, widgets, battery, long recordings. From 0.41 also the get-ready, exercise and block timers: sound, vibration and locked screen | Checklist A8 to A13, B, C, D, I3 to I5; the timer checks are added with 0.41 |
 | **REL-04** | **GPS recording, normally and while saving power. Required before any public release**, see below | Checklist C1 to C8 on Android; I4, I9 and I10 on iPhone |
 | | Restoring a whole history on iPhone | Checklist I6 |
 
@@ -75,7 +75,17 @@ The app-restricted run saves no power for the phone as a whole, so it is judged 
 4. **Nothing lost:** the finished run is saved and still there after the app and the phone are restarted.
 5. The battery used is written down. No limit is set until there are real numbers.
 
-**Repeated.** One good run proves nothing. The runs must be repeated on each phone and in different places: open sky, and streets or trees. *Proposed, not yet decided: three runs for each row, and every single one is reported, not the average.*
+**Repeated, approved by the owner on 30 December 2026.** On each platform:
+
+| Runs | Situation |
+| --- | --- |
+| Three | Normal |
+| Three | Saving power |
+| One | Power saving switched on or off during the run |
+| One | At least 90 minutes. It may also count as one of the normal or power-saving runs |
+
+They are made in different places: open sky, and streets or trees. **Every run is reported by itself, not as an average.** This gate is required before a public release and does not hold back development builds.
+
 **The gate is not met today.** No real phone has been measured. Only the owner declares it met, with the table of runs.
 
 Android warns before the start when Battery Saver is on, and diagnostics record both settings. That is a help, not proof.

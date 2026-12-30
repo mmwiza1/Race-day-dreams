@@ -10,8 +10,9 @@ and movement descriptions, so that nothing is added twice.
 | Three-point row, both feet on the floor, hand on a chest-height box | R2 | `dumbbell-row` (hand and knee on a bench), `standing-single-arm-staggered-stance-dumbbell-row` (no support) | The support | Confirmed missing |
 | Barbell split squat, both feet on the floor | R6 | `stationary-split-squat` (dumbbells), `split-squat` (Bulgarian, rear foot raised) | The barbell | Confirmed missing |
 | Band-assisted pull-up; machine-assisted pull-up and dip | Owner's supplementary brief | `pull-up`, `dip` and their weighted forms | The assistance | **For the owner to decide**: [the proposal](campaign-001/25K-STRENGTH-REQUIREMENTS.md) is one exercise for each kind of help |
+| Cuban rotation | Owner, workout of 30 December 2026 | None under that name | Not described yet: equipment, position and whether a press follows | **Not confirmed**: named only in the brief for 0.41 |
 
-**Three confirmed and one waiting for a description. The limit of seven has not been reached.** If the owner agrees to the three assisted exercises, six are confirmed.
+**Three confirmed and two waiting for a description. The limit of seven has not been reached.** If the owner agrees to the three assisted exercises, six are confirmed.
 
 The bird dog row in R5 was on a bench with the opposite leg extended, so the catalogue has it (`bench-bird-dog-row`). **Still unknown:** the resistance band flutter in R3. Nobody guesses it.
 

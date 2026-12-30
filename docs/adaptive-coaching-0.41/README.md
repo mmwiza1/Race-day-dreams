@@ -1,0 +1,23 @@
+# 0.41 Adaptive Coaching 2.0
+
+The app recommends. The athlete decides. The plan adapts.
+
+- Owner's words: [brief](BRIEF.md), [timers](BRIEF_TIMERS.md)
+- [Research](RESEARCH.md): what is known, what is custom, what is our choice
+- [Baseline](BASELINE.md): what 0.40 does, measured before any change, and why
+- [Architecture and plan](ARCHITECTURE.md)
+
+| Checkpoint | State |
+| --- | --- |
+| A Research, baseline, architecture | Done, 30 December 2026. No app code changed |
+| B Stored form | Next |
+| C Measurements, assisted and weighted, exercise timers | |
+| D Places, equipment, bands | |
+| E Muscles and aims | |
+| F Length first | |
+| G Structured workouts, block timers | |
+| H Running over months | |
+| I Strength over months | |
+| J Hybrid, adaptation, owner's scenario | |
+| K Screens, timer screens, open findings | |
+| L Simulations, real storage, release | |

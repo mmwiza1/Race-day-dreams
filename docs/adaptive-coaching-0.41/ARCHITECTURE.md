@@ -1,0 +1,118 @@
+# Architecture and plan for 0.41
+
+**One planner, one stored programme, one workout form, one clock.** Everything below extends what exists.
+
+## What holds each thing
+
+| The brief asks for one home for | Home | Change |
+| --- | --- | --- |
+| Objectives | `StrengthGoals`, `SeasonRaces`, `StrengthProgramme.Settings.goal` | More aims |
+| Phases | `StrengthProgramme.Block` | Shorter blocks, each with a reason |
+| Planned sessions, prescriptions | `StrengthProgramme.Workout` → `GymWorkoutDefinition` | Optional fields on slot and target |
+| Places and equipment | **New** `TrainingPlaces` | One table |
+| The athlete's week | `StrengthProgramme.Settings` | **New** optional choice for each day |
+| Blocks | `WorkoutStructure` | Set limit, optional exercise, one of these |
+| Progression | `StrengthTargetProgression`, `ConditioningCoach.progressed` | New inputs, same place |
+| Done | `StrengthSession` | Optional assistance and band |
+| Accepted changes | Programme revisions and `WellbeingAdjustment` | None |
+
+## Stored form (B)
+
+1. **New fields are written only when used**, as 0.34 did for blocks (`WorkoutStructureJson.fieldsWith`). A
+   0.40 programme keeps exactly its bytes, so its fingerprint, history and backup stay the same.
+2. **Schema 27 only adds**: a table of places. It rewrites no row. Running it again does nothing, because `user_version` guards it and the whole step is one transaction.
+3. **A programme keeps a copy** of the equipment, place name and length of each day. Editing a place later
+   offers to rebuild; it never changes an active plan or the past by itself.
+4. Old programmes have no choice for each day, and mean what they always meant: one length, one set of equipment.
+5. A new backup has the places. An old backup restores without them. An older app refuses a newer backup, as today.
+6. Nothing in history is given a new meaning. An old set called "red band" in free text stays free text.
+
+## Measurements (C)
+
+- A target keeps one main measure and may add **a time to do it in** ("most repetitions in 30 seconds",
+  "40 repetitions, as quickly as is sensible") and **a distance with a weight**. The result is typed by the athlete, never taken from the target or a clock.
+- **Assistance is a field of the set**: a named band, or the machine's kilograms. It is never a negative weight.
+  The campaign suggested separate exercises for it. The brief now asks for assistance on the pull-up itself, and new exercises wait for seven
+  confirmed, so a field is the better form.
+- **Comparable means equal in kind.** Bodyweight, added weight and assisted sets of one exercise are three
+  histories. Two bands compare only if name and set-up are the same. Bests follow this one rule everywhere.
+- Less machine assistance is progress. Changing to another band is a *change*, called progress only when the athlete ranks their own bands.
+
+## Places and bands (D)
+
+- Kinds: gym, home, park, hotel, travel, own. Each has a name and a list of equipment.
+- A bar overhead is `PULL_UP_BAR`; a row under a bar needs `SECURE_LOW_BAR`. These stay apart.
+- Bands: long loop, short loop, tube with handles, and whether there is something to fix them to.
+- The fixed lists of exercises get weighted and band choices **by what the athlete has**: a belt raises weighted
+  pull-ups once the unweighted ones are easy; bands come first where there are no weights.
+- "Only this equipment today" changes that workout alone.
+
+## Muscles and aims (E)
+
+A day may have favourite muscles and muscles to spare. Main muscles count fully, supporting ones are
+shown apart and never as equal. No choice means "coach decides". A clash is explained in one sentence.
+
+## Length (F)
+
+From 10 minutes, in fives, and any own value to 180. Under 20 minutes the composer uses a short form: a few
+minutes of preparation inside the first exercise, two to four exercises, no accessories. The estimate never exceeds the choice. "I have 25 minutes today" builds that day again
+around the same first lift and leaves the plan alone.
+
+## Structured workouts (G)
+
+- `Slot` gains *at most n sets*, *optional* and *one of these*. That holds the owner's 30 December block, where one exercise stops after three sets while others go on.
+- The format is chosen or recommended by purpose. A programme keeps a conditioning workout for a **block of about four weeks**, so
+  the existing step-by-step progress can work, and then changes it for a stated reason.
+
+## Months of training (H, I)
+
+- **Running:** 16 km stops being a ceiling. The long run may grow to a range set by the race, the runner's
+  own weeks and the time it takes. The 30-day limit, lighter weeks and the time limit stay. A beginner and
+  someone returning get no higher ceiling. Weeks grow only if there is a purpose. After the last race the plan keeps fitness.
+- **Strength:** development is split into blocks of four to six weeks. Main lifts stay. Within a block, sets
+  or repetitions step up and an easier week follows when due. Supporting exercises may change between blocks.
+  Weight is suggested only from what was done. Strength first gets more sets for its main lifts within the same safe weekly limits and the same time.
+
+## Together (J)
+
+The existing recovery and demand rules decide. Equal notes are said once for a period, not for each day.
+Every change is offered, explained and can be undone.
+
+## Timers
+
+**The two present clocks stay; nothing third is added.**
+
+| Need | Built on | Checkpoint |
+| --- | --- | --- |
+| Preparation countdown, exercise countdown | `GymRestTimer`, which gets a *purpose*: rest, get ready, exercise. One runs at a time | B stores, C uses |
+| Stopwatch | The workout's active time and a start mark | C |
+| Rest between sets and exercises | The planned rest, the athlete's own value, and a switch *start by itself* or *I start it*. Off by default, as now | C |
+| Work, rest and set-up time in blocks; next exercise by itself | `BlockClock` | G |
+| Pause, skip, reset, extend | Present commands | C, G |
+| Sound, vibration, big visible change; last three seconds | `BlockCues`, one set of choices for all timers | K |
+| Locked phone | Present rest alarm on Android and planned notification on iPhone, also for exercise and blocks. **One alarm, the next change only**, on Android; a limited list on iPhone. No service in the background | G, K |
+
+Rules: a timer never writes a set, a repetition or a result. An exercise timer may *offer* its time in the
+form; the athlete saves it. Typing a set always works while a timer runs. After an interruption the time
+is honest or says "interrupted". A run being recorded keeps its own voice.
+
+## Order and proof
+
+| | Finished when |
+| --- | --- |
+| B | A real 0.40 database and backup open unchanged, byte for byte, twice; every old programme gives the plan it gave before |
+| C | The same set gives the same comparison live, typed later, in a plan, in charts and after restore; a timer never makes a set |
+| D | A belt changes the plan; a band changes the plan; a bar is not a row station; two places in one week |
+| E | Favourite and spared muscles show in the count of sets, or a sentence says why not |
+| F | 10 to 60 minutes for every kind of athlete: never over, never padded, no empty short workout |
+| G | R1 to R6 can be written; no conditioning workout repeats without a reason or changes before it could progress |
+| H, I | 4, 8, 12, 24 and 52 weeks compared with the [baseline](BASELINE.md), with done, missed and hard sessions fed back |
+| J | Owner's scenario: strength first gives more than balanced, with fewer clashes than 0.40 |
+| K | Pictures on both phones, largest text; OUT-01, 02, 03, 06 and C1-27, 28, 33 |
+| L | Update from the published 0.40.0; [release policy](../TESTING_AND_ASSURANCE.md) |
+
+**Tests.** Shared tests on this machine for each checkpoint; emulators and Macs once near the end, in the
+ordinary release run. Existing campaign tests become the comparison, so no second harness is made.
+
+**Risks.** A programme that suddenly changes: active plans are never rebuilt unasked. A screen with too many
+choices: "coach decides" first, the rest folded away. Storage: B is proved alone before any planning changes.

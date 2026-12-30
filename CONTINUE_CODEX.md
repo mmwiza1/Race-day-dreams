@@ -19,10 +19,17 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.40.0-test1 / 58 published
+## Current checkpoint — 0.41 Adaptive Coaching 2.0, in development
+
+- Branch `feature/0.41-adaptive-coaching`, one draft pull request. Start with `docs/adaptive-coaching-0.41/README.md`: it has the state of each checkpoint, the owner's two briefs, research, baseline, architecture.
+- **A is done; B, the stored form, is next.** B is proved alone before any planning rule changes.
+- Merge and publication as 0.41.0-test1 / 59 are authorised once the brief's requirements are met. Do not begin 0.42.
+- The update test starts from the published 0.40.0.
+
+## Previous checkpoint — 0.40.0-test1 / 58 published
 
 - Published and verified on 30 December 2026: PRs #126 and #127, `99c0648a8`. Evidence, and how to avoid the stopped first publication: `docs/reliability-0.40/PUBLICATION_EVIDENCE.md`. Findings: `docs/reliability-0.40/README.md`.
-- **Do not begin 0.41 without the owner's word.** Its scope and order: `docs/reliability-0.40/ROADMAP.md`. It also takes the unfinished-work notice that is not read again after a failure.
+- Scope and order of 0.41: `docs/reliability-0.40/ROADMAP.md`. It also takes the unfinished-work notice that is not read again after a failure.
 - **What is still open, in one list:** `docs/assurance/OUTSTANDING.md`. GPS on real phones, also while saving power, is required before any public release.
 - The gate checks the release pictures (PR #130). Fill in its table in `OUTSTANDING.md` for each of the next five published versions. PR #125 is closed, not merged.
 - With the owner: protecting `main` (`docs/assurance/GITHUB_SETTINGS.md`), the phone checklist.
