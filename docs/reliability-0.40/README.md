@@ -62,6 +62,15 @@ Coaching limits are solved together, not patched one by one.
 By [the policy](../TESTING_AND_ASSURANCE.md): local host tests while working, pictures from the desktop renderer first, one targeted walk for each phone when behaviour needs it, then one full release run on the final commit. The first commit fixes every outside step of the release
 workflows to one commit, so that run cannot reuse older evidence.
 
+### Release runs
+
+| Run | Commit | Result |
+| --- | --- | --- |
+| 52654470934 | `c2845ba84` | Ran as a draft. One domain test expected an older sentence; corrected |
+| 52657439161 | `77da56f48` | Android 9 and 16: one outdated picture test. Android 15: seven. Three scrolled the sideways run cards instead of the page; four did not expect 0.40 to reopen an unfinished programme preview. Test steps corrected, no check removed |
+
+For the next release: run the picture tour (`CoachingScreenshotTest`) before marking a pull request ready. The draft checks leave it out.
+
 ## Handover
 
 | Checkpoint | State | Notes for whoever continues |
