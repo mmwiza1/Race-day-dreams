@@ -7,11 +7,18 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 | | |
 | --- | --- |
 | Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0**, accepted 29 December 2026 |
-| Published app versions since | **1 of 5** |
-| Assessment | Next after four more published versions |
+| Published app versions since | **2 of 5** |
+| Assessment | Next after three more published versions |
 | Open | [The one list](OUTSTANDING.md) |
 
 ## Entries
+
+### 30 December 2026 — 0.41.0-test1 published
+
+- **Result:** nine of the ten findings planned for 0.41 corrected (C1-01, 02, 03, 07, 15, 16, 27, 28, 33). **C1-05 was missed**: nothing was changed for a first 5K. It was noticed after publication. [Evidence](../adaptive-coaching-0.41/PUBLICATION_EVIDENCE.md).
+- **Closed:** OUT-01, a failed read is tried again and the climbing test passed (the first cause is not proven); OUT-03, the treadmill form on iPhone (run 52805290872); OUT-06, a run without distance (run 52815955331).
+- **Open:** OUT-07, the first 5K plan; OUT-02, only the Dream Route card on iPhone; every phone check.
+- **Assurance:** no full campaign now. A small one for coaching and storage after 0.42. The owner decides.
 
 ### 30 December 2026 — owner's decisions at the close of 0.40
 
