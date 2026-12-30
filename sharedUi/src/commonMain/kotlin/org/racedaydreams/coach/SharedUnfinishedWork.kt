@@ -40,9 +40,8 @@ fun rememberUnfinishedWork(
 ): List<UnfinishedWork> {
     val found by
         produceState(emptyList<UnfinishedWork>(), *keys) {
-            // 0.41 (OUT-01): a failed read is not "nothing unfinished". What was shown stays, and
-            // it
-            // is read again, a few times, before the discipline's own screen is left to report it.
+            // 0.41 (OUT-01): a failed read is not "nothing unfinished". What was shown stays,
+            // and it is read again before the discipline's own screen is left to report it.
             for (wait in READ_AGAIN_MILLIS) {
                 delay(wait)
                 try {

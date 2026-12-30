@@ -25,6 +25,7 @@ wait:5
 relaunch
 tab:Strength
 pages:k-strength:3
+top
 stap:Open programme
 wait:2
 pages:k-programme:4

@@ -1,7 +1,7 @@
 # Outstanding
 
 **The one list of what is still open.** Other pages keep the history; this one says what is true now. A line leaves only when its last column is met, with a link to the proof in [RECORD.md](RECORD.md).
-Last changed: 30 December 2026, after 0.40.0-test1 / 58.
+Last changed: 30 December 2026, before the release checks of 0.41.0-test1 / 59.
 
 **A missing picture is never a passed check.** iPhone pages without a picture, and charts nobody has seen, count as *not verified* in every report and score, even when shared tests pass or Android looks right.
 
@@ -9,12 +9,12 @@ Last changed: 30 December 2026, after 0.40.0-test1 / 58.
 
 | ID | What | Weight | Release | Closed when |
 | --- | --- | --- | --- | --- |
-| **OUT-01** | **The notice of an unfinished climb can stay away.** A test failed once, in the optimised Android copy (run 52676926793): Home did not show the climb within 40 seconds. The cause is **not known**. A possible one: `rememberUnfinishedWork` takes a failed read for "nothing unfinished" and does not read again. The climb stays saved and opens from Bouldering | Low | 0.41 | A failed read is repeated on both phones, with a test that makes the read fail; and that climbing test passes in every full run of 0.41. One pass proves nothing |
-| **OUT-02** | **iPhone run charts were never seen.** The pictures show the headings of Pace, Heart rate and Elevation; the charts are below the edge. Nor is there a picture of the route in pace colours or of the Dream Route card. Shared tests pass | Medium | 0.41, in its ordinary iPhone run | Pictures of the three charts, a recorded route by pace and the Dream Route card, in light, dark and largest text; one chart touched and read |
-| **OUT-03** | **The treadmill form on iPhone.** That half-typed values come back (C1-38) was tried on Android only. iPhone uses the same shared code | Low | 0.41, same run | Type, close the app, open it: the values are there. Save: they are gone |
+| **OUT-01** | **The notice of an unfinished climb can stay away.** A test failed once, in the optimised Android copy (run 52676926793): Home did not show the climb within 40 seconds. The cause is **not known**. A possible one: `rememberUnfinishedWork` takes a failed read for "nothing unfinished" and does not read again. The climb stays saved and opens from Bouldering **In 0.41:** a failed read is tried again on both phones, with a test whose reads fail. Waits for the full 0.41 run | Low | 0.41 | A failed read is repeated on both phones, with a test that makes the read fail; and that climbing test passes in every full run of 0.41. One pass proves nothing |
+| **OUT-02** | **iPhone run charts were never seen.** The pictures show the headings of Pace, Heart rate and Elevation; the charts are below the edge. Nor is there a picture of the route in pace colours or of the Dream Route card. Shared tests pass **In 0.41:** the three iPhone charts were seen in light and read right (run 52769785122). Route by pace, Dream Route, dark and largest text are still not seen | Medium | 0.41, in its ordinary iPhone run | Pictures of the three charts, a recorded route by pace and the Dream Route card, in light, dark and largest text; one chart touched and read |
+| **OUT-03** | **The treadmill form on iPhone.** That half-typed values come back (C1-38) was tried on Android only. iPhone uses the same shared code **In 0.41:** on iPhone the values came back after closing the form. Closing the app, and an empty form after saving, are not tried yet | Low | 0.41, same run | Type, close the app, open it: the values are there. Save: they are gone |
 | **OUT-04** | The recorded GPS run was tried on an earlier 0.40 build (run 52650596077), not on the published file | Low | A real phone | Phone checks C1 and C2 on the published app |
 | **OUT-05** | Reading a long plan with VoiceOver (C1-34). The cause is guarded and tested, but not tried on a real iPhone | High if it fails | A real iPhone | Phone check I7, ten times without closing |
-| **OUT-06** | A run without distance shows a huge "Distance"; the word "unavailable" beside it is lost. Seen on iPhone; the page is shared. The sentence below it is right. Found on 30 December 2026 in the release pictures | Low | 0.41 | The whole sentence is readable at normal and largest text, with a layout test |
+| **OUT-06** | A run without distance shows a huge "Distance"; the word "unavailable" beside it is lost. Seen on iPhone; the page is shared. The sentence below it is right. Found on 30 December 2026 in the release pictures **In 0.41:** the words are whole, with a layout test at three text sizes. Waits for the full 0.41 run | Low | 0.41 | The whole sentence is readable at normal and largest text, with a layout test |
 
 ## Only a real phone can answer
 
