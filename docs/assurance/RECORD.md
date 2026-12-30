@@ -9,9 +9,16 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 | Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0**, accepted 29 December 2026 |
 | Published app versions since | **1 of 5** |
 | Assessment | Next after four more published versions |
-| Open deferrals | None |
+| Open | [The one list](OUTSTANDING.md) |
 
 ## Entries
+
+### 30 December 2026 — 0.40 approved, with what stays open
+
+- **Decision:** the owner approved 0.40, subject to the outstanding checks. They are now in one list, [OUTSTANDING.md](OUTSTANDING.md).
+- **Required before any public release:** GPS recording on real phones, normally and while saving power (REL-04).
+- **Pull request #125:** closed without merging; everything in it had come to `main` with #126.
+- **Release pictures:** the gate now refuses pictures that are really outdated. [Rule](../TESTING_AND_ASSURANCE.md#the-release-pictures).
 
 ### 30 December 2026 — 0.40.0-test1 published
 
