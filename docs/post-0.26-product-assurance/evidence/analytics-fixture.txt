@@ -1,0 +1,10 @@
+report.workouts=3 dash.workouts=3
+report.workingSets=6 dash.workingSets=6
+report.dropStages=1
+report.volumeKg=Metric(value=2905.0, reason=null)
+dash.volumeByWeek=[null, null, 2000.0, 905.0]
+dash.weeks.sets=[0, 0, 5, 1]
+report.buckets=[(2026-12-21, 0), (2026-12-28, 0), (2027-01-04, 5), (2027-01-11, 1)]
+report.achievements=[85.0]
+dash.recordImprovements=1
+today=StrengthTodaySummary[today=null, todayCompleted=false, weekStart=2027-01-11, plannedThisWeek=0, completedThisWeek=0, actualWorkoutsThisWeek=1, recentPbExercises=1, recommendation=null, authoredToday=null, missed=null]

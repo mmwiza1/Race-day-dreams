@@ -1,0 +1,60 @@
+=== JOURNEY S1 home beginner
+settings Settings[goal=GENERAL, priority=BALANCED, experience=BEGINNER, days=[WEDNESDAY, MONDAY, FRIDAY], frequency=3, equipment=[dumbbells, resistance bands, band anchor], minutes=30, effort=RPE]
+programme 1 2027-01-04..2027-02-14 sessions=18 tradeoffs=[No vertical push exercise suited to beginner experience fits this equipment, so a more complex variation is used. Review its technique guide.]
+programme 2 2027-02-15..2027-03-28 sessions=18 tradeoffs=[No vertical push exercise suited to beginner experience fits this equipment, so a more complex variation is used. Review its technique guide.]
+sessions planned=36 logged=33 estimated<75%=0 increases=0 advice={GATHER_EVIDENCE=10, HOLD=144}
+prep samples:
+  2027-01-04 'Full body 1' est=28min S=0s Q=216s S=336s E=651s ramps[goblet-squat work=null basis=QUALITATIVE steps=-x0; dumbbell-floor-press work=null basis=QUALITATIVE steps=-x0]
+  2027-01-06 'Full body 2' est=29min S=0s Q=219s S=249s E=684s ramps[tall-kneeling-overhead-press work=null basis=QUALITATIVE steps=-x0; stationary-split-squat work=null basis=QUALITATIVE steps=-x0]
+  2027-01-08 'Full body 3' est=25min S=0s Q=201s S=324s E=945s ramps[stationary-split-squat work=8.0 basis=RECENT_COMPARABLE_SETS steps=4.0x8; dumbbell-floor-press work=8.0 basis=RECENT_COMPARABLE_SETS steps=4.0x8/6.0x4]
+  2027-01-11 'Full body 1' est=28min S=0s Q=204s S=342s E=855s ramps[goblet-squat work=8.0 basis=RECENT_COMPARABLE_SETS steps=4.0x8/6.0x4; dumbbell-floor-press work=8.0 basis=RECENT_COMPARABLE_SETS steps=4.0x8/6.0x4]
+load first->last: goblet-squat 8.0->8.0; dumbbell-floor-press 8.0->8.0; banded-row 0.0->0.0; plank 0.0->0.0; single-leg-glute-bridge 0.0->0.0; glute-bridge 0.0->0.0; tall-kneeling-overhead-press 8.0->8.0; dead-bug 0.0->0.0; stationary-split-squat 8.0->8.0; side-plank 0.0->0.0
+analytics: workouts=33 workingSets=308 records=18
+dashboard 12 weeks: weeks=12 workouts=33 workingSets=308 | engine same window: workouts=33 workingSets=308
+report built: Report
+today: StrengthTodaySummary[today=null, todayCompleted=false, weekStart=2027-03-22, plannedThisWeek=0, completedThisWeek=0, actualWorkoutsThisWeek=3, recentPbExercises=0, recommendation=null, authoredToday=null, missed=null]
+Gym Now 20 min FULL_BODY: 3 exercises [goblet-squat, dumbbell-floor-press, banded-row]; replace 'goblet-squat' -> 0 options e.g. 
+Gym Now 20 min UPPER: 3 exercises [dumbbell-floor-press, banded-row, tall-kneeling-overhead-press]; replace 'dumbbell-floor-press' -> 0 options e.g. 
+
+=== S1 replacement diagnostics
+replace goblet-squat (LOAD_REPS, role SQUAT): role=27 area=27 task=23 beginner=11 equipment=2 sameMeasurement=0 kit=[bodyweight-squat:REPS_ONLY, squat-pulse:REPS_ONLY]
+replace dumbbell-floor-press (LOAD_REPS, role HORIZONTAL_PUSH): role=23 area=23 task=23 beginner=11 equipment=2 sameMeasurement=0 kit=[push-up:REPS_ONLY, knee-push-up:REPS_ONLY]
+replace banded-row (REPS_ONLY, role HORIZONTAL_PULL): role=15 area=15 task=15 beginner=7 equipment=0 sameMeasurement=0 kit=[]
+
+=== JOURNEY S2 intermediate gym
+settings Settings[goal=STRENGTH, priority=BALANCED, experience=INTERMEDIATE, days=[WEDNESDAY, MONDAY, FRIDAY], frequency=3, equipment=[full gym], minutes=60, effort=RPE]
+programme 1 2027-01-04..2027-02-14 sessions=18 tradeoffs=[]
+programme 2 2027-02-15..2027-03-28 sessions=18 tradeoffs=[Week 6 is lighter (one fewer set and a lower effort ceiling) because this block follows 6 consecutive weeks of logged strength training and the block itself is demanding. This is a planning choice, not a measurement of fatigue.]
+programme 3 2027-03-29..2027-05-09 sessions=18 tradeoffs=[Week 6 is lighter (one fewer set and a lower effort ceiling) because this block follows 12 consecutive weeks of logged strength training and the block itself is demanding. This is a planning choice, not a measurement of fatigue.]
+sessions planned=48 logged=48 estimated<75%=3 increases=104 advice={GATHER_EVIDENCE=9, HOLD=138, CONSIDER_INCREASE=104, REDUCE_OR_SIMPLIFY=5}
+prep samples:
+  2027-01-04 'Full body 1' est=58min S=0s Q=417s S=735s E=930s ramps[back-squat work=null basis=QUALITATIVE steps=-x0; bench-press work=null basis=QUALITATIVE steps=-x0; seated-cable-row work=null basis=QUALITATIVE steps=-x0; hip-thrust work=null basis=QUALITATIVE steps=-x0; lat-pulldown work=null basis=QUALITATIVE steps=-x0]
+  2027-01-06 'Full body 2' est=54min S=0s Q=441s S=720s E=915s ramps[romanian-deadlift work=null basis=QUALITATIVE steps=-x0; overhead-press work=null basis=QUALITATIVE steps=-x0; lat-pulldown work=20.0 basis=RECENT_COMPARABLE_SETS steps=10.0x3; split-squat work=null basis=QUALITATIVE steps=-x0; seated-cable-row work=20.0 basis=RECENT_COMPARABLE_SETS steps=10.0x3]
+  2027-01-08 'Full body 3' est=52min S=0s Q=393s S=711s E=984s ramps[back-squat work=60.0 basis=RECENT_COMPARABLE_SETS steps=25.0x5/37.5x3; bench-press work=20.0 basis=RECENT_COMPARABLE_SETS steps=-x5; seated-cable-row work=20.0 basis=RECENT_COMPARABLE_SETS steps=10.0x3; hip-thrust work=20.0 basis=RECENT_COMPARABLE_SETS steps=12.0x3; lat-pulldown work=20.0 basis=RECENT_COMPARABLE_SETS steps=10.0x3]
+  2027-01-11 'Full body 1' est=58min S=0s Q=393s S=726s E=999s ramps[back-squat work=60.0 basis=RECENT_COMPARABLE_SETS steps=25.0x5/37.5x3; bench-press work=20.0 basis=RECENT_COMPARABLE_SETS steps=-x5; seated-cable-row work=20.5 basis=RECENT_COMPARABLE_SETS steps=10.0x3; hip-thrust work=20.0 basis=RECENT_COMPARABLE_SETS steps=12.0x3; lat-pulldown work=20.5 basis=RECENT_COMPARABLE_SETS steps=10.0x3]
+load first->last: back-squat 60.0->76.5; bench-press 20.0->24.5; seated-cable-row 20.0->28.5; hip-thrust 20.0->24.5; lat-pulldown 20.0->28.5; plank 0.0->0.0; romanian-deadlift 60.0->69.0; overhead-press 20.0->23.0; split-squat 60.0->69.0
+analytics: workouts=48 workingSets=752 records=353
+dashboard 12 weeks: weeks=12 workouts=36 workingSets=560 | engine same window: workouts=36 workingSets=560
+report built: Report
+today: StrengthTodaySummary[today=null, todayCompleted=false, weekStart=2027-04-19, plannedThisWeek=0, completedThisWeek=0, actualWorkoutsThisWeek=3, recentPbExercises=7, recommendation=null, authoredToday=null, missed=null]
+Gym Now 45 min LOWER: 5 exercises [back-squat, hip-thrust, single-leg-rdl, plank, standing-calf-raise]; replace 'back-squat' -> 6 options e.g. belt-squat, goblet-squat, kettlebell-goblet-squat
+Gym Now 30 min UPPER: 2 exercises [push-up, prone-y-raise]; replace 'push-up' -> 4 options e.g. knee-push-up, diamond-push-up, q-rope-split-stance-chest-press
+
+=== JOURNEY S3 advanced lifter
+settings Settings[goal=STRENGTH, priority=BALANCED, experience=EXPERIENCED, days=[WEDNESDAY, SATURDAY, MONDAY, TUESDAY, FRIDAY], frequency=5, equipment=[full gym], minutes=75, effort=RPE]
+programme 1 2027-01-04..2027-02-14 sessions=30 tradeoffs=[Push 3 is estimated at about 50 of 75 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session., Pull 4 is estimated at about 49 of 75 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session., Week 6 is lighter (one fewer set and a lower effort ceiling) because this block follows 208 consecutive weeks of logged strength training at a recorded effort averaging RPE 8. This is a planning choice, not a measurement of fatigue.]
+programme 2 2027-02-15..2027-03-28 sessions=30 tradeoffs=[Push 3 is estimated at about 50 of 75 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session., Pull 4 is estimated at about 49 of 75 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session., Week 6 is lighter (one fewer set and a lower effort ceiling) because this block follows 214 consecutive weeks of logged strength training and the block itself is demanding. This is a planning choice, not a measurement of fatigue.]
+programme 3 2027-03-29..2027-05-09 sessions=30 tradeoffs=[Push 3 is estimated at about 50 of 75 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session., Pull 4 is estimated at about 49 of 75 minutes because few suitable exercises fit the selected equipment. It is not padded with repeated movements; add equipment or keep the shorter session., Week 6 is lighter (one fewer set and a lower effort ceiling) because this block follows 220 consecutive weeks of logged strength training and the block itself is demanding. This is a planning choice, not a measurement of fatigue.]
+sessions planned=80 logged=80 estimated<75%=52 increases=136 advice={HOLD=332, GATHER_EVIDENCE=19, CONSIDER_INCREASE=136, REDUCE_OR_SIMPLIFY=9}
+prep samples:
+  2027-01-04 'Upper 1' est=62min S=0s Q=387s S=555s E=1026s ramps[bench-press work=85.5 basis=RECENT_COMPARABLE_SETS steps=37.5x5/55.0x3/67.5x2; seated-cable-row work=null basis=QUALITATIVE steps=-x0; lat-pulldown work=null basis=QUALITATIVE steps=-x0; overhead-press work=85.5 basis=RECENT_COMPARABLE_SETS steps=57.5x3]
+  2027-01-05 'Lower 2' est=53min S=0s Q=309s S=489s E=975s ramps[back-squat work=85.5 basis=RECENT_COMPARABLE_SETS steps=37.5x5/55.0x3/67.5x2; hip-thrust work=null basis=QUALITATIVE steps=-x0; single-leg-rdl work=null basis=QUALITATIVE steps=-x0]
+  2027-01-06 'Push 3' est=50min S=0s Q=216s S=384s E=855s ramps[bench-press work=100.0 basis=RECENT_COMPARABLE_SETS steps=45.0x5/65.0x3/80.0x2; overhead-press work=100.0 basis=RECENT_COMPARABLE_SETS steps=70.0x3]
+  2027-01-08 'Pull 4' est=49min S=0s Q=279s S=468s E=672s ramps[lat-pulldown work=25.0 basis=RECENT_COMPARABLE_SETS steps=10.0x5/15.0x3; seated-cable-row work=25.0 basis=RECENT_COMPARABLE_SETS steps=15.0x3]
+load first->last: bench-press 100.0->111.0; seated-cable-row 25.0->28.5; lat-pulldown 25.0->28.5; overhead-press 100.0->111.0; lateral-raise 25.0->28.5; dumbbell-curl 25.0->28.5; triceps-pressdown 25.0->28.5; back-squat 100.0->112.5; hip-thrust 25.0->27.5; single-leg-rdl 25.0->27.5; plank 0.0->0.0; standing-calf-raise 25.0->27.5; lateral-band-walk 0.0->0.0; cable-fly 25.0->27.5; rear-delt-fly 25.0->27.5; farmers-carry 25.0->25.0; romanian-deadlift 25.0->27.5; split-squat 25.0->27.5; leg-press 25.0->27.5; dead-bug 0.0->0.0; single-leg-calf-raise-bodyweight 0.0->0.0; banded-clamshell 0.0->0.0
+analytics: workouts=1120 workingSets=6626 records=1422
+dashboard 12 weeks: weeks=12 workouts=60 workingSets=1054 | engine same window: workouts=60 workingSets=1054
+report built: Report
+today: StrengthTodaySummary[today=null, todayCompleted=false, weekStart=2027-04-19, plannedThisWeek=0, completedThisWeek=0, actualWorkoutsThisWeek=5, recentPbExercises=11, recommendation=null, authoredToday=null, missed=null]
+history sessions=1040; whole 16-week simulation took 263 ms (desktop)
+

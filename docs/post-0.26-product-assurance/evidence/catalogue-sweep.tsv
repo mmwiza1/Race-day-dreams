@@ -1,0 +1,388 @@
+CAT	id	name	category	equipment	aliases	mode	measurement	e1rm	guide	primary	secondary	stretched	asset	asset_file	analytics	gen_excluded	legacy_hidden	selectable	contradictions
+CAT	back-squat	Back Squat	Squat / quad	barbell		WEIGHTED	LOAD_REPS	true	true	2	2	0	guide_back_squat	true	true	false	false	
+CAT	front-squat	Front Squat	Squat / quad	barbell		WEIGHTED	LOAD_REPS	true	true	2	3	0	guide_front_squat	true	true	false	false	
+CAT	high-bar-squat	High-Bar Squat	Squat / quad	barbell		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_back_squat	true	true	false	false	
+CAT	low-bar-squat	Low-Bar Squat	Squat / quad	barbell		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_low_bar_squat	true	true	false	false	
+CAT	pause-squat	Pause Squat	Squat / quad	barbell		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_back_squat	true	true	false	false	
+CAT	box-squat	Box Squat	Squat / quad	barbell		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_box_squat	true	true	false	false	
+CAT	goblet-squat	Goblet Squat	Squat / quad	dumbbells or kettlebell		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_goblet_squat	true	true	false	false	
+CAT	hack-squat	Hack Squat	Squat / quad	machines		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_hack_squat	true	true	false	false	
+CAT	pendulum-squat	Pendulum Squat	Squat / quad	machines		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_pendulum_squat	true	true	false	false	
+CAT	belt-squat	Belt Squat	Squat / quad	machines		WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_belt_squat	true	true	false	false	
+CAT	zercher-squat	Zercher Squat	Squat / quad	barbell		WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_zercher_squat	true	true	false	false	
+CAT	smith-machine-squat	Smith Machine Squat	Squat / quad	machines		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_smith_machine_squat	true	true	false	false	
+CAT	leg-press	Leg Press	Squat / quad	machines		WEIGHTED	LOAD_REPS	true	true	2	1	0	guide_leg_press	true	true	false	false	
+CAT	single-leg-press	Single-Leg Press	Squat / quad	machines		WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_single_leg_press	true	true	false	false	
+CAT	leg-extension	Leg Extension	Squat / quad	machines		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_leg_extension	true	true	false	false	
+CAT	sissy-squat	Sissy Squat	Squat / quad	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_sissy_squat	true	true	false	false	
+CAT	deadlift	Deadlift	Hinge / posterior chain	barbell	Conventional Deadlift	WEIGHTED	LOAD_REPS	true	true	3	6	0	guide_deadlift	true	true	false	false	
+CAT	sumo-deadlift	Sumo Deadlift	Hinge / posterior chain	barbell		WEIGHTED	LOAD_REPS	false	true	3	5	0	guide_sumo_deadlift	true	true	false	false	
+CAT	trap-bar-deadlift	Trap-Bar Deadlift	Hinge / posterior chain	trap bar	Hex Bar Deadlift|Hex Deadlift	WEIGHTED	LOAD_REPS	true	true	2	5	0	guide_trap_bar_deadlift	true	true	false	false	
+CAT	romanian-deadlift	Romanian Deadlift	Hinge / posterior chain	barbell	RDL|Romanian DL	WEIGHTED	LOAD_REPS	true	true	2	4	0	guide_romanian_deadlift	true	true	false	false	
+CAT	stiff-leg-deadlift	Stiff-Leg Deadlift	Hinge / posterior chain	barbell		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_stiff_leg_deadlift	true	true	false	false	
+CAT	deficit-deadlift	Deficit Deadlift	Hinge / posterior chain	barbell		WEIGHTED	LOAD_REPS	false	true	4	5	0	guide_deficit_deadlift	true	true	false	false	
+CAT	rack-pull	Rack Pull	Hinge / posterior chain	barbell		WEIGHTED	LOAD_REPS	false	true	4	3	0	guide_rack_pull	true	true	false	false	
+CAT	block-pull	Block Pull	Hinge / posterior chain	barbell		WEIGHTED	LOAD_REPS	false	true	4	3	0	guide_block_pull	true	true	false	false	
+CAT	snatch-grip-deadlift	Snatch-Grip Deadlift	Hinge / posterior chain	barbell		WEIGHTED	LOAD_REPS	false	true	4	5	0	guide_snatch_grip_deadlift	true	true	false	false	
+CAT	single-leg-rdl	Single-Leg RDL	Hinge / posterior chain	dumbbells		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_single_leg_rdl	true	true	false	false	
+CAT	good-morning	Good Morning	Hinge / posterior chain	barbell		WEIGHTED	LOAD_REPS	false	true	3	1	0	guide_good_morning	true	true	false	false	
+CAT	cable-pull-through	Cable Pull-Through	Hinge / posterior chain	cables		WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_cable_pull_through	true	true	false	false	
+CAT	hip-thrust	Hip Thrust	Hinge / posterior chain	barbell or dumbbells / bench		WEIGHTED	LOAD_REPS	true	true	1	3	0	guide_hip_thrust	true	true	false	false	
+CAT	barbell-glute-bridge	Barbell Glute Bridge	Hinge / posterior chain	barbell		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_barbell_glute_bridge	true	true	false	false	
+CAT	forward-lunge	Forward Lunge	Unilateral	barbell		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_barbell_lunge	true	true	false	true	
+CAT	reverse-lunge	Reverse Lunge	Unilateral	dumbbells or kettlebells	Dumbbell Reverse Lunge|Kettlebell Reverse Lunge|Goblet Reverse Lunge	WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_reverse_lunge	true	true	false	false	
+CAT	walking-lunge	Walking Lunge	Unilateral	barbell		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_walking_lunge	true	true	false	false	
+CAT	barbell-lunge	Barbell Lunge	Unilateral	barbell	Barbell Forward Lunge	WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_barbell_lunge	true	true	false	false	
+CAT	dumbbell-lunge	Dumbbell Lunge	Unilateral	dumbbells		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_reverse_lunge	true	true	false	true	
+CAT	lateral-lunge	Lateral Lunge	Unilateral	dumbbells or kettlebells	Dumbbell Lateral Lunge|Kettlebell Lateral Lunge|Goblet Lateral Lunge|Side Lunge	WEIGHTED	LOAD_REPS	false	true	3	1	0	guide_lateral_lunge	true	true	false	false	
+CAT	curtsy-lunge	Curtsy Lunge	Unilateral	dumbbells	Dumbbell Curtsy Lunge	WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_curtsy_lunge	true	true	false	false	
+CAT	deficit-reverse-lunge	Deficit Reverse Lunge	Unilateral	dumbbells		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_deficit_reverse_lunge	true	true	false	false	
+CAT	split-squat	Bulgarian Split Squat	Unilateral	barbell, dumbbells or kettlebells / bench	BSS|Bulgarian|RFESS|Rear-Foot Elevated Split Squat|Kettlebell Bulgarian Split Squat	WEIGHTED	LOAD_REPS	true	true	2	3	0	guide_bulgarian_split_squat	true	true	false	false	
+CAT	front-foot-elevated-split-squat	Front-Foot Elevated Split Squat	Unilateral	dumbbells		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_front_foot_elevated_split_squat	true	true	false	false	
+CAT	step-up	Step-Up	Unilateral	dumbbells	Dumbbell Step Up|Forward Step Up|Weighted Step Up	WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_step_up	true	true	false	false	
+CAT	high-step-up	High Step-Up	Unilateral	barbell	Barbell Step Up|High Box Step Up	WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_high_step_up	true	true	false	false	
+CAT	box-step-up	Box Step-Up	Unilateral	dumbbells	Weighted Box Step Up|Dumbbell Box Step Up	WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_step_up	true	true	false	false	
+CAT	cossack-squat	Cossack Squat	Unilateral	barbell		WEIGHTED	LOAD_REPS	false	true	3	1	0	guide_cossack_squat	true	true	false	false	
+CAT	pistol-squat	Pistol Squat	Unilateral	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_pistol_squat	true	true	false	false	
+CAT	lunge	Lunge	Unilateral	barbell		WEIGHTED	LOAD_REPS	true	true	2	2	0	guide_barbell_lunge	true	true	false	true	
+CAT	lying-leg-curl	Lying Leg Curl	Hamstrings	machines		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_lying_leg_curl	true	true	false	false	
+CAT	seated-leg-curl	Seated Leg Curl	Hamstrings	machines		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_seated_leg_curl	true	true	false	false	
+CAT	standing-leg-curl	Standing Leg Curl	Hamstrings	machines		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_standing_leg_curl	true	true	false	false	
+CAT	nordic-hamstring-curl	Nordic Hamstring Curl	Hamstrings	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_nordic_hamstring_curl	true	true	false	false	
+CAT	glute-ham-raise	Glute-Ham Raise	Hamstrings	glute-ham developer		BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_glute_ham_raise	true	true	false	false	
+CAT	swiss-ball-leg-curl	Swiss-Ball Leg Curl	Hamstrings	exercise ball		BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_swiss_ball_leg_curl	true	true	false	false	
+CAT	sliding-leg-curl	Sliding Leg Curl	Hamstrings	sliders		BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_sliding_leg_curl	true	true	false	false	
+CAT	calf-raise	Calf Raise	Calves / lower leg	machines		WEIGHTED	LOAD_REPS	true	true	1	0	0	guide_machine_calf_raise	true	true	false	true	
+CAT	standing-calf-raise	Standing Calf Raise	Calves / lower leg	machines		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_machine_calf_raise	true	true	false	false	
+CAT	seated-calf-raise	Seated Calf Raise	Calves / lower leg	machines		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_seated_calf_raise	true	true	false	false	
+CAT	leg-press-calf-raise	Leg Press Calf Raise	Calves / lower leg	machines		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_leg_press_calf_raise	true	true	false	false	
+CAT	single-leg-calf-raise	Single-Leg Calf Raise	Calves / lower leg	machines		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_single_leg_calf_raise	true	true	false	false	
+CAT	donkey-calf-raise	Donkey Calf Raise	Calves / lower leg	machines		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_donkey_calf_raise	true	true	false	false	
+CAT	tibialis-raise	Tibialis Raise	Calves / lower leg	bodyweight		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_tibialis_raise	true	true	false	false	
+CAT	bench-press	Bench Press	Chest	barbell	Barbell Bench Press	WEIGHTED	LOAD_REPS	true	true	1	2	0	guide_bench_press	true	true	false	false	
+CAT	close-grip-bench-press	Close-Grip Bench Press	Chest	barbell		WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_close_grip_bench_press	true	true	false	false	
+CAT	wide-grip-bench-press	Wide-Grip Bench Press	Chest	barbell		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_wide_grip_bench_press	true	true	false	false	
+CAT	incline-bench-press	Incline Bench Press	Chest	barbell	Incline Barbell Bench Press	WEIGHTED	LOAD_REPS	true	true	2	1	0	guide_incline_bench_press	true	true	false	false	
+CAT	decline-bench-press	Decline Bench Press	Chest	barbell		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_decline_bench_press	true	true	false	false	
+CAT	dumbbell-bench-press	Dumbbell Bench Press	Chest	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_dumbbell_bench_press	true	true	false	false	
+CAT	incline-dumbbell-press	Incline Dumbbell Press	Chest	dumbbells	Incline DB Press	WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_incline_dumbbell_press	true	true	false	false	
+CAT	decline-dumbbell-press	Decline Dumbbell Press	Chest	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_decline_dumbbell_press	true	true	false	false	
+CAT	machine-chest-press	Machine Chest Press	Chest	machines		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_machine_chest_press	true	true	false	false	
+CAT	smith-machine-bench-press	Smith Machine Bench Press	Chest	machines		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_smith_machine_bench_press	true	true	false	false	
+CAT	push-up	Push-Up	Chest	bodyweight	Press Up|Pushup|Standard Push Up|Regular Push Up	BODYWEIGHT	REPS_ONLY	false	true	1	3	0	guide_push_up	true	true	false	false	
+CAT	weighted-push-up	Weighted Push-Up	Chest	weighted vest		WEIGHTED_BODYWEIGHT	LOAD_REPS	false	true	1	3	0	guide_weighted_push_up	true	true	false	false	
+CAT	dip	Dip	Chest	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_dip	true	true	false	false	
+CAT	weighted-dip	Weighted Dip	Chest	dip belt and parallel bars		WEIGHTED_BODYWEIGHT	LOAD_REPS	false	true	2	1	0	guide_weighted_dip	true	true	false	false	
+CAT	cable-fly	Cable Fly	Chest	cables		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_cable_fly	true	true	false	false	
+CAT	pec-deck	Pec Deck	Chest	machines		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_pec_deck	true	true	false	false	
+CAT	dumbbell-fly	Dumbbell Fly	Chest	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_dumbbell_fly	true	true	false	false	
+CAT	row	Row	Back	barbell		WEIGHTED	LOAD_REPS	true	true	2	5	0	guide_barbell_row	true	true	false	true	
+CAT	barbell-row	Barbell Row	Back	barbell		WEIGHTED	LOAD_REPS	false	true	2	5	0	guide_barbell_row	true	true	false	false	
+CAT	pendlay-row	Pendlay Row	Back	barbell		WEIGHTED	LOAD_REPS	false	true	2	5	0	guide_pendlay_row	true	true	false	false	
+CAT	dumbbell-row	Dumbbell Row	Back	dumbbells		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_dumbbell_row	true	true	false	false	
+CAT	chest-supported-row	Chest-Supported Row	Back	dumbbells		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_chest_supported_row	true	true	false	false	
+CAT	t-bar-row	T-Bar Row	Back	barbell		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_t_bar_row	true	true	false	false	
+CAT	machine-row	Machine Row	Back	machines		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_machine_row	true	true	false	false	
+CAT	seated-cable-row	Seated Cable Row	Back	cables		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_seated_cable_row	true	true	false	false	
+CAT	meadows-row	Meadows Row	Back	barbell		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_meadows_row	true	true	false	false	
+CAT	inverted-row	Inverted Row	Back	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_inverted_row	true	true	false	false	
+CAT	pull-up	Pull-Up	Back	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	1	4	0	guide_pull_up	true	true	false	false	
+CAT	weighted-pull-up	Weighted Pull-Up	Back	dip belt and pull-up bar		WEIGHTED_BODYWEIGHT	LOAD_REPS	false	true	1	4	0	guide_weighted_pull_up	true	true	false	false	
+CAT	chin-up	Chin-Up	Back	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_chin_up	true	true	false	false	
+CAT	weighted-chin-up	Weighted Chin-Up	Back	dip belt and pull-up bar		WEIGHTED_BODYWEIGHT	LOAD_REPS	false	true	2	3	0	guide_weighted_chin_up	true	true	false	false	
+CAT	neutral-grip-pull-up	Neutral-Grip Pull-Up	Back	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	1	4	0	guide_neutral_grip_pull_up	true	true	false	false	
+CAT	lat-pulldown	Lat Pulldown	Back	cables	Pulldown	WEIGHTED	LOAD_REPS	false	true	1	3	0	guide_lat_pulldown	true	true	false	false	
+CAT	close-grip-pulldown	Close-Grip Pulldown	Back	cables		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_close_grip_pulldown	true	true	false	false	
+CAT	straight-arm-pulldown	Straight-Arm Pulldown	Back	cables		WEIGHTED	LOAD_REPS	false	true	1	3	0	guide_straight_arm_pulldown	true	true	false	false	
+CAT	face-pull	Face Pull	Back	cables		WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_face_pull	true	true	false	false	
+CAT	overhead-press	Overhead Press	Shoulders	barbell	OHP|Military Press	WEIGHTED	LOAD_REPS	true	true	1	4	0	guide_overhead_press	true	true	false	false	
+CAT	push-press	Push Press	Shoulders	barbell		WEIGHTED	LOAD_REPS	false	true	3	4	0	guide_push_press	true	true	false	false	
+CAT	seated-barbell-press	Seated Barbell Press	Shoulders	barbell		WEIGHTED	LOAD_REPS	false	true	1	3	0	guide_seated_barbell_press	true	true	false	false	
+CAT	dumbbell-shoulder-press	Dumbbell Shoulder Press	Shoulders	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	3	0	guide_dumbbell_shoulder_press	true	true	false	false	
+CAT	arnold-press	Arnold Press	Shoulders	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_arnold_press	true	true	false	false	
+CAT	machine-shoulder-press	Machine Shoulder Press	Shoulders	machines		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_machine_shoulder_press	true	true	false	false	
+CAT	landmine-press	Landmine Press	Shoulders	barbell		WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_landmine_press	true	true	false	false	
+CAT	lateral-raise	Lateral Raise	Shoulders	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_lateral_raise	true	true	false	false	
+CAT	cable-lateral-raise	Cable Lateral Raise	Shoulders	cables		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_cable_lateral_raise	true	true	false	false	
+CAT	front-raise	Front Raise	Shoulders	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_front_raise	true	true	false	false	
+CAT	rear-delt-fly	Rear-Delt Fly	Shoulders	dumbbells	Bent-Over Rear Delt Fly|Reverse Fly|Rear Delt Raise|Seated Rear Delt Fly|Seated Reverse Fly	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_rear_delt_fly	true	true	false	false	
+CAT	reverse-pec-deck	Reverse Pec Deck	Shoulders	machines	Rear Delt Machine Fly|Reverse Fly Machine	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_reverse_pec_deck	true	true	false	false	
+CAT	upright-row	Upright Row	Shoulders	dumbbells		WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_upright_row	true	true	false	false	
+CAT	barbell-curl	Barbell Curl	Biceps	barbell		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_barbell_curl	true	true	false	false	
+CAT	ez-bar-curl	EZ-Bar Curl	Biceps	barbell		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_ez_bar_curl	true	true	false	false	
+CAT	dumbbell-curl	Dumbbell Curl	Biceps	dumbbells	Dumbbell Bicep Curl|Dumbbell Biceps Curl|DB Curl|Supinated Curl	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_dumbbell_curl	true	true	false	false	
+CAT	hammer-curl	Hammer Curl	Biceps	dumbbells	Neutral Grip Curl|Dumbbell Hammer Curl	WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_hammer_curl	true	true	false	false	
+CAT	incline-dumbbell-curl	Incline Dumbbell Curl	Biceps	dumbbells	Incline Bicep Curl|Incline DB Curl	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_incline_dumbbell_curl	true	true	false	false	
+CAT	preacher-curl	Preacher Curl	Biceps	barbell		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_preacher_curl	true	true	false	false	
+CAT	cable-curl	Cable Curl	Biceps	cables		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_cable_curl	true	true	false	false	
+CAT	concentration-curl	Concentration Curl	Biceps	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_concentration_curl	true	true	false	false	
+CAT	spider-curl	Spider Curl	Biceps	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_spider_curl	true	true	false	false	
+CAT	triceps-pressdown	Triceps Pressdown	Triceps	cables	Pushdown|Tricep pushdown	WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_triceps_pressdown	true	true	false	false	
+CAT	rope-pressdown	Rope Pressdown	Triceps	cables		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_rope_pressdown	true	true	false	false	
+CAT	overhead-cable-extension	Overhead Cable Extension	Triceps	cables		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_overhead_cable_extension	true	true	false	false	
+CAT	skull-crusher	Skull Crusher	Triceps	barbell		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_skull_crusher	true	true	false	false	
+CAT	dumbbell-overhead-extension	Dumbbell Overhead Extension	Triceps	dumbbells		WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_dumbbell_overhead_extension	true	true	false	false	
+CAT	bench-dip	Bench Dip	Triceps	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_bench_dip	true	true	false	false	
+CAT	jm-press	JM Press	Triceps	barbell		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_jm_press	true	true	false	false	
+CAT	power-clean	Power Clean	Power	barbell		WEIGHTED	LOAD_REPS	false	true	4	4	0	guide_power_clean	true	true	false	false	
+CAT	clean	Clean	Power	barbell		WEIGHTED	LOAD_REPS	false	true	4	5	0	guide_clean	true	true	false	false	
+CAT	hang-clean	Hang Clean	Power	barbell		WEIGHTED	LOAD_REPS	false	true	4	4	0	guide_hang_clean	true	true	false	false	
+CAT	clean-jerk	Clean & Jerk	Power	barbell		WEIGHTED	LOAD_REPS	false	true	5	5	0	guide_clean_jerk	true	true	false	false	
+CAT	power-snatch	Power Snatch	Power	barbell		WEIGHTED	LOAD_REPS	false	true	5	5	0	guide_power_snatch	true	true	false	false	
+CAT	snatch	Snatch	Power	barbell		WEIGHTED	LOAD_REPS	false	true	5	6	0	guide_snatch	true	true	false	false	
+CAT	hang-snatch	Hang Snatch	Power	barbell		WEIGHTED	LOAD_REPS	false	true	5	5	0	guide_hang_snatch	true	true	false	false	
+CAT	high-pull	High Pull	Power	barbell		WEIGHTED	LOAD_REPS	false	true	3	5	0	guide_high_pull	true	true	false	false	
+CAT	push-jerk	Push Jerk	Power	barbell		WEIGHTED	LOAD_REPS	false	true	3	4	0	guide_push_jerk	true	true	false	false	
+CAT	split-jerk	Split Jerk	Power	barbell		WEIGHTED	LOAD_REPS	false	true	3	5	0	guide_split_jerk	true	true	false	false	
+CAT	kettlebell-swing	Kettlebell Swing	Functional	kettlebells		WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_kettlebell_swing	true	true	false	false	
+CAT	american-kettlebell-swing	American Kettlebell Swing	Functional	kettlebells		WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_american_kettlebell_swing	true	true	false	false	
+CAT	kettlebell-clean	Kettlebell Clean	Functional	kettlebells		WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_kettlebell_clean	true	true	false	false	
+CAT	kettlebell-snatch	Kettlebell Snatch	Functional	kettlebells		WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_kettlebell_snatch	true	true	false	false	
+CAT	kettlebell-goblet-squat	Kettlebell Goblet Squat	Functional	kettlebells		WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_kettlebell_goblet_squat	true	true	false	false	
+CAT	thruster	Dumbbell Thruster	Functional	dumbbells	Thruster|DB Thruster	WEIGHTED	LOAD_REPS	false	true	3	3	0	guide_thruster	true	true	false	false	
+CAT	wall-ball	Wall Ball	Functional	medicine ball		WEIGHTED	LOAD_REPS	false	true	3	2	0	guide_wall_ball	true	true	false	false	
+CAT	devil-press	Devil Press	Functional	dumbbells		WEIGHTED	LOAD_REPS	false	true	3	4	0	guide_devil_press	true	true	false	false	
+CAT	dumbbell-snatch	Dumbbell Snatch	Functional	dumbbells		WEIGHTED	LOAD_REPS	false	true	3	4	0	guide_dumbbell_snatch	true	true	false	false	
+CAT	dumbbell-clean-jerk	Dumbbell Clean & Jerk	Functional	dumbbells		WEIGHTED	LOAD_REPS	false	true	3	4	0	guide_dumbbell_clean_jerk	true	true	false	false	
+CAT	farmers-carry	Farmer’s Carry	Functional	dumbbells	Farmer's Carry	WEIGHTED	LOAD_DISTANCE	false	true	2	3	0	guide_farmers_carry	true	true	false	false	
+CAT	suitcase-carry	Suitcase Carry	Functional	dumbbells		WEIGHTED	LOAD_DISTANCE	false	true	2	2	0	guide_suitcase_carry	true	true	false	false	
+CAT	front-rack-carry	Front Rack Carry	Functional	kettlebells		WEIGHTED	LOAD_DISTANCE	false	true	2	4	0	guide_front_rack_carry	true	true	false	false	
+CAT	sled-push	Sled Push	Functional	sled		WEIGHTED	LOAD_DISTANCE	false	true	2	4	0	guide_sled_push	true	true	false	false	
+CAT	sled-pull	Sled Pull	Functional	sled		WEIGHTED	LOAD_DISTANCE	false	true	2	3	0	guide_sled_pull	true	true	false	false	
+CAT	sandbag-carry	Sandbag Carry	Functional	sandbag		WEIGHTED	LOAD_DISTANCE	false	true	2	3	0	guide_sandbag_carry	true	true	false	false	
+CAT	sandbag-clean	Sandbag Clean	Functional	sandbag		WEIGHTED	LOAD_REPS	false	true	3	4	0	guide_sandbag_clean	true	true	false	false	
+CAT	plank	Plank	Core	bodyweight	Front Plank|Forearm Plank|Low Plank	BODYWEIGHT	DURATION	false	true	2	3	0	guide_plank	true	true	false	false	
+CAT	weighted-plank	Weighted Plank	Core	weight plate or weighted vest	Weighted Vest Plank|Plate-Loaded Plank	WEIGHTED	LOAD_DURATION	false	true	2	3	0	guide_weighted_plank	true	true	false	false	
+CAT	side-plank	Side Plank	Core	bodyweight		BODYWEIGHT	DURATION	false	true	1	2	0	guide_side_plank	true	true	false	false	
+CAT	weighted-side-plank	Weighted Side Plank	Core	weight plate		WEIGHTED	LOAD_DURATION	false	true	1	2	0	guide_weighted_side_plank	true	true	false	false	
+CAT	dead-bug	Dead Bug	Core	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_dead_bug	true	true	false	false	
+CAT	bird-dog	Bird Dog	Core	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_bird_dog	true	true	false	false	
+CAT	hanging-knee-raise	Hanging Knee Raise	Core	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_hanging_knee_raise	true	true	false	false	
+CAT	hanging-leg-raise	Hanging Leg Raise	Core	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_hanging_leg_raise	true	true	false	false	
+CAT	toes-to-bar	Toes-to-Bar	Core	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_toes_to_bar	true	true	false	false	
+CAT	ab-wheel	Ab Wheel	Core	ab wheel		BODYWEIGHT	REPS_ONLY	false	true	1	3	0	guide_ab_wheel	true	true	false	false	
+CAT	cable-crunch	Cable Crunch	Core	cables		WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_cable_crunch	true	true	false	false	
+CAT	pallof-press	Pallof Press	Core	cables		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_pallof_press	true	true	false	false	
+CAT	russian-twist	Russian Twist	Core	medicine ball		WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_russian_twist	true	true	false	false	
+CAT	weighted-sit-up	Weighted Sit-Up	Core	weight plate		WEIGHTED_BODYWEIGHT	LOAD_REPS	false	true	1	2	0	guide_weighted_sit_up	true	true	false	false	
+CAT	ghd-sit-up	GHD Sit-Up	Core	glute-ham developer		BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_ghd_sit_up	true	true	false	false	
+CAT	dead-hang	Dead Hang	Core	bodyweight		BODYWEIGHT	DURATION	false	true	1	1	0	guide_dead_hang	true	true	false	false	
+CAT	wall-sit	Wall Sit	Core	bodyweight	Wall Squat Hold|Isometric Wall Squat	BODYWEIGHT	DURATION	false	true	1	2	0	guide_wall_sit	true	true	false	false	
+CAT	weighted-wall-sit	Weighted Wall Sit	Core	weight plate, weighted vest or dumbbells	Plate Wall Sit|Weighted Vest Wall Sit	WEIGHTED	LOAD_DURATION	false	true	1	2	0	guide_weighted_wall_sit	true	true	false	false	
+CAT	bodyweight-squat	Bodyweight Squat	Squat / quad	bodyweight	Air Squat|Free Squat|Unweighted Squat	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_bodyweight_squat	true	true	false	false	
+CAT	reverse-lunge-bodyweight	Bodyweight Reverse Lunge	Unilateral	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_reverse_lunge_bodyweight	true	true	false	false	
+CAT	glute-bridge	Glute Bridge	Hinge / posterior chain	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_glute_bridge	true	true	false	false	
+CAT	single-leg-calf-raise-bodyweight	Bodyweight Single-Leg Calf Raise	Calves / lower leg	bodyweight		BODYWEIGHT	REPS_ONLY	false	true	1	0	0	guide_single_leg_calf_raise_bodyweight	true	true	false	false	
+CAT	hip-abductor-machine	Hip Abductor Machine	Hips / glutes	machines	Seated Hip Abduction|Outer Thigh Machine	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_hip_abductor_machine	true	true	false	false	
+CAT	hip-adductor-machine	Hip Adductor Machine	Hips / inner thigh	machines	Seated Hip Adduction|Inner Thigh Machine	WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_hip_adductor_machine	true	true	false	false	
+CAT	wall-push-up	Wall Push-Up	Chest	wall	Wall Press-Up	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_wall_push_up	true	true	false	false	
+CAT	knee-push-up	Knee Push-Up	Chest	bodyweight	Kneeling Push-Up|Knee Press-Up	BODYWEIGHT	REPS_ONLY	false	true	1	3	0	guide_knee_push_up	true	true	false	false	
+CAT	side-lying-hip-abduction	Side-Lying Hip Abduction	Hips / glutes	bodyweight	Side-Lying Leg Raise	BODYWEIGHT	REPS_ONLY	false	true	1	0	0	guide_side_lying_hip_abduction	true	true	false	false	
+CAT	chair-sit-to-stand	Chair Sit-to-Stand	Squat / quad	chair	Sit to Stand|Chair Squat	BODYWEIGHT	REPS_ONLY	false	true	2	0	0	guide_chair_sit_to_stand	true	true	false	false	
+CAT	cable-hip-abduction	Cable Hip Abduction	Hips / glutes	cables	Standing Cable Hip Abduction	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_cable_hip_abduction	true	true	false	false	
+CAT	cable-hip-adduction	Cable Hip Adduction	Hips / inner thigh	cables	Standing Cable Hip Adduction	WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_cable_hip_adduction	true	true	false	false	
+CAT	cable-glute-kickback	Cable Glute Kickback	Hips / glutes	cables	Standing Cable Hip Extension	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_cable_glute_kickback	true	true	false	false	
+CAT	seated-dumbbell-calf-raise	Seated Dumbbell Calf Raise	Calves / lower leg	dumbbells / bench / step	Dumbbell Soleus Raise	WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_seated_dumbbell_calf_raise	true	true	false	false	
+CAT	bear-plank	Bear Plank	Core	bodyweight	Bear Hold|Hovering Tabletop	BODYWEIGHT	DURATION	false	true	1	3	0	guide_bear_plank	true	true	false	false	
+CAT	scapular-push-up	Scapular Push-Up	Shoulders	bodyweight	Scapula Push-Up|Straight-Arm Scapular Press-Up	BODYWEIGHT	REPS_ONLY	false	true	1	3	0	guide_scapular_push_up	true	true	false	false	
+CAT	copenhagen-plank-short-lever	Copenhagen Plank (Short Lever)	Hips / inner thigh	bench	Knee-Supported Copenhagen Plank	BODYWEIGHT	DURATION	false	true	2	2	0	guide_copenhagen_plank_short_lever	true	true	false	false	
+CAT	copenhagen-plank-long-lever	Copenhagen Plank (Long Lever)	Hips / inner thigh	bench	Ankle-Supported Copenhagen Plank	BODYWEIGHT	DURATION	false	true	2	2	0	guide_copenhagen_plank_long_lever	true	true	false	false	
+CAT	dead-bug-heel-tap	Dead Bug Heel Tap	Core	bodyweight	Bent-Knee Dead Bug|Supine Heel Tap	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_dead_bug_heel_tap	true	true	false	false	
+CAT	single-leg-glute-bridge	Single-Leg Glute Bridge	Hinge / posterior chain	bodyweight	One-Leg Glute Bridge	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_single_leg_glute_bridge	true	true	false	false	
+CAT	standing-pallof-hold	Standing Pallof Hold	Core	cables	Cable Anti-Rotation Hold|Pallof Press Hold	WEIGHTED	LOAD_DURATION	false	true	1	2	0	guide_standing_pallof_hold	true	true	false	false	
+CAT	overhead-dumbbell-carry	Overhead Dumbbell Carry	Loaded carries	dumbbells	Two-Arm Overhead Carry	WEIGHTED	LOAD_DISTANCE	false	true	2	4	0	guide_overhead_dumbbell_carry	true	true	false	false	
+CAT	side-lying-hip-adduction	Side-Lying Hip Adduction	Hips / inner thigh	bodyweight	Side-Lying Inner Thigh Raise	BODYWEIGHT	REPS_ONLY	false	true	1	0	0	guide_side_lying_hip_adduction	true	true	false	false	
+CAT	scapular-pull-up	Scapular Pull-Up	Back	pull-up bar	Straight-Arm Scapular Pull-Up	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_scapular_pull_up	true	true	false	false	
+CAT	prone-y-raise	Prone Y Raise	Shoulders	bodyweight	Floor Y Raise	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_prone_y_raise	true	true	false	false	
+CAT	cable-external-rotation	Cable External Rotation	Shoulders	cables	Standing Cable External Rotation	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_cable_external_rotation	true	true	false	false	
+CAT	smith-romanian-deadlift	Smith Romanian Deadlift	Hinge / posterior chain	machines	Smith RDL	WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_smith_romanian_deadlift	true	true	false	false	
+CAT	smith-split-squat	Smith Split Squat	Unilateral	machines	Smith Stationary Lunge	WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_smith_split_squat	true	true	false	false	
+CAT	smith-incline-bench-press	Smith Incline Bench Press	Chest	machines	Incline Smith Press	WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_smith_incline_bench_press	true	true	false	false	
+CAT	smith-standing-calf-raise	Smith Standing Calf Raise	Calves / lower leg	machines	Smith Calf Raise	WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_smith_standing_calf_raise	true	true	false	false	
+CAT	dumbbell-floor-press	Dumbbell Floor Press	Chest	dumbbells	DB Floor Press	WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_dumbbell_floor_press	true	true	false	false	
+CAT	kettlebell-floor-press	Kettlebell Floor Press	Chest	kettlebells	Two-Arm Kettlebell Floor Press	WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_kettlebell_floor_press	true	true	false	false	
+CAT	single-leg-hip-thrust	Single-Leg Hip Thrust	Hinge / posterior chain	bench	Unweighted Single-Leg Hip Thrust	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_single_leg_hip_thrust	true	true	false	false	
+CAT	lateral-step-down	Lateral Step-Down	Unilateral	stable step	Side Step-Down|Eccentric Lateral Step Down|Single Leg Lateral Step Down	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_lateral_step_down	true	true	false	false	
+CAT	plank-shoulder-tap	Plank Shoulder Tap	Core	bodyweight	High Plank Shoulder Tap|Plank Taps|Alternating Plank Tap	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_plank_shoulder_tap	true	true	false	false	
+CAT	side-plank-hip-lift	Side Plank Hip Lift	Core	bodyweight	Side Plank Hip Raise	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_side_plank_hip_lift	true	true	false	false	
+CAT	single-arm-overhead-carry	Single-Arm Overhead Carry	Loaded carries	dumbbells	Waiter Carry|One-Arm Overhead Carry	WEIGHTED	LOAD_DISTANCE	false	true	3	2	0	guide_single_arm_overhead_carry	true	true	false	false	
+CAT	single-leg-seated-leg-curl	Single-Leg Seated Leg Curl	Hamstrings	machines	Unilateral Seated Leg Curl	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_single_leg_seated_leg_curl	true	true	false	false	
+CAT	single-leg-leg-extension	Single-Leg Leg Extension	Squat / quad	machines	Unilateral Leg Extension	WEIGHTED	LOAD_REPS	false	true	1	0	0	guide_single_leg_leg_extension	true	true	false	false	
+CAT	reverse-hyperextension	Reverse Hyperextension	Hinge / posterior chain	machines	Reverse Hyper	WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_reverse_hyperextension	true	true	false	false	
+CAT	supported-single-leg-squat	Supported Single-Leg Squat	Squat / quad	squat rack or suspension trainer	Supported Pistol Squat|Assisted Pistol Squat|Suspension-Assisted Pistol Squat|TRX Pistol Squat	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_supported_single_leg_squat	true	true	false	false	
+CAT	supported-hip-airplane	Supported Hip Airplane	Hips / glutes	squat rack	Assisted Hip Airplane	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_supported_hip_airplane	true	true	false	false	
+CAT	reverse-nordic	Reverse Nordic Curl	Squat / quad	bodyweight	Reverse Nordic|Kneeling Backward Lean	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_reverse_nordic	true	true	false	false	
+CAT	bear-crawl	Bear Crawl	Core	bodyweight	Low Bear Crawl	BODYWEIGHT	DISTANCE	false	true	2	3	0	guide_bear_crawl	true	true	false	false	
+CAT	glute-kickback-machine	Glute Kickback Machine	Hips / glutes	machines	Machine Hip Extension	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_glute_kickback_machine	true	true	false	false	
+CAT	back-extension-forty-five-degree	45-Degree Back Extension	Hinge / posterior chain	back-extension bench	45 Degree Back Extension|Roman Chair Hip Extension	BODYWEIGHT	REPS_ONLY	false	true	3	0	0	guide_back_extension_forty_five_degree	true	true	false	false	
+CAT	incline-push-up	Incline Push-Up	Chest	bench	Hands-Elevated Push-Up|Incline Press-Up	BODYWEIGHT	REPS_ONLY	false	true	1	3	0	guide_incline_push_up	true	true	false	false	
+CAT	cable-y-raise	Cable Y Raise	Shoulders	cables	Single-Arm Cable Y Raise	WEIGHTED	LOAD_REPS	false	true	2	2	0	guide_cable_y_raise	true	true	false	false	
+CAT	side-lying-dumbbell-external-rotation	Side-Lying Dumbbell External Rotation	Shoulders	dumbbells	Side-Lying Shoulder External Rotation	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_side_lying_dumbbell_external_rotation	true	true	false	false	
+CAT	cable-internal-rotation	Cable Internal Rotation	Shoulders	cables	Standing Cable Internal Rotation	WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_cable_internal_rotation	true	true	false	false	
+CAT	squat-pulse	Squat Pulse	Squat / quad	bodyweight	Squat Pulses|Pulse Squat|Bodyweight Pulse Squat	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_bodyweight_squat	true	true	false	false	
+CAT	static-squat-hold	Static Squat Hold	Squat / quad	bodyweight	Squat Hold|Isometric Squat	BODYWEIGHT	DURATION	false	true	2	1	0	guide_bodyweight_squat	true	true	false	false	
+CAT	banded-row	Banded Row	Upper-body pull	resistance bands	Resistance Band Row|Elastic Row|Standing Band Row	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_banded_row	true	true	false	false	
+CAT	banded-curl	Banded Curl	Arms	resistance bands	Resistance Band Curl|Band Biceps Curl|Elastic Curl	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_banded_curl	true	true	false	false	
+CAT	band-pull-apart	Band Pull-Apart	Shoulder-blade control	resistance bands	Band Pull Apart|Resistance Band Pull-Apart|Band Reverse Fly|Band Rear Delt Fly	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_band_pull_apart	true	true	false	false	
+CAT	lateral-band-walk	Lateral Band Walk	Hip stability	resistance bands	Mini Band Walk|Crab Walk with Band|Side Steps with Band|Banded Crab Walk|Banded Lateral Squat Walk	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_lateral_band_walk	true	true	false	false	
+CAT	banded-glute-bridge	Banded Glute Bridge	Hip extension	resistance bands	Glute Bridge with Mini Band|Resistance Band Hip Bridge	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_banded_glute_bridge	true	true	false	false	
+CAT	banded-pallof-press	Banded Pallof Press	Core	resistance bands	Resistance Band Pallof Press|Band Anti-rotation Press	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_banded_pallof_press	true	true	false	false	
+CAT	pop-squat	Pop Squat	Squat / quad	bodyweight	Pop Squats|In-and-Out Squat	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_pop_squat	true	true	false	false	
+CAT	squat-jump	Squat Jump	Power	bodyweight	Jump Squat|Jump Squats|Bodyweight Squat Jump	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_squat_jump	true	true	false	false	
+CAT	box-jump	Box Jump	Power	plyometric box	Box Jumps|Low Box Jump	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_box_jump	true	true	false	false	
+CAT	reverse-crunch	Reverse Crunch	Core	bodyweight	Reverse Ab Curl|Knee Tuck Crunch	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_reverse_crunch	true	true	false	false	
+CAT	bicycle-crunch	Bicycle Crunch	Core	bodyweight	Bicycle Crunches|Ab Bicycle	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_bicycle_crunch	true	true	false	false	
+CAT	heel-touch-crunch	Heel-Touch Crunch	Core	bodyweight	Heel Touches|Side Heel Taps|Alternating Heel Touch Crunch	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_heel_touch_crunch	true	true	false	false	
+CAT	medicine-ball-slam	Medicine-Ball Slam	Conditioning	slam ball	Medicine Ball Slams|Slam Ball	BODYWEIGHT	REPS_ONLY	false	true	2	4	0	guide_medicine_ball_slam	true	true	false	false	
+CAT	high-knees	High Knees	Conditioning	bodyweight	Running High Knees|High Knee Run	BODYWEIGHT	DURATION	false	true	2	2	0	guide_high_knees	true	true	false	false	
+CAT	air-bike	Air Bike	Conditioning	air bike	Assault Bike|Fan Bike|AirBike	BODYWEIGHT	DURATION	false	true	2	4	0	guide_air_bike	true	true	false	false	
+CAT	spiderman-crunch	Spiderman Crunch	Core	bodyweight	Spider-Man Crunch|Spiderman Plank Crunch	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_spiderman_crunch	true	true	false	false	
+CAT	plank-hip-dip	Plank Hip Dip	Core	bodyweight	Plank Swivel|Plank Swivels|Forearm Plank Hip Rotation	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_plank_hip_dip	true	true	false	false	
+CAT	floor-crunch	Floor Crunch	Core	bodyweight	Crunch|Standard Crunch|Abdominal Crunch	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_floor_crunch	true	true	false	false	
+CAT	oblique-crunch	Oblique Crunch	Core	bodyweight	Cross-Body Crunch|Cross Crunch	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_oblique_crunch	true	true	false	false	
+CAT	diamond-push-up	Diamond Push-Up	Chest	bodyweight	Close-Grip Push-Up|Diamond Press-Up|Narrow Push Up	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_diamond_push_up	true	true	false	false	
+CAT	decline-push-up	Decline Push-Up	Chest	stable step	Feet-Elevated Push-Up|Decline Press-Up	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_decline_push_up	true	true	false	false	
+CAT	wide-grip-push-up	Wide-Grip Push-Up	Chest	bodyweight	Wide Push-Up|Wide Press-Up	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_wide_grip_push_up	true	true	false	false	
+CAT	ski-erg	Ski Ergometer	Conditioning	ski ergometer	SkiErg|Ski Erg|Ski Machine|Nordic Ski Trainer	BODYWEIGHT	DURATION	false	true	2	3	0	guide_ski_erg	true	true	false	false	
+CAT	forward-step-down	Forward Step-Down	Unilateral	stable step	Front Step Down|Forward Heel Tap|Eccentric Step Down	BODYWEIGHT	REPS_ONLY	false	true	1	3	0	guide_forward_step_down	true	true	false	false	
+CAT	bodyweight-bulgarian-split-squat	Bodyweight Bulgarian Split Squat	Unilateral	bench	Bodyweight Rear-Foot Elevated Split Squat|Unweighted Bulgarian Split Squat	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_bulgarian_split_squat	true	true	false	false	
+CAT	bodyweight-walking-lunge	Bodyweight Walking Lunge	Unilateral	bodyweight	Unweighted Walking Lunge|Walking Lunges Bodyweight	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_bodyweight_walking_lunge	true	true	false	false	
+CAT	zottman-curl	Zottman Curl	Biceps	dumbbells	Zottman Curls|Standing Zottman Curl|Seated Zottman Curl|Alternating Zottman Curl	WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_zottman_curl	true	true	false	false	
+CAT	tall-kneeling-overhead-press	Tall-Kneeling Overhead Press	Shoulders	dumbbells or kettlebells	Tall-Kneeling Dumbbell Press|Tall-Kneeling Kettlebell Press|Kneeling Overhead Press	WEIGHTED	LOAD_REPS	false	true	1	5	0	guide_tall_kneeling_overhead_press	true	true	false	false	
+CAT	half-kneeling-single-arm-press	Half-Kneeling Single-Arm Press	Shoulders	dumbbell or kettlebell	Half-Kneeling Kettlebell Press|Half-Kneeling Dumbbell Press|Half-Kneeling Overhead Press	WEIGHTED	LOAD_REPS	false	true	1	4	0	guide_half_kneeling_single_arm_press	true	true	false	false	
+CAT	kettlebell-thruster	Kettlebell Thruster	Functional	kettlebells	KB Thruster|Double Kettlebell Thruster	WEIGHTED	LOAD_REPS	false	true	3	4	0	guide_kettlebell_thruster	true	true	true	false	
+CAT	barbell-thruster	Barbell Thruster	Functional	barbell	Barbell Squat to Press	WEIGHTED	LOAD_REPS	false	true	3	4	0	guide_barbell_thruster	true	true	true	false	
+CAT	kettlebell-tandem-around-the-body-pass	Kettlebell Tandem-Stance Around-the-Body Pass	Core	kettlebell	KB Tightrope Rotation|Tightrope Rotation|Kettlebell Tightrope Rotation|Tandem Stance Around the World	WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_kettlebell_tandem_around_the_body_pass	true	true	true	false	
+CAT	plate-squat-to-press	Plate Squat to Overhead Press	Functional	weight plate	Plate Thruster|Plate Squat Press	WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_plate_squat_to_press	true	true	true	false	
+CAT	high-plank	High Plank	Core	bodyweight	Straight-Arm Plank|Push-Up Plank Hold|Plank on Hands	BODYWEIGHT	DURATION	false	true	1	4	0	guide_high_plank	true	true	false	false	
+CAT	single-leg-plank	Single-Leg Plank	Core	bodyweight	Three-Point Plank|Plank with Leg Lift	BODYWEIGHT	DURATION	false	true	2	2	0	guide_single_leg_plank	true	true	false	false	
+CAT	single-leg-wall-sit	Single-Leg Wall Sit	Squat / quad	wall	One-Leg Wall Sit	BODYWEIGHT	DURATION	false	true	1	3	0	guide_single_leg_wall_sit	true	true	true	false	
+CAT	clamshell	Clamshell	Hip stability	bodyweight	Side Clamshell|Side-Lying Clamshell|Clams	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_clamshell	true	true	false	false	
+CAT	banded-clamshell	Banded Clamshell	Hip stability	resistance bands	Clamshell with Band|Mini Band Clamshell	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_banded_clamshell	true	true	false	false	
+CAT	reverse-clamshell	Reverse Clamshell	Hip stability	bodyweight	Side-Lying Hip Internal Rotation	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_reverse_clamshell	true	true	false	false	
+CAT	anchored-band-flutter-kick	Anchored Band Flutter Kick	Core	resistance bands	Band Flutter Kicks|Resistance Band Flutter Kick	BODYWEIGHT	DURATION	false	true	2	3	0	guide_anchored_band_flutter_kick	true	true	false	false	
+CAT	anchored-band-straight-leg-hold	Anchored Band Straight-Leg Hold	Core	resistance bands	Band Hollow Leg Hold|Resistance Band Leg Hold	BODYWEIGHT	DURATION	false	true	2	3	0	guide_anchored_band_straight_leg_hold	true	true	false	false	
+CAT	cable-rear-delt-fly	Cable Rear-Delt Fly	Shoulders	cables	Cable Reverse Fly|Cable Rear Delt Crossover	WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_cable_rear_delt_fly	true	true	false	false	
+CAT	incline-machine-chest-press	Incline Machine Chest Press	Chest	machines	Incline Chest Press Machine|Machine Incline Press	WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_incline_machine_chest_press	true	true	false	false	
+CAT	seated-rope-pull	Seated Rope Pull	Back	endless rope machine	Seated Rope Climb|Rope Pulldown (Endless Rope)|Seated Rope Climber	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_seated_rope_pull	true	true	true	false	
+CAT	standing-rope-pull	Standing Rope Pull	Back	endless rope machine	Standing Rope Climb|Single-Leg Rope Pull	BODYWEIGHT	REPS_ONLY	false	true	2	4	0	guide_standing_rope_pull	true	true	true	false	
+CAT	seated-incline-rope-pull	Seated Incline Rope Pull	Back	endless rope machine	Seated Incline Rope Climb	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_seated_incline_rope_pull	true	true	true	false	
+CAT	standing-incline-rope-pull	Standing Incline Rope Pull	Back	endless rope machine	Standing Incline Rope Climb	BODYWEIGHT	REPS_ONLY	false	true	2	4	0	guide_standing_incline_rope_pull	true	true	true	false	
+CAT	standing-horizontal-rope-pull	Standing Horizontal Rope Pull	Back	endless rope machine	Horizontal Rope Row|Rope Pull Row	BODYWEIGHT	REPS_ONLY	false	true	2	4	0	guide_standing_horizontal_rope_pull	true	true	true	false	
+CAT	side-on-rope-pull	Side-On Rope Pull	Back	endless rope machine	Cross-Lateral Rope Pull|Rotational Rope Pull	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_side_on_rope_pull	true	true	true	false	
+CAT	timed-seated-rope-pull	Timed Seated Rope Pull	Conditioning	endless rope machine	Seated Rope Climb for Time|Seated Rope Pull Interval	BODYWEIGHT	DURATION	false	true	2	3	0	guide_seated_rope_pull	true	true	true	false	
+CAT	timed-standing-rope-pull	Timed Standing Rope Pull	Conditioning	endless rope machine	Standing Rope Climb for Time|Standing Rope Pull Interval	BODYWEIGHT	DURATION	false	true	2	4	0	guide_standing_rope_pull	true	true	true	false	
+CAT	bodyweight-forward-lunge	Bodyweight Forward Lunge	Unilateral	bodyweight	Forward Lunge (Bodyweight)|Front Lunge|Unweighted Forward Lunge	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_bodyweight_forward_lunge	true	true	false	false	
+CAT	dumbbell-forward-lunge	Dumbbell Forward Lunge	Unilateral	dumbbells or kettlebells	DB Forward Lunge|Kettlebell Forward Lunge	WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_dumbbell_forward_lunge	true	true	false	false	
+CAT	barbell-reverse-lunge	Barbell Reverse Lunge	Unilateral	barbell	Back-Loaded Reverse Lunge	WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_barbell_reverse_lunge	true	true	false	false	
+CAT	dumbbell-walking-lunge	Dumbbell Walking Lunge	Unilateral	dumbbells or kettlebells	DB Walking Lunge|Kettlebell Walking Lunge	WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_dumbbell_walking_lunge	true	true	false	false	
+CAT	bodyweight-lateral-lunge	Bodyweight Lateral Lunge	Unilateral	bodyweight	Bodyweight Side Lunge|Unweighted Lateral Lunge	BODYWEIGHT	REPS_ONLY	false	true	3	2	0	guide_bodyweight_lateral_lunge	true	true	false	false	
+CAT	bodyweight-curtsy-lunge	Bodyweight Curtsy Lunge	Unilateral	bodyweight	Unweighted Curtsy Lunge	BODYWEIGHT	REPS_ONLY	false	true	3	1	0	guide_bodyweight_curtsy_lunge	true	true	false	false	
+CAT	bodyweight-deficit-reverse-lunge	Bodyweight Deficit Reverse Lunge	Unilateral	stable step	Unweighted Deficit Reverse Lunge	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_bodyweight_deficit_reverse_lunge	true	true	false	false	
+CAT	overhead-dumbbell-lunge	Overhead Dumbbell Lunge	Unilateral	dumbbell or kettlebell	Single-Arm Overhead Lunge|Overhead Kettlebell Lunge	WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_overhead_dumbbell_lunge	true	true	true	false	
+CAT	overhead-plate-lunge	Overhead Plate Lunge	Unilateral	weight plate	Plate Overhead Lunge	WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_overhead_plate_lunge	true	true	true	false	
+CAT	overhead-barbell-lunge	Overhead Barbell Lunge	Unilateral	barbell	Barbell Overhead Lunge	WEIGHTED	LOAD_REPS	false	true	2	5	0	guide_overhead_barbell_lunge	true	true	true	false	
+CAT	jumping-lunge	Jumping Lunge	Power	bodyweight	Split Jump|Lunge Jump	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_jumping_lunge	true	true	true	false	
+CAT	slider-reverse-lunge	Slider Reverse Lunge	Unilateral	sliders	Sliding Reverse Lunge	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_slider_reverse_lunge	true	true	true	false	
+CAT	slider-lateral-lunge	Slider Lateral Lunge	Hips / inner thigh	sliders	Sliding Lateral Lunge|Adductor Slider|Adductor Slide|Lateral Slide-Out	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_slider_lateral_lunge	true	true	true	false	
+CAT	lunge-with-rotation	Lunge with Rotation	Unilateral	bodyweight	Rotational Lunge|Lunge and Twist	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_lunge_with_rotation	true	true	true	false	
+CAT	medicine-ball-rotational-lunge	Medicine Ball Rotational Lunge	Unilateral	medicine ball	Med Ball Lunge with Twist	WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_medicine_ball_rotational_lunge	true	true	true	false	
+CAT	stationary-split-squat	Dumbbell Split Squat	Unilateral	dumbbells or kettlebells	Stationary Lunge|Static Lunge|Kettlebell Split Squat	WEIGHTED	LOAD_REPS	false	true	2	4	0	guide_stationary_split_squat	true	true	false	false	
+CAT	bodyweight-split-squat	Bodyweight Split Squat	Unilateral	bodyweight	Bodyweight Stationary Lunge|Unweighted Split Squat	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_bodyweight_split_squat	true	true	false	false	
+CAT	clock-lunge	Clock Lunge	Unilateral	bodyweight	Multidirectional Lunge|Around-the-Clock Lunge	BODYWEIGHT	REPS_ONLY	false	true	3	2	0	guide_clock_lunge	true	true	true	false	
+CAT	lateral-squat-walk	Lateral Squat Walk	Hip stability	bodyweight	Crab Walk (Upright)|Side Squat Walk|Bodyweight Lateral Walk	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_lateral_squat_walk	true	true	false	false	
+CAT	box-pistol-squat	Box Pistol Squat	Unilateral	bench	Pistol Squat to Box|Single-Leg Box Squat	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_box_pistol_squat	true	true	true	false	
+CAT	elevated-pistol-squat	Elevated Pistol Squat	Unilateral	stable step	Box-Standing Pistol Squat|Deficit Pistol Squat	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_elevated_pistol_squat	true	true	true	false	
+CAT	counterbalance-pistol-squat	Counterbalance Pistol Squat	Unilateral	weight plate	Counterweight Pistol Squat	BODYWEIGHT	REPS_ONLY	false	true	2	4	0	guide_counterbalance_pistol_squat	true	true	true	false	
+CAT	eccentric-pistol-squat	Eccentric Pistol Squat	Unilateral	bodyweight	Negative Pistol Squat	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_eccentric_pistol_squat	true	true	true	false	
+CAT	weighted-pistol-squat	Weighted Pistol Squat	Unilateral	dumbbell or kettlebell	Dumbbell Pistol Squat|Goblet Pistol Squat|Kettlebell Pistol Squat	WEIGHTED_BODYWEIGHT	LOAD_REPS	false	true	2	3	0	guide_weighted_pistol_squat	true	true	true	false	
+CAT	shrimp-squat	Shrimp Squat	Unilateral	bodyweight	Shrimp Pistol	BODYWEIGHT	REPS_ONLY	false	true	2	3	0	guide_shrimp_squat	true	true	true	false	
+CAT	skater-squat	Skater Squat	Unilateral	bodyweight	Single-Leg Skater Squat	BODYWEIGHT	REPS_ONLY	false	true	2	4	0	guide_skater_squat	true	true	true	false	
+CAT	wall-supported-dumbbell-curl	Wall-Supported Dumbbell Curl	Biceps	dumbbells + wall	Wall Curl|Dumbbell Wall Curl|Back-to-Wall Curl|Strict Curl|Strict Dumbbell Curl	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_wall_supported_dumbbell_curl	true	true	false	false	
+CAT	wall-supported-hammer-curl	Wall-Supported Hammer Curl	Biceps	dumbbells + wall	Wall Hammer Curl|Strict Hammer Curl	WEIGHTED	LOAD_REPS	false	true	2	1	0	guide_wall_supported_hammer_curl	true	true	false	false	
+CAT	wall-supported-alternating-dumbbell-curl	Wall-Supported Alternating Dumbbell Curl	Biceps	dumbbells + wall	Alternating Wall Curl|Strict Alternating Curl|Strict Alternating Dumbbell Curl	WEIGHTED	LOAD_REPS	false	true	1	1	0	guide_wall_supported_alternating_dumbbell_curl	true	true	false	false	
+CAT	half-kneeling-hip-flexor-stretch	Half-Kneeling Hip Flexor Stretch	Mobility	bodyweight (mat or pad)	Hip Flexor Stretch|Kneeling Hip Flexor Stretch|Kneeling Lunge Stretch	BODYWEIGHT	DURATION	false	true	0	1	2	guide_hip_flexor	true	false	true	false	
+CAT	seated-figure-four-stretch	Seated Figure-Four Stretch	Mobility	stable chair	Seated Glute Stretch|Chair Figure-Four Stretch|Seated Piriformis Stretch	BODYWEIGHT	DURATION	false	true	0	0	2	guide_seated_glute	true	false	true	false	
+CAT	standing-quad-stretch	Standing Quad Stretch	Mobility	bodyweight (wall or rail for balance)	Standing Quadriceps Stretch|Quad Stretch	BODYWEIGHT	DURATION	false	true	0	0	2	guide_quad_stretch	true	false	true	false	
+CAT	ankle-circles	Ankle Circles	Mobility	bodyweight (wall or rail for balance)	Ankle Rotations|Standing Ankle Circles	BODYWEIGHT	REPS_ONLY	false	true	0	0	2	guide_ankle_circles	true	false	true	false	
+CAT	half-kneeling-ankle-rock	Half-Kneeling Ankle Rock	Mobility	bodyweight (mat; optional wall)	Ankle Rocks|Knee-to-Wall Ankle Mobility|Knee-to-Wall Stretch|Ankle Dorsiflexion Rock	BODYWEIGHT	REPS_ONLY	false	true	0	0	1	guide_ankle_rocks	true	false	true	false	
+CAT	straight-knee-calf-stretch	Straight-Knee Calf Stretch	Mobility	wall	Wall Calf Stretch|Calf Stretch|Gastrocnemius Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_calf_stretch	true	false	true	false	
+CAT	forward-leg-swing	Forward Leg Swing	Mobility	bodyweight (wall or rail for balance)	Leg Swings|Front-to-Back Leg Swing|Forward and Backward Leg Swing	BODYWEIGHT	REPS_ONLY	false	true	0	1	2	guide_leg_swings	true	false	true	false	
+CAT	bodyweight-cossack-squat	Bodyweight Cossack Squat	Mobility	bodyweight	Cossack Squat Mobility|Side-to-Side Cossack Squat	BODYWEIGHT	REPS_ONLY	false	true	2	0	1	guide_bodyweight_cossack_squat	true	false	true	false	
+CAT	bodyweight-tibialis-raise	Bodyweight Tibialis Raise	Calves	wall	Toe Raises|Wall Tibialis Raise|Standing Toe Raise	BODYWEIGHT	REPS_ONLY	false	true	1	0	0	guide_bodyweight_tibialis_raise	true	true	false	false	
+CAT	ninety-ninety-hip-switch	90/90 Hip Switch	Mobility	bodyweight (mat)	90-90 Hip Switch|Hip Switches	BODYWEIGHT	REPS_ONLY	false	true	2	0	0	guide_ninety_ninety_hip_switch	true	false	true	false	
+CAT	standing-hip-cars	Standing Hip CARs	Mobility	bodyweight (+support)	Hip Controlled Articular Rotations|Hip CARs	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_standing_hip_cars	true	false	true	false	
+CAT	pigeon-stretch	Pigeon Stretch	Mobility	bodyweight (mat)	Pigeon Pose	BODYWEIGHT	DURATION	false	true	0	0	2	guide_pigeon_stretch	true	false	true	false	
+CAT	butterfly-stretch	Butterfly Stretch	Mobility	bodyweight	Seated Butterfly|Bound Angle Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_butterfly_stretch	true	false	true	false	
+CAT	supine-figure-four-stretch	Supine Figure-Four Stretch	Mobility	bodyweight (mat)	Lying Glute Stretch|Figure-Four Stretch|Supine Piriformis Stretch	BODYWEIGHT	DURATION	false	true	0	0	2	guide_supine_figure_four_stretch	true	false	true	false	
+CAT	lying-windshield-wipers	Lying Windshield Wipers	Mobility	bodyweight (mat)	Supine Hip Windshield Wipers	BODYWEIGHT	REPS_ONLY	false	true	2	0	0	guide_lying_windshield_wipers	true	false	true	false	
+CAT	bodyweight-good-morning	Bodyweight Good Morning	Mobility	bodyweight	Unloaded Good Morning|Hinge Drill|Hip Hinge Drill	BODYWEIGHT	REPS_ONLY	false	true	2	0	0	guide_bodyweight_good_morning	true	false	true	false	
+CAT	standing-hamstring-stretch	Standing Hamstring Stretch	Mobility	low step (optional)	Elevated Heel Hamstring Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_standing_hamstring_stretch	true	false	true	false	
+CAT	seated-hamstring-stretch	Seated Hamstring Stretch	Mobility	bodyweight (mat)	Seated Forward Fold (one leg)	BODYWEIGHT	DURATION	false	true	0	0	1	guide_seated_hamstring_stretch	true	false	true	false	
+CAT	hamstring-sweep	Hamstring Sweep	Mobility	bodyweight	Hamstring Scoops|Walking Hamstring Sweep	BODYWEIGHT	REPS_ONLY	false	true	2	0	0	guide_hamstring_sweep	true	false	true	false	
+CAT	couch-stretch	Couch Stretch	Mobility	wall or bench + mat	Rear-Foot Elevated Hip Flexor Stretch	BODYWEIGHT	DURATION	false	true	0	0	2	guide_couch_stretch	true	false	true	false	
+CAT	adductor-rockback	Adductor Rockback	Mobility	bodyweight (mat)	Quadruped Adductor Rock|Adductor Rock-Back	BODYWEIGHT	REPS_ONLY	false	true	1	0	1	guide_adductor_rockback	true	false	true	false	
+CAT	frog-stretch	Frog Stretch	Mobility	bodyweight (mat)	Frog Pose	BODYWEIGHT	DURATION	false	true	0	0	1	guide_frog_stretch	true	false	true	false	
+CAT	cat-cow	Cat-Cow	Mobility	bodyweight (mat)	Cat Cow|Cat-Camel|Quadruped Spinal Flexion-Extension	BODYWEIGHT	REPS_ONLY	false	true	2	0	0	guide_cat_cow	true	false	true	false	
+CAT	quadruped-thoracic-rotation	Quadruped Thoracic Rotation	Mobility	bodyweight (mat)	Thoracic Rotation|T-Spine Rotation|Thread the Needle (open)	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_quadruped_thoracic_rotation	true	false	true	false	
+CAT	open-book-rotation	Open Book Rotation	Mobility	bodyweight (mat)	Side-Lying Open Book	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_open_book_rotation	true	false	true	false	
+CAT	childs-pose	Child's Pose	Mobility	bodyweight (mat)	Child Pose|Balasana	BODYWEIGHT	DURATION	false	true	0	0	2	guide_childs_pose	true	false	true	false	
+CAT	supine-spinal-twist	Supine Spinal Twist	Mobility	bodyweight (mat)	Lying Spinal Twist|Supine Twist	BODYWEIGHT	DURATION	false	true	0	0	2	guide_supine_spinal_twist	true	false	true	false	
+CAT	kneeling-thoracic-extension	Kneeling Thoracic Extension	Mobility	bench + mat	Bench T-Spine Extension|Kneeling Bench Lat Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_kneeling_thoracic_extension	true	false	true	false	
+CAT	deep-squat-rotation	Deep Squat Rotation	Mobility	bodyweight	Squat with T-Spine Rotation|Deep Squat Reach	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_deep_squat_rotation	true	false	true	false	
+CAT	deep-squat-hold	Deep Squat Hold	Mobility	Bodyweight	Deep Bodyweight Squat Hold	BODYWEIGHT	DURATION	false	true	0	0	2	guide_deep_squat_hold	true	false	true	false	
+CAT	worlds-greatest-stretch	World's Greatest Stretch	Mobility	bodyweight	Lunge with Rotation and Reach|WGS	BODYWEIGHT	REPS_ONLY	false	true	2	0	1	guide_worlds_greatest_stretch	true	false	true	false	
+CAT	inchworm	Inchworm	Mobility	bodyweight	Inchworms|Walkout	BODYWEIGHT	REPS_ONLY	false	true	2	0	1	guide_inchworm	true	false	true	false	
+CAT	downward-facing-dog	Downward-Facing Dog	Mobility	bodyweight (mat)	Down Dog|Downward Dog	BODYWEIGHT	DURATION	false	true	0	0	3	guide_downward_facing_dog	true	false	true	false	
+CAT	bent-knee-calf-stretch	Bent-Knee Calf Stretch	Mobility	wall	Soleus Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_bent_knee_calf_stretch	true	false	true	false	
+CAT	toe-yoga	Toe Yoga	Mobility	bodyweight	Toe Lifts (big toe / lesser toes)	BODYWEIGHT	REPS_ONLY	false	true	0	0	0	guide_toe_yoga	true	false	true	false	
+CAT	short-foot-exercise	Short Foot Exercise	Mobility	Bodyweight, barefoot on a stable floor	Short Foot|Foot Doming	BODYWEIGHT	DURATION	false	true	0	0	0	guide_short_foot_exercise	true	false	true	false	
+CAT	plantar-fascia-stretch	Plantar Fascia Stretch	Mobility	Stable chair or bench	Toe Extension Stretch|Foot Arch Stretch	BODYWEIGHT	DURATION	false	true	0	0	0	guide_plantar_fascia_stretch	true	false	true	false	
+CAT	ankle-inversion-eversion	Ankle Inversion and Eversion	Mobility	bodyweight (seated)	Ankle Tilts|Ankle In and Out	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_ankle_inversion_eversion	true	false	true	false	
+CAT	arm-circles	Arm Circles	Mobility	bodyweight	Shoulder Circles	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_arm_circles	true	false	true	false	
+CAT	wall-slide	Wall Slide	Mobility	wall	Wall Angels|Scapular Wall Slide	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_wall_slide	true	false	true	false	
+CAT	shoulder-pass-through	Shoulder Pass-Through	Mobility	resistance band (or dowel)	Band Dislocates|Dowel Pass-Through	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_shoulder_pass_through	true	false	true	false	
+CAT	doorway-chest-stretch	Doorway Chest Stretch	Mobility	doorway or upright	Doorway Pec Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_doorway_chest_stretch	true	false	true	false	
+CAT	overhead-lat-stretch	Overhead Lat Stretch	Mobility	Bench and optional mat	Standing Lat Stretch|Side Bend Lat Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_overhead_lat_stretch	true	false	true	false	
+CAT	shoulder-cars	Shoulder CARs	Mobility	bodyweight	Shoulder Controlled Articular Rotations	BODYWEIGHT	REPS_ONLY	false	true	3	1	0	guide_shoulder_cars	true	false	true	false	
+CAT	cross-body-shoulder-stretch	Cross-Body Shoulder Stretch	Mobility	bodyweight	Posterior Shoulder Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_cross_body_shoulder_stretch	true	false	true	false	
+CAT	sleeper-stretch	Sleeper Stretch	Mobility	bodyweight (mat)	Side-Lying Internal Rotation Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_sleeper_stretch	true	false	true	false	
+CAT	wrist-circles	Wrist Circles	Mobility	bodyweight	Wrist Rotations	BODYWEIGHT	REPS_ONLY	false	true	2	0	0	guide_wrist_circles	true	false	true	false	
+CAT	wrist-flexor-stretch	Wrist Flexor Stretch	Mobility	bodyweight	Forearm Flexor Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_wrist_flexor_stretch	true	false	true	false	
+CAT	wrist-extensor-stretch	Wrist Extensor Stretch	Mobility	bodyweight	Forearm Extensor Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_wrist_extensor_stretch	true	false	true	false	
+CAT	neck-rotation	Neck Rotation	Mobility	Stable chair or bench	Controlled Neck Rotations|Neck Turns	BODYWEIGHT	REPS_ONLY	false	true	1	0	0	guide_neck_rotation	true	false	true	false	
+CAT	neck-side-bend	Neck Side Bend	Mobility	bodyweight	Neck Lateral Flexion	BODYWEIGHT	REPS_ONLY	false	true	1	0	0	guide_neck_side_bend	true	false	true	false	
+CAT	chin-tuck	Chin Tuck	Mobility	bodyweight	Chin Tucks|Cervical Retraction	BODYWEIGHT	REPS_ONLY	false	true	0	0	0	guide_chin_tuck	true	false	true	false	
+CAT	upper-trapezius-stretch	Upper Trapezius Stretch	Mobility	Stable chair or bench	Upper Trap Stretch	BODYWEIGHT	DURATION	false	true	0	0	1	guide_upper_trapezius_stretch	true	false	true	false	
+CAT	levator-scapulae-stretch	Levator Scapulae Stretch	Mobility	Stable chair or bench	Levator Stretch	BODYWEIGHT	DURATION	false	true	0	0	0	guide_levator_scapulae_stretch	true	false	true	false	
+CAT	lateral-leg-swing	Lateral Leg Swing	Mobility	rail or wall	Side-to-Side Leg Swings	BODYWEIGHT	REPS_ONLY	false	true	2	0	0	guide_lateral_leg_swing	true	false	true	false	
+CAT	walking-knee-hug	Walking Knee Hug	Mobility	bodyweight	Knee Hugs|Knee-to-Chest Walk	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_walking_knee_hug	true	false	true	false	
+CAT	walking-quad-stretch	Walking Quad Stretch	Mobility	bodyweight	Walking Quad Pull	BODYWEIGHT	REPS_ONLY	false	true	0	0	1	guide_walking_quad_stretch	true	false	true	false	
+CAT	standing-pelvic-circle	Standing Pelvic Circles	Mobility	Bodyweight	Hip Circles	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_standing_pelvic_circle	true	false	true	false	
+CAT	double-elevated-single-leg-hip-thrust	Double-Elevated Single-Leg Hip Thrust	Strength	Stable tall bench and separate low step	Foot-Elevated Single-Leg Hip Thrust|Double-Elevated Unilateral Hip Thrust|Front-Foot-Elevated Single-Leg Hip Thrust	WEIGHTED_BODYWEIGHT	LOAD_REPS	false	true	1	1	0	guide_double_elevated_single_leg_hip_thrust	true	true	false	false	
+CAT	foot-elevated-single-leg-glute-bridge	Foot-Elevated Single-Leg Glute Bridge	Strength	Stable low step and optional mat	Elevated Single-Leg Glute Bridge|Single-Leg Glute Bridge with Foot on Step	WEIGHTED_BODYWEIGHT	LOAD_REPS	false	true	1	1	0	guide_foot_elevated_single_leg_glute_bridge	true	true	false	false	
+CAT	medicine-ball-dead-bug	Medicine Ball Dead Bug	Strength	Light medicine ball and mat	Chest-held Medicine Ball Dead Bug|Med Ball Dead Bug	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_medicine_ball_dead_bug	true	true	false	false	
+CAT	standing-single-arm-staggered-stance-dumbbell-row	Standing Single-Arm Staggered-Stance Dumbbell Row	Strength	One dumbbell and clear floor	Split-Stance One-Arm Dumbbell Row|Single-Arm Staggered Dumbbell Row	WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_standing_single_arm_staggered_stance_dumbbell_row	true	true	false	false	
+CAT	standing-bilateral-staggered-stance-dumbbell-row	Standing Bilateral Staggered-Stance Dumbbell Row	Strength	Two matched dumbbells and clear floor	Split-Stance Two-Dumbbell Row|Two-Arm Staggered Dumbbell Row	WEIGHTED	LOAD_REPS	false	true	2	3	0	guide_standing_bilateral_staggered_stance_dumbbell_row	true	true	false	false	
+CAT	overhead-march	Overhead March	Strength	One compatible overhead equipment configuration and clear floor and ceiling space	Stationary Overhead March|Loaded Overhead March	WEIGHTED	LOAD_REPS	false	true	1	2	0	guide_overhead_march_single_dumbbell	true	true	true	false	
+CAT	jumping-lunge-jump-squat-combination	Jump Squat to Alternating Jump Lunge	Strength	Bodyweight, clear nonslip floor	Squat Jump and Switch-Lunge Combo|Jump Lunge and Jump Squat Combination	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_jumping_lunge_jump_squat_combination	true	true	true	false	
+CAT	q-rope-tall-kneeling-pull	Q-Rope Tall-Kneeling Pull	Q-Rope	Q-Rope, load-rated mount and clear return-strand space, kneeling pad	QRope Tall-Kneeling Pull|Q Rope Tall-Kneeling Pull|Endless Rope Tall-Kneeling Pull	BODYWEIGHT	REPS_ONLY	false	true	1	2	0	guide_q_rope_tall_kneeling_pull	true	true	true	false	
+CAT	q-rope-half-kneeling-diagonal-pull	Q-Rope Half-Kneeling Diagonal Pull	Q-Rope	Q-Rope, load-rated mount and clear return-strand space, kneeling pad	QRope Half-Kneeling Diagonal Pull|Q Rope Half-Kneeling Diagonal Pull|Endless Rope Half-Kneeling Diagonal Pull	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_q_rope_half_kneeling_diagonal_pull	true	true	true	false	
+CAT	q-rope-alternating-hammer-curl	Q-Rope Alternating Hammer Curl	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	QRope Alternating Hammer Curl|Q Rope Alternating Hammer Curl|Endless Rope Alternating Hammer Curl	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_q_rope_alternating_hammer_curl	true	true	true	false	
+CAT	q-rope-alternating-triceps-pressdown	Q-Rope Alternating Triceps Pressdown	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	QRope Alternating Triceps Pressdown|Q Rope Alternating Triceps Pressdown|Endless Rope Alternating Triceps Pressdown	BODYWEIGHT	REPS_ONLY	false	true	1	1	0	guide_q_rope_alternating_triceps_pressdown	true	true	true	false	
+CAT	q-rope-split-stance-chest-press	Q-Rope Split-Stance Chest Press	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	QRope Split-Stance Chest Press|Q Rope Split-Stance Chest Press|Endless Rope Split-Stance Chest Press	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_q_rope_split_stance_chest_press	true	true	true	false	
+CAT	q-rope-low-anchor-squat	Q-Rope Low-Anchor Squat	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	QRope Low-Anchor Squat|Q Rope Low-Anchor Squat|Endless Rope Low-Anchor Squat	BODYWEIGHT	REPS_ONLY	false	true	2	1	0	guide_q_rope_low_anchor_squat	true	true	true	false	
+CAT	q-rope-seated-horizontal-row	Q-Rope Seated Horizontal Row	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	QRope Seated Horizontal Row|Q Rope Seated Horizontal Row|Endless Rope Seated Horizontal Row	BODYWEIGHT	REPS_ONLY	false	true	2	2	0	guide_q_rope_seated_horizontal_row	true	true	true	false	
+CAT	q-rope-squat-hold-row	Q-Rope Squat-Hold Row	Q-Rope	Q-Rope, load-rated mount and clear return-strand space	QRope Squat-Hold Row|Q Rope Squat-Hold Row|Endless Rope Squat-Hold Row	BODYWEIGHT	REPS_ONLY	false	true	3	3	0	guide_q_rope_squat_hold_row	true	true	true	false	
+CAT	a-march	A-march	Mobility	No equipment	A march|A drill march|Sprint march	BODYWEIGHT	DURATION	false	true	2	3	0	guide_a_march	true	false	true	false	
+CAT	a-skip	A-skip	Mobility	No equipment	A skip|Skipping A|A drill skip	BODYWEIGHT	DISTANCE	false	true	2	3	0	guide_a_skip	true	false	true	false	
+CAT	b-skip	B-skip	Mobility	No equipment	B skip|Skipping B|B drill skip	BODYWEIGHT	DISTANCE	false	true	2	3	0	guide_b_skip	true	false	true	false	
+CAT	butt-kicks	Butt kicks	Mobility	No equipment	Heel flicks|Butt kickers|Butt kick drill	BODYWEIGHT	DURATION	false	true	2	3	0	guide_butt_kicks	true	false	true	false	
+CAT	carioca	Carioca	Mobility	No equipment	Grapevine|Carioca drill|Karaoke drill|Lateral crossover	BODYWEIGHT	DISTANCE	false	true	2	3	0	guide_carioca	true	false	true	false	
+CAT	ankling	Ankling	Mobility	No equipment	Ankling drill|Ankle dribbles|Low dribbles	BODYWEIGHT	DISTANCE	false	true	2	2	0	guide_ankling	true	false	true	false	
+CAT	rowing-machine	Rowing machine	Conditioning	Indoor rowing ergometer with a sliding seat, foot straps and a handle	Indoor rowing|Rowing ergometer|Erg row|Rower|Ergometer rowing	BODYWEIGHT	DURATION	false	true	2	5	0	guide_rowing_machine	true	false	true	false	
+DUP_NAMES	0	
+ALIAS_NAME_COLLISIONS	0	
+ALIAS_SHARED	0	
+ASSETS	distinct=369	with_art=382	shared_by_3plus=guide_back_squat:3 ; guide_barbell_lunge:3 ; guide_bodyweight_squat:3
+UNREFERENCED_GUIDE_FILES	8	[guide_calf_raise, guide_march, guide_overhead_march_double_dumbbell, guide_overhead_march_double_kettlebell, guide_overhead_march_single_kettlebell, guide_overhead_march_weight_plate, guide_strides, guide_walk]
