@@ -465,11 +465,17 @@ jobs:
           VERIFIED_HEAD: ${{ github.event.pull_request.head.sha }}
           CAPTURE_BRANCH: ${{ github.head_ref }}
         run: |
-          test "$(git rev-parse HEAD)" = "$VERIFIED_HEAD" || exit 0
           python3 scripts/verify-dream-screenshots.py build/screenshots-api-35
           digest=$(python3 scripts/screenshot-source.py)
-          previous=$(cat docs/screenshots/source.sha256 2>/dev/null || true)
-          if [ "$digest" = "$previous" ]; then exit 0; fi
+          # The branch may have moved on since the tested commit. Notes do not matter; a change that the pictures show does.
+          if [ "$(git rev-parse HEAD)" != "$VERIFIED_HEAD" ]; then
+            git fetch --quiet --no-tags --depth=1 origin "$VERIFIED_HEAD"
+            git worktree add --quiet --detach "$RUNNER_TEMP/tested" "$VERIFIED_HEAD"
+            if [ "$(python3 "$RUNNER_TEMP/tested/scripts/screenshot-source.py")" != "$digest" ]; then
+              echo "::error::The branch changed after the tested commit, in something the pictures show. They were not added. The run of the newer commit makes its own."
+              exit 1
+            fi
+          fi
           mkdir -p docs/screenshots
           cp build/screenshots-api-35/*.png docs/screenshots/
           echo "$digest" > docs/screenshots/source.sha256
@@ -505,7 +511,8 @@ jobs:
     # The only check a branch rule should require. It always runs, asks GitHub what really happened, and judges reused
     # results again. A draft gets another name, so its result can never be mistaken for a finished check.
     name: ${{ github.event.pull_request.draft && 'Draft checks (not a release gate)' || 'Release gate' }}
-    needs: [release-ready, formatting, host-tests, code-check, build, apple]
+    # canonical-screenshots only so that the pictures it adds are there to be found; its own result decides nothing.
+    needs: [release-ready, formatting, host-tests, code-check, build, apple, canonical-screenshots]
     if: always()
     runs-on: ubuntu-latest
     timeout-minutes: 10
@@ -522,9 +529,10 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           PLAN: ${{ needs.release-ready.outputs.plan }}
+          BRANCH: ${{ github.event.pull_request.head.repo.full_name == github.repository && github.head_ref || '' }}
         run: |
           python3 scripts/release-gate.py --repository "$GITHUB_REPOSITORY" --event "$GITHUB_EVENT_NAME" \
-            --run "$GITHUB_RUN_ID" --base "${{ github.event.pull_request.base.sha }}"
+            --run "$GITHUB_RUN_ID" --base "${{ github.event.pull_request.base.sha }}" --branch "$BRANCH"
       - name: Record what Stage 2 would have done
         # Observation only (owner decision, December 2026): it changes nothing and cannot fail the gate.
         if: github.event_name == 'pull_request' && github.event.pull_request.draft == false
@@ -563,7 +571,7 @@ jobs:
       - name: Require complete instructional coverage before publication
         run: |
           # host-tests, required above, checked every guide and picture of this commit.
-          test "$(python3 scripts/screenshot-source.py)" = "$(cat docs/screenshots/source.sha256)"
+          python3 scripts/screenshot-source.py --check
           python3 scripts/verify-dream-screenshots.py docs/screenshots
       - uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4.3.0
         with:

@@ -37,6 +37,8 @@ All 41 findings of [campaign 001](../assurance/campaign-001/FINDINGS.md) were re
 
 ## Before and after
 
+All six pages on both phones, with what is missing: [BEFORE_AND_AFTER.md](BEFORE_AND_AFTER.md).
+
 ![Choosing an exercise, 0.39 and 0.40](images/exercise-choice-before-after.webp)
 ![A run, 0.39 and 0.40; two different invented runs](images/run-before-after.webp)
 
@@ -77,7 +79,7 @@ workflows to one commit, so that run cannot reuse older evidence.
 | 52692373108 | `5174e5955` | **Passed**, every Android job and the gate; iPhone results reused |
 | 52676926793 | `97aa532aa` | Android 9 and 16 passed. Android 15, try 1: all 1,038 tests passed, then `adb root` lost its connection, as in 0.26.1 and 0.28; the upgrade scripts now try again. Try 2: all tests and the update check passed; in the optimised copy one of 1,023 failed (`climbersStartFromTheFirstScreen…`: Home did not show the unfinished climb within 40 s). **Cause not known.** It passed in both plain runs. The test now reports what was on the screen. A second optimised run, 52692364106, passed all 1,023 |
 
-**Open, found on the way (C1-new, low):** `rememberUnfinishedWork` treats a failed read as "nothing unfinished" and reads again only when Home's data changes. One failed read would hide the notice; the climb itself stays saved and opens from Bouldering. It is a possible cause of the failure above, **not a proven one**. The code dates from 0.29. For 0.41: read again after a failure, on both phones, with a test that makes the first read fail.
+**Open, now [OUT-01](../assurance/OUTSTANDING.md):** `rememberUnfinishedWork` treats a failed read as "nothing unfinished" and reads again only when Home's data changes. One failed read would hide the notice; the climb itself stays saved and opens from Bouldering. It is a possible cause of the failure above, **not a proven one**. The code dates from 0.29. For 0.41: read again after a failure, on both phones, with a test that makes the first read fail.
 
 iPhone walk 52672681862: a half-built workout came back after the app was closed, with its notice; exercise chooser, library in Settings, and run cards in light and dark looked right.
 
@@ -88,7 +90,7 @@ For the next release: run the picture tour (`CoachingScreenshotTest`) before mar
 | Checkpoint | State | Notes for whoever continues |
 | --- | --- | --- |
 | A | Done | #124 merged as `1242c7cf0` |
-| B | Done | Came to `main` with #126. #125 is still open and can be closed. `main` still waits for the owner: [two minutes](../assurance/GITHUB_SETTINGS.md) |
+| B | Done | Came to `main` with #126. #125 was closed without merging on 30 December 2026. `main` still waits for the owner: [two minutes](../assurance/GITHUB_SETTINGS.md) |
 | C | Done | This page |
 | D to G | Built and walked on Android | One pull request, #126. Android walks: runs 52643702461, 52647315612, 52650596077. iPhone shared tests with the crash guard: run 52641848515. iPhone pictures come from the release build, so no Mac builds the app twice |
 | H, I | Done | `workout-references`; [ROADMAP.md](ROADMAP.md) |

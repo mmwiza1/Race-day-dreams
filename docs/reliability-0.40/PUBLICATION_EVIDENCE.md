@@ -42,8 +42,7 @@ Each file was downloaded again and matched its checksum. All carry 0.40.0 / 58. 
 | Unfinished climb on Home, once in the optimised tests | **Cause not known** | Passed in the next two optimised runs. See [README](README.md#release-runs) |
 | First publication, run 52704158739 | Process | Stopped before anything was signed or published. `docs/screenshots` still held the 0.39 pictures: the job that adds them does nothing, and says nothing, when the branch has moved on. A notes commit had moved it. PR #127 added the pictures of the verified run, which passed the same check |
 
-**For the next release:** after the full run, push nothing until the picture commit has arrived, or compare `scripts/screenshot-source.py` with `docs/screenshots/source.sha256` before merging.
-Better: let the gate refuse when they differ. That changes a workflow, so it waits for the owner.
+**For the next release:** the gate now checks this before the merge, and notes pushed meanwhile no longer stop the pictures. [Rule](../TESTING_AND_ASSURANCE.md#the-release-pictures).
 
 ## CI efficiency
 

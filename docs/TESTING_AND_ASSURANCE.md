@@ -90,6 +90,20 @@ that must still fit at the largest size. Look on both platforms when the page is
 
 Measurements and reasons: [visual and functional verification](assurance/VISUAL_VERIFICATION.md).
 
+## The release pictures
+
+`docs/screenshots` belongs to a release: the Android 15 job makes it, and the release page shows it. The gate line **Release pictures** says whether it still fits. All other pictures (walks, reports, iPhone review pictures) are
+reusable evidence with their own origin, and are never asked for here.
+
+| What changed | Answer |
+| --- | --- |
+| Notes, storage, imports, recording, iPhone code, tests, scripts, other jobs | Not needed. The pictures stay valid |
+| A page, its words, art or theme, the coaching rules it shows, the picture tour, or the Android job itself | The pictures of this source must be there. The Android 15 job, which such a change needs anyway, makes them, and `canonical-screenshots` adds them |
+| New code of a kind nobody has listed | Counts as visible, until it is added to `NOT_SHOWN` in `scripts/screenshot-source.py` |
+
+No emulator or simulator is ever started for this check. Look yourself with `python3 scripts/screenshot-source.py --check`: it names the changed files and what to do. **It cannot judge looks.** A change to a rule may alter no
+picture and still ask for the set; that costs one short job.
+
 ## When an earlier result counts
 
 `scripts/test-evidence.py` decides for one job at a time. **All** of this must hold:

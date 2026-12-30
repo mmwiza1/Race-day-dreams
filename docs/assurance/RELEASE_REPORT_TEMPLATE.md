@@ -14,6 +14,7 @@ CI efficiency, <version>
 - Full runs: <n>. Failed jobs: <n, min>. Repeated jobs: <n>. Cancelled or never given a machine: <n>
 - Results reused: <check, from which run>
 - Checks left out: <check, reason accepted by the gate>
+- Release pictures: asked for <n> times, <n> not needed, <min> extra (also in OUTSTANDING.md, until five versions after 0.40)
 - Failures by cause: app faults <n>, outdated tests <n>, machines <n>
 - App faults found, and by which check:
 - Stage 2 observation (0.39): <minutes it would save, extra waiting, mistakes>

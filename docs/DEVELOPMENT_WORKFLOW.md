@@ -106,7 +106,8 @@ from the published app, package contents, sizes, checksums and the live download
 **Before a release merge:**
 
 1. Merge `main` into the branch first. If `main` moved in a way that matters, everything is built again.
-2. Let the ready pull request pass. A later commit that changes only documents or screenshots is fine.
+2. Let the ready pull request pass. A later commit that changes only documents or screenshots is fine, also before the picture commit has arrived.
+   The gate's line "Release pictures" must be passed or not needed. Pull before you go on: the pictures come as a commit of their own.
 3. Run the rehearsal: start **Shared Android and iOS checks** on the branch with `rehearse_promotion`. It makes the real decision
    and publishes nothing.
 4. Merge with a clean title and no CI-skip marker.

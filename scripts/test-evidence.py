@@ -54,6 +54,8 @@ HOST_TEST_SOURCES = (r'shared(Domain|Health|Storage|Ui)/src/(jvmTest|androidUnit
 # Release tools: no build or app test reads them. Their own tests run in every plan. release-artifacts.py is stricter.
 RELEASE_TOOLS = (r'scripts/(test-)?(app-version|development-assets|format-code)\.py', r'scripts/sign-distribution-apk\.sh',
                  r'scripts/test-(android-gate|release-tools|screenshot-source|showcase|upgrade-snapshot|ios-ui-scope)\.py',
+                 # Compares pictures with their source, after the tests. The Android job only reads its answer, on main.
+                 r'scripts/screenshot-source\.py',
                  r'config/formatting\.json', r'\.github/(release\.yml|workflows/signing-identity\.yml)',
                  r'scripts/exercise_art(3d|_assets)?/.+', r'tools/widget-preview/.+')
 # Read by the emulator jobs only, the second group by Android 15 only.

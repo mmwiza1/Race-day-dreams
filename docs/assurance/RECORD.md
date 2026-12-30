@@ -9,9 +9,25 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 | Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0**, accepted 29 December 2026 |
 | Published app versions since | **1 of 5** |
 | Assessment | Next after four more published versions |
-| Open deferrals | None |
+| Open | [The one list](OUTSTANDING.md) |
 
 ## Entries
+
+### 30 December 2026 — owner's decisions at the close of 0.40
+
+- **GPS before a public release:** 2 % normally; 2 % while saving power, with 3 % as the provisional limit. Measured courses first, watches second. Continuity, locked screen, honest gaps and no lost runs count as much as distance. Repeated runs on real phones.
+  [Criteria](OUTSTANDING.md#before-any-public-release).
+- **Dream Route:** four improvements kept for later, O-18 to O-21 in [opportunities](OPPORTUNITIES.md). They do not hold up 0.40.
+- **Release pictures check:** watched over the next five published versions. [Table](OUTSTANDING.md#being-watched).
+- **Limits stay:** missing iPhone pictures and unseen charts are not completed visual assurance.
+- **Approved:** pull request #130 may be merged, without an app release. 0.41 waits for the owner's prompt.
+
+### 30 December 2026 — 0.40 approved, with what stays open
+
+- **Decision:** the owner approved 0.40, subject to the outstanding checks. They are now in one list, [OUTSTANDING.md](OUTSTANDING.md).
+- **Required before any public release:** GPS recording on real phones, normally and while saving power (REL-04).
+- **Pull request #125:** closed without merging; everything in it had come to `main` with #126.
+- **Release pictures:** the gate now refuses pictures that are really outdated. [Rule](../TESTING_AND_ASSURANCE.md#the-release-pictures).
 
 ### 30 December 2026 — 0.40.0-test1 published
 

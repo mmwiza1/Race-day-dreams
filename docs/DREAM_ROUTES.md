@@ -24,6 +24,21 @@ No organiser map artwork, logos, sponsor branding, photographs or third-party
 application source were copied. Source hashes, revision IDs, notices and retained
 coordinates are in [dream-route-data](dream-route-data/README.md).
 
+## How a run finds its place on the course
+
+**In short: the lines are real geography, the kilometre positions on them are proportional.**
+
+1. Each course is a chain of real map points, 91 in Tokyo to 1,960 in Paris. It is not a sketch. London is the coarsest: its source has one gap of 1.4 km, drawn straight.
+2. The app measures along that chain and finds the point at *run distance ÷ 42.195 km* of its whole length, between two map points where needed. Every bend in between is drawn. So 10 km follows the streets for 10/42.195 of the course; it is not a bar bent into a shape.
+3. There are **no surveyed kilometre marks** behind it. The drawn chains measure 42.67 to 43.2 km, because of GPS wander, simplification and road centre lines. Spreading that small error evenly means a mark can stand some
+   hundred metres from the official one. The map says it is approximate.
+4. The section starts at a random point that is saved with the run, so it usually does not begin at the start line. Correcting the distance keeps the city and the start where possible.
+5. It shows **one run**, not a journey added up over many runs. A run longer than a marathon fills the course and says how much was left over.
+
+Exact positions would need official kilometre coordinates for each course and permission to use them. Better lines, verified marks, a start at the real start line and a course over many runs are kept for later: [O-18 to O-21](assurance/OPPORTUNITIES.md).
+
+0.40 changed the place of the drawing (its own card), and iPhone shows it for imported and treadmill runs too. It did not change the courses or this calculation, which are older.
+
 ## Progress and presentation
 
 The saved course appears beneath an original atmospheric illustrated city hero.

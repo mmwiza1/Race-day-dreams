@@ -22,3 +22,7 @@ Ideas for later. **None is a defect, and none is authorised work.** Each starts 
 | O-15 | **Assisted pull-up and dip** as their own exercises | A first step towards the first pull-up | Catalogue only. Never as a negative weight | S | Yes, with the next exercises |
 | O-16 | **Ladder on the main lift, and a test set** ("warm up, then your heaviest for 8") | Sessions closer to good gym boards | C1-01 first | M | After 0.41 |
 | O-17 | **Rounds to beat** from the last visit | A clear aim in timed blocks | C1-07 | S | Part of 0.41 |
+| O-18 | **Dream Route from the real start line** (owner), as a choice beside the random section | The first kilometres of the race itself | A setting. Old runs keep their saved start | S | Later; the easiest of the four |
+| O-19 | **Finer course lines** (owner), above all the 1.4 km straight gap in London | A line that follows the streets | A better source with a licence that allows it. Old runs keep their old line | M | Later, before O-20 |
+| O-20 | **Verified kilometres and landmarks** (owner) | Marks where the race really has them | Official or checked positions, with permission. Without them the text stays "approximate" | M | Later, with O-19 |
+| O-21 | **A virtual course over many runs** (owner) | A long aim that grows with every run | O-18. Saved progress, a backup version, and rules for deleted or corrected runs, so that nothing counts twice | L | Later, as its own piece |

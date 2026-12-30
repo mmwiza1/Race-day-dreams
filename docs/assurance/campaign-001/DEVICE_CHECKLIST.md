@@ -1,6 +1,6 @@
 # Checks only a phone can do
 
-For 0.39.0-test1 / 57. **Before you start:** make a complete backup (Settings, Data and storage) and keep it outside the app. If something goes wrong, export diagnostics straight away and note the time.
+For the newest published version, now 0.40.0-test1 / 58. What each line closes: [outstanding](../OUTSTANDING.md). **Before you start:** make a complete backup (Settings, Data and storage) and keep it outside the app. If something goes wrong, export diagnostics straight away and note the time.
 **Checks marked ⚠ delete or replace data.** Do them with throwaway data where you can: a second phone, or a phone where the app holds nothing you want to keep. If you must use your own, first make the complete backup, copy it off the phone, and look at the number of workouts and runs in it.
 Do not post pictures or diagnostics with your own health data in this public repository.
 
@@ -12,7 +12,7 @@ Do not post pictures or diagnostics with your own health data in this public rep
 
 | # | Do | Expect | Keep |
 | ---: | --- | --- | --- |
-| A1 | Install 0.39.0-test1 over the version you have | Same workouts, runs, plan and settings | Version before and after, the number of workouts before and after |
+| A1 | Install the newest version over the version you have | Same workouts, runs, plan and settings | Version before and after, the number of workouts before and after |
 | A2 | Settings, Health: allow runs only, then import | Recent runs once each | A picture of the result; diagnostics if none appear |
 | A3 | Import again | No doubles | The two numbers |
 | A4 ⚠ | Delete one imported run, then import again | It stays away | |
@@ -40,11 +40,16 @@ Do not post pictures or diagnostics with your own health data in this public rep
 
 | # | Do | Expect | Keep |
 | ---: | --- | --- | --- |
-| C1 | An easy run of 20 to 30 minutes, the watch recording too | Distance within 2 to 3 % | Both distances |
+| C1 | An easy run of 20 to 30 minutes, the watch recording too | Distance within 2 % | Both distances |
 | C2 | More than 90 minutes with the screen locked | No gaps in the route | Battery at start and end; picture of the route |
 | C3 | Music, a call and another app during a run | Recording carries on | |
 | C4 | Pause for five minutes, then go on | The pause adds no distance | |
 | C5 | A mixed run and station workout | One part at a time; times right after unlocking | |
+| C6 | **Power saving on from the start:** 30 minutes, screen locked, the watch recording too | A warning before the start. Distance within 2 %, at most 3 %, or the run says that parts are missing. Never invented distance | Both distances; battery at start and end; diagnostics |
+| C7 | **Power saving switched on halfway,** screen locked | The same | The same, and the time you switched it on |
+| C8 | Battery use of the app left at "Optimised", power saving off, 30 minutes | As a normal run | Both distances |
+
+**Best on a measured course,** such as a track; the watch is a second comparison. Repeat them, and note every run. C1, C2 and C6 to C8 are [required before any public release](../OUTSTANDING.md#before-any-public-release).
 
 ### D. Over weeks
 
@@ -70,6 +75,8 @@ paid developer membership is not assumed. If signing does not work, note where i
 | I6 ⚠ | With invented data: make a backup, delete the app, install, restore the **whole history** through the Files window | Everything returns. **This closes the one journey the campaign could not finish on iPhone** | Runs, workouts and climbs before and after |
 | I7 | Largest text; then VoiceOver through one workout | Readable; every button has a name. **Then let VoiceOver read a whole generated running plan while scrolling, ten times: the app must stay open (C1-34)** | Page and button that fail; how many of the ten times it closed |
 | I8 | With a paid membership only: Apple Health, Home and Lock Screen widgets, an update over an older signed copy | Import once, no doubles; widget follows; data kept | |
+| I9 | **Low Power Mode on from the start:** 30 minutes, screen locked | Distance within 2 %, at most 3 %, or the run says that parts are missing | Distance against a watch or known route; battery at start and end |
+| I10 | **Low Power Mode switched on halfway;** and one run of more than 90 minutes in normal mode | As I9, and no gaps. Normal mode: within 2 % | The same |
 
 ## What does not need a phone
 
