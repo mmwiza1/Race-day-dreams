@@ -1,26 +1,10 @@
 {
- "android": [
-  {
-   "name": "gym",
-   "api": 35,
-   "walks": "seed seed-six k041-gym"
-  },
-  {
-   "name": "plan",
-   "api": 35,
-   "walks": "seed k041-plan"
-  }
- ],
+ "android": [],
  "ios": [
   {
-   "name": "gym",
+   "name": "route",
    "device": "iPhone-17",
-   "walks": "k041-gym"
-  },
-  {
-   "name": "plan",
-   "device": "iPhone-17",
-   "walks": "k041-plan k041-run"
+   "walks": "k041-route"
   }
  ]
 }
