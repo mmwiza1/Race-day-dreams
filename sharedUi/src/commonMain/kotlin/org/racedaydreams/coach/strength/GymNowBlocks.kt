@@ -10,9 +10,18 @@ import org.racedaydreams.domain.time.*
 import org.racedaydreams.storage.*
 
 /** Timed blocks, rounds, and runs and stations while a workout is open. */
-class GymNowBlocks internal constructor(private val core: GymNowCore) {
+class GymNowBlocks
+internal constructor(
+    private val core: GymNowCore,
+    private val blockDone: () -> Unit,
+    private val blockStarted: () -> Unit,
+) {
     /** 0.34: starts a block. Its clock is the workout's own active time, so a pause stops it. */
-    fun startBlock(blockId: String) = core.command { core.coordinator.startBlock(blockId) }
+    fun startBlock(blockId: String) =
+        core.command {
+            core.coordinator.startBlock(blockId)
+            blockStarted()
+        }
 
     fun skipBlock(blockId: String) = core.command { core.coordinator.skipBlock(blockId) }
 
@@ -23,6 +32,7 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
                 outcome,
                 enteredWhole(partialRepetitions, "repetitions of the unfinished round"),
             )
+            blockDone()
             core.mutable.update { it.copy(round = null, part = null) }
         }
 
@@ -82,27 +92,33 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
         val execution = core.mutable.value.view?.observed() ?: return null
         val open = execution.openBlock() ?: return null
         val block = execution.prescription()?.structure()?.block(open.blockId) ?: return null
-        return block.slotIds.mapNotNull { id ->
-            execution
-                .slots()
-                .firstOrNull { it.id() == id }
-                ?.let { slot ->
-                    val done =
-                        execution.actualSets().filter { row ->
-                            row.slotId() == id && row.actual().countsAsWorkingSet()
-                        }
-                    RoundEntry(
-                        id,
-                        slot.exercise(),
-                        roundForm(
-                            slot,
-                            done.lastOrNull()?.actual(),
-                            done.size,
-                            core.mutable.value.massUnit,
-                        ),
-                    )
-                }
-        }
+        // 0.41: an exercise at its set limit has left the round; one of a choice stands for it.
+        val due =
+            WorkoutBlocks.due(block, execution.slots(), execution.actualSets()).filterNot {
+                it.finished
+            }
+        return due.map { it.slotId }
+            .mapNotNull { id ->
+                execution
+                    .slots()
+                    .firstOrNull { it.id() == id }
+                    ?.let { slot ->
+                        val done =
+                            execution.actualSets().filter { row ->
+                                row.slotId() == id && row.actual().countsAsWorkingSet()
+                            }
+                        RoundEntry(
+                            id,
+                            slot.exercise(),
+                            roundForm(
+                                slot,
+                                done.lastOrNull()?.actual(),
+                                done.size,
+                                core.mutable.value.massUnit,
+                            ),
+                        )
+                    }
+            }
     }
 
     /**
@@ -168,6 +184,8 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
                         sledIncluded = last?.measures()?.sledIncluded,
                         target = MeasureDraft.of(last?.measures()).target,
                         source = last?.measures()?.distanceSource,
+                        help = MeasureDraft.of(last?.measures()).help,
+                        helpDetail = MeasureDraft.of(last?.measures()).helpDetail,
                     ),
                 setting = last?.setting().orEmpty(),
                 loadBasis = last?.loadBasis()?.name.orEmpty(),
@@ -365,6 +383,35 @@ class GymNowBlocks internal constructor(private val core: GymNowCore) {
                 throw IllegalArgumentException("${row.exercise.name()}: ${wrong.message}")
             },
         )
+
+    /** 0.41: the other exercises the athlete can do instead of [slotId], when it is a choice. */
+    fun otherChoices(slotId: String): List<GymWorkoutDefinition.Slot> {
+        val execution = core.mutable.value.view?.observed() ?: return emptyList()
+        val block =
+            execution.openBlock()?.let { execution.prescription()?.structure()?.block(it.blockId) }
+                ?: return emptyList()
+        val own = execution.slots().filter { it.id() in block.slotIds }
+        val group = own.firstOrNull { it.id() == slotId }?.rule()?.oneOf ?: return emptyList()
+        return own.filter { it.id() != slotId && it.rule()?.oneOf == group }
+    }
+
+    /** 0.41: records this round for another exercise of the same choice. */
+    fun chooseStation(from: String, to: String) {
+        val slot = otherChoices(from).firstOrNull { it.id() == to } ?: return
+        val done =
+            core.mutable.value.view!!.observed()!!.actualSets().filter {
+                it.slotId() == to && it.actual().countsAsWorkingSet()
+            }
+        val entry =
+            RoundEntry(
+                to,
+                slot.exercise(),
+                roundForm(slot, done.lastOrNull()?.actual(), done.size, core.mutable.value.massUnit),
+            )
+        core.mutable.update { state ->
+            state.copy(round = state.round?.map { if (it.slotId == from) entry else it })
+        }
+    }
 
     fun changeRound(entry: RoundEntry) {
         if (core.mutable.value.busy) return

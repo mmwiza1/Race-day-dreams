@@ -99,6 +99,8 @@ class SqliteCoachSnapshotSources(
 
     override fun exerciseChoices() = choices.choices()
 
+    override fun exerciseNames() = choices.names()
+
     override fun exerciseExclusions() = exclusions.exclusions()
 
     override fun acknowledgedPbs() = choices.acknowledged()

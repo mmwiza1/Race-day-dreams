@@ -1,6 +1,7 @@
 package org.racedaydreams.storage
 
 import kotlinx.serialization.json.*
+import org.racedaydreams.domain.strength.Assistance
 import org.racedaydreams.domain.strength.DistanceSource
 import org.racedaydreams.domain.strength.ExerciseConventions
 import org.racedaydreams.domain.strength.SetMeasures
@@ -29,6 +30,7 @@ internal object SetDetailsJson {
             "sledIncluded",
             "targetMetres",
             "distanceSource",
+            "assistance",
         )
 
     fun write(builder: JsonObjectBuilder, set: StrengthSession.SetEntry) {
@@ -46,6 +48,13 @@ internal object SetDetailsJson {
                 also.sledIncluded?.let { put("sledIncluded", it) }
                 also.targetMetres?.let { put("targetMetres", it) }
                 also.distanceSource?.let { put("distanceSource", it.name) }
+                also.assistance?.let { help ->
+                    putJsonObject("assistance") {
+                        put("kind", help.kind.name)
+                        help.kilograms?.let { put("kg", it) }
+                        help.band?.let { put("band", it) }
+                    }
+                }
             }
         }
     }
@@ -74,6 +83,17 @@ internal object SetDetailsJson {
             read("sledIncluded") { it.booleanOrNull },
             read("targetMetres") { it.doubleOrNull },
             also["distanceSource"]?.let { choice<DistanceSource>(it, "distanceSource") },
+            also["assistance"]?.let(::assistance),
+        )
+    }
+
+    private fun assistance(value: JsonElement): Assistance {
+        val row = value as? JsonObject ?: GymStoredJson.invalid("assistance")
+        WorkoutStructureJson.fieldsWith(row, setOf("kg", "band"), "kind")
+        return Assistance(
+            choice<Assistance.Kind>(row.getValue("kind"), "assistance"),
+            if ("kg" in row) GymStoredJson.number(row, "kg") else null,
+            if ("band" in row) GymStoredJson.text(row, "band", 40) else null,
         )
     }
 

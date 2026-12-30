@@ -227,9 +227,20 @@ class CoachingIntelligenceTest {
                     CoachingFixtures.manual(start, 30.0, set.size.toDouble(), 12.0, 8),
                     start,
                 )
-            for ((km, long) in CoachingFixtures.weeks(plan)) if (long > 0 && km > 0)
-            // The share, or a useful 16 km half-marathon long run within 45% of the week.
-            assertTrue(long <= maxOf(km * share, minOf(16.0, km * .45)) + .15, "$set $long of $km")
+            val weeks = CoachingFixtures.weeks(plan)
+            for ((index, week) in weeks.withIndex()) {
+                val (km, long) = week
+                // The share, or a useful 16 km half-marathon long run within 45% of the week. Since
+                // 0.41 it may pass 16 km after the foundation, still within 45% and the phase's
+                // part
+                // of the 19 km ceiling.
+                val useful = if (index < weeks.size / 2) 19.0 * .9 else 19.0
+                if (long > 0 && km > 0)
+                    assertTrue(
+                        long <= maxOf(km * share, minOf(useful, km * .45)) + .15,
+                        "$set $long of $km",
+                    )
+            }
             // Still a meaningful endurance build for a half marathon.
             assertTrue(CoachingFixtures.weeks(plan).maxOf { it.second } >= 15.5)
         }

@@ -13,7 +13,6 @@ import org.racedaydreams.coach.gymExerciseContext
 import org.racedaydreams.coach.strength.*
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.presentation.StrengthPrescriptionText
-import org.racedaydreams.domain.strength.GymRestTimer
 import org.racedaydreams.domain.strength.GymWorkoutDefinition
 import org.racedaydreams.domain.strength.SetDetailsPolicy
 import org.racedaydreams.domain.strength.StrengthExercise
@@ -128,15 +127,7 @@ internal fun AppleGymScreen(
                                     alertError = null
                                     if (!notify || session.reminders.requestPermission()) {
                                         val prefs = model.state.value.restPreferences
-                                        model.restPreferences(
-                                            GymRestTimer.Preferences(
-                                                prefs.defaultSeconds(),
-                                                prefs.suggestAfterSet(),
-                                                notify,
-                                                prefs.vibration(),
-                                                prefs.audio(),
-                                            )
-                                        )
+                                        model.restPreferences(prefs.copy(notifications = notify))
                                     } else alertError = "Notification access is off."
                                 } catch (cancelled: CancellationException) {
                                     throw cancelled
@@ -146,15 +137,24 @@ internal fun AppleGymScreen(
                             }
                         },
                         showVibrationPreference = false,
+                        slot = slot,
+                        onUseTime = model::useTimedSeconds,
+                        cues = state.cues,
+                        onCuesChange = model::saveCues,
                     )
                     alertError?.let { Text(it) }
                 },
                 onGuide = openExercise,
                 onMobility = openRoutine,
-                onCue = { cues ->
-                    // 1057 is the short system "tink"; the silent switch still applies.
-                    if (cues.sound) platform.AudioToolbox.AudioServicesPlaySystemSound(1057u)
-                    if (cues.vibration)
+                onCue = { cues, countdown ->
+                    // 1057 is the short system "tink", 1103 a shorter tick; the silent switch
+                    // still applies. The countdown does not vibrate when it can sound, because
+                    // the system vibration lasts longer than a tick.
+                    if (cues.sound)
+                        platform.AudioToolbox.AudioServicesPlaySystemSound(
+                            if (countdown) 1103u else 1057u
+                        )
+                    if (cues.vibration && !(countdown && cues.sound))
                         platform.AudioToolbox.AudioServicesPlaySystemSound(
                             platform.AudioToolbox.kSystemSoundID_Vibrate
                         )

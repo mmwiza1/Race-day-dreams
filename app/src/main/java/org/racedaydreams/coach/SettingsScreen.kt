@@ -54,6 +54,7 @@ fun SettingsScreen(
     SettingsSection(SettingsCategory.TRAINING, model.settingsSection) {
         SharedPrimaryFocusSettings(state) { model.settings.primaryFocus(it) }
         SharedPreparationSettings(model.preparation, enabled = !state.busy)
+        org.racedaydreams.coach.strength.TrainingPlacesRow(model.trainingPlaces)
         ActionGroup(null) {
             ActionRow("Edit race goal and availability", "Goal, race date and weekly routine") {
                 editGoals()

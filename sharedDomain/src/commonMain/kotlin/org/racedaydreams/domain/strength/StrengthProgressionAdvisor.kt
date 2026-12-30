@@ -93,7 +93,7 @@ object StrengthProgressionAdvisor {
             history.any { s ->
                 s.exercises().any { e ->
                     e.exercise().id() == prescription.exerciseId() &&
-                        e.sets().any { evidence(e.exercise(), it) }
+                        e.sets().any { comparable(e.exercise(), it) }
                 }
             }
         val result = review(prescription, recent)
@@ -115,19 +115,17 @@ object StrengthProgressionAdvisor {
                     compareByDescending<StrengthSession> { it.startedAt() }.thenBy { it.id() }
                 )
         val observations = mutableListOf<List<StrengthSession.SetEntry>>()
-        var configuration: String? = null
+        var configuration: Any? = null
         for (session in sessions) {
             val sets = mutableListOf<StrengthSession.SetEntry>()
             for (block in session.exercises()) if (
                 block.exercise().id() == prescription.exerciseId()
             )
                 for (set in block.sets()) if (
-                    evidence(block.exercise(), set) &&
-                        (observations.isEmpty() && sets.isEmpty() ||
-                            set.configuration() == configuration)
+                    comparable(block.exercise(), set) &&
+                        (observations.isEmpty() && sets.isEmpty() || setup(set) == configuration)
                 ) {
-                    if (observations.isEmpty() && sets.isEmpty())
-                        configuration = set.configuration()
+                    if (observations.isEmpty() && sets.isEmpty()) configuration = setup(set)
                     sets.add(set)
                 }
             if (sets.isNotEmpty()) {
@@ -204,6 +202,13 @@ object StrengthProgressionAdvisor {
                     "Effort was not recorded. Three sessions in a row reached the top of the rep range at the same load, so this rests on repetitions and load only. Keep the load if those sets felt hard."
             // CONSIDER_INCREASE always means an optional load increase; repetition or variation
             // progression keeps the load, so it is HOLD with the next step in its reason.
+            if (load <= 0 && Bands.resists(prescription.exerciseId()))
+                return advice(
+                    Action.HOLD,
+                    "$basis ${Bands.harder(prescription.exerciseId(), latest[0].setting())} This is an option, not a requirement.",
+                    load,
+                    null,
+                )
             if (load <= 0)
                 return advice(
                     Action.HOLD,
@@ -303,7 +308,25 @@ object StrengthProgressionAdvisor {
         !set.warmUp() &&
             !set.dropSet() &&
             set.setting() == null &&
+            // 0.41: a helped set says nothing about the exercise without help.
+            set.measures()?.assistance == null &&
             ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())
+
+    /**
+     * 0.41: a set with a named band is evidence for that band only. The name is never a weight, and
+     * records still leave it out.
+     */
+    internal fun comparable(exercise: StrengthExercise, set: StrengthSession.SetEntry): Boolean =
+        evidence(exercise, set) ||
+            Bands.resists(exercise.id()) &&
+                Bands.name(set) != null &&
+                !set.warmUp() &&
+                !set.dropSet() &&
+                set.measures()?.assistance == null &&
+                ExerciseCatalog.countsTowardsStrengthAnalytics(exercise.id())
+
+    /** Sets are compared only when they used the same equipment and the same band. */
+    internal fun setup(set: StrengthSession.SetEntry): Any = set.configuration() to Bands.name(set)
 
     /** Sessions needed when effort was recorded; one session never establishes progression. */
     const val RECORDED_EFFORT_SESSIONS = 2

@@ -10,7 +10,7 @@ object SessionPlan {
     const val SHORTEST_BLOCK = 60
     private const val STEP = 30
 
-    val PRESET_MINUTES: List<Int> = listOf(20, 30, 45, 60, 75, 90)
+    val PRESET_MINUTES: List<Int> = (10..60 step 5) + listOf(75, 90)
 
     /** A plan that fills less of the chosen time than this says why, however it was made. */
     const val TARGET_PERCENT: Int = 85
@@ -275,24 +275,8 @@ object SessionPlan {
                 "The ${slot.exercise().name()} ladder has ${target.sets()} steps, so the block needs ${target.sets()} rounds."
             }
         if (target == null || target.ladder().isNotEmpty() || target.sets() == sets)
-            return if (slot.supersetGroup() == null) slot
-            else GymWorkoutDefinition.Slot(slot.id(), slot.exercise(), target, null)
-        return GymWorkoutDefinition.Slot(
-            slot.id(),
-            slot.exercise(),
-            GymWorkoutDefinition.Target(
-                sets,
-                target.minimumReps(),
-                target.maximumReps(),
-                target.seconds(),
-                target.metres(),
-                target.effort(),
-                target.restSeconds(),
-                target.referenceLoadKg(),
-                target.calories(),
-            ),
-            null,
-        )
+            return if (slot.supersetGroup() == null) slot else slot.copy(supersetGroup = null)
+        return slot.copy(target = target.copy(sets = sets), supersetGroup = null)
     }
 }
 

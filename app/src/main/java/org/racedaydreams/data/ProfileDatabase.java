@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Owns the local schema. Future versions must supply explicit, non-destructive migrations. */
 final class ProfileDatabase extends SQLiteOpenHelper {
     static final String NAME = "racedaydreams.db";
-    static final int VERSION = 26;
+    static final int VERSION = 27;
     private static ProfileDatabase shared;
 
     /** A shared helper ensures confirmed reset closes every repository's connection pool. */
@@ -75,6 +75,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateTwentyThreeToTwentyFour(db);
         migrateTwentyFourToTwentyFive(db);
         migrateTwentyFiveToTwentySix(db);
+        migrateTwentySixToTwentySeven(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"
@@ -754,10 +755,27 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         // V26_SCHEMA_END
     }
 
+    private static void migrateTwentySixToTwentySeven(SQLiteDatabase db) {
+        // V27_SCHEMA_BEGIN - places, and what a gym timer is for; empty means as before.
+        db.execSQL(
+                "CREATE TABLE training_places (id TEXT PRIMARY KEY NOT NULL,"
+                        + " payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 65536))");
+        db.execSQL(
+                "CREATE TABLE exercise_names (exercise_id TEXT NOT NULL,"
+                        + " name TEXT NOT NULL CHECK(length(name) BETWEEN 1 AND 60),"
+                        + " PRIMARY KEY(exercise_id, name))");
+        db.execSQL("ALTER TABLE gym_rest_preferences ADD COLUMN starts_itself INTEGER");
+        db.execSQL("ALTER TABLE gym_rest_preferences ADD COLUMN ready_seconds INTEGER");
+        db.execSQL("ALTER TABLE gym_rest_preferences ADD COLUMN own_rest INTEGER");
+        db.execSQL("ALTER TABLE gym_rest_timers ADD COLUMN purpose TEXT");
+        db.execSQL("ALTER TABLE gym_rest_timers ADD COLUMN slot_id TEXT");
+        // V27_SCHEMA_END
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Reject unsupported paths before executing any DDL or touching existing rows.
-        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 25)) {
+        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 26)) {
             throw new SQLiteException(
                     "An explicit migration is required from schema "
                             + oldVersion
@@ -789,6 +807,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         if (oldVersion <= 22) migrateTwentyTwoToTwentyThree(db);
         if (oldVersion <= 23) migrateTwentyThreeToTwentyFour(db);
         if (oldVersion <= 24) migrateTwentyFourToTwentyFive(db);
-        migrateTwentyFiveToTwentySix(db);
+        if (oldVersion <= 25) migrateTwentyFiveToTwentySix(db);
+        migrateTwentySixToTwentySeven(db);
     }
 }

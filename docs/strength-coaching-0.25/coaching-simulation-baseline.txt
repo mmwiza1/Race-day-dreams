@@ -14,11 +14,11 @@ settings: goal=GENERAL priority=BALANCED experience=BEGINNER frequency=2 minutes
 
 ## P2 intermediate, three full-body sessions
 settings: goal=MUSCLE priority=STRENGTH_FIRST experience=INTERMEDIATE frequency=3 minutes=60 equipment=[full gym]
-  MONDAY Full body 1: back-squat 2x8-12, bench-press 2x8-12, seated-cable-row 2x8-12, hip-thrust 2x8-12, lat-pulldown 2x8-12, plank 2x30s, overhead-press 2x8-12, single-leg-rdl 2x8-12, dumbbell-curl 2x10-15 | est. 50 min of 60 | model 59 min
-  WEDNESDAY Full body 2: romanian-deadlift 3x8-12, overhead-press 2x8-12, lat-pulldown 2x8-12, split-squat 2x8-12, seated-cable-row 2x8-12, dead-bug 2x10-15, bench-press 2x8-12, hammer-curl 3x10-15 | est. 49 min of 60 | model 59 min
-  FRIDAY Full body 3: back-squat 3x8-12, bench-press 3x8-12, seated-cable-row 2x8-12, hip-thrust 2x8-12, lat-pulldown 2x8-12, side-plank 2x30s, overhead-press 2x8-12, cable-curl 2x10-15 | est. 50 min of 60 | model 58 min
-  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
-  six-week distinct exercises: 15 (back-squat, bench-press, cable-curl, dead-bug, dumbbell-curl, hammer-curl, hip-thrust, lat-pulldown, overhead-press, plank, romanian-deadlift, seated-cable-row, side-plank, single-leg-rdl, split-squat); weekly sessions identical across weeks: false
+  MONDAY Full body 1: back-squat 4x8-12, bench-press 3x8-12, seated-cable-row 2x8-12, hip-thrust 2x8-12, lat-pulldown 2x8-12, plank 2x30s, overhead-press 2x8-12, dumbbell-curl 2x10-15 | est. 53 min of 60 | model 59 min
+  WEDNESDAY Full body 2: romanian-deadlift 4x8-12, overhead-press 3x8-12, lat-pulldown 3x8-12, seated-cable-row 2x8-12, dead-bug 2x10-15, bench-press 2x8-12, hammer-curl 2x10-15 | est. 50 min of 60 | model 58 min
+  FRIDAY Full body 3: back-squat 4x8-12, bench-press 2x8-12, seated-cable-row 2x8-12, hip-thrust 2x8-12, lat-pulldown 2x8-12, side-plank 2x30s, overhead-press 2x8-12, cable-curl 2x10-15 | est. 50 min of 60 | model 58 min
+  six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=NO HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
+  six-week distinct exercises: 13 (back-squat, bench-press, cable-curl, dead-bug, dumbbell-curl, hammer-curl, hip-thrust, lat-pulldown, overhead-press, plank, romanian-deadlift, seated-cable-row, side-plank); weekly sessions identical across weeks: false
   tradeoff: Original planning heuristics: adjust effort and volume to your experience; prescriptions are not actual sets.
 
 ## P3 strength-focused, four sessions
@@ -28,7 +28,7 @@ settings: goal=STRENGTH priority=STRENGTH_FIRST experience=EXPERIENCED frequency
   THURSDAY Upper · vertical emphasis: overhead-press 4x4-6, lat-pulldown 3x5-8, seated-cable-row 3x5-8, bench-press 3x5-8, rear-delt-fly 3x8-12, hammer-curl 3x8-12, rope-pressdown 2x8-12, dead-bug 2x8-12 | est. 73 min of 75 | model 73 min
   FRIDAY Lower · hinge emphasis: romanian-deadlift 4x4-6, split-squat 2x5-8, leg-press 2x5-8, dead-bug 3x8-12, single-leg-calf-raise-bodyweight 3x8-12, banded-clamshell 2x8-12, lying-leg-curl 3x8-12, single-leg-leg-extension 3x8-12 | est. 65 min of 75 | model 73 min
   six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
-  six-week distinct exercises: 26 (back-squat, banded-clamshell, bench-press, dead-bug, dumbbell-curl, hammer-curl, hip-thrust, lat-pulldown, lateral-band-walk, lateral-raise, leg-extension, leg-press, lying-leg-curl, overhead-press, plank, rear-delt-fly, romanian-deadlift, rope-pressdown, seated-cable-row, seated-leg-curl, single-leg-calf-raise-bodyweight, single-leg-leg-extension, single-leg-rdl, split-squat, standing-calf-raise, triceps-pressdown); weekly sessions identical across weeks: true
+  six-week distinct exercises: 26 (back-squat, banded-clamshell, bench-press, dead-bug, dumbbell-curl, hammer-curl, hip-thrust, lat-pulldown, lateral-band-walk, lateral-raise, leg-extension, leg-press, lying-leg-curl, overhead-press, plank, rear-delt-fly, romanian-deadlift, rope-pressdown, seated-cable-row, seated-leg-curl, single-leg-calf-raise-bodyweight, single-leg-leg-extension, single-leg-rdl, split-squat, standing-calf-raise, triceps-pressdown); weekly sessions identical across weeks: false
   tradeoff: Original planning heuristics: adjust effort and volume to your experience; prescriptions are not actual sets.
 
 ## P4 hybrid, three runs and three gym sessions (S1 heavy lower before demanding runs, S4 intervals before lower)
@@ -72,9 +72,9 @@ planned runs (week 1): TUESDAY EASY_RUN, THURSDAY TEMPO_THRESHOLD_RUN, SATURDAY 
 settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 minutes=45 equipment=[bench, dumbbells, resistance bands]
   MONDAY Full body 1: goblet-squat 3x6-10, dumbbell-bench-press 3x6-10, dumbbell-row 2x6-10, hip-thrust 2x6-10, plank 2x30s, tall-kneeling-overhead-press 2x6-10 | est. 40 min of 45 | model 44 min
   WEDNESDAY Full body 2: single-leg-rdl 2x6-10, tall-kneeling-overhead-press 2x6-10, dumbbell-row 2x6-10, split-squat 2x6-10, dead-bug 2x8-12, dumbbell-bench-press 2x6-10 | est. 34 min of 45 | model 43 min
-  FRIDAY Full body 3: goblet-squat 2x6-10, dumbbell-bench-press 2x6-10, dumbbell-row 2x6-10, hip-thrust 2x6-10, side-plank 2x30s, tall-kneeling-overhead-press 2x6-10, glute-bridge 2x8-12 | est. 38 min of 45 | model 44 min
+  FRIDAY Full body 3: goblet-squat 2x6-10, dumbbell-bench-press 2x6-10, dumbbell-row 2x6-10, hip-thrust 2x6-10, side-plank 2x30s, tall-kneeling-overhead-press 2x6-10, banded-glute-bridge 2x8-12 | est. 38 min of 45 | model 44 min
   six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=NO CORE=yes
-  six-week distinct exercises: 11 (dead-bug, dumbbell-bench-press, dumbbell-row, glute-bridge, goblet-squat, hip-thrust, plank, side-plank, single-leg-rdl, split-squat, tall-kneeling-overhead-press); weekly sessions identical across weeks: false
+  six-week distinct exercises: 11 (banded-glute-bridge, dead-bug, dumbbell-bench-press, dumbbell-row, goblet-squat, hip-thrust, plank, side-plank, single-leg-rdl, split-squat, tall-kneeling-overhead-press); weekly sessions identical across weeks: false
   tradeoff: Original planning heuristics: adjust effort and volume to your experience; prescriptions are not actual sets.
   tradeoff: This weekly plan gives less than 4 direct sets to: shoulders (3). Other exercises still train them a little. More time, equipment or another session would add some.
 
@@ -141,13 +141,13 @@ settings: goal=GENERAL priority=BALANCED experience=INTERMEDIATE frequency=3 min
 
 ## P9 gym-only, five sessions, no running
 settings: goal=MUSCLE priority=STRENGTH_FIRST experience=INTERMEDIATE frequency=5 minutes=60 equipment=[full gym]
-  MONDAY Upper · horizontal emphasis: bench-press 3x8-12, seated-cable-row 3x8-12, lat-pulldown 3x8-12, overhead-press 3x8-12, lateral-raise 3x10-15, dumbbell-curl 2x10-15, triceps-pressdown 2x10-15, plank 2x30s | est. 54 min of 60 | model 59 min
-  TUESDAY Lower · squat emphasis: back-squat 2x8-12, hip-thrust 2x8-12, single-leg-rdl 2x8-12, plank 3x30s, standing-calf-raise 3x10-15, lateral-band-walk 2x10-15, leg-extension 3x10-15, seated-leg-curl 3x10-15 | est. 46 min of 60 | model 51 min
-  WEDNESDAY Push: overhead-press 3x8-12, bench-press 3x8-12, dumbbell-fly 3x10-15, rope-pressdown 3x10-15, cable-lateral-raise 2x10-15, dead-bug 3x10-15 | est. 40 min of 60 | model 49 min
-  FRIDAY Pull: lat-pulldown 3x8-12, seated-cable-row 3x8-12, cable-rear-delt-fly 3x10-15, hammer-curl 3x10-15, dead-bug 3x10-15, suitcase-carry 2x30m, banded-row 2x10-15 | est. 44 min of 60 | model 52 min
-  SATURDAY Lower · hinge emphasis: romanian-deadlift 2x8-12, split-squat 2x8-12, leg-press 2x8-12, dead-bug 3x10-15, single-leg-calf-raise-bodyweight 3x10-15, banded-clamshell 2x10-15, single-leg-leg-extension 3x10-15, lying-leg-curl 2x10-15 | est. 44 min of 60 | model 59 min
+  MONDAY Upper · horizontal emphasis: bench-press 4x8-12, seated-cable-row 3x8-12, lat-pulldown 3x8-12, overhead-press 3x8-12, lateral-raise 2x10-15, dumbbell-curl 2x10-15, triceps-pressdown 2x10-15, plank 2x30s | est. 55 min of 60 | model 59 min
+  TUESDAY Lower · squat emphasis: back-squat 4x8-12, hip-thrust 2x8-12, single-leg-rdl 2x8-12, plank 3x30s, standing-calf-raise 3x10-15, leg-extension 3x10-15, seated-leg-curl 3x10-15 | est. 48 min of 60 | model 53 min
+  WEDNESDAY Push: overhead-press 4x8-12, bench-press 3x8-12, dumbbell-fly 3x10-15, rope-pressdown 3x10-15, cable-lateral-raise 2x10-15, dead-bug 3x10-15 | est. 43 min of 60 | model 52 min
+  FRIDAY Pull: lat-pulldown 4x8-12, seated-cable-row 2x8-12, cable-rear-delt-fly 3x10-15, hammer-curl 3x10-15, dead-bug 3x10-15, suitcase-carry 2x30m, banded-row 2x10-15 | est. 44 min of 60 | model 52 min
+  SATURDAY Lower · hinge emphasis: romanian-deadlift 4x8-12, split-squat 2x8-12, leg-press 2x8-12, dead-bug 3x10-15, single-leg-calf-raise-bodyweight 3x10-15, single-leg-leg-extension 3x10-15, lying-leg-curl 2x10-15 | est. 46 min of 60 | model 59 min
   six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
-  six-week distinct exercises: 30 (back-squat, banded-clamshell, banded-row, bench-press, cable-lateral-raise, cable-rear-delt-fly, dead-bug, dumbbell-curl, dumbbell-fly, hammer-curl, hip-thrust, lat-pulldown, lateral-band-walk, lateral-raise, leg-extension, leg-press, lying-leg-curl, overhead-press, plank, romanian-deadlift, rope-pressdown, seated-cable-row, seated-leg-curl, single-leg-calf-raise-bodyweight, single-leg-leg-extension, single-leg-rdl, split-squat, standing-calf-raise, suitcase-carry, triceps-pressdown); weekly sessions identical across weeks: false
+  six-week distinct exercises: 28 (back-squat, banded-row, bench-press, cable-lateral-raise, cable-rear-delt-fly, dead-bug, dumbbell-curl, dumbbell-fly, hammer-curl, hip-thrust, lat-pulldown, lateral-raise, leg-extension, leg-press, lying-leg-curl, overhead-press, plank, romanian-deadlift, rope-pressdown, seated-cable-row, seated-leg-curl, single-leg-calf-raise-bodyweight, single-leg-leg-extension, single-leg-rdl, split-squat, standing-calf-raise, suitcase-carry, triceps-pressdown); weekly sessions identical across weeks: false
   tradeoff: Original planning heuristics: adjust effort and volume to your experience; prescriptions are not actual sets.
 
 
@@ -186,58 +186,60 @@ planned runs (week 1): TUESDAY EASY_RUN, THURSDAY TEMPO_THRESHOLD_RUN
 
 ## P11a eight continuous weeks of logged training, effort not recorded (lighter week expected late in the block)
 settings: goal=STRENGTH priority=STRENGTH_FIRST experience=EXPERIENCED frequency=3 minutes=60 equipment=[full gym]
-  MONDAY Full body 1: back-squat 3x4-6, bench-press 2x5-8, seated-cable-row 2x5-8, hip-thrust 2x5-8, lat-pulldown 2x5-8, plank 2x30s, overhead-press 2x5-8, single-leg-rdl 2x5-8 | est. 59 min of 60 | model 60 min
-  WEDNESDAY Full body 2: romanian-deadlift 2x4-6, overhead-press 2x5-8, lat-pulldown 2x5-8, split-squat 2x5-8, seated-cable-row 2x5-8, dead-bug 2x8-12, bench-press 2x5-8, leg-press 2x5-8 | est. 55 min of 60 | model 58 min
-  FRIDAY Full body 3: back-squat 2x4-6, bench-press 3x5-8, seated-cable-row 2x5-8, hip-thrust 2x5-8, lat-pulldown 2x5-8, side-plank 2x30s, overhead-press 2x5-8, cable-pull-through 2x5-8 | est. 59 min of 60 | model 60 min
+  MONDAY Full body 1: back-squat 4x4-6, bench-press 3x5-8, seated-cable-row 2x5-8, hip-thrust 2x5-8, lat-pulldown 2x5-8, plank 2x30s, overhead-press 2x5-8 | est. 60 min of 60 | model 59 min
+  WEDNESDAY Full body 2: romanian-deadlift 4x4-6, overhead-press 2x5-8, lat-pulldown 2x5-8, split-squat 2x5-8, seated-cable-row 2x5-8, dead-bug 2x8-12, bench-press 2x5-8 | est. 56 min of 60 | model 59 min
+  FRIDAY Full body 3: back-squat 4x4-6, bench-press 2x5-8, seated-cable-row 2x5-8, hip-thrust 2x5-8, lat-pulldown 2x5-8, side-plank 2x30s, overhead-press 2x5-8 | est. 56 min of 60 | model 58 min
   six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
-  six-week distinct exercises: 15 (back-squat, bench-press, cable-pull-through, dead-bug, hammer-curl, hip-thrust, lat-pulldown, leg-press, overhead-press, plank, romanian-deadlift, seated-cable-row, side-plank, single-leg-rdl, split-squat); weekly sessions identical across weeks: false
-  week 1 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 7
+  six-week distinct exercises: 13 (back-squat, bench-press, cable-curl, dead-bug, hammer-curl, hip-thrust, lat-pulldown, overhead-press, plank, romanian-deadlift, seated-cable-row, side-plank, split-squat); weekly sessions identical across weeks: false
+  week 1 MONDAY Full body 1: 17 sets, 6 moderate-or-high lower-body sets, max RPE 7
   week 1 WEDNESDAY Full body 2: 16 sets, 6 moderate-or-high lower-body sets, max RPE 7
-  week 1 FRIDAY Full body 3: 17 sets, 6 moderate-or-high lower-body sets, max RPE 7
-  week 2 MONDAY Full body 1: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 2 WEDNESDAY Full body 2: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 2 FRIDAY Full body 3: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
-  week 3 MONDAY Full body 1: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 3 WEDNESDAY Full body 2: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 3 FRIDAY Full body 3: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
-  week 4 MONDAY Full body 1: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 4 WEDNESDAY Full body 2: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 4 FRIDAY Full body 3: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
-  week 5 MONDAY Full body 1: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 5 WEDNESDAY Full body 2: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 5 FRIDAY Full body 3: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
-  week 6 MONDAY Full body 1: 10 sets, 3 moderate-or-high lower-body sets, max RPE 7
-  week 6 WEDNESDAY Full body 2: 10 sets, 3 moderate-or-high lower-body sets, max RPE 7
-  week 6 FRIDAY Full body 3: 10 sets, 4 moderate-or-high lower-body sets, max RPE 7
+  week 1 FRIDAY Full body 3: 16 sets, 6 moderate-or-high lower-body sets, max RPE 7
+  week 2 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 2 WEDNESDAY Full body 2: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 2 FRIDAY Full body 3: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
+  week 3 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 3 WEDNESDAY Full body 2: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 3 FRIDAY Full body 3: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
+  week 4 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 4 WEDNESDAY Full body 2: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 4 FRIDAY Full body 3: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
+  week 5 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 5 WEDNESDAY Full body 2: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 5 FRIDAY Full body 3: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
+  week 6 MONDAY Full body 1: 11 sets, 5 moderate-or-high lower-body sets, max RPE 7
+  week 6 WEDNESDAY Full body 2: 11 sets, 5 moderate-or-high lower-body sets, max RPE 7
+  week 6 FRIDAY Full body 3: 11 sets, 4 moderate-or-high lower-body sets, max RPE 7
   tradeoff: Original planning heuristics: adjust effort and volume to your experience; prescriptions are not actual sets.
   tradeoff: Week 6 is lighter (one fewer set and a lower effort ceiling) because this programme follows 9 consecutive weeks of logged strength training and the programme itself is demanding. This is a planning choice, not a measurement of fatigue.
+  tradeoff: This weekly plan gives less than 4 direct sets to: shoulders (3). Other exercises still train them a little. More time, equipment or another session would add some.
 
 ## P11b no logged history (no lighter week expected)
 settings: goal=STRENGTH priority=STRENGTH_FIRST experience=EXPERIENCED frequency=3 minutes=60 equipment=[full gym]
-  MONDAY Full body 1: back-squat 3x4-6, bench-press 2x5-8, seated-cable-row 2x5-8, hip-thrust 2x5-8, lat-pulldown 2x5-8, plank 2x30s, overhead-press 2x5-8, single-leg-rdl 2x5-8 | est. 59 min of 60 | model 60 min
-  WEDNESDAY Full body 2: romanian-deadlift 2x4-6, overhead-press 2x5-8, lat-pulldown 2x5-8, split-squat 2x5-8, seated-cable-row 2x5-8, dead-bug 2x8-12, bench-press 2x5-8, leg-press 2x5-8 | est. 55 min of 60 | model 58 min
-  FRIDAY Full body 3: back-squat 2x4-6, bench-press 3x5-8, seated-cable-row 2x5-8, hip-thrust 2x5-8, lat-pulldown 2x5-8, side-plank 2x30s, overhead-press 2x5-8, cable-pull-through 2x5-8 | est. 59 min of 60 | model 60 min
+  MONDAY Full body 1: back-squat 4x4-6, bench-press 3x5-8, seated-cable-row 2x5-8, hip-thrust 2x5-8, lat-pulldown 2x5-8, plank 2x30s, overhead-press 2x5-8 | est. 60 min of 60 | model 59 min
+  WEDNESDAY Full body 2: romanian-deadlift 4x4-6, overhead-press 2x5-8, lat-pulldown 2x5-8, split-squat 2x5-8, seated-cable-row 2x5-8, dead-bug 2x8-12, bench-press 2x5-8 | est. 56 min of 60 | model 59 min
+  FRIDAY Full body 3: back-squat 4x4-6, bench-press 2x5-8, seated-cable-row 2x5-8, hip-thrust 2x5-8, lat-pulldown 2x5-8, side-plank 2x30s, overhead-press 2x5-8 | est. 56 min of 60 | model 58 min
   six-week movement roles: SQUAT=yes HINGE=yes UNILATERAL=yes HORIZONTAL_PUSH=yes VERTICAL_PUSH=yes HORIZONTAL_PULL=yes VERTICAL_PULL=yes CORE=yes
-  six-week distinct exercises: 15 (back-squat, bench-press, cable-pull-through, dead-bug, hammer-curl, hip-thrust, lat-pulldown, leg-press, overhead-press, plank, romanian-deadlift, seated-cable-row, side-plank, single-leg-rdl, split-squat); weekly sessions identical across weeks: false
-  week 1 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 7
+  six-week distinct exercises: 13 (back-squat, bench-press, cable-curl, dead-bug, hammer-curl, hip-thrust, lat-pulldown, overhead-press, plank, romanian-deadlift, seated-cable-row, side-plank, split-squat); weekly sessions identical across weeks: false
+  week 1 MONDAY Full body 1: 17 sets, 6 moderate-or-high lower-body sets, max RPE 7
   week 1 WEDNESDAY Full body 2: 16 sets, 6 moderate-or-high lower-body sets, max RPE 7
-  week 1 FRIDAY Full body 3: 17 sets, 6 moderate-or-high lower-body sets, max RPE 7
-  week 2 MONDAY Full body 1: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 2 WEDNESDAY Full body 2: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 2 FRIDAY Full body 3: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
-  week 3 MONDAY Full body 1: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 3 WEDNESDAY Full body 2: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 3 FRIDAY Full body 3: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
-  week 4 MONDAY Full body 1: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 4 WEDNESDAY Full body 2: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 4 FRIDAY Full body 3: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
-  week 5 MONDAY Full body 1: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 5 WEDNESDAY Full body 2: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 5 FRIDAY Full body 3: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
-  week 6 MONDAY Full body 1: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 6 WEDNESDAY Full body 2: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
-  week 6 FRIDAY Full body 3: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 1 FRIDAY Full body 3: 16 sets, 6 moderate-or-high lower-body sets, max RPE 7
+  week 2 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 2 WEDNESDAY Full body 2: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 2 FRIDAY Full body 3: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
+  week 3 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 3 WEDNESDAY Full body 2: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 3 FRIDAY Full body 3: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
+  week 4 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 4 WEDNESDAY Full body 2: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 4 FRIDAY Full body 3: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
+  week 5 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 5 WEDNESDAY Full body 2: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 5 FRIDAY Full body 3: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
+  week 6 MONDAY Full body 1: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 6 WEDNESDAY Full body 2: 17 sets, 7 moderate-or-high lower-body sets, max RPE 8
+  week 6 FRIDAY Full body 3: 17 sets, 5 moderate-or-high lower-body sets, max RPE 8
   tradeoff: Original planning heuristics: adjust effort and volume to your experience; prescriptions are not actual sets.
+  tradeoff: This weekly plan gives less than 4 direct sets to: shoulders (3). Other exercises still train them a little. More time, equipment or another session would add some.
 
 # Part 2 — Gym Now one-off workouts
 

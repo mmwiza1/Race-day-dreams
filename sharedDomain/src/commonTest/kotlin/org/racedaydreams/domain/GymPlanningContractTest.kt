@@ -84,7 +84,7 @@ class GymPlanningContractTest {
             assertFails { (p.sessions() as MutableList).clear() }
             count++
         }
-        assertEquals(1080, count)
+        assertEquals(GymProgramme.Goal.values().size * 216, count)
     }
 
     @Test

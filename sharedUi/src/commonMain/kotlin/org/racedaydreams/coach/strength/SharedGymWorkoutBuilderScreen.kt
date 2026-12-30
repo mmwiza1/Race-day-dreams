@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
@@ -47,7 +48,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.racedaydreams.coach.ChartHue
+import org.racedaydreams.coach.ClockKeyboard
 import org.racedaydreams.coach.CoachCard
+import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachLoading
 import org.racedaydreams.coach.CoachPage
 import org.racedaydreams.coach.CoachTextInput
@@ -325,6 +328,7 @@ fun SharedGymWorkoutBuilderScreen(
                     .flatMap { session -> session.exercises().map { it.exercise().id() } }
                     .distinct(),
             archived = state.archivedExerciseIds,
+            ownNames = state.exerciseNames,
             excluded = state.excludedExerciseIds,
             error = state.error,
             blockKind =
@@ -386,6 +390,7 @@ fun SharedGymSlotEditor(
     favourites: Set<String>,
     recent: List<String>,
     archived: Set<String>,
+    ownNames: Map<String, List<String>>,
     excluded: Set<String>,
     error: String?,
     formatExercise: (StrengthExercise) -> String,
@@ -415,6 +420,17 @@ fun SharedGymSlotEditor(
         }
     val identity = slot?.id() ?: "new"
     val target = slot?.target()
+    var most by rememberSaveable(identity) { mutableStateOf(target?.mostInSeconds() != null) }
+    var mostIn by
+        rememberSaveable(identity) { mutableStateOf(GymSlotInput.clock(target?.mostInSeconds())) }
+    var within by
+        rememberSaveable(identity) { mutableStateOf(GymSlotInput.clock(target?.withinSeconds())) }
+    var maximumSets by
+        rememberSaveable(identity) {
+            mutableStateOf(slot?.rule()?.maximumSets?.toString().orEmpty())
+        }
+    var optional by rememberSaveable(identity) { mutableStateOf(slot?.rule()?.optional == true) }
+    var oneOf by rememberSaveable(identity) { mutableStateOf(slot?.rule()?.oneOf.orEmpty()) }
     var selectedId by rememberSaveable(identity) { mutableStateOf(slot?.exercise()?.id()) }
     var open by
         rememberSaveable(identity) { mutableStateOf(allowOpen && slot != null && target == null) }
@@ -481,11 +497,12 @@ fun SharedGymSlotEditor(
                             excluded,
                             listOfNotNull(slot?.exercise()?.id()),
                             run = allowExerciseChange,
+                            own = ownNames,
                         )
                     },
                     excluded,
                     onDismiss,
-                    key = exercises,
+                    key = listOf(exercises, ownNames),
                 ) { exercise ->
                     // Different exercises have different loading relationships. No target or
                     // reference moves over merely because they share an equipment type.
@@ -503,6 +520,12 @@ fun SharedGymSlotEditor(
                         reference = ""
                         calories = ""
                         ladder = ""
+                        most = false
+                        mostIn = ""
+                        within = ""
+                        maximumSets = ""
+                        optional = false
+                        oneOf = ""
                         measuredBy = null
                     }
                     selectedId = exercise.id()
@@ -571,6 +594,37 @@ fun SharedGymSlotEditor(
                                     )
                                 val measurement = selected.measurement()
                                 if (measurement.usesReps() && ladder.isBlank()) {
+                                    FlowRow(
+                                        Modifier.selectableGroup().testTag("target-kind"),
+                                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                                    ) {
+                                        listOf(
+                                                false to "A number of repetitions",
+                                                true to "As many as possible in a time",
+                                            )
+                                            .forEach { (value, label) ->
+                                                CoachFilterChip(
+                                                    selected = most == value,
+                                                    onClick = { most = value },
+                                                    label = { Text(label) },
+                                                )
+                                            }
+                                    }
+                                    if (most) {
+                                        GymBuilderField(
+                                            mostIn,
+                                            { mostIn = it },
+                                            "Time · minutes:seconds",
+                                            ClockKeyboard,
+                                        )
+                                        Text(
+                                            "Stop when your form goes, even if time is left. You enter what you did.",
+                                            style = MaterialTheme.typography.bodySmall,
+                                        )
+                                    }
+                                }
+                                if (measurement.usesReps() && ladder.isBlank() && !most) {
                                     GymBuilderField(
                                         minimumReps,
                                         { minimumReps = it },
@@ -584,7 +638,7 @@ fun SharedGymSlotEditor(
                                         KeyboardType.Number,
                                     )
                                 }
-                                if (measurement.usesReps()) {
+                                if (measurement.usesReps() && !most) {
                                     GymBuilderField(
                                         ladder,
                                         { ladder = it },
@@ -625,6 +679,46 @@ fun SharedGymSlotEditor(
                                         else "Distance per set · metres",
                                         KeyboardType.Decimal,
                                     )
+                                if (!measurement.usesDuration() && !most)
+                                    GymBuilderField(
+                                        within,
+                                        { within = it },
+                                        "Finish within · minutes:seconds, optional",
+                                        ClockKeyboard,
+                                    )
+                                if (inBlock) {
+                                    if (blockKind != WorkoutBlock.Kind.ROUNDS)
+                                        GymBuilderField(
+                                            maximumSets,
+                                            { maximumSets = it },
+                                            "Stop after this many sets · optional",
+                                            KeyboardType.Number,
+                                        )
+                                    GymBuilderField(
+                                        oneOf,
+                                        { oneOf = it },
+                                        "Choice group · optional",
+                                        KeyboardType.Text,
+                                    )
+                                    Text(
+                                        "Give two exercises the same group name to do only one of them.",
+                                        style = MaterialTheme.typography.bodySmall,
+                                    )
+                                }
+                                Row(Modifier.fillMaxWidth()) {
+                                    Checkbox(
+                                        checked = optional,
+                                        onCheckedChange = { optional = it },
+                                        modifier =
+                                            Modifier.semantics {
+                                                contentDescription = "Optional exercise"
+                                            },
+                                    )
+                                    Text(
+                                        "Optional exercise: leaving it out is not missed work",
+                                        Modifier.weight(1f).padding(top = 12.dp),
+                                    )
+                                }
                                 Text(
                                     "Intensity guidance · optional",
                                     style = MaterialTheme.typography.titleMedium,
@@ -710,7 +804,12 @@ fun SharedGymSlotEditor(
                                             rest,
                                             referenceKilogramsText(reference, massUnit),
                                             calories,
-                                            ladder,
+                                            if (most) "" else ladder,
+                                            if (most) mostIn.ifBlank { "0" } else "",
+                                            within,
+                                            if (inBlock) maximumSets else "",
+                                            optional,
+                                            if (inBlock) oneOf else "",
                                         ),
                                     )
                                 },

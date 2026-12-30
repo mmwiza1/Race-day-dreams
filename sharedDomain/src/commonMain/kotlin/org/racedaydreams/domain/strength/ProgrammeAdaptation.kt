@@ -33,6 +33,9 @@ internal object ProgrammeAdaptation {
     const val REBUILD_GAP_DAYS: Long = 21
     const val LONG_BREAK_DAYS: Long = 56
     const val CONTINUOUS_WEEKS: Int = 6
+
+    /** 0.41: weeks without an easier one before a demanding block ends with one. Our choice. */
+    const val EASE_AFTER_WEEKS: Int = 8
     const val HIGH_EFFORT_RPE: Double = 8.5
     const val HIGH_EFFORT_SETS: Int = 6
     const val SUSTAINED_EFFORT_RPE: Double = 7.5
@@ -102,6 +105,8 @@ internal object ProgrammeAdaptation {
         races: List<LocalDate>,
         start: LocalDate,
         weeks: Int,
+        /** 0.41: the last week of each development block that another one follows. */
+        blockEnds: List<Int> = emptyList(),
     ): WeekAdjustments {
         val byWeek = mutableMapOf<Int, WeekKind>()
         val notes = mutableListOf<String>()
@@ -156,6 +161,32 @@ internal object ProgrammeAdaptation {
                 }
             }
         }
+        // 0.41: a programme of months only had the lighter week above. Demanding ones may now also
+        // end a block with one, after at least two months without. Comfortable training does not.
+        val eased = mutableListOf<Int>()
+        if (demandingBlock(settings))
+            for (week in blockEnds) {
+                val monday = start.plusWeeks(week.toLong()).toEpochDay()
+                // A race eases the weeks around it by itself.
+                val race =
+                    races
+                        .map { ((it.toEpochDay() - start.toEpochDay()).floorDiv(7L)).toInt() }
+                        .filter { it <= week }
+                        .maxOrNull()
+                val last =
+                    listOfNotNull(byWeek.keys.filter { it < week }.maxOrNull(), race).maxOrNull()
+                val since = if (last == null) week + 1 + history.continuousWeeks else week - last
+                if (
+                    since < EASE_AFTER_WEEKS ||
+                        races.any { it.toEpochDay() in monday - 7..monday + 13 }
+                )
+                    continue
+                byWeek[week] = WeekKind.LIGHTER
+                eased += week + 1
+            }
+        if (eased.isNotEmpty())
+            notes +=
+                "Week${if (eased.size > 1) "s" else ""} ${eased.joinToString(" and ")} ${if (eased.size > 1) "are" else "is"} lighter (one fewer set and a lower effort ceiling) before the next block, because this programme is demanding and two months would pass without an easier week. This is a planning choice, not a measurement of fatigue."
         return WeekAdjustments(byWeek, notes)
     }
 

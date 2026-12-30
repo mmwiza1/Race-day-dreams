@@ -99,12 +99,18 @@ object ExerciseAnalytics {
 
     private const val NOT_RECORDED = "not-recorded"
 
+    /** 0.41: each kind of help is its own view, never mixed with the exercise without help. */
+    private const val HELP = "help "
+
     private fun variantOf(fact: StrengthSetFacts.SetFact): Triple<String, String?, Boolean> {
         val id = fact.exercise.id()
         if (ExerciseConfigurations.of(id).isNotEmpty()) {
             val configuration =
                 fact.configuration?.takeIf { ExerciseConfigurations.find(id, it) != null }
             return Triple(configuration ?: NOT_RECORDED, configuration, false)
+        }
+        fact.set.measures()?.assistance?.let {
+            return Triple(HELP + it.identity().words(), null, false)
         }
         return when (fact.loadBasis) {
             StrengthSetFacts.LoadBasis.AS_RECORDED -> Triple("as-recorded", null, true)
@@ -120,13 +126,19 @@ object ExerciseAnalytics {
             "each" ->
                 if (StrengthSetFacts.implementsPerRepetition(exerciseId, null) == 2) "Each weight"
                 else "One weight"
-            "whole" -> "Whole load"
-            else -> ExerciseConfigurations.find(exerciseId, variant)?.label ?: variant
+            "whole" ->
+                if (ExerciseMeasurements.canBeAssisted(exerciseId)) "Without help" else "Whole load"
+            else ->
+                if (variant.startsWith(HELP))
+                    variant.removePrefix(HELP).replaceFirstChar { it.uppercase() }
+                else ExerciseConfigurations.find(exerciseId, variant)?.label ?: variant
         }
 
     private fun matches(key: StrengthRecords.Key, variant: Variant): Boolean {
         if (variant.configuration != null || variant.id == NOT_RECORDED)
             return key.configuration() == variant.configuration
+        val help = key.assistance()?.let { HELP + it.words() }
+        if (help != null || variant.id.startsWith(HELP)) return help == variant.id
         return when (variant.id) {
             "as-recorded" -> key.loadBasis() == StrengthSetFacts.LoadBasis.AS_RECORDED
             "each" -> key.loadBasis() == StrengthSetFacts.LoadBasis.EACH_IMPLEMENT
@@ -217,6 +229,7 @@ object ExerciseAnalytics {
                 }
                 .sortedWith(
                     compareBy<Variant> { it.asRecorded || it.id == NOT_RECORDED }
+                        .thenBy { it.id.startsWith(HELP) }
                         .thenBy {
                             order.indexOf(it.id).let { i -> if (i < 0) Int.MAX_VALUE else i }
                         }

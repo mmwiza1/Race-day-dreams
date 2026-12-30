@@ -53,6 +53,21 @@ object ExerciseMetadataCatalog {
                     ),
                 )
         }
+        for ((id, existing) in out.toMap()) {
+            val bands = Bands.suiting(id)
+            val belt = LoadedBodyweight.setups[id].orEmpty()
+            if (bands.isEmpty() && belt.isEmpty()) continue
+            out[id] =
+                ExerciseMetadata(
+                    id,
+                    existing.primaryRole(),
+                    existing.roles(),
+                    existing.primaryAreas(),
+                    existing.secondaryAreas(),
+                    existing.suitability(),
+                    EquipmentRequirement(existing.equipment().alternatives() + belt, bands),
+                )
+        }
         val canonicalIds = ExerciseCatalog.definitions().map { it.exercise().id() }.toSet()
         check(canonicalIds == out.keys) {
             "Exercise metadata mismatch; missing=${(canonicalIds - out.keys).sorted()}, extra=${(out.keys - canonicalIds).sorted()}"

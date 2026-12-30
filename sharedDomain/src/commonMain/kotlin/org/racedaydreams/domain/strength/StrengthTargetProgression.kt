@@ -115,6 +115,13 @@ object StrengthTargetProgression {
                 null,
                 emptyList(),
             )
+        if (target?.mostInSeconds() != null)
+            return Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                "The time stays the same, so your results can be compared. Progress is more good repetitions in it.",
+                null,
+                emptyList(),
+            )
         val canonical = ExerciseCatalog.definition(exercise.id())
         if (
             target == null ||
@@ -136,7 +143,7 @@ object StrengthTargetProgression {
                 )
         val evidence = mutableListOf<Evidence>()
         val seen = mutableSetOf<String>()
-        var configuration: String? = null
+        var configuration: Any? = null
         for (session in recent) {
             if (
                 session
@@ -156,11 +163,12 @@ object StrengthTargetProgression {
                     block.exercise().mode() == exercise.mode()
             )
                 for (set in block.sets()) if (
-                    StrengthProgressionAdvisor.evidence(block.exercise(), set) &&
+                    StrengthProgressionAdvisor.comparable(block.exercise(), set) &&
                         (evidence.isEmpty() && sets.isEmpty() ||
-                            set.configuration() == configuration)
+                            StrengthProgressionAdvisor.setup(set) == configuration)
                 ) {
-                    if (evidence.isEmpty() && sets.isEmpty()) configuration = set.configuration()
+                    if (evidence.isEmpty() && sets.isEmpty())
+                        configuration = StrengthProgressionAdvisor.setup(set)
                     sets.add(set)
                 }
             if (sets.isNotEmpty()) evidence.add(Evidence(session, sets))
@@ -232,7 +240,8 @@ object StrengthTargetProgression {
         if (!withEffort && !withoutEffort)
             return Advice(
                 StrengthProgressionAdvisor.Action.HOLD,
-                "Two recent comparable sessions at the top of the task with recorded effort, or three without recorded effort, are needed. Missing effort is not assumed to be easy.",
+                "Two recent comparable sessions at the top of the task with recorded effort, or three without recorded effort, are needed. Missing effort is not assumed to be easy." +
+                    (StrengthGoalCoaching.levelNote(exercise, history, asOf)?.let { " $it" } ?: ""),
                 null,
                 ids,
             )
@@ -303,21 +312,19 @@ object StrengthTargetProgression {
             return Advice(
                 established.action(),
                 established.reason(),
-                GymWorkoutDefinition.Target(
-                    target.sets(),
-                    target.minimumReps(),
-                    target.maximumReps(),
-                    null,
-                    null,
-                    effort,
-                    target.restSeconds(),
-                    established.suggestedKilograms(),
-                ),
+                target.copy(referenceLoadKg = established.suggestedKilograms()),
                 ids,
             )
         }
         var low = target.minimumReps()
         var high = target.maximumReps()
+        if (Bands.resists(exercise.id()) && high != null && high >= Bands.ENOUGH)
+            return Advice(
+                StrengthProgressionAdvisor.Action.HOLD,
+                "Every set reached $high repetitions. ${Bands.harder(exercise.id(), latest[0].setting())}",
+                null,
+                ids,
+            )
         var seconds = target.seconds()
         var metres = target.metres()
         if (high != null && high < 500) {
@@ -345,15 +352,12 @@ object StrengthTargetProgression {
                 "Two recent exact-exercise sessions reached the intended task at recorded effort. A small rep/time/distance increase at the same proven load is optional; do not assume added load is equivalent."
             else
                 "Effort was not recorded. Three recent exact-exercise sessions reached the intended task, so a small rep/time/distance increase at the same load is optional, based on the task alone. Keep the target if those sets felt hard.",
-            GymWorkoutDefinition.Target(
-                target.sets(),
-                low,
-                high,
-                seconds,
-                metres,
-                effort,
-                target.restSeconds(),
-                reference,
+            target.copy(
+                minimumReps = low,
+                maximumReps = high,
+                seconds = seconds,
+                metres = metres,
+                referenceLoadKg = reference,
             ),
             ids,
         )

@@ -94,6 +94,8 @@ data class CoachUiState(
         List<org.racedaydreams.domain.strength.ExerciseExclusionRepository.Exclusion> =
         emptyList(),
     val exerciseChoices: List<org.racedaydreams.storage.SqliteStrengthChoices.Choice> = emptyList(),
+    /** 0.41: the athlete's own names for exercises, by exercise. */
+    val exerciseNames: Map<String, List<String>> = emptyMap(),
     val acknowledgedPbs: Set<String> = emptySet(),
     val workoutDecisions: List<WorkoutDecision> = emptyList(),
     val weeklyReview: WeeklyCoaching.Review? = null,

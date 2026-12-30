@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.strength
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.coaching.Immutable
 
@@ -309,6 +310,8 @@ data class BlockClock(
     val elapsedMillis: Long,
     /** The exercise this interval is for, when intervals take turns. */
     val slotId: String?,
+    /** 0.41: every exercise the athlete can choose from for this turn; [slotId] is the first. */
+    val choices: List<String> = listOfNotNull(slotId),
 ) {
     enum class Phase {
         WORK,
@@ -317,8 +320,33 @@ data class BlockClock(
     }
 
     companion object {
+        /**
+         * 0.41: when this block changes next, each with how it stands then, soonest first; the last
+         * is the end of its time. For signals planned ahead, such as on a locked phone.
+         */
+        fun changes(
+            block: WorkoutBlock,
+            elapsedMillis: Long,
+            adjustmentSeconds: Int = 0,
+            slots: List<GymWorkoutDefinition.Slot> = emptyList(),
+        ): List<Pair<Long, BlockClock>> = buildList {
+            var now = at(block, elapsedMillis, adjustmentSeconds, slots)
+            var wait = 0L
+            while (now.phase != Phase.TIME_UP) {
+                wait += now.remainingMillis ?: break
+                now = at(block, elapsedMillis + wait, adjustmentSeconds, slots)
+                add(wait to now)
+            }
+        }
+
         @JvmStatic
-        fun at(block: WorkoutBlock, elapsedMillis: Long, adjustmentSeconds: Int = 0): BlockClock {
+        @JvmOverloads
+        fun at(
+            block: WorkoutBlock,
+            elapsedMillis: Long,
+            adjustmentSeconds: Int = 0,
+            slots: List<GymWorkoutDefinition.Slot> = emptyList(),
+        ): BlockClock {
             val elapsed = elapsedMillis.coerceAtLeast(0)
             val length =
                 (block.fixedSeconds() ?: block.seconds.takeIf { block.kind.clocked() })?.let {
@@ -335,11 +363,9 @@ data class BlockClock(
                 else 0L
             val interval = (elapsed / (work + rest)).toInt()
             val within = elapsed % (work + rest)
-            val turns = block.kind == WorkoutBlock.Kind.INTERVALS || block.alternating
-            val slot =
-                if (turns && block.slotIds.isNotEmpty())
-                    block.slotIds[interval % block.slotIds.size]
-                else null
+            val turn =
+                if (WorkoutBlocks.takesTurns(block)) WorkoutBlocks.turn(block, slots, interval)
+                else emptyList()
             val phaseLeft = if (within < work) work - within else work + rest - within
             return BlockClock(
                 if (within < work) Phase.WORK else Phase.REST,
@@ -347,7 +373,8 @@ data class BlockClock(
                 minOf(phaseLeft, left!!),
                 left,
                 elapsed,
-                slot,
+                turn.firstOrNull(),
+                turn,
             )
         }
     }
@@ -355,20 +382,109 @@ data class BlockClock(
 
 /** 0.34: rules shared by the live workout and its history. */
 object WorkoutBlocks {
-    /** The next exercise of a circuit: the first one with the fewest efforts, in order. */
+    /** True when each interval belongs to one exercise. */
     @JvmStatic
-    fun nextStation(block: WorkoutBlock, sets: List<GymExecutionSet>): String? {
-        if (block.slotIds.isEmpty()) return null
-        fun done(id: String) = sets.count { it.slotId() == id && it.actual().countsAsWorkingSet() }
-        return block.slotIds.minByOrNull(::done)
+    fun takesTurns(block: WorkoutBlock): Boolean =
+        block.kind == WorkoutBlock.Kind.INTERVALS || block.alternating
+
+    /**
+     * 0.41: the exercise of [interval], or all of a choice. An exercise that has had its sets gives
+     * its turns to the others; when all have, the rest of the block is free and this is empty. It
+     * follows from the plan alone, so a restart or an unanswered interval cannot change it.
+     */
+    @JvmStatic
+    fun turn(
+        block: WorkoutBlock,
+        slots: List<GymWorkoutDefinition.Slot>,
+        interval: Int,
+    ): List<String> {
+        val rules = slots.associate { it.id() to it.rule() }
+        val stations = stations(block, rules)
+        if (stations.isEmpty()) return emptyList()
+        val most = stations.map { ids -> ids.mapNotNull { rules[it]?.maximumSets }.maxOrNull() }
+        if (most.all { it == null }) return stations[interval % stations.size]
+        val taken = IntArray(stations.size)
+        var next = -1
+        repeat(interval + 1) {
+            next =
+                (1..stations.size)
+                    .map { (next + it) % stations.size }
+                    .firstOrNull { most[it] == null || taken[it] < most[it]!! }
+                    ?: return emptyList()
+            taken[next]++
+        }
+        return stations[next]
     }
 
-    /** Efforts recorded for every exercise of the block, which is what a whole round means. */
+    /** The exercises of a block, with those that are one choice together. */
+    private fun stations(
+        block: WorkoutBlock,
+        rules: Map<String, GymWorkoutDefinition.SlotRule?>,
+    ): List<List<String>> =
+        block.slotIds
+            .groupBy { id -> rules[id]?.oneOf?.let { "choice $it" } ?: "exercise $id" }
+            .values
+            .toList()
+
+    /**
+     * 0.41: what one round of the block still holds, in order. Exercises that are a choice count as
+     * one, shown by the one done last. An exercise at its set limit is finished, so it is left out.
+     */
     @JvmStatic
-    fun recordedRounds(block: WorkoutBlock, sets: List<GymExecutionSet>): Int =
-        block.slotIds.minOfOrNull { id ->
-            sets.count { it.slotId() == id && it.actual().countsAsWorkingSet() }
-        } ?: 0
+    fun due(
+        block: WorkoutBlock,
+        slots: List<GymWorkoutDefinition.Slot>,
+        sets: List<GymExecutionSet>,
+    ): List<Due> {
+        val working = sets.filter { it.actual().countsAsWorkingSet() }
+        val rules = slots.associate { it.id() to it.rule() }
+        return stations(block, rules).map { ids ->
+            val own = working.filter { it.slotId() in ids }
+            val shown = own.lastOrNull()?.slotId() ?: ids.first()
+            Due(
+                shown,
+                own.size,
+                ids.mapNotNull { rules[it]?.maximumSets }.maxOrNull(),
+                ids.all { rules[it]?.optional == true },
+            )
+        }
+    }
+
+    data class Due(
+        val slotId: String,
+        val done: Int,
+        val maximumSets: Int?,
+        val optional: Boolean,
+    ) {
+        val finished: Boolean
+            get() = maximumSets != null && done >= maximumSets
+    }
+
+    /** The next exercise of a circuit: the first one with the fewest efforts, in order. */
+    @JvmStatic
+    @JvmOverloads
+    fun nextStation(
+        block: WorkoutBlock,
+        sets: List<GymExecutionSet>,
+        slots: List<GymWorkoutDefinition.Slot> = emptyList(),
+    ): String? = due(block, slots, sets).filterNot { it.finished }.minByOrNull { it.done }?.slotId
+
+    /**
+     * Efforts recorded for every exercise of the block, which is what a whole round means. An
+     * optional or finished exercise never holds a round back.
+     */
+    @JvmStatic
+    @JvmOverloads
+    fun recordedRounds(
+        block: WorkoutBlock,
+        sets: List<GymExecutionSet>,
+        slots: List<GymWorkoutDefinition.Slot> = emptyList(),
+    ): Int {
+        val due = due(block, slots, sets)
+        return (due.filterNot { it.finished || it.optional }.minOfOrNull { it.done })
+            ?: due.maxOfOrNull { it.done }
+            ?: 0
+    }
 
     /** True when prescribed work of [block] was not done. */
     @JvmStatic

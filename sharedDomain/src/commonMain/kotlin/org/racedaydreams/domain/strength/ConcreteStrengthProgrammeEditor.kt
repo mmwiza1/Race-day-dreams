@@ -77,7 +77,8 @@ object ConcreteStrengthProgrammeEditor {
                 workoutId !in protectedIds &&
                 context.goal() == programme.settings().goal() &&
                 context.experience() == programme.settings().experience() &&
-                context.availableEquipment() == programme.settings().equipment()
+                context.availableEquipment() ==
+                    programme.settings().on(selected.date().getDayOfWeek()).equipment()
         ) {
             "Review a retained, uncompleted future exercise using this programme's context."
         }

@@ -30,6 +30,7 @@ data class ProgrammeAuthoringState(
     val exercises: List<StrengthExercise> = emptyList(),
     val customExercises: Map<String, CustomStrengthExercise> = emptyMap(),
     val favourites: Set<String> = emptySet(),
+    val ownNames: Map<String, List<String>> = emptyMap(),
     val recent: List<String> = emptyList(),
     val archived: Set<String> = emptySet(),
     val excluded: Set<String> = emptySet(),
@@ -74,6 +75,7 @@ class SharedStrengthProgrammeCoordinator(
             favourites =
                 user.filter { it.favourite() && !it.archived() }.map { it.exerciseId() }.toSet(),
             archived = user.filter { it.archived() }.map { it.exerciseId() }.toSet(),
+            ownNames = choices.names(),
             excluded = exclusions.exclusions().map { it.exerciseId() }.toSet(),
             recent =
                 recentActual(10)
@@ -317,14 +319,7 @@ class SharedStrengthProgrammeCoordinator(
             val rows = day.slots().toMutableList()
             val index = rows.indexOfFirst { old -> old.id() == slot.id() }
             if (index < 0) rows.add(slot)
-            else
-                rows[index] =
-                    GymWorkoutDefinition.Slot(
-                        slot.id(),
-                        slot.exercise(),
-                        slot.target(),
-                        rows[index].supersetGroup(),
-                    )
+            else rows[index] = slot.copy(supersetGroup = rows[index].supersetGroup())
             it.replaceDay(
                 blockId,
                 StrengthProgrammeDraft.Day(day.id(), day.weekday(), day.title(), rows, day.notes()),

@@ -153,13 +153,7 @@ object RecoveryProgrammeProposal {
                         block != null && block.kind != WorkoutBlock.Kind.SETS && !inRounds(block)
                 )
                     slot
-                else
-                    GymWorkoutDefinition.Slot(
-                        slot.id(),
-                        slot.exercise(),
-                        slot.target()!!.oneSetFewer(),
-                        slot.supersetGroup(),
-                    )
+                else slot.copy(target = slot.target()!!.oneSetFewer())
             }
         return (slots to structure).takeIf {
             slots != definition.slots() || structure != definition.structure()

@@ -99,6 +99,7 @@ data class WorkoutHistoryFilter(
                                 emptySet(),
                                 emptyList(),
                                 emptySet(),
+                                state.exerciseNames,
                             )
                             .mapTo(HashSet()) { it.id() }
                 state.strengthSessions.filter { session ->

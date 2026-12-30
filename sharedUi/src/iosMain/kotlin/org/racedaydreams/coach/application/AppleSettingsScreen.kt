@@ -220,6 +220,7 @@ fun AppleSettingsScreen(
                 session.services.preparation,
                 enabled = !state.busy,
             )
+            org.racedaydreams.coach.strength.TrainingPlacesRow(session.services.trainingPlaces)
             training()
             AppleScheduleSettings(session.runningSupport)
             AppleDreamSettings(session.runningSupport)

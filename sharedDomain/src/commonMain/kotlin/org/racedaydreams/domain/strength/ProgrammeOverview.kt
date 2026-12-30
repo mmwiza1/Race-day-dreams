@@ -60,13 +60,15 @@ data class ProgrammeOverview(
                 }
             val counts =
                 ids.groupBy { it.id() }.filterKeys(ExerciseCatalog::countsTowardsStrengthAnalytics)
-            val available = programme.settings().equipment()
+            val available = programme.settings().allEquipment()
             val used =
                 ids.map { it.id() }
                     .distinct()
-                    .mapNotNull { ExerciseMetadataCatalog.find(it)?.equipment()?.alternatives() }
-                    .flatMap { setups ->
-                        setups.filter { available.containsAll(it) }.minByOrNull { it.size }
+                    .mapNotNull { ExerciseMetadataCatalog.find(it)?.equipment() }
+                    .flatMap { needs ->
+                        val setups = needs.alternatives()
+                        val kit = needs.kit(available)
+                        setups.filter { kit.containsAll(it) }.minByOrNull { it.size }
                             ?: setups.first()
                     }
                     .toSet()
@@ -78,7 +80,10 @@ data class ProgrammeOverview(
                 minutes.min(),
                 minutes.max(),
                 requested,
-                minutes.count { it * 100 < requested * SessionPlan.TARGET_PERCENT },
+                workouts.count {
+                    val asked = programme.settings().on(it.date().getDayOfWeek()).sessionMinutes()
+                    it.estimatedMinutes() * 100 < asked * SessionPlan.TARGET_PERCENT
+                },
                 workouts.size,
                 counts.entries
                     .sortedWith(compareBy({ -it.value.size }, { ids.indexOf(it.value.first()) }))
@@ -97,7 +102,9 @@ data class ProgrammeOverview(
                     .groupingBy { it }
                     .eachCount()
                     .maxByOrNull { it.value }
-                    ?.key,
+                    ?.key
+                    ?: "some weeks are planned lighter"
+                        .takeIf { workouts.any { "A lighter week" in it.notes().orEmpty() } },
             )
         }
     }

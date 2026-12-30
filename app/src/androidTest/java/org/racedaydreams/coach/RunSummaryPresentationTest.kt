@@ -1,6 +1,8 @@
 package org.racedaydreams.coach
 
 import androidx.compose.runtime.CompositionLocalProvider
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.*
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -59,6 +61,93 @@ class RunSummaryPresentationTest {
         compose.onNodeWithText("Highest heart rate").performScrollTo().assertIsDisplayed()
         compose.onNodeWithText("160.0 bpm").assertExists()
         assertEquals(140.0, recorded.averageHeartRate()!!, 0.0)
+    }
+
+    /** OUT-06: the words were cut to "Distance", at the size of a figure. */
+    @Test
+    fun aRunWithoutDistanceSaysSoInWholeWords() {
+        var scale by androidx.compose.runtime.mutableStateOf(1f)
+        compose.setContent {
+            val density = LocalDensity.current
+            CompositionLocalProvider(LocalDensity provides Density(density.density, scale)) {
+                RaceDayTheme(darkTheme = false, dynamicColour = false) {
+                    CoachPage { RecordedRunSummary(record(null, null, null), CoachUiState()) }
+                }
+            }
+        }
+        for (size in listOf(1f, 1.5f, 2f)) {
+            scale = size
+            compose.waitForIdle()
+            val words = compose.onNodeWithText("Distance unavailable", useUnmergedTree = true)
+            words.performScrollTo().assertIsDisplayed()
+            val layouts = mutableListOf<androidx.compose.ui.text.TextLayoutResult>()
+            words.performSemanticsAction(
+                androidx.compose.ui.semantics.SemanticsActions.GetTextLayoutResult
+            ) {
+                it(layouts)
+            }
+            val layout = layouts.single()
+            val text = layout.layoutInput.text.text
+            val space = words.fetchSemanticsNode().size
+            assertEquals(text.length, layout.getLineEnd(layout.lineCount - 1))
+            assertTrue(
+                "Lower part cut at text x$size",
+                layout.getLineBottom(layout.lineCount - 1) <= space.height + 1f,
+            )
+            for (line in 0 until layout.lineCount) {
+                assertFalse("Shortened at text x$size", layout.isLineEllipsized(line))
+                assertTrue(
+                    "Wider than its place at text x$size",
+                    layout.getLineRight(line) <= space.width + 1f,
+                )
+                val end = layout.getLineEnd(line)
+                assertTrue(
+                    "A word is split at text x$size",
+                    end == text.length || text[end - 1] == ' ',
+                )
+            }
+        }
+    }
+
+    /** OUT-01: a read that fails is not "nothing unfinished". */
+    @Test
+    fun aFailedReadOfUnfinishedTrainingIsTriedAgain() {
+        val climb =
+            org.racedaydreams.domain.presentation.UnfinishedWork(
+                org.racedaydreams.domain.presentation.UnfinishedWork.Kind.BOULDERING,
+                Instant.parse("2026-12-30T09:00:00Z"),
+                null,
+            )
+        val reads = java.util.concurrent.atomic.AtomicInteger()
+        var shown by androidx.compose.runtime.mutableStateOf(0)
+        compose.setContent {
+            val found =
+                rememberUnfinishedWork(
+                    {
+                        when (reads.incrementAndGet()) {
+                            1,
+                            2 -> error("The database is busy")
+                            3 -> listOf(climb)
+                            else -> error("Still busy")
+                        }
+                    },
+                    shown,
+                )
+            RaceDayTheme(darkTheme = false, dynamicColour = false) {
+                UnfinishedWorkCard(found, { "today" }) {}
+            }
+        }
+        compose.waitUntil(15_000) {
+            compose
+                .onAllNodesWithText("Unfinished bouldering session")
+                .fetchSemanticsNodes()
+                .size == 1
+        }
+        assertEquals(3, reads.get())
+        // Shown again while every read fails: what was found stays.
+        shown = 1
+        compose.waitUntil(20_000) { reads.get() == 7 }
+        compose.onNodeWithText("Unfinished bouldering session").assertExists()
     }
 
     @Test

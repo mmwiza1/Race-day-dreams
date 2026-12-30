@@ -190,6 +190,20 @@ class ProgrammeExperience036Test {
                                         buildOwn = {},
                                     )
                                 }
+                                "weeks" -> {
+                                    val seen by planner.state.collectAsState()
+                                    SharedStrengthGenerationScreen(
+                                        planner,
+                                        seen,
+                                        programmePresentation(),
+                                        { today },
+                                        ::id,
+                                        {},
+                                        { page = "hub" },
+                                        { page = "hub" },
+                                        differentWeeks = true,
+                                    )
+                                }
                             }
                         }
                     }
@@ -306,5 +320,13 @@ class ProgrammeExperience036Test {
                 compose.onNodeWithText("Start today's planned workout")
             }
         compose.onNodeWithText("Generate a workout").performScrollTo().assertIsDisplayed()
+
+        // 0.41: from the programme's page, a few different weeks are asked for at once.
+        page = "weeks"
+        act { planner.reload() }
+        compose.onNodeWithTag("temporary-weeks").assertIsDisplayed()
+        compose.onNodeWithText("Cancel").performClick()
+        settle()
+        assertEquals("hub", page)
     }
 }

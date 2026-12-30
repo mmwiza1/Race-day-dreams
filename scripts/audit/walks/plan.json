@@ -1,21 +1,10 @@
 {
- "android": [
-  {
-   "name": "release",
-   "api": 35,
-   "walks": "seed d040"
-  },
-  {
-   "name": "screens",
-   "api": 35,
-   "walks": "seed e040"
-  }
- ],
+ "android": [],
  "ios": [
   {
-   "name": "new",
+   "name": "route",
    "device": "iPhone-17",
-   "walks": "i040-gym"
+   "walks": "k041-route"
   }
  ]
 }

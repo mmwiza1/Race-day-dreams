@@ -1,0 +1,83 @@
+# Run pages only an iPhone still has to show (OUT-02).
+# The invented data has no GPS route, so this run is recorded first.
+== k-route seed=hybrid ios allow=1
+host:privacy grant location
+tab:Home
+tap:Settings
+tap:Training
+stap:Dream Route settings
+wait:2
+down
+shot:k-dream-off
+stap:Assign Dream Routes to new runs
+wait:3
+shot:k-dream-on
+relaunch
+tab:Home
+tap:Settings
+tap:Training
+stap:Dream Route settings
+wait:2
+down
+see:Tokyo
+shot:k-dream-kept
+relaunch
+host:location 51.5000,-0.1200
+tapx:Record
+wait:2
+stap:Start recording
+wait:2
+host:route 9 51.5000,-0.1200 51.5040,-0.1200 51.5040,-0.1140
+wait:102
+host:route 6 51.5040,-0.1140 51.5000,-0.1140 51.5000,-0.1190
+wait:138
+shot:k-route-live
+top
+stap:Finish & save
+wait:2
+shot:k-route-finish
+maybe:Save recorded run
+wait:4
+relaunch
+tab:Calendar
+tapx:List
+wait:1
+stap:1.
+wait:4
+shot:k-route-run
+stap:Pace
+wait:2
+down
+shot:k-route-pace
+top
+stap:Route
+wait:2
+down
+shot:k-route-route
+stap:By pace
+wait:1
+shot:k-route-by-pace
+top
+stapx:Dream Route
+wait:3
+down
+shot:k-route-dream
+host:theme dark
+wait:1
+shot:k-route-dream-dark
+host:theme light
+host:text accessibility-extra-extra-extra-large
+wait:2
+pages:k-route-large:5
+== k-large-charts seed=hybrid ios text=huge
+tab:Calendar
+tapx:List
+stap:km
+wait:3
+down
+stapx:Pace
+wait:2
+shot:k-chart-large-pace
+down
+shot:k-chart-large-pace-2
+pages:k-chart-large:3

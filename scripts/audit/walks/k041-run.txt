@@ -1,0 +1,62 @@
+# 0.41 on iPhone, what nobody has seen yet: the three run charts, the route by pace and Dream Route (OUT-02).
+== k-charts seed=hybrid audit
+tab:Calendar
+tapx:List
+stap:km
+wait:3
+stap:Pace
+wait:2
+down
+shot:k-chart-pace
+top
+stap:Heart rate
+wait:2
+down
+shot:k-chart-heart
+top
+stap:Elevation
+wait:2
+down
+shot:k-chart-elevation
+host:theme dark
+wait:1
+shot:k-chart-dark
+== k-tread seed=hybrid audit
+i tapx:Record
+a tab:Home
+a stap:Run now
+wait:2
+a stap:Treadmill run
+i stap:Log an indoor treadmill run
+wait:1
+stap:Distance (km)
+type:5.0
+hide
+wait:2
+relaunch
+wait:2
+a tab:Home
+a stap:Run now
+i tapx:Record
+wait:2
+a maybe:Treadmill run
+i maybe:Log an indoor treadmill run
+wait:1
+see:Your unsaved entries were restored
+shot:k-tread-back
+stap:Duration
+type:32:00
+hide
+stap:Save treadmill run
+wait:3
+relaunch
+wait:2
+a tab:Home
+a stap:Run now
+i tapx:Record
+wait:2
+a maybe:Treadmill run
+i maybe:Log an indoor treadmill run
+wait:1
+unseen:Your unsaved entries were restored
+shot:k-tread-empty

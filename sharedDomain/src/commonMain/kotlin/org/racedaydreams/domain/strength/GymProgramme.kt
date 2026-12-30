@@ -21,6 +21,13 @@ data class GymProgramme(
         MUSCLE,
         GENERAL,
         POWER,
+        // 0.41. Added at the end; the names are stored.
+        ENDURANCE,
+        MOBILITY,
+        BALANCE,
+        MAINTAIN,
+        SUPPORT_CLIMBING,
+        SUPPORT_HYROX,
     }
 
     enum class Priority {

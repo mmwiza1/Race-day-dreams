@@ -551,12 +551,19 @@ constructor(
             open: Int,
         ): Boolean {
             for (slot in slots) {
-                val expected = slot.target()?.sets() ?: open
+                val rule = slot.rule()
+                if (rule?.optional == true) continue
+                // 0.41: any exercise of a choice does the work of all of them.
+                val choice =
+                    if (rule?.oneOf == null) listOf(slot)
+                    else slots.filter { it.rule()?.oneOf == rule.oneOf }
+                val expected =
+                    minOf(slot.target()?.sets() ?: open, rule?.maximumSets ?: Int.MAX_VALUE)
                 val performed =
                     sets.count {
-                        it.slotId() == slot.id() &&
-                            it.exercise() == slot.exercise() &&
-                            it.actual().countsAsWorkingSet()
+                        choice.any { other ->
+                            it.slotId() == other.id() && it.exercise() == other.exercise()
+                        } && it.actual().countsAsWorkingSet()
                     }
                 if (performed < expected) return true
             }

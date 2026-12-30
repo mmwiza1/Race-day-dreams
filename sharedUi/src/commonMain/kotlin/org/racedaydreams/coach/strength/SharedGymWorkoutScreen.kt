@@ -11,6 +11,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -79,7 +80,7 @@ fun SharedGymWorkoutScreen(
     /** 0.28 UX26-015: the exercise's existing guide artwork; null on platforms without it. */
     exerciseThumbnail: (@Composable (String) -> Unit)? = null,
     /** 0.34: gives the chosen signal when an interval or block changes; null hides the choice. */
-    onCue: ((org.racedaydreams.storage.BlockCues) -> Unit)? = null,
+    onCue: ((org.racedaydreams.storage.BlockCues, countdown: Boolean) -> Unit)? = null,
 ) {
     var chooseExercise by rememberSaveable { mutableStateOf(false) }
     var confirmRemoval by rememberSaveable { mutableStateOf<String?>(null) }
@@ -91,6 +92,27 @@ fun SharedGymWorkoutScreen(
     val terminal =
         execution?.status() == GymExecution.Status.FINISHED ||
             execution?.status() == GymExecution.Status.DISCARDED
+    // 0.41: one signal when a timer that ran on this screen ends, or getting ready is over.
+    val timerStage = state.restTimer?.let { Triple(it.triggerId(), it.purpose(), it.phase()) }
+    TimerCues(
+        timerStage,
+        state.restTimer
+            ?.takeIf {
+                it.phase() == org.racedaydreams.domain.strength.GymRestTimer.Phase.RUNNING &&
+                    it.purpose() != org.racedaydreams.domain.strength.GymRestTimer.Purpose.STOPWATCH
+            }
+            ?.secondsRemaining(),
+        state.cues,
+        active,
+        onCue,
+    ) { before, after ->
+        val old = before as? Triple<*, *, *>
+        val new = after as? Triple<*, *, *>
+        old != null &&
+            old.first == new?.first &&
+            old.third == org.racedaydreams.domain.strength.GymRestTimer.Phase.RUNNING &&
+            new?.third == org.racedaydreams.domain.strength.GymRestTimer.Phase.COMPLETE
+    }
     val slot = execution?.slots()?.firstOrNull { it.id() == execution.selectedSlotId() }
     var effortDetails by rememberSaveable(execution?.id(), slot?.id()) { mutableStateOf(false) }
     val currentSets =
@@ -580,6 +602,7 @@ fun SharedGymWorkoutScreen(
                             org.racedaydreams.domain.strength.WorkoutBlocks.nextStation(
                                     slotBlock,
                                     execution.actualSets(),
+                                    slots,
                                 )
                                 ?.let { id -> slots.firstOrNull { it.id() == id } }
                                 ?.takeIf { it.id() != slot.id() }
@@ -652,7 +675,9 @@ fun SharedGymWorkoutScreen(
                         state.form.repetitions.isBlank() &&
                         state.form.seconds.isBlank() &&
                         state.form.metres.isBlank() &&
-                        state.form.measures.copy(sledIncluded = null, target = "").isBlank()
+                        state.form.measures
+                            .copy(sledIncluded = null, target = "", help = null, helpDetail = "")
+                            .isBlank()
                 FlowRow(
                     horizontalArrangement = Arrangement.spacedBy(CoachSpace.Related),
                     verticalArrangement = Arrangement.spacedBy(CoachSpace.Tiny),
@@ -686,9 +711,10 @@ fun SharedGymWorkoutScreen(
                                                     .number(it)
                                             } ?: it.metres,
                                         measures =
-                                            repeat.mainCalories()?.let { shown ->
-                                                it.measures.copy(calories = shown.toString())
-                                            } ?: it.measures,
+                                            (repeat.mainCalories()?.let { shown ->
+                                                    it.measures.copy(calories = shown.toString())
+                                                } ?: it.measures)
+                                                .withHelpOf(repeat.measures()),
                                     )
                                 }
                             },
@@ -977,6 +1003,7 @@ fun SharedGymWorkoutScreen(
             onShowMore = model.substitutions::showMoreSubstitutions,
             onReplace = model.substitutions::replaceForToday,
             exerciseContext = formatExercise,
+            ownNames = state.exerciseNames,
         )
     }
 
@@ -1120,11 +1147,12 @@ private fun GymExercisePicker(
                 recent,
                 state.archivedExerciseIds,
                 state.excludedExerciseIds,
+                own = state.exerciseNames,
             )
         },
         state.excludedExerciseIds,
         onDismiss,
-        key = listOf(state.exercises, recent),
+        key = listOf(state.exercises, recent, state.exerciseNames),
         onChoose = onChoose,
     )
 }
@@ -1139,6 +1167,7 @@ internal fun chooserFindings(
     excluded: Set<String>,
     keep: List<String> = emptyList(),
     run: Boolean = true,
+    own: Map<String, List<String>> = emptyMap(),
 ): org.racedaydreams.coach.ExerciseFindings {
     val offered = ExerciseCatalog.selectable(exercises, favourites + recent + keep)
     val runRow =
@@ -1146,12 +1175,18 @@ internal fun chooserFindings(
             run && it.name().contains(query.trim(), true)
         }
     val found =
-        ExerciseSearch.search(offered, query, favourites, recent, archived).filter {
+        ExerciseSearch.find(offered, query, favourites, recent, archived, own).only {
             query.isNotBlank() || it.id() !in excluded
         }
-    val similar = ExerciseSearch.approximate(offered, query)
-    return if (runRow != null && similar) org.racedaydreams.coach.ExerciseFindings(listOf(runRow))
-    else org.racedaydreams.coach.ExerciseFindings(found + listOfNotNull(runRow), similar)
+    return when {
+        runRow == null -> org.racedaydreams.coach.ExerciseFindings(found)
+        found.similar -> org.racedaydreams.coach.ExerciseFindings(listOf(runRow))
+        else ->
+            org.racedaydreams.coach.ExerciseFindings(
+                found.rows.take(found.named) + runRow + found.rows.drop(found.named),
+                named = found.named + 1,
+            )
+    }
 }
 
 /** Entry label for the count, naming the counting rule ("per side", total pulls). */

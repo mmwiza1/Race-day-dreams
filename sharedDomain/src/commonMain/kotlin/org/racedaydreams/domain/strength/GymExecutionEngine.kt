@@ -188,7 +188,13 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                 target = target.withoutLoadReference()
         }
         val changed =
-            GymWorkoutDefinition.Slot(slotId, replacement, target, original.supersetGroup())
+            GymWorkoutDefinition.Slot(
+                slotId,
+                replacement,
+                target,
+                original.supersetGroup(),
+                original.rule(),
+            )
         val slots = state.slots().map { if (it.id() == slotId) changed else it }
         state =
             withEvent(
@@ -199,6 +205,36 @@ class GymExecutionEngine private constructor(private var state: GymExecution) {
                 state.actualSets(),
                 EventType.EXERCISE_REPLACED,
                 slotId,
+                null,
+                null,
+                false,
+            )
+        return state
+    }
+
+    /**
+     * 0.41: the exercises done today instead of the planned ones, before anything is recorded. The
+     * prescription stays as planned.
+     */
+    fun changeForToday(slots: List<GymWorkoutDefinition.Slot>, at: Tick?): GymExecution {
+        requireActive()
+        require(state.actualSets().isEmpty() && state.blocks().isEmpty()) {
+            "Change the whole workout before the first set."
+        }
+        val planned = state.slots().map { it.id() }.toSet()
+        require(slots.isNotEmpty() && slots.all { it.id() in planned }) {
+            "Today's workout must come from the planned one."
+        }
+        if (slots == state.slots()) return state
+        state =
+            withEvent(
+                state.status(),
+                timing(at),
+                slots[0].id(),
+                slots,
+                state.actualSets(),
+                EventType.EXERCISE_REPLACED,
+                slots[0].id(),
                 null,
                 null,
                 false,

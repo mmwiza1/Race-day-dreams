@@ -255,17 +255,7 @@ object HyroxProgramme {
             val needs = ExerciseMetadataCatalog.find(station.exerciseId)?.equipment() ?: continue
             if (!needs.availableWith(all)) all += needs.alternatives().minBy { (it - all).size }
         }
-        return if (all == settings.equipment()) settings
-        else
-            StrengthProgramme.Settings(
-                settings.goal(),
-                settings.priority(),
-                settings.experience(),
-                settings.days(),
-                settings.frequency(),
-                settings.sessionMinutes(),
-                all,
-            )
+        return if (all == settings.equipment()) settings else settings.with(all)
     }
 
     fun apply(programme: StrengthProgramme, race: SeasonRace, inputs: Inputs): Result {
@@ -321,7 +311,6 @@ object HyroxProgramme {
                         CalendarDates.atOffset(session.startedAt(), session.offset())
                             .toEpochDay() <= 60
             }
-        val equipment = settings.equipment()
 
         fun open(workout: StrengthProgramme.Workout) =
             workout.id() !in inputs.protectedIds &&
@@ -515,7 +504,7 @@ object HyroxProgramme {
                                 settings.sessionMinutes(),
                                 inputs.today,
                                 states,
-                                equipment,
+                                settings.on(workout.date().getDayOfWeek()).equipment(),
                                 inputs.excluded,
                                 planned - planned / 4,
                                 turn,
@@ -670,14 +659,7 @@ object HyroxProgramme {
             workout.definition().slots().map { slot ->
                 var target = slot.target() ?: return@map slot
                 while (target.sets() > 2) target = target.oneSetFewer()
-                if (target == slot.target()) slot
-                else
-                    GymWorkoutDefinition.Slot(
-                        slot.id(),
-                        slot.exercise(),
-                        target,
-                        slot.supersetGroup(),
-                    )
+                if (target == slot.target()) slot else slot.copy(target = target)
             }
         if (slots == workout.definition().slots()) return null
         return StrengthProgramme.Workout(

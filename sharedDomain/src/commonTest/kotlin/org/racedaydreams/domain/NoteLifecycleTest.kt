@@ -38,11 +38,38 @@ class NoteLifecycleTest {
     @Test
     fun anUnansweredNoteIsFullOnceThenQuietThenAReminder() {
         val rest = note(Kind.NO_REST_DAY, monday)
-        val week = (0L..8L).map { morning(monday.plusDays(it), notes = arrayOf(rest)).single() }
+        // 0.41: every second week, because a weekly repeat of the same words is only noise.
+        val weeks = (0L..15L).map { morning(monday.plusDays(it), notes = arrayOf(rest)).single() }
         assertEquals(
-            listOf(Standing.NEW) + List(6) { Standing.OPEN } + Standing.REMINDER + Standing.OPEN,
-            week,
+            listOf(Standing.NEW) + List(13) { Standing.OPEN } + Standing.REMINDER + Standing.OPEN,
+            weeks,
         )
+    }
+
+    /** 0.41: two old notes never come back in the same week, and none is lost. */
+    @Test
+    fun oldNotesTakeTurns() {
+        val notes =
+            arrayOf(
+                note(Kind.LEGS_AND_RUN, monday.plusDays(2)),
+                note(Kind.GRIP_AND_PULL, monday.plusDays(3)),
+            )
+        val full = mutableListOf<Long>()
+        for (day in 0L..80L) {
+            val shown =
+                NoteLifecycle.standings(
+                    notes.toList(),
+                    records,
+                    kept,
+                    emptySet(),
+                    monday.plusDays(day),
+                )
+            assertEquals(2, shown.size)
+            if (shown.any { it.standing == Standing.REMINDER }) full += day
+            records = NoteLifecycle.seen(shown, records, emptySet(), monday.plusDays(day))
+        }
+        assertTrue(full.size >= 4, "$full")
+        assertTrue(full.zipWithNext().all { (a, b) -> b - a >= 7 }, "$full")
     }
 
     @Test

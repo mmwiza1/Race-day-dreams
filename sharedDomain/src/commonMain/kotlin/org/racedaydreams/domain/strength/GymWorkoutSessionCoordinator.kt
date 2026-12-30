@@ -236,6 +236,16 @@ class GymWorkoutSessionCoordinator(repository: GymExecutionRepository?, ticks: T
             )
         }
 
+    fun changeForToday(slots: List<GymWorkoutDefinition.Slot>): View =
+        monitor.locked {
+            requireReady()
+            persist(
+                Operation.SAVE,
+                engine!!.changeForToday(slots, ticks.now()),
+                accepted!!.revision(),
+            )
+        }
+
     fun pause(): View =
         monitor.locked {
             requireReady()

@@ -40,6 +40,14 @@ object ExerciseCatalog {
         out
     }
 
+    /** Other names the exercise is found by, as people write them (0.41). */
+    fun otherNames(id: String?): List<String> =
+        (definition(id)?.aliases().orEmpty() + ExerciseOtherNames.of(id))
+            .distinctBy(ExerciseWords::read)
+            .filter {
+                ExerciseWords.read(it) != ExerciseWords.read(definition(id)?.exercise()?.name())
+            }
+
     @JvmStatic fun definition(id: String?): Definition? = if (id == null) null else byId[id]
 
     /**

@@ -164,7 +164,9 @@ data class StrengthProgrammeDraft(
                         }
                         requiredEquipment = metadata.equipment()
                     }
-                    require(requiredEquipment.availableWith(settings().equipment())) {
+                    require(
+                        requiredEquipment.availableWith(settings().on(day.weekday()).equipment())
+                    ) {
                         "Confirm the complete equipment setup for each exercise."
                     }
                 }
@@ -173,9 +175,10 @@ data class StrengthProgrammeDraft(
                     val date = first.plusWeeks(week.toLong()).plusDays(offset.toLong())
                     val workoutId = "${day.id()}-$date"
                     val minutes = StrengthWorkoutBudget.workoutMinutes(day.slots())
-                    if (minutes > settings().sessionMinutes())
+                    val asked = settings().on(day.weekday()).sessionMinutes()
+                    if (minutes > asked)
                         tradeoffs.add(
-                            "${day.title()}: estimated $minutes minutes exceeds your ${settings().sessionMinutes()} minute session budget. Review targets before activation."
+                            "${day.title()}: estimated $minutes minutes exceeds your $asked minute session budget. Review targets before activation."
                         )
                     workouts.add(
                         StrengthProgramme.Workout(

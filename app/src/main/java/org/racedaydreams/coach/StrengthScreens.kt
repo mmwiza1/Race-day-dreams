@@ -113,20 +113,13 @@ import org.racedaydreams.domain.strength.*
             // How the workout was classified for recovery and run planning: available on request.
             val context=StrengthAnalytics.context(s)
             WhyDetails((listOf("${requireNotNull(context.region()).name.lowercase().replace('_',' ').replaceFirstChar{it.uppercase()}} · ${context.effort()} · lower-body load ${requireNotNull(context.lowerBody()).name.lowercase()}")+requireNotNull(context.reasons())).joinToString("\n"),"Why this strength context?")
-            SectionTitle("Recorded sets")
-            s.exercises().forEach{b->
-                Text(b.exercise().name(),style=MaterialTheme.typography.titleMedium)
-                Text(if (b.sets().size == 1) "1 set" else "${b.sets().size} sets",style=MaterialTheme.typography.labelMedium)
-                // 0.25 Part 8F.4: the exercise's performance history from the workout it was in.
-                if(openExercise!=null&&state.exercises.any{it.id()==b.exercise().id()})
-                    TextButton(onClick={openExercise(b.exercise().id())},modifier=Modifier.heightIn(min=48.dp)){Text("${b.exercise().name()} progress ›")}
-                StrengthSetTable(
-                    b.exercise(), state.massUnit, b.sets(), StrengthRowState.SAVED,
-                    yards = state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,
-                    badges = org.racedaydreams.coach.strength.pastSetBadges(pbsByWorkout[s.id()]),
-                )
-            }
-            org.racedaydreams.coach.strength.WorkoutBlockResults(s.blocks())
+            org.racedaydreams.coach.strength.RecordedWorkout(
+                s, state.massUnit,
+                state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,
+                org.racedaydreams.coach.strength.pastSetBadges(pbsByWorkout[s.id()]),
+                state.exercises.map { it.id() }.toSet(),
+                openExercise,
+            )
             if(s.notes().isNotBlank())Text(s.notes())
             var editing by rememberSaveable(s.id()){mutableStateOf(sourceId==s.id())}
             TextButton(onClick={editing=!editing; if (editing) savedWorkout = false}){Text("Edit source workout")}
@@ -187,4 +180,5 @@ private fun StrengthSavedNotice() {
         busy = s.busy,
         save = { model.strength.saveHistorical(it, done) },
         cancel = done,
+        ownNames = s.exerciseNames,
     )

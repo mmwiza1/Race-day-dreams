@@ -679,6 +679,7 @@ internal fun IosRouteScreen(
                 save = { record, done -> session.services.strength.saveHistorical(record, done) },
                 delete = { session.services.strength.deleteHistorical(it) },
                 onWorkoutHistory = { nav.open(IosRoute.StrengthHistory) },
+                ownNames = state.exerciseNames,
             )
         is IosRoute.StrengthLog -> {
             val editing =

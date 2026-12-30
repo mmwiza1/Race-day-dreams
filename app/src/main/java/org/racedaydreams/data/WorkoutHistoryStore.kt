@@ -11,7 +11,7 @@ import org.racedaydreams.domain.strength.ExerciseSearch
 import java.time.*
 
 /** Keyset-paged metadata only. Never joins recording_points/events or hydrates routes. */
-class WorkoutHistoryStore(context:Context) {
+class WorkoutHistoryStore(context:Context,private val ownNames:Map<String,List<String>> = emptyMap()) {
     private val helper=ProfileDatabase.get(context)
     data class Cursor(val millis:Long,val id:String,val kind:Int)
     data class Row(val id:String,val kind:Kind,val date:LocalDate,val label:String,val distanceMetres:Double?,val minutes:Long?,val exerciseCount:Int?)
@@ -22,7 +22,7 @@ class WorkoutHistoryStore(context:Context) {
         val preservedTypes=versions.associate{v->v.id() to v.plan().workouts().associate{it.id() to it.category()}}
         val types=prescriptions.associate{it.id() to it.category()}
         val search=exerciseQuery.trim()
-        val allowed=if(search.isEmpty())null else ExerciseSearch.search(CoachingStore(helperContext()).exercises(),search,emptySet(),emptyList(),emptySet()).map{it.id()}.toSet()
+        val allowed=if(search.isEmpty())null else ExerciseSearch.search(CoachingStore(helperContext()).exercises(),search,emptySet(),emptyList(),emptySet(),ownNames).map{it.id()}.toSet()
         if(allowed!=null&&allowed.isEmpty())return Page(emptyList(),null)
         val includeRuns=kind!=Kind.STRENGTH&&search.isEmpty()
         val includeStrength=kind!=Kind.RUNNING&&type==null

@@ -37,6 +37,7 @@ fun SharedStrengthGenerationScreen(
     initialDraftId: String? = null,
     buildOwn: (() -> Unit)? = null,
     changeFuture: Boolean = false,
+    differentWeeks: Boolean = false,
 ) {
     val hostBack = org.racedaydreams.coach.LocalHostProvidesNavigation.current
     var section by rememberSaveable { mutableStateOf("library") }
@@ -68,13 +69,43 @@ fun SharedStrengthGenerationScreen(
             }
         }
     }
+    var temporary by rememberSaveable { mutableStateOf(false) }
+    // Opened from the programme's own page: the choices come first, unless there are weeks to put
+    // back, when both are offered on the page.
+    LaunchedEffect(differentWeeks, enabled, state.current) {
+        if (
+            differentWeeks &&
+                !asked &&
+                enabled &&
+                state.current?.owner() == StrengthProgrammingRepository.Owner.AUTHORED
+        ) {
+            asked = true
+            temporary = !state.temporaryUndo
+        }
+    }
+    if (temporary)
+        TemporaryWeeksDialog(
+            model.places,
+            state,
+            {
+                temporary = false
+                if (differentWeeks && !state.temporaryUndo) onBack()
+            },
+        ) { wish ->
+            model.prepareTemporary(wish) {
+                temporary = false
+                workoutId = null
+                section = "preview"
+            }
+        }
     fun back() {
         if (!enabled) return
         when {
             section == "preview" && workoutId != null -> workoutId = null
             section == "preview" -> {
                 model.close()
-                if (initialDraftId != null || changeFuture) onBack() else section = "library"
+                if (initialDraftId != null || changeFuture || differentWeeks) onBack()
+                else section = "library"
             }
             section == "configure" -> section = "library"
             else -> onBack()
@@ -106,7 +137,7 @@ fun SharedStrengthGenerationScreen(
                 when (section) {
                     "configure" -> "Your programme choices"
                     "preview" -> if (workoutId == null) "Programme preview" else "Planned workout"
-                    else -> "Create gym programme"
+                    else -> if (differentWeeks) "A few different weeks" else "Create gym programme"
                 },
             )
             if (state.busy || state.loading) CoachLoading("Working on your programme…")
@@ -120,7 +151,26 @@ fun SharedStrengthGenerationScreen(
             state.notice?.let {
                 Text(it, modifier = Modifier.semantics { liveRegion = LiveRegionMode.Polite })
             }
-            if (section == "library") {
+            @Composable
+            fun PutWeeksBack() =
+                TextButton(
+                    onClick = {
+                        model.prepareTemporaryUndo {
+                            workoutId = null
+                            section = "preview"
+                        }
+                    },
+                    enabled = enabled,
+                ) {
+                    Text("Put the original weeks back")
+                }
+            if (section == "library" && differentWeeks) {
+                if (state.temporaryUndo) {
+                    Text("Some weeks of your programme are changed for a while.")
+                    PutWeeksBack()
+                }
+                StrengthPrimaryButton("Choose other weeks", enabled) { temporary = true }
+            } else if (section == "library") {
                 Text(
                     "The app can plan it from your choices, or you can build it yourself. Nothing starts until you have reviewed it and chosen Start."
                 )
@@ -157,6 +207,10 @@ fun SharedStrengthGenerationScreen(
                         ) {
                             Text("Change future workouts")
                         }
+                        OutlinedButton(onClick = { temporary = true }, enabled = enabled) {
+                            Text("A few different weeks")
+                        }
+                        if (state.temporaryUndo) PutWeeksBack()
                     }
                 Text("Templates", style = MaterialTheme.typography.titleLarge)
                 StrengthProgrammeTemplates.all().forEach { template ->
@@ -242,6 +296,7 @@ fun SharedStrengthGenerationScreen(
                     state.chosenDays,
                     reconsider?.takeIf { state.draft != null },
                     state.suggested,
+                    model.places,
                 ) { name, start, weeks, settings, recovery ->
                     val compatibleTemplate =
                         templateId?.takeIf {
@@ -524,6 +579,7 @@ fun SharedStrengthGenerationScreen(
             favourites = state.favourites,
             recent = emptyList(),
             archived = state.archived,
+            ownNames = state.ownNames,
             excluded = state.excluded,
             error = state.error,
             formatExercise = presentation.formatExercise,
@@ -642,6 +698,7 @@ private fun ColumnScope.GenerationConfiguration(
     chosenDays: Set<org.racedaydreams.domain.time.DayOfWeek>,
     reconsider: MissingGoal?,
     suggested: SuggestedSetup,
+    places: TrainingPlaces,
     generate: (String, LocalDate, Int, StrengthProgramme.Settings, Boolean) -> Unit,
 ) =
     SharedGenerationConfiguration(
@@ -656,5 +713,6 @@ private fun ColumnScope.GenerationConfiguration(
         chosenDays = chosenDays,
         reconsider = reconsider,
         suggested = suggested,
+        places = places,
         generate = generate,
     )

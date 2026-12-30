@@ -358,6 +358,36 @@ internal object QualityWorkouts {
     /**
      * Six short strides at the end of an easy run, as a gentle first step towards faster running.
      */
+    /**
+     * 0.41: the last part of a long run a little quicker. Only once the distance itself has stopped
+     * growing, so one thing changes at a time. By effort, never by a goal pace.
+     */
+    fun steadyFinish(km: Double): List<WorkoutSegment> {
+        val steady = round1((km * .2).coerceAtMost(4.0))
+        return listOf(
+            WorkoutSegment(
+                WorkoutSegment.Kind.RUN,
+                round1(km - steady),
+                null,
+                null,
+                null,
+                null,
+                3.0,
+                "Easy conversational running.",
+            ),
+            WorkoutSegment(
+                WorkoutSegment.Kind.RUN,
+                steady,
+                null,
+                null,
+                null,
+                null,
+                5.0,
+                "Steady and controlled: short sentences only, never a race. Stay easy if you are tired.",
+            ),
+        )
+    }
+
     fun strides(km: Double): List<WorkoutSegment> =
         listOf(
             WorkoutSegment(

@@ -255,19 +255,60 @@ object StrengthGoalCoaching {
      * Level only after [PLATEAU_WORKOUTS] later workouts over [PLATEAU_WEEKS] weeks fail to improve
      * on what came before. One or two poor sessions never count, and neither does a break.
      */
-    private fun plateau(workouts: List<List<StrengthGoalEvidence.Comparable>>): Boolean {
+    private fun plateau(workouts: List<List<StrengthGoalEvidence.Comparable>>): Boolean =
+        level(workouts.map { sets -> sets.first().date.toEpochDay() to sets.map { it.set } })
+
+    /**
+     * 0.41: the same rule for an exercise without a goal, so months at one weight are said and not
+     * only repeated. Null while it moves, after a break, or without enough workouts.
+     */
+    internal fun levelNote(
+        exercise: StrengthExercise,
+        recorded: List<StrengthSession>,
+        asOf: Instant,
+    ): String? {
+        val workouts =
+            ConditioningAnalytics.strengthOnly(recorded)
+                .filter { !it.startedAt().isAfter(asOf) }
+                .sortedBy { it.startedAt() }
+                .map { session ->
+                    CalendarDates.atOffset(session.startedAt(), session.offset()).toEpochDay() to
+                        session
+                            .exercises()
+                            .filter { it.exercise().id() == exercise.id() }
+                            .flatMap { it.sets() }
+                            .filter { StrengthProgressionAdvisor.comparable(exercise, it) }
+                }
+                .filter { it.second.isNotEmpty() }
+        val setup =
+            StrengthProgressionAdvisor.setup((workouts.lastOrNull() ?: return null).second[0])
+        val same =
+            workouts
+                .map { (day, sets) ->
+                    day to sets.filter { StrengthProgressionAdvisor.setup(it) == setup }
+                }
+                .filter { it.second.isNotEmpty() }
+        val gap =
+            (1 until same.size).lastOrNull {
+                same[it].first - same[it - 1].first >= ProgrammeAdaptation.REBUILD_GAP_DAYS
+            } ?: 0
+        if (!level(same.drop(gap))) return null
+        return "Your results have been level for at least $PLATEAU_WEEKS weeks, which happens to everyone. One change at a time can help: one more repetition in your first set, an easier week, or another repetition range for a few weeks."
+    }
+
+    private fun level(workouts: List<Pair<Long, List<StrengthSession.SetEntry>>>): Boolean {
         if (workouts.size <= PLATEAU_WORKOUTS) return false
         // Both limits must be met, so frequent training needs more workouts, not a longer wait.
-        val last = workouts.last().first().date.toEpochDay()
+        val last = workouts.last().first
         val from =
             workouts.indices.lastOrNull {
                 workouts.size - it >= PLATEAU_WORKOUTS &&
-                    last - workouts[it].first().date.toEpochDay() >= PLATEAU_WEEKS * 7L
+                    last - workouts[it].first >= PLATEAU_WEEKS * 7L
             } ?: return false
-        val recent = workouts.drop(from)
-        val earlier = workouts.take(from).flatten()
+        val recent = workouts.drop(from).flatMap { it.second }
+        val earlier = workouts.take(from).flatMap { it.second }
         if (earlier.isEmpty()) return false
-        return recent.flatten().none { set -> earlier.none { covers(it.set, set.set) } }
+        return recent.none { set -> earlier.none { covers(it, set) } }
     }
 
     // ---- Recovery, races and nearby sessions ----

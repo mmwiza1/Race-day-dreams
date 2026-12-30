@@ -278,11 +278,13 @@ object StrengthProgrammingPayloadJson {
             put("frequency", settings.frequency())
             put("sessionMinutes", settings.sessionMinutes())
             put("equipment", enumArray(settings.equipment()))
+            settings.week()?.let { put(TrainingWeekJson.WEEK, TrainingWeekJson.week(it)) }
         }
 
     internal fun readSettings(value: JsonObject): StrengthProgramme.Settings {
-        fields(
+        WorkoutStructureJson.fieldsWith(
             value,
+            setOf(TrainingWeekJson.WEEK),
             "goal",
             "priority",
             "experience",
@@ -301,6 +303,9 @@ object StrengthProgrammingPayloadJson {
             enumSet<ExerciseMetadata.Equipment>(
                 array(value, "equipment", ExerciseMetadata.Equipment.entries.size)
             ),
+            if (TrainingWeekJson.WEEK in value)
+                TrainingWeekJson.week(child(value, TrainingWeekJson.WEEK))
+            else null,
         )
     }
 

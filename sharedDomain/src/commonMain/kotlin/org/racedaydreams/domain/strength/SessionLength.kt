@@ -33,21 +33,17 @@ internal data class Lift(
     ): Lift =
         copy(
             target =
-                GymWorkoutDefinition.Target(
-                    sets,
-                    target.minimumReps(),
-                    target.maximumReps(),
-                    target.seconds(),
-                    target.metres(),
-                    if (minimumEffort == null || maximumEffort == null) null
-                    else
-                        GymWorkoutDefinition.EffortRange(
-                            GymWorkoutDefinition.EffortScale.RPE,
-                            minimumEffort,
-                            maximumEffort,
-                        ),
-                    target.restSeconds(),
-                    null,
+                target.copy(
+                    sets = sets,
+                    effort =
+                        if (minimumEffort == null || maximumEffort == null) null
+                        else
+                            GymWorkoutDefinition.EffortRange(
+                                GymWorkoutDefinition.EffortScale.RPE,
+                                minimumEffort,
+                                maximumEffort,
+                            ),
+                    referenceLoadKg = null,
                 )
         )
 }
@@ -73,6 +69,15 @@ internal object SessionLength {
         EXERCISES,
     }
 
+    /** Aims where strength itself is the point; the others exist for a sport or for health. */
+    private val ownStrength =
+        setOf(
+            GymProgramme.Goal.STRENGTH,
+            GymProgramme.Goal.MUSCLE,
+            GymProgramme.Goal.GENERAL,
+            GymProgramme.Goal.POWER,
+        )
+
     class Limits(
         val settings: StrengthProgramme.Settings,
         val phase: StrengthProgramme.Phase = StrengthProgramme.Phase.DEVELOPMENT,
@@ -81,6 +86,8 @@ internal object SessionLength {
         val muscleRoom: (BodyArea) -> Int = { Int.MAX_VALUE },
         /** Sets last phase; an exercise gains at most one from phase to phase. */
         val before: Map<String, Int> = emptyMap(),
+        /** 0.41: a programme; one workout alone always counts as strength first. */
+        programme: Boolean = false,
     ) {
         val runningFirst = settings.priority() == GymProgramme.Priority.RUNNING_FIRST
         val sessionSets =
@@ -89,6 +96,16 @@ internal object SessionLength {
                 runningFirst,
                 settings.sessionMinutes(),
             )
+        /**
+         * 0.41: strength first gives the leading main lift its sets before anything smaller joins.
+         */
+        val strengthFirst =
+            programme &&
+                settings.sessionMinutes() >= 45 &&
+                settings.priority() == GymProgramme.Priority.STRENGTH_FIRST &&
+                settings.experience() != GymProgramme.Experience.BEGINNER &&
+                settings.goal() in ownStrength &&
+                !maintenance
         private val muscleSets = ProgrammeTime.maxMuscleSets(settings.experience(), runningFirst)
 
         fun muscle(area: BodyArea): Int = minOf(muscleSets, muscleRoom(area))
@@ -106,6 +123,7 @@ internal object SessionLength {
                     settings.sessionMinutes(),
                     first && lift.main,
                 )
+            if (strengthFirst && first && lift.main) limit = maxOf(limit, 5)
             if (phase == StrengthProgramme.Phase.FOUNDATION) limit = maxOf(2, limit - 1)
             before[lift.id]?.let { limit = minOf(limit, it + 1) }
             return limit
@@ -178,11 +196,19 @@ internal object SessionLength {
                 }
             }
         }
-        for (index in candidates.indices) if (!candidates[index].extra) add(index)
+        if (limits.strengthFirst) {
+            for (index in candidates.indices) if (candidates[index].main) add(index)
+            val leading = chosen.firstOrNull { it != null && it.main }?.id
+            grow { it.id == leading }
+        }
+        for (index in candidates.indices) if (!candidates[index].extra && chosen[index] == null)
+            add(index)
         // Nothing fits at a normal dose: one set of the first exercise is still a session.
         if (chosen.all { it == null } && candidates.isNotEmpty())
             put(0, candidates.first().with(sets = 1))
         grow { it.main }
+        val favoured = MuscleWishes.emphasis(limits.settings.favour())
+        if (favoured.isNotEmpty()) grow { it.metadata.primaryAreas().any { a -> a in favoured } }
         for (index in candidates.indices) if (candidates[index].extra) add(index)
         grow { true }
         // Anything left out only because sets were being kept for the main lifts.
@@ -212,7 +238,9 @@ internal object SessionLength {
                     else -> Limit.EXERCISES
                 }
             }
-        return Fitted(chosen.filterNotNull(), used, limit, muscle)
+        val work = used - ProgrammeTime.warmUpSeconds(minutes)
+        val shown = work + ProgrammeTime.warmUpSeconds(WorkoutDuration.warmUpLength(work, minutes))
+        return Fitted(chosen.filterNotNull(), shown, limit, muscle)
     }
 
     /** The sentence for a session under its target, or null when it needs none. */

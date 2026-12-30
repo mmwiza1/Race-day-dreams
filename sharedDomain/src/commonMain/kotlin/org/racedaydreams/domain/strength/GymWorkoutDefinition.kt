@@ -76,6 +76,10 @@ constructor(
         private val calories: Int? = null,
         /** 0.34: repetitions (and loads) that change from set to set; one step a set. */
         private val ladder: List<LadderStep> = emptyList(),
+        /** 0.41: as many good repetitions as possible in this time. A measurement of its own. */
+        private val mostInSeconds: Int? = null,
+        /** 0.41: the time in which the repetitions, metres or calories are to be done. */
+        private val withinSeconds: Int? = null,
     ) {
         init {
             require(sets in 1..100) { "Choose 1–100 target sets." }
@@ -90,12 +94,22 @@ constructor(
                 (if (minimumReps != null) 1 else 0) +
                     (if (seconds != null) 1 else 0) +
                     (if (metres != null) 1 else 0) +
-                    (if (calories != null) 1 else 0) == 1 &&
+                    (if (calories != null) 1 else 0) +
+                    (if (mostInSeconds != null) 1 else 0) == 1 &&
                     (calories == null || calories in 1..5000) &&
                     (seconds == null || seconds in 1..43200) &&
                     (metres == null || metres.isFinite() && metres > 0 && metres <= 100000)
             ) {
                 "Choose one valid repetition, duration or distance target."
+            }
+            require(mostInSeconds == null || mostInSeconds in 5..3600) {
+                "Count repetitions for 5 seconds to 1 hour."
+            }
+            require(
+                withinSeconds == null ||
+                    withinSeconds in 5..14400 && seconds == null && mostInSeconds == null
+            ) {
+                "A time to finish in belongs to repetitions, distance or calories."
             }
             require(restSeconds == null || restSeconds in 0..1800) {
                 "Optional rest must be 0–1800 seconds."
@@ -121,6 +135,10 @@ constructor(
 
         fun ladder(): List<LadderStep> = ladder
 
+        fun mostInSeconds(): Int? = mostInSeconds
+
+        fun withinSeconds(): Int? = withinSeconds
+
         /** The ladder step for the set after [completed] sets, or null without a ladder. */
         fun step(completed: Int): LadderStep? = ladder.getOrNull(completed)
 
@@ -141,18 +159,7 @@ constructor(
         fun referenceLoadKg(): Double? = referenceLoadKg
 
         fun withoutLoadReference(): Target =
-            Target(
-                sets,
-                minimumReps,
-                maximumReps,
-                seconds,
-                metres,
-                effort,
-                restSeconds,
-                null,
-                calories,
-                ladder.map { it.copy(kilograms = null) },
-            )
+            copy(referenceLoadKg = null, ladder = ladder.map { it.copy(kilograms = null) })
 
         /**
          * The same target with one set fewer; a ladder loses its last step. Never below one set.
@@ -160,17 +167,11 @@ constructor(
         fun oneSetFewer(): Target {
             if (sets <= 1) return this
             val steps = ladder.dropLast(1)
-            return Target(
-                sets - 1,
-                if (steps.isEmpty()) minimumReps else steps.minOf { it.repetitions },
-                if (steps.isEmpty()) maximumReps else steps.maxOf { it.repetitions },
-                seconds,
-                metres,
-                effort,
-                restSeconds,
-                referenceLoadKg,
-                calories,
-                steps.takeIf { it.size > 1 }.orEmpty(),
+            return copy(
+                sets = sets - 1,
+                minimumReps = if (steps.isEmpty()) minimumReps else steps.minOf { it.repetitions },
+                maximumReps = if (steps.isEmpty()) maximumReps else steps.maxOf { it.repetitions },
+                ladder = steps.takeIf { it.size > 1 }.orEmpty(),
             )
         }
 
@@ -178,6 +179,8 @@ constructor(
             "Target[sets=$sets, minimumReps=$minimumReps, maximumReps=$maximumReps, seconds=$seconds, metres=$metres, effort=$effort, restSeconds=$restSeconds, referenceLoadKg=$referenceLoadKg" +
                 (if (calories != null) ", calories=$calories" else "") +
                 (if (ladder.isNotEmpty()) ", ladder=$ladder" else "") +
+                (if (mostInSeconds != null) ", mostInSeconds=$mostInSeconds" else "") +
+                (if (withinSeconds != null) ", withinSeconds=$withinSeconds" else "") +
                 "]"
 
         companion object {
@@ -204,12 +207,33 @@ constructor(
         }
     }
 
+    /** 0.41: how one exercise of a workout differs from "do it every time". */
+    data class SlotRule(
+        /** Stops after this many sets, while the rest of its block goes on. */
+        val maximumSets: Int? = null,
+        /** Leaving it out is never missing work. */
+        val optional: Boolean = false,
+        /** Exercises of one block with the same word are a choice: the athlete does one of them. */
+        val oneOf: String? = null,
+    ) {
+        init {
+            require(maximumSets == null || maximumSets in 1..100) { "Choose 1–100 sets at most." }
+            require(oneOf == null || oneOf == oneOf.trim() && oneOf.length in 1..40) {
+                "Name the choice in 1 to 40 characters."
+            }
+            require(this.maximumSets != null || optional || oneOf != null) { "An empty rule." }
+        }
+    }
+
     /** Frozen exercise definition, independently of the current catalogue or user rename. */
-    data class Slot(
+    data class Slot
+    @JvmOverloads
+    constructor(
         private val id: String?,
         private val exercise: StrengthExercise?,
         private val target: Target?,
         private val supersetGroup: String?,
+        private val rule: SlotRule? = null,
     ) {
         init {
             requireId(id, "exercise slot")
@@ -218,7 +242,8 @@ constructor(
             if (target != null) {
                 val measurement = exercise.measurement()
                 require(
-                    measurement.usesReps() == (target.minimumReps() != null) &&
+                    measurement.usesReps() ==
+                        (target.minimumReps() != null || target.mostInSeconds() != null) &&
                         measurement.usesDuration() == (target.seconds() != null) &&
                         measurement.usesDistance() == (target.metres() != null) &&
                         measurement.usesCalories() == (target.calories() != null)
@@ -253,8 +278,12 @@ constructor(
 
         fun supersetGroup(): String? = supersetGroup
 
+        fun rule(): SlotRule? = rule
+
         override fun toString(): String =
-            "Slot[id=$id, exercise=$exercise, target=$target, supersetGroup=$supersetGroup]"
+            "Slot[id=$id, exercise=$exercise, target=$target, supersetGroup=$supersetGroup" +
+                (if (rule != null) ", rule=$rule" else "") +
+                "]"
     }
 
     init {

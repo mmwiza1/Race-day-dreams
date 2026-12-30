@@ -51,7 +51,7 @@ internal fun SessionTimeSection(
         }
         ExpressiveSection("Plan by time", Glyph.TIMER, ChartHue.PLUM) {
             Text("How long do you have?", style = MaterialTheme.typography.titleMedium)
-            MinuteChoice(minutes, enabled) { minutes = it }
+            MinutesChoice(minutes, enabled) { minutes = it }
             StructureChoice(model, state, enabled, minutes) { choosing = false }
             TextButton(onClick = { choosing = false }, modifier = Modifier.heightIn(min = 48.dp)) {
                 Text("Keep a plain list of exercises")
@@ -62,7 +62,7 @@ internal fun SessionTimeSection(
     val budget =
         remember(plan, state.builder.slots) { SessionPlan.budget(plan, state.builder.slots) }
     ExpressiveSection("Your time", Glyph.TIMER, ChartHue.PLUM) {
-        MinuteChoice(plan.totalSeconds?.let { it / 60 }, enabled) {
+        MinutesChoice(plan.totalSeconds?.let { it / 60 }, enabled) {
             model.builder.builderTimes(it?.times(60), plan.preparationSeconds, plan.cooldownSeconds)
         }
         SessionTimeline(plan, budget)
@@ -144,57 +144,6 @@ internal fun SessionTimeSection(
             naming = false
             if (name != null) model.builder.saveStructure(name)
         }
-}
-
-@Composable
-private fun MinuteChoice(minutes: Int?, enabled: Boolean, onChange: (Int?) -> Unit) {
-    var custom by
-        rememberSaveable(minutes) {
-            mutableStateOf(
-                minutes?.takeIf { it !in SessionPlan.PRESET_MINUTES }?.toString().orEmpty()
-            )
-        }
-    FlowRow(
-        Modifier.selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-        verticalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        CoachFilterChip(
-            minutes == null,
-            { onChange(null) },
-            { Text("No limit") },
-            enabled = enabled,
-        )
-        SessionPlan.PRESET_MINUTES.forEach { value ->
-            CoachFilterChip(
-                minutes == value,
-                { onChange(value) },
-                { Text("$value min") },
-                enabled = enabled,
-            )
-        }
-    }
-    val typed = EntryNumbers.whole(custom)
-    Row(
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(8.dp),
-    ) {
-        CoachTextInput(
-            "Other length · minutes",
-            custom,
-            { custom = it },
-            keyboard = KeyboardType.Number,
-            enabled = enabled,
-            modifier = Modifier.weight(1f),
-        )
-        OutlinedButton(
-            onClick = { onChange(typed) },
-            enabled = enabled && typed != null && typed in 5..240 && typed != minutes,
-            modifier = Modifier.heightIn(min = 48.dp),
-        ) {
-            Text("Use")
-        }
-    }
 }
 
 @Composable

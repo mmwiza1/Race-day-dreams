@@ -274,6 +274,8 @@ internal fun prescriptionBadge(
             org.racedaydreams.domain.presentation.StrengthPrescriptionText.ladder(target) to
                 "Ladder · reps"
         target.calories() != null -> "$sets × ${target.calories()} cal" to "Sets × calories"
+        target.mostInSeconds() != null ->
+            "$sets × ${target.mostInSeconds()}s" to "Sets × most reps in"
         target.minimumReps() != null -> {
             val low = target.minimumReps()!!
             val high = target.maximumReps() ?: low

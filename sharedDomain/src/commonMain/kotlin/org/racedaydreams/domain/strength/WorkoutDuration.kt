@@ -22,7 +22,7 @@ object WorkoutDuration {
         preparationSeconds: Int? = null,
     ): Int {
         val work = slots.sumOf(::slotSeconds)
-        val minutes = requestedMinutes ?: lengthOf(work)
+        val minutes = warmUpLength(work, requestedMinutes)
         val generalWarmUp = ProgrammeTime.warmUpSeconds(minutes)
         if (preparationSeconds == null) return generalWarmUp + work
         val reservedRampUps =
@@ -33,12 +33,28 @@ object WorkoutDuration {
         return maxOf(0, work - reservedRampUps) + preparationSeconds
     }
 
+    /** The estimate as it was saved before 0.41: always with the warm-up of [length]. */
+    internal fun minutesWithWarmUpOf(slots: List<GymWorkoutDefinition.Slot>, length: Int): Int =
+        maxOf(1, (slots.sumOf(::slotSeconds) + ProgrammeTime.warmUpSeconds(length) + 30) / 60)
+
+    /**
+     * 0.41: the session length whose warm-up belongs to [work]. Ten minutes of content have a short
+     * warm-up even when more time was asked for, so every screen names one time.
+     */
+    internal fun warmUpLength(work: Int, requested: Int?): Int {
+        val natural = lengthOf(work)
+        return if (requested == null || natural <= ProgrammeTime.SHORTEST)
+            minOf(natural, requested ?: natural)
+        else requested
+    }
+
     /**
      * The length [work] was planned for, when a saved workout does not say. A short session has a
      * short warm-up, so a 20-minute workout is not shown as 22 (0.40).
      */
     private fun lengthOf(work: Int): Int =
         when {
+            work + ProgrammeTime.warmUpSeconds(10) <= 10 * 60 -> 10
             work + ProgrammeTime.warmUpSeconds(20) <= 20 * 60 -> 20
             work + ProgrammeTime.warmUpSeconds(45) <= 60 * 60 -> 45
             else -> 75
@@ -124,6 +140,7 @@ object WorkoutDuration {
         return sides *
             when {
                 target?.seconds() != null -> target.seconds()!!.toInt()
+                target?.mostInSeconds() != null -> target.mostInSeconds()!!
                 target?.calories() != null -> target.calories()!! * 6
                 metres != null -> maxOf(10, (metres * secondsPerMetre(slot)).toInt())
                 target?.minimumReps() != null ->
@@ -165,6 +182,7 @@ object WorkoutDuration {
         val maxReps = maxOf(minReps, target?.maximumReps() ?: minReps)
         val seconds =
             target?.seconds()?.toInt()
+                ?: target?.mostInSeconds()
                 ?: target?.calories()?.let { it * 6 }
                 ?: if (target?.minimumReps() == null && measurement.usesDuration()) 30 else null
         val metres =

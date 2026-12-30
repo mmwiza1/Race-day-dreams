@@ -146,7 +146,12 @@ class Assurance036Test {
             val all = made.workouts()
             val times = all.map { it.estimatedMinutes() }.sorted()
             val short = all.filter { it.estimatedMinutes() * 100 < minutes * 85 }
-            val said = short.count { "Estimated about" in it.notes().orEmpty() }
+            // 0.41: a planned lighter week says so itself.
+            val said =
+                short.count {
+                    "Estimated about" in it.notes().orEmpty() ||
+                        "A lighter week, so it is shorter" in it.notes().orEmpty()
+                }
             fun slots(w: StrengthProgramme.Workout) =
                 w.definition().slots().map {
                     ExerciseMetadataCatalog.require(it.exercise().id()) to

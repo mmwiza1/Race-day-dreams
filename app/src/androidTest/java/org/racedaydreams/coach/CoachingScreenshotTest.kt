@@ -2197,7 +2197,7 @@ class CoachingScreenshotTest {
                     org.racedaydreams.domain.strength.GymRestTimer.Phase.PAUSED,
                     gymNowModel().state.value.restTimer!!.phase(),
                 )
-                alignHeading("Optional rest timer")
+                alignHeading("Rest · time left")
                 capture("gym-rest-timer$suffix")
                 compose.onNodeWithText("Timer settings ▾").performScrollTo().performClick()
                 alignHeading("Default rest when the workout sets none")

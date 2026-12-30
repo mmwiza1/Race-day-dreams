@@ -7,7 +7,7 @@ class SqliteGymTools(private val database: SqlDatabase) {
     fun preferences(): GymRestTimer.Preferences =
         database
             .query(
-                "SELECT default_seconds,suggest_after_set,notifications,vibration,audio FROM gym_rest_preferences WHERE id=1"
+                "SELECT default_seconds,suggest_after_set,notifications,vibration,audio,starts_itself,ready_seconds,own_rest FROM gym_rest_preferences WHERE id=1"
             )
             .firstOrNull()
             ?.let {
@@ -17,18 +17,24 @@ class SqliteGymTools(private val database: SqlDatabase) {
                     it[2].sqlLong() == 1L,
                     it[3].sqlLong() == 1L,
                     it[4].sqlLong() == 1L,
+                    it[5].orZero() == 1L,
+                    it[6].orZero().toInt(),
+                    it[7].orZero() == 1L,
                 )
             } ?: GymRestTimer.Preferences.defaults()
 
     fun preferences(value: GymRestTimer.Preferences) {
         database.execute(
-            "INSERT OR REPLACE INTO gym_rest_preferences(id,default_seconds,suggest_after_set,notifications,vibration,audio) VALUES(1,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO gym_rest_preferences(id,default_seconds,suggest_after_set,notifications,vibration,audio,starts_itself,ready_seconds,own_rest) VALUES(1,?,?,?,?,?,?,?,?)",
             listOf(
                 SqlValue.Integer(value.defaultSeconds().toLong()),
                 flag(value.suggestAfterSet()),
                 flag(value.notifications()),
                 flag(value.vibration()),
                 flag(value.audio()),
+                flag(value.startsItself()),
+                SqlValue.Integer(value.readySeconds().toLong()),
+                flag(value.ownRest()),
             ),
         )
     }
@@ -36,7 +42,7 @@ class SqliteGymTools(private val database: SqlDatabase) {
     fun timer(execution: String): GymRestTimer? =
         database
             .query(
-                "SELECT trigger_id,phase,epoch,observed_millis,remaining_millis,duration_millis FROM gym_rest_timers WHERE execution_id=?",
+                "SELECT trigger_id,phase,epoch,observed_millis,remaining_millis,duration_millis,purpose,slot_id FROM gym_rest_timers WHERE execution_id=?",
                 listOf(SqlValue.Text(execution)),
             )
             .firstOrNull()
@@ -51,6 +57,9 @@ class SqliteGymTools(private val database: SqlDatabase) {
             row[3].sqlLong(),
             row[4].sqlLong(),
             row[5].sqlLong(),
+            row[6].nullableSqlText()?.let { GymRestTimer.Purpose.valueOf(it) }
+                ?: GymRestTimer.Purpose.REST,
+            row[7].nullableSqlText(),
         )
 
     fun change(execution: String, command: (GymRestTimer?) -> GymRestTimer): GymRestTimer =
@@ -85,7 +94,7 @@ class SqliteGymTools(private val database: SqlDatabase) {
                 preferences(),
                 database
                     .query(
-                        "SELECT execution_id,trigger_id,phase,epoch,observed_millis,remaining_millis,duration_millis FROM gym_rest_timers ORDER BY execution_id"
+                        "SELECT execution_id,trigger_id,phase,epoch,observed_millis,remaining_millis,duration_millis,purpose,slot_id FROM gym_rest_timers ORDER BY execution_id"
                     )
                     .map { readTimer(it[0].sqlText(), it.drop(1)) },
             )
@@ -127,7 +136,7 @@ class SqliteGymTools(private val database: SqlDatabase) {
 
     private fun putTimer(t: GymRestTimer) {
         database.execute(
-            "INSERT OR REPLACE INTO gym_rest_timers(execution_id,trigger_id,phase,epoch,observed_millis,remaining_millis,duration_millis) VALUES(?,?,?,?,?,?,?)",
+            "INSERT OR REPLACE INTO gym_rest_timers(execution_id,trigger_id,phase,epoch,observed_millis,remaining_millis,duration_millis,purpose,slot_id) VALUES(?,?,?,?,?,?,?,?,?)",
             listOf(
                 SqlValue.Text(t.executionId()),
                 SqlValue.Text(t.triggerId()),
@@ -136,9 +145,14 @@ class SqliteGymTools(private val database: SqlDatabase) {
                 SqlValue.Integer(t.observedMillis()),
                 SqlValue.Integer(t.remainingMillis()),
                 SqlValue.Integer(t.durationMillis()),
+                SqlValue.Text(t.purpose().name),
+                sqlText(t.slotId()),
             ),
         )
     }
 
     private fun flag(value: Boolean): SqlValue = SqlValue.Integer(if (value) 1L else 0L)
+
+    /** Empty in a row written before 0.41. */
+    private fun SqlValue.orZero(): Long = if (this == SqlValue.Null) 0 else sqlLong()
 }

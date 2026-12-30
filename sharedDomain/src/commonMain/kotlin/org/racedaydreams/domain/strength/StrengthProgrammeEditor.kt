@@ -243,7 +243,8 @@ object StrengthProgrammeEditor {
             from.exercise() == context.original() &&
                 context.goal() == programme.settings().goal() &&
                 context.experience() == programme.settings().experience() &&
-                context.availableEquipment() == programme.settings().equipment()
+                context.availableEquipment() ==
+                    programme.settings().on(original.date().getDayOfWeek()).equipment()
         ) {
             "Review alternatives using the programme's current context."
         }
@@ -366,18 +367,15 @@ object StrengthProgrammeEditor {
                 d.slots().map { slot ->
                     val target = slot.target()
                     if (target == null || target.sets() == 1) slot
-                    else
-                        GymWorkoutDefinition.Slot(
-                            slot.id(),
-                            slot.exercise(),
-                            target.oneSetFewer(),
-                            slot.supersetGroup(),
-                        )
+                    else slot.copy(target = target.oneSetFewer())
                 }
             StrengthProgramme.Workout(
                 old.id(),
                 old.date(),
-                StrengthWorkoutBudget.workoutMinutes(slots, programme.settings().sessionMinutes()),
+                StrengthWorkoutBudget.workoutMinutes(
+                    slots,
+                    programme.settings().on(old.date().getDayOfWeek()).sessionMinutes(),
+                ),
                 GymWorkoutDefinition(d.id(), d.revision() + 1, at, d.title(), slots),
                 old.notes(),
             )

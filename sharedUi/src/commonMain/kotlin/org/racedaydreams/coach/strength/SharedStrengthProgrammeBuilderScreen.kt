@@ -231,41 +231,22 @@ fun SharedStrengthProgrammeBuilderScreen(
                         Text(
                             "${block.weeks()} programme weeks · ${programmeLabel(block.phase().name)}"
                         )
-                        FlowRow(
-                            horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                            verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                        ) {
-                            TextButton(
-                                onClick = { blockForm = block.id() to block },
-                                enabled = enabled,
-                            ) {
-                                Text("Edit block")
-                            }
-                            TextButton(
-                                onClick = { model.duplicateBlock(block.id()) },
-                                enabled = enabled,
-                            ) {
-                                Text("Duplicate block")
-                            }
-                            TextButton(
-                                onClick = { model.moveBlock(block.id(), blockIndex - 1) },
-                                enabled = enabled && blockIndex > 0,
-                            ) {
-                                Text("Earlier block")
-                            }
-                            TextButton(
-                                onClick = { model.moveBlock(block.id(), blockIndex + 1) },
-                                enabled = enabled && blockIndex < draft.blocks().lastIndex,
-                            ) {
-                                Text("Later block")
-                            }
-                            TextButton(
-                                onClick = { model.deleteBlock(block.id()) },
-                                enabled = enabled,
-                            ) {
-                                Text("Remove block")
-                            }
-                        }
+                        ActionMenu(
+                            "Change block",
+                            block.name(),
+                            enabled,
+                            listOf(
+                                MenuAction("Edit block") { blockForm = block.id() to block },
+                                MenuAction("Duplicate block") { model.duplicateBlock(block.id()) },
+                                MenuAction("Earlier block", blockIndex > 0) {
+                                    model.moveBlock(block.id(), blockIndex - 1)
+                                },
+                                MenuAction("Later block", blockIndex < draft.blocks().lastIndex) {
+                                    model.moveBlock(block.id(), blockIndex + 1)
+                                },
+                                MenuAction("Remove block") { model.deleteBlock(block.id()) },
+                            ),
+                        )
                         block.days().forEach { day ->
                             HorizontalDivider()
                             TextButton(
@@ -280,29 +261,20 @@ fun SharedStrengthProgrammeBuilderScreen(
                             }
                             if (expandedDay == day.id()) {
                                 day.notes()?.let { Text(it) }
-                                FlowRow(
-                                    horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                                    verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                                ) {
-                                    TextButton(
-                                        onClick = { dayForm = block.id() to day },
-                                        enabled = enabled,
-                                    ) {
-                                        Text("Edit workout")
-                                    }
-                                    TextButton(
-                                        onClick = { duplicateDay = block.id() to day },
-                                        enabled = enabled,
-                                    ) {
-                                        Text("Duplicate workout")
-                                    }
-                                    TextButton(
-                                        onClick = { model.deleteDay(block.id(), day.id()) },
-                                        enabled = enabled,
-                                    ) {
-                                        Text("Remove workout")
-                                    }
-                                }
+                                ActionMenu(
+                                    "Change workout",
+                                    day.title(),
+                                    enabled,
+                                    listOf(
+                                        MenuAction("Edit workout") { dayForm = block.id() to day },
+                                        MenuAction("Duplicate workout") {
+                                            duplicateDay = block.id() to day
+                                        },
+                                        MenuAction("Remove workout") {
+                                            model.deleteDay(block.id(), day.id())
+                                        },
+                                    ),
+                                )
                                 day.slots().forEachIndexed { index, slot ->
                                     Text(
                                         "${index + 1}. ${slot.exercise().name()}",
@@ -311,58 +283,26 @@ fun SharedStrengthProgrammeBuilderScreen(
                                     Text(presentation.formatTarget(slot))
                                     if (slot.supersetGroup() != null)
                                         Text("Superset · repeat exercises in order, then rest")
-                                    FlowRow(
-                                        horizontalArrangement =
-                                            Arrangement.spacedBy(CoachSpace.Chip),
-                                        verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
-                                    ) {
-                                        if (slot.supersetGroup() != null) {
-                                            TextButton(
-                                                onClick = {
-                                                    model.superset(
-                                                        block.id(),
-                                                        day.id(),
-                                                        slot.id(),
-                                                        true,
-                                                    )
-                                                },
-                                                enabled = enabled,
-                                            ) {
-                                                Text("Break superset")
-                                            }
-                                            if (
-                                                day.slots().getOrNull(index + 1)?.let {
-                                                    it.supersetGroup() == null
-                                                } == true
-                                            )
-                                                TextButton(
-                                                    onClick = {
-                                                        model.superset(
-                                                            block.id(),
-                                                            day.id(),
-                                                            slot.id(),
-                                                        )
-                                                    },
-                                                    enabled = enabled,
-                                                ) {
-                                                    Text("Add next to superset")
-                                                }
-                                        } else if (
-                                            day.slots().getOrNull(index + 1)?.let {
-                                                it.supersetGroup() == null
-                                            } == true
-                                        ) {
-                                            TextButton(
-                                                onClick = {
-                                                    model.superset(block.id(), day.id(), slot.id())
-                                                },
-                                                enabled = enabled,
-                                            ) {
-                                                Text("Pair with next exercise")
-                                            }
-                                        }
-                                        TextButton(
-                                            onClick = {
+                                    val pairs =
+                                        day.slots().getOrNull(index + 1)?.let {
+                                            it.supersetGroup() == null
+                                        } == true
+                                    val move = { to: Int ->
+                                        model.moveSlot(
+                                            block.id(),
+                                            day.id(),
+                                            block.id(),
+                                            day.id(),
+                                            slot.id(),
+                                            to,
+                                        )
+                                    }
+                                    ActionMenu(
+                                        "Change exercise",
+                                        slot.exercise().name(),
+                                        enabled,
+                                        listOfNotNull(
+                                            MenuAction("Edit exercise") {
                                                 slotForm =
                                                     ProgrammeSlotLocation(
                                                         block.id(),
@@ -370,42 +310,28 @@ fun SharedStrengthProgrammeBuilderScreen(
                                                         slot,
                                                     )
                                             },
-                                            enabled = enabled,
-                                        ) {
-                                            Text("Edit exercise")
-                                        }
-                                        TextButton(
-                                            onClick = {
-                                                model.moveSlot(
-                                                    block.id(),
-                                                    day.id(),
-                                                    block.id(),
-                                                    day.id(),
-                                                    slot.id(),
-                                                    index - 1,
-                                                )
+                                            MenuAction("Break superset") {
+                                                    model.superset(
+                                                        block.id(),
+                                                        day.id(),
+                                                        slot.id(),
+                                                        true,
+                                                    )
+                                                }
+                                                .takeIf { slot.supersetGroup() != null },
+                                            MenuAction(
+                                                    if (slot.supersetGroup() != null)
+                                                        "Add next to superset"
+                                                    else "Pair with next exercise"
+                                                ) {
+                                                    model.superset(block.id(), day.id(), slot.id())
+                                                }
+                                                .takeIf { pairs },
+                                            MenuAction("Move up", index > 0) { move(index - 1) },
+                                            MenuAction("Move down", index < day.slots().lastIndex) {
+                                                move(index + 1)
                                             },
-                                            enabled = enabled && index > 0,
-                                        ) {
-                                            Text("Move up")
-                                        }
-                                        TextButton(
-                                            onClick = {
-                                                model.moveSlot(
-                                                    block.id(),
-                                                    day.id(),
-                                                    block.id(),
-                                                    day.id(),
-                                                    slot.id(),
-                                                    index + 1,
-                                                )
-                                            },
-                                            enabled = enabled && index < day.slots().lastIndex,
-                                        ) {
-                                            Text("Move down")
-                                        }
-                                        TextButton(
-                                            onClick = {
+                                            MenuAction("Move to workout") {
                                                 moveSlot =
                                                     ProgrammeSlotLocation(
                                                         block.id(),
@@ -413,19 +339,11 @@ fun SharedStrengthProgrammeBuilderScreen(
                                                         slot,
                                                     )
                                             },
-                                            enabled = enabled,
-                                        ) {
-                                            Text("Move to workout")
-                                        }
-                                        TextButton(
-                                            onClick = {
+                                            MenuAction("Remove exercise") {
                                                 model.removeSlot(block.id(), day.id(), slot.id())
                                             },
-                                            enabled = enabled,
-                                        ) {
-                                            Text("Remove exercise")
-                                        }
-                                    }
+                                        ),
+                                    )
                                 }
                                 OutlinedButton(
                                     onClick = {
@@ -498,6 +416,7 @@ fun SharedStrengthProgrammeBuilderScreen(
             favourites = state.favourites,
             recent = state.recent,
             archived = state.archived,
+            ownNames = state.ownNames,
             excluded = state.excluded,
             error = state.error,
             allowOpen = false,
@@ -650,6 +569,14 @@ private fun ProgrammeSettingsDialog(
                         minutes.toIntOrNull()
                             ?: throw IllegalArgumentException("Enter a whole session length."),
                         equipment.map { ExerciseMetadata.Equipment.valueOf(it) }.toSet(),
+                        weekAt(
+                            draft.settings().week(),
+                            days.map(presentation.weekday).toSet(),
+                            draft.settings().week()?.days.orEmpty().mapNotNull { (day, own) ->
+                                own.placeId?.let { "${day.name}=$it" }
+                            },
+                            emptyList(),
+                        ),
                     ),
                 )
             }

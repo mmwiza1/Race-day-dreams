@@ -54,7 +54,7 @@ fun GymWorkoutScreen(
         onGuide = openExercise,
         onMobility = openRoutine,
         exerciseThumbnail = { org.racedaydreams.coach.ExerciseLibraryThumbnail(it) },
-        onCue = { cues -> GymBlockCue.play(context, cues) },
+        onCue = { cues, countdown -> GymBlockCue.play(context, cues, countdown) },
     )
 }
 

@@ -64,7 +64,14 @@ class Conditioning034SimulationTest {
         if (request.blocks != null && clocked.size > request.blocks + 1) out += "too many blocks"
         for ((block, slots) in clocked) {
             val stations = slots.map { it.exercise().id() }
-            if (block.kind == WorkoutBlock.Kind.FOR_TIME) out += "for time"
+            // Since 0.41 only when asked for, and never for someone new to training.
+            if (
+                block.kind == WorkoutBlock.Kind.FOR_TIME &&
+                    (request.style != ConditioningCoach.Style.FOR_TIME ||
+                        request.experience == Experience.BEGINNER ||
+                        block.seconds == null)
+            )
+                out += "for time"
             if (stations.size > 5) out += "too many stations"
             val pairs = stations.indices.map { stations[it] to stations[(it + 1) % stations.size] }
             if (

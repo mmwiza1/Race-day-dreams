@@ -15,6 +15,7 @@ fun GymProgrammeScreen(
     create: () -> Unit,
     author: (() -> Unit)? = null,
     change: (() -> Unit)? = null,
+    differentWeeks: (() -> Unit)? = null,
     open: (String) -> Unit,
 ) {
     val programme = state.gymProgramme
@@ -28,6 +29,7 @@ fun GymProgrammeScreen(
             author,
             state.olderGymVersions,
             change,
+            differentWeeks,
         )
 }
 

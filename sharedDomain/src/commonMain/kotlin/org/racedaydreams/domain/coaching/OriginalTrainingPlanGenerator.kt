@@ -166,6 +166,27 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             base = recentCredit
             historicalBase = recentCredit
         }
+        // 0.41: a plan's own lighter weeks are part of its average. A runner without a race, who
+        // plans again every month and runs all of it, lost about 5% each time: 20 km a week became
+        // 12 in a year. The usual week is what they hold; a race plan grows from the average as
+        // before, and a break or less running still starts lower.
+        val usualWeek =
+            if (
+                !established ||
+                    race != null ||
+                    manualCurrent ||
+                    reentry != null ||
+                    recentLevel != null ||
+                    (consistent ?: 0) < SETTLED_WEEKS
+            )
+                null
+            else
+                ReturningRunner.usualWeek(baseline, start.toEpochDay())
+                    ?.times(historicalBase / historicalEvidence!!)
+        if (usualWeek != null && usualWeek > base) {
+            base = usualWeek
+            historicalBase = max(historicalBase, usualWeek)
+        }
         // Part 3: after a break with no representative week since (for example one short comeback
         // run), the restart is held for the first two plan weeks until it has been tolerated.
         val confirmTolerance = reentry != null && reentry.unconfirmed() && returning
@@ -201,6 +222,17 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 RaceDistance.FIVE_K -> 8.0
                 else -> 0.0
             }
+        // 0.41: a runner with a settled habit goes on developing the long run after the foundation,
+        // as far
+        // as their own weeks, the 30-day guide, the time it takes and the usual ceiling allow. The
+        // minimum above used to work as a ceiling: long half-marathon plans stopped at 16 km.
+        // Someone new, returning, or running less than usual keeps the minimum.
+        val settled =
+            established &&
+                !returning &&
+                reentry == null &&
+                recentLevel == null &&
+                (consistent ?: 0) >= SETTLED_WEEKS
         // With a pace estimate, long runs stay within a duration suited to the race (Part 3),
         // unless the runner already does longer.
         val longMinutes =
@@ -496,7 +528,18 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             // distance ceiling or 70% of the week.
             val heldLong = longBase * taperFactor
             val guided =
-                max(weekly * longShare, min(usefulLong, weekly * (if (frequency <= 3) .5 else .45)))
+                max(
+                    weekly * longShare,
+                    min(
+                        if (
+                            // Each phase keeps its own part of the ceiling below.
+                            settled && phase != TrainingPhase.Kind.FOUNDATION
+                        )
+                            max(usefulLong, longCap)
+                        else usefulLong,
+                        weekly * (if (frequency <= 3) .5 else .45),
+                    ),
+                )
             // Long-run growth also follows the phase (Part 3): about 80% of the ceiling in
             // foundation, 90% in endurance development, the full ceiling once race-specific.
             val phaseLongCap =
@@ -775,6 +818,22 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                                 )
                                 .toLong()
                         )
+                // 0.41: near a half or full marathon, a long run that no longer grows finishes
+                // steadily every other week. Never in an easier week, the taper or after hard legs.
+                val steadyFinish =
+                    isLong &&
+                        km != null &&
+                        settled &&
+                        distance > 10 &&
+                        readiness >= QualityWorkouts.Readiness.CONTROLLED &&
+                        (phase == TrainingPhase.Kind.RACE_SPECIFIC ||
+                            phase == TrainingPhase.Kind.PEAK) &&
+                        !cutback &&
+                        !taper &&
+                        !afterHardLegs &&
+                        index % 2 == 0 &&
+                        recentLong > 0 &&
+                        km <= recentLong + .3
                 val segments = mutableListOf<WorkoutSegment>()
                 if (!established) {
                     segments.add(
@@ -804,6 +863,8 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     )
                 } else if (session != null) {
                     segments += session.segments
+                } else if (steadyFinish && km != null) {
+                    segments += QualityWorkouts.steadyFinish(km)
                 } else if (strides && km != null) {
                     segments += QualityWorkouts.strides(km)
                 } else
@@ -826,7 +887,10 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                                 "Long runs restart at about ${rounded(longBase)} km after your break (your longest before it was ${rounded(longestEvidence!!)} km) and build back gradually: "
                             else
                                 "Long runs build gradually from your recent longest run (${rounded(longBase)} km): ") +
-                            "at most about 10% beyond the longest of the last 30 days, and about ${(longShare * 100).toInt()}% of the week for $frequency running days. "
+                            "at most about 10% beyond the longest of the last 30 days, and about ${(longShare * 100).toInt()}% of the week for $frequency running days. " +
+                            (if (steadyFinish)
+                                "This one is no longer than your recent long runs, so its last part is a little quicker instead. "
+                            else "")
                     else if (session != null)
                         session.explanation +
                             (if (session.template == QualityWorkouts.Template.PROGRESSION)
@@ -1010,6 +1074,9 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
 
         /** Part 3: ...and this many consistent weeks. */
         internal const val TWO_DAY_WEEKS = 8
+
+        /** 0.41: consistent weeks before the long run develops past the useful minimum. */
+        internal const val SETTLED_WEEKS = 8
 
         /**
          * Part 3: a realistic run/walk suggestion that grows gently with the plan week (about one

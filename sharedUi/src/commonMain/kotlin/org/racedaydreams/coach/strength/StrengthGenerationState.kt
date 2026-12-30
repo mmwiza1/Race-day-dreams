@@ -29,6 +29,10 @@ data class StrengthGenerationState(
     val page: Int = 0,
     val more: Boolean = false,
     val current: StrengthProgrammingRepository.Reference? = null,
+    /** 0.41: sessions a week in the current programme. */
+    val currentSessions: Int? = null,
+    /** 0.41: a temporary change can still be put back. */
+    val temporaryUndo: Boolean = false,
     val historyOpen: Boolean = false,
     val historyPage: Int = 0,
     val history: List<StrengthProgrammingRepository.Summary> = emptyList(),
@@ -36,6 +40,7 @@ data class StrengthGenerationState(
     val historicalProgramme: StrengthProgramme? = null,
     val exercises: List<StrengthExercise> = emptyList(),
     val favourites: Set<String> = emptySet(),
+    val ownNames: Map<String, List<String>> = emptyMap(),
     val excluded: Set<String> = emptySet(),
     val archived: Set<String> = emptySet(),
     /** UX26-004: strength days chosen during setup; a new programme starts from them. */

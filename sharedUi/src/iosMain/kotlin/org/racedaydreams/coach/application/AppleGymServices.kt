@@ -5,8 +5,10 @@ package org.racedaydreams.coach.application
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.datetime.TimeZone
 import kotlinx.datetime.offsetAt
+import org.racedaydreams.coach.strength.GymBlockAlert
 import org.racedaydreams.coach.strength.GymNowRetainedState
 import org.racedaydreams.coach.strength.SharedGymNowCoordinator
+import org.racedaydreams.coach.strength.gymTimerAlert
 import org.racedaydreams.domain.coaching.CoachingRepository
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.Offsets
@@ -56,6 +58,7 @@ internal fun appleGymCoordinator(
             Offsets.ofTotalSeconds(TimeZone.currentSystemDefault().offsetAt(at).totalSeconds)
         },
         nextId,
+        syncBlockAlerts = AppleGymBlockAlerts()::sync,
     )
 }
 
@@ -71,14 +74,16 @@ private class AppleGymRestAlerts {
         if (
             !preferences.notifications() ||
                 timer == null ||
+                timer.purpose() == GymRestTimer.Purpose.STOPWATCH ||
                 timer.phase() != GymRestTimer.Phase.RUNNING
         )
             return
         if (timer.remainingMillis() <= 0) return
         val content =
             UNMutableNotificationContent().apply {
-                setTitle("Rest complete")
-                setBody("Start your next set when you are ready.")
+                val (title, body) = gymTimerAlert(timer.purpose())
+                setTitle(title)
+                setBody(body)
                 if (preferences.audio()) setSound(UNNotificationSound.defaultSound())
             }
         val trigger =
@@ -90,6 +95,49 @@ private class AppleGymRestAlerts {
             UNNotificationRequest.requestWithIdentifier(identifier, content, trigger),
             null,
         )
+    }
+}
+
+/**
+ * 0.41: the coming changes of a timed block, planned ahead because the app sleeps on a locked
+ * phone. iOS keeps a limited number of notifications for the whole app, so the next ones and the
+ * end are planned; the list is made again at every change of the workout.
+ */
+private class AppleGymBlockAlerts {
+    private val center = UNUserNotificationCenter.currentNotificationCenter()
+
+    fun sync(alerts: List<GymBlockAlert>, preferences: GymRestTimer.Preferences) {
+        center.removePendingNotificationRequestsWithIdentifiers((0 until MOST).map(::identifier))
+        if (!preferences.notifications()) return
+        val planned =
+            (alerts.filter { !it.end }.take(MOST - 1) + alerts.filter { it.end }).filter {
+                it.inMillis > 0
+            }
+        planned.forEachIndexed { index, alert ->
+            val content =
+                UNMutableNotificationContent().apply {
+                    setTitle(alert.title)
+                    setBody(alert.text)
+                    if (preferences.audio()) setSound(UNNotificationSound.defaultSound())
+                }
+            center.addNotificationRequest(
+                UNNotificationRequest.requestWithIdentifier(
+                    identifier(index),
+                    content,
+                    UNTimeIntervalNotificationTrigger.triggerWithTimeInterval(
+                        alert.inMillis / 1000.0,
+                        false,
+                    ),
+                ),
+                null,
+            )
+        }
+    }
+
+    private fun identifier(index: Int) = "org.racedaydreams.gym.block.$index"
+
+    private companion object {
+        const val MOST = 30
     }
 }
 

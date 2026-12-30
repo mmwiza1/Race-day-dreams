@@ -201,6 +201,8 @@ public final class SqliteBackupRepositoryV038 extends SqliteStoreAccessV038 impl
             out.put("season", AndroidSeasonBackup.exportData(db));
             out.put("strengthGoals", AndroidStrengthGoals.exportData(db));
             out.put("structureTemplates", AndroidStructureTemplates.exportData(db));
+            out.put("trainingPlaces", AndroidTrainingPlaces.exportData(db));
+            out.put("exerciseNames", AndroidTrainingPlaces.exportNames(db));
             db.setTransactionSuccessful();
             return out;
         } catch (JSONException e) {
@@ -258,7 +260,9 @@ public final class SqliteBackupRepositoryV038 extends SqliteStoreAccessV038 impl
             org.racedaydreams.storage.ClimbingArchiveJson.Snapshot climbing,
             org.racedaydreams.storage.SeasonArchiveJson.Snapshot season,
             org.racedaydreams.domain.strength.StrengthGoals goals,
-            List<org.racedaydreams.domain.strength.StructureTemplate> structures) {}
+            List<org.racedaydreams.domain.strength.StructureTemplate> structures,
+            List<org.racedaydreams.domain.strength.TrainingPlace> places,
+            java.util.Map<String, List<String>> exerciseNames) {}
 
     private record SourceKey(String provider, String recordId) {}
 
@@ -499,6 +503,14 @@ public final class SqliteBackupRepositoryV038 extends SqliteStoreAccessV038 impl
                     AndroidStructureTemplates.validate(
                             data.has("structureTemplates")
                                     ? data.getJSONObject("structureTemplates")
+                                    : null),
+                    AndroidTrainingPlaces.validate(
+                            data.has("trainingPlaces")
+                                    ? data.getJSONObject("trainingPlaces")
+                                    : null),
+                    AndroidTrainingPlaces.validateNames(
+                            data.has("exerciseNames")
+                                    ? data.getJSONObject("exerciseNames")
                                     : null));
         } catch (JSONException | java.time.DateTimeException e) {
             throw FeatureJson.invalid(e);
@@ -659,6 +671,8 @@ public final class SqliteBackupRepositoryV038 extends SqliteStoreAccessV038 impl
             AndroidSeasonBackup.restore(db, snapshot.season(), snapshot.profile());
             AndroidStrengthGoals.restore(db, snapshot.goals());
             AndroidStructureTemplates.restore(db, snapshot.structures());
+            AndroidTrainingPlaces.restore(db, snapshot.places());
+            AndroidTrainingPlaces.restoreNames(db, snapshot.exerciseNames());
             SupportStoreV038.restore(db, snapshot.support());
             Release08StoreV038.restore(db, data.optJSONObject("release08"));
             RecordingStoreV038.restoreRetainedSamples(db);

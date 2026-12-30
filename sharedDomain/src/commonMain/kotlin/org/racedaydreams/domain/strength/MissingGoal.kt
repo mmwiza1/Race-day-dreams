@@ -22,6 +22,7 @@ data class MissingGoal(
         TURNED_OFF,
         OWN_EXERCISE,
         NO_ROOM,
+        SPARED,
     }
 
     fun title(plan: String): String =
@@ -38,6 +39,8 @@ data class MissingGoal(
                     "You turned this exercise off. You can turn it back on in the exercise library."
                 Reason.OWN_EXERCISE ->
                     "It is your own exercise, which the app cannot plan for you. You can add it to a workout yourself."
+                Reason.SPARED ->
+                    "It trains a muscle you asked to spare. Change one of the two when you are ready."
                 Reason.NO_ROOM ->
                     "It does not fit these sessions. More time, another session or a different focus may make room."
             }
@@ -73,6 +76,8 @@ data class MissingGoal(
             equipment: Set<Equipment>,
             turnedOff: Set<String>,
             names: (String) -> String? = { null },
+            /** 0.41: true when the athlete spares what this exercise trains. */
+            spared: (String) -> Boolean = { false },
         ): List<MissingGoal> {
             val present = planned.toSet()
             return goals
@@ -99,6 +104,7 @@ data class MissingGoal(
                         when {
                             metadata == null -> Reason.OWN_EXERCISE
                             id in turnedOff -> Reason.TURNED_OFF
+                            spared(id) -> Reason.SPARED
                             needs.isNotEmpty() -> Reason.EQUIPMENT
                             else -> Reason.NO_ROOM
                         },

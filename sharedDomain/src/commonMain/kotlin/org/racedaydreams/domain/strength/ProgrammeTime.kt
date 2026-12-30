@@ -7,7 +7,8 @@ import org.racedaydreams.domain.strength.ExerciseMetadata.Role
  * Session time model for generated gym sessions (0.25 Part 8D, F25-11/F25-12).
  *
  * An estimate, not a timer. It counts what a session actually contains:
- * - a general warm-up: 5 minutes, 3 in a 20-minute session, 8 in one longer than an hour;
+ * - a general warm-up: 5 minutes, 3 in a 20-minute session, 1 in a 10-minute one, 8 in one longer
+ *   than an hour;
  * - for each main loaded lift, about 90 seconds of lighter ramp-up sets;
  * - working sets: about 3 seconds per repetition plus 15 seconds to set up each set, the hold time
  *   plus 15 seconds for timed work, or 60 seconds for a carry or distance set. Exercises counted on
@@ -19,12 +20,18 @@ import org.racedaydreams.domain.strength.ExerciseMetadata.Role
  * that do not fit are skipped rather than squeezed in, so a session is never padded to the minute.
  */
 internal object ProgrammeTime {
+    /** 0.41: about 10 and about 15 minutes; these get few exercises and little set-up. */
+    const val SHORTEST = 12
+    const val SHORT = 17
+
     /**
      * 0.28 PA26-002: the exercise limit grows with the session instead of a fixed eight, so a
      * 60–75-minute session is not capped at the content of a 45-minute one.
      */
     fun maxExercises(minutes: Int): Int =
         when {
+            minutes <= SHORTEST -> 3
+            minutes <= SHORT -> 4
             minutes <= 30 -> 6
             minutes <= 45 -> 8
             else -> 10
@@ -85,6 +92,7 @@ internal object ProgrammeTime {
     /** Longer sessions hold more and heavier work, so they start with a longer warm-up. */
     fun warmUpSeconds(minutes: Int): Int =
         when {
+            minutes <= SHORTEST -> 60
             minutes <= 20 -> 180
             minutes <= 60 -> 300
             else -> 480
@@ -123,6 +131,11 @@ internal object ProgrammeTime {
             Equipment.BARBELL in it
         } == true
 
+    /** True when lighter sets come before the working ones. */
+    fun rampUp(id: String): Boolean =
+        ExerciseCatalog.definition(id)?.exercise()?.measurement()?.usesLoad() == true &&
+            !accessory(id)
+
     fun power(id: String): Boolean = ExerciseMetadataCatalog.find(id)?.primaryRole() == Role.POWER
 
     fun exerciseSeconds(prescription: GymProgramme.Prescription): Int =
@@ -157,7 +170,6 @@ internal object ProgrammeTime {
         metres: Double?,
         restSeconds: Int,
     ): Int {
-        val definition = ExerciseCatalog.definition(id)
         var work =
             when {
                 seconds != null -> seconds + 15
@@ -166,8 +178,7 @@ internal object ProgrammeTime {
             }
         if (ExerciseConventions.count(id) == ExerciseConventions.Count.EACH_SIDE) work *= 2
         val transition = if (barbell(id)) 120 else 60
-        val loaded = definition?.exercise()?.measurement()?.usesLoad() == true
-        val rampUp = if (loaded && !accessory(id)) 90 else 0
+        val rampUp = if (rampUp(id)) 90 else 0
         return sets * work + (sets - 1).coerceAtLeast(0) * restSeconds + transition + rampUp
     }
 }

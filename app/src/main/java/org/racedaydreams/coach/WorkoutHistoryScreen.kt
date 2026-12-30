@@ -45,7 +45,14 @@ fun WorkoutHistoryScreen(
     var loading by remember { mutableStateOf(false) }
     var error by remember { mutableStateOf<String?>(null) }
     var loadedKey by remember { mutableStateOf<List<Any?>?>(null) }
-    val queryKey = listOf(filter, state.activities, state.strengthSessions, state.planVersions)
+    val queryKey =
+        listOf(
+            filter,
+            state.activities,
+            state.strengthSessions,
+            state.planVersions,
+            state.exerciseNames,
+        )
     LaunchedEffect(queryKey, more) {
         val append = loadedKey == queryKey
         if (!append) {
@@ -58,7 +65,7 @@ fun WorkoutHistoryScreen(
         try {
             val result =
                 withContext(Dispatchers.IO) {
-                    WorkoutHistoryStore(context)
+                    WorkoutHistoryStore(context, state.exerciseNames)
                         .page(
                             filter.kind,
                             filter.type,

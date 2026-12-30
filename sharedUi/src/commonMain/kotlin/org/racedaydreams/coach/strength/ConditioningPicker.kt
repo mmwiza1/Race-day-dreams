@@ -142,6 +142,14 @@ private fun ConditioningCoach.Style.explanation(): String? =
         ConditioningCoach.Style.AMRAP -> WorkoutBlock.Kind.AMRAP
         ConditioningCoach.Style.EMOM -> WorkoutBlock.Kind.EMOM
         ConditioningCoach.Style.INTERVALS -> WorkoutBlock.Kind.INTERVALS
+        ConditioningCoach.Style.FOR_TIME ->
+            return "Finish the rounds at a steady, controlled effort. There is a time to stop at."
+        ConditioningCoach.Style.EMOM_TOGETHER ->
+            return "Two short exercises at the start of every minute. What is left of it is your rest."
+        ConditioningCoach.Style.LADDER ->
+            return "Rounds in which the main exercise has fewer repetitions each time."
+        ConditioningCoach.Style.PYRAMID ->
+            return "Rounds in which the repetitions of the main exercise go down and up again."
     }?.let(WorkoutBlockText::explanation)
 
 /** The block's name and how it is done, above its first exercise. */

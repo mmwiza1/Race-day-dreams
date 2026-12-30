@@ -248,6 +248,7 @@ class SharedCoachSnapshotReader(
                     strengthToday = strengthToday,
                     olderGymVersions = sources.gymVersions(),
                     exerciseChoices = sources.exerciseChoices(),
+                    exerciseNames = sources.exerciseNames(),
                     exerciseExclusions = sources.exerciseExclusions(),
                     acknowledgedPbs = sources.acknowledgedPbs(),
                     calendarView = settings.getSetting("calendar.view") ?: "Week",

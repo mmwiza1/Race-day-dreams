@@ -51,6 +51,10 @@ object GymNowWorkouts {
         private val effort: GymProgramme.Effort?,
         private var muscleGroups: Set<MuscleGroup> = emptySet(),
         val variant: Int = 0,
+        /** 0.41: what is really at the athlete's chosen place, instead of the chips. */
+        val place: Set<Equipment>? = null,
+        /** 0.41: muscles that get no main work today. */
+        val spare: Set<BodyArea> = emptySet(),
     ) {
         init {
             require(!equipment.isNullOrEmpty()) {
@@ -83,8 +87,11 @@ object GymNowWorkouts {
                 setOf(DayOfWeek.MONDAY),
                 1,
                 minutes,
-                capabilities(equipment()),
+                available(),
+                TrainingWeek(spare = spare).takeIf { !it.isEmpty() },
             )
+
+        fun available(): Set<Equipment> = place ?: capabilities(equipment())
 
         fun muscleGroups(): Set<MuscleGroup> = muscleGroups
 
@@ -140,11 +147,23 @@ object GymNowWorkouts {
         favourites: Set<String> = emptySet(),
         excluded: Set<String> = emptySet(),
         goals: StrengthGoalPolicy = StrengthGoalPolicy.NONE,
+        history: List<StrengthSession> = emptyList(),
     ): Suggestion {
         if (request.muscleGroups().isNotEmpty())
             return focusedWorkout(workoutId, createdAt, request, favourites, excluded, goals)
         val athlete =
-            SessionComposer.Athlete(request.settings(), favourites, excluded, goals.forOneSession())
+            SessionComposer.Athlete(
+                request.settings(),
+                favourites,
+                excluded,
+                goals.forOneSession(),
+                createdAt?.let {
+                    LoadedBodyweight.earned(
+                        history,
+                        CalendarDates.atOffset(it, Offsets.ofTotalSeconds(0)),
+                    )
+                } ?: emptyMap(),
+            )
         val template =
             when (request.focus()) {
                 Focus.FULL_BODY -> "Full body"
@@ -179,12 +198,15 @@ object GymNowWorkouts {
                     goalNotes,
                 )
                 .single()
+                .filterNot { MuscleWishes.spared(it.exerciseId, request.spare) }
         val session = SessionComposer.compose(athlete, shape, placements = placements)
         val slots = session.slots(request.effort())
         val pull = session.lifts.any { it.pulling }
         val definition =
             GymWorkoutDefinition(workoutId, 1, createdAt, request.focus().title(), slots)
         val limitations = goalNotes.toMutableList()
+        TrainingAims.note(request.goal())?.let(limitations::add)
+        if (request.spare.isNotEmpty()) limitations.add(MuscleWishes.spareNote(request.spare))
         if (request.focus() != Focus.LOWER)
             Generation.pullingNote(athlete.settings, session.lifts)?.let(limitations::add)
                 ?: if (!pull)
@@ -297,7 +319,7 @@ object GymNowWorkouts {
         goals: StrengthGoalPolicy,
     ): Suggestion {
         val selected = MuscleGroup.entries.filter { it in request.muscleGroups() }
-        val equipment = capabilities(request.equipment())
+        val equipment = request.available()
         val candidates =
             ExerciseCatalog.definitions().mapNotNull { definition ->
                 val id = definition.exercise().id()
@@ -305,7 +327,9 @@ object GymNowWorkouts {
                 metadata.takeIf {
                     id !in excluded &&
                         ExerciseCatalog.legacyDuplicateOf(id) == null &&
-                        !ExerciseCatalog.excludedFromAutomaticGeneration(id) &&
+                        !MuscleWishes.spared(id, request.spare) &&
+                        (!ExerciseCatalog.excludedFromAutomaticGeneration(id) ||
+                            TrainingAims.mobility(id, request.goal())) &&
                         metadata.equipment().availableWith(equipment) &&
                         metadata.suitability().appropriateFor(request.experience()) &&
                         Role.CONDITIONING !in metadata.roles() &&
@@ -343,6 +367,7 @@ object GymNowWorkouts {
                         id !in excluded &&
                             ExerciseMetadataCatalog.find(id)?.let { metadata ->
                                 metadata.equipment().availableWith(equipment) &&
+                                    !MuscleWishes.spared(id, request.spare) &&
                                     selected.any { it.matches(metadata) }
                             } == true
                     },
@@ -388,6 +413,8 @@ object GymNowWorkouts {
                 else
                     "No main exercise for ${missing.joinToString { it.label }} fits this session. Try more time or equipment.",
                 session.shortfall,
+                TrainingAims.note(request.goal()),
+                request.spare.takeIf { it.isNotEmpty() }?.let(MuscleWishes::spareNote),
             ) + equipmentNotes(request, session.lifts, session.seconds)
         return Suggestion(
             GymWorkoutDefinition(
@@ -482,7 +509,7 @@ object GymNowWorkouts {
                     slot.exercise(),
                     request.goal(),
                     request.experience(),
-                    capabilities(request.equipment()),
+                    request.available(),
                     excluded + used,
                     favourites,
                     emptySet(),
@@ -507,5 +534,11 @@ object GymNowWorkouts {
             GymProgramme.Goal.MUSCLE -> "building muscle"
             GymProgramme.Goal.GENERAL -> "general strength and fitness"
             GymProgramme.Goal.POWER -> "power preparation"
+            GymProgramme.Goal.ENDURANCE -> "muscular endurance"
+            GymProgramme.Goal.MOBILITY -> "mobility"
+            GymProgramme.Goal.BALANCE -> "balance and stability"
+            GymProgramme.Goal.MAINTAIN -> "keeping your fitness"
+            GymProgramme.Goal.SUPPORT_CLIMBING -> "climbing support"
+            GymProgramme.Goal.SUPPORT_HYROX -> "HYROX support"
         }
 }

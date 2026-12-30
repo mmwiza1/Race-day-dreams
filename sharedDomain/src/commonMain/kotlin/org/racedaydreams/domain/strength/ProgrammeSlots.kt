@@ -39,6 +39,7 @@ internal object ProgrammeSlots {
             "goblet-squat",
             "kettlebell-goblet-squat",
             "leg-press",
+            "banded-pause-squat",
             "bodyweight-squat",
         )
     private val hinge =
@@ -48,6 +49,7 @@ internal object ProgrammeSlots {
             "single-leg-rdl",
             "cable-pull-through",
             "hip-thrust",
+            "banded-glute-bridge",
             "glute-bridge",
         )
     private val hingeAccessory =
@@ -59,6 +61,7 @@ internal object ProgrammeSlots {
             "lying-leg-curl",
             "hip-thrust",
             "single-leg-glute-bridge",
+            "banded-glute-bridge",
             "glute-bridge",
         )
     private val squatAccessory =
@@ -73,7 +76,13 @@ internal object ProgrammeSlots {
             "bodyweight-split-squat",
         )
     private val hipExtension =
-        listOf("hip-thrust", "barbell-glute-bridge", "single-leg-glute-bridge", "glute-bridge")
+        listOf(
+            "hip-thrust",
+            "barbell-glute-bridge",
+            "single-leg-glute-bridge",
+            "banded-glute-bridge",
+            "glute-bridge",
+        )
     private val pushHorizontal =
         listOf(
             "bench-press",
@@ -136,7 +145,8 @@ internal object ProgrammeSlots {
             "side-lying-hip-abduction",
             "lateral-squat-walk",
         )
-    private val biceps = listOf("dumbbell-curl", "hammer-curl", "cable-curl", "barbell-curl")
+    private val biceps =
+        listOf("dumbbell-curl", "hammer-curl", "cable-curl", "barbell-curl", "banded-curl")
     private val triceps =
         listOf("triceps-pressdown", "rope-pressdown", "dumbbell-overhead-extension")
     private val shoulderAccessory =
@@ -209,6 +219,20 @@ internal object ProgrammeSlots {
         val secondPull = if (sessionOrdinal % 2 == 0) pullV else pullH
         val firstPush = if (sessionOrdinal % 2 == 0) pushH else pushV.copyAs(Kind.MAIN)
         val secondPush = if (sessionOrdinal % 2 == 0) pushV else pushH.copyAs(Kind.SECONDARY)
+        TrainingAims.slots(
+                goal,
+                template,
+                sessionOrdinal,
+                lowerMain,
+                firstPush,
+                firstPull,
+                calfSlot,
+                coreSlot,
+                hipSlot,
+            )
+            ?.let {
+                return it
+            }
         val slots =
             when (template) {
                 "Lower" ->
@@ -310,10 +334,15 @@ internal object ProgrammeSlots {
                         val pullFirst =
                             settings.sessionMinutes() <= 20 &&
                                 sessionOrdinal % 2 == if (powerSlot != null) 0 else 1
+                        val jumpsOnly =
+                            powerSlot != null && settings.sessionMinutes() <= ProgrammeTime.SHORT
                         listOfNotNull(
                             powerSlot,
-                            shortLower,
+                            // Ten or fifteen minutes hold jumps and one lift: then the upper body
+                            // goes first.
+                            shortLower.takeIf { !jumpsOnly },
                             if (pullFirst) firstPull else firstPush,
+                            shortLower.takeIf { jumpsOnly },
                             if (pullFirst) firstPush else firstPull,
                             if (running) lowerFollow else coreSlot,
                             if (running) coreSlot else lowerFollow,
@@ -447,6 +476,8 @@ internal object ProgrammeSlots {
         favourites: Set<String>,
         excluded: Set<String>,
         singleLeg: Boolean = false,
+        /** 0.41: the development block; a later one may use other smaller exercises. */
+        block: Int = 0,
     ): Selection {
         val chosen = mutableListOf<Pair<Slot, String>>()
         val used = mutableSetOf<String>()
@@ -474,6 +505,7 @@ internal object ProgrammeSlots {
                     used,
                     chosen.map { it.second },
                     notes,
+                    block,
                 )
             var slot = next
             var id = choose(slot)
@@ -516,11 +548,14 @@ internal object ProgrammeSlots {
         return id !in excluded &&
             ExerciseCatalog.definition(id) != null &&
             ExerciseCatalog.legacyDuplicateOf(id) == null &&
-            !ExerciseCatalog.excludedFromAutomaticGeneration(id) &&
+            (!ExerciseCatalog.excludedFromAutomaticGeneration(id) ||
+                TrainingAims.mobility(id, settings.goal())) &&
             !(settings.experience() == GymProgramme.Experience.BEGINNER &&
                 id in GenerationReview0311.neverABeginnerFallback) &&
-            ExerciseCatalog.countsTowardsStrengthAnalytics(id) &&
-            metadata.equipment().availableWith(settings.equipment())
+            (ExerciseCatalog.countsTowardsStrengthAnalytics(id) ||
+                TrainingAims.mobility(id, settings.goal())) &&
+            metadata.equipment().availableWith(settings.equipment()) &&
+            metadata.primaryAreas().none { it in settings.spare() }
     }
 
     private val catalogueByRole: Map<Role, List<String>> by lazy {
@@ -542,6 +577,7 @@ internal object ProgrammeSlots {
         used: Set<String>,
         session: List<String>,
         notes: MutableList<String>,
+        block: Int,
     ): String? {
         val ordered = LinkedHashSet<String>(slot.preferred)
         for (role in slot.roles) ordered += catalogueByRole[role].orEmpty()
@@ -607,7 +643,14 @@ internal object ProgrammeSlots {
         val pool =
             if (settings.sessionMinutes() <= 20)
                 ranked.sortedWith(
-                    compareBy<String> { ProgrammeTime.barbell(it) }
+                    // 0.41: in ten minutes only one exercise, done with both legs,
+                    // has time for lighter sets.
+                    compareBy<String> {
+                            settings.sessionMinutes() <= ProgrammeTime.SHORTEST &&
+                                (session.isNotEmpty() || Role.UNILATERAL in slot.roles) &&
+                                ProgrammeTime.rampUp(it)
+                        }
+                        .thenBy { ProgrammeTime.barbell(it) }
                         .thenBy {
                             Role.UNILATERAL !in slot.roles &&
                                 ExerciseConventions.count(it) == ExerciseConventions.Count.EACH_SIDE
@@ -620,8 +663,12 @@ internal object ProgrammeSlots {
             if (samePattern(id, anchor)) return id
         }
         if (!slot.rotate) return anchor
-        val window = minOf(pool.size, 3)
-        return pool[sessionOrdinal % window]
+        // Every second block takes the next one along, also among the slot's other named exercises.
+        // The block after it returns to the first, so results stay comparable over the months.
+        val other = block % 2
+        val named = pool.count { it in slot.preferred }
+        val window = maxOf(minOf(pool.size, 3), minOf(named, 3 + other))
+        return pool[(sessionOrdinal + other) % window]
     }
 
     /** A free-standing row is harder to hold still than one with a hand on a bench or chair. */

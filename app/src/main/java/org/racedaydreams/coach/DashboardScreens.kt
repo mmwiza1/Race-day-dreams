@@ -152,6 +152,8 @@ fun ExerciseDetail(
     today = java.time.LocalDate.now(),
     asOf = java.time.Instant.now(),
     shortDate = ::shortDate,
+    onAddName = model.strength::addExerciseName,
+    onRemoveName = model.strength::removeExerciseName,
 )
 
 /** The exercise page opened on its Progress tab (0.25 Part 8F.4). */

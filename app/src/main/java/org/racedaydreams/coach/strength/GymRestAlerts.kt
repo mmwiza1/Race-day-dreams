@@ -83,22 +83,57 @@ internal class GymRestAlerts(private val context: Context) {
         val alarm = context.getSystemService(AlarmManager::class.java)
         val pending = intent(timer)
         alarm.cancel(pending)
-        if (preferences.notifications() && timer.phase() == GymRestTimer.Phase.RUNNING) {
+        if (
+            preferences.notifications() &&
+                timer.purpose() != GymRestTimer.Purpose.STOPWATCH &&
+                timer.phase() == GymRestTimer.Phase.RUNNING
+        ) {
             val deadline = timer.observedMillis() + timer.remainingMillis()
             alarm.setAndAllowWhileIdle(AlarmManager.ELAPSED_REALTIME_WAKEUP, deadline, pending)
         }
+    }
+
+    /**
+     * 0.41: only the end of a timed block. An inexact alarm can come minutes late, so announcing
+     * each interval would say the wrong exercise.
+     */
+    fun syncBlock(alerts: List<GymBlockAlert>, preferences: GymRestTimer.Preferences) {
+        val alarm = context.getSystemService(AlarmManager::class.java)
+        val end = alerts.lastOrNull { it.end }
+        val pending =
+            PendingIntent.getBroadcast(
+                context,
+                1,
+                Intent(context, GymRestAlarmReceiver::class.java)
+                    .setData(Uri.Builder().scheme("rdd-block").authority("end").build())
+                    .putExtra("title", end?.title)
+                    .putExtra("text", end?.text),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,
+            )
+        alarm.cancel(pending)
+        if (end != null && preferences.notifications())
+            alarm.setAndAllowWhileIdle(
+                AlarmManager.ELAPSED_REALTIME_WAKEUP,
+                SystemClock.elapsedRealtime() + end.inMillis,
+                pending,
+            )
     }
 }
 
 class GymRestAlarmReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
-        val execution = intent.getStringExtra("execution") ?: return
-        val trigger = intent.getStringExtra("trigger") ?: return
+        val block = intent.getStringExtra("title")?.to(intent.getStringExtra("text").orEmpty())
+        val execution = intent.getStringExtra("execution")
+        val trigger = intent.getStringExtra("trigger")
+        if (block == null && (execution == null || trigger == null)) return
         val pending = goAsync()
         CoroutineScope(SupervisorJob() + Dispatchers.IO).launch {
             try {
                 val store = SqliteGymTools(AndroidSqlConnection.forApplication(context))
-                if (!store.completeIfDue(execution, trigger, GymRestClock(context).now()))
+                if (
+                    block == null &&
+                        !store.completeIfDue(execution!!, trigger!!, GymRestClock(context).now())
+                )
                     return@launch
                 val prefs = store.preferences()
                 // Do not add gym audio/vibration over an ongoing Live Coach/recording session.
@@ -125,6 +160,11 @@ class GymRestAlarmReceiver : BroadcastReceiver() {
                     AudioAttributes.Builder().setUsage(AudioAttributes.USAGE_NOTIFICATION).build(),
                 )
                 manager.createNotificationChannel(channel)
+                val (title, text) =
+                    block
+                        ?: gymTimerAlert(
+                            store.timer(execution!!)?.purpose() ?: GymRestTimer.Purpose.REST
+                        )
                 val open =
                     PendingIntent.getActivity(
                         context,
@@ -136,10 +176,8 @@ class GymRestAlarmReceiver : BroadcastReceiver() {
                     61011,
                     Notification.Builder(context, channelId)
                         .setSmallIcon(android.R.drawable.ic_lock_idle_alarm)
-                        .setContentTitle("Rest time complete")
-                        .setContentText(
-                            "Continue when you are ready. Rest is guidance, not a requirement."
-                        )
+                        .setContentTitle(title)
+                        .setContentText(text)
                         .setContentIntent(open)
                         .setAutoCancel(true)
                         .setVisibility(Notification.VISIBILITY_PRIVATE)

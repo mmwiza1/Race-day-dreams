@@ -12,6 +12,7 @@ pages:design:5
 stap:Review suggested workout
 wait:4
 pages:design-review:5
+stap:reps
 stap:Find alternative
 wait:1
 pages:replace:2

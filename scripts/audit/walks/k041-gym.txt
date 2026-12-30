@@ -1,0 +1,71 @@
+# 0.41 Checkpoint K: timers and blocks, the short preview, menus, a past workout by blocks, own names.
+== k-block seed=six-sessions audit
+a maybe:Record my runs
+tab:Strength
+tap:Gym now
+stap:Favourite workouts
+wait:1
+stap:Start favourite
+wait:3
+stap:Start Block 1
+wait:3
+shot:k-block-running
+pages:k-block:3
+top
+stap:Signals
+wait:1
+down
+shot:k-block-signals
+== k-rest seed=hybrid audit
+tab:Strength
+tap:Gym now
+stap:Generate a workout
+stap:45 min
+stap:Review suggested workout
+wait:5
+shot:k-preview
+pages:k-preview-all:3
+top
+stap:Back Squat
+wait:1
+shot:k-preview-open
+stap:Find alternative
+wait:1
+shot:k-preview-swap
+top
+tap:Start
+wait:4
+stap:Start rest timer
+wait:2
+shot:k-rest
+stap:Timer settings
+wait:1
+pages:k-rest-settings:3
+== k-past seed=six-sessions audit
+a maybe:Record my runs
+tab:Calendar
+tapx:List
+stap:Strength workout
+wait:2
+pages:k-past:4
+== k-names seed=hybrid audit
+tab:Home
+tap:Settings
+stap:Exercise Library
+wait:2
+tap:Search exercises
+type:db incline row
+wait:2
+hide
+shot:k-search
+tap:Search exercises
+clear:20
+type:kb march
+wait:2
+hide
+pages:k-search-march:2
+stap:Suitcase March
+wait:2
+stap:Other names
+down
+shot:k-names

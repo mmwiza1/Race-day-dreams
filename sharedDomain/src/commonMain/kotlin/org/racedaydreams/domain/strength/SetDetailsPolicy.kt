@@ -232,6 +232,7 @@ object SetDetailsPolicy {
                     "${org.racedaydreams.domain.presentation.StrengthPrescriptionText.number(it)} m target"
                 },
                 also.distanceSource?.let { it.label.lowercase().replace("gps", "GPS") },
+                also.assistance?.words(),
                 also.sledIncluded?.let { if (it) "sled included" else "added weight only" },
             )
             .joinToString(" · ")

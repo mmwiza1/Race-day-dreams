@@ -279,7 +279,13 @@ object ExerciseSubstitutionEngine {
                 else 0
             GymProgramme.Goal.POWER -> overlap(original.roles(), replacement.roles())
             GymProgramme.Goal.MUSCLE -> overlap(original.primaryAreas(), replacement.primaryAreas())
-            GymProgramme.Goal.SUPPORT_RUNNING -> overlap(original.roles(), replacement.roles())
+            GymProgramme.Goal.SUPPORT_RUNNING,
+            GymProgramme.Goal.SUPPORT_CLIMBING,
+            GymProgramme.Goal.SUPPORT_HYROX,
+            GymProgramme.Goal.MOBILITY,
+            GymProgramme.Goal.BALANCE -> overlap(original.roles(), replacement.roles())
+            GymProgramme.Goal.ENDURANCE,
+            GymProgramme.Goal.MAINTAIN,
             GymProgramme.Goal.GENERAL ->
                 if (replacement.suitability() == Suitability.BEGINNER_FRIENDLY) 1 else 0
         }
@@ -291,8 +297,9 @@ object ExerciseSubstitutionEngine {
     ): Set<Equipment> {
         var best: Set<Equipment>? = null
         var cost = Int.MAX_VALUE
+        val available = metadata.equipment().kit(context.availableEquipment())
         for (setup in metadata.equipment().alternatives()) {
-            if (!context.availableEquipment().containsAll(setup)) continue
+            if (!available.containsAll(setup)) continue
             val candidateCost = equipmentChangeCost(setup, original, context.reason())
             if (
                 best == null ||

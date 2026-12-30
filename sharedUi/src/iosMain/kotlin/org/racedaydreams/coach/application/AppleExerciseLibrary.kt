@@ -113,6 +113,8 @@ internal fun AppleExerciseLibrary(
                                 }
                             },
                             customMetadata = metadata?.get(id),
+                            onAddName = strength::addExerciseName,
+                            onRemoveName = strength::removeExerciseName,
                             illustration = { exercise ->
                                 TechniqueIllustrations.forExercise(exercise)?.let { art ->
                                     { AppleGuidanceArtwork(art) }
@@ -219,30 +221,16 @@ internal fun AppleStrengthRecord(
         // 0.24 Part 7D: edit or delete, as on Android.
         if (edit != null) CoachButton("Edit or delete workout", edit)
         org.racedaydreams.coach.strength.WorkoutPbBadge(newPbs)
-        workout.exercises().forEach { group ->
-            CoachCard {
-                Text(group.exercise().name())
-                // 0.25 Part 8F.4: the exercise's performance history.
-                if (
-                    openExercise != null && state.exercises.any { it.id() == group.exercise().id() }
-                )
-                    androidx.compose.material3.TextButton(
-                        onClick = { openExercise(group.exercise().id()) }
-                    ) {
-                        Text("${group.exercise().name()} progress ›")
-                    }
-                group.sets().forEach { set ->
-                    Text(
-                        displaySet(
-                            set,
-                            state.massUnit,
-                            state.profile?.preferences()?.units() ?: UnitSystem.METRIC,
-                            group.exercise().id(),
-                        )
-                    )
-                    badges[set.id()]?.let { org.racedaydreams.coach.strength.SetBadgeText(it) }
-                }
-            }
+        CoachCard {
+            org.racedaydreams.coach.strength.RecordedWorkout(
+                workout,
+                state.massUnit,
+                state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
+                badges,
+                state.exercises.map { it.id() }.toSet(),
+                openExercise,
+            )
+            if (workout.notes().isNotBlank()) Text(workout.notes())
         }
     }
 }

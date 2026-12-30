@@ -583,6 +583,21 @@ class GymNowScreenTest {
         val original = model.state.value.generated!!.definition()
         var swapped = false
         for (slot in original.slots()) {
+            compose
+                .onNodeWithTag("generated-exercise-${original.slots().indexOf(slot) + 1}")
+                .performScrollTo()
+            // Details and the swap open with the exercise's own line.
+            compose
+                .onNode(
+                    hasClickAction() and
+                        hasText(slot.exercise().name()) and
+                        androidx.compose.ui.test.hasAnyAncestor(
+                            androidx.compose.ui.test.hasTestTag(
+                                "generated-exercise-${original.slots().indexOf(slot) + 1}"
+                            )
+                        )
+                )
+                .performClick()
             click("Find alternative to ${slot.exercise().name()}")
             await { model.state.value.generatedSwap?.slotId == slot.id() }
             val candidate = model.state.value.generatedSwap!!.choices.firstOrNull()

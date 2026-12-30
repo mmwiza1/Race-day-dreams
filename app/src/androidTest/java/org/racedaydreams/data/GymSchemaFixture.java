@@ -26,7 +26,43 @@ final class GymSchemaFixture {
         }
     }
 
+    /** The two timer tables get their earlier shape back; Android 9 cannot drop a column. */
+    static void removeVersionTwentySevenChanges(SQLiteDatabase db) {
+        db.execSQL("DROP TABLE training_places");
+        db.execSQL("DROP TABLE exercise_names");
+        db.execSQL(
+                "CREATE TABLE rest_preferences_before (id INTEGER PRIMARY KEY CHECK(id=1),"
+                    + " default_seconds INTEGER NOT NULL CHECK(default_seconds BETWEEN 0 AND 1800),"
+                    + " suggest_after_set INTEGER NOT NULL CHECK(suggest_after_set IN (0,1)),"
+                    + " notifications INTEGER NOT NULL CHECK(notifications IN (0,1)), vibration"
+                    + " INTEGER NOT NULL CHECK(vibration IN (0,1)), audio INTEGER NOT NULL"
+                    + " CHECK(audio IN (0,1)))");
+        db.execSQL(
+                "INSERT INTO rest_preferences_before SELECT"
+                        + " id,default_seconds,suggest_after_set,notifications,vibration,audio FROM"
+                        + " gym_rest_preferences");
+        db.execSQL("DROP TABLE gym_rest_preferences");
+        db.execSQL("ALTER TABLE rest_preferences_before RENAME TO gym_rest_preferences");
+        db.execSQL(
+                "CREATE TABLE rest_timers_before (execution_id TEXT PRIMARY KEY NOT NULL REFERENCES"
+                    + " strength_executions(id) ON DELETE CASCADE, trigger_id TEXT NOT NULL, phase"
+                    + " TEXT NOT NULL CHECK(phase IN"
+                    + " ('RUNNING','PAUSED','COMPLETE','SKIPPED','INTERRUPTED')), epoch TEXT NOT"
+                    + " NULL, observed_millis INTEGER NOT NULL CHECK(observed_millis>=0),"
+                    + " remaining_millis INTEGER NOT NULL CHECK(remaining_millis>=0),"
+                    + " duration_millis INTEGER NOT NULL CHECK(duration_millis BETWEEN 0 AND"
+                    + " 3600000), CHECK(remaining_millis<=duration_millis), CHECK(phase NOT IN"
+                    + " ('COMPLETE','SKIPPED') OR remaining_millis=0))");
+        db.execSQL(
+                "INSERT INTO rest_timers_before SELECT"
+                    + " execution_id,trigger_id,phase,epoch,observed_millis,remaining_millis,duration_millis"
+                    + " FROM gym_rest_timers");
+        db.execSQL("DROP TABLE gym_rest_timers");
+        db.execSQL("ALTER TABLE rest_timers_before RENAME TO gym_rest_timers");
+    }
+
     static void removeVersionTwentyFourTables(SQLiteDatabase db) {
+        removeVersionTwentySevenChanges(db);
         db.execSQL("DROP TABLE workout_structures");
     }
 

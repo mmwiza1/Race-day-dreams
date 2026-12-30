@@ -121,6 +121,15 @@ Blocks total **30 minutes**.
 
 **Not confirmed:** two rounds of the finisher follow from its length but were not stated; the exact shoulder press.
 
+## R7: Pods session, 30 December 2026, only partly known
+
+No photograph of the board has been given. The owner's brief for 0.41 says only this:
+
+- one block lasts 14 minutes;
+- Cuban rotations stop after **three sets**, while the other exercises in it follow other rules.
+
+Nothing else is known, so nothing else is written here. It is used as a test for a limit on the sets of one exercise.
+
 ## Dates and pictures
 
 Unchanged originals as the owner sent them on 29 December 2026, checked line by line against the tables above. They hold no place or phone data.

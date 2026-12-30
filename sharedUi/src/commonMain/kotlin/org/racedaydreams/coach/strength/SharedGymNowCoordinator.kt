@@ -37,6 +37,8 @@ class SharedGymNowCoordinator(
     offsetAt: (Instant) -> ZoneOffset,
     newId: () -> String,
     ioDispatcher: CoroutineDispatcher = applicationIoDispatcher(),
+    /** 0.41: plans the open block's signals for a locked phone; an empty list clears them. */
+    syncBlockAlerts: (List<GymBlockAlert>, GymRestTimer.Preferences) -> Unit = { _, _ -> },
 ) {
     private val core =
         GymNowCore(
@@ -53,6 +55,7 @@ class SharedGymNowCoordinator(
             ticks,
             restNow,
             syncRestAlert,
+            syncBlockAlerts,
             now,
             offsetAt,
             newId,
@@ -61,7 +64,7 @@ class SharedGymNowCoordinator(
     val state: StateFlow<GymNowState> = core.mutable.asStateFlow()
     val preparation = GymNowPreparation(core)
     val substitutions = GymNowSubstitutions(core, olderProgramme)
-    val blocks = GymNowBlocks(core)
+    val blocks = GymNowBlocks(core, ::startSetUpItself, ::endSetUp)
     val builder = GymNowBuilder(core)
     val suggestions = GymNowSuggestions(core, builder, preparation)
 
@@ -115,24 +118,30 @@ class SharedGymNowCoordinator(
             )
         }
 
-    fun startPlanned(sessionId: String, onReady: () -> Unit) {
+    val places = TrainingPlaces(core.database, core.scope, core.newId, core.ioDispatcher)
+
+    fun startPlanned(sessionId: String, onReady: () -> Unit) =
+        startPlanned(sessionId, null, onReady)
+
+    /**
+     * 0.41: [today] is this workout as previewed for other equipment or less time; null starts it
+     * as planned.
+     */
+    fun startPlanned(sessionId: String, today: Elsewhere?, onReady: () -> Unit) {
         val selected = core.mutable.value.programme
-        core.start(onReady) {
-            val reference = core.programming.currentReference()
-            require(
-                selected != null &&
-                    reference?.owner() == StrengthProgrammingRepository.Owner.AUTHORED &&
-                    reference.id() == selected.id() &&
-                    reference.revision() == selected.revision()
-            ) {
-                "The programme changed. Review the refreshed session before starting."
-            }
-            val programme =
-                core.programming.programme(reference.id(), reference.revision())
-                    ?: error("The preserved programme is missing.")
-            val prepared = GymWorkoutAdapter.fromAuthoredProgramme(programme, sessionId)
+        core.start({
+            core.mutable.update { it.copy(elsewhere = null) }
+            onReady()
+        }) {
+            val prepared = prepare(selected, sessionId)
             require(sessionId !in completedGymSessions(core.database, prepared.source().id())) {
                 "This programmed session is already completed."
+            }
+            require(
+                today == null ||
+                    today.sessionId == sessionId && today.planned == prepared.definition()
+            ) {
+                "The programme changed. Look at today's changes again."
             }
             core.coordinator.start(
                 core.newId(),
@@ -141,8 +150,68 @@ class SharedGymNowCoordinator(
                 prepared.source(),
                 core.offsetAt(core.now()),
             )
+            // The workout stays linked to its plan; only what is done today differs.
+            if (today != null) core.coordinator.changeForToday(today.result.definition.slots())
         }
     }
+
+    private fun prepare(
+        selected: StrengthProgramme?,
+        sessionId: String,
+    ): GymWorkoutAdapter.PreparedWorkout {
+        val reference = core.programming.currentReference()
+        require(
+            selected != null &&
+                reference?.owner() == StrengthProgrammingRepository.Owner.AUTHORED &&
+                reference.id() == selected.id() &&
+                reference.revision() == selected.revision()
+        ) {
+            "The programme changed. Review the refreshed session before starting."
+        }
+        val programme =
+            core.programming.programme(reference.id(), reference.revision())
+                ?: error("The preserved programme is missing.")
+        return GymWorkoutAdapter.fromAuthoredProgramme(programme, sessionId)
+    }
+
+    /** Shows what would change in one planned workout with [equipment]. Nothing is saved. */
+    fun previewElsewhere(
+        sessionId: String,
+        equipment: Set<ExerciseMetadata.Equipment>,
+        /** The time there is today; null keeps the planned length. */
+        minutes: Int? = null,
+    ) {
+        val state = core.mutable.value
+        core.mutable.update { it.copy(elsewhere = null) }
+        core.command {
+            val prepared = prepare(state.programme, sessionId)
+            val programme = state.programme!!
+            val day = programme.workouts().first { it.id() == sessionId }.date().getDayOfWeek()
+            val settings = programme.settings().on(day)
+            val excluded =
+                core.exclusions.exclusions().map { it.exerciseId() }.toSet() +
+                    state.archivedExerciseIds
+            val custom =
+                core.programming.customExercises().associate {
+                    it.exercise().id()!! to it.equipment()
+                }
+            val result =
+                TodayWorkout.with(
+                        prepared.definition(),
+                        settings,
+                        equipment,
+                        excluded + MuscleWishes.exercises(settings.spare()),
+                        state.favouriteExerciseIds,
+                        custom,
+                    )
+                    .let { if (minutes == null) it else TodayWorkout.within(it, minutes) }
+            core.mutable.update {
+                it.copy(elsewhere = Elsewhere(sessionId, prepared.definition(), result))
+            }
+        }
+    }
+
+    fun closeElsewhere() = core.mutable.update { it.copy(elsewhere = null) }
 
     fun startFavourite(definition: GymWorkoutDefinition, onReady: () -> Unit) =
         core.start(onReady) {
@@ -321,6 +390,55 @@ class SharedGymNowCoordinator(
             }
         }
 
+    /**
+     * 0.41: rest that begins with a saved set, only when the athlete chose that. A timer for the
+     * exercise just saved has done its work and ends either way.
+     */
+    private fun startRestItself(slotId: String) {
+        val execution = core.coordinator.view().accepted()?.execution() ?: return
+        val now = core.restNow()
+        val preferences = core.tools.preferences()
+        val running = core.tools.timer(execution.id())?.observe(now)
+        if (running?.slotId() == slotId && running.phase() != GymRestTimer.Phase.SKIPPED) {
+            val ended = core.tools.change(execution.id()) { old -> requireNotNull(old).skip(now) }
+            core.syncRestAlert(ended, preferences)
+        }
+        if (!preferences.startsItself()) return
+        val block =
+            execution.openBlock()?.let { open ->
+                execution.prescription()?.structure()?.block(open.blockId)
+            }
+        // A block with its own clock already says when to work and rest.
+        if (block != null && block.kind.clocked()) return
+        val slot = execution.slots().firstOrNull { it.id() == slotId } ?: return
+        val seconds = preparation.restSecondsAfterLastSet(execution, slot, preferences)
+        if (seconds <= 0) return
+        if (running != null) core.syncRestAlert(running.skip(now), preferences)
+        val rest =
+            core.tools.change(execution.id()) {
+                GymRestTimer.start(execution.id(), core.newId(), seconds, now)
+            }
+        core.syncRestAlert(rest, preferences)
+    }
+
+    /** 0.41: puts a timed result in the form. Nothing is saved until the athlete saves the set. */
+    fun useTimedSeconds() {
+        val timer = core.mutable.value.restTimer ?: return
+        val slot = core.selectedSlot()?.takeIf { it.id() == timer.slotId() } ?: return
+        val seconds = GymTimers.recorded(timer) ?: return
+        updateForm {
+            if (slot.exercise().measurement().usesDuration()) it.copy(seconds = seconds.toString())
+            else it.copy(measures = it.measures.copy(time = GymSlotInput.clock(seconds)))
+        }
+    }
+
+    /** The next block has begun, so its set-up time is over. */
+    private fun endSetUp() {
+        val execution = core.coordinator.view().accepted()?.execution() ?: return
+        if (core.tools.timer(execution.id())?.purpose() == GymRestTimer.Purpose.SETUP)
+            skipRunningRest()
+    }
+
     private fun skipRunningRest() {
         val execution = core.coordinator.view().accepted()?.execution() ?: return
         val now = core.restNow()
@@ -346,8 +464,44 @@ class SharedGymNowCoordinator(
             val next =
                 core.tools.change(execution.id()) { old ->
                     when (action) {
+                        "time",
+                        "stopwatch" -> {
+                            val timed = requireNotNull(slot) { "Choose an exercise first." }
+                            val planned = GymTimers.planned(timed).takeIf { action == "time" }
+                            val ready = core.tools.preferences().readySeconds()
+                            GymRestTimer.start(
+                                execution.id(),
+                                core.newId(),
+                                if (ready > 0) ready else planned ?: GymRestTimer.LONGEST_SECONDS,
+                                now,
+                                when {
+                                    ready > 0 && planned != null -> GymRestTimer.Purpose.READY
+                                    ready > 0 -> GymRestTimer.Purpose.READY_STOPWATCH
+                                    planned != null -> GymRestTimer.Purpose.EXERCISE
+                                    else -> GymRestTimer.Purpose.STOPWATCH
+                                },
+                                timed.id(),
+                            )
+                        }
+                        "setup" -> setUpTimer(execution, now)
+                        "ready-over" -> {
+                            val waiting = requireNotNull(old)
+                            if (!waiting.purpose().ready()) waiting.observe(now)
+                            else
+                                waiting.afterReady(
+                                    core.newId(),
+                                    execution
+                                        .slots()
+                                        .firstOrNull { it.id() == waiting.slotId() }
+                                        ?.let(GymTimers::planned),
+                                    now,
+                                )
+                        }
                         "start" ->
-                            if (old?.observe(now)?.phase() == GymRestTimer.Phase.RUNNING)
+                            if (
+                                old?.purpose() == GymRestTimer.Purpose.REST &&
+                                    old.observe(now).phase() == GymRestTimer.Phase.RUNNING
+                            )
                                 old.observe(now)
                             else
                                 GymRestTimer.start(
@@ -372,6 +526,30 @@ class SharedGymNowCoordinator(
             if (previous != null) core.syncRestAlert(previous.skip(now), core.tools.preferences())
             core.syncRestAlert(next, core.tools.preferences())
         }
+
+    private fun setUpTimer(execution: GymExecution, now: GymRestTimer.Clock): GymRestTimer =
+        GymRestTimer.start(
+            execution.id(),
+            core.newId(),
+            requireNotNull(GymTimers.setUpSeconds(execution)) { "No set-up time is planned here." },
+            now,
+            GymRestTimer.Purpose.SETUP,
+        )
+
+    /** 0.41: set-up time begins by itself only when rest does; the block waits for the athlete. */
+    internal fun startSetUpItself() {
+        val execution = core.coordinator.view().accepted()?.execution() ?: return
+        val preferences = core.tools.preferences()
+        if (!preferences.startsItself() || GymTimers.setUpSeconds(execution) == null) return
+        val now = core.restNow()
+        core.tools.timer(execution.id())?.let {
+            core.syncRestAlert(it.observe(now).skip(now), preferences)
+        }
+        core.syncRestAlert(
+            core.tools.change(execution.id()) { setUpTimer(execution, now) },
+            preferences,
+        )
+    }
 
     fun nextSuperset() =
         core.command {
@@ -484,7 +662,7 @@ class SharedGymNowCoordinator(
             val actual = gymDraftSet(slot.exercise(), draft, unit)
             core.coordinator.saveSet(slot.id(), actual)
             // A drop set follows the previous set without rest, so a running timer stops.
-            if (actual.dropSet()) skipRunningRest()
+            if (actual.dropSet()) skipRunningRest() else startRestItself(slot.id())
         }
     }
 
@@ -557,5 +735,13 @@ class SharedGymNowCoordinator(
                     it.copy(view = observed, restTimer = core.savedRest?.observe(core.restNow()))
                 }
         }
+        // 0.41: getting ready leads into the exercise by itself.
+        val timer = core.mutable.value.restTimer
+        if (
+            canObserve() &&
+                timer?.purpose()?.ready() == true &&
+                timer.phase() == GymRestTimer.Phase.COMPLETE
+        )
+            restAction("ready-over")
     }
 }

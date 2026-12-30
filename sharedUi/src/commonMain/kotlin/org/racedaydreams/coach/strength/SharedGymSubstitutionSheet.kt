@@ -23,6 +23,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
@@ -33,11 +34,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import org.racedaydreams.coach.CoachBusy
+import org.racedaydreams.coach.CoachExerciseSearch
 import org.racedaydreams.coach.CoachFilterChip
 import org.racedaydreams.coach.CoachSpace
 import org.racedaydreams.coach.SemanticCard
 import org.racedaydreams.coach.Tile
 import org.racedaydreams.domain.strength.ExerciseMetadata
+import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.ExerciseSubstitutionEngine
 import org.racedaydreams.domain.strength.ReviewedAlternatives
 import org.racedaydreams.domain.strength.StrengthExercise
@@ -55,12 +58,32 @@ fun SharedGymSubstitutionSheet(
     onShowMore: () -> Unit,
     onReplace: (StrengthExercise) -> Unit,
     exerciseContext: (StrengthExercise) -> String,
+    ownNames: Map<String, List<String>> = emptyMap(),
 ) {
     var equipmentExpanded by
         rememberSaveable(swap.executionId, swap.slotId) { mutableStateOf(false) }
     var reasonExpanded by rememberSaveable(swap.executionId, swap.slotId) { mutableStateOf(false) }
     var chosenId by
         rememberSaveable(swap.executionId, swap.slotId) { mutableStateOf<String?>(null) }
+    // 0.41: a long list is searched the same way as everywhere else.
+    var words by rememberSaveable(swap.executionId, swap.slotId) { mutableStateOf("") }
+    val searched =
+        remember(swap.suggestions, words, ownNames) {
+            if (words.isBlank()) swap.suggestions
+            else {
+                val order =
+                    ExerciseSearch.find(
+                            swap.suggestions.map { it.exercise() },
+                            words,
+                            own = ownNames,
+                        )
+                        .rows
+                        .map { it.id() }
+                swap.suggestions
+                    .filter { it.exercise().id() in order }
+                    .sortedBy { order.indexOf(it.exercise().id()) }
+            }
+        }
     val chosen = swap.suggestions.firstOrNull { it.exercise().id() == chosenId }
 
     Dialog(
@@ -214,8 +237,17 @@ fun SharedGymSubstitutionSheet(
                         }
                     }
                 }
-                items(swap.suggestions.take(swap.visibleLimit), key = { it.exercise().id() }) {
-                    suggestion ->
+                if (swap.suggestions.size > swap.visibleLimit || words.isNotEmpty())
+                    item(key = "search") {
+                        CoachExerciseSearch(words) { words = it }
+                        if (searched.isEmpty())
+                            Text(
+                                "None of the ${swap.suggestions.size} comparable alternatives is called that.",
+                                Modifier.padding(top = CoachSpace.Related),
+                            )
+                    }
+                items(searched.take(swap.visibleLimit), key = { it.exercise().id() }) { suggestion
+                    ->
                     SemanticCard(Tile.Strength) {
                         Text(
                             suggestion.exercise().name(),
@@ -258,7 +290,7 @@ fun SharedGymSubstitutionSheet(
                             }
                     }
                 }
-                if (swap.suggestions.size > swap.visibleLimit) {
+                if (searched.size > swap.visibleLimit) {
                     item {
                         TextButton(
                             onClick = onShowMore,

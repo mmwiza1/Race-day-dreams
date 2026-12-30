@@ -1,0 +1,99 @@
+# 0.41 Checkpoint K: making a programme for a place, muscles, formats and time, and changing it for a while.
+== k-make seed=hybrid audit
+tab:Strength
+stap:Create gym programme
+wait:1
+stap:Plan it for me
+wait:1
+pages:k-make:6
+top
+stap:Muscles to train more
+wait:1
+down
+shot:k-make-muscles
+stap:How you like to train
+wait:1
+down
+shot:k-make-formats
+stap:Show programme preview
+wait:15
+pages:k-made:5
+stap:Start this programme
+wait:2
+tap:Start programme
+wait:5
+relaunch
+tab:Strength
+pages:k-strength:3
+top
+stap:Open programme
+wait:2
+pages:k-programme:4
+host:save k-active
+== k-weeks seed=k-active audit
+tab:Strength
+stap:Open programme
+wait:2
+stap:A few different weeks
+wait:1
+shot:k-weeks
+tap:2 weeks
+stap:1
+tap:See these weeks
+wait:10
+pages:k-weeks-preview:2
+stap:Start this programme
+wait:2
+tapx:Start programme
+wait:5
+relaunch
+tab:Strength
+stap:Open programme
+stap:A few different weeks
+wait:2
+shot:k-weeks-undo
+stap:Put the original weeks back
+wait:10
+shot:k-weeks-back
+== k-elsewhere seed=k-active audit
+tab:Strength
+tap:Gym now
+stap:Less time or another place
+wait:2
+shot:k-elsewhere
+stap:20 min
+wait:2
+shot:k-elsewhere-20
+== k-places seed=hybrid audit
+tab:Home
+tap:Settings
+tap:Training
+stap:Training places
+wait:1
+shot:k-places
+== k-own seed=hybrid audit
+tab:Strength
+stap:Create gym programme
+stap:Build my own
+wait:1
+stap:Start a blank programme
+stap:Add training block
+wait:1
+tap:Save locally
+wait:1
+stap:Add workout
+wait:1
+tap:Save locally
+wait:1
+top
+shot:k-own
+stap:Change block
+wait:1
+shot:k-own-menu
+== k-large seed=k-active audit theme=dark text=huge
+tab:Strength
+tap:Gym now
+stap:Generate a workout
+stap:Review suggested workout
+wait:5
+pages:k-large-preview:3

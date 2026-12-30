@@ -33,6 +33,10 @@ object GymToolsPayloadJson {
                 put("notifications", p.notifications())
                 put("vibration", p.vibration())
                 put("audio", p.audio())
+                // 0.41: written only when chosen, so older settings keep their exact form.
+                if (p.startsItself()) put("startsItself", true)
+                if (p.readySeconds() > 0) put("readySeconds", p.readySeconds())
+                if (p.ownRest()) put("ownRest", true)
             },
         )
         put(
@@ -47,6 +51,9 @@ object GymToolsPayloadJson {
                         put("observed", t.observedMillis())
                         put("remaining", t.remainingMillis())
                         put("duration", t.durationMillis())
+                        if (t.purpose() != GymRestTimer.Purpose.REST)
+                            put("purpose", t.purpose().name)
+                        t.slotId()?.let { put("slot", it) }
                     }
                 )
             },
@@ -64,7 +71,15 @@ object GymToolsPayloadJson {
         fields(root, "version", "preferences", "timers")
         version(root, 1)
         val p = child(root, "preferences")
-        fields(p, "defaultSeconds", "suggestAfterSet", "notifications", "vibration", "audio")
+        WorkoutStructureJson.fieldsWith(
+            p,
+            setOf("startsItself", "readySeconds", "ownRest"),
+            "defaultSeconds",
+            "suggestAfterSet",
+            "notifications",
+            "vibration",
+            "audio",
+        )
         val preferences =
             GymRestTimer.Preferences(
                 integer(p, "defaultSeconds"),
@@ -72,13 +87,17 @@ object GymToolsPayloadJson {
                 bool(p, "notifications"),
                 bool(p, "vibration"),
                 bool(p, "audio"),
+                "startsItself" in p && bool(p, "startsItself"),
+                if ("readySeconds" in p) integer(p, "readySeconds") else 0,
+                "ownRest" in p && bool(p, "ownRest"),
             )
         val seen = mutableSetOf<String>()
         val timers =
             array(root, "timers", 100000).map {
                 val r = row(it)
-                fields(
+                WorkoutStructureJson.fieldsWith(
                     r,
+                    setOf("purpose", "slot"),
                     "execution",
                     "trigger",
                     "phase",
@@ -96,6 +115,9 @@ object GymToolsPayloadJson {
                         whole(r, "observed"),
                         whole(r, "remaining"),
                         whole(r, "duration"),
+                        if ("purpose" in r) choice<GymRestTimer.Purpose>(r, "purpose")
+                        else GymRestTimer.Purpose.REST,
+                        if ("slot" in r) text(r, "slot", 256) else null,
                     )
                 require(t.executionId() in knownExecutions && seen.add(t.executionId())) {
                     "Orphan or duplicate rest timer."

@@ -360,7 +360,12 @@ class Generation025Test {
             assertEquals(programme.tradeoffs().size, programme.tradeoffs().toSet().size)
             assertTrue(programme.tradeoffs().size <= 8, "$priority ${programme.tradeoffs()}")
             if (priority == GymProgramme.Priority.STRENGTH_FIRST)
-                assertTrue(programme.sessions().none { it.title().contains("upper emphasis") })
+            // 0.41: one session may give way in a long row of hard leg days; two always stay.
+            for (w in 0 until 6) {
+                    val sessions = week(programme, w)
+                    assertTrue(sessions.count { it.title().contains("upper emphasis") } <= 1)
+                    assertTrue(sessions.count { it.lowerBody() } >= 2, "week $w")
+                }
             else assertTrue(programme.sessions().any { it.title().contains("upper emphasis") })
         }
     }
@@ -441,7 +446,9 @@ class Generation025Test {
             val programme = generate(s)
             assertEquals(programme, generate(s))
             for (session in programme.sessions()) for (p in session.exercises()) assertTrue(
-                p.exerciseId() !in GenerationReview.retained,
+                // 0.41: mobility drills belong to the mobility aim, and only to that one.
+                p.exerciseId() !in GenerationReview.retained ||
+                    TrainingAims.mobility(p.exerciseId(), goal),
                 p.exerciseId(),
             )
         }

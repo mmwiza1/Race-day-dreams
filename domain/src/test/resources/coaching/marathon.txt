@@ -245,7 +245,8 @@ PHASE RACE 2027-03-28..2027-03-28
 2027-03-06|EASY_RUN|10.7 km|null
   RUN|10.7 km|null|RPE 3.0|pace null..null
 2027-03-07|LONG_RUN|26.3 km|null
-  RUN|26.3 km|null|RPE 3.0|pace null..null
+  RUN|22.3 km|null|RPE 3.0|pace null..null
+  RUN|4.0 km|null|RPE 5.0|pace null..null
 2027-03-09|RACE_PACE_RUN|9.5 km|null
   WARM_UP|3.5 km|null|RPE 3.0|pace null..null
   RUN|5.0 km|null|RPE 6.0|pace null..null

@@ -1,5 +1,6 @@
 package org.racedaydreams.domain.strength
 
+import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.isJavaBlank
@@ -33,7 +34,9 @@ data class StrengthProgramme(
         RECOVERY_ASSESSMENT,
     }
 
-    data class Settings(
+    data class Settings
+    @JvmOverloads
+    constructor(
         private val goal: GymProgramme.Goal?,
         private val priority: GymProgramme.Priority?,
         private val experience: GymProgramme.Experience?,
@@ -41,6 +44,8 @@ data class StrengthProgramme(
         private val frequency: Int,
         private val sessionMinutes: Int,
         private var equipment: Set<ExerciseMetadata.Equipment>?,
+        /** 0.41: what differs from day to day, and the athlete's wishes. Null for none. */
+        private val week: TrainingWeek? = null,
     ) {
         init {
             if (goal == null) throw NullPointerException()
@@ -52,9 +57,12 @@ data class StrengthProgramme(
                 days!!.isNotEmpty() &&
                     frequency in 1..6 &&
                     frequency <= days!!.size &&
-                    sessionMinutes in 20..120
+                    sessionMinutes in TrainingWeek.MINUTES
             ) {
-                "Choose 1–6 available days and 20–120 minutes."
+                "Choose 1–6 available days and 10–180 minutes."
+            }
+            require(week == null || !week.isEmpty() && days!!.containsAll(week.days.keys)) {
+                "A day with its own choices must be a training day."
             }
         }
 
@@ -72,8 +80,49 @@ data class StrengthProgramme(
 
         fun equipment(): Set<ExerciseMetadata.Equipment> = equipment!!
 
+        fun week(): TrainingWeek? = week
+
+        /** 0.41: muscles to favour and to spare; for one day, ask [on] first. */
+        fun favour(): Set<ExerciseMetadata.BodyArea> = week?.favour.orEmpty()
+
+        fun spare(): Set<ExerciseMetadata.BodyArea> = week?.spare.orEmpty()
+
+        /** 0.41: these settings as they are on [day]: what it says itself, or the usual. */
+        fun on(day: DayOfWeek): Settings {
+            val own = week?.days?.get(day) ?: return this
+            val kit = own.equipment ?: equipment!!
+            val time = own.minutes ?: sessionMinutes
+            if (own.favour.isEmpty() && own.spare.isEmpty())
+                return if (kit == equipment && time == sessionMinutes) this
+                else copy(equipment = kit, sessionMinutes = time)
+            // A ready choice such as "Lower body" only decides the kind of session.
+            val chosen = MuscleWishes.emphasis(own.favour)
+            // What a day says wins over what the whole week says.
+            return copy(
+                equipment = kit,
+                sessionMinutes = time,
+                week =
+                    TrainingWeek(
+                            favour = if (chosen.isEmpty()) favour() - own.spare else chosen,
+                            spare = own.spare + (spare() - chosen),
+                            formats = week.formats,
+                        )
+                        .takeIf { !it.isEmpty() },
+            )
+        }
+
+        /** Everything there is on at least one training day. */
+        fun allEquipment(): Set<ExerciseMetadata.Equipment> =
+            if (week == null) equipment!! else days!!.flatMap { on(it).equipment() }.toSet()
+
+        fun with(week: TrainingWeek?): Settings = copy(week = week?.takeIf { !it.isEmpty() })
+
+        fun with(equipment: Set<ExerciseMetadata.Equipment>): Settings = copy(equipment = equipment)
+
         override fun toString(): String =
-            "Settings[goal=$goal, priority=$priority, experience=$experience, days=$days, frequency=$frequency, sessionMinutes=$sessionMinutes, equipment=$equipment]"
+            "Settings[goal=$goal, priority=$priority, experience=$experience, days=$days, frequency=$frequency, sessionMinutes=$sessionMinutes, equipment=$equipment" +
+                (if (week != null) ", week=$week" else "") +
+                "]"
     }
 
     data class Workout(
