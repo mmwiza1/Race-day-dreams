@@ -2,7 +2,7 @@
 
 The app recommends. The athlete decides. The plan adapts.
 
-- Owner's words: [brief](BRIEF.md), [timers](BRIEF_TIMERS.md)
+- Owner's words: [brief](BRIEF.md), [timers](BRIEF_TIMERS.md), [exercise search](BRIEF_SEARCH.md)
 - [Research](RESEARCH.md): what is known, what is custom, what is our choice
 - [Baseline](BASELINE.md): what 0.40 does, measured before any change, and why
 - [Architecture and plan](ARCHITECTURE.md)
@@ -19,5 +19,5 @@ The app recommends. The athlete decides. The plan adapts.
 | H Running over months | |
 | I Strength over months | |
 | J Hybrid, adaptation, owner's scenario | |
-| K Screens, timer screens, open findings | |
+| K Exercise search, screens, timer screens, open findings | |
 | L Simulations, real storage, release | |
