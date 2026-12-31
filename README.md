@@ -34,6 +34,9 @@ After a run, see your route, splits and how it compared with the plan.
 
 Several races? Mark the ones that matter most, and the plan eases before them and allows recovery after.
 
+**Virtual journeys:** cover a marathon course, such as London, Berlin or Tokyo, with your ordinary runs, a few kilometres at a time.
+Your runs stay exactly as they are.
+
 ### Strength
 
 Follow a programme built for your goal, equipment and time, or press **Gym now** for a workout today. Workouts fit the time you ask for.

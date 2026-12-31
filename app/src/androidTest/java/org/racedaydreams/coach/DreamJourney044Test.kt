@@ -138,10 +138,6 @@ class DreamJourney044Test {
 
     private fun back() = scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
 
-    private fun moveOn() {
-        journeys().automatic(journeys().all().single().id, true)
-    }
-
     @Test
     fun aJourneyGoesFromTheChoiceOfACourseToItsFinishOverRealRuns() {
         for (n in 1..4) run("journey-$n", 10L - n, 9_000.0)
@@ -216,12 +212,69 @@ class DreamJourney044Test {
         assertEquals(runs, FeatureStore(context).activities())
     }
 
+    /** The athlete corrects and deletes a run on its own page; then a backup and its return. */
+    @Test
+    fun aCorrectedOrDeletedRunMovesTheJourneyAndABackupBringsItBack() {
+        val runs = (1..3).map { run("journey-$it", 10L - it, 6_000.0) }
+        journeys().create("journey-change", london, true)
+        runs.forEach { journeys().include("journey-change", it, false) }
+
+        fun manageNewestRun() {
+            openJourneys()
+            tap("Open journey")
+            compose.waitUntil(40_000) {
+                compose.onAllNodesWithTag("journey-run").fetchSemanticsNodes().isNotEmpty()
+            }
+            compose.onAllNodesWithTag("journey-run").onFirst().performScrollTo().performClick()
+            await(hasTestTag("run-detail-manage"))
+            compose.onNodeWithTag("run-detail-manage").performScrollTo().performClick()
+        }
+
+        manageNewestRun()
+        tap("Correct distance or time")
+        compose
+            .onNode(hasSetTextAction() and hasText("Distance (km)", substring = true))
+            .performScrollTo()
+            .performTextReplacement("8")
+        tap("Save correction")
+        compose.waitUntil(40_000) { journeys().progress().single().metres == 20_000.0 }
+        back()
+        shows("20.00 km of 42.195 km")
+
+        manageNewestRun()
+        tap("Delete run…")
+        tap("Delete run")
+        await(hasText("Run deleted"))
+        assertEquals(12_000.0, journeys().progress().single().metres, 0.0)
+        back()
+        shows("12.00 km of 42.195 km")
+        scenario!!.close()
+
+        val application = context as android.app.Application
+        val platform =
+            org.racedaydreams.coach.application.AndroidSettingsPlatform(
+                application,
+                SqliteUserPreferencesRepository(context),
+                org.racedaydreams.reminders.EveningReminders(application, FeatureStore(context)),
+            )
+        val file = File(context.filesDir, "journey-backup.json")
+        val saved = journeys().all()
+        platform.exportBackup(android.net.Uri.fromFile(file))
+        platform.reset()
+        assertEquals(emptyList<DreamJourney>(), journeys().all())
+        platform.restoreBackup(android.net.Uri.fromFile(file))
+        file.delete()
+        assertEquals(saved, journeys().all())
+        assertEquals(12_000.0, journeys().progress().single().metres, 0.0)
+        openJourneys()
+        shows("12.00 km of 42.195 km")
+    }
+
     @Test
     fun journeysReadWithLargeTextAndInTheDark() {
         val runs = (1..3).map { run("journey-$it", 10L - it, 7_000.0) }
         journeys().create("journey-look", london, true)
         runs.forEach { journeys().include("journey-look", it, false) }
-        moveOn()
         shell("cmd uimode night yes")
         openJourneys()
         shows("21.00 km of 42.195 km")

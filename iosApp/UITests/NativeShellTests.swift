@@ -329,6 +329,15 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Journey"].waitForExistence(timeout: 20))
         settle()
         attachScreenshot("ios-journey-active-large", app)
+        // OUT-11: the Exercise Wiki in the same large text, while the app is open anyway.
+        app.navigationBars["Journey"].buttons.element(boundBy: 0).tap()
+        app.navigationBars["Virtual journeys"].buttons.element(boundBy: 0).tap()
+        let wiki = labelled("Exercise Wiki", in: app)
+        XCTAssertTrue(wiki.waitForExistence(timeout: 15))
+        XCTAssertTrue(tapVisible(wiki, in: app))
+        XCTAssertTrue(control("What would you like to improve?", in: app).waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-wiki-home-large", app)
     }
 
     /// OUT-08: an imported gym workout on the iPhone, from the history to its page.
