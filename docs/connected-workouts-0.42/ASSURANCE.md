@@ -68,6 +68,15 @@ The rule was not widened, so no new approval was needed. The diagnostic report h
 
 Backups may now be 128 MB instead of 32. In the growth test 3,600 detailed workouts made 125 MB and restored; beyond that the app refuses clearly. [Figures](backup-growth.tsv).
 
+## First full run, 31 December 2026
+
+[Run 52861779436](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52861779436): the iPhone tests and release files, shared tests and code check passed. Four of 1,011 tests failed, the same four on Android 9, 15 and 16.
+
+| Failure | Cause | Correction |
+| --- | --- | --- |
+| A damaged complete backup did not say why it was refused | **Real fault of this release.** Reading in pieces met the wrong length before the checksum and called it a size limit. Nothing was replaced | Sizes are compared with the backup's own list before anything is copied. New storage test on Android and iPhone: longer, shorter and altered files |
+| Three import pages had "cut off" text | The new test's measure counts every short text beside free space as too wide | The test now looks for lost lines, lost letters, shortened ends and lines wider than their place |
+
 ## Focused review, and advice
 
 | Area | Finding |
