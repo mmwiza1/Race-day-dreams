@@ -288,4 +288,27 @@ abstract class DreamJourneyRepositoryContract {
         assertEquals(first, one().shares.first().run.id)
         assertEquals(50, journeys.available("j", 50).size)
     }
+
+    @Test
+    fun oneLongRunOrAMixOfEverySourceFinishesACourse() = app {
+        journeys.create("one", london, start = true)
+        later()
+        run("whole", 43_000.0, "hc")
+        val once = one("one")
+        assertEquals(Status.COMPLETED, once.journey.status)
+        assertEquals(1, once.journey.completion!!.runs)
+        assertEquals(805.0, once.shares.single().rest, 0.001)
+
+        later()
+        journeys.create("mix", paris, start = true)
+        // Hand-entered and treadmill runs are both stored as manual; an import may come again.
+        for ((index, provider) in listOf("manual", "hc", "healthkit", "manual").withIndex()) {
+            later()
+            repeat(3) { run("mix$index", 10_000.0, provider) }
+        }
+        assertEquals(40_000.0, one("mix").metres, 0.001)
+        assertEquals(4, one("mix").shares.size)
+        // Finishing one course took nothing from it again.
+        assertEquals(once, one("one"))
+    }
 }
