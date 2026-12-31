@@ -48,8 +48,9 @@ internal class WikiFound(
             benefit: String?,
             keep: (StrengthExercise) -> Boolean,
         ): WikiFound {
-            val names =
-                ExerciseSearch.find(exercises, query, favourites, recent, hidden, own).only(keep)
+            fun named(words: String) =
+                ExerciseSearch.find(exercises, words, favourites, recent, hidden, own).only(keep)
+            val names = named(query)
             val shown by lazy { exercises.filter { it.id() !in hidden && keep(it) } }
             if (query.isBlank()) {
                 if (benefit == null)
@@ -62,6 +63,18 @@ internal class WikiFound(
             val wish = CapabilitySearch.find(shown, query)
             if (wish != null && (wish.asked || names.named == 0))
                 return answer(wish.matches, wish.title)
+            if (wish == null && names.named == 0)
+                CapabilitySearch.exerciseAskedAbout(query)?.let(::named)?.let {
+                    if (it.named > 0)
+                        return WikiFound(
+                            it.rows,
+                            it.relatedFrom,
+                            it.similar,
+                            null,
+                            null,
+                            emptyMap(),
+                        )
+                }
             return WikiFound(
                 names.rows,
                 names.relatedFrom,

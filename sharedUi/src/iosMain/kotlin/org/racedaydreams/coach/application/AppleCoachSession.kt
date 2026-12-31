@@ -79,6 +79,7 @@ private constructor(
                 val database = checkNotNull(opened)
                 val scope = CoroutineScope(owner + Dispatchers.Main.immediate)
                 val now = AppleRecordingClock::now
+                if (isUiTestLaunch()) withContext(io) { importForUiTest(database, now()) }
                 val newId = { NSUUID().UUIDString }
                 val today = {
                     KotlinxReminderCalendar.at(now(), TimeZone.currentSystemDefault().id).date

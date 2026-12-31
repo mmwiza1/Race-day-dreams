@@ -29,8 +29,7 @@ class AndroidSettingsPlatform(
     override val restoredMessage =
         "Backup restored. Data from Health Connect can be imported again."
 
-    override fun exportBackup(file: Uri) =
-        export(file, ".json") { BackupManager(app).exportTo(it) }
+    override fun exportBackup(file: Uri) = export(file, ".json") { BackupManager(app).exportTo(it) }
 
     override fun exportCompleteBackup(file: Uri) =
         export(file, ".zip") { CompleteBackup(app).exportTo(it) }

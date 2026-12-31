@@ -154,6 +154,35 @@ object CapabilitySearch {
             TrainingBenefit.ROTATION,
         )
 
+    private val fillers = setOf("my", "the", "a", "an", "i", "want", "for", "than")
+
+    private val aroundName =
+        asking +
+            setOf(
+                "progress",
+                "easy",
+                "easier",
+                "hard",
+                "harder",
+                "alternative",
+                "instead",
+                "performance",
+            )
+
+    /**
+     * "Improve my squat" and "easier pull-up" are about an exercise, not an ability. What is left
+     * is its name; its article holds the easier, the harder and the similar exercises. Null when
+     * nothing was asked around a name.
+     */
+    fun exerciseAskedAbout(query: String?): String? {
+        val words = ExerciseWords.read(query)
+        if (words.none(aroundName::contains)) return null
+        return words
+            .filter { it !in aroundName && it !in fillers }
+            .joinToString(" ")
+            .ifEmpty { null }
+    }
+
     /** Null when the words name no ability. [exercises] are the ones the filters already kept. */
     fun find(exercises: List<StrengthExercise>, query: String?): Found? {
         val words = ExerciseWords.read(query)

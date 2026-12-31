@@ -142,14 +142,17 @@ class ImportedWorkout042ScreenTest {
             compose.waitForIdle()
             readable("$name-$suffix")
             val app = ApplicationProvider.getApplicationContext<android.content.Context>()
-            val folder = File(app.filesDir, "imports-0.42").apply { mkdirs() }
-            File(folder, "$name-$suffix.png").outputStream().use {
+            val folder = requireNotNull(app.getExternalFilesDir(null))
+            val file = File(folder, "imported-$name-$suffix.png")
+            file.outputStream().use {
                 compose
                     .onRoot()
                     .captureToImage()
                     .asAndroidBitmap()
                     .compress(Bitmap.CompressFormat.PNG, 100, it)
             }
+            // OUT-08: these go with the release check's own screenshots.
+            if (name != "bare" && suffix in setOf("light", "dark", "large")) keep(file)
         }
         look("light")
         dark = true
@@ -165,6 +168,19 @@ class ImportedWorkout042ScreenTest {
         tablet = true
         look("tablet")
         tablet = false
+    }
+
+    /** The test shell can write where the check collects; an app's own files go with the app. */
+    private fun keep(file: File) {
+        val automation =
+            androidx.test.platform.app.InstrumentationRegistry.getInstrumentation().uiAutomation
+        fun shell(command: String) =
+            automation.executeShellCommand(command).use {
+                java.io.FileInputStream(it.fileDescriptor).use { stream -> stream.readBytes() }
+            }
+        val shared = File("/data/local/tmp/racedaydreams-screenshots", file.name)
+        shell("mkdir -p ${shared.parent}")
+        shell("cp ${file.absolutePath} ${shared.path}")
     }
 
     private fun readable(look: String) {
