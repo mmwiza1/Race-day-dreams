@@ -21,6 +21,7 @@ You find it in Settings under Exercise Wiki, in Gym Now, and from the guide of a
 ## Fixes
 
 - The pictures of the overhead dumbbell lunge and the plank hip dip now match the instructions.
+- If all your gym workouts came from your watch, the Strength page now has a link to your workout history. Before, you couldn't reach them from there.
 
 ## Your data
 

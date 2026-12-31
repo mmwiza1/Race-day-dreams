@@ -1200,7 +1200,10 @@ fun SharedStrengthDashboard(
         listOf(
                 "Train" to listOf(StrengthLink.BOULDERING),
                 "Records & trends" to
-                    listOf(
+                    // The recent workouts card links to the history, but needs recorded sets.
+                    // Workouts imported from a watch have none, so the list offers it instead.
+                    listOfNotNull(
+                        StrengthLink.HISTORY.takeIf { snapshot != null && last == null },
                         StrengthLink.ANALYTICS,
                         StrengthLink.PBS,
                         StrengthLink.GOALS,

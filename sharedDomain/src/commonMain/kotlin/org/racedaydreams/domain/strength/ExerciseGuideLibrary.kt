@@ -53,7 +53,7 @@ internal object Breathing {
     const val BRACED_HOLD =
         "Take short, steady breaths behind a firm brace; don't hold your breath for the whole hold."
     const val CORE =
-        "Breathe out as you curl, lift or resist the pull, and in as you return, keeping your trunk braced while you breathe."
+        "Breathe out on the hardest part of the movement and in as you return. Keep your trunk braced while you breathe."
     const val POWER =
         "Take a quick breath and brace before each rep, then breathe out sharply as you drive."
     const val RHYTHM =

@@ -195,8 +195,12 @@ class SharedDashboardScreenTest {
 
     @Test
     fun newStrengthUserSeesHonestEmptyStatesAtLargeText() {
-        strength(CoachUiState(loading = false), fontScale = 2f)
+        val links = CopyOnWriteArrayList<StrengthLink>()
+        strength(CoachUiState(loading = false), links = links, fontScale = 2f)
         compose.onNodeWithText("Your strength training will show here").performScrollTo().assertExists()
+        // 0.43: imported workouts have no recorded sets, so the history stays reachable without any.
+        compose.onNodeWithText("Workout history").performScrollTo().performClick()
+        assertEquals(StrengthLink.HISTORY, links.last())
         // No zero-filled figures or empty charts for someone who has not trained yet.
         compose.onNodeWithTag("kpi-Working sets").assertDoesNotExist()
         compose.onNodeWithTag("strength-muscle-map").assertDoesNotExist()
