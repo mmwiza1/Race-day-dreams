@@ -1,0 +1,16 @@
+[
+  {
+    "file": "app/src/main/res/drawable-nodpi/guide_overhead_dumbbell_lunge.webp",
+    "bytes": 31628,
+    "sha256": "58d63be796e81cdc6d4ba5f8d1fba2bf2dfa052fc3824d33a2e74c6e350a09e7",
+    "creation": "Original project OpenAI ImageGen illustration for 0.43, source docs/exercise-artwork/wiki-043/source/lunge.png (SHA-256 4c6a4d088faf13959d05a9792a0b123b227a099b118be68d1e9ecec55251c5e5), WebP quality 84. Author visual review in docs/exercise-artwork/wiki-043/README.md.",
+    "licence": "MIT project contribution"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/guide_plank_hip_dip.webp",
+    "bytes": 45918,
+    "sha256": "2b659776e57b593121bc7865af14ebf062791dabcc6d78da383734ea1a3abbf3",
+    "creation": "Original project OpenAI ImageGen illustration for 0.43, source docs/exercise-artwork/wiki-043/source/dip.png (SHA-256 42de84ccc919625c99d85120e3fe0328ff9de2079e5a04625b4b1accadfbe046), WebP quality 84. Author visual review in docs/exercise-artwork/wiki-043/README.md.",
+    "licence": "MIT project contribution"
+  }
+]

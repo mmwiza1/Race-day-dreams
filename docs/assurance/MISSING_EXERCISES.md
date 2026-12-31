@@ -22,3 +22,17 @@ Searched again for 0.42 and **found**: kettlebell marches and the dumbbell plank
 Searched for and **found**: dumbbell incline row (`chest-supported-row`), kettlebell marches (`suitcase-march`, `overhead-march`), dumbbell plank pull-through (`plank-dumbbell-pull-through`), foot-elevated single-leg hip thrust (`double-elevated-single-leg-hip-thrust`), kettlebell tightrope rotation (`kettlebell-tandem-around-the-body-pass`), adductor sliders
 (`slider-lateral-lunge`), weighted dead bug (`plate-weighted-dead-bug`, `medicine-ball-dead-bug`), standing Arnold press (`standing-dumbbell-arnold-press`), kneeling overhead press
 (`tall-kneeling-overhead-press`), Q-Rope work (`timed-standing-rope-pull`, `seated-rope-pull` and the `q-rope-*` exercises).
+
+## 0.43 Wiki preparation · register review against 0.42.0-test1 (60)
+
+**3 of 7 confirmed. No new-exercise artwork commissioned.** Retain the three confirmed lines above including their configuration distinctions. The following decisions remain with the owner. Resolve the movement before counting an identity.
+
+| Request | Decision or question |
+| --- | --- |
+| Plate squat thrust | Ground tap and continuous floor-to-overhead drive are known. Should this be its own exercise or an execution option on plate squat to press? |
+| Cuban rotation | Which implement, body position and upper-arm angle? Does the rep end after external rotation or include a press? |
+| Spartan rotation | Where does the weight start and finish, which hands hold it, and do the feet pivot? Confirm difference from a diagonal chop or rotational clean. |
+| Band-assisted pull-up, machine-assisted pull-up, machine-assisted dip | ExerciseOtherNames already maps assistance terms to base movements. Do you want three distinct assistance records or configurations? Confirm band attachment and machine support before illustration. No separate confirmations yet. |
+| R3 resistance band flutter | Where is the band anchored, which limbs move and what is the starting posture? Retain unresolved. |
+
+The previously found aliases and existing movements above stay excluded. Assisted search terms alone do not establish a dedicated guide or resistance convention. Recheck the live catalogue before counting any owner decision. C1-30 and the plank hip dip are corrections to existing IDs and add zero.
