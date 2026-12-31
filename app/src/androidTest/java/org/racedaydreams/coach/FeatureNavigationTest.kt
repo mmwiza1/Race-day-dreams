@@ -141,6 +141,8 @@ class FeatureNavigationTest {
                 "settings/widgets/{id}",
                 "progress/health",
                 "progress/health/{measure}",
+                "journeys",
+                "journey/{id}",
             )
         InstrumentationRegistry.getInstrumentation().runOnMainSync {
             val application = ApplicationProvider.getApplicationContext<Application>()
