@@ -17,7 +17,10 @@ You find it in Settings under Training, and in Progress.
 
 - London now follows the 2026 course. Every course has landmarks.
 - One run on a Dream Route now begins at the start line. You can choose halfway, the last stretch or a random part instead.
-- The Dream Route settings are the same on Android and iPhone.
+
+## Fixes
+
+- The Dream Route settings differed between Android and iPhone. They are now the same.
 
 ## Your data
 

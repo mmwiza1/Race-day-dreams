@@ -11,31 +11,31 @@
 | B2 | Distance-indexed geometry | done | `DreamRoutes.at`, `DreamCoursesTest` |
 | B3 | Geometry quality | done | [Research](RESEARCH.md), course lines; `DreamCoursesTest` |
 | B4 | Landmarks | done | [Courses](COURSES.md), landmarks |
-| C1 | Journey modes | open |  |
-| C2 | Journey lifecycle | open |  |
+| C1 | Journey modes | done | One run keeps its Dream Route card, now from the start line or where the athlete chooses (`DreamRouteSettings`); a journey goes over many runs: [design](ARCHITECTURE.md) |
+| C2 | Journey lifecycle | done | `DreamJourney044Test`: choose, start, pause, resume, finish, remove; `DreamJourneysTest`: archive, repeat, several at once |
 | C3 | Journey data model | done | `DreamJourney`, `DreamJourneysTest` |
 | C4 | Storage compatibility | done | `DreamJourneyRepositoryContract`; `scripts/test-schema.py` |
-| D1 | Eligible activities | open |  |
-| D2 | Athlete control | open |  |
+| D1 | Eligible activities | done | Outdoor, treadmill, hand-entered and imported: `oneLongRunOrAMixOfEverySourceFinishesACourse`; time only, other sports and impossible distances: `DreamJourneysTest` |
+| D2 | Athlete control | done | `DreamJourney044Test`: counts by itself, added, left out; earlier runs only by the athlete |
 | D3 | Corrections and deletions | done | `DreamJourneyRepositoryContract` |
 | D4 | Journey completion | done | `DreamJourneysTest`, `DreamJourneyRepositoryContract` |
-| D5 | Training integrity | open |  |
-| E1 | Navigation | open |  |
-| E2 | Route discovery | open |  |
-| E3 | Journey overview | open |  |
-| E4 | Activity Analysis integration | open |  |
-| E5 | Journey history | open |  |
-| E6 | Motivation | open |  |
-| F1 | Shared rendering principles | open |  |
-| F2 | Actual versus virtual routes | open |  |
-| F3 | Accessibility | open |  |
-| F4 | Performance | open |  |
+| D5 | Training integrity | done | [What must not change](ASSURANCE.md#what-must-not-change) |
+| E1 | Navigation | done | Settings, Training and Progress; no new tab. `DreamJourney044Test` and `NativeShellTests` go there by taps |
+| E2 | Route discovery | done | `JourneysScreen`: name, place, distance, edition, outline, landmarks, source and limits |
+| E3 | Journey overview | done | `JourneyScreen`; `DreamJourney044Test` |
+| E4 | Activity Analysis integration | done | `JourneyRunCards` in the existing cards; `DreamJourney044Test` |
+| E5 | Journey history | done | `JourneyScreen` and the list of finished and archived ones; `DreamJourney044Test` |
+| E6 | Motivation | done | A quarter, half and three quarters, landmarks and the finish, said once on the page. No notification, no streak: `JourneyText` |
+| F1 | Shared rendering principles | done | One drawing for both phones, `JourneyCourseMap`; the covered part is drawn last and arrows give the direction |
+| F2 | Actual versus virtual routes | done | Different pages, titles and map styles; every virtual map says that it is not where the athlete ran: `Journeys044Test` |
+| F3 | Accessibility | done | [What was checked](ASSURANCE.md#accessibility) |
+| F4 | Performance | done | [Speed](ASSURANCE.md#speed) |
 | G1 | Dream Route findings | open |  |
 | G2 | Existing Wiki visual limitations | open |  |
-| G3 | GPS investigation | open |  |
-| G4 | Deferred work | open |  |
-| H1 | Functional scenarios | open |  |
-| H2 | Mathematical correctness | open |  |
+| G3 | GPS investigation | done | Nothing in GPS recording was changed. #54 and REL-04 stay open in the [register](../assurance/OUTSTANDING.md) |
+| G4 | Deferred work | done | All stay in the [register](../assurance/OUTSTANDING.md) and the [phone checks](../assurance/campaign-001/DEVICE_CHECKLIST.md) |
+| H1 | Functional scenarios | done | [Every situation with its test](ASSURANCE.md#the-briefs-situations) |
+| H2 | Mathematical correctness | done | [Arithmetic](ASSURANCE.md#arithmetic) |
 | H3 | Regression protection | open |  |
 | H4 | Production-path assurance | open |  |
 | H5 | Visual evidence | open |  |
@@ -43,6 +43,9 @@
 | I1 | Acceptance reconciliation | open |  |
 | I2 | Final acceptance conditions | open |  |
 | I3 | Publication | open |  |
-| I4 | Documentation | open |  |
+| I4 | Documentation | done | README, release notes, roadmap, [courses, sources and licences](COURSES.md), register, assurance and handover are in the pull request |
 | I5 | Final delivery report | open |  |
 | I6 | Assurance Campaign 002 assessment | open |  |
+| OUT-02 | iPhone picture of the Dream Route card | open |  |
+| READY | The order before a pull request is marked ready | open |  |
+| REHEARSAL | Rehearsal of the publication, before the merge | open |  |

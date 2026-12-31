@@ -38,3 +38,21 @@ distance, pace, load, plans or widgets does. S and A compare every run before an
 
 Only runs since the oldest period or added run of a journey are read. Nothing runs in the background and nothing uses the
 network. City maps are read once and kept.
+
+## Accessibility
+
+- **The map in words.** Its description names the course, start, finish, what is covered, where the athlete is and that it is not where they ran. Progress, the distance left and the next landmark also stand below it as text (A reads the description).
+- **Not by colour alone.** Covered is a thick solid line, the rest is thin and dashed. S and F, numbers and a ring mark the places.
+- **Large text.** Tested at double size on Android and at the largest size on iPhone. Buttons wrap instead of being cut off.
+- **Touch.** Buttons and rows are at least 48 points high. "Leave out" and "Add" say the date of their run.
+- **Not tried:** TalkBack and VoiceOver on a real phone, and a tablet. They stay with the [phone checks](../assurance/campaign-001/DEVICE_CHECKLIST.md).
+
+## The check of the draft
+
+Run 53025980557, 31 December 2026, failed. The app was right in every case; the tests were not:
+
+- The new Android journey tests looked for the page title as text. It is a description. They also expected a tab where a run with a single card shows the card itself.
+- Three older tests still had the old numbers: a city map of its own for every course (London 2026 uses the existing London map), backup version 21, and 52 iPhone pages.
+- Android was stopped after 20 minutes with 1,035 tests planned, and the iPhone screen tests did not start.
+
+The corrected journey tests were then run on this computer, with the real app, its real storage and its real pages: all three passed. The local pictures are for finding faults only and are not evidence of a phone.

@@ -10,3 +10,5 @@ runs and never changes a distance, pace, record, load or plan.
 | [Courses](COURSES.md) | Each course: edition, start, finish, landmarks, source, licence and limits |
 | [Architecture](ARCHITECTURE.md) | How runs are shared out, stored, corrected and backed up |
 | [Reconciliation](RECONCILIATION.md) | Every requirement with its state and proof |
+| [Assurance](ASSURANCE.md) | What was tested, and how |
+| [Machine time](EFFICIENCY.md) | What the checks cost, and what could have been saved |
