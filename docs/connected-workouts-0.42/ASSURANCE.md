@@ -85,7 +85,7 @@ Backups may now be 128 MB instead of 32. In the growth test 3,600 detailed worko
 | Backup and update | New format 21 reads 1 to 20. The signed update from 0.41 runs before publication |
 | Programme and recovery | Links never mark planned exercises as done |
 | Android and iPhone | One shared import, form and page. **Known differences:** Apple hides a refused permission and names no parts; Android needs one more optional permission, total calories |
-| Not covered | Real watches; a real Health Connect with thousands of records; how Samsung writes a later correction |
+| Not covered | **The new pages were not seen by a person** (OUT-08); real watches; a real Health Connect with thousands of records; how Samsung writes a later correction |
 
 **Advice: no comprehensive campaign now.** Three versions of five have been published since the last one with this release. The signs for an earlier one are partly there (a new backup format, a feature that joins several others), but the affected
 areas were tested end to end here, and a campaign on emulators cannot answer what is open.

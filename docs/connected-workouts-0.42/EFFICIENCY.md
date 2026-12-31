@@ -34,7 +34,7 @@ Minutes per job from GitHub, read on 30 December 2026. Waiting for a free Mac is
 - `scripts/audit/check-walks.py` runs first in every walk. It refuses a part without a reason or one that only looks, and lists words that are not in the app. Tried on the 0.41 plan, it asked for the missing reason.
 - The standing rules now say: only changed journeys, Android before iPhone, repeat only the part that failed.
 - The walk plan is empty by default, so nothing runs by accident.
-- For 0.42 the import pages have screen tests with pictures, in the emulator session that runs anyway. **No walk is planned for them.**
+- For 0.42 the import pages have screen tests with pictures, in the emulator session that runs anyway. **No walk is planned for them.** Found afterwards: the run does not collect these pictures, so the pages were checked but not seen (OUT-08). They must be saved in the folder that is collected.
 
 Nothing was taken away: moving through the app, typing, saving, closing, screen readers and recording still need a running app.
 
