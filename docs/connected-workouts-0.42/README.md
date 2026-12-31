@@ -1,6 +1,6 @@
 # 0.42 Connected Workout Intelligence
 
-- [The owner's brief](BRIEF.md) · [Research](RESEARCH.md) · [Architecture](ARCHITECTURE.md) · [Requirements, one by one](RECONCILIATION.md)
+- [The owner's brief](BRIEF.md) · [Research](RESEARCH.md) · [Architecture](ARCHITECTURE.md) · [Requirements, one by one](RECONCILIATION.md) · [Publication evidence](PUBLICATION_EVIDENCE.md)
 
 | Checkpoint | State |
 | --- | --- |
@@ -8,13 +8,13 @@
 | B Coaching corrections | Done: [what changed](COACHING.md) |
 | C Model, storage, backup | Done: storage 28, backup 21, tested on real SQLite |
 | D Android import | Done: [how it works and what is proven](IMPORT.md). The switch is under Health and recovery |
-| E iPhone import | Done in code and compiled; its tests run on Apple in K |
+| E iPhone import | Done in code and compiled; its tests passed on Apple |
 | F Adding exercise details | Done |
 | G Measurements and analysis | Done |
 | H Plan links, recovery, duplicates, writing back | Done |
-| I Screens and settings | Done; its screen test runs in K |
+| I Screens and settings | Done; its screen test passed; the new pages were not seen (OUT-08) |
 | J Release management | Done: [what 0.41 cost and what changed](EFFICIENCY.md) |
-| K Assurance and publication | [Checked and written up](ASSURANCE.md); release checks and publication next |
+| K Assurance and publication | [Done](ASSURANCE.md). Published on 31 December 2026 as 0.42.0-test1 / 60 |
 
 ## 0.41, set right
 

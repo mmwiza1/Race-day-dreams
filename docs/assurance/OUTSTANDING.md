@@ -1,7 +1,7 @@
 # Outstanding
 
 **The one list of what is still open.** Other pages keep the history; this one says what is true now. A line leaves only when its last column is met, with a link to the proof in [RECORD.md](RECORD.md).
-Last changed: 30 December 2026, for 0.42.0-test1 / 60.
+Last changed: 31 December 2026, after 0.42.0-test1 / 60 was published.
 
 **A missing picture is never a passed check.** iPhone pages without a picture, and charts nobody has seen, count as *not verified* in every report and score, even when shared tests pass or Android looks right.
 
@@ -37,6 +37,7 @@ The findings of campaign 001 that remain are listed once, with their release, in
 | Version | Pull request asked for new pictures | Really needed? | Extra runner minutes, and what caused the request |
 | --- | --- | --- | --- |
 | 0.41.0-test1 | Yes | Yes: rest timers, timer settings and programme pages changed. 28 of 531 pictures differ visibly | None: taken in the Android 15 job, which had to run (52815955331) |
+| 0.42.0-test1 | Yes | Yes: workout form, history and wide screens changed. 29 of 531 pictures differ by more than 1% | None: taken in the Android 15 job, which had to run (52878446020) |
 
 "Not needed" means that the change could not alter any page in the set. Count only minutes that would not have been spent otherwise: the Android 15 job usually runs anyway.
 
