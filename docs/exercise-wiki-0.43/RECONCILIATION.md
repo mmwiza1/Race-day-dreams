@@ -15,11 +15,11 @@
 | C3 | Technique and common mistakes | done | Every mistake has its correction: `ExerciseLessonsTest` |
 | C4 | Regressions and progressions | done | `easierAndHarderLeadToRealExercisesAndNeverContradict` |
 | C5 | Quality review | done | Tests on all; 118 read by hand, all 51 first ones among them: [content review](CONTENT_REVIEW.md) |
-| D1 | Navigation | open |  |
-| D2 | Wiki home | open |  |
-| D3 | Exercise article | open |  |
-| D4 | Navigation between exercises | open |  |
-| D5 | Accessibility | open |  |
+| D1 | Navigation | done | Settings, Strength and every exercise link open it; `ExerciseWiki043Test` on Android and the iPhone screen tests go through the real app, [run 52973529455](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52973529455) |
+| D2 | Wiki home | done | [Real pictures](PICTURES.md) of both phones; `aWishLeadsToAnArticleAndBackWithoutChangingAnything` |
+| D3 | Exercise article | done | [Real pictures](PICTURES.md); all 517 articles: `everySelectableExerciseHasOneCompleteArticle` |
+| D4 | Navigation between exercises | done | Links, Back to the same place, no change to the programme: `ExerciseWiki043Test`; no broken link: `easierAndHarderLeadToRealExercisesAndNeverContradict` |
+| D5 | Accessibility | done | [Accessibility](ASSURANCE.md#accessibility): what was tested and seen, and what needs a real phone |
 | E1 | Search by desired capability | done | `CapabilitySearchTest`, [ten people](ASSURANCE.md) |
 | E2 | Training benefit taxonomy | done | 19 fixed words: `TrainingBenefit`, `everyBenefitCanBeBrowsed` |
 | E3 | Search relevance | done | Main benefits first, each with its reason: `mainBenefitsComeFirstAndEveryResultSaysWhy` |
@@ -36,22 +36,22 @@
 | G5 | Outstanding candidates | done | [Register](../assurance/MISSING_EXERCISES.md) |
 | G6 | Additional instructional panels | done | None needed: [artwork](ARTWORK.md) |
 | H1 | Production correction | done | [Backup](BACKUP.md) |
-| H2 | Production-path assurance | open |  |
+| H2 | Production-path assurance | done | `BackupButton043Test` presses the real button; Android 9, 15 and 16 in [run 52973529455](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52973529455). [Cases and memory](BACKUP.md) |
 | H3 | Remaining scalability limitations | done | [OUT-09](../assurance/OUTSTANDING.md) stays open for the rest |
-| I1 | Imported workout pages | open |  |
+| I1 | Imported workout pages | done | [Real pictures](PICTURES.md#watch-workouts-out-08) of both phones, with what was not photographed |
 | I2 | Physical-device limitations | done | [Outstanding](../assurance/OUTSTANDING.md), [phone checks](../assurance/campaign-001/DEVICE_CHECKLIST.md) |
 | I3 | Other outstanding items | done | [Outstanding](../assurance/OUTSTANDING.md); no speculative GPS change |
 | J1 | Educational assurance | done | [Content review](CONTENT_REVIEW.md) |
 | J2 | Representative educational scenarios | done | [Ten people](ASSURANCE.md), `ExerciseWiki043Test` |
-| J3 | Regression assurance | open |  |
-| J4 | Permanent assurance rules | open |  |
-| J5 | Visual evidence | open |  |
-| J6 | Release efficiency | open |  |
-| K1 | Acceptance reconciliation | open |  |
-| K2 | Final acceptance conditions | open |  |
-| K3 | Release preparation | open |  |
+| J3 | Regression assurance | done | Every earlier test still runs and passes: [counts](ASSURANCE.md#the-release-run) |
+| J4 | Permanent assurance rules | done | Real pictures read, the athlete's own path tested, no walk, no test loosened: [assurance](ASSURANCE.md#the-release-run) |
+| J5 | Visual evidence | done | [Pictures](PICTURES.md), opened and read, with what they do not show |
+| J6 | Release efficiency | done | [Machine time](EFFICIENCY.md): more than 0.42, and why |
+| K1 | Acceptance reconciliation | done | This page, checked by the gate |
+| K2 | Final acceptance conditions | done | Every condition of the brief has its row above |
+| K3 | Release preparation | done | README, release notes, roadmap, registers and handover updated in the pull request |
 | K4 | Publication | after the merge | |
-| K5 | Final delivery report | open |  |
+| K5 | Final report on the publication | after the merge | |
 | C1-30 | Overhead Dumbbell Lunge picture corrected | done | [Artwork](ARTWORK.md) |
-| OUT-08 | Imported workout pages really seen | open |  |
-| OUT-09 | Android backup button copies in blocks | open |  |
+| OUT-08 | Imported workout pages really seen | done | [Real pictures](PICTURES.md#watch-workouts-out-08) of both phones |
+| OUT-09 | Android backup button copies in blocks | done | [Backup](BACKUP.md): copied in blocks. Memory growth and the 128 MB limit [stay open](../assurance/OUTSTANDING.md) |

@@ -25,9 +25,37 @@ What the articles were checked for, by tests and by reading, is on [its own page
 
 The benefits are read by the Wiki only. No coaching, programme or analytics code uses them. All earlier tests of search, Gym Now, programmes, logging, records, goals, running, HYROX, climbing, imports, backups, guides, muscle maps and widgets still run; their expected numbers changed only where six exercises were added (516 definitions became 522, 511 choices became 517).
 
+## The release run
+
+[Run 52973529455](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52973529455), 31 December 2026, commit `9635bdf0b`. Only pictures and documents changed after it.
+
+| Check | Passed | In 0.42 |
+| --- | --- | --- |
+| Shared and storage tests on the computer | 2,546 | 2,517 |
+| Android 9 and 16, each | 1,016 (1 left out by its own condition), and 31 in the first group | 1,011 and 31 |
+| Android 15 | 1,048 (1 left out), 31 in the first group, 1,033 (1 left out) on the optimised release code | 1,043, 31, 1,028 |
+| iPhone | 1,983 shared, 257 screen tests, and the journeys through the app | 1,964 and 247 |
+
+No earlier iPhone test is missing: the two lists were compared by name.
+
+**One failure is not explained.** On Android 9, one of 1,016 tests failed the first time: `CoachCompletionStateTest`, "disk I/O error" while opening a database that the test had just emptied. Neither the test nor the database code changed in 0.43, and the same test had passed on Android 9 in the run before. Repeated once, it passed. A late reader from the previous test is likely, but not proven. If it is one, the app could meet it only in the moment after "Delete all my data". It is watched under REL-03.
+
+## Accessibility
+
+| | How |
+| --- | --- |
+| Large text, light and dark | Tested and seen on Android; dark seen on iPhone |
+| Main and supporting benefits | Said in words, "Main benefit" and "Also helps", never by colour alone |
+| Muscle map | Its spoken text names every muscle; the same names can be opened as a list |
+| Reading order | One column, in the order of the page, with headings |
+| Buttons | The shared ones of at least 48 dp; links to other exercises too |
+| Pictures | Each has a description |
+
+**Not tried:** TalkBack or VoiceOver reading an article aloud, and a tablet.
+
 ## Seen in the real app
 
-Filled in from the release run: [pictures](PICTURES.md).
+[Pictures](PICTURES.md) of both phones, with what was found by looking.
 
 ## Not checked
 

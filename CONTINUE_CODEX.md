@@ -23,7 +23,7 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 
 - Branch `feature/0.43-exercise-wiki`, authorised by the owner up to publication of 0.43.0-test1 / 61. Brief: `docs/exercise-wiki-0.43/BRIEF.md`. What is done and open: `docs/exercise-wiki-0.43/RECONCILIATION.md`.
 - Built: articles for all 517 exercises, search by ability, the Wiki pages on both phones, six exercises and the two-bell swing, the Android backup button. Database 28 and backup 21 are unchanged.
-- Left: one full run, look at the real pictures (Wiki on both phones; imported workout, OUT-08), record the minutes, merge with a clean title and body, verify the publication, report. **Do not begin 0.44.**
+- The release run 52973529455 passed on commit `9635bdf0b`; only documents and pictures follow. Left: merge with a clean title and body, verify the publication, evidence on `main`, report. **Do not begin 0.44.**
 
 ## Previous checkpoint — 0.42.0-test1 / 60 published
 
