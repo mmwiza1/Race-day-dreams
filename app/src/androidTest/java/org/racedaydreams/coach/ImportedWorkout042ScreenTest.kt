@@ -193,9 +193,24 @@ class ImportedWorkout042ScreenTest {
             node.config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(results)
             for (text in results) assertFalse(
                 "$look: \"${text.layoutInput.text}\" is cut off",
-                text.hasVisualOverflow,
+                cut(text),
             )
         }
+    }
+
+    /**
+     * Not hasVisualOverflow: it compares the text with the width it might have used, so every short
+     * text beside free space counts as too wide.
+     */
+    private fun cut(text: TextLayoutResult): Boolean {
+        val lines = 0 until text.lineCount
+        return text.multiParagraph.didExceedMaxLines ||
+            text.didOverflowHeight ||
+            text.getLineEnd(lines.last) < text.layoutInput.text.length ||
+            lines.any {
+                text.isLineEllipsized(it) ||
+                    text.getLineRight(it) - text.getLineLeft(it) > text.size.width + 1
+            }
     }
 
     @Test

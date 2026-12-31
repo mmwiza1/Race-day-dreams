@@ -278,7 +278,11 @@ abstract class CompleteBackupRepositoryContract {
     /**
      * Deliberately combine independently VALID, correctly hashed inner files from different states.
      */
-    private fun mixed(app: ByteArray, raw: BackupStagingFile): BackupStagingFile {
+    private fun mixed(
+        app: ByteArray,
+        raw: BackupStagingFile,
+        written: ByteArray = app,
+    ): BackupStagingFile {
         val rawBytes =
             raw.read(0, raw.size.toInt()) // Tiny fixture only, not a production route buffer.
         fun hash(bytes: ByteArray) =
@@ -311,7 +315,7 @@ abstract class CompleteBackupRepositoryContract {
                 BackupZipArchive.Kind.COMPLETE,
                 listOf(
                     BackupZipWriter.Source("manifest.json", source(manifest)),
-                    BackupZipWriter.Source("app.json", source(app)),
+                    BackupZipWriter.Source("app.json", source(written)),
                     BackupZipWriter.Source("recordings.zip", source(rawBytes)),
                 ),
                 file::append,
@@ -321,6 +325,29 @@ abstract class CompleteBackupRepositoryContract {
         } catch (e: Throwable) {
             file.close()
             throw e
+        }
+    }
+
+    /** 0.42: whichever way the file changed, the athlete is told that it changed. */
+    @Test
+    fun aChangedInnerFileIsNamedAsChangedWhateverItsLength() = storage { db ->
+        seed(db)
+        val app = SqliteApplicationBackup(db).encode(at)
+        val raw = SqliteRecordingArchive(db).export(directory())
+        try {
+            val other = app.copyOf().also { it[it.size - 1] = ' '.code.toByte() }
+            for (written in listOf(app + ' '.code.toByte(), app.copyOf(app.size - 1), other)) {
+                val file = mixed(app, raw, written)
+                try {
+                    val said =
+                        assertFails { InspectedBackupPackage.inspect(file, directory()) }.message
+                    assertEquals("Complete backup size/checksum mismatch.", said)
+                } finally {
+                    file.close()
+                }
+            }
+        } finally {
+            raw.close()
         }
     }
 

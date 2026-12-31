@@ -73,6 +73,8 @@ private constructor(
         fun inspect(source: BackupArchiveSource, privateDirectory: String): InspectedBackupPackage {
             val container = BackupZipArchive.inspect(source, BackupZipArchive.Kind.COMPLETE)
             val manifest = CompleteBackupManifest.decode(entryBytes(container, "manifest.json"))
+            // Before anything is copied, so that a changed file is called changed, not too long.
+            manifest.requireSizes(container.entries.associate { it.name to it.bytes })
             val raw =
                 BackupStagingFile.create(
                     privateDirectory,
