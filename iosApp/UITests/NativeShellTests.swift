@@ -232,21 +232,39 @@ final class NativeShellTests: XCTestCase {
 
     func testAVirtualJourneyOverRealRunsDark() { virtualJourney(appearance: "dark") }
 
-    private func openJourneys(in app: XCUIApplication) {
+    private func openJourneysFromProgress(in app: XCUIApplication) {
         selectTab("Progress", in: app)
+        openRow(labelled("Cover a marathon course", in: app), in: app)
+        XCTAssertTrue(app.navigationBars["Virtual journeys"].waitForExistence(timeout: 15))
+    }
+
+    /// Over Plan: Progress has the same row, and stays in the tree under the Settings sheet.
+    private func openJourneysFromSettings(in app: XCUIApplication) {
+        selectTab("Plan", in: app)
         settle()
         tapBarButton("Settings", in: app)
         XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
-        if !labelled("Cover a marathon course", in: app).exists { tap("Training", in: app) }
         let entry = labelled("Cover a marathon course", in: app)
-        XCTAssertTrue(entry.waitForExistence(timeout: 15))
-        XCTAssertTrue(tapVisible(entry, in: app))
+        if !entry.waitForExistence(timeout: 3) {
+            openRow(labelled("Goals, training preferences", in: app), in: app)
+        }
+        openRow(entry, in: app)
         XCTAssertTrue(app.navigationBars["Virtual journeys"].waitForExistence(timeout: 15))
+    }
+
+    /// Scrolls down to a row, however far, and taps it. One step is shorter than the page.
+    private func openRow(_ row: XCUIElement, in app: XCUIApplication, line: UInt = #line) {
+        XCTAssertTrue(row.waitForExistence(timeout: 20), "No row", line: line)
+        for _ in 0..<20 where !isVisible(row, in: app) {
+            scrollOn(app)
+            settle()
+        }
+        XCTAssertTrue(tapVisible(row, in: app, line: line), line: line)
     }
 
     private func virtualJourney(appearance: String) {
         let app = freshApp(appearance: appearance, runs: true)
-        openJourneys(in: app)
+        openJourneysFromProgress(in: app)
         let course = labelled("London Marathon", in: app)
         XCTAssertTrue(course.waitForExistence(timeout: 20))
         settle()
@@ -300,14 +318,13 @@ final class NativeShellTests: XCTestCase {
         settle()
     }
 
-    /// OUT-02: the Dream Route card of one run on the iPhone; and a journey in large text.
-    func testTheDreamRouteCardOfARunAndJourneysInLargeText() {
-        var app = freshApp(runs: true)
+    /// OUT-02: the Dream Route card of one run on the iPhone.
+    func testTheDreamRouteCardOfARun() {
+        let app = freshApp(runs: true)
         selectTab("Progress", in: app)
-        tap("Run history", in: app)
-        let run = labelled("9.0 km", in: app)
-        XCTAssertTrue(run.waitForExistence(timeout: 20), "No run: \(app.debugDescription.prefix(6000))")
-        XCTAssertTrue(tapVisible(run, in: app))
+        // A run of this week, or on a Monday the longest run: both are buttons to one run.
+        let run = app.buttons.matching(NSPredicate(format: "label CONTAINS %@", "\n9.0 km")).firstMatch
+        openRow(run, in: app)
         // The only card of a run without detail, so it is on the page itself and has no tab.
         let card = labelled("Dream Route ·", in: app)
         XCTAssertTrue(card.waitForExistence(timeout: 20), "No card: \(app.debugDescription.prefix(6000))")
@@ -321,13 +338,14 @@ final class NativeShellTests: XCTestCase {
         scrollOn(app)
         settle()
         attachScreenshot("ios-dream-route-card-lower", app)
-        app.terminate()
-        app = freshApp(runs: true, largeText: true)
-        openJourneys(in: app)
+    }
+
+    func testJourneysInLargeText() {
+        let app = freshApp(runs: true, largeText: true)
+        openJourneysFromSettings(in: app)
         settle()
         attachScreenshot("ios-journey-routes-large", app)
-        let course = labelled("London Marathon", in: app)
-        XCTAssertTrue(tapVisible(course, in: app))
+        openRow(labelled("London Marathon", in: app), in: app)
         XCTAssertTrue(labelled("Map of the", in: app).waitForExistence(timeout: 20))
         settle()
         attachScreenshot("ios-journey-course-large", app)
@@ -338,9 +356,7 @@ final class NativeShellTests: XCTestCase {
         // OUT-11: the Exercise Wiki in the same large text, while the app is open anyway.
         app.navigationBars["Journey"].buttons.element(boundBy: 0).tap()
         app.navigationBars["Virtual journeys"].buttons.element(boundBy: 0).tap()
-        let wiki = labelled("Exercise Wiki", in: app)
-        XCTAssertTrue(wiki.waitForExistence(timeout: 15))
-        XCTAssertTrue(tapVisible(wiki, in: app))
+        openRow(labelled("Exercise Wiki", in: app), in: app)
         XCTAssertTrue(control("What would you like to improve?", in: app).waitForExistence(timeout: 20))
         settle()
         attachScreenshot("ios-wiki-home-large", app)
