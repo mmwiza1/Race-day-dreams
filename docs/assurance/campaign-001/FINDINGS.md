@@ -491,7 +491,7 @@
 | Advice | Write the backup piece by piece |
 | Test | The growth test |
 | Decision | Owner, 30 Dec 2026: fix in 0.42 |
-| Result | Fixed in 0.42. A backup can be 128 MB; the growth test holds 3,600 detailed workouts (125 MB) in 192 MB of memory, and 900 in 64 MB. [Table](../../connected-workouts-0.42/backup-growth.tsv) |
+| Result | **Partly fixed in 0.42;** the rest is [OUT-09](../OUTSTANDING.md). A backup can be 128 MB. In the storage code the growth test holds 3,600 detailed workouts (125 MB) in 192 MB of memory, and 900 in 64 MB. [Table](../../connected-workouts-0.42/backup-growth.tsv) |
 | Accepted when | A backup, or a way to get the data out. Proof: the growth test |
 | Needs first | None |
 

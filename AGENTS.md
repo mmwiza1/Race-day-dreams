@@ -45,6 +45,8 @@ every release. It replaces the policy of 23 December and keeps its principles: *
 - Every release report has the CI efficiency and Product assurance sections of the [template](docs/assurance/RELEASE_REPORT_TEMPLATE.md). After five published versions, or earlier when a listed sign appears,
   assess and recommend a campaign. Never start one without the owner. Record a deferral, and do not repeat the request without something new.
 - **Every requirement before the merge (0.42):** keep the release's `RECONCILIATION.md` true from the first checkpoint. The gate refuses a release with a forgotten requirement. Only the owner defers one.
+- **Proof goes the way the athlete goes (31 December 2026):** for import, backup, restore, saving, editing, deletion and making a programme, test the app's own path, not only the storage function below it.
+- **Main new pages need a real screenshot of the app before release.** A preview made from code is extra evidence and is always called a preview. Both rules: [testing and assurance](docs/TESTING_AND_ASSURANCE.md). They add no walk and no CI job by themselves.
 - **Before the first full run:** `scripts/before-full-run.sh`.
 - **No patch release by habit (0.42):** a fault that is not critical goes into the next planned release. Recommend a release of its own only for severity, urgency, data integrity, security, a serious regression,
   or a wait that is not acceptable, and name its cost in checks, packaging and publication. The owner decides, and every check stays.

@@ -43,7 +43,7 @@ Checked before the merge. **Done** needs a proof; anything else needs the owner'
 | C1-05 | First 5K prepared for the time it takes | done | See B1 |
 | C1-08 | Readable column on wide screens | done | `readableWidth`; `ImportedWorkout042ScreenTest` at tablet width (passed on Android 9, 15 and 16) |
 | C1-09 | Known notices in build tools | deferred by the owner | Owner, 30 Dec 2026, question answered "Fix C1-20 in 0.42"; none of them is in the app |
-| C1-20 | Backup above 32 MB | done | `LongBackup`; damage, equality and memory tests; [growth table](backup-growth.tsv) |
+| C1-20 | Backup above 32 MB | partly | Owner, 31 Dec 2026, accepted as partly after publication; it said "done" before. The storage code streams; the Android app backup button does not, [details](BACKUP.md), OUT-09 |
 | C1-30 | Overhead Dumbbell Lunge picture | deferred by the owner | Owner, 30 Dec 2026, same answer; waits for the next approved artwork batch |
 | J1 | Release reconciliation in the gate | done | `release-requirements.py` in the gate, `RequirementsTest`; rules in TESTING_AND_ASSURANCE |
 | J2 | Patch release principle | done | AGENTS.md, Testing and assurance |

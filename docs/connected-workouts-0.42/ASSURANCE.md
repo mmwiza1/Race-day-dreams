@@ -66,7 +66,7 @@ Figures: [coaching](COACHING.md). First 5 km, missed runs and strength first wer
 
 The rule was not widened, so no new approval was needed. The diagnostic report has counts, states and causes: no source app, no times, no readings (`theReportHoldsCountsOnly`). It stays on the phone until the athlete shares it.
 
-Backups may now be 128 MB instead of 32. In the growth test 3,600 detailed workouts made 125 MB and restored; beyond that the app refuses clearly. [Figures](backup-growth.tsv).
+Backups may now be 128 MB instead of 32. In the growth test 3,600 detailed workouts made 125 MB and restored; beyond that the app refuses clearly. **The test did not go through the Android button, which needs twice the memory:** [what was built, and what remains](BACKUP.md).
 
 ## First full run, 31 December 2026
 
@@ -85,7 +85,7 @@ Backups may now be 128 MB instead of 32. In the growth test 3,600 detailed worko
 | Backup and update | New format 21 reads 1 to 20. The signed update from 0.41 runs before publication |
 | Programme and recovery | Links never mark planned exercises as done |
 | Android and iPhone | One shared import, form and page. **Known differences:** Apple hides a refused permission and names no parts; Android needs one more optional permission, total calories |
-| Not covered | **The new pages were not seen by a person** (OUT-08); real watches; a real Health Connect with thousands of records; how Samsung writes a later correction |
+| Not covered | **The new pages were not seen on a device** (OUT-08; [drawn afterwards](pictures/README.md)); real watches; a real Health Connect with thousands of records; how Samsung writes a later correction |
 
 **Advice: no comprehensive campaign now.** Three versions of five have been published since the last one with this release. The signs for an earlier one are partly there (a new backup format, a feature that joins several others), but the affected
 areas were tested end to end here, and a campaign on emulators cannot answer what is open.

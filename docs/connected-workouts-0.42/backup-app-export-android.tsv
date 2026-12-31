@@ -1,0 +1,4 @@
+workouts	backup bytes	smallest tested memory that works, MB	fails at MB
+900	31302635	128	96
+1800	62608635	256	192
+3600	125221635	384	320

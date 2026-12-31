@@ -83,6 +83,16 @@ picture can show a fault, but **the changed page itself always needs a fresh one
 2. Extra pictures in an emulator or simulator session that is needed anyway. Collect the requests and take them together.
 3. A session of its own, for the affected pages and states only. Record why 1 and 2 were not enough.
 
+**Main new pages need a picture before release** (owner, 31 December 2026). Three kinds of evidence, never called by each other's name:
+
+| Kind | What it is | Counts for this rule |
+| --- | --- | --- |
+| **Preview made from code** | The page drawn on a computer, without the running app: [example](connected-workouts-0.42/pictures/README.md) | No. Useful early and beside the others. Always labelled as a preview |
+| **Screenshot of the app** | The page in the real app, on an emulator, simulator or phone | Yes, once it is collected and somebody has looked at it |
+| **Used** | The page operated by a test, a walk or a person | It proves behaviour (level 3). It needs a picture as well |
+
+Representative is enough: the main pages in their main state, on both platforms where they differ. This asks for no walk for every visual change and no extra CI job: use the tour, the sessions that run anyway, the kept apps and evidence that still fits.
+
 **Take the higher level when** a "visual" change can alter behaviour: wording that a screen reader speaks or a test looks for, a control that moves, shrinks or can be covered by the keyboard, or text
 that must still fit at the largest size. Look on both platforms when the page is drawn differently on each: page frame, date pickers, keyboard, permission pages, widgets.
 
@@ -155,6 +165,12 @@ It refuses when a part of the brief, a finding planned for this version or a lin
 | `after the merge` | Only for publication itself |
 
 It runs inside the existing gate; there is no extra job. A pull request that does not raise the app version does not need it. The script finds what is missing, not whether an answer is true: read the proof.
+
+**A proof must go the way the athlete goes** (owner, 31 December 2026). Evidence for something the athlete does must cover the app's own production path, from the button's code to the result. A test of the storage function below it is not enough alone. C1-20 was called
+done in 0.42 because the storage code passed, while the Android button above it lost the saving.
+
+- It matters most for import, backup, restore, saving, editing, deletion and making a programme. Name the path in the last column of `RECONCILIATION.md`.
+- Keep it in proportion: a computer test through the same platform class is often enough. It does not ask for a walk or a new job.
 
 ## iPhone: six different things
 
