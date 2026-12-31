@@ -1,6 +1,6 @@
 # Checks only a phone can do
 
-For the newest published version, now 0.42.0-test1 / 60. What each line closes: [outstanding](../OUTSTANDING.md). **Before you start:** make a complete backup (Settings, Data and storage) and keep it outside the app. If something goes wrong, export diagnostics straight away and note the time.
+For the newest published version, now 0.43.0-test1 / 61. What each line closes: [outstanding](../OUTSTANDING.md). **Before you start:** make a complete backup (Settings, Data and storage) and keep it outside the app. If something goes wrong, export diagnostics straight away and note the time.
 **Checks marked ⚠ delete or replace data.** Do them with throwaway data where you can: a second phone, or a phone where the app holds nothing you want to keep. If you must use your own, first make the complete backup, copy it off the phone, and look at the number of workouts and runs in it.
 Do not post pictures or diagnostics with your own health data in this public repository.
 

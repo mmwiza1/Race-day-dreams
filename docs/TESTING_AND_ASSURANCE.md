@@ -164,6 +164,15 @@ It refuses when a part of the brief, a finding planned for this version or a lin
 | `partly`, `unverified`, `deferred by the owner` | The last column begins with the owner's approval and its date. The line also stays in the register it came from |
 | `after the merge` | Only for publication itself |
 
+**Two lines belong in every release's `RECONCILIATION.md`** (owner, 31 December 2026), because 0.43 was merged without its rehearsal:
+
+| Line | Done when |
+| --- | --- |
+| The [list before "ready"](DEVELOPMENT_WORKFLOW.md#before-a-pull-request-is-marked-ready) | It was gone through before the first full run |
+| The [rehearsal of the publication](DEVELOPMENT_WORKFLOW.md#reusing-release-files) | Its run number stands there, **before** the merge. A publication that went well does not replace it |
+
+A missed step is recorded as a deviation and is never marked done afterwards.
+
 It runs inside the existing gate; there is no extra job. A pull request that does not raise the app version does not need it. The script finds what is missing, not whether an answer is true: read the proof.
 
 **A proof must go the way the athlete goes** (owner, 31 December 2026). Evidence for something the athlete does must cover the app's own production path, from the button's code to the result. A test of the storage function below it is not enough alone. C1-20 was called

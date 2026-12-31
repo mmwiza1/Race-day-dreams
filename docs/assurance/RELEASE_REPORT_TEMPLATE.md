@@ -10,6 +10,7 @@ From `python3 scripts/release-requirements.py` and the release's `RECONCILIATION
 Requirements, <version>
 - Asked for: <n>. Done: <n>
 - Partly, unverified or deferred: <each, with the date of the owner's approval>
+- Process steps missed: <none, or which; the list before "ready" and the rehearsal among them>
 - Not known before publication, found afterwards: <none, or which, and why the gate missed it>
 ```
 

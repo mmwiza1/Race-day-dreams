@@ -1,0 +1,517 @@
+id	source	queue	manual_text	words	setup_words	overview_words	breath_uses	safety_uses	signals	artwork	target_expression	support_expression	stretch_expression
+a-march	PreparationCatalogue026.kt:30	P3		135	13	13	6	1	repair,harder	guide_a_march	setOf(HIP_FLEXORS, CALVES)	setOf( GLUTE_MED, TIBIALIS_ANTERIOR, OBLIQUES, )	-
+a-skip	PreparationCatalogue026.kt:75	P3		136	15	13	6	1	benefit,repair,harder	guide_a_skip	setOf(HIP_FLEXORS, CALVES)	setOf( GLUTE_MED, TIBIALIS_ANTERIOR, QUADRICEPS, )	-
+ab-wheel	GuidesCore.kt:186	P3		124	16	20	23	1	repair,easier	guide_ab_wheel	setOf(RECTUS_ABDOMINIS)	setOf(OBLIQUES, LATISSIMUS, DELTOID_ANTERIOR)	-
+adductor-rockback	MobilityCatalogue025.kt:581	P2		114	12	18	26	49	stockSafety,harder	guide_adductor_rockback	setOf(GLUTE_MAX)	emptySet()	setOf(ADDUCTORS)
+air-bike	GuidesCarryConditioning.kt:457	P2		109	26	19	59	0	errors,noSafety,benefit,repair,easier,harder	guide_air_bike	setOf(QUADRICEPS, GLUTE_MAX)	setOf(DELTOID_ANTERIOR, LATISSIMUS, HAMSTRINGS, CALVES)	-
+alternating-cross-body-medicine-ball-hollow-press	CatalogueCore0311.kt:1780	P3		172	22	19	1	1	benefit,repair,easier,harder	guide_alternating_cross_body_medicine_ball_hollow_press	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf( HIP_FLEXORS, PECTORALS, DELTOID_ANTERIOR, )	-
+alternating-rope-skip	CatalogueFunctional0311.kt:3476	P2		95	12	15	59	0	compact,cues,noSafety,benefit,easier,harder	guide_alternating_rope_skip	setOf(CALVES)	setOf(TIBIALIS_ANTERIOR, QUADRICEPS)	-
+alternating-superman	CatalogueCore0311.kt:1880	P2		91	16	13	1	1	compact,benefit,repair,easier,harder	guide_alternating_superman	setOf(LOWER_BACK, GLUTE_MAX)	setOf(DELTOID_ANTERIOR, HAMSTRINGS)	-
+american-kettlebell-swing	GuidesCarryConditioning.kt:37	P3		159	23	15	54	1	benefit,repair,easier,harder	guide_american_kettlebell_swing	swingPrimary	setOf(DELTOID_ANTERIOR, LOWER_BACK, UPPER_BACK, RECTUS_ABDOMINIS)	-
+anchored-band-flutter-kick	GuidesNew024A.kt:305	P2	yes	164	32	36	59	2	cues,repeat,benefit,repair,easier,harder	guide_anchored_band_flutter_kick	setOf(RECTUS_ABDOMINIS, HIP_FLEXORS)	setOf(OBLIQUES, LATISSIMUS, TRICEPS)	-
+anchored-band-straight-leg-hold	GuidesNew024A.kt:324	P2		150	32	25	13	2	errors,repeat,benefit,repair,easier	guide_anchored_band_straight_leg_hold	setOf(RECTUS_ABDOMINIS, HIP_FLEXORS)	setOf(OBLIQUES, LATISSIMUS, TRICEPS)	-
+ankle-circles	GuidesMobility024.kt:81	P2		106	14	17	6	0	errors,noSafety,repair,easier,harder	guide_ankle_circles	emptySet()	emptySet()	stretched = setOf(CALVES, TIBIALIS_ANTERIOR)
+ankle-inversion-eversion	MobilityCatalogue025.kt:1422	P2		123	7	17	26	49	setup,stockSafety,benefit,easier,harder	guide_ankle_inversion_eversion	setOf(TIBIALIS_ANTERIOR)	setOf(CALVES)	emptySet()
+ankling	PreparationCatalogue026.kt:267	P3		150	15	15	6	1	benefit,repair,easier,harder	guide_ankling	setOf(CALVES, TIBIALIS_ANTERIOR)	setOf(HIP_FLEXORS, GLUTE_MED)	-
+arm-circles	MobilityCatalogue025.kt:1472	P2	yes	84	7	9	26	49	compact,setup,stockSafety,easier,harder	guide_arm_circles	setOf(DELTOID_ANTERIOR, DELTOID_LATERAL)	setOf(DELTOID_POSTERIOR, UPPER_BACK)	emptySet()
+arm-ergometer	CatalogueFunctional0311.kt:2151	P2		105	19	15	59	0	errors,noSafety,repair,easier,harder	guide_arm_ergometer	setOf(PECTORALS, TRICEPS)	setOf( DELTOID_ANTERIOR, LATISSIMUS, BICEPS, )	-
+arnold-press	GuidesPush.kt:522	P3		159	25	20	134	1	benefit,repair,easier,harder	guide_arnold_press	setOf(DELTOID_ANTERIOR)	setOf(DELTOID_LATERAL, TRICEPS)	-
+b-skip	PreparationCatalogue026.kt:123	P1		149	13	18	6	1	brace,benefit,repair,easier,harder	guide_b_skip	setOf(HAMSTRINGS, HIP_FLEXORS)	setOf( QUADRICEPS, CALVES, TIBIALIS_ANTERIOR, )	-
+back-extension-forty-five-degree	GuidesHinge.kt:626	P2		109	22	18	134	0	errors,noSafety,repair,easier,harder	guide_back_extension_forty_five_degree	setOf(GLUTE_MAX, HAMSTRINGS, LOWER_BACK)	-	-
+back-squat	GuidesSquat.kt:9	P3	yes	262	46	32	1	1	repair	guide_back_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, LOWER_BACK)	-
+band-pull-apart	GuidesPull.kt:428	P2		97	21	24	26	0	compact,cues,noSafety,repair,easier,harder	guide_band_pull_apart	setOf(UPPER_BACK, DELTOID_POSTERIOR)	setOf(TRAPEZIUS_UPPER)	-
+band-shuffle	CatalogueFunctional0311.kt:2357	P2		120	21	13	59	1	errors,benefit,repair,easier,harder	guide_band_shuffle	setOf(GLUTE_MED, QUADRICEPS)	setOf(GLUTE_MAX, ADDUCTORS, CALVES)	-
+band-sprint	CatalogueFunctional0311.kt:2318	P1		133	24	17	59	1	brace,repair,easier,harder	guide_band_sprint	setOf(GLUTE_MAX, QUADRICEPS, CALVES)	setOf(HAMSTRINGS, HIP_FLEXORS, OBLIQUES)	-
+band-thruster	CatalogueFunctional0311.kt:3644	P3		114	21	13	134	1	benefit,repair,easier	guide_band_thruster	setOf( DELTOID_ANTERIOR, TRICEPS, QUADRICEPS, )	setOf( GLUTE_MAX, OBLIQUES, TRAPEZIUS_UPPER, )	-
+banded-bird-dog	CatalogueCore0311.kt:1970	P3		126	26	19	2	1	repair,easier,harder	guide_banded_bird_dog	setOf(OBLIQUES, GLUTE_MAX)	setOf(RECTUS_ABDOMINIS, DELTOID_ANTERIOR)	-
+banded-clamshell	GuidesNew024A.kt:267	P3		110	19	17	134	0	noSafety,repair,easier,harder	guide_banded_clamshell	setOf(GLUTE_MED)	setOf(GLUTE_MAX)	-
+banded-curl	GuidesArm.kt:387	P2		108	22	23	14	1	cues,repair,easier	guide_banded_curl	curlPrimary	curlSecondary	-
+banded-glute-bridge	GuidesHinge.kt:400	P2		113	19	21	134	0	cues,errors,noSafety,repair,easier,harder	guide_banded_glute_bridge	setOf(GLUTE_MAX, GLUTE_MED)	setOf(HAMSTRINGS)	-
+banded-pallof-press	GuidesCore.kt:473	P2		122	24	11	23	1	cues,repair,easier,harder	guide_banded_pallof_press	setOf(OBLIQUES)	setOf(RECTUS_ABDOMINIS, DELTOID_ANTERIOR)	-
+banded-pause-squat	CatalogueCore0311.kt:118	P1	yes	103	13	19	1	1	repair,easier,harder	guide_banded_pause_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(GLUTE_MED, ADDUCTORS, OBLIQUES)	-
+banded-row	GuidesPull.kt:411	P2		99	23	12	26	1	compact,cues,errors,repair,easier,harder	guide_banded_row	setOf(UPPER_BACK, LATISSIMUS)	setOf(DELTOID_POSTERIOR, BICEPS)	-
+barbell-curl	GuidesArm.kt:41	P3		150	22	26	14	1	repair,easier,harder	guide_barbell_curl	curlPrimary	curlSecondary	-
+barbell-glute-bridge	GuidesHinge.kt:340	P2		140	27	24	134	1	cues,benefit,repair,harder	guide_barbell_glute_bridge	setOf(GLUTE_MAX)	setOf(HAMSTRINGS)	-
+barbell-lunge	GuidesLunge.kt:12	P3		223	25	28	46	1	easier,harder	guide_barbell_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED)	-
+barbell-reverse-lunge	GuidesNew024B.kt:20	P3		181	24	32	46	1	benefit,repair	guide_barbell_reverse_lunge	setOf(QUADRICEPS, GLUTE_MAX)	lungeSecondary + LOWER_BACK	-
+barbell-row	GuidesPull.kt:42	P2		156	32	26	26	4	repeat,repair,easier,harder	guide_barbell_row	bentRowTargets	bentRowSecondary	-
+barbell-thruster	GuidesNew024A.kt:116	P1		153	23	21	54	0	noSafety,benefit,repair,easier,harder	guide_barbell_thruster	setOf(QUADRICEPS, GLUTE_MAX, DELTOID_ANTERIOR)	setOf(TRICEPS, DELTOID_LATERAL, UPPER_BACK, RECTUS_ABDOMINIS)	-
+battle-rope-alternating-waves	CatalogueFunctional0311.kt:2396	P3		115	25	14	59	0	noSafety,benefit,repair,easier,harder	guide_battle_rope_alternating_waves	setOf(DELTOID_ANTERIOR, DELTOID_LATERAL)	setOf( FOREARM_FLEXORS, UPPER_BACK, OBLIQUES, )	-
+battle-rope-circles	CatalogueFunctional0311.kt:2629	P3		100	17	13	59	0	noSafety,benefit,repair,easier,harder	guide_battle_rope_circles	setOf(DELTOID_ANTERIOR, DELTOID_LATERAL)	setOf( FOREARM_FLEXORS, UPPER_BACK, OBLIQUES, )	-
+battle-rope-double-waves	CatalogueFunctional0311.kt:2444	P2		101	21	13	59	0	errors,noSafety,benefit,repair,easier,harder	guide_battle_rope_double_waves	setOf(DELTOID_ANTERIOR, DELTOID_LATERAL)	setOf( FOREARM_FLEXORS, UPPER_BACK, OBLIQUES, )	-
+battle-rope-jacks	CatalogueFunctional0311.kt:2579	P1		109	22	10	59	0	noSafety,brace,benefit,repair,easier,harder	guide_battle_rope_jacks	setOf(DELTOID_LATERAL, QUADRICEPS)	setOf( FOREARM_FLEXORS, UPPER_BACK, OBLIQUES, CALVES, GLUTE_MED, )	-
+battle-rope-lateral-waves	CatalogueFunctional0311.kt:2538	P3		104	17	15	59	0	noSafety,benefit,repair,easier,harder	guide_battle_rope_lateral_waves	setOf(DELTOID_ANTERIOR, OBLIQUES)	setOf(FOREARM_FLEXORS, UPPER_BACK)	-
+battle-rope-slam	CatalogueFunctional0311.kt:2489	P1		116	19	14	54	0	noSafety,benefit,repair,easier,harder	guide_battle_rope_slam	setOf(LATISSIMUS, RECTUS_ABDOMINIS)	setOf( TRICEPS, GLUTE_MAX, FOREARM_FLEXORS, )	-
+bear-crawl	GuidesCore.kt:455	P2		101	17	14	59	0	cues,errors,noSafety,benefit,repair,easier,harder	guide_bear_crawl	setOf(DELTOID_ANTERIOR, RECTUS_ABDOMINIS)	setOf(OBLIQUES, QUADRICEPS, TRICEPS)	-
+bear-plank	GuidesCore.kt:360	P2		104	22	15	13	0	cues,errors,noSafety,benefit,repair,easier	guide_bear_plank	setOf(RECTUS_ABDOMINIS)	setOf(OBLIQUES, DELTOID_ANTERIOR, QUADRICEPS)	-
+bear-plank-shoulder-tap	CatalogueCore0311.kt:755	P3		100	14	13	1	1	benefit,repair,easier,harder	guide_bear_plank_shoulder_tap	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf( DELTOID_ANTERIOR, TRICEPS, QUADRICEPS, )	-
+belt-squat	GuidesSquat.kt:245	P3		184	47	29	134	0	noSafety,repair,easier,harder	guide_belt_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS)	-
+bench-bird-dog-row	CatalogueCore0311.kt:32	P3		121	22	18	1	1	repair,easier,harder	guide_bench_bird_dog_row	setOf(LATISSIMUS, UPPER_BACK)	setOf(BICEPS, OBLIQUES, GLUTE_MAX)	-
+bench-dip	GuidesArm.kt:340	P3		141	31	21	134	1	repair,easier,harder	guide_bench_dip	setOf(TRICEPS)	setOf(PECTORALS, DELTOID_ANTERIOR)	-
+bench-press	GuidesPush.kt:14	P3		232	41	20	1	4	repair,easier,harder	guide_bench_press	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS)	-
+bent-knee-calf-stretch	MobilityCatalogue025.kt:1222	P2		120	10	17	22	49	setup,stockSafety,harder	guide_bent_knee_calf_stretch	emptySet()	emptySet()	setOf(CALVES)
+bicycle-crunch	GuidesCore.kt:509	P2		108	14	21	23	0	cues,noSafety,benefit,repair,easier,harder	guide_bicycle_crunch	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf(HIP_FLEXORS)	-
+bird-dog	GuidesCore.kt:117	P3		122	18	20	23	0	noSafety,benefit,repair,easier,harder	guide_bird_dog	setOf(LOWER_BACK, GLUTE_MAX)	setOf(RECTUS_ABDOMINIS, OBLIQUES, DELTOID_ANTERIOR)	-
+block-pull	GuidesHinge.kt:195	P3		166	29	26	46	1	repair,easier,harder	guide_block_pull	setOf(GLUTE_MAX, LOWER_BACK, UPPER_BACK, TRAPEZIUS_UPPER)	setOf(HAMSTRINGS, LATISSIMUS, FOREARM_FLEXORS)	-
+body-saw-plank	CatalogueCore0311.kt:514	P3		121	19	15	1	1	benefit,repair,harder	guide_body_saw_plank	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(DELTOID_ANTERIOR, LATISSIMUS)	-
+bodyweight-bulgarian-split-squat	GuidesLunge.kt:284	P3		111	23	14	134	0	noSafety,repair,easier,harder	guide_bulgarian_split_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED)	-
+bodyweight-cossack-squat	GuidesMobility024.kt:159	P2		157	17	34	134	2	cues,errors,repair,easier,harder	guide_bodyweight_cossack_squat	setOf(QUADRICEPS, GLUTE_MAX)	emptySet()	stretched = setOf(ADDUCTORS)
+bodyweight-curtsy-lunge	GuidesNew024B.kt:87	P2		120	12	24	134	0	repeat,noSafety,benefit,repair,easier,harder	guide_bodyweight_curtsy_lunge	setOf(GLUTE_MAX, GLUTE_MED, QUADRICEPS)	setOf(ADDUCTORS)	-
+bodyweight-deficit-reverse-lunge	GuidesNew024B.kt:109	P2		140	10	26	134	1	setup,repair,easier,harder	guide_bodyweight_deficit_reverse_lunge	setOf(QUADRICEPS, GLUTE_MAX)	lungeSecondary	-
+bodyweight-forward-lunge	GuidesNew024A.kt:534	P2		117	12	13	134	0	repeat,noSafety,benefit,repair,easier,harder	guide_bodyweight_forward_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED, HAMSTRINGS)	-
+bodyweight-good-morning	MobilityCatalogue025.kt:328	P2		112	15	16	26	49	stockSafety,benefit,easier,harder	guide_bodyweight_good_morning	setOf(GLUTE_MAX, HAMSTRINGS)	emptySet()	emptySet()
+bodyweight-lateral-lunge	GuidesNew024B.kt:64	P2		134	12	31	134	0	errors,noSafety,repair,easier,harder	guide_bodyweight_lateral_lunge	setOf(QUADRICEPS, GLUTE_MAX, ADDUCTORS)	setOf(GLUTE_MED, HAMSTRINGS)	-
+bodyweight-split-squat	GuidesNew024B.kt:333	P2		114	19	21	134	0	cues,noSafety,benefit,repair,easier,harder	guide_bodyweight_split_squat	setOf(QUADRICEPS, GLUTE_MAX)	lungeSecondary	-
+bodyweight-squat	GuidesSquat.kt:425	P3		118	25	17	134	0	noSafety,repair,easier,harder	guide_bodyweight_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS)	-
+bodyweight-tibialis-raise	GuidesMobility024.kt:179	P2		122	19	33	134	0	cues,noSafety,repair,easier,harder	guide_bodyweight_tibialis_raise	setOf(TIBIALIS_ANTERIOR)	-	-
+bodyweight-triceps-extension	CatalogueCore0311.kt:2159	P3		116	16	17	1	1	repair,easier,harder	guide_bodyweight_triceps_extension	setOf(TRICEPS)	setOf(DELTOID_ANTERIOR, RECTUS_ABDOMINIS)	-
+bodyweight-walking-lunge	GuidesLunge.kt:154	P3		120	19	17	59	0	noSafety,repair,easier,harder	guide_bodyweight_walking_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED)	-
+box-burpee	CatalogueFunctional0311.kt:1116	P1		141	19	18	59	1	brace,benefit,repair,easier,harder	guide_box_burpee	setOf(QUADRICEPS, GLUTE_MAX, PECTORALS)	setOf(TRICEPS, RECTUS_ABDOMINIS, CALVES)	-
+box-jump	GuidesPower.kt:248	P2		128	11	17	54	1	setup,benefit,repair,harder	guide_box_jump	setOf(QUADRICEPS, GLUTE_MAX)	setOf(CALVES, HAMSTRINGS)	-
+box-pistol-squat	GuidesNew024B.kt:395	P3		132	22	29	134	0	noSafety,repair,easier,harder	guide_box_pistol_squat	pistolPrimary	pistolSecondary	-
+box-squat	GuidesSquat.kt:141	P3		208	38	22	46	1	benefit,repair,easier,harder	guide_box_squat	setOf(GLUTE_MAX, QUADRICEPS)	setOf(HAMSTRINGS, ADDUCTORS, LOWER_BACK)	-
+box-step-up	GuidesLunge.kt:381	P3		136	15	20	134	1	repair,easier,harder	guide_step_up	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED, HAMSTRINGS)	-
+burpee	CatalogueFunctional0311.kt:1162	P3		134	16	16	59	1	benefit,repair,easier,harder	guide_burpee	setOf(QUADRICEPS, GLUTE_MAX, PECTORALS)	setOf(TRICEPS, RECTUS_ABDOMINIS, CALVES)	-
+burpee-broad-jump	CatalogueFunctional0311.kt:985	P1		133	15	17	59	1	brace,benefit,repair,easier,harder	guide_burpee_broad_jump	setOf(QUADRICEPS, GLUTE_MAX, PECTORALS)	setOf(TRICEPS, RECTUS_ABDOMINIS, CALVES)	-
+butt-kicks	PreparationCatalogue026.kt:175	P3		130	17	9	6	1	benefit,repair,harder	guide_butt_kicks	setOf(HAMSTRINGS, QUADRICEPS)	setOf(HIP_FLEXORS, CALVES, GLUTE_MED)	-
+butterfly-stretch	MobilityCatalogue025.kt:181	P2		119	10	18	22	49	setup,stockSafety,harder	guide_butterfly_stretch	emptySet()	emptySet()	setOf(ADDUCTORS)
+cable-crunch	GuidesCore.kt:203	P3		117	21	19	23	0	noSafety,repair,easier,harder	guide_cable_crunch	setOf(RECTUS_ABDOMINIS)	setOf(OBLIQUES)	-
+cable-curl	GuidesArm.kt:173	P2		120	30	21	14	0	cues,noSafety,benefit,repair,easier,harder	guide_cable_curl	curlPrimary	curlSecondary	-
+cable-external-rotation	GuidesPush.kt:799	P3		140	40	18	134	0	noSafety,benefit,repair,easier,harder	guide_cable_external_rotation	setOf(DELTOID_POSTERIOR)	setOf(UPPER_BACK)	-
+cable-fly	GuidesPush.kt:359	P3		148	27	19	134	0	noSafety,benefit,harder	guide_cable_fly	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR)	-
+cable-glute-kickback	GuidesHinge.kt:745	P3		124	29	16	134	0	noSafety,benefit,repair,easier,harder	guide_cable_glute_kickback	setOf(GLUTE_MAX)	setOf(HAMSTRINGS)	-
+cable-hip-abduction	GuidesHinge.kt:694	P2		123	28	20	134	0	cues,noSafety,repair,easier,harder	guide_cable_hip_abduction	setOf(GLUTE_MED)	setOf(GLUTE_MAX)	-
+cable-hip-adduction	GuidesHinge.kt:712	P2		124	28	19	134	0	cues,noSafety,repair,easier,harder	guide_cable_hip_adduction	setOf(ADDUCTORS)	-	-
+cable-internal-rotation	GuidesPush.kt:961	P3		124	27	21	134	0	noSafety,benefit,repair,easier,harder	guide_cable_internal_rotation	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, LATISSIMUS)	-
+cable-lateral-raise	GuidesPush.kt:617	P2		126	28	24	134	0	cues,noSafety,benefit,repair,easier,harder	guide_cable_lateral_raise	setOf(DELTOID_LATERAL)	setOf(TRAPEZIUS_UPPER)	-
+cable-pull-through	GuidesHinge.kt:292	P3		143	31	25	134	0	noSafety,easier,harder	guide_cable_pull_through	setOf(GLUTE_MAX, HAMSTRINGS)	setOf(LOWER_BACK)	-
+cable-rear-delt-fly	GuidesNew024A.kt:342	P2		114	28	19	26	0	errors,noSafety,benefit,repair,easier,harder	guide_cable_rear_delt_fly	setOf(DELTOID_POSTERIOR)	setOf(UPPER_BACK, TRAPEZIUS_UPPER)	-
+cable-y-raise	GuidesPush.kt:919	P3		134	25	26	134	0	noSafety,repair,easier,harder	guide_cable_y_raise	setOf(UPPER_BACK, DELTOID_LATERAL)	setOf(DELTOID_POSTERIOR, OBLIQUES)	-
+calf-raise	GuidesLowerLeg.kt:26	legacy		140	30	34	134	0	repeat,noSafety,benefit,repair,harder	guide_machine_calf_raise	setOf(CALVES)	-	-
+carioca	PreparationCatalogue026.kt:219	P3		145	18	11	6	1	benefit,repair,easier,harder	guide_carioca	setOf(ADDUCTORS, GLUTE_MED)	setOf(OBLIQUES, CALVES, HIP_FLEXORS)	-
+cat-cow	MobilityCatalogue025.kt:679	P2		113	9	17	26	49	setup,stockSafety,benefit,easier,harder	guide_cat_cow	setOf(RECTUS_ABDOMINIS, LOWER_BACK)	emptySet()	emptySet()
+chair-sit-to-stand	GuidesSquat.kt:446	P3		170	27	21	134	1	repair,easier,harder	guide_chair_sit_to_stand	setOf(QUADRICEPS, GLUTE_MAX)	-	-
+chest-supported-row	GuidesPull.kt:107	P3	yes	125	24	26	26	0	noSafety,benefit,easier,harder	guide_chest_supported_row	setOf(UPPER_BACK, LATISSIMUS)	setOf(DELTOID_POSTERIOR, BICEPS)	-
+childs-pose	MobilityCatalogue025.kt:827	P2		135	13	17	22	49	stockSafety,harder	guide_childs_pose	emptySet()	emptySet()	setOf(LATISSIMUS, LOWER_BACK)
+chin-tuck	MobilityCatalogue025.kt:2118	P2		97	6	12	26	49	compact,setup,stockSafety,easier,harder	guide_chin_tuck	emptySet()	emptySet()	emptySet()
+chin-up	GuidesPull.kt:264	P2		90	15	20	26	0	compact,cues,errors,noSafety,benefit,repair,easier,harder	guide_chin_up	setOf(LATISSIMUS, BICEPS)	setOf(UPPER_BACK, DELTOID_POSTERIOR, FOREARM_FLEXORS)	-
+clamshell	GuidesNew024A.kt:248	P2		114	24	21	134	0	cues,errors,noSafety,repair,easier,harder	guide_clamshell	setOf(GLUTE_MED)	setOf(GLUTE_MAX)	-
+clean	GuidesPower.kt:43	P2		192	24	25	54	7	stockSafety,benefit,repair,easier,harder	guide_clean	cleanPrimary	cleanSecondary + setOf(ADDUCTORS)	-
+clean-jerk	GuidesPower.kt:88	P1	yes	188	16	25	54	7	errors,stockSafety,benefit,repair,easier,harder	guide_clean_jerk	cleanPrimary + setOf(DELTOID_ANTERIOR)	setOf(TRICEPS, UPPER_BACK, CALVES, LOWER_BACK, RECTUS_ABDOMINIS)	-
+clock-lunge	GuidesNew024B.kt:351	P3		146	18	28	134	0	noSafety,benefit,repair,easier,harder	guide_clock_lunge	setOf(QUADRICEPS, GLUTE_MAX, ADDUCTORS)	setOf(GLUTE_MED, HAMSTRINGS)	-
+close-grip-bench-press	GuidesPush.kt:41	P3		190	28	29	46	4	benefit,repair,easier,harder	guide_close_grip_bench_press	setOf(PECTORALS, TRICEPS)	setOf(DELTOID_ANTERIOR)	-
+close-grip-pulldown	GuidesPull.kt:337	P2	yes	88	18	12	26	0	compact,cues,noSafety,benefit,repair,easier,harder	guide_close_grip_pulldown	setOf(LATISSIMUS)	setOf(UPPER_BACK, BICEPS)	-
+concentration-curl	GuidesArm.kt:195	P3		144	42	17	14	0	noSafety,benefit,repair,easier,harder	guide_concentration_curl	curlPrimary	curlSecondary	-
+copenhagen-plank-long-lever	GuidesHinge.kt:844	P3		162	31	31	13	1	repair,easier	guide_copenhagen_plank_long_lever	setOf(ADDUCTORS, OBLIQUES)	setOf(GLUTE_MED, DELTOID_LATERAL)	-
+copenhagen-plank-short-lever	GuidesHinge.kt:822	P2		153	31	25	13	1	errors,benefit,repair,easier	guide_copenhagen_plank_short_lever	setOf(ADDUCTORS, OBLIQUES)	setOf(GLUTE_MED, DELTOID_LATERAL)	-
+cossack-squat	GuidesLunge.kt:429	P2		209	27	33	46	1	cues,repair,easier,harder	guide_cossack_squat	setOf(QUADRICEPS, GLUTE_MAX, ADDUCTORS)	setOf(GLUTE_MED)	-
+couch-stretch	MobilityCatalogue025.kt:528	P2		148	21	17	22	49	stockSafety,harder	guide_couch_stretch	emptySet()	emptySet()	setOf(QUADRICEPS, HIP_FLEXORS)
+counterbalance-pistol-squat	GuidesNew024B.kt:439	P3		163	20	33	134	4	repair,harder	guide_counterbalance_pistol_squat	pistolPrimary	pistolSecondary + DELTOID_ANTERIOR	-
+cross-body-mountain-climber	CatalogueFunctional0311.kt:2797	P3		101	17	17	59	0	noSafety,repair,easier,harder	guide_cross_body_mountain_climber	setOf(HIP_FLEXORS, RECTUS_ABDOMINIS)	setOf(OBLIQUES, DELTOID_ANTERIOR)	-
+cross-body-shoulder-stretch	MobilityCatalogue025.kt:1773	P2		109	7	13	22	49	setup,stockSafety,harder	guide_cross_body_shoulder_stretch	emptySet()	emptySet()	setOf(DELTOID_POSTERIOR)
+curtsy-lunge	GuidesLunge.kt:203	P3		152	15	29	134	1	benefit,repair,easier,harder	guide_curtsy_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(GLUTE_MED, ADDUCTORS)	-
+curved-treadmill	CatalogueFunctional0311.kt:2064	P3		122	12	14	59	1	benefit,repair,easier	guide_curved_treadmill	setOf(GLUTE_MAX, QUADRICEPS, CALVES)	setOf(HAMSTRINGS, HIP_FLEXORS, OBLIQUES)	-
+dead-bug	GuidesCore.kt:98	P3		119	23	19	23	0	noSafety,benefit,repair,easier,harder	guide_dead_bug	setOf(RECTUS_ABDOMINIS)	setOf(OBLIQUES, HIP_FLEXORS)	-
+dead-bug-heel-tap	GuidesCore.kt:379	P2		115	27	22	23	0	cues,noSafety,benefit,repair,harder	guide_dead_bug_heel_tap	setOf(RECTUS_ABDOMINIS)	setOf(HIP_FLEXORS, OBLIQUES)	-
+dead-hang	GuidesCore.kt:298	P2		108	12	15	13	0	cues,noSafety,repair,easier	guide_dead_hang	setOf(FOREARM_FLEXORS)	setOf(LATISSIMUS)	-
+deadlift	GuidesHinge.kt:9	P3		254	42	39	1	1	benefit,repair,easier,harder	guide_deadlift	setOf(GLUTE_MAX, HAMSTRINGS, LOWER_BACK)	setOf( QUADRICEPS, ADDUCTORS, LATISSIMUS, UPPER_BACK, TRAPEZIUS_UPPER, FOREARM_FLEXORS, )	-
+decline-bench-press	GuidesPush.kt:119	P3		186	28	24	46	1	repair,easier,harder	guide_decline_bench_press	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS)	-
+decline-dumbbell-press	GuidesPush.kt:198	P2		171	24	18	46	1	cues,repair,easier,harder	guide_decline_dumbbell_press	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS)	-
+decline-push-up	GuidesPush.kt:1010	P3		107	19	24	134	0	noSafety,benefit,repair,easier,harder	guide_decline_push_up	setOf(PECTORALS, DELTOID_ANTERIOR)	setOf(TRICEPS, RECTUS_ABDOMINIS)	-
+deep-squat-hold	MobilityCatalogue025.kt:1023	P2		124	10	17	22	49	setup,stockSafety,benefit,harder	guide_deep_squat_hold	emptySet()	emptySet()	setOf(ADDUCTORS, CALVES)
+deep-squat-rotation	MobilityCatalogue025.kt:974	P2		113	7	20	26	49	setup,stockSafety,benefit,easier,harder	guide_deep_squat_rotation	setOf(OBLIQUES)	setOf(QUADRICEPS, GLUTE_MAX)	emptySet()
+deficit-deadlift	GuidesHinge.kt:143	P3		179	34	23	46	1	repair,harder	guide_deficit_deadlift	setOf(GLUTE_MAX, HAMSTRINGS, QUADRICEPS, LOWER_BACK)	setOf(ADDUCTORS, LATISSIMUS, UPPER_BACK, TRAPEZIUS_UPPER, FOREARM_FLEXORS)	-
+deficit-reverse-lunge	GuidesLunge.kt:230	P3		168	15	27	134	1	repair,easier	guide_deficit_reverse_lunge	setOf(GLUTE_MAX, QUADRICEPS)	setOf(ADDUCTORS, HAMSTRINGS, GLUTE_MED)	-
+depth-jump	CatalogueFunctional0311.kt:3084	P3		126	14	17	54	1	repair,easier,harder	guide_depth_jump	setOf(QUADRICEPS, GLUTE_MAX, CALVES)	setOf(HAMSTRINGS, GLUTE_MED)	-
+devil-press	GuidesCarryConditioning.kt:176	P3		155	18	18	54	1	benefit,easier,harder	guide_devil_press	setOf(GLUTE_MAX, HAMSTRINGS, DELTOID_ANTERIOR)	setOf(PECTORALS, TRICEPS, QUADRICEPS, RECTUS_ABDOMINIS)	-
+diamond-push-up	GuidesPush.kt:985	P3		129	19	28	134	1	easier,harder	guide_diamond_push_up	setOf(TRICEPS, PECTORALS)	setOf(DELTOID_ANTERIOR, RECTUS_ABDOMINIS)	-
+dip	GuidesPush.kt:313	P1	yes	128	21	22	134	2	repair,easier,harder	guide_dip	setOf(PECTORALS, TRICEPS)	setOf(DELTOID_ANTERIOR)	-
+donkey-calf-raise	GuidesLowerLeg.kt:101	P2		109	32	23	134	0	cues,errors,noSafety,repair,easier,harder	guide_donkey_calf_raise	setOf(CALVES)	-	-
+doorframe-row	CatalogueCore0311.kt:2112	P3		130	32	20	1	1	benefit,repair,easier,harder	guide_doorframe_row	setOf(LATISSIMUS, UPPER_BACK)	setOf(BICEPS, FOREARM_FLEXORS, OBLIQUES)	-
+doorway-chest-stretch	MobilityCatalogue025.kt:1620	P2		129	9	19	22	49	setup,stockSafety,harder	guide_doorway_chest_stretch	emptySet()	emptySet()	setOf(PECTORALS)
+double-elevated-single-leg-hip-thrust	CatalogueAdditions025.kt:33	P3		132	25	9	1	1	harder	guide_double_elevated_single_leg_hip_thrust	setOf(GLUTE_MAX)	setOf(HAMSTRINGS)	emptySet()
+downward-facing-dog	MobilityCatalogue025.kt:1173	P2		137	14	18	22	49	stockSafety,harder	guide_downward_facing_dog	emptySet()	emptySet()	setOf(CALVES, HAMSTRINGS, LATISSIMUS)
+dumbbell-bench-press	GuidesPush.kt:145	P3		232	40	25	46	2	repair,easier,harder	guide_dumbbell_bench_press	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS)	-
+dumbbell-clean-jerk	GuidesCarryConditioning.kt:224	P1		145	18	23	54	0	noSafety,benefit,easier,harder	guide_dumbbell_clean_jerk	setOf(QUADRICEPS, GLUTE_MAX, DELTOID_ANTERIOR)	setOf(TRICEPS, TRAPEZIUS_UPPER, UPPER_BACK, RECTUS_ABDOMINIS)	-
+dumbbell-clean-press	CatalogueFunctional0311.kt:1830	P1		108	18	13	54	0	noSafety,benefit,repair,easier,harder	guide_dumbbell_clean_press	setOf( DELTOID_ANTERIOR, TRICEPS, QUADRICEPS, )	setOf( GLUTE_MAX, OBLIQUES, TRAPEZIUS_UPPER, HAMSTRINGS, UPPER_BACK, FOREARM_FLEXORS, )	-
+dumbbell-curl	GuidesArm.kt:14	P2		144	24	19	14	0	repeat,noSafety,benefit,repair,easier,harder	guide_dumbbell_curl	curlPrimary	curlSecondary	-
+dumbbell-floor-press	GuidesPush.kt:852	P3		124	23	22	134	0	noSafety,benefit,repair,easier,harder	guide_dumbbell_floor_press	setOf(PECTORALS, TRICEPS)	setOf(DELTOID_ANTERIOR)	-
+dumbbell-fly	GuidesPush.kt:401	P3		163	22	25	134	1	benefit,repair,harder	guide_dumbbell_fly	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR)	-
+dumbbell-forward-lunge	GuidesNew024A.kt:556	P2		109	11	14	134	0	setup,errors,noSafety,benefit,repair,easier,harder	guide_dumbbell_forward_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED, HAMSTRINGS, FOREARM_FLEXORS)	-
+dumbbell-hang-clean	CatalogueFunctional0311.kt:1784	P1		109	15	18	54	0	noSafety,benefit,repair,easier,harder	guide_dumbbell_hang_clean	setOf(GLUTE_MAX, HAMSTRINGS)	setOf( QUADRICEPS, UPPER_BACK, FOREARM_FLEXORS, )	-
+dumbbell-lunge	GuidesLunge.kt:110	legacy		122	16	29	134	0	noSafety,benefit,repair,easier,harder	guide_reverse_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, HAMSTRINGS, GLUTE_MED)	-
+dumbbell-man-maker	CatalogueFunctional0311.kt:1926	P3		142	16	16	54	1	benefit,repair,easier,harder	guide_dumbbell_man_maker	setOf(QUADRICEPS, GLUTE_MAX, PECTORALS)	setOf( TRICEPS, RECTUS_ABDOMINIS, LATISSIMUS, DELTOID_ANTERIOR, FOREARM_FLEXORS, )	-
+dumbbell-overhead-extension	GuidesArm.kt:324	P3		112	20	11	134	1	benefit,repair,easier,harder	guide_dumbbell_overhead_extension	setOf(TRICEPS)	-	-
+dumbbell-push-jerk	CatalogueFunctional0311.kt:1883	P1		120	18	14	54	1	errors,benefit,repair,easier,harder	guide_dumbbell_push_jerk	setOf( QUADRICEPS, GLUTE_MAX, DELTOID_ANTERIOR, )	setOf(TRICEPS, TRAPEZIUS_UPPER, OBLIQUES)	-
+dumbbell-row	GuidesPull.kt:85	P3		167	55	27	26	0	noSafety,repair,easier,harder	guide_dumbbell_row	setOf(LATISSIMUS, UPPER_BACK)	setOf(DELTOID_POSTERIOR, BICEPS, FOREARM_FLEXORS)	-
+dumbbell-shoulder-press	GuidesPush.kt:497	P3		123	20	24	134	0	noSafety,repair,easier,harder	guide_dumbbell_shoulder_press	setOf(DELTOID_ANTERIOR)	setOf(DELTOID_LATERAL, TRICEPS, TRAPEZIUS_UPPER)	-
+dumbbell-side-bend	CatalogueCore0311.kt:1307	P3		113	20	16	1	1	benefit,repair,easier,harder	guide_dumbbell_side_bend	setOf(OBLIQUES)	setOf(LOWER_BACK, FOREARM_FLEXORS)	-
+dumbbell-snatch	GuidesCarryConditioning.kt:202	P1		133	25	22	54	0	cues,noSafety,benefit,repair,easier,harder	guide_dumbbell_snatch	setOf(QUADRICEPS, GLUTE_MAX, DELTOID_ANTERIOR)	setOf(HAMSTRINGS, TRAPEZIUS_UPPER, UPPER_BACK, RECTUS_ABDOMINIS)	-
+dumbbell-walking-lunge	GuidesNew024B.kt:46	P2		141	17	24	134	1	cues,benefit,repair,easier,harder	guide_dumbbell_walking_lunge	setOf(QUADRICEPS, GLUTE_MAX)	lungeSecondary + FOREARM_FLEXORS	-
+dynamic-plank-leg-raise	CatalogueCore0311.kt:203	P2		96	16	18	3	1	compact,benefit,repair,easier,harder	guide_single_leg_plank	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(GLUTE_MAX, DELTOID_ANTERIOR)	-
+eccentric-pistol-squat	GuidesNew024B.kt:465	P3		138	16	23	134	4	benefit,repair,easier,harder	guide_eccentric_pistol_squat	pistolPrimary	pistolSecondary	-
+elevated-pistol-squat	GuidesNew024B.kt:417	P1		154	17	32	134	2	brace,benefit,repair,easier,harder	guide_elevated_pistol_squat	pistolPrimary	pistolSecondary	-
+ez-bar-curl	GuidesArm.kt:67	P3		131	25	26	14	0	noSafety,benefit,repair,harder	guide_ez_bar_curl	curlPrimary	curlSecondary	-
+face-pull	GuidesPull.kt:376	P2		121	27	26	26	0	cues,noSafety,repair,easier,harder	guide_face_pull	setOf(DELTOID_POSTERIOR, UPPER_BACK)	setOf(TRAPEZIUS_UPPER)	-
+farmers-carry	GuidesCarryConditioning.kt:250	P2		118	19	20	13	0	cues,errors,noSafety,repair,easier,harder	guide_farmers_carry	setOf(FOREARM_FLEXORS, TRAPEZIUS_UPPER)	setOf(UPPER_BACK, OBLIQUES, RECTUS_ABDOMINIS)	-
+farmers-hold	CatalogueFunctional0311.kt:3693	P2		97	18	12	4	0	compact,noSafety,repair,easier,harder	guide_farmers_hold	setOf(FOREARM_FLEXORS)	setOf( UPPER_BACK, TRAPEZIUS_UPPER, OBLIQUES, )	-
+floor-crunch	GuidesCore.kt:581	P2	yes	90	15	16	23	0	compact,cues,repeat,noSafety,benefit,repair,easier,harder	guide_floor_crunch	setOf(RECTUS_ABDOMINIS)	setOf(OBLIQUES)	-
+flutter-kick	CatalogueCore0311.kt:1446	P3		101	22	13	3	1	repair,easier,harder	guide_flutter_kick	setOf(HIP_FLEXORS, RECTUS_ABDOMINIS)	setOf(OBLIQUES, QUADRICEPS)	-
+foot-elevated-single-leg-glute-bridge	CatalogueAdditions025.kt:85	P3		129	21	15	1	1	benefit,easier,harder	guide_foot_elevated_single_leg_glute_bridge	setOf(GLUTE_MAX)	setOf(HAMSTRINGS)	emptySet()
+forward-backward-shuttle	CatalogueFunctional0311.kt:2279	P3		126	13	14	59	1	benefit,repair,harder	guide_forward_backward_shuttle	setOf(GLUTE_MAX, QUADRICEPS, CALVES)	setOf(HAMSTRINGS, HIP_FLEXORS, OBLIQUES)	-
+forward-hop	CatalogueFunctional0311.kt:2963	P3		104	14	10	54	1	repair,easier,harder	guide_forward_hop	setOf(QUADRICEPS, GLUTE_MAX, CALVES)	setOf(HAMSTRINGS, GLUTE_MED)	-
+forward-leg-swing	GuidesMobility024.kt:136	P2		117	18	19	59	0	cues,noSafety,repair,easier,harder	guide_leg_swings	emptySet()	setOf(GLUTE_MED)	stretched = setOf(HAMSTRINGS, HIP_FLEXORS)
+forward-lunge	GuidesLunge.kt:39	legacy		157	17	30	46	0	repeat,noSafety,benefit,repair,easier,harder	guide_barbell_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED)	-
+forward-step-down	GuidesLunge.kt:523	P3		136	19	25	134	0	noSafety,repair,easier,harder	guide_forward_step_down	setOf(QUADRICEPS)	setOf(GLUTE_MAX, GLUTE_MED, CALVES)	-
+frog-stretch	MobilityCatalogue025.kt:630	P2		131	13	14	22	49	stockSafety,harder	guide_frog_stretch	emptySet()	emptySet()	setOf(ADDUCTORS)
+front-foot-elevated-split-squat	GuidesLunge.kt:302	P3		165	27	28	134	0	noSafety,benefit,repair,easier,harder	guide_front_foot_elevated_split_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED)	-
+front-rack-carry	GuidesCarryConditioning.kt:286	P2		103	20	18	13	0	cues,errors,noSafety,repair,easier,harder	guide_front_rack_carry	setOf(UPPER_BACK, RECTUS_ABDOMINIS)	setOf(DELTOID_ANTERIOR, BICEPS, FOREARM_FLEXORS, OBLIQUES)	-
+front-raise	GuidesPush.kt:634	P2		94	18	17	134	0	compact,cues,noSafety,repair,easier,harder	guide_front_raise	setOf(DELTOID_ANTERIOR)	setOf(PECTORALS)	-
+front-squat	GuidesSquat.kt:36	P3		267	59	33	46	1	repair,easier	guide_front_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, UPPER_BACK, RECTUS_ABDOMINIS)	-
+ghd-sit-up	GuidesCore.kt:281	P2		136	27	22	23	1	cues,repair,easier,harder	guide_ghd_sit_up	setOf(HIP_FLEXORS, RECTUS_ABDOMINIS)	setOf(QUADRICEPS, OBLIQUES)	-
+glute-bridge	GuidesHinge.kt:361	P3		103	16	18	134	0	noSafety,repair,easier,harder	guide_glute_bridge	setOf(GLUTE_MAX)	setOf(HAMSTRINGS)	-
+glute-ham-raise	GuidesHinge.kt:540	P1		154	28	28	134	1	cues,brace,repair,easier,harder	guide_glute_ham_raise	setOf(HAMSTRINGS)	setOf(GLUTE_MAX, CALVES)	-
+glute-kickback-machine	GuidesHinge.kt:763	P2		114	26	21	134	0	errors,noSafety,benefit,repair,easier,harder	guide_glute_kickback_machine	setOf(GLUTE_MAX)	setOf(HAMSTRINGS)	-
+goblet-squat	GuidesSquat.kt:167	P3		159	37	25	134	0	noSafety,repair,easier,harder	guide_goblet_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, UPPER_BACK)	-
+good-morning	GuidesHinge.kt:270	P3		179	22	26	46	1	repair,easier,harder	guide_good_morning	setOf(HAMSTRINGS, GLUTE_MAX, LOWER_BACK)	setOf(ADDUCTORS)	-
+hack-squat	GuidesSquat.kt:193	P3		229	47	26	46	1	repair,easier,harder	guide_hack_squat	setOf(QUADRICEPS)	setOf(GLUTE_MAX, ADDUCTORS)	-
+half-kneeling-ankle-rock	GuidesMobility024.kt:99	P2		143	20	34	6	0	errors,noSafety,repair,easier,harder	guide_ankle_rocks	emptySet()	emptySet()	stretched = setOf(CALVES)
+half-kneeling-hip-flexor-stretch	GuidesMobility024.kt:17	P3		185	25	28	6	2	repair,easier,harder	guide_hip_flexor	emptySet()	setOf(GLUTE_MAX)	stretched = setOf(HIP_FLEXORS, QUADRICEPS)
+half-kneeling-pallof-press	CatalogueCore0311.kt:858	P3		120	20	17	1	1	repair,easier,harder	guide_half_kneeling_pallof_press	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf(DELTOID_ANTERIOR, GLUTE_MED)	-
+half-kneeling-single-arm-press	GuidesNew024A.kt:71	P2		154	35	28	134	0	cues,noSafety,repair,easier,harder	guide_half_kneeling_single_arm_press	setOf(DELTOID_ANTERIOR)	setOf(DELTOID_LATERAL, TRICEPS, OBLIQUES, GLUTE_MAX)	-
+hammer-curl	GuidesArm.kt:93	P3		158	25	32	14	0	noSafety,repair,easier,harder	guide_hammer_curl	setOf(BICEPS, FOREARM_EXTENSORS)	setOf(FOREARM_FLEXORS)	-
+hamstring-sweep	MobilityCatalogue025.kt:475	P2		119	9	18	26	49	setup,stockSafety,easier,harder	guide_hamstring_sweep	setOf(GLUTE_MAX, HAMSTRINGS)	emptySet()	emptySet()
+hang-clean	GuidesPower.kt:70	P2		162	22	24	54	7	stockSafety,repair,easier,harder	guide_hang_clean	cleanPrimary	cleanSecondary	-
+hang-snatch	GuidesPower.kt:153	P1		145	22	17	54	7	errors,stockSafety,repair,easier,harder	guide_hang_snatch	snatchPrimary	snatchSecondary	-
+hanging-knee-raise	GuidesCore.kt:135	P3		106	18	17	23	0	noSafety,repair,easier,harder	guide_hanging_knee_raise	setOf(RECTUS_ABDOMINIS, HIP_FLEXORS)	setOf(OBLIQUES, FOREARM_FLEXORS)	-
+hanging-leg-raise	GuidesCore.kt:152	P2		97	13	18	23	0	compact,cues,noSafety,benefit,repair,easier	guide_hanging_leg_raise	setOf(RECTUS_ABDOMINIS, HIP_FLEXORS)	setOf(OBLIQUES, FOREARM_FLEXORS)	-
+hanging-rotational-knee-raise	CatalogueCore0311.kt:1635	P1		109	18	19	1	1	brace,benefit,repair,easier,harder	guide_hanging_rotational_knee_raise	setOf(HIP_FLEXORS, OBLIQUES)	setOf( RECTUS_ABDOMINIS, FOREARM_FLEXORS, LATISSIMUS, )	-
+harness-sled-drag	CatalogueFunctional0311.kt:86	P3		142	24	20	59	1	repair,easier,harder	guide_harness_sled_drag	setOf(QUADRICEPS, GLUTE_MAX)	setOf( HAMSTRINGS, CALVES, OBLIQUES, RECTUS_ABDOMINIS, )	-
+heel-touch-crunch	GuidesCore.kt:526	P2		103	14	18	23	0	errors,noSafety,benefit,repair,easier,harder	guide_heel_touch_crunch	setOf(OBLIQUES)	setOf(RECTUS_ABDOMINIS)	-
+high-bar-squat	GuidesSquat.kt:63	P3		230	48	28	46	1	repair,easier,harder	guide_back_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, LOWER_BACK)	-
+high-knees	GuidesCarryConditioning.kt:440	P2		93	7	15	59	1	compact,setup,cues,errors,repair,easier,harder	guide_high_knees	setOf(HIP_FLEXORS, QUADRICEPS)	setOf(CALVES, RECTUS_ABDOMINIS)	-
+high-plank	GuidesNew024A.kt:188	P2		102	21	16	13	0	cues,errors,noSafety,benefit,repair,easier	guide_high_plank	setOf(RECTUS_ABDOMINIS)	setOf(OBLIQUES, DELTOID_ANTERIOR, PECTORALS, QUADRICEPS)	-
+high-pull	GuidesPower.kt:171	P1		124	21	20	54	0	noSafety,benefit,repair,easier,harder	guide_high_pull	setOf(TRAPEZIUS_UPPER, GLUTE_MAX, QUADRICEPS)	setOf(DELTOID_LATERAL, DELTOID_POSTERIOR, HAMSTRINGS, UPPER_BACK, CALVES)	-
+high-step-up	GuidesLunge.kt:403	P3		174	28	21	46	1	repair,easier,harder	guide_high_step_up	setOf(GLUTE_MAX, QUADRICEPS)	setOf(ADDUCTORS, HAMSTRINGS, GLUTE_MED)	-
+hip-abductor-machine	GuidesHinge.kt:642	P2		99	21	16	134	0	compact,noSafety,repair,easier,harder	guide_hip_abductor_machine	setOf(GLUTE_MED)	setOf(GLUTE_MAX)	-
+hip-adductor-machine	GuidesHinge.kt:660	P2		96	26	16	134	0	compact,cues,noSafety,repair,easier,harder	guide_hip_adductor_machine	setOf(ADDUCTORS)	-	-
+hip-thrust	GuidesHinge.kt:314	P3		186	40	25	134	1	benefit,repair,easier,harder	guide_hip_thrust	setOf(GLUTE_MAX)	setOf(HAMSTRINGS, QUADRICEPS, ADDUCTORS)	-
+hollow-body-rock	CatalogueCore0311.kt:374	P3		112	21	14	1	1	benefit,easier,harder	guide_hollow_body_rock	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(HIP_FLEXORS, QUADRICEPS)	-
+hurdle-hop	CatalogueFunctional0311.kt:3126	P3		111	16	11	54	1	benefit,repair,easier,harder	guide_hurdle_hop	setOf(QUADRICEPS, GLUTE_MAX, CALVES)	setOf(HAMSTRINGS, GLUTE_MED)	-
+inchworm	MobilityCatalogue025.kt:1123	P2		111	8	19	26	49	setup,stockSafety,easier,harder	guide_inchworm	setOf(DELTOID_ANTERIOR, RECTUS_ABDOMINIS)	emptySet()	setOf(HAMSTRINGS)
+incline-bench-press	GuidesPush.kt:93	P3		200	30	27	46	4	repair,easier,harder	guide_incline_bench_press	setOf(PECTORALS, DELTOID_ANTERIOR)	setOf(TRICEPS)	-
+incline-dumbbell-curl	GuidesArm.kt:121	P3		160	29	23	14	1	benefit,repair	guide_incline_dumbbell_curl	curlPrimary	curlSecondary	-
+incline-dumbbell-press	GuidesPush.kt:172	P3		202	32	26	46	2	repair,easier,harder	guide_incline_dumbbell_press	setOf(PECTORALS, DELTOID_ANTERIOR)	setOf(TRICEPS)	-
+incline-machine-chest-press	GuidesNew024A.kt:359	P3		120	23	24	134	0	noSafety,repair,easier,harder	guide_incline_machine_chest_press	setOf(PECTORALS, DELTOID_ANTERIOR)	setOf(TRICEPS)	-
+incline-push-up	GuidesPush.kt:898	P2		119	26	21	134	0	errors,noSafety,benefit,repair,harder	guide_incline_push_up	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS, RECTUS_ABDOMINIS)	-
+inverted-row	GuidesPull.kt:213	P2		131	31	21	26	1	cues,benefit,repair,harder	guide_inverted_row	setOf(UPPER_BACK, LATISSIMUS)	setOf(DELTOID_POSTERIOR, BICEPS, RECTUS_ABDOMINIS)	-
+isometric-towel-curl	CatalogueCore0311.kt:2206	P3		112	23	19	1	1	benefit,repair,easier	guide_isometric_towel_curl	setOf(BICEPS)	setOf(FOREARM_FLEXORS, FOREARM_EXTENSORS)	-
+jm-press	GuidesArm.kt:361	P1		160	23	27	134	1	brace,benefit,repair,easier,harder	guide_jm_press	setOf(TRICEPS)	setOf(PECTORALS, DELTOID_ANTERIOR)	-
+jump-rope-double-under	CatalogueFunctional0311.kt:3438	P1		102	20	10	59	1	cues,brace,benefit,repair,easier,harder	guide_jump_rope_double_under	setOf(CALVES)	setOf(TIBIALIS_ANTERIOR, QUADRICEPS)	-
+jump-rope-single-under	CatalogueFunctional0311.kt:3397	P2		108	19	17	59	0	cues,noSafety,repair,easier,harder	guide_jump_rope_single_under	setOf(CALVES)	setOf(TIBIALIS_ANTERIOR, QUADRICEPS)	-
+jumping-jack	CatalogueFunctional0311.kt:2873	P2		113	12	16	59	1	errors,repeat,repair,easier,harder	guide_jumping_jack	setOf(GLUTE_MED, CALVES)	setOf( DELTOID_LATERAL, QUADRICEPS, ADDUCTORS, )	-
+jumping-lunge	GuidesNew024B.kt:194	P3		131	18	25	54	1	benefit,repair,easier,harder	guide_jumping_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(CALVES, HAMSTRINGS, ADDUCTORS)	-
+jumping-lunge-jump-squat-combination	CatalogueAdditions025.kt:332	P1		139	15	12	1	1	brace,benefit,easier,harder	guide_jumping_lunge_jump_squat_combination	setOf(QUADRICEPS, GLUTE_MAX)	setOf(CALVES, HAMSTRINGS)	emptySet()
+kettlebell-clean	GuidesCarryConditioning.kt:63	P2	yes	158	19	25	54	0	repeat,noSafety,benefit,repair,easier,harder	guide_kettlebell_clean	swingPrimary	setOf(UPPER_BACK, TRAPEZIUS_UPPER, FOREARM_FLEXORS, RECTUS_ABDOMINIS)	-
+kettlebell-clean-jerk	CatalogueFunctional0311.kt:1724	P3		138	19	20	54	1	benefit,easier,harder	guide_kettlebell_clean_jerk	setOf( QUADRICEPS, GLUTE_MAX, DELTOID_ANTERIOR, )	setOf( TRICEPS, TRAPEZIUS_UPPER, OBLIQUES, HAMSTRINGS, FOREARM_FLEXORS, )	-
+kettlebell-clean-press	CatalogueFunctional0311.kt:1615	P1		129	18	13	54	0	noSafety,benefit,repair,easier,harder	guide_kettlebell_clean_press	setOf( DELTOID_ANTERIOR, TRICEPS, QUADRICEPS, )	setOf( GLUTE_MAX, OBLIQUES, TRAPEZIUS_UPPER, HAMSTRINGS, UPPER_BACK, FOREARM_FLEXORS, )	-
+kettlebell-floor-press	GuidesPush.kt:877	P3		132	30	24	134	1	repair,easier,harder	guide_kettlebell_floor_press	setOf(PECTORALS, TRICEPS)	setOf(DELTOID_ANTERIOR, FOREARM_FLEXORS)	-
+kettlebell-goblet-squat	GuidesCarryConditioning.kt:111	P2		122	22	19	46	0	errors,noSafety,repair,easier,harder	guide_kettlebell_goblet_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, UPPER_BACK, RECTUS_ABDOMINIS)	-
+kettlebell-high-pull	CatalogueFunctional0311.kt:1671	P3		121	15	13	54	1	benefit,repair,easier,harder	guide_kettlebell_high_pull	setOf(GLUTE_MAX, HAMSTRINGS)	setOf( QUADRICEPS, UPPER_BACK, FOREARM_FLEXORS, )	-
+kettlebell-snatch	GuidesCarryConditioning.kt:89	P2		157	19	17	54	1	repeat,benefit,repair,easier,harder	guide_kettlebell_snatch	swingPrimary	setOf(DELTOID_ANTERIOR, UPPER_BACK, TRAPEZIUS_UPPER, FOREARM_FLEXORS)	-
+kettlebell-sumo-deadlift	CatalogueCore0311.kt:76	P2		118	23	19	1	1	errors,benefit,repair,easier,harder	guide_kettlebell_sumo_deadlift	setOf(GLUTE_MAX, ADDUCTORS, QUADRICEPS)	setOf( HAMSTRINGS, LOWER_BACK, FOREARM_FLEXORS, )	-
+kettlebell-swing	GuidesCarryConditioning.kt:11	P3	yes	184	35	25	54	0	noSafety,easier,harder	guide_kettlebell_swing	swingPrimary	setOf(LOWER_BACK, UPPER_BACK, FOREARM_FLEXORS, RECTUS_ABDOMINIS)	-
+kettlebell-tandem-around-the-body-pass	GuidesNew024A.kt:139	P3		191	30	45	59	1	repair,easier,harder	guide_kettlebell_tandem_around_the_body_pass	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf(FOREARM_FLEXORS, GLUTE_MED, DELTOID_ANTERIOR)	-
+kettlebell-thruster	GuidesNew024A.kt:94	P3		132	23	17	54	0	noSafety,benefit,repair,easier,harder	guide_kettlebell_thruster	setOf(QUADRICEPS, GLUTE_MAX, DELTOID_ANTERIOR)	setOf(TRICEPS, DELTOID_LATERAL, RECTUS_ABDOMINIS, ADDUCTORS)	-
+knee-push-up	GuidesPush.kt:735	P3		112	26	17	134	0	noSafety,benefit,repair,harder	guide_knee_push_up	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS, RECTUS_ABDOMINIS)	-
+kneeling-cable-woodchop	CatalogueCore0311.kt:1205	P3		125	21	19	1	1	repair,easier,harder	guide_kneeling_cable_woodchop	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf( DELTOID_ANTERIOR, LATISSIMUS, GLUTE_MAX, )	-
+kneeling-thoracic-extension	MobilityCatalogue025.kt:925	P2		121	10	18	22	49	setup,stockSafety,benefit,harder	guide_kneeling_thoracic_extension	emptySet()	emptySet()	setOf(LATISSIMUS)
+l-sit	CatalogueCore0311.kt:1683	P1		102	18	16	1	1	errors,brace,benefit,repair,easier,harder	guide_l_sit	setOf(HIP_FLEXORS, RECTUS_ABDOMINIS)	setOf( TRICEPS, DELTOID_ANTERIOR, QUADRICEPS, )	-
+landmine-press	GuidesPush.kt:573	P3		151	23	27	134	0	noSafety,benefit,repair,easier,harder	guide_landmine_press	setOf(PECTORALS, DELTOID_ANTERIOR)	setOf(TRICEPS, OBLIQUES)	-
+landmine-rotational-press	CatalogueFunctional0311.kt:3260	P3		128	22	17	54	2	benefit,repair,easier,harder	guide_landmine_rotational_press	setOf(OBLIQUES, GLUTE_MAX)	setOf( DELTOID_ANTERIOR, QUADRICEPS, UPPER_BACK, PECTORALS, TRICEPS, )	-
+landmine-thruster	CatalogueFunctional0311.kt:3209	P3		131	25	19	134	2	benefit,repair,easier,harder	guide_landmine_thruster	setOf( DELTOID_ANTERIOR, TRICEPS, QUADRICEPS, )	setOf( GLUTE_MAX, OBLIQUES, TRAPEZIUS_UPPER, PECTORALS, )	-
+lat-pulldown	GuidesPull.kt:316	P2		121	27	24	26	0	cues,noSafety,repair,easier,harder	guide_lat_pulldown	setOf(LATISSIMUS)	setOf(UPPER_BACK, BICEPS, DELTOID_POSTERIOR)	-
+lateral-band-walk	GuidesHinge.kt:804	P2		119	23	21	59	0	cues,noSafety,repair,easier,harder	guide_lateral_band_walk	setOf(GLUTE_MED)	setOf(GLUTE_MAX, QUADRICEPS)	-
+lateral-bear-crawl	CatalogueCore0311.kt:806	P3		101	17	11	1	1	benefit,repair,easier,harder	guide_lateral_bear_crawl	setOf( OBLIQUES, RECTUS_ABDOMINIS, DELTOID_ANTERIOR, )	setOf(QUADRICEPS, TRICEPS, GLUTE_MED)	-
+lateral-bound	CatalogueFunctional0311.kt:1204	P3		110	15	13	54	0	noSafety,repair,easier,harder	guide_lateral_bound	setOf(GLUTE_MED, QUADRICEPS)	setOf(GLUTE_MAX, ADDUCTORS, CALVES)	-
+lateral-box-step-over	CatalogueFunctional0311.kt:2671	P2		101	11	11	134	0	setup,errors,noSafety,benefit,repair,easier,harder	guide_lateral_box_step_over	setOf(GLUTE_MED, QUADRICEPS)	setOf(GLUTE_MAX, ADDUCTORS, CALVES)	-
+lateral-hop	CatalogueFunctional0311.kt:3004	P3		112	16	16	54	1	repair,easier,harder	guide_lateral_hop	setOf(GLUTE_MED, QUADRICEPS)	setOf(GLUTE_MAX, ADDUCTORS, CALVES)	-
+lateral-leg-swing	MobilityCatalogue025.kt:2265	P2		125	11	16	26	49	setup,stockSafety,benefit,harder	guide_lateral_leg_swing	setOf(GLUTE_MED, ADDUCTORS)	emptySet()	emptySet()
+lateral-lunge	GuidesLunge.kt:176	P3		171	18	26	134	0	noSafety,repair,easier,harder	guide_lateral_lunge	setOf(QUADRICEPS, GLUTE_MAX, ADDUCTORS)	setOf(GLUTE_MED)	-
+lateral-raise	GuidesPush.kt:592	P3		106	18	19	134	0	noSafety,repair,easier,harder	guide_lateral_raise	setOf(DELTOID_LATERAL)	setOf(TRAPEZIUS_UPPER)	-
+lateral-shuttle	CatalogueFunctional0311.kt:2236	P2		101	17	11	59	0	cues,errors,noSafety,repair,easier,harder	guide_lateral_shuttle	setOf(GLUTE_MED, QUADRICEPS)	setOf(GLUTE_MAX, ADDUCTORS, CALVES)	-
+lateral-sled-drag	CatalogueFunctional0311.kt:135	P3		126	17	17	59	1	benefit,repair,easier,harder	guide_lateral_sled_drag	setOf(GLUTE_MED, QUADRICEPS)	setOf( GLUTE_MAX, ADDUCTORS, CALVES, RECTUS_ABDOMINIS, )	-
+lateral-squat-walk	GuidesNew024B.kt:377	P3		121	16	24	134	0	noSafety,benefit,repair,easier,harder	guide_lateral_squat_walk	setOf(GLUTE_MED, GLUTE_MAX)	setOf(QUADRICEPS)	-
+lateral-step-down	GuidesLunge.kt:501	P3		130	20	24	134	0	noSafety,repair,easier,harder	guide_lateral_step_down	setOf(QUADRICEPS, GLUTE_MAX)	setOf(GLUTE_MED)	-
+leg-extension	GuidesSquat.kt:375	P3		132	33	16	134	0	noSafety,benefit,repair,easier,harder	guide_leg_extension	setOf(QUADRICEPS)	-	-
+leg-press	GuidesSquat.kt:323	P3		191	29	24	134	1	repair,easier,harder	guide_leg_press	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS)	-
+leg-press-calf-raise	GuidesLowerLeg.kt:68	P2		134	32	22	134	1	errors,benefit,repair,easier,harder	guide_leg_press_calf_raise	setOf(CALVES)	-	-
+levator-scapulae-stretch	MobilityCatalogue025.kt:2216	P2		129	7	15	22	49	setup,repeat,stockSafety,harder	guide_levator_scapulae_stretch	emptySet()	emptySet()	emptySet()
+line-burpee	CatalogueFunctional0311.kt:1071	P3		123	15	14	59	0	noSafety,benefit,repair,easier,harder	guide_line_burpee	setOf(QUADRICEPS, GLUTE_MAX, PECTORALS)	setOf(TRICEPS, RECTUS_ABDOMINIS, CALVES)	-
+long-lever-plank	CatalogueCore0311.kt:468	P3		101	17	16	1	1	repair	guide_long_lever_plank	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(DELTOID_ANTERIOR, QUADRICEPS)	-
+low-bar-squat	GuidesSquat.kt:89	P3		257	53	35	46	1	benefit,repair,easier,harder	guide_low_bar_squat	setOf(GLUTE_MAX, QUADRICEPS)	setOf(HAMSTRINGS, ADDUCTORS, LOWER_BACK)	-
+low-to-high-cable-lift	CatalogueCore0311.kt:1256	P3		124	19	17	1	1	benefit,repair,harder	guide_low_to_high_cable_lift	setOf(OBLIQUES)	setOf( DELTOID_ANTERIOR, GLUTE_MAX, RECTUS_ABDOMINIS, )	-
+lunge	GuidesLunge.kt:61	legacy		157	17	30	46	0	repeat,noSafety,benefit,repair,easier,harder	guide_barbell_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED)	-
+lunge-with-rotation	GuidesNew024B.kt:265	P3		121	12	20	134	0	noSafety,repair,easier,harder	guide_lunge_with_rotation	setOf(QUADRICEPS, GLUTE_MAX)	setOf(OBLIQUES, GLUTE_MED, ADDUCTORS)	-
+lying-leg-curl	GuidesHinge.kt:436	P3		121	30	17	134	0	noSafety,benefit,repair,easier,harder	guide_lying_leg_curl	setOf(HAMSTRINGS)	setOf(CALVES)	-
+lying-windshield-wipers	MobilityCatalogue025.kt:279	P2		126	16	18	26	49	stockSafety,benefit,easier,harder	guide_lying_windshield_wipers	setOf(GLUTE_MED, OBLIQUES)	emptySet()	emptySet()
+machine-chest-press	GuidesPush.kt:220	P3		124	23	20	134	0	noSafety,benefit,repair,easier,harder	guide_machine_chest_press	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS)	-
+machine-row	GuidesPull.kt:145	P2	yes	94	23	11	26	0	compact,noSafety,benefit,repair,easier,harder	guide_machine_row	setOf(UPPER_BACK, LATISSIMUS)	setOf(DELTOID_POSTERIOR, BICEPS)	-
+machine-shoulder-press	GuidesPush.kt:548	P3		104	21	11	134	0	noSafety,benefit,repair,easier,harder	guide_machine_shoulder_press	setOf(DELTOID_ANTERIOR)	setOf(DELTOID_LATERAL, TRICEPS)	-
+meadows-row	GuidesPull.kt:187	P3		131	34	17	26	0	noSafety,benefit,repair,easier,harder	guide_meadows_row	setOf(LATISSIMUS, UPPER_BACK)	setOf(DELTOID_POSTERIOR, BICEPS, FOREARM_FLEXORS)	-
+medicine-ball-chest-pass	CatalogueFunctional0311.kt:1481	P3		123	21	12	54	1	repair,easier,harder	guide_medicine_ball_chest_pass	setOf(PECTORALS, TRICEPS)	setOf(DELTOID_ANTERIOR, OBLIQUES)	-
+medicine-ball-dead-bug	CatalogueAdditions025.kt:134	P3		154	26	18	1	1	benefit,harder	guide_medicine_ball_dead_bug	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(HIP_FLEXORS)	emptySet()
+medicine-ball-overhead-throw	CatalogueFunctional0311.kt:1432	P3		134	21	10	54	1	benefit,repair,harder	guide_medicine_ball_overhead_throw	setOf( DELTOID_ANTERIOR, TRICEPS, LATISSIMUS, )	setOf(RECTUS_ABDOMINIS, GLUTE_MAX)	-
+medicine-ball-rotational-lunge	GuidesNew024B.kt:288	P3		128	14	22	134	0	noSafety,benefit,repair,easier,harder	guide_medicine_ball_rotational_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(OBLIQUES, DELTOID_ANTERIOR, GLUTE_MED)	-
+medicine-ball-scoop-toss	CatalogueFunctional0311.kt:1523	P3		123	18	15	54	1	benefit,easier,harder	guide_medicine_ball_scoop_toss	setOf(GLUTE_MAX, HAMSTRINGS)	setOf( QUADRICEPS, UPPER_BACK, FOREARM_FLEXORS, )	-
+medicine-ball-slam	GuidesCarryConditioning.kt:419	P3		134	12	16	54	1	benefit,repair,easier,harder	guide_medicine_ball_slam	setOf(LATISSIMUS, RECTUS_ABDOMINIS)	setOf(DELTOID_ANTERIOR, TRICEPS, GLUTE_MAX, QUADRICEPS)	-
+medicine-ball-squeeze-bear-plank	CatalogueCore0311.kt:1004	P3		136	32	16	1	1	benefit,repair,easier,harder	guide_medicine_ball_squeeze_bear_plank	setOf( OBLIQUES, RECTUS_ABDOMINIS, ADDUCTORS, )	setOf( DELTOID_ANTERIOR, TRICEPS, QUADRICEPS, )	-
+medicine-ball-thruster	CatalogueFunctional0311.kt:1291	P2		113	17	17	134	0	errors,noSafety,benefit,repair,easier,harder	guide_medicine_ball_thruster	setOf( DELTOID_ANTERIOR, TRICEPS, QUADRICEPS, )	setOf( GLUTE_MAX, OBLIQUES, TRAPEZIUS_UPPER, )	-
+mountain-climber	CatalogueFunctional0311.kt:2752	P3		101	17	13	59	0	noSafety,benefit,repair,easier,harder	guide_mountain_climber	setOf(HIP_FLEXORS, RECTUS_ABDOMINIS)	setOf(OBLIQUES, DELTOID_ANTERIOR)	-
+neck-rotation	MobilityCatalogue025.kt:2018	P2		108	10	14	26	49	setup,stockSafety,benefit,easier,harder	guide_neck_rotation	setOf(NECK)	emptySet()	emptySet()
+neck-side-bend	MobilityCatalogue025.kt:2068	P2		102	11	15	26	49	setup,stockSafety,benefit,easier,harder	guide_neck_side_bend	setOf(NECK)	emptySet()	emptySet()
+neutral-grip-pull-up	GuidesPull.kt:298	P2		90	14	24	26	0	compact,errors,noSafety,benefit,repair,easier,harder	guide_neutral_grip_pull_up	setOf(LATISSIMUS)	setOf(UPPER_BACK, BICEPS, DELTOID_POSTERIOR, FOREARM_FLEXORS)	-
+ninety-ninety-hip-switch	MobilityCatalogue025.kt:29	P2		123	21	19	26	49	stockSafety,benefit,easier,harder	guide_ninety_ninety_hip_switch	setOf(GLUTE_MED, HIP_FLEXORS)	emptySet()	emptySet()
+nordic-hamstring-curl	GuidesHinge.kt:514	P1		183	29	25	134	1	brace,repair,harder	guide_nordic_hamstring_curl	setOf(HAMSTRINGS)	setOf(GLUTE_MAX, CALVES)	-
+oblique-crunch	GuidesCore.kt:598	P2		90	15	13	23	0	compact,cues,errors,repeat,noSafety,benefit,repair,easier,harder	guide_oblique_crunch	setOf(OBLIQUES)	setOf(RECTUS_ABDOMINIS)	-
+open-book-rotation	MobilityCatalogue025.kt:778	P2		113	11	17	26	49	setup,stockSafety,benefit,easier,harder	guide_open_book_rotation	setOf(OBLIQUES)	setOf(UPPER_BACK)	emptySet()
+overhead-barbell-lunge	GuidesNew024B.kt:176	P1		166	22	23	46	1	errors,repair,easier,harder	guide_overhead_barbell_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(DELTOID_ANTERIOR, TRICEPS, TRAPEZIUS_UPPER, UPPER_BACK, RECTUS_ABDOMINIS)	-
+overhead-cable-extension	GuidesArm.kt:284	P3		122	25	22	134	0	noSafety,repair,easier,harder	guide_overhead_cable_extension	setOf(TRICEPS)	-	-
+overhead-dumbbell-carry	GuidesCarryConditioning.kt:382	P2		104	17	18	13	0	cues,errors,noSafety,repair,easier,harder	guide_overhead_dumbbell_carry	setOf(DELTOID_ANTERIOR, DELTOID_LATERAL)	setOf(TRAPEZIUS_UPPER, TRICEPS, RECTUS_ABDOMINIS, OBLIQUES)	-
+overhead-dumbbell-lunge	GuidesNew024B.kt:131	P1	yes	160	18	26	46	1	repair,easier,harder	guide_overhead_dumbbell_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(DELTOID_ANTERIOR, TRICEPS, OBLIQUES, GLUTE_MED)	-
+overhead-lat-stretch	MobilityCatalogue025.kt:1669	P2		127	8	17	22	49	setup,stockSafety,harder	guide_overhead_lat_stretch	emptySet()	emptySet()	setOf(LATISSIMUS)
+overhead-march	CatalogueAdditions025.kt:287	P3	yes	142	22	10	1	1	benefit,easier,harder	guide_overhead_march_single_dumbbell	setOf(HIP_FLEXORS)	setOf(DELTOID_ANTERIOR, DELTOID_LATERAL)	emptySet()
+overhead-plate-lunge	GuidesNew024B.kt:158	P2		123	19	12	46	0	cues,noSafety,benefit,repair,easier,harder	guide_overhead_plate_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(DELTOID_ANTERIOR, TRICEPS, RECTUS_ABDOMINIS, TRAPEZIUS_UPPER)	-
+overhead-press	GuidesPush.kt:422	P3		172	27	23	46	0	noSafety,repair,easier,harder	guide_overhead_press	setOf(DELTOID_ANTERIOR)	setOf(DELTOID_LATERAL, TRICEPS, TRAPEZIUS_UPPER, RECTUS_ABDOMINIS)	-
+pallof-press	GuidesCore.kt:224	P3		136	29	21	23	0	noSafety,repair,easier,harder	guide_pallof_press	setOf(OBLIQUES)	setOf(RECTUS_ABDOMINIS, DELTOID_ANTERIOR)	-
+pallof-press-overhead-reach	CatalogueCore0311.kt:905	P3		117	15	16	1	1	repair,easier,harder	guide_pallof_press_overhead_reach	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf(DELTOID_ANTERIOR, GLUTE_MED)	-
+pause-squat	GuidesSquat.kt:115	P3		193	21	27	1	1	benefit,harder	guide_back_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, LOWER_BACK)	-
+pec-deck	GuidesPush.kt:380	P3		118	30	18	134	0	noSafety,benefit,repair,easier,harder	guide_pec_deck	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR)	-
+pendlay-row	GuidesPull.kt:59	P3		179	31	21	46	4	benefit,repair,easier,harder	guide_pendlay_row	bentRowTargets	bentRowSecondary	-
+pendulum-squat	GuidesSquat.kt:219	P3		208	37	24	46	1	repair,easier,harder	guide_pendulum_squat	setOf(QUADRICEPS)	setOf(GLUTE_MAX, ADDUCTORS)	-
+pigeon-stretch	MobilityCatalogue025.kt:128	P2		145	17	16	22	49	stockSafety,harder	guide_pigeon_stretch	emptySet()	emptySet()	setOf(GLUTE_MAX, GLUTE_MED)
+pike-push-up	CatalogueCore0311.kt:2061	P3		118	16	16	1	1	repair,easier,harder	guide_pike_push_up	setOf(DELTOID_ANTERIOR, TRICEPS)	setOf( DELTOID_LATERAL, PECTORALS, RECTUS_ABDOMINIS, )	-
+pistol-squat	GuidesLunge.kt:452	P1		177	20	24	134	1	brace,repair,easier,harder	guide_pistol_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(GLUTE_MED, ADDUCTORS, HIP_FLEXORS)	-
+plank	GuidesCore.kt:12	P2		130	22	23	13	0	errors,noSafety,repair,easier	guide_plank	abs	setOf(DELTOID_ANTERIOR, QUADRICEPS, GLUTE_MAX)	-
+plank-dumbbell-pull-through	CatalogueCore0311.kt:704	P3	yes	113	16	19	1	1	benefit,repair,harder	guide_plank_dumbbell_pull_through	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf( DELTOID_ANTERIOR, TRICEPS, LATISSIMUS, )	-
+plank-hip-dip	GuidesCore.kt:564	P1	yes	88	14	17	23	0	compact,cues,errors,noSafety,benefit,repair,easier,harder	guide_plank_hip_dip	setOf(OBLIQUES)	setOf(RECTUS_ABDOMINIS, DELTOID_ANTERIOR)	-
+plank-shoulder-tap	GuidesCore.kt:416	P2		94	17	16	23	0	compact,cues,errors,noSafety,benefit,repair,easier,harder	guide_plank_shoulder_tap	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf(DELTOID_ANTERIOR, PECTORALS)	-
+plank-walkout	CatalogueCore0311.kt:659	P3		109	19	12	1	1	benefit,repair,harder	guide_plank_walkout	setOf(RECTUS_ABDOMINIS, DELTOID_ANTERIOR)	setOf(OBLIQUES, TRICEPS)	-
+plantar-fascia-stretch	MobilityCatalogue025.kt:1373	P2		126	13	12	22	49	stockSafety,harder	guide_plantar_fascia_stretch	emptySet()	emptySet()	emptySet()
+plate-pinch-carry	CatalogueFunctional0311.kt:459	P3		124	18	14	13	1	repair,easier,harder	guide_plate_pinch_carry	setOf(FOREARM_FLEXORS, OBLIQUES)	setOf( TRAPEZIUS_UPPER, GLUTE_MED, QUADRICEPS, )	-
+plate-squat-to-press	GuidesNew024A.kt:162	P3	yes	108	14	18	134	0	noSafety,benefit,repair,easier,harder	guide_plate_squat_to_press	setOf(QUADRICEPS, DELTOID_ANTERIOR)	setOf(GLUTE_MAX, TRICEPS, RECTUS_ABDOMINIS)	-
+plate-weighted-dead-bug	CatalogueCore0311.kt:330	P3		132	23	20	1	1	benefit,repair,easier,harder	guide_plate_weighted_dead_bug	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(HIP_FLEXORS, DELTOID_ANTERIOR)	-
+pogo-jump	CatalogueFunctional0311.kt:3171	P3		111	13	14	59	1	benefit,repair,easier,harder	guide_pogo_jump	setOf(CALVES)	setOf(TIBIALIS_ANTERIOR, QUADRICEPS)	-
+pop-squat	GuidesSquat.kt:587	P2		121	10	26	59	0	setup,noSafety,repair,easier,harder	guide_pop_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(CALVES, ADDUCTORS)	-
+power-clean	GuidesPower.kt:20	P2		208	28	22	54	7	cues,stockSafety,benefit,repair,easier,harder	guide_power_clean	cleanPrimary	cleanSecondary	-
+power-snatch	GuidesPower.kt:111	P2		174	26	20	54	7	stockSafety,benefit,repair,easier,harder	guide_power_snatch	snatchPrimary	snatchSecondary	-
+preacher-curl	GuidesArm.kt:147	P3		171	35	26	14	1	repair,easier,harder	guide_preacher_curl	curlPrimary	curlSecondary	-
+prone-swimmer	CatalogueCore0311.kt:2014	P3		102	18	19	3	1	benefit,repair,harder	guide_prone_swimmer	setOf(DELTOID_POSTERIOR, UPPER_BACK)	setOf(LOWER_BACK, LATISSIMUS)	-
+prone-trunk-extension	CatalogueCore0311.kt:1833	P2		99	17	17	1	1	compact,repair,easier,harder	guide_prone_trunk_extension	setOf(LOWER_BACK)	setOf(UPPER_BACK, GLUTE_MAX)	-
+prone-y-raise	GuidesPush.kt:778	P2		110	23	23	134	0	cues,noSafety,repair,easier,harder	guide_prone_y_raise	setOf(UPPER_BACK, DELTOID_POSTERIOR)	setOf(DELTOID_LATERAL)	-
+pull-up	GuidesPull.kt:230	P1	yes	109	20	27	26	0	noSafety,repair,easier,harder	guide_pull_up	setOf(LATISSIMUS)	pullUpSecondary	-
+push-jerk	GuidesPower.kt:189	P1		131	18	25	54	0	cues,noSafety,benefit,repair,easier,harder	guide_push_jerk	jerkPrimary	jerkSecondary	-
+push-press	GuidesPush.kt:449	P3		157	22	24	54	0	noSafety,benefit,repair,easier,harder	guide_push_press	setOf(DELTOID_ANTERIOR, QUADRICEPS, GLUTE_MAX)	setOf(DELTOID_LATERAL, TRICEPS, TRAPEZIUS_UPPER, RECTUS_ABDOMINIS)	-
+push-up	GuidesPush.kt:267	P3		149	27	28	134	0	noSafety,repair,harder	guide_push_up	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS, RECTUS_ABDOMINIS)	-
+q-rope-alternating-hammer-curl	CatalogueAdditions025.kt:493	P2		160	30	13	8	8	stockSafety,benefit,easier,harder	guide_q_rope_alternating_hammer_curl	setOf(BICEPS, FOREARM_EXTENSORS)	setOf(FOREARM_FLEXORS)	emptySet()
+q-rope-alternating-triceps-pressdown	CatalogueAdditions025.kt:546	P2		142	22	12	8	8	stockSafety,benefit,easier,harder	guide_q_rope_alternating_triceps_pressdown	setOf(TRICEPS)	setOf(FOREARM_FLEXORS)	emptySet()
+q-rope-half-kneeling-diagonal-pull	CatalogueAdditions025.kt:440	P2		153	21	12	8	8	stockSafety,benefit,easier,harder	guide_q_rope_half_kneeling_diagonal_pull	setOf(LATISSIMUS, UPPER_BACK)	setOf(BICEPS, FOREARM_FLEXORS)	emptySet()
+q-rope-low-anchor-squat	CatalogueAdditions025.kt:652	P2		156	27	10	8	8	stockSafety,benefit,easier,harder	guide_q_rope_low_anchor_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS)	emptySet()
+q-rope-seated-horizontal-row	CatalogueAdditions025.kt:705	P2		145	22	12	8	8	stockSafety,benefit,easier,harder	guide_q_rope_seated_horizontal_row	setOf(UPPER_BACK, LATISSIMUS)	setOf(BICEPS, FOREARM_FLEXORS)	emptySet()
+q-rope-split-stance-chest-press	CatalogueAdditions025.kt:599	P2		152	26	12	8	8	stockSafety,benefit,easier,harder	guide_q_rope_split_stance_chest_press	setOf(PECTORALS, TRICEPS)	setOf(DELTOID_ANTERIOR)	emptySet()
+q-rope-squat-hold-row	CatalogueAdditions025.kt:758	P2		154	26	14	8	8	stockSafety,benefit,easier	guide_q_rope_squat_hold_row	setOf( UPPER_BACK, LATISSIMUS, QUADRICEPS, )	setOf( BICEPS, GLUTE_MAX, FOREARM_FLEXORS, )	emptySet()
+q-rope-tall-kneeling-pull	CatalogueAdditions025.kt:387	P2		150	25	11	8	8	stockSafety,benefit,easier,harder	guide_q_rope_tall_kneeling_pull	setOf(LATISSIMUS)	setOf(BICEPS, FOREARM_FLEXORS)	emptySet()
+quadruped-thoracic-rotation	MobilityCatalogue025.kt:729	P2		105	6	16	26	49	setup,stockSafety,benefit,easier,harder	guide_quadruped_thoracic_rotation	setOf(OBLIQUES)	setOf(UPPER_BACK, DELTOID_POSTERIOR)	emptySet()
+rack-pull	GuidesHinge.kt:169	P3		188	27	25	46	1	repair,easier,harder	guide_rack_pull	setOf(GLUTE_MAX, LOWER_BACK, UPPER_BACK, TRAPEZIUS_UPPER)	setOf(HAMSTRINGS, LATISSIMUS, FOREARM_FLEXORS)	-
+rear-delt-fly	GuidesPush.kt:655	P3		118	23	21	26	0	noSafety,repair,easier,harder	guide_rear_delt_fly	setOf(DELTOID_POSTERIOR)	setOf(UPPER_BACK)	-
+reverse-clamshell	GuidesNew024A.kt:286	P2		111	19	26	134	0	cues,errors,noSafety,benefit,repair,easier,harder	guide_reverse_clamshell	setOf(GLUTE_MED)	setOf(ADDUCTORS)	-
+reverse-crunch	GuidesCore.kt:492	P2		99	14	23	23	0	compact,noSafety,benefit,repair,easier,harder	guide_reverse_crunch	setOf(RECTUS_ABDOMINIS)	setOf(OBLIQUES, HIP_FLEXORS)	-
+reverse-hyperextension	GuidesHinge.kt:609	P3		131	28	28	134	0	noSafety,repair,easier,harder	guide_reverse_hyperextension	setOf(GLUTE_MAX, HAMSTRINGS)	setOf(LOWER_BACK)	-
+reverse-lunge	GuidesLunge.kt:83	P3		159	19	26	134	0	noSafety,repair,harder	guide_reverse_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, HAMSTRINGS, GLUTE_MED)	-
+reverse-lunge-bodyweight	GuidesLunge.kt:479	P3		122	18	20	134	0	noSafety,repair,easier,harder	guide_reverse_lunge_bodyweight	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED)	-
+reverse-nordic	GuidesSquat.kt:514	P3		166	32	30	134	1	repair,easier,harder	guide_reverse_nordic	setOf(QUADRICEPS)	setOf(HIP_FLEXORS, RECTUS_ABDOMINIS)	-
+reverse-pec-deck	GuidesPush.kt:676	P3		108	26	17	26	0	noSafety,benefit,repair,easier,harder	guide_reverse_pec_deck	setOf(DELTOID_POSTERIOR)	setOf(UPPER_BACK)	-
+romanian-deadlift	GuidesHinge.kt:95	P3		175	19	28	46	0	noSafety,repair,easier,harder	guide_romanian_deadlift	setOf(HAMSTRINGS, GLUTE_MAX)	setOf(LOWER_BACK, ADDUCTORS, FOREARM_FLEXORS, TRAPEZIUS_UPPER)	-
+rope-climb	CatalogueFunctional0311.kt:3514	P1		145	24	14	59	1	errors,brace,benefit,repair,easier,harder	guide_rope_climb	setOf(LATISSIMUS, BICEPS)	setOf( FOREARM_FLEXORS, UPPER_BACK, RECTUS_ABDOMINIS, QUADRICEPS, HIP_FLEXORS, )	-
+rope-pressdown	GuidesArm.kt:264	P3		116	24	17	134	0	noSafety,benefit,repair,easier,harder	guide_rope_pressdown	setOf(TRICEPS)	-	-
+rotational-ball-slam	CatalogueFunctional0311.kt:1569	P3		130	22	17	54	1	benefit,repair,easier,harder	guide_rotational_ball_slam	setOf(OBLIQUES, GLUTE_MAX)	setOf( DELTOID_ANTERIOR, QUADRICEPS, UPPER_BACK, )	-
+rotational-kettlebell-swing	CatalogueFunctional0311.kt:3309	P3		129	18	17	54	1	benefit,repair,easier,harder	guide_rotational_kettlebell_swing	setOf(OBLIQUES, GLUTE_MAX)	setOf( DELTOID_ANTERIOR, QUADRICEPS, UPPER_BACK, )	-
+rotational-sandbag-clean	CatalogueFunctional0311.kt:936	P3		130	20	15	54	1	benefit,repair,easier,harder	guide_rotational_sandbag_clean	setOf(OBLIQUES, GLUTE_MAX)	setOf( DELTOID_ANTERIOR, QUADRICEPS, UPPER_BACK, )	-
+rotational-wall-throw	CatalogueFunctional0311.kt:1389	P3		128	21	12	54	1	benefit,repair,easier,harder	guide_rotational_wall_throw	setOf(OBLIQUES, GLUTE_MAX)	setOf( DELTOID_ANTERIOR, QUADRICEPS, UPPER_BACK, )	-
+row	GuidesPull.kt:25	legacy		160	32	30	26	4	repeat,benefit,repair,easier,harder	guide_barbell_row	bentRowTargets	bentRowSecondary	-
+rowing-machine	PreparationCatalogue026.kt:315	P3		240	33	16	1	1	benefit,repair,easier,harder	guide_rowing_machine	setOf(QUADRICEPS, GLUTE_MAX)	setOf( HAMSTRINGS, LATISSIMUS, UPPER_BACK, BICEPS, FOREARM_FLEXORS, )	-
+russian-twist	GuidesCore.kt:247	P2		117	23	16	23	1	cues,benefit,repair,easier,harder	guide_russian_twist	setOf(OBLIQUES)	setOf(RECTUS_ABDOMINIS, HIP_FLEXORS)	-
+sandbag-carry	GuidesCarryConditioning.kt:343	P2		104	17	18	13	0	cues,noSafety,repair,easier,harder	guide_sandbag_carry	setOf(UPPER_BACK, BICEPS)	setOf(FOREARM_FLEXORS, RECTUS_ABDOMINIS, LOWER_BACK)	-
+sandbag-clean	GuidesCarryConditioning.kt:360	P1		121	20	16	54	0	noSafety,benefit,repair,easier,harder	guide_sandbag_clean	setOf(GLUTE_MAX, QUADRICEPS, UPPER_BACK)	setOf(HAMSTRINGS, BICEPS, LOWER_BACK, FOREARM_FLEXORS)	-
+sandbag-clean-press	CatalogueFunctional0311.kt:745	P1		115	19	13	54	0	noSafety,benefit,repair,easier,harder	guide_sandbag_clean_press	setOf( DELTOID_ANTERIOR, TRICEPS, QUADRICEPS, )	setOf( GLUTE_MAX, OBLIQUES, TRAPEZIUS_UPPER, HAMSTRINGS, UPPER_BACK, FOREARM_FLEXORS, )	-
+sandbag-deadlift	CatalogueFunctional0311.kt:798	P3		131	23	14	46	0	noSafety,benefit,repair,easier,harder	guide_sandbag_deadlift	setOf(GLUTE_MAX, HAMSTRINGS)	setOf( QUADRICEPS, UPPER_BACK, FOREARM_FLEXORS, )	-
+sandbag-front-rack-carry	CatalogueFunctional0311.kt:369	P3		107	21	17	13	0	noSafety,benefit,repair,easier,harder	guide_sandbag_front_rack_carry	setOf(UPPER_BACK, OBLIQUES)	setOf( FOREARM_FLEXORS, RECTUS_ABDOMINIS, GLUTE_MED, )	-
+sandbag-front-squat	CatalogueFunctional0311.kt:606	P3		125	19	16	46	0	noSafety,benefit,repair,easier,harder	guide_sandbag_front_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf( HAMSTRINGS, CALVES, OBLIQUES, UPPER_BACK, )	-
+sandbag-over-shoulder	CatalogueFunctional0311.kt:887	P3		148	19	16	54	1	benefit,repair,easier,harder	guide_sandbag_over_shoulder	setOf(GLUTE_MAX, HAMSTRINGS)	setOf( QUADRICEPS, UPPER_BACK, FOREARM_FLEXORS, )	-
+sandbag-row	CatalogueFunctional0311.kt:846	P2		94	20	14	26	0	compact,noSafety,repair,easier,harder	guide_sandbag_row	setOf(LATISSIMUS, UPPER_BACK)	setOf(BICEPS, FOREARM_FLEXORS, OBLIQUES)	-
+sandbag-shoulder-carry	CatalogueFunctional0311.kt:324	P3		116	19	15	13	1	repair,easier,harder	guide_sandbag_shoulder_carry	setOf(UPPER_BACK, OBLIQUES)	setOf( FOREARM_FLEXORS, RECTUS_ABDOMINIS, GLUTE_MED, )	-
+sandbag-shoulder-squat	CatalogueFunctional0311.kt:652	P3		125	22	13	46	1	repair,harder	guide_sandbag_shoulder_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf( HAMSTRINGS, CALVES, OBLIQUES, UPPER_BACK, )	-
+sandbag-to-shoulder	CatalogueFunctional0311.kt:695	P3		137	19	13	54	1	benefit,repair,easier,harder	guide_sandbag_to_shoulder	setOf(GLUTE_MAX, HAMSTRINGS)	setOf( QUADRICEPS, UPPER_BACK, FOREARM_FLEXORS, )	-
+sandbag-walking-lunge	CatalogueFunctional0311.kt:552	P3		128	24	11	59	1	benefit,repair,easier,harder	guide_sandbag_walking_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf( HAMSTRINGS, CALVES, OBLIQUES, GLUTE_MED, UPPER_BACK, )	-
+scapular-pull-up	GuidesPull.kt:394	P3		102	13	23	26	0	noSafety,benefit,repair,easier,harder	guide_scapular_pull_up	setOf(UPPER_BACK, LATISSIMUS)	setOf(FOREARM_FLEXORS)	-
+scapular-push-up	GuidesPush.kt:756	P3		116	16	18	134	0	noSafety,benefit,easier,harder	guide_scapular_push_up	setOf(UPPER_BACK)	setOf(DELTOID_ANTERIOR, PECTORALS, RECTUS_ABDOMINIS)	-
+scissor-kick	CatalogueCore0311.kt:1490	P3		102	16	15	1	1	benefit,repair,easier,harder	guide_scissor_kick	setOf( RECTUS_ABDOMINIS, HIP_FLEXORS, ADDUCTORS, )	setOf(OBLIQUES, QUADRICEPS)	-
+seated-barbell-press	GuidesPush.kt:475	P3		146	21	18	46	0	noSafety,benefit,repair,easier,harder	guide_seated_barbell_press	setOf(DELTOID_ANTERIOR)	setOf(DELTOID_LATERAL, TRICEPS, TRAPEZIUS_UPPER)	-
+seated-cable-row	GuidesPull.kt:166	P2		111	20	16	26	0	cues,noSafety,benefit,repair,easier,harder	guide_seated_cable_row	setOf(UPPER_BACK, LATISSIMUS)	setOf(DELTOID_POSTERIOR, BICEPS, FOREARM_FLEXORS)	-
+seated-calf-raise	GuidesLowerLeg.kt:50	P2		121	27	22	134	0	cues,errors,noSafety,repair,easier,harder	guide_seated_calf_raise	setOf(CALVES)	-	-
+seated-dumbbell-calf-raise	GuidesLowerLeg.kt:154	P2		116	33	19	134	0	cues,noSafety,benefit,repair,easier,harder	guide_seated_dumbbell_calf_raise	setOf(CALVES)	-	-
+seated-figure-four-stretch	GuidesMobility024.kt:40	P3		151	24	23	6	1	repair,easier,harder	guide_seated_glute	emptySet()	emptySet()	stretched = setOf(GLUTE_MAX, GLUTE_MED)
+seated-hamstring-stretch	MobilityCatalogue025.kt:426	P2		128	10	18	22	49	setup,stockSafety,harder	guide_seated_hamstring_stretch	emptySet()	emptySet()	setOf(HAMSTRINGS)
+seated-incline-rope-pull	GuidesNew024A.kt:416	P2		157	24	20	59	8	cues,stockSafety,benefit,repair,easier,harder	guide_seated_incline_rope_pull	ropeVertical	ropeSecondary	-
+seated-knee-tuck	CatalogueCore0311.kt:1541	P3		117	21	15	1	1	repair,easier,harder	guide_seated_knee_tuck	setOf(RECTUS_ABDOMINIS, HIP_FLEXORS)	setOf(OBLIQUES)	-
+seated-leg-curl	GuidesHinge.kt:461	P3		126	32	30	134	0	noSafety,repair,easier,harder	guide_seated_leg_curl	setOf(HAMSTRINGS)	setOf(CALVES)	-
+seated-rope-pull	GuidesNew024A.kt:376	P2		163	23	20	59	8	repeat,stockSafety,benefit,repair,easier,harder	guide_seated_rope_pull	ropeVertical	ropeSecondary	-
+seated-shadow-boxing	CatalogueFunctional0311.kt:3738	P2		100	19	13	59	0	errors,noSafety,benefit,repair,easier,harder	guide_seated_shadow_boxing	setOf(PECTORALS, TRICEPS)	setOf(DELTOID_ANTERIOR, UPPER_BACK)	-
+seated-sled-rope-pull	CatalogueFunctional0311.kt:233	P3		141	20	21	59	1	repair,easier,harder	guide_seated_sled_rope_pull	setOf(LATISSIMUS, UPPER_BACK)	setOf( BICEPS, FOREARM_FLEXORS, OBLIQUES, RECTUS_ABDOMINIS, )	-
+seated-start-fixed-rope-climb	CatalogueFunctional0311.kt:3562	P1		141	30	12	59	1	errors,benefit,repair,harder	guide_seated_start_fixed_rope_climb	setOf(LATISSIMUS, BICEPS)	setOf( FOREARM_FLEXORS, UPPER_BACK, RECTUS_ABDOMINIS, HIP_FLEXORS, )	-
+short-foot-exercise	MobilityCatalogue025.kt:1324	P2		131	17	17	1	49	stockSafety,easier,harder	guide_short_foot_exercise	emptySet()	emptySet()	emptySet()
+shoulder-cars	MobilityCatalogue025.kt:1718	P2		115	9	16	26	49	setup,stockSafety,easier,harder	guide_shoulder_cars	setOf( DELTOID_ANTERIOR, DELTOID_LATERAL, DELTOID_POSTERIOR, )	setOf(UPPER_BACK)	emptySet()
+shoulder-pass-through	MobilityCatalogue025.kt:1570	P2		122	12	20	26	49	stockSafety,benefit,easier,harder	guide_shoulder_pass_through	setOf(DELTOID_ANTERIOR, DELTOID_POSTERIOR)	setOf(UPPER_BACK)	emptySet()
+shrimp-squat	GuidesNew024B.kt:505	P1		148	21	20	134	4	brace,benefit,repair,easier,harder	guide_shrimp_squat	pistolPrimary	pistolSecondary	-
+shuttle-run	CatalogueFunctional0311.kt:2194	P3		117	14	12	59	1	benefit,repair,easier,harder	guide_shuttle_run	setOf(GLUTE_MAX, QUADRICEPS, CALVES)	setOf(HAMSTRINGS, HIP_FLEXORS, OBLIQUES)	-
+side-lying-dumbbell-external-rotation	GuidesPush.kt:942	P3		123	31	16	134	0	noSafety,benefit,repair,easier,harder	guide_side_lying_dumbbell_external_rotation	setOf(DELTOID_POSTERIOR)	setOf(UPPER_BACK)	-
+side-lying-hip-abduction	GuidesHinge.kt:676	P2		106	24	16	134	0	cues,noSafety,repair,easier,harder	guide_side_lying_hip_abduction	setOf(GLUTE_MED)	-	-
+side-lying-hip-adduction	GuidesHinge.kt:729	P2		103	28	17	134	0	cues,errors,noSafety,repair,easier,harder	guide_side_lying_hip_adduction	setOf(ADDUCTORS)	-	-
+side-on-rope-pull	GuidesNew024A.kt:474	P2		165	21	26	59	8	errors,stockSafety,benefit,repair,easier,harder	guide_side_on_rope_pull	setOf(LATISSIMUS, OBLIQUES)	setOf(UPPER_BACK, FOREARM_FLEXORS, BICEPS)	-
+side-plank	GuidesCore.kt:58	P3		114	18	23	13	0	noSafety,repair,easier	guide_side_plank	sideAbs	setOf(GLUTE_MED, RECTUS_ABDOMINIS)	-
+side-plank-hip-lift	GuidesCore.kt:433	P2		113	25	15	23	0	errors,noSafety,benefit,repair,easier,harder	guide_side_plank_hip_lift	setOf(OBLIQUES)	setOf(GLUTE_MED, RECTUS_ABDOMINIS)	-
+side-plank-leg-raise	CatalogueCore0311.kt:1104	P1		109	14	19	1	1	brace,benefit,repair,harder	guide_side_plank_leg_raise	setOf(GLUTE_MED, OBLIQUES)	setOf(DELTOID_ANTERIOR, GLUTE_MAX)	-
+side-plank-reach-through	CatalogueCore0311.kt:1056	P3		111	18	16	2	1	repair,harder	guide_side_plank_reach_through	setOf(OBLIQUES)	setOf( GLUTE_MED, DELTOID_ANTERIOR, RECTUS_ABDOMINIS, )	-
+side-v-up	CatalogueCore0311.kt:244	P3		108	19	17	2	1	benefit,repair,easier,harder	guide_side_v_up	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf(HIP_FLEXORS)	-
+single-arm-dumbbell-bench-press	CatalogueCore0311.kt:159	P3		119	24	17	1	1	benefit,repair,easier	guide_single_arm_dumbbell_bench_press	setOf(PECTORALS, TRICEPS)	setOf(DELTOID_ANTERIOR, OBLIQUES)	-
+single-arm-dumbbell-thruster	CatalogueFunctional0311.kt:1340	P1	yes	103	18	15	134	0	errors,noSafety,brace,repair,easier,harder	guide_single_arm_dumbbell_thruster	setOf( DELTOID_ANTERIOR, TRICEPS, QUADRICEPS, )	setOf( GLUTE_MAX, OBLIQUES, TRAPEZIUS_UPPER, )	-
+single-arm-front-rack-carry	CatalogueFunctional0311.kt:279	P3		113	24	14	13	0	noSafety,repair,easier,harder	guide_single_arm_front_rack_carry	setOf(UPPER_BACK, OBLIQUES)	setOf( FOREARM_FLEXORS, RECTUS_ABDOMINIS, GLUTE_MED, )	-
+single-arm-kettlebell-gorilla-row	CatalogueCore0311.kt:2252	P2		139	17	18	1	1	errors,repair,harder	guide_single_arm_kettlebell_gorilla_row	setOf(LATISSIMUS, UPPER_BACK)	setOf( BICEPS, DELTOID_POSTERIOR, FOREARM_FLEXORS, OBLIQUES, LOWER_BACK, GLUTE_MAX, HAMSTRINGS, )	-
+single-arm-overhead-carry	GuidesCarryConditioning.kt:400	P2		100	21	16	13	0	cues,noSafety,repair,easier,harder	guide_single_arm_overhead_carry	setOf(DELTOID_ANTERIOR, DELTOID_LATERAL, OBLIQUES)	setOf(TRAPEZIUS_UPPER, TRICEPS)	-
+single-leg-broad-jump	CatalogueFunctional0311.kt:3045	P2		115	13	15	54	1	cues,repair,easier,harder	guide_single_leg_broad_jump	setOf(QUADRICEPS, GLUTE_MAX, CALVES)	setOf(HAMSTRINGS, GLUTE_MED)	-
+single-leg-calf-raise	GuidesLowerLeg.kt:84	P2		98	21	13	134	0	compact,cues,noSafety,benefit,repair,easier,harder	guide_single_leg_calf_raise	setOf(CALVES)	-	-
+single-leg-calf-raise-bodyweight	GuidesLowerLeg.kt:137	P2		116	30	10	134	0	cues,noSafety,benefit,repair,easier,harder	guide_single_leg_calf_raise_bodyweight	setOf(CALVES)	-	-
+single-leg-glute-bridge	GuidesHinge.kt:378	P3		116	24	16	134	0	noSafety,benefit,repair,easier,harder	guide_single_leg_glute_bridge	setOf(GLUTE_MAX)	setOf(HAMSTRINGS, GLUTE_MED)	-
+single-leg-hip-thrust	GuidesHinge.kt:418	P3		147	37	21	134	1	benefit,repair,easier	guide_single_leg_hip_thrust	setOf(GLUTE_MAX)	setOf(HAMSTRINGS, GLUTE_MED)	-
+single-leg-leg-extension	GuidesSquat.kt:467	P3		124	33	19	134	0	noSafety,benefit,repair,easier,harder	guide_single_leg_leg_extension	setOf(QUADRICEPS)	-	-
+single-leg-plank	GuidesNew024A.kt:207	P2		119	17	23	13	0	errors,noSafety,repair,easier	guide_single_leg_plank	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(GLUTE_MAX, DELTOID_ANTERIOR)	-
+single-leg-press	GuidesSquat.kt:349	P3		172	37	17	134	1	repair,harder	guide_single_leg_press	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS)	-
+single-leg-rdl	GuidesHinge.kt:243	P3		176	17	25	134	1	repair,easier,harder	guide_single_leg_rdl	setOf(HAMSTRINGS, GLUTE_MAX)	setOf(GLUTE_MED, LOWER_BACK, ADDUCTORS)	-
+single-leg-seated-leg-curl	GuidesHinge.kt:478	P3		112	29	17	134	0	noSafety,benefit,repair,easier,harder	guide_single_leg_seated_leg_curl	setOf(HAMSTRINGS)	setOf(CALVES)	-
+single-leg-wall-sit	GuidesNew024A.kt:230	P3		139	24	17	13	1	benefit,repair,easier	guide_single_leg_wall_sit	setOf(QUADRICEPS)	setOf(GLUTE_MAX, GLUTE_MED, ADDUCTORS)	-
+sissy-squat	GuidesSquat.kt:399	P1		177	28	21	134	1	brace,benefit,repair,harder	guide_sissy_squat	setOf(QUADRICEPS)	setOf(RECTUS_ABDOMINIS)	-
+skater-squat	GuidesNew024B.kt:531	P2		148	27	22	134	4	cues,benefit,repair,easier,harder	guide_skater_squat	pistolPrimary	pistolSecondary + HAMSTRINGS	-
+ski-erg	GuidesCarryConditioning.kt:474	P2		106	17	22	59	0	cues,noSafety,benefit,repair,easier,harder	guide_ski_erg	setOf(LATISSIMUS, RECTUS_ABDOMINIS)	setOf(TRICEPS, DELTOID_POSTERIOR, GLUTE_MAX)	-
+skull-crusher	GuidesArm.kt:300	P3		132	22	14	134	1	benefit,repair,easier,harder	guide_skull_crusher	setOf(TRICEPS)	-	-
+sled-pull	GuidesCarryConditioning.kt:321	P2		120	18	10	59	1	cues,benefit,repair,easier,harder	guide_sled_pull	setOf(QUADRICEPS, GLUTE_MAX)	setOf(CALVES, UPPER_BACK, FOREARM_FLEXORS)	-
+sled-push	GuidesCarryConditioning.kt:303	P2		109	15	16	59	0	errors,noSafety,benefit,repair,easier,harder	guide_sled_push	setOf(QUADRICEPS, GLUTE_MAX)	setOf(CALVES, HAMSTRINGS, DELTOID_ANTERIOR, TRICEPS)	-
+sled-rope-pull	CatalogueFunctional0311.kt:35	P3		152	22	16	59	1	benefit,easier,harder	guide_sled_rope_pull	setOf(LATISSIMUS, UPPER_BACK)	setOf( BICEPS, FOREARM_FLEXORS, OBLIQUES, RECTUS_ABDOMINIS, QUADRICEPS, GLUTE_MAX, )	-
+sled-sprint	CatalogueFunctional0311.kt:184	P1		142	19	15	59	1	brace,benefit,repair,easier,harder	guide_sled_sprint	setOf(GLUTE_MAX, QUADRICEPS, CALVES)	setOf( HAMSTRINGS, HIP_FLEXORS, OBLIQUES, RECTUS_ABDOMINIS, )	-
+sleeper-stretch	MobilityCatalogue025.kt:1822	P2		140	15	18	22	49	stockSafety,harder	guide_sleeper_stretch	emptySet()	emptySet()	setOf(DELTOID_POSTERIOR)
+slider-lateral-lunge	GuidesNew024B.kt:243	P2		142	15	22	134	1	repeat,repair,harder	guide_slider_lateral_lunge	setOf(ADDUCTORS, GLUTE_MAX)	setOf(QUADRICEPS, GLUTE_MED)	-
+slider-reverse-lunge	GuidesNew024B.kt:217	P2		132	15	22	134	0	repeat,noSafety,benefit,repair,easier,harder	guide_slider_reverse_lunge	setOf(QUADRICEPS, GLUTE_MAX)	lungeSecondary	-
+sliding-leg-curl	GuidesHinge.kt:574	P2		121	20	23	134	0	cues,noSafety,benefit,repair,easier,harder	guide_sliding_leg_curl	setOf(HAMSTRINGS)	setOf(GLUTE_MAX, CALVES)	-
+smith-incline-bench-press	GuidesPush.kt:826	P3		179	33	22	46	1	repair,easier,harder	guide_smith_incline_bench_press	setOf(PECTORALS, DELTOID_ANTERIOR)	setOf(TRICEPS)	-
+smith-machine-bench-press	GuidesPush.kt:241	P3		187	31	25	46	1	benefit,repair,easier,harder	guide_smith_machine_bench_press	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS)	-
+smith-machine-squat	GuidesSquat.kt:297	P3		220	43	24	46	1	repair,easier,harder	guide_smith_machine_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, LOWER_BACK)	-
+smith-romanian-deadlift	GuidesHinge.kt:591	P2		161	26	23	46	1	cues,repair,easier,harder	guide_smith_romanian_deadlift	setOf(HAMSTRINGS, GLUTE_MAX)	setOf(LOWER_BACK, FOREARM_FLEXORS)	-
+smith-split-squat	GuidesLunge.kt:329	P3		185	38	30	46	1	repair,easier,harder	guide_smith_split_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED)	-
+smith-standing-calf-raise	GuidesLowerLeg.kt:171	P2		125	33	13	134	1	cues,errors,benefit,repair,easier,harder	guide_smith_standing_calf_raise	setOf(CALVES)	-	-
+snatch	GuidesPower.kt:134	P1		168	24	20	54	7	errors,stockSafety,benefit,repair,easier,harder	guide_snatch	snatchPrimary	snatchSecondary + setOf(ADDUCTORS)	-
+snatch-grip-deadlift	GuidesHinge.kt:221	P3		176	40	23	46	1	repair	guide_snatch_grip_deadlift	setOf(HAMSTRINGS, GLUTE_MAX, LOWER_BACK, UPPER_BACK)	setOf(QUADRICEPS, TRAPEZIUS_UPPER, LATISSIMUS, DELTOID_POSTERIOR, FOREARM_FLEXORS)	-
+sorensen-hold	CatalogueCore0311.kt:1924	P3		119	23	17	3	1	repair,easier,harder	guide_sorensen_hold	setOf(LOWER_BACK)	setOf(GLUTE_MAX, HAMSTRINGS)	-
+spider-curl	GuidesArm.kt:222	P3		120	24	28	14	0	noSafety,repair,easier,harder	guide_spider_curl	curlPrimary	curlSecondary	-
+spiderman-crunch	GuidesCore.kt:547	P2		95	10	17	23	0	compact,setup,errors,noSafety,benefit,repair,easier,harder	guide_spiderman_crunch	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf(HIP_FLEXORS, DELTOID_ANTERIOR)	-
+split-jerk	GuidesPower.kt:207	P1		152	23	22	54	0	noSafety,benefit,repair,easier,harder	guide_split_jerk	jerkPrimary	jerkSecondary + setOf(HAMSTRINGS)	-
+split-squat	GuidesLunge.kt:257	P3		191	35	24	134	1	benefit,repair,easier,harder	guide_bulgarian_split_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED, HAMSTRINGS)	-
+squat-jump	GuidesPower.kt:230	P2		98	6	13	54	0	compact,setup,errors,noSafety,benefit,repair,easier,harder	guide_squat_jump	setOf(QUADRICEPS, GLUTE_MAX)	setOf(CALVES, HAMSTRINGS)	-
+squat-pulse	GuidesSquat.kt:540	P2		112	22	18	59	0	cues,noSafety,benefit,repair,easier,harder	guide_bodyweight_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS)	-
+squat-thrust	CatalogueFunctional0311.kt:2710	P3		114	14	20	59	0	noSafety,benefit,repair,easier,harder	guide_squat_thrust	setOf(HIP_FLEXORS, RECTUS_ABDOMINIS)	setOf(OBLIQUES, DELTOID_ANTERIOR)	-
+stability-ball-plank-knee-tuck	CatalogueCore0311.kt:953	P3		113	19	15	1	1	repair,harder	guide_stability_ball_plank_knee_tuck	setOf(RECTUS_ABDOMINIS, HIP_FLEXORS)	setOf( DELTOID_ANTERIOR, OBLIQUES, TRICEPS, )	-
+stability-ball-rollout	CatalogueCore0311.kt:612	P3		119	14	18	1	1	easier,harder	guide_stability_ball_rollout	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(LATISSIMUS, DELTOID_ANTERIOR)	-
+stability-ball-stir-the-pot	CatalogueCore0311.kt:565	P1		108	16	14	1	1	brace,repair,easier,harder	guide_stability_ball_stir_the_pot	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(DELTOID_ANTERIOR, GLUTE_MAX)	-
+stair-climber	CatalogueFunctional0311.kt:2025	P2		104	14	13	59	0	errors,noSafety,repair,easier,harder	guide_stair_climber	setOf(QUADRICEPS, GLUTE_MAX)	setOf(HAMSTRINGS, CALVES, OBLIQUES)	-
+standing-ab-wheel-rollout	CatalogueCore0311.kt:421	P3		127	22	20	1	1	benefit,repair,easier	guide_standing_ab_wheel_rollout	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(LATISSIMUS, DELTOID_ANTERIOR)	-
+standing-bilateral-staggered-stance-dumbbell-row	CatalogueAdditions025.kt:233	P3		120	20	12	1	1	benefit,easier,harder	guide_standing_bilateral_staggered_stance_dumbbell_row	setOf(LATISSIMUS, UPPER_BACK)	setOf( DELTOID_POSTERIOR, BICEPS, FOREARM_FLEXORS, )	emptySet()
+standing-broad-jump	CatalogueFunctional0311.kt:1032	P2		129	22	15	54	1	errors,repair,easier,harder	guide_standing_broad_jump	setOf(QUADRICEPS, GLUTE_MAX, CALVES)	setOf(HAMSTRINGS, GLUTE_MED)	-
+standing-calf-raise	GuidesLowerLeg.kt:38	P2		130	30	24	134	0	repeat,noSafety,benefit,repair,harder	guide_machine_calf_raise	setOf(CALVES)	-	-
+standing-cross-knee-drive	CatalogueFunctional0311.kt:2835	P3		101	15	17	59	0	noSafety,repair,easier,harder	guide_standing_cross_knee_drive	setOf(HIP_FLEXORS, RECTUS_ABDOMINIS)	setOf(OBLIQUES, GLUTE_MED)	-
+standing-dumbbell-arnold-press	CatalogueCore0311.kt:288	P2		96	14	18	1	1	compact,benefit,repair,easier,harder	guide_standing_dumbbell_arnold_press	setOf(DELTOID_ANTERIOR, TRICEPS)	setOf( DELTOID_LATERAL, TRAPEZIUS_UPPER, RECTUS_ABDOMINIS, )	-
+standing-hamstring-stretch	MobilityCatalogue025.kt:377	P2		132	14	14	22	49	stockSafety,harder	guide_standing_hamstring_stretch	emptySet()	emptySet()	setOf(HAMSTRINGS)
+standing-hip-cars	MobilityCatalogue025.kt:78	P2		150	17	21	26	49	stockSafety,easier,harder	guide_standing_hip_cars	setOf(HIP_FLEXORS, GLUTE_MED)	setOf(GLUTE_MAX)	emptySet()
+standing-horizontal-rope-pull	GuidesNew024A.kt:456	P2		162	27	24	59	8	errors,stockSafety,benefit,repair,easier,harder	guide_standing_horizontal_rope_pull	setOf(UPPER_BACK, LATISSIMUS)	setOf(DELTOID_POSTERIOR, BICEPS, FOREARM_FLEXORS, RECTUS_ABDOMINIS)	-
+standing-incline-rope-pull	GuidesNew024A.kt:438	P2		165	24	25	59	8	stockSafety,benefit,repair,easier,harder	guide_standing_incline_rope_pull	ropeVertical	ropeSecondary + RECTUS_ABDOMINIS	-
+standing-leg-curl	GuidesHinge.kt:496	P2		114	28	18	134	0	cues,noSafety,benefit,repair,easier,harder	guide_standing_leg_curl	setOf(HAMSTRINGS)	setOf(CALVES)	-
+standing-pallof-hold	GuidesCore.kt:397	P2		121	21	19	13	0	cues,noSafety,repair,easier	guide_standing_pallof_hold	setOf(OBLIQUES)	setOf(RECTUS_ABDOMINIS, DELTOID_ANTERIOR)	-
+standing-pelvic-circle	MobilityCatalogue025.kt:2412	P2		99	9	14	26	49	compact,setup,stockSafety,benefit,easier,harder	guide_standing_pelvic_circle	setOf(OBLIQUES, GLUTE_MED)	setOf(RECTUS_ABDOMINIS, LOWER_BACK)	emptySet()
+standing-quad-stretch	GuidesMobility024.kt:63	P2		138	13	18	6	2	cues,repair,easier,harder	guide_quad_stretch	emptySet()	emptySet()	stretched = setOf(QUADRICEPS, HIP_FLEXORS)
+standing-rope-pull	GuidesNew024A.kt:398	P2		153	23	20	59	8	cues,errors,repeat,stockSafety,benefit,repair,easier,harder	guide_standing_rope_pull	ropeVertical	ropeSecondary + RECTUS_ABDOMINIS	-
+standing-single-arm-staggered-stance-dumbbell-row	CatalogueAdditions025.kt:180	P3		150	27	17	1	1	benefit,easier,harder	guide_standing_single_arm_staggered_stance_dumbbell_row	setOf(LATISSIMUS, UPPER_BACK)	setOf( DELTOID_POSTERIOR, BICEPS, FOREARM_FLEXORS, )	emptySet()
+star-side-plank	CatalogueCore0311.kt:1155	P1		107	20	16	3	1	brace,benefit,repair,harder	guide_star_side_plank	setOf(OBLIQUES, GLUTE_MED)	setOf( DELTOID_ANTERIOR, DELTOID_LATERAL, TRICEPS, )	-
+static-squat-hold	GuidesSquat.kt:562	P2		116	11	17	13	0	setup,noSafety,repair,easier	guide_bodyweight_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS)	-
+stationary-bike	CatalogueFunctional0311.kt:1983	P3		113	24	13	59	0	noSafety,repair,easier	guide_stationary_bike	setOf(QUADRICEPS, GLUTE_MAX)	setOf(HAMSTRINGS, CALVES)	-
+stationary-split-squat	GuidesNew024B.kt:311	P3		144	24	37	134	0	noSafety,benefit,repair,easier,harder	guide_stationary_split_squat	setOf(QUADRICEPS, GLUTE_MAX)	lungeSecondary + FOREARM_FLEXORS	-
+step-jack	CatalogueFunctional0311.kt:2915	P2		111	12	18	59	0	repeat,noSafety,benefit,repair,easier,harder	guide_step_jack	setOf(GLUTE_MED, CALVES)	setOf( DELTOID_LATERAL, QUADRICEPS, ADDUCTORS, )	-
+step-up	GuidesLunge.kt:355	P3		174	19	22	134	2	repair,easier,harder	guide_step_up	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED, HAMSTRINGS)	-
+stiff-leg-deadlift	GuidesHinge.kt:121	P3		161	20	22	46	1	repair,harder	guide_stiff_leg_deadlift	setOf(HAMSTRINGS, GLUTE_MAX)	setOf(LOWER_BACK, FOREARM_FLEXORS)	-
+straight-arm-pulldown	GuidesPull.kt:355	P3		114	25	24	26	0	noSafety,repair,easier,harder	guide_straight_arm_pulldown	setOf(LATISSIMUS)	setOf(TRICEPS, DELTOID_POSTERIOR, RECTUS_ABDOMINIS)	-
+straight-knee-calf-stretch	GuidesMobility024.kt:118	P2		159	27	26	6	2	cues,errors,repair,easier,harder	guide_calf_stretch	emptySet()	emptySet()	stretched = setOf(CALVES)
+suitcase-carry	GuidesCarryConditioning.kt:268	P2		106	15	19	13	0	cues,errors,noSafety,repair,easier,harder	guide_suitcase_carry	setOf(OBLIQUES, FOREARM_FLEXORS)	setOf(TRAPEZIUS_UPPER, GLUTE_MED)	-
+suitcase-march	CatalogueFunctional0311.kt:3776	P1	yes	98	13	16	13	0	compact,errors,noSafety,repair,easier,harder	guide_suitcase_march	setOf(FOREARM_FLEXORS, OBLIQUES)	setOf( TRAPEZIUS_UPPER, GLUTE_MED, QUADRICEPS, HIP_FLEXORS, )	-
+sumo-deadlift	GuidesHinge.kt:43	P3		204	36	34	46	1	repair,easier,harder	guide_sumo_deadlift	setOf(GLUTE_MAX, QUADRICEPS, ADDUCTORS)	setOf(HAMSTRINGS, LOWER_BACK, UPPER_BACK, TRAPEZIUS_UPPER, FOREARM_FLEXORS)	-
+supine-figure-four-stretch	MobilityCatalogue025.kt:230	P2		131	12	20	22	49	stockSafety,harder	guide_supine_figure_four_stretch	emptySet()	emptySet()	setOf(GLUTE_MAX, GLUTE_MED)
+supine-single-leg-raise	CatalogueCore0311.kt:1398	P3		117	17	14	1	1	benefit,repair,easier,harder	guide_supine_single_leg_raise	setOf(HIP_FLEXORS)	setOf( RECTUS_ABDOMINIS, QUADRICEPS, OBLIQUES, )	-
+supine-spinal-twist	MobilityCatalogue025.kt:876	P2		132	12	19	22	49	stockSafety,benefit,harder	guide_supine_spinal_twist	emptySet()	emptySet()	setOf(OBLIQUES, GLUTE_MAX)
+supine-windshield-wiper-strength	CatalogueCore0311.kt:1354	P2		111	20	19	1	1	errors,benefit,repair,easier,harder	guide_supine_windshield_wiper_strength	setOf(OBLIQUES, RECTUS_ABDOMINIS)	setOf(HIP_FLEXORS)	-
+supported-hip-airplane	GuidesHinge.kt:781	P2		132	26	27	134	0	errors,noSafety,repair,easier,harder	guide_supported_hip_airplane	setOf(GLUTE_MED, GLUTE_MAX)	setOf(HAMSTRINGS)	-
+supported-single-leg-squat	GuidesSquat.kt:488	P3		170	27	19	134	1	repair,easier,harder	guide_supported_single_leg_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(GLUTE_MED, ADDUCTORS)	-
+suspension-fallout	CatalogueFunctional0311.kt:3823	P2		115	23	15	23	1	cues,repair,harder	guide_suspension_fallout	setOf(RECTUS_ABDOMINIS, OBLIQUES)	setOf(LATISSIMUS, DELTOID_ANTERIOR)	-
+suspension-sprinter-start	CatalogueFunctional0311.kt:3606	P2		108	25	13	134	0	errors,noSafety,benefit,repair,easier,harder	guide_suspension_sprinter_start	setOf(GLUTE_MAX, QUADRICEPS, CALVES)	setOf(HAMSTRINGS, HIP_FLEXORS, OBLIQUES)	-
+swiss-ball-leg-curl	GuidesHinge.kt:557	P2		130	31	29	134	0	cues,errors,noSafety,benefit,repair,easier,harder	guide_swiss_ball_leg_curl	setOf(HAMSTRINGS)	setOf(GLUTE_MAX, CALVES)	-
+t-bar-row	GuidesPull.kt:128	P2		139	29	21	26	4	cues,benefit,repair,easier,harder	guide_t_bar_row	setOf(UPPER_BACK, LATISSIMUS)	setOf(DELTOID_POSTERIOR, BICEPS, LOWER_BACK)	-
+tactical-lunge	CatalogueFunctional0311.kt:3355	P1		114	9	17	134	0	setup,noSafety,brace,benefit,repair,easier,harder	guide_tactical_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(HAMSTRINGS, CALVES, OBLIQUES)	-
+tall-kneeling-overhead-press	GuidesNew024A.kt:48	P2		151	33	27	134	0	cues,noSafety,easier	guide_tall_kneeling_overhead_press	setOf(DELTOID_ANTERIOR)	setOf(DELTOID_LATERAL, TRICEPS, TRAPEZIUS_UPPER, RECTUS_ABDOMINIS, GLUTE_MAX)	-
+thruster	GuidesCarryConditioning.kt:128	P3		134	18	22	54	0	noSafety,benefit,repair,easier,harder	guide_thruster	setOf(QUADRICEPS, GLUTE_MAX, DELTOID_ANTERIOR)	setOf(TRICEPS, DELTOID_LATERAL, RECTUS_ABDOMINIS)	-
+tibialis-raise	GuidesLowerLeg.kt:117	P2		160	36	27	134	1	cues,repair,easier,harder	guide_tibialis_raise	setOf(TIBIALIS_ANTERIOR)	-	-
+timed-seated-rope-pull	GuidesNew024A.kt:496	P2		143	23	14	59	8	cues,repeat,stockSafety,benefit,repair,harder	guide_seated_rope_pull	ropeVertical	ropeSecondary	-
+timed-standing-rope-pull	GuidesNew024A.kt:517	P2		142	23	14	59	8	cues,repeat,stockSafety,benefit,repair,easier,harder	guide_standing_rope_pull	ropeVertical	ropeSecondary + RECTUS_ABDOMINIS	-
+toe-touch-crunch	CatalogueCore0311.kt:1588	P3		105	21	15	2	1	benefit,repair,easier,harder	guide_toe_touch_crunch	setOf(RECTUS_ABDOMINIS)	setOf(OBLIQUES, HIP_FLEXORS)	-
+toe-yoga	MobilityCatalogue025.kt:1271	P2		114	6	15	26	49	setup,stockSafety,easier,harder	guide_toe_yoga	emptySet()	emptySet()	emptySet()
+toes-to-bar	GuidesCore.kt:169	P1		127	11	26	23	1	setup,repair,easier,harder	guide_toes_to_bar	setOf(RECTUS_ABDOMINIS, HIP_FLEXORS)	setOf(LATISSIMUS, OBLIQUES, FOREARM_FLEXORS)	-
+trap-bar-deadlift	GuidesHinge.kt:69	P3		178	29	33	46	0	noSafety,benefit,repair,easier,harder	guide_trap_bar_deadlift	setOf(QUADRICEPS, GLUTE_MAX)	setOf(HAMSTRINGS, LOWER_BACK, ADDUCTORS, TRAPEZIUS_UPPER, FOREARM_FLEXORS)	-
+triceps-pressdown	GuidesArm.kt:244	P3		134	28	21	134	0	noSafety,benefit,repair,easier,harder	guide_triceps_pressdown	setOf(TRICEPS)	-	-
+tuck-jump	CatalogueFunctional0311.kt:1249	P3		103	12	12	54	1	benefit,repair,easier,harder	guide_tuck_jump	setOf(QUADRICEPS, GLUTE_MAX, CALVES)	setOf(HAMSTRINGS, GLUTE_MED)	-
+tuck-l-sit	CatalogueCore0311.kt:1734	P3		106	19	18	3	1	benefit,repair,easier,harder	guide_tuck_l_sit	setOf(HIP_FLEXORS, RECTUS_ABDOMINIS)	setOf(TRICEPS, DELTOID_ANTERIOR)	-
+upper-trapezius-stretch	MobilityCatalogue025.kt:2167	P2		117	7	15	22	49	setup,repeat,stockSafety,harder	guide_upper_trapezius_stretch	emptySet()	emptySet()	setOf(TRAPEZIUS_UPPER)
+upright-row	GuidesPush.kt:697	P2		114	14	26	26	1	cues,repair,easier,harder	guide_upright_row	setOf(DELTOID_LATERAL, TRAPEZIUS_UPPER)	setOf(DELTOID_ANTERIOR)	-
+v-up	CatalogueCore0311.kt:2305	P3		115	12	18	1	1	benefit,repair,easier,harder	guide_v_up	setOf(RECTUS_ABDOMINIS, HIP_FLEXORS)	setOf(OBLIQUES, QUADRICEPS)	-
+vertical-climber	CatalogueFunctional0311.kt:2109	P2		104	13	12	59	0	errors,noSafety,repair,easier,harder	guide_vertical_climber	setOf(QUADRICEPS, LATISSIMUS)	setOf(GLUTE_MAX, BICEPS, FOREARM_FLEXORS)	-
+walking-knee-hug	MobilityCatalogue025.kt:2314	P2		124	15	16	26	49	stockSafety,easier,harder	guide_walking_knee_hug	setOf(HIP_FLEXORS, CALVES)	setOf(GLUTE_MED)	emptySet()
+walking-lunge	GuidesLunge.kt:128	P3		195	23	24	46	1	repair,easier,harder	guide_walking_lunge	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, GLUTE_MED)	-
+walking-quad-stretch	MobilityCatalogue025.kt:2363	P2		116	14	15	26	49	stockSafety,easier,harder	guide_walking_quad_stretch	emptySet()	emptySet()	setOf(QUADRICEPS)
+wall-ball	GuidesCarryConditioning.kt:154	P3		136	18	28	54	0	noSafety,repair,easier,harder	guide_wall_ball	setOf(QUADRICEPS, GLUTE_MAX, DELTOID_ANTERIOR)	setOf(TRICEPS, RECTUS_ABDOMINIS)	-
+wall-push-up	GuidesPush.kt:714	P3		115	28	17	134	0	noSafety,benefit,repair	guide_wall_push_up	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS)	-
+wall-sit	GuidesCore.kt:320	P3		125	15	17	13	0	noSafety,benefit,repair,easier	guide_wall_sit	setOf(QUADRICEPS)	setOf(GLUTE_MAX, ADDUCTORS)	-
+wall-slide	MobilityCatalogue025.kt:1521	P2		113	14	14	26	49	stockSafety,harder	guide_wall_slide	setOf(DELTOID_LATERAL, TRAPEZIUS_UPPER)	setOf(UPPER_BACK)	emptySet()
+wall-supported-alternating-dumbbell-curl	GuidesNew024B.kt:597	P2		149	48	31	14	0	repeat,noSafety,benefit,repair,easier,harder	guide_wall_supported_alternating_dumbbell_curl	setOf(BICEPS)	setOf(FOREARM_FLEXORS)	-
+wall-supported-dumbbell-curl	GuidesNew024B.kt:553	P2		137	48	21	14	0	repeat,noSafety,benefit,repair,easier,harder	guide_wall_supported_dumbbell_curl	setOf(BICEPS)	setOf(FOREARM_FLEXORS)	-
+wall-supported-hammer-curl	GuidesNew024B.kt:575	P3		142	49	23	14	0	noSafety,benefit,repair,easier,harder	guide_wall_supported_hammer_curl	setOf(BICEPS, FOREARM_EXTENSORS)	setOf(FOREARM_FLEXORS)	-
+weighted-chin-up	GuidesPull.kt:281	P1		101	22	10	26	2	cues,errors,brace,benefit,repair,easier,harder	guide_weighted_chin_up	setOf(LATISSIMUS, BICEPS)	setOf(UPPER_BACK, DELTOID_POSTERIOR, FOREARM_FLEXORS)	-
+weighted-dip	GuidesPush.kt:334	P1	yes	133	27	17	134	2	brace,benefit,repair,easier,harder	guide_weighted_dip	setOf(PECTORALS, TRICEPS)	setOf(DELTOID_ANTERIOR)	-
+weighted-pistol-squat	GuidesNew024B.kt:483	P3		143	19	16	46	1	benefit,repair,easier,harder	guide_weighted_pistol_squat	pistolPrimary	pistolSecondary	-
+weighted-plank	GuidesCore.kt:35	P3		172	36	21	4	1	benefit,repair,easier,harder	guide_weighted_plank	abs	setOf(DELTOID_ANTERIOR, QUADRICEPS, GLUTE_MAX)	-
+weighted-pull-up	GuidesPull.kt:247	P1	yes	113	23	17	26	2	cues,errors,brace,benefit,repair,easier,harder	guide_weighted_pull_up	setOf(LATISSIMUS)	pullUpSecondary	-
+weighted-push-up	GuidesPush.kt:288	P3		130	25	13	134	1	benefit,repair,easier,harder	guide_weighted_push_up	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS, RECTUS_ABDOMINIS)	-
+weighted-side-plank	GuidesCore.kt:80	P2		105	27	11	4	0	errors,noSafety,benefit,repair,easier,harder	guide_weighted_side_plank	sideAbs	setOf(GLUTE_MED, RECTUS_ABDOMINIS)	-
+weighted-sit-up	GuidesCore.kt:264	P2		99	19	9	23	0	compact,noSafety,benefit,repair,easier,harder	guide_weighted_sit_up	setOf(RECTUS_ABDOMINIS)	setOf(HIP_FLEXORS, OBLIQUES)	-
+weighted-wall-sit	GuidesCore.kt:342	P2		145	34	27	4	0	cues,noSafety,benefit,repair,easier,harder	guide_weighted_wall_sit	setOf(QUADRICEPS)	setOf(GLUTE_MAX, ADDUCTORS)	-
+wide-grip-bench-press	GuidesPush.kt:67	P3		197	38	27	46	4	repair,harder	guide_wide_grip_bench_press	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS)	-
+wide-grip-push-up	GuidesPush.kt:1027	P2		92	16	17	134	0	compact,noSafety,repair,easier,harder	guide_wide_grip_push_up	setOf(PECTORALS)	setOf(DELTOID_ANTERIOR, TRICEPS)	-
+worlds-greatest-stretch	MobilityCatalogue025.kt:1073	P2		122	12	21	26	49	stockSafety,easier,harder	guide_worlds_greatest_stretch	setOf(OBLIQUES, GLUTE_MAX)	emptySet()	setOf(HIP_FLEXORS)
+wrist-circles	MobilityCatalogue025.kt:1871	P2		96	6	12	26	49	compact,setup,stockSafety,easier,harder	guide_wrist_circles	setOf(FOREARM_FLEXORS, FOREARM_EXTENSORS)	emptySet()	emptySet()
+wrist-extensor-stretch	MobilityCatalogue025.kt:1969	P2		116	5	15	22	49	setup,stockSafety,harder	guide_wrist_extensor_stretch	emptySet()	emptySet()	setOf(FOREARM_EXTENSORS)
+wrist-flexor-stretch	MobilityCatalogue025.kt:1920	P2		124	13	16	22	49	stockSafety,harder	guide_wrist_flexor_stretch	emptySet()	emptySet()	setOf(FOREARM_FLEXORS)
+yoke-carry	CatalogueFunctional0311.kt:504	P3		129	22	13	13	1	repair,easier,harder	guide_yoke_carry	setOf(UPPER_BACK, OBLIQUES)	setOf( FOREARM_FLEXORS, RECTUS_ABDOMINIS, GLUTE_MED, )	-
+zercher-carry	CatalogueFunctional0311.kt:414	P3		140	23	21	13	1	benefit,repair,easier,harder	guide_zercher_carry	setOf(BICEPS, UPPER_BACK)	setOf( OBLIQUES, FOREARM_FLEXORS, GLUTE_MAX, )	-
+zercher-squat	GuidesSquat.kt:271	P3		226	43	26	46	1	repair,easier,harder	guide_zercher_squat	setOf(QUADRICEPS, GLUTE_MAX)	setOf(ADDUCTORS, UPPER_BACK, LOWER_BACK, BICEPS)	-
+zottman-curl	GuidesNew024A.kt:20	P2		215	24	41	14	1	repeat,repair,harder	guide_zottman_curl	setOf(BICEPS, FOREARM_EXTENSORS)	setOf(FOREARM_FLEXORS)	-
