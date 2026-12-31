@@ -499,7 +499,7 @@ also trunk, antiext
 fix Use a flat-sided bell, slide it along the mat and press the planted hand down.
 fix Take a lighter bell and drag it evenly.
 easier plank-shoulder-tap | No weight.
-harder single-arm-kettlebell-gorilla-row | A heavier one-arm pull on your feet.
+harder | Bring the feet closer together, then use a heavier bell.
 climb Holding still while one arm works.
 instead Breathe between reaches; choose taps if the bell always lifts.
 # bear-plank-shoulder-tap

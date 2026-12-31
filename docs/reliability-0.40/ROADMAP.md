@@ -20,7 +20,7 @@ upgrade and duplicate tests. They also need a real watch to check.
 | --- | --- | --- |
 | **0.41 Advanced coaching** | Plans that develop, for the athlete's own week, places and equipment | Below |
 | **0.42 Imported gym workouts, and upkeep** | A workout recorded by a watch can be completed with what was really done | Below; C1-08, C1-09, C1-20, C1-30 |
-| **0.43 Exercise Wiki** | Why an exercise helps | Same catalogue, more facts for each exercise; OUT-08, OUT-09 (Android backup button), C1-30 and the artwork of PR #136 |
+| **0.43 Exercise Wiki** (done) | Why an exercise helps | Same catalogue, more facts for each exercise; OUT-08, OUT-09 (Android backup button), C1-30 and the artwork of PR #136 |
 | **Not tied to a release** | Real phones, CI | REL-01, REL-02, [checklist](../assurance/campaign-001/DEVICE_CHECKLIST.md); V-2, V-3, Android walk reuse, Stage 2 |
 
 ## 0.41, in order
@@ -109,7 +109,9 @@ Settings already leads to the catalogue it will extend, so no second library is 
 | --- | --- |
 | C1-01, 02, 03, 07, 15, 16, 27, 28, 33 | Done in 0.41, published 30 December 2026 |
 | C1-05, a first 5K plan stops short of the time the race takes | Done in 0.42 |
-| C1-08, 20 | Done in 0.42 |
-| C1-09, 30 | Moved past 0.42 by the owner, 30 December 2026: a build tool update, and the next approved pictures |
+| C1-08 | Done in 0.42 |
+| C1-20 | Partly in 0.42 and 0.43; the rest is OUT-09 |
+| C1-09 | Moved past 0.42 by the owner, 30 December 2026: a build tool update of its own |
+| C1-30 | Done in 0.43 |
 | REL-01, REL-02, REL-04 | A real phone. REL-04, GPS also while saving power, is required before any public release |
 | REL-03 | Watched at every release |

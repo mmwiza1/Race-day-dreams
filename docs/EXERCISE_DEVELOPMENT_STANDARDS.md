@@ -16,6 +16,7 @@ copy; nothing is duplicated per platform.
 | Structured guide | Overview, equipment, setup, numbered steps, cues, mistakes, breathing, safety | `Guides*.kt` family files, registered in `ExerciseGuideLibrary.kt` |
 | Anatomical targets | Primary, secondary and stretched `MuscleRegion`s, optional deep-muscle note | Same `guide(...)` call as the structured guide |
 | Movement artwork | One WebP plus accessible description and phase captions | `app/src/main/res/drawable-nodpi/guide_*.webp`; `TechniqueIllustrations` / `CatalogueTechniqueIllustrations` |
+| Wiki article (0.43) | Purpose, benefits, corrections, easier, harder, sports, when not | `ExerciseLessons` and the `Lessons*.kt` families; [standard](exercise-wiki-0.43/STANDARD.md). Every exercise that can be chosen needs one: `ExerciseLessonsTest` |
 
 Logging guidance is **generated**, not written: `ExerciseLoggingGuidance.forExercise(id)` builds it
 from the measurement profile and `ExerciseConventions` (count and load rules), so the text can

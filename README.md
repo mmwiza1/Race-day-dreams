@@ -60,9 +60,9 @@ Race Day Dreams is not connected with HYROX.
 <a href="docs/hyrox-0.35/screenshots/01-overview.png"><img src="docs/hyrox-0.35/screenshots/01-overview.png" alt="HYROX race page with days to go, target, category and what helps most now" width="280"></a> <a href="docs/hyrox-0.35/screenshots/02-station.png"><img src="docs/hyrox-0.35/screenshots/02-station.png" alt="SkiErg page with the best result, the latest effort and a chart of times" width="280"></a>
 <a href="docs/hyrox-0.35/screenshots/32-live-station.png"><img src="docs/hyrox-0.35/screenshots/32-live-station.png" alt="A live workout at a station with its clock and target" width="280"></a> <a href="docs/hyrox-0.35/screenshots/09-result.png"><img src="docs/hyrox-0.35/screenshots/09-result.png" alt="A race result compared with the target, with unknown splits left out" width="280"></a>
 
-### Exercise library
+### Exercise Wiki
 
-**516 illustrated exercises, stretches and mobility drills**, each with steps, common mistakes and the muscles worked.
+**517 illustrated exercises, stretches and mobility drills.** Each article says what the exercise helps with, how to do it, which mistakes are common and how to correct them, and what is easier, harder or similar. Search for a name, or for what you want: "improve my balance", "grip endurance". It works offline and never changes your plan.
 
 <a href="docs/screenshots/exercise-bulgarian-howto.png"><img src="docs/screenshots/exercise-bulgarian-howto.png" alt="Bulgarian split squat guide with an illustration and instructions" width="280"></a> <a href="docs/screenshots/exercise-024-stretch-map.png"><img src="docs/screenshots/exercise-024-stretch-map.png" alt="Stretch guide with front and back muscle map" width="280"></a>
 

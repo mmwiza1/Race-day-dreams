@@ -19,7 +19,13 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.42.0-test1 / 60 published
+## Current checkpoint — 0.43 Exercise Wiki, PR #137
+
+- Branch `feature/0.43-exercise-wiki`, authorised by the owner up to publication of 0.43.0-test1 / 61. Brief: `docs/exercise-wiki-0.43/BRIEF.md`. What is done and open: `docs/exercise-wiki-0.43/RECONCILIATION.md`.
+- Built: articles for all 517 exercises, search by ability, the Wiki pages on both phones, six exercises and the two-bell swing, the Android backup button. Database 28 and backup 21 are unchanged.
+- Left: one full run, look at the real pictures (Wiki on both phones; imported workout, OUT-08), record the minutes, merge with a clean title and body, verify the publication, report. **Do not begin 0.44.**
+
+## Previous checkpoint — 0.42.0-test1 / 60 published
 
 - Published and verified on 31 December 2026: PR #133, `305a5ff0f`. Evidence: `docs/connected-workouts-0.42/PUBLICATION_EVIDENCE.md`. What was built: `docs/connected-workouts-0.42/README.md`. Database 28, backup 21.
 - Open: `docs/assurance/OUTSTANDING.md`, first the owner's watch check (G1 to G10); then OUT-09, the Android app backup button holds the whole file in memory, and OUT-08, pictures of the new pages on a device.
