@@ -308,13 +308,19 @@ final class NativeShellTests: XCTestCase {
         let run = labelled("9.0 km", in: app)
         XCTAssertTrue(run.waitForExistence(timeout: 20), "No run: \(app.debugDescription.prefix(6000))")
         XCTAssertTrue(tapVisible(run, in: app))
-        tap("Dream Route", in: app)
-        settle()
-        for _ in 0..<3 {
+        // The only card of a run without detail, so it is on the page itself and has no tab.
+        let card = labelled("Dream Route ·", in: app)
+        XCTAssertTrue(card.waitForExistence(timeout: 20), "No card: \(app.debugDescription.prefix(6000))")
+        for _ in 0..<10 where !isVisible(card, in: app) {
             scrollOn(app)
             settle()
         }
+        scrollOn(app)
+        settle()
         attachScreenshot("ios-dream-route-card", app)
+        scrollOn(app)
+        settle()
+        attachScreenshot("ios-dream-route-card-lower", app)
         app.terminate()
         app = freshApp(runs: true, largeText: true)
         openJourneys(in: app)

@@ -87,7 +87,10 @@ class DreamJourney044Test {
     private fun tap(text: String) {
         val button = hasText(text) and hasClickAction()
         await(button)
-        compose.onAllNodes(button).onFirst().performScrollTo().performClick()
+        // A question's own buttons are not in a scrolling page.
+        val inPage = compose.onAllNodes(button and hasAnyAncestor(hasScrollAction()))
+        if (inPage.fetchSemanticsNodes().isEmpty()) compose.onAllNodes(button).onFirst().performClick()
+        else inPage.onFirst().performScrollTo().performClick()
         compose.waitForIdle()
     }
 
@@ -133,7 +136,7 @@ class DreamJourney044Test {
             compose.onNodeWithTag("settings-training").performScrollTo().performClick()
         await(hasTestTag("settings-journeys"))
         compose.onNodeWithTag("settings-journeys").performScrollTo().performClick()
-        await(hasText("Virtual journeys"))
+        await(hasContentDescription("Virtual journeys"))
     }
 
     private fun back() = scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
@@ -172,8 +175,8 @@ class DreamJourney044Test {
 
         // The run's own page says what it gave, apart from its real figures.
         compose.onAllNodesWithTag("journey-run").onFirst().performScrollTo().performClick()
-        await(hasTestTag("analysis-tab-JOURNEY"))
-        compose.onNodeWithTag("analysis-tab-JOURNEY").performScrollTo().performClick()
+        await(hasTestTag("journey-run-card"))
+        compose.onNodeWithTag("journey-run-card").performScrollTo()
         shows("This run added 9.00 km")
         picture("journey-activity-card")
         back()

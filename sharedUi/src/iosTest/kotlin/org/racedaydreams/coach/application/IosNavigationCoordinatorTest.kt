@@ -110,7 +110,8 @@ class IosNavigationCoordinatorTest {
         // 0.25 historical PBs; later additions are marked in the list. 0.32 added the health
         // overview and the page for one measure. 0.33 added strength goals, one goal and its form.
         // 0.35.1 added the running goal steps. 0.37 added the activity history.
-        assertEquals(52, IosRoute.legacyPages.size)
+        // 0.44 added the virtual journeys and one journey.
+        assertEquals(54, IosRoute.legacyPages.size)
         assertEquals(IosRoute.legacyPages.toSet(), samples.map { it.legacyPage }.toSet())
         assertEquals(IosRoute.legacyPages.size, samples.size)
         for (route in samples) {
