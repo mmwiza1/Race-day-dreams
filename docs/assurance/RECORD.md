@@ -7,11 +7,17 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 | | |
 | --- | --- |
 | Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0**, accepted 29 December 2026 |
-| Published app versions since | **2 of 5** |
-| Assessment | Next after three more published versions |
+| Published app versions since | **3 of 5** |
+| Assessment | Next after two more published versions |
 | Open | [The one list](OUTSTANDING.md) |
 
 ## Entries
+
+### 31 December 2026 — 0.42.0-test1 published
+
+- **Result:** 54 of 56 requirements done, C1-05, C1-08 and C1-20 among them. C1-09 and C1-30 deferred by the owner. [Evidence](../connected-workouts-0.42/PUBLICATION_EVIDENCE.md).
+- **Open:** every check with a real watch or phone (G1 to G10 first); OUT-08, the new pages were not seen by a person.
+- **Assurance:** no campaign advised now. First the watch check; then a small check of coaching and storage after two or three weeks of real use. The owner decides.
 
 ### 30 December 2026 — 0.41.0-test1 published
 

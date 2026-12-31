@@ -59,4 +59,4 @@ Checked before the merge. **Done** needs a proof; anything else needs the owner'
 | K8 | Missing exercises updated | done | [Register](../assurance/MISSING_EXERCISES.md): one candidate, nothing commissioned |
 | K9 | Focused assurance and recommendation | done | [Assurance](ASSURANCE.md), review and advice: no campaign now |
 | K10 | Final reconciliation before the merge | done | This page, checked by the gate |
-| K11 | Publication and evidence | after the merge | Evidence follows in PUBLICATION_EVIDENCE.md |
+| K11 | Publication and evidence | done | [Evidence](PUBLICATION_EVIDENCE.md) |
