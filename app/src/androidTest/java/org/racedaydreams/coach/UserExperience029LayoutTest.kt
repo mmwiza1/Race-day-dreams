@@ -202,7 +202,6 @@ class UserExperience029LayoutTest {
         capture("10-mobility-guide-overview")
         look(1f, darkTheme = true, columns = 411)
         capture("11-mobility-guide-overview-dark")
-        compose.onNodeWithText("Steps, muscles and tips").performScrollTo().performClick()
         compose.onNodeWithText("Muscles worked").assertExists()
     }
 

@@ -131,6 +131,7 @@ fun ExerciseDetail(
     id: String?,
     customMetadata: CustomStrengthExercise? = null,
     section: String = "Overview",
+    openExercise: ((String) -> Unit)? = null,
     source: (String) -> Unit = {},
 ) = SharedExerciseDetail(
     state = state,
@@ -154,7 +155,12 @@ fun ExerciseDetail(
     shortDate = ::shortDate,
     onAddName = model.strength::addExerciseName,
     onRemoveName = model.strength::removeExerciseName,
+    openExercise = openExercise,
 )
 
 /** The exercise page opened on its Progress tab (0.25 Part 8F.4). */
 fun exerciseProgressRoute(id: String) = "exercise/${android.net.Uri.encode(id)}?section=Progress"
+
+/** From a workout: the short guide, which leads on to the whole article. */
+fun exerciseGuideRoute(id: String) =
+    "exercise/${android.net.Uri.encode(id)}?section=${android.net.Uri.encode("How to do it")}"

@@ -152,8 +152,7 @@ class ExerciseLessonsTest {
         val problems = mutableListOf<String>()
         for (lesson in lessons) {
             val guide = ExerciseInstructionCatalog.find(lesson.id)!!
-            for (sentence in
-                lesson.sentences() + guide.overview() + guide.steps() + guide.cues()) {
+            for (sentence in lesson.sentences() + guide.overview() + guide.steps() + guide.cues()) {
                 val low = sentence.lowercase()
                 claims
                     .filter { it in low && !denied.containsMatchIn(low) }
@@ -208,8 +207,12 @@ class ExerciseLessonsTest {
         val problems = mutableListOf<String>()
         for (lesson in lessons) {
             val words = lesson.sports[SportUse.CLIMBING]?.lowercase() ?: continue
-            if ("finger strength" in words && "not" !in words && "else" !in words &&
-                    "elsewhere" !in words)
+            if (
+                "finger strength" in words &&
+                    "not" !in words &&
+                    "else" !in words &&
+                    "elsewhere" !in words
+            )
                 problems += "${lesson.id}: $words"
         }
         fail(problems)

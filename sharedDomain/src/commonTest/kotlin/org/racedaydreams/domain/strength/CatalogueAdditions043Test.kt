@@ -134,9 +134,7 @@ class CatalogueAdditions043Test {
         // Nothing done with one bell is changed or beaten by two lighter ones.
         assertEquals(
             alone.map { it.key() to it.value() },
-            both
-                .filter { it.key()!!.configuration() == null }
-                .map { it.key() to it.value() },
+            both.filter { it.key()!!.configuration() == null }.map { it.key() to it.value() },
         )
         assertTrue(both.any { it.key()!!.configuration() == "double-kettlebell" })
         assertTrue(
@@ -171,9 +169,7 @@ class CatalogueAdditions043Test {
                 ),
             )
         val now = Instants.ofEpochSecond(1798000000 + 2 * 86400L)
-        assertNull(
-            WarmUpSetPlanner.recentComparable(swing, "double-kettlebell", listOf(old), now)
-        )
+        assertNull(WarmUpSetPlanner.recentComparable(swing, "double-kettlebell", listOf(old), now))
         assertTrue(WarmUpSetPlanner.numericCandidate("banded-kettlebell-goblet-squat"))
         assertNotNull(WarmUpSetPlanner.recentComparable(swing, null, listOf(old), now))
     }

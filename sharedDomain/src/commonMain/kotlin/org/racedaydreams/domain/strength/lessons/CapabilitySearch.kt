@@ -8,8 +8,8 @@ import org.racedaydreams.domain.strength.MuscleTargetCatalog
 import org.racedaydreams.domain.strength.StrengthExercise
 
 /**
- * Reads what somebody wants to be able to do, such as "improve my balance" or "strengthen my
- * hips", and finds the exercises whose article says they develop it. Names are still found by
+ * Reads what somebody wants to be able to do, such as "improve my balance" or "strengthen my hips",
+ * and finds the exercises whose article says they develop it. Names are still found by
  * [org.racedaydreams.domain.strength.ExerciseSearch]; this never replaces or reorders them.
  */
 object CapabilitySearch {
@@ -164,7 +164,8 @@ object CapabilitySearch {
         val steady = listOf("stability", "stable", "steady").any(::says)
         val named = abilities.firstOrNull { says(it.first) }
         val place =
-            places.firstOrNull { place -> place.words.any(::says) }
+            places
+                .firstOrNull { place -> place.words.any(::says) }
                 // "Single-leg strength" is about one leg at a time, not about a body part.
                 ?.takeUnless { named?.second == listOf(TrainingBenefit.SINGLE) }
         if (steady && listOf("running", "runner", "run").any(::says))
@@ -176,11 +177,7 @@ object CapabilitySearch {
                 steady && named == null -> listOf(TrainingBenefit.JOINT, TrainingBenefit.CONTROL)
                 named != null -> named.second
                 strong ->
-                    listOf(
-                        TrainingBenefit.STRENGTH,
-                        TrainingBenefit.MUSCLE,
-                        TrainingBenefit.SINGLE,
-                    )
+                    listOf(TrainingBenefit.STRENGTH, TrainingBenefit.MUSCLE, TrainingBenefit.SINGLE)
                 else -> return null
             }
         // One word that is also a body part or a movement is still a name first.
@@ -229,7 +226,10 @@ object CapabilitySearch {
         if (main.isEmpty() && also.isEmpty()) return null
         val first = main.isNotEmpty() && direct
         val benefit = (main + also).first().label.lowercase()
-        val where = place?.let { if (direct) ", for the ${it.label}" else ", with some work for the ${it.label}" }
+        val where =
+            place?.let {
+                if (direct) ", for the ${it.label}" else ", with some work for the ${it.label}"
+            }
         return Match(
             exercise,
             first,

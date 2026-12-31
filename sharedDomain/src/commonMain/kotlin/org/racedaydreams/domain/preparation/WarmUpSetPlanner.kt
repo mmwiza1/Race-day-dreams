@@ -120,11 +120,12 @@ object WarmUpSetPlanner {
         return alternatives.isNotEmpty() &&
             alternatives.all { set ->
                 // A band around the knees does not make the kettlebell a band exercise.
-                Equipment.KETTLEBELLS !in set && set.any {
-                    it.group() == EquipmentGroup.RESISTANCE_BANDS ||
-                        it == Equipment.Q_ROPE ||
-                        it == Equipment.ENDLESS_ROPE_MACHINE
-                }
+                Equipment.KETTLEBELLS !in set &&
+                    set.any {
+                        it.group() == EquipmentGroup.RESISTANCE_BANDS ||
+                            it == Equipment.Q_ROPE ||
+                            it == Equipment.ENDLESS_ROPE_MACHINE
+                    }
             }
     }
 

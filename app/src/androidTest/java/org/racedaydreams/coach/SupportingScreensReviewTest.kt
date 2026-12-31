@@ -151,7 +151,7 @@ class SupportingScreensReviewTest {
             .onNode(hasText("Exercises") and hasClickAction())
             .performScrollTo()
             .performClick()
-        await("Exercise Library")
+        await("Exercise Wiki")
         compose.reviewRootCapture(context, "exercise-library")
     }
 }

@@ -312,7 +312,7 @@ fun SharedGymNowScreen(
                     }
                     if (openLibrary != null)
                         GymOptionTile(
-                            "Exercise library",
+                            "Exercise Wiki",
                             "Look up a movement without starting a workout",
                             Glyph.LIST,
                             true,

@@ -9,8 +9,7 @@ class CapabilitySearchTest {
 
     private fun ask(words: String) = assertNotNull(CapabilitySearch.find(offered, words), words)
 
-    private fun main(words: String) =
-        ask(words).matches.filter { it.main }.map { it.exercise.id() }
+    private fun main(words: String) = ask(words).matches.filter { it.main }.map { it.exercise.id() }
 
     @Test
     fun theTwelveQuestionsFindFittingExercisesAndNothingAbsurd() {
@@ -73,8 +72,10 @@ class CapabilitySearchTest {
 
     @Test
     fun ordinaryNamesAreNotReadAsQuestions() {
-        for (words in listOf("bench press", "squat", "hip thrust", "row", "", "zzz"))
-            assertNull(CapabilitySearch.find(offered, words), words)
+        for (words in listOf("bench press", "squat", "hip thrust", "row", "", "zzz")) assertNull(
+            CapabilitySearch.find(offered, words),
+            words,
+        )
     }
 
     @Test

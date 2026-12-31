@@ -98,7 +98,8 @@ internal object ExerciseOtherNames {
             "dumbbell-overhead-extension" to
                 listOf("Overhead Triceps Extension", "Dumbbell Overhead Triceps Extension"),
             "bench-dip" to listOf("Triceps Bench Dip"),
-            "kettlebell-swing" to listOf(
+            "kettlebell-swing" to
+                listOf(
                     "Russian Kettlebell Swing",
                     "Russian Swing",
                     // 0.43: a choice of equipment on this exercise, not another one.

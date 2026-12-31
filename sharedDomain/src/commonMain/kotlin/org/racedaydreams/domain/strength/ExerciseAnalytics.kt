@@ -177,7 +177,10 @@ object ExerciseAnalytics {
             else -> {}
         }
         if (exercise.measurement().usesLoad()) {
-            val configuration = variant?.let { shown -> ExerciseConfigurations.of(id).firstOrNull { it.id == shown.id } }
+            val configuration =
+                variant?.let { shown ->
+                    ExerciseConfigurations.of(id).firstOrNull { it.id == shown.id }
+                }
             out +=
                 when {
                     variant?.asRecorded == true ->

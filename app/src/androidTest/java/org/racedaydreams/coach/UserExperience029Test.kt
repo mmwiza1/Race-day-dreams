@@ -206,9 +206,9 @@ class UserExperience029Test {
         }
         scenario!!.onActivity { it.onBackPressedDispatcher.onBackPressed() }
         click("Gym now")
-        await("Exercise library")
+        await("Exercise Wiki")
         // UX26-029: every Gym Now choice is a full-size, named control.
-        for (choice in listOf("Generate a workout", "Exercise library"))
+        for (choice in listOf("Generate a workout", "Exercise Wiki"))
             compose
                 .onNodeWithText(choice)
                 .performScrollTo()
@@ -219,7 +219,7 @@ class UserExperience029Test {
                         androidx.compose.ui.semantics.Role.Button,
                     )
                 )
-        click("Exercise library")
+        click("Exercise Wiki")
         compose.waitUntil(40_000) {
             compose.onAllNodesWithTag("exercise-search").fetchSemanticsNodes().isNotEmpty()
         }

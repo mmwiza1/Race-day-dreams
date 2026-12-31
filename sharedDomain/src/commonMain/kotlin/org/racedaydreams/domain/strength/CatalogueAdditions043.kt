@@ -232,7 +232,7 @@ internal object CatalogueAdditions043 {
                     "An athlete squats until a weight plate touches the floor, drives it up past the chest and finishes tall with the plate overhead.",
                     listOf("Tap between feet", "Drive past chest", "Finish tall"),
                 ),
-                listOf("Plate Squat to Press", "Medicine-Ball Thruster"),
+                listOf("Plate Squat to Overhead Press", "Medicine Ball Thruster"),
             ),
             Exercise025(
                 "landmine-clean-press",
@@ -288,12 +288,7 @@ internal object CatalogueAdditions043 {
                 TechniqueIllustrations.Artwork(
                     "guide_landmine_clean_press",
                     "Four side views show one hand lifting the free end of an anchored bar from low down to the shoulder, pressing it along its arc and returning it to the shoulder.",
-                    listOf(
-                        "Grip low",
-                        "Clean to shoulder",
-                        "Press along arc",
-                        "Return to shoulder",
-                    ),
+                    listOf("Grip low", "Clean to shoulder", "Press along arc", "Return to shoulder"),
                 ),
                 listOf("Landmine Press", "Landmine Thruster"),
             ),

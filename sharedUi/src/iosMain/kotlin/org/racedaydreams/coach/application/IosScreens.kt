@@ -239,7 +239,7 @@ internal fun IosRouteScreen(
                     }
                 },
                 activity = openActivity,
-                openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it, "How to do it")) },
                 routine = { nav.open(IosRoute.Routine(it)) },
                 openStrengthRecord = { nav.open(IosRoute.StrengthRecord(it)) },
                 climb = { nav.open(it?.let(IosRoute::BoulderingDetail) ?: IosRoute.Bouldering) },
@@ -320,7 +320,7 @@ internal fun IosRouteScreen(
                 AppleGymScreen(
                     session,
                     route.date,
-                    openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                    openExercise = { nav.open(IosRoute.ExerciseProgress(it, "How to do it")) },
                     openRoutine = { nav.open(IosRoute.Routine(it)) },
                     openLibrary = { nav.open(IosRoute.Exercises) },
                     recoveryCaution = state.recoverySignals?.askHowTheyFeel == true,
@@ -372,6 +372,7 @@ internal fun IosRouteScreen(
                 session,
                 route.exerciseId,
                 route.section,
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
                 openRecord = { nav.open(IosRoute.StrengthRecord(it)) },
             ) {
                 nav.back()
@@ -606,7 +607,7 @@ internal fun IosRouteScreen(
                 results = { nav.open(IosRoute.Results) },
                 routine = { nav.open(IosRoute.Routine(it)) },
                 preparation = session.services.preparation,
-                openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                openExercise = { nav.open(IosRoute.ExerciseProgress(it, "How to do it")) },
                 raceId = (route as? IosRoute.RaceDay)?.raceId,
                 allRaces = { nav.open(IosRoute.Races) },
                 hyrox =
@@ -619,7 +620,7 @@ internal fun IosRouteScreen(
                         save = { race, saved, failed ->
                             session.services.runningPlan.saveRace(race, saved, failed)
                         },
-                        openExercise = { nav.open(IosRoute.ExerciseProgress(it, "Overview")) },
+                        openExercise = { nav.open(IosRoute.ExerciseProgress(it, "How to do it")) },
                     ),
                 checklist = { goal ->
                     SharedRaceChecklist(

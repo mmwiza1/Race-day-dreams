@@ -746,7 +746,7 @@ class CriticalJourneysTest {
             )
         assertEquals("chest-supported-row", found(app, "sams row").rows.first().id())
         assertEquals(1, found(app, "sams row").named)
-        val near = found(app, "plate squat thrust")
+        val near = found(app, "sandbag squat thrust")
         assertEquals(0, near.named)
         assertTrue(near.related > 0)
 

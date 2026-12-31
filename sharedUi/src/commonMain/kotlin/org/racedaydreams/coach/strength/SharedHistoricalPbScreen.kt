@@ -298,8 +298,7 @@ internal fun needsWorkoutForConfiguration(
     exercise: StrengthExercise,
     existing: HistoricalStrengthRecord?,
 ): Boolean =
-    ExerciseConfigurations.mustChoose(exercise.id()) &&
-        existing?.exercise()?.id() != exercise.id()
+    ExerciseConfigurations.mustChoose(exercise.id()) && existing?.exercise()?.id() != exercise.id()
 
 /** The form's values as a record, with Android's historical-form rules. */
 internal fun historicalPbRecord(

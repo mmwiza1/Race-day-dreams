@@ -14,7 +14,11 @@ enum class TrainingBenefit(internal val code: String, val label: String, val mea
     BALANCE("balance", "Balance", "Staying steady on a small or moving base."),
     COORDINATION("coordination", "Coordination", "Timing several parts of the body together."),
     JOINT("joint", "Joint stability", "Keeping a joint steady and in place while it is loaded."),
-    TRUNK("trunk", "Trunk stability", "Keeping the middle of the body firm while arms or legs move."),
+    TRUNK(
+        "trunk",
+        "Trunk stability",
+        "Keeping the middle of the body firm while arms or legs move.",
+    ),
     MOBILITY("mobility", "Mobility", "Moving a joint through its range with control."),
     FLEXIBILITY("flexibility", "Flexibility", "Lengthening muscles to reach further."),
     POWER("power", "Power", "Producing force quickly."),
