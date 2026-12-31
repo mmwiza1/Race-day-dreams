@@ -13,9 +13,13 @@ The Exercise Wiki: what each exercise is good for, how to do it well, and what t
 
 You find it in Settings under Exercise Wiki, in Gym Now, and from the guide of any exercise in a workout. The guides in your workout stay short.
 
-## Fixes
+## Improvements
 
 - **Android:** saving a large app backup needs less memory. If there is no space, the app says so and your training stays as it was.
+- The guides of the most demanding exercises were read again and made clearer.
+
+## Fixes
+
 - The pictures of the overhead dumbbell lunge and the plank hip dip now match the instructions.
 
 ## Your data
