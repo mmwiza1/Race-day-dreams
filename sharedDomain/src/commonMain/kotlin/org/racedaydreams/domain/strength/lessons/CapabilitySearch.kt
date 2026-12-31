@@ -20,6 +20,8 @@ object CapabilitySearch {
         val why: String,
         /** Where the benefit stands among those of the article; the first is what it is for. */
         internal val place: Int,
+        /** The asked body part is what it mainly works, not one that only assists. */
+        internal val direct: Boolean,
     )
 
     class Found(
@@ -264,6 +266,7 @@ object CapabilitySearch {
             first,
             (if (main.isNotEmpty()) "Mainly " else "Also ") + benefit + where.orEmpty(),
             (lesson.main + lesson.supporting).indexOfFirst { it in wanted },
+            direct,
         )
     }
 
@@ -285,10 +288,14 @@ object CapabilitySearch {
         return Found("Stability for running", order(matches), asked)
     }
 
-    /** Main benefit first, then what a beginner can do, then the name. No invented scores. */
+    /**
+     * Main benefit first, then the asked body part before a helper, then what a beginner can do,
+     * then the name. No invented scores.
+     */
     private fun order(matches: List<Match>): List<Match> =
         matches.sortedWith(
             compareBy<Match> { !it.main }
+                .thenBy { !it.direct }
                 .thenBy {
                     ExerciseMetadataCatalog.find(it.exercise.id())?.suitability()?.ordinal
                         ?: ExerciseMetadata.Suitability.entries.size

@@ -60,6 +60,12 @@ class CapabilitySearchTest {
     }
 
     @Test
+    fun theAskedBodyPartComesBeforeExercisesThatOnlyUseIt() {
+        val hips = ask("strengthen my hips").matches.map { it.exercise.id() }
+        assertTrue(hips.indexOf("glute-bridge") in 0 until hips.indexOf("reverse-crunch"))
+    }
+
+    @Test
     fun filtersAreAppliedBeforeTheQuestion() {
         val bodyweight =
             offered.filter { it.mode() == StrengthExercise.Mode.BODYWEIGHT }.map { it.id() }
