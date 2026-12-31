@@ -34,6 +34,8 @@ Sources: [0.41](../assurance/campaign-001/data/backup-growth.tsv), [0.42 storage
 3. **A ceiling remains:** 128 MB, about 3,600 workouts as detailed as those in the test, each with a note of 9,500 letters. Ordinary workouts are far smaller.
 4. Never tried on a real phone.
 
+**Decided by the owner on 31 December 2026:** 1 is corrected in 0.43 and tested through the button's own path. 2 and 3 stay open and are looked at again with every storage change and in every campaign.
+
 ## Interrupted
 
 | When | What happens | Shown by |

@@ -37,6 +37,7 @@ chooses:
 | Sign | Measure |
 | --- | --- |
 | A serious fault reached a published version | One that loses or hides data, blocks training or crashes |
+| Large backups (OUT-09) | Look at memory and the 128 MB ceiling again with every change to storage or backup, and in every campaign |
 | Storage | A migration that rewrites existing rows, or a new backup format that older files must pass through |
 | Architecture or dependencies | A module, the database, Kotlin, Compose or the target Android version replaced |
 | Coaching | A planner or its limits changed for more than one sport |

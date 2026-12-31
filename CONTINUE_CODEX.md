@@ -23,7 +23,14 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 
 - Published and verified on 31 December 2026: PR #133, `305a5ff0f`. Evidence: `docs/connected-workouts-0.42/PUBLICATION_EVIDENCE.md`. What was built: `docs/connected-workouts-0.42/README.md`. Database 28, backup 21.
 - Open: `docs/assurance/OUTSTANDING.md`, first the owner's watch check (G1 to G10); then OUT-09, the Android app backup button holds the whole file in memory, and OUT-08, pictures of the new pages on a device.
-- **Do not begin 0.43 without the owner's word.** The next update test starts from 0.42.0. A new release needs its own `RECONCILIATION.md`, which the gate reads.
+- **Do not begin 0.43 without the owner's complete brief.** The next update test starts from 0.42.0.
+- **Already decided for 0.43 (31 December 2026):**
+  - OUT-09: the Android backup button copies the finished file in blocks; test its own path with large histories, interruption and storage failures. The deeper limit and the 128 MB ceiling stay in the register.
+  - Draft PR #136 (Codex artwork): review the replacements for Overhead Dumbbell Lunge and Plank Hip Dip independently against the exercise definitions, written guides, muscle maps, quality notes and phone-size evidence.
+    Integrate them if they pass, then close C1-30. Look at its five proposed picture improvements together with the Wiki text.
+  - Do not remake pictures that are good enough. Missing exercises stay at a threshold of seven. No second exercise for another name or another way of measuring.
+  - Real screenshots of the main new pages, those of 0.42 included (OUT-08).
+- A new release needs its own `RECONCILIATION.md`, which the gate reads.
 
 ## Previous checkpoint — 0.41.0-test1 / 59 published
 

@@ -1,9 +1,9 @@
-# Pictures of the watch workout pages
+# Previews of the watch workout pages, made from code
 
 Drawn on 31 December 2026 from the published 0.42.0 code (`305a5ff0f`), with invented workouts. **No emulator, Mac, app build for release or CI run was used**, only this repository's own computer tests: under two minutes.
 
-They are the pages' real code, theme and words, drawn by Android's own graphics code on a computer (Robolectric, Android 15). They are **not** photographs of a phone: the title bar and system bars are missing, and dates are shorter in the app.
-iPhone uses the same shared page code, but its letters, title bar and safe areas are its own. **An iPhone picture does not exist yet.**
+They are the pages' real code, theme and words, drawn by Android's own graphics code on a computer (Robolectric, Android 15). They are previews, **not screenshots of the app**: the title bar and system bars are missing, and dates are shorter in the app.
+iPhone uses the same shared page code, but its letters, title bar and safe areas are its own. **No real screenshot exists yet, on either platform** (OUT-08).
 
 | Picture | Shows |
 | --- | --- |

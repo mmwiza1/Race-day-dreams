@@ -20,7 +20,7 @@ upgrade and duplicate tests. They also need a real watch to check.
 | --- | --- | --- |
 | **0.41 Advanced coaching** | Plans that develop, for the athlete's own week, places and equipment | Below |
 | **0.42 Imported gym workouts, and upkeep** | A workout recorded by a watch can be completed with what was really done | Below; C1-08, C1-09, C1-20, C1-30 |
-| **0.43 Exercise Wiki** | Why an exercise helps | Same catalogue, more facts for each exercise |
+| **0.43 Exercise Wiki** | Why an exercise helps | Same catalogue, more facts for each exercise; OUT-08, OUT-09 (Android backup button), C1-30 and the artwork of PR #136 |
 | **Not tied to a release** | Real phones, CI | REL-01, REL-02, [checklist](../assurance/campaign-001/DEVICE_CHECKLIST.md); V-2, V-3, Android walk reuse, Stage 2 |
 
 ## 0.41, in order
