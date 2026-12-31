@@ -47,5 +47,5 @@
 | I5 | Final delivery report | open |  |
 | I6 | Assurance Campaign 002 assessment | open |  |
 | OUT-02 | iPhone picture of the Dream Route card | open |  |
-| READY | The order before a pull request is marked ready | open |  |
+| READY | The order before a pull request is marked ready | done | [Machine time](EFFICIENCY.md): no duplicate draft check |
 | REHEARSAL | Rehearsal of the publication, before the merge | open |  |
