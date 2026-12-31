@@ -509,7 +509,7 @@ also trunk, joint
 fix Lean the shoulder over the whole hand, fingers spread.
 fix Keep the knees low and bend the elbow to tap.
 easier bear-plank | Both hands down.
-harder lateral-bear-crawl | Travel.
+harder lateral-bear-crawl | Travel sideways in the same position.
 climb Shifting weight from hand to hand.
 instead Rest the knees if your wrists tire.
 # lateral-bear-crawl
@@ -565,7 +565,7 @@ for rotation, antilat
 also trunk, joint, control
 fix Push the floor away throughout.
 fix Lift the hips a little higher before each reach.
-easier side-plank | Hold.
+easier side-plank | Hold still before you add the turn.
 harder star-side-plank | Arm and leg up.
 climb Turning around a fixed shoulder; general.
 instead Choose a kneeling cable turn if the shoulder is sore.

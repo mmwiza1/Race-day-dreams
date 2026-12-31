@@ -347,7 +347,7 @@ for strength, muscle
 fix Exhale and bring the ribs towards the hips before you lift.
 fix Use a pad and keep your hands on the bar, arms straight.
 fix Let the hips rest for a moment on the floor before each repetition.
-easier glute-bridge | No bar.
+easier glute-bridge | The same movement with body weight only.
 harder hip-thrust | More range with the back on a bench.
 lift Extra glute work with a short set-up.
 instead Choose the hip thrust if you want a longer range.

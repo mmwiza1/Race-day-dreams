@@ -99,6 +99,37 @@ object ExerciseConfigurations {
                         "Both hands grip a handled plate overhead while the athlete lifts one knee.",
                     ),
                 ),
+            // 0.43: one bell in both hands, as always, or a matched pair with one in each hand.
+            "kettlebell-swing" to
+                listOf(
+                    Configuration(
+                        "single-kettlebell",
+                        "One kettlebell",
+                        ExerciseConventions.Load.EACH_IMPLEMENT,
+                        1,
+                        "Hold one kettlebell with both hands. Enter the weight of the kettlebell.",
+                        TechniqueIllustrations.Artwork(
+                            "guide_kettlebell_swing",
+                            "Two-handed kettlebell swing: hinge with the bell passing back between the legs, then extend hips to float the bell to around chest height with relaxed arms. Keep feet planted and ribs controlled; return to a hinge as the bell falls. This is not an overhead swing.",
+                            listOf(
+                                "Hinge; bell travels behind",
+                                "Extend hips; bell floats forward",
+                            ),
+                        ),
+                    ),
+                    Configuration(
+                        "double-kettlebell",
+                        "Two kettlebells",
+                        ExerciseConventions.Load.EACH_IMPLEMENT,
+                        2,
+                        "Learn the swing with one bell first. Use a matched pair, one in each hand, and stand wide enough for both to pass between your thighs. Hike them back, snap your hips and let both float to about chest height with long arms. If they hit each other or your knees, stop and widen your stance. One swing of both counts once. Enter the weight per kettlebell.",
+                        TechniqueIllustrations.Artwork(
+                            "guide_double_kettlebell_swing",
+                            "Two matched kettlebells swing from low between the legs to chest height, one in each hand, with long arms and the hips driving.",
+                            listOf("Hinge", "Drive", "Let both float"),
+                        ),
+                    ),
+                ),
             // 0.31.1: the same lift with one bell or a matched pair.
             "kettlebell-clean-jerk" to
                 listOf(
@@ -130,6 +161,24 @@ object ExerciseConfigurations {
                 ),
         )
 
+    /**
+     * 0.43: exercises that gained configurations after sets had been saved without one, with the
+     * configuration those sets have always meant. The kettlebell swing was taught, counted and
+     * loaded as one bell in both hands. That meaning is still stored without a name, so earlier
+     * sets, records and backups are unchanged and one-bell swings keep a single history.
+     */
+    private val unnamed = mapOf("kettlebell-swing" to "single-kettlebell")
+
+    /** What is stored for [configuration]: null when the exercise's ordinary one needs no name. */
+    @JvmStatic
+    fun stored(exerciseId: String?, configuration: String?): String? =
+        configuration?.takeIf { it != unnamed[exerciseId] }
+
+    /** True when a set must say which equipment was used, because nothing can be assumed. */
+    @JvmStatic
+    fun mustChoose(exerciseId: String?): Boolean =
+        of(exerciseId).isNotEmpty() && unnamed[exerciseId] == null
+
     internal fun exampleArtwork(exerciseId: String?): TechniqueIllustrations.Artwork? =
         declared[exerciseId]?.firstOrNull()?.artwork
 
@@ -148,12 +197,12 @@ object ExerciseConfigurations {
 
     @JvmStatic
     fun find(exerciseId: String?, configuration: String?): Configuration? =
-        of(exerciseId).firstOrNull { it.id == configuration }
+        of(exerciseId).firstOrNull { it.id == (configuration ?: unnamed[exerciseId]) }
 
     /** History keeps unknown values intact and never substitutes a named configuration. */
     @JvmStatic
     fun historyLabel(exerciseId: String?, configuration: String?): String? =
-        if (of(exerciseId).isEmpty()) null
+        if (of(exerciseId).isEmpty() || stored(exerciseId, configuration) == null && !mustChoose(exerciseId)) null
         else find(exerciseId, configuration)?.label ?: "Configuration not recorded"
 }
 
@@ -248,6 +297,9 @@ object StrengthSetFacts {
             "rotational-kettlebell-swing",
             "tactical-lunge",
             "suitcase-march",
+            // 0.43: one bell at the chest; one dumbbell in the free hand.
+            "banded-kettlebell-goblet-squat",
+            "three-point-supported-dumbbell-row",
         )
 
     /**
@@ -293,10 +345,12 @@ object StrengthSetFacts {
     @JvmStatic
     fun effectiveLoadBasis(exercise: StrengthExercise, set: StrengthSession.SetEntry): LoadBasis {
         if (!exercise.measurement().usesLoad() || set.kilograms() <= 0.0) return LoadBasis.NONE
-        ExerciseConfigurations.find(exercise.id(), set.configuration())?.let {
-            return it.load.toBasis()
+        if (set.configuration() != null || ExerciseConfigurations.mustChoose(exercise.id())) {
+            ExerciseConfigurations.find(exercise.id(), set.configuration())?.let {
+                return it.load.toBasis()
+            }
+            if (ExerciseConfigurations.of(exercise.id()).isNotEmpty()) return LoadBasis.AS_RECORDED
         }
-        if (ExerciseConfigurations.of(exercise.id()).isNotEmpty()) return LoadBasis.AS_RECORDED
         set.loadBasis()?.let {
             return it.toBasis()
         }
@@ -374,7 +428,8 @@ object StrengthSetFacts {
                         dropStage = dropStage,
                         loadBasis = loadBasis,
                         countBasis = countBasis,
-                        configuration = set.configuration(),
+                        configuration =
+                            ExerciseConfigurations.stored(exercise.id(), set.configuration()),
                         completedRepetitions = if (set.warmUp()) null else reps,
                         externalLoadKg =
                             if (

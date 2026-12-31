@@ -513,7 +513,7 @@ internal object HingeGuides {
             ),
             guide(
                 "nordic-hamstring-curl",
-                "Kneeling with your ankles anchored and slowly lowering your body forwards. The hamstrings work while lengthening, which builds strength and helps protect them in sprinting.",
+                "Kneeling with your ankles anchored and slowly lowering your body forwards. The hamstrings work while lengthening, which builds strength in a long position.",
                 "A padded surface and a secure ankle anchor: a Nordic bench, a partner holding your ankles or a fixed strap.",
                 "Kneel upright on padding with your ankles held firmly. Keep a straight line from knees to shoulders. Hold your hands in front of your chest, ready to catch yourself.",
                 listOf(

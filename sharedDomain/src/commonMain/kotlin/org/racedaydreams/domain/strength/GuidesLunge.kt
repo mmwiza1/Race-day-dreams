@@ -82,7 +82,7 @@ internal object LungeGuides {
             ),
             guide(
                 "reverse-lunge",
-                "A lunge where you step backwards. The front leg stays planted, so it is easier to balance and kinder to the knees than a forward lunge.",
+                "A lunge where you step backwards. The front leg stays planted, so many people find it easier to balance and more comfortable for the knees than a forward lunge.",
                 "A pair of dumbbells or kettlebells.",
                 "Stand tall with a weight in each hand at your sides, feet hip-width apart, with clear space behind you.",
                 listOf(

@@ -115,7 +115,7 @@ for cardio, endurance
 also power, coordination
 fix Take shorter, quicker steps under your body.
 fix Move towards the back to slow it down, hold the rail, and wait until it stops.
-easier | Walk.
+easier | Walk until you can hold one place on the belt.
 harder sled-sprint | Push against a sled.
 run Running with its own feel. Expect slower times and compare only with itself.
 hyrox Running practice indoors.
@@ -156,7 +156,7 @@ for coordination, cardio
 also endurance, control
 fix Stay low, as if under a low roof.
 fix Push from the trailing foot and keep a gap between the feet.
-easier lateral-squat-walk | Slow.
+easier lateral-squat-walk | The same sideways steps, done slowly.
 harder band-shuffle | Against a band.
 run A lively part of a warm-up.
 instead Choose slow band walks if you lack space.
@@ -196,7 +196,7 @@ for power
 also cardio, coordination, strength
 fix Take weight off until you can lean straight and step fast.
 fix Slow down over several steps until the sled stops.
-easier harness-sled-drag | Walk.
+easier harness-sled-drag | Walk with the sled instead of sprinting.
 harder sled-push | Heavier and slower.
 run Acceleration practice; rare in training for long distances.
 hyrox Leg drive for the sled push, faster and lighter.
@@ -308,7 +308,7 @@ also gripend, coordination
 fix Draw circles as large as a dinner plate.
 fix Breathe out on every second circle.
 easier arm-circles | No ropes.
-harder battle-rope-alternating-waves | Faster.
+harder battle-rope-alternating-waves | Quicker, with one arm always moving.
 instead Change direction halfway so that both ways are trained.
 # squat-thrust
 why Feet out, feet in, hands down. It keeps the breathless part of the burpee and leaves out the jump.
@@ -326,7 +326,7 @@ for cardio, trunk
 also endurance, coordination, antiext
 fix Slow down until the hips stay level.
 fix Push the floor away with shoulders over the hands.
-easier high-plank | Hold.
+easier high-plank | Hold the same position without moving the legs.
 harder squat-thrust | Both feet together.
 run Quick knee lift with a firm trunk.
 hyrox General conditioning.
@@ -367,7 +367,7 @@ also endurance
 fix Keep your nose above the middle.
 fix Bring the arms down as slowly as they went up.
 easier | Lift the arms only to shoulder height.
-harder jumping-jack | Jump.
+harder jumping-jack | Jump both feet out and in together.
 instead Choose a brisk walk if you want to go on for longer.
 # jump-rope-single-under
 why One small jump per turn. Wrists, feet and ears find the same beat.

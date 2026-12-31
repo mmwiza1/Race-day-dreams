@@ -60,6 +60,8 @@ internal object Breathing {
         "Breathe in a steady rhythm with the movement. Slow down if you can't keep your breathing under control."
     const val CARRY =
         "Take short breaths behind a firm brace as you walk; don't hold your breath for the whole carry."
+    const val MARCH =
+        "Take short breaths behind a firm brace as you march; don't hold your breath for the whole set."
     const val MOBILITY =
         "Breathe slowly; let each breath out help you move a little further without forcing it."
 }
@@ -101,6 +103,7 @@ internal object ExerciseGuideLibrary {
                 MobilityCatalogue025.entries.map { it.structuredGuide },
                 CatalogueAdditions025.entries.map { it.structuredGuide },
                 CatalogueAdditions0311.entries.map { it.structuredGuide },
+                CatalogueAdditions043.entries.map { it.structuredGuide },
                 PreparationCatalogue026.entries.map { it.structuredGuide },
             )
         val out = linkedMapOf<String, GuideEntry>()

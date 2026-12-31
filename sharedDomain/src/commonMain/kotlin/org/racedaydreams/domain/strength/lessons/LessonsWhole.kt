@@ -99,7 +99,7 @@ also single, endurance, strength
 fix Jump the shoulder up and let the arm follow.
 fix Lift the chest and push the floor away.
 fix Brush the weight close past your clothes.
-easier high-pull | No catch overhead.
+easier dumbbell-hang-clean | It ends at the shoulders.
 harder kettlebell-snatch | The bell turns over the hand.
 hyrox General whole-body conditioning.
 instead Choose swings if your shoulder does not like the catch.
@@ -268,7 +268,7 @@ also trunk
 fix Open the collarbones and keep the neck long.
 fix Stand with the weight over the middle of the feet.
 easier | Take lighter weights.
-harder farmers-carry | Walk.
+harder farmers-carry | Walk with the weights once you can stand still.
 climb Grip endurance on a thick, friendly handle; finger strength on edges is something else.
 hyrox Prepares the hands for the farmers carry.
 instead Choose a dead hang if you have a bar and no weights.
@@ -388,7 +388,7 @@ also endurance, cardio, single
 fix Land on the front of the foot with bent knees and count one full cycle as one.
 fix Say "squat, left, right" as you go.
 easier jumping-lunge | Only the split jumps.
-harder depth-jump | One very quick jump.
+harder | Link two cycles without a stop, as long as you still land quietly.
 run Reactive leg work; do little, and not before hard runs.
 instead Choose squat jumps if you lose the order.
 # kettlebell-sumo-deadlift
@@ -428,7 +428,7 @@ for endurance, single
 also strength, trunk, balance
 fix Lower softly and step through with the front leg.
 fix Stop, move the bag to the middle and go on.
-easier bodyweight-walking-lunge | No bag.
+easier bodyweight-walking-lunge | Learn the steps without a bag.
 harder walking-lunge | A bar allows more load.
 run Leg endurance with a load; keep it away from hard runs.
 hyrox This is a race station. The back knee has to touch and you may not run; practise the standard, not only the weight.
@@ -440,7 +440,7 @@ also muscle, endurance
 fix Lift the elbows and breathe in at the top.
 fix Rest the bag on the shoulders, chin free.
 easier goblet-squat | A compact weight.
-harder front-squat | A bar.
+harder front-squat | A bar on the shoulders can be loaded further.
 hyrox General preparation for squatting and lunging with a bag.
 instead Choose a goblet squat if the bag limits your breathing.
 # sandbag-shoulder-squat

@@ -386,7 +386,7 @@ internal object CatalogueAdditions025 {
                 "kneeling vertical pull",
                 guide(
                     "q-rope-tall-kneeling-pull",
-                    "Q-Rope Tall-Kneeling Pull uses the portable rope for kneeling vertical pull.",
+                    "Kneel upright and pull the Q-Rope down from a high mount, hand under hand. It trains the back and arms without a cable machine.",
                     "Q-Rope, load-rated mount and clear return-strand space, kneeling pad",
                     "Kneel on a pad facing the high-mounted device. Stack your hips over your knees, with room for the rope to pass clear of the pad.",
                     listOf(
@@ -439,7 +439,7 @@ internal object CatalogueAdditions025 {
                 "half-kneeling diagonal pull",
                 guide(
                     "q-rope-half-kneeling-diagonal-pull",
-                    "Q-Rope Half-Kneeling Diagonal Pull uses the portable rope for half-kneeling diagonal pull.",
+                    "Pull the Q-Rope down towards you at an angle from one knee, one hand after the other, while your trunk stays still.",
                     "Q-Rope, load-rated mount and clear return-strand space, kneeling pad",
                     "Set a high anchor in front. Place one foot flat ahead and the opposite knee on a pad, facing the anchor.",
                     listOf(
@@ -492,7 +492,7 @@ internal object CatalogueAdditions025 {
                 "neutral-grip alternating elbow flexion",
                 guide(
                     "q-rope-alternating-hammer-curl",
-                    "Q-Rope Alternating Hammer Curl uses the portable rope for neutral-grip alternating elbow flexion.",
+                    "Curl the Q-Rope up from a low mount, one arm after the other with thumbs up. It trains the front of the arms and the forearms.",
                     "Q-Rope, load-rated mount and clear return-strand space",
                     "Use a secure low mount in front with the return clear of your feet. Stand tall and hold the working strand with the thumb side of the working hand uppermost.",
                     listOf(
@@ -545,7 +545,7 @@ internal object CatalogueAdditions025 {
                 "alternating elbow extension",
                 guide(
                     "q-rope-alternating-triceps-pressdown",
-                    "Q-Rope Alternating Triceps Pressdown uses the portable rope for alternating elbow extension.",
+                    "Straighten one elbow after the other against the Q-Rope from a high mount. It trains the back of the arms.",
                     "Q-Rope, load-rated mount and clear return-strand space",
                     "Face the high-mounted unit, take a staggered stance if useful and grasp the working strand with one elbow bent beside your ribs.",
                     listOf(
@@ -598,7 +598,7 @@ internal object CatalogueAdditions025 {
                 "split-stance forward press",
                 guide(
                     "q-rope-split-stance-chest-press",
-                    "Q-Rope Split-Stance Chest Press uses the portable rope for split-stance forward press.",
+                    "Face away from the mount in a split stance and press the Q-Rope forwards, one arm after the other. It trains the chest, shoulders and triceps.",
                     "Q-Rope, load-rated mount and clear return-strand space",
                     "Mount the device behind you at upper-chest height. Face away in a split stance and arrange the working line beside the shoulder, clear of your neck.",
                     listOf(
@@ -651,7 +651,7 @@ internal object CatalogueAdditions025 {
                 "low-anchor squat",
                 guide(
                     "q-rope-low-anchor-squat",
-                    "Q-Rope Low-Anchor Squat uses the portable rope for low-anchor squat.",
+                    "Squat while the Q-Rope pulls from a low mount. It adds resistance to the way up without a weight on your back.",
                     "Q-Rope, load-rated mount and clear return-strand space",
                     "Face a secure low anchor and take a two-handed grip on the working strand. Stand with feet about shoulder-width apart and the return loop in clear space.",
                     listOf(
@@ -704,7 +704,7 @@ internal object CatalogueAdditions025 {
                 "seated horizontal pull",
                 guide(
                     "q-rope-seated-horizontal-row",
-                    "Q-Rope Seated Horizontal Row uses the portable rope for seated horizontal pull.",
+                    "Sit on the floor and row the Q-Rope towards you, hand after hand. It trains the back and arms.",
                     "Q-Rope, load-rated mount and clear return-strand space",
                     "Sit facing a low forward anchor, with both heels supported and knees softly bent. Take the working strand at about lower-chest height.",
                     listOf(
@@ -757,7 +757,7 @@ internal object CatalogueAdditions025 {
                 "isometric squat with alternating horizontal pull",
                 guide(
                     "q-rope-squat-hold-row",
-                    "Q-Rope Squat-Hold Row uses the portable rope for isometric squat with alternating horizontal pull.",
+                    "Hold a squat while you row the Q-Rope one arm at a time. The legs hold still as the back and arms work.",
                     "Q-Rope, load-rated mount and clear return-strand space",
                     "Face a low anchor and settle into a squat you can hold with your feet flat. The working strand should run forward just below your chest.",
                     listOf(

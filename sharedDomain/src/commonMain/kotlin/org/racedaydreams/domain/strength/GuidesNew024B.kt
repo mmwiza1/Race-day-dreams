@@ -19,7 +19,7 @@ internal object NewGuidesB {
         listOf(
             guide(
                 "barbell-reverse-lunge",
-                "Stepping backwards into a lunge with a barbell across the upper back. Stepping back keeps more weight on the front leg and is usually easier on the knees than a forward lunge.",
+                "Stepping backwards into a lunge with a barbell across the upper back. Stepping back keeps more weight on the front leg and many people find it more comfortable for the knees than a forward lunge.",
                 "A barbell and a squat rack.",
                 "Take the bar from the rack across your upper back, not your neck. Step back from the rack and stand with feet hip-width apart.",
                 listOf(

@@ -589,7 +589,7 @@ internal object CoreGuides {
                     "Lower slowly.",
                 ),
                 listOf("Ribs to pelvis", "Small range", "Chin slightly tucked"),
-                listOf("Pulling on the neck", "Sitting all the way up", "Jerking"),
+                listOf("Letting your chin jut forwards", "Sitting all the way up", "Jerking"),
                 Breathing.CORE,
                 null,
                 setOf(RECTUS_ABDOMINIS),

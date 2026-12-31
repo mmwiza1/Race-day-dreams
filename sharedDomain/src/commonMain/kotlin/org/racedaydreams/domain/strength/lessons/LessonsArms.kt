@@ -19,7 +19,7 @@ for muscle, strength
 fix Squeeze the glutes and finish with the forearms, not the back.
 fix Put the hands on the same bend on both sides.
 fix Straighten the arms fully each time.
-easier banded-curl | A band.
+easier banded-curl | A band is light at the bottom, where a bar is hardest.
 harder preacher-curl | Strict, with the arms supported.
 instead Choose hammer curls if you want more forearm.
 # dumbbell-curl
@@ -127,7 +127,7 @@ also grip
 fix Keep the thumbs on top.
 fix Leave the elbows where they are.
 fix Press head, shoulders and hips lightly against the wall.
-easier banded-curl | A band.
+easier banded-curl | A band is light at the start of the curl.
 harder hammer-curl | Free standing with more weight.
 instead Choose palms-up curls for the biceps alone.
 # wall-supported-alternating-dumbbell-curl
@@ -222,7 +222,7 @@ instead Choose close-hand push-ups if the front of the shoulder feels pulled.
 why The bar comes down between chest and chin as the elbows move forwards. It overloads the triceps in the range where presses get stuck.
 for strength, muscle
 fix Aim above the collarbones and use safety arms.
-fix Let the elbows travel forwards and stop where the forearms meet the upper arms.
+fix Let the elbows travel forwards and stop a few centimetres above the chest.
 fix Learn it with an empty bar.
 easier close-grip-bench-press | The path is familiar.
 harder | Add small plates only.
@@ -339,7 +339,7 @@ for strength, muscle
 fix Rest the bar on the upper back muscles and use a pad.
 fix Stop at the bottom for a second.
 fix Use a heavy, rubber-footed step.
-easier single-leg-calf-raise-bodyweight | No bar.
+easier single-leg-calf-raise-bodyweight | Body weight only, holding on for balance.
 harder single-leg-calf-raise | One leg at a time.
 run Calf strength with a load.
 instead Choose the leg press if a bar on the back is uncomfortable.

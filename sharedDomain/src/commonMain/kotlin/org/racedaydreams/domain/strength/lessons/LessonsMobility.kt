@@ -577,7 +577,7 @@ for coordination
 also power, balance, cardio
 fix Hop low and quickly.
 fix Bring the foot down under you with the toes up.
-easier a-march | No hop.
+easier a-march | March first, without the hop.
 harder b-skip | The shin swings forward.
 run A common warm-up drill before faster running.
 instead March if your calves are sore.
@@ -592,7 +592,7 @@ harder | Travel a little faster while it stays smooth.
 run A drill for experienced runners before fast sessions.
 instead Stay with A-skips if you cannot keep the rhythm.
 # butt-kicks
-why The heels flick up in turn, light and quick.
+why The heels flick up in turn, light and quick, to wake up the back of the thighs.
 for coordination, mobility
 also cardio
 fix Keep the thighs pointing down.

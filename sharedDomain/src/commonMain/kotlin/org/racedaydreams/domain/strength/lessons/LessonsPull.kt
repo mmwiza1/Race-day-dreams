@@ -281,7 +281,7 @@ also trunk, muscle
 fix Sit the hips back slightly and pull with the arms.
 fix Pull each hand to the hip.
 fix Stand at least shoulder width apart, one foot ahead if you like.
-easier seated-incline-rope-pull | Seated.
+easier seated-incline-rope-pull | Sitting down leaves only the arms and back to manage.
 harder sled-rope-pull | A sled that really moves.
 hyrox Close in feeling to the sled pull.
 instead Choose the seated version when your legs should rest.
@@ -292,7 +292,7 @@ also muscle, trunk
 fix Stay upright, one foot in front.
 fix Lift the breastbone before you start.
 fix Reach forwards fully and pull to the ribs.
-easier banded-row | A band.
+easier banded-row | A light band gives the same path with less pull.
 harder sled-rope-pull | A sled at the other end.
 hyrox Related to the sled pull and the row.
 instead Choose the rowing machine if the legs should help.

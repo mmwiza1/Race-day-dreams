@@ -294,7 +294,7 @@ class CatalogueCorrectionsContractTest {
     fun noPublishedIdentityIsRemovedAndEveryEntryKeepsMetadataGuideAndArtwork() {
         val ids = ExerciseCatalog.definitions().map { it.exercise().id() }
         assertEquals(publishedIds.size, publishedIds.toSet().size)
-        assertEquals(516, ids.size)
+        assertEquals(522, ids.size)
         assertEquals(ids.size, ids.toSet().size)
         assertTrue(ids.containsAll(publishedIds))
         // 0.24 Part 7B.2 appends new identities only; it never renames or removes one.
@@ -305,7 +305,8 @@ class CatalogueCorrectionsContractTest {
                 org.racedaydreams.domain.strength.CatalogueAdditions025.ids() +
                 org.racedaydreams.domain.strength.MobilityCatalogue025.ids() +
                 org.racedaydreams.domain.strength.PreparationCatalogue026.ids() +
-                org.racedaydreams.domain.strength.CatalogueAdditions0311.ids(),
+                org.racedaydreams.domain.strength.CatalogueAdditions0311.ids() +
+                org.racedaydreams.domain.strength.CatalogueAdditions043.ids(),
             ids.toSet() - publishedIds.toSet(),
         )
         assertEquals(publishedIds, ids.take(publishedIds.size))
@@ -322,7 +323,7 @@ class CatalogueCorrectionsContractTest {
             ExerciseCatalog.definitions().associate {
                 it.exercise().name().lowercase() to it.exercise().id()
             }
-        assertEquals(516, names.size, "Display names stay unique.")
+        assertEquals(522, names.size, "Display names stay unique.")
         val owner = mutableMapOf<String, String>()
         for (definition in ExerciseCatalog.definitions()) {
             val id = definition.exercise().id()
@@ -459,7 +460,7 @@ class CatalogueCorrectionsContractTest {
             canonical,
         )
         val offered = ExerciseCatalog.selectable(ExerciseCatalog.exercises()).map { it.id() }
-        assertEquals(511, offered.size)
+        assertEquals(517, offered.size)
         assertTrue(offered.none { it in legacy })
         assertTrue(search("lunge").none { it.id() in legacy })
         assertTrue(search("row").none { it.id() in legacy })

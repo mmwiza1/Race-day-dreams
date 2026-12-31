@@ -64,6 +64,7 @@ object ExerciseConventions {
         ExerciseCatalog.definition(exerciseId) ?: return null
         (CatalogueAdditions025.find(exerciseId)
                 ?: CatalogueAdditions0311.find(exerciseId)
+                ?: CatalogueAdditions043.find(exerciseId)
                 ?: MobilityCatalogue025.find(exerciseId)
                 ?: PreparationCatalogue026.find(exerciseId))
             ?.let {
@@ -87,6 +88,7 @@ object ExerciseConventions {
         val definition = ExerciseCatalog.definition(exerciseId) ?: return null
         (CatalogueAdditions025.find(exerciseId)
                 ?: CatalogueAdditions0311.find(exerciseId)
+                ?: CatalogueAdditions043.find(exerciseId)
                 ?: MobilityCatalogue025.find(exerciseId)
                 ?: PreparationCatalogue026.find(exerciseId))
             ?.let {

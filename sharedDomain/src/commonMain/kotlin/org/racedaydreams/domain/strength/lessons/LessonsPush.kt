@@ -101,7 +101,7 @@ for muscle, strength
 fix Lower the empty bar first and slide the bench until it meets the middle of your chest.
 fix Turn the wrists and feel both hooks catch.
 fix Touch lightly and set the stops just below that point.
-easier machine-chest-press | Seated.
+easier machine-chest-press | Sitting against a pad, with no bar to unhook.
 harder bench-press | You guide the bar yourself.
 instead Choose dumbbells if the straight path feels wrong for your shoulders.
 # push-up
@@ -518,7 +518,7 @@ for muscle, coordination
 also strength, trunk
 fix Straighten the knees, squeeze the glutes and lighten the weights.
 fix Turn slowly through the whole way up.
-easier arnold-press | Seated.
+easier arnold-press | A seat and backrest hold your trunk still.
 harder push-press | Leg drive on purpose.
 instead Choose the seated version if you lean back.
 # pike-push-up

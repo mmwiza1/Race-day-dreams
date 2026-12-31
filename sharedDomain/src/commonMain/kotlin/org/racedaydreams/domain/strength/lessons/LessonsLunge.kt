@@ -178,7 +178,7 @@ also strength
 fix Step into a stance long enough for both knees to bend to about a right angle.
 fix Turn the hooks in and check both sides before you step out.
 fix Press through the front heel and leave the back toes light.
-easier bodyweight-split-squat | No bar.
+easier bodyweight-split-squat | The same stance without a bar on your back.
 harder barbell-split-squat | A free bar that you balance.
 lift One-leg work after squats when balance is already tired.
 instead Choose free weights if you want balance to be part of it.
@@ -491,8 +491,8 @@ also muscle, balance, control
 fix Set the feet on two tracks, hip width apart, and shorten the range.
 fix Move the front foot until the whole sole stays heavy.
 fix Keep the back foot on the floor and lower straight down.
-easier split-squat | No bar on your back.
-harder barbell-bulgarian-split-squat | The back foot goes on a bench.
+easier stationary-split-squat | Weights in your hands instead of a bar on your back.
+harder split-squat | The back foot goes on a bench.
 run One-leg strength beside running; keep heavy sets away from hard runs.
 hyrox General leg strength for the lunge station, without the walking.
 instead Choose dumbbells if you have no rack with safety arms.

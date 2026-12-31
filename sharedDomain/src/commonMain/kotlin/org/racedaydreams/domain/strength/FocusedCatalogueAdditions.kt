@@ -487,7 +487,10 @@ internal object FocusedCatalogueAdditions {
                 "Avoid dropping suddenly or letting the lower back sag.",
                 listOf("Plank", "Side Plank"),
                 "guide_plank_hip_dip",
-                listOf("Rotate the hips a little while keeping both forearms supported"),
+                listOf(
+                    "Brace on both forearms with feet together",
+                    "Turn one hip down, return through centre and alternate",
+                ),
                 suitability = Suitability.INTERMEDIATE,
             ),
             Entry(

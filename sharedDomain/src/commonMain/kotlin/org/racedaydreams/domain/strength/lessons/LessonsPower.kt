@@ -140,7 +140,7 @@ also strength, endurance
 fix Shrug hard and let the elbows whip round.
 fix Keep the weights close to your shirt.
 easier kettlebell-swing | No catch.
-harder hang-clean | A bar.
+harder hang-clean | One bar needs a quicker, more exact catch.
 hyrox General conditioning.
 instead Choose jumps for leg power with nothing in the hands.
 # dumbbell-push-jerk
