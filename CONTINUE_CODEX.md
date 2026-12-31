@@ -22,7 +22,7 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 ## Current checkpoint — 0.42.0-test1 / 60 published
 
 - Published and verified on 31 December 2026: PR #133, `305a5ff0f`. Evidence: `docs/connected-workouts-0.42/PUBLICATION_EVIDENCE.md`. What was built: `docs/connected-workouts-0.42/README.md`. Database 28, backup 21.
-- Open: `docs/assurance/OUTSTANDING.md`, first the owner's watch check (G1 to G10) and OUT-08, pictures of the new pages.
+- Open: `docs/assurance/OUTSTANDING.md`, first the owner's watch check (G1 to G10); then OUT-09, the Android app backup button holds the whole file in memory, and OUT-08, pictures of the new pages on a device.
 - **Do not begin 0.43 without the owner's word.** The next update test starts from 0.42.0. A new release needs its own `RECONCILIATION.md`, which the gate reads.
 
 ## Previous checkpoint — 0.41.0-test1 / 59 published

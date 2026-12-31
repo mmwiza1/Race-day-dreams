@@ -80,8 +80,11 @@ picture can show a fault, but **the changed page itself always needs a fresh one
 
 1. The pictures the ordinary checks make: `docs/screenshots` and the artifacts `actual-build-screenshots-api-35` and `ios-review-screenshots`. If the page is missing, add it to that tour in the same pull
    request, not to a separate walk.
-2. Extra pictures in an emulator or simulator session that is needed anyway. Collect the requests and take them together.
-3. A session of its own, for the affected pages and states only. Record why 1 and 2 were not enough.
+2. Pages drawn on a computer from their real code, without emulator or CI: [example](connected-workouts-0.42/pictures/README.md). Enough for layout, colours and words. Never for the iPhone's own look or for behaviour.
+3. Extra pictures in an emulator or simulator session that is needed anyway. Collect the requests and take them together.
+4. A session of its own, for the affected pages and states only. Record why 1 to 3 were not enough.
+
+**No release without a picture of its main new pages.** A test that saves pictures counts only when they are collected and someone has looked at them.
 
 **Take the higher level when** a "visual" change can alter behaviour: wording that a screen reader speaks or a test looks for, a control that moves, shrinks or can be covered by the keyboard, or text
 that must still fit at the largest size. Look on both platforms when the page is drawn differently on each: page frame, date pickers, keyboard, permission pages, widgets.
@@ -155,6 +158,7 @@ It refuses when a part of the brief, a finding planned for this version or a lin
 | `after the merge` | Only for publication itself |
 
 It runs inside the existing gate; there is no extra job. A pull request that does not raise the app version does not need it. The script finds what is missing, not whether an answer is true: read the proof.
+**A proof must go the way the athlete goes.** C1-20 was called done in 0.42 because the storage code passed; the Android button above it did not use the saving. For a limit, a speed or a memory use, test from the button's own code.
 
 ## iPhone: six different things
 

@@ -38,7 +38,8 @@ Downloaded again from the public links; each matched its checksum. All carry 0.4
 | Where | Cause | Outcome |
 | --- | --- | --- |
 | First full run, 4 of 1,011 Android tests | One fault of this release, an unclear reason for a damaged backup; three from a wrong measure in a new test | Corrected, [details](ASSURANCE.md#first-full-run-31-december-2026) |
-| Pictures of the new pages | Saved in a folder that the test run does not collect | OUT-08 |
+| Pictures of the new pages | Saved in a folder that the test run does not collect | OUT-08; [drawn on a computer afterwards](pictures/README.md) |
+| C1-20 was called done | The growth test measured the storage code, not the Android button | Found on 31 December after the owner asked: [BACKUP.md](BACKUP.md), OUT-09 |
 
 **For the next release:** a new screen test must save its pictures where the others go (`/data/local/tmp/racedaydreams-screenshots`). A changed limit needs a look at which check now speaks first.
 

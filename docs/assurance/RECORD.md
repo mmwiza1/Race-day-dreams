@@ -16,7 +16,8 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 ### 31 December 2026 — 0.42.0-test1 published
 
 - **Result:** 54 of 56 requirements done, C1-05, C1-08 and C1-20 among them. C1-09 and C1-30 deferred by the owner. [Evidence](../connected-workouts-0.42/PUBLICATION_EVIDENCE.md).
-- **Open:** every check with a real watch or phone (G1 to G10 first); OUT-08, the new pages were not seen by a person.
+- **Corrected the same day, after the owner's questions:** 53 of 56. C1-20 is only partly solved: OUT-09.
+- **Open:** every check with a real watch or phone (G1 to G10 first); OUT-08, the new pages were not seen on a device; OUT-09, large backups.
 - **Assurance:** no campaign advised now. First the watch check; then a small check of coaching and storage after two or three weeks of real use. The owner decides.
 
 ### 30 December 2026 — 0.41.0-test1 published

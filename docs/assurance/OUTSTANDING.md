@@ -1,7 +1,7 @@
 # Outstanding
 
 **The one list of what is still open.** Other pages keep the history; this one says what is true now. A line leaves only when its last column is met, with a link to the proof in [RECORD.md](RECORD.md).
-Last changed: 31 December 2026, after 0.42.0-test1 / 60 was published.
+Last changed: 31 December 2026, after the owner's questions about 0.42.0-test1 / 60.
 
 **A missing picture is never a passed check.** iPhone pages without a picture, and charts nobody has seen, count as *not verified* in every report and score, even when shared tests pass or Android looks right.
 
@@ -11,7 +11,8 @@ Last changed: 31 December 2026, after 0.42.0-test1 / 60 was published.
 | --- | --- | --- | --- | --- |
 | **OUT-02** | **iPhone run charts were never seen.** The pictures show the headings of Pace, Heart rate and Elevation; the charts are below the edge. Nor is there a picture of the route in pace colours or of the Dream Route card. Shared tests pass **In 0.41:** the three iPhone charts were seen in light and read right (run 52769785122). A recorded route, plain and by pace, and a chart in dark were seen in run 52805290872. The pace chart at the largest text reads right (run 52827311827). **Still not seen: the Dream Route card on iPhone** (off until chosen in Settings; 0.41 did not change it). `k041-route.txt` is ready for it; no session is started for this one picture | Low | The next ordinary iPhone run | Pictures of the three charts, a recorded route by pace and the Dream Route card, in light, dark and largest text; one chart touched and read |
 | **OUT-04** | The recorded GPS run was tried on an earlier 0.40 build (run 52650596077), not on the published file | Low | A real phone | Phone checks C1 and C2 on the published app |
-| **OUT-08** | **The watch workout pages of 0.42 were never seen by a person.** Their test takes a picture of every look, but saves it where the test run does not collect it. Cut text, names and button sizes are checked and pass; layout and appearance are not verified | Low | 0.43, or a real phone | The pictures are saved with the others and looked at, or phone checks G1 to G10 |
+| **OUT-08** | **The watch workout pages of 0.42 were never seen on a device.** On 31 December they were [drawn from the published code on a computer](../connected-workouts-0.42/pictures/README.md) and looked right in light, dark, largest text, on a small phone and a tablet. **Still not seen:** the whole page with its title bar on Android, and anything of it on iPhone | Low | 0.43, or a real phone | The test's pictures are saved with the others, one iPhone picture is taken in the next ordinary iPhone run, and both are looked at; or phone checks G1 to G10 for Android |
+| **OUT-09** | **Large backups are only partly solved (rest of C1-20).** On Android the app backup button holds the whole file in memory: 63 MB needs 256 MB of memory instead of 96. Everywhere memory still grows with the history, and 128 MB is the limit. Saved training is not at risk. [Details](../connected-workouts-0.42/BACKUP.md) | Low | 0.43 for the button; the rest when a history comes near 30 MB | The growth test goes through the same code as the button and passes with 192 MB of memory; one large backup is made and restored on a real phone |
 | **OUT-05** | Reading a long plan with VoiceOver (C1-34). The cause is guarded and tested, but not tried on a real iPhone | High if it fails | A real iPhone | Phone check I7, ten times without closing |
 
 ## Only a real phone can answer
@@ -19,7 +20,7 @@ Last changed: 31 December 2026, after 0.42.0-test1 / 60 was published.
 | ID | What | Closed when |
 | --- | --- | --- |
 | **REL-01** | Health Connect, Samsung Health and Apple Health with real data | [Checklist](campaign-001/DEVICE_CHECKLIST.md) A2 to A7, I8 |
-| **G1 to G10** | Gym workouts from a real watch (0.42). Tested only with invented records | [Checklist](campaign-001/DEVICE_CHECKLIST.md#d2-gym-workouts-from-the-watch) D2 |
+| **G1 to G10** | Gym workouts from a real watch (0.42). Tested only with invented records. The owner will try them with a Galaxy Watch during normal gym use (31 December 2026) | [Checklist](campaign-001/DEVICE_CHECKLIST.md#d2-gym-workouts-from-the-watch) D2 |
 | **REL-02** | Timers, notifications, widgets, battery, long recordings. From 0.41 also the get-ready, exercise and block timers: sound, vibration and locked screen | Checklist A8 to A13, B, C, D, I3 to I5; the timer checks are added with 0.41 |
 | **REL-04** | **GPS recording, normally and while saving power. Required before any public release**, see below | Checklist C1 to C8 on Android; I4, I9 and I10 on iPhone |
 | | Restoring a whole history on iPhone | Checklist I6 |
