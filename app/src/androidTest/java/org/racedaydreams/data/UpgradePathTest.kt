@@ -723,6 +723,8 @@ class UpgradePathTest {
         workouts.savePreference(GymExecutionRepository.Preference(benchmark.id(), 1, true))
         structures().save(savedStructure(created))
         places().save(park())
+        // Archived, so that no seeded run counts for it.
+        journeys().replaceFromBackup(listOf(journey()))
         StrengthUserStore(context).saveNames("romanian-deadlift", listOf("Upgrade hinge"))
         val at = java.time.Instant.parse("2026-11-18T12:00:00Z")
         imports()
@@ -786,6 +788,7 @@ class UpgradePathTest {
         assertEquals(listOf(savedStructure(created)), structures().all())
         assertEquals(listOf(park()), places().all())
         assertEquals(listOf(watchWorkout()), imports().all())
+        assertEquals(listOf(journey()), journeys().all())
         assertEquals(
             mapOf("romanian-deadlift" to listOf("Upgrade hinge")),
             StrengthUserStore(context).names(),
@@ -801,6 +804,22 @@ class UpgradePathTest {
         assertEquals(listOf(false, true), best.attempts.map { it.improvement })
         assertEquals(4 to 7, best.best!!.record.rounds to best.best!!.record.partialRepetitions)
     }
+
+    private fun journeys() =
+        org.racedaydreams.storage.SqliteDreamJourneys(
+            AndroidSqlConnection.forApplication(context)
+        ) {
+            java.time.Instant.now()
+        }
+
+    private fun journey() =
+        org.racedaydreams.domain.journeys.DreamJourney(
+            "upgrade-journey",
+            "london-2026-geo-v1",
+            java.time.Instant.parse("2026-10-01T08:00:00Z"),
+            org.racedaydreams.domain.journeys.DreamJourney.Status.ARCHIVED,
+            left = setOf("manual:left-out"),
+        )
 
     private fun imports() =
         org.racedaydreams.storage.SqliteImportedWorkouts(

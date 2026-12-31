@@ -158,7 +158,7 @@ class Release08StoreTest : AndroidTestCase() {
             )
         val support = SupportStore(context)
         val fresh = support.dream("fresh-london", 5020.0)!!
-        assertEquals("london-historical-geo-v1", fresh.routeId())
+        assertEquals("london-2026-geo-v1", fresh.routeId())
         SupportStoreV038(context)
             .save(
                 "dream",

@@ -18,7 +18,7 @@ import java.util.Locale
 /** Designed offline overview. The retained course/frame and equivalent section stay authoritative. */
 @Composable fun DreamDrawing(route: DreamRoutes.Route, start: Double, finish: Double) {
     val dark = isSystemInDarkTheme()
-    val map = rememberDreamBasemap(route.id())
+    val map = rememberDreamBasemap(DreamRoutes.basemapId(route))
     val prepared = rememberDreamCoursePaths(route, start, finish)
     val paper = if (dark) Color(0xff142C39) else Color(0xffF6F5EC)
     val paperEnd = if (dark) Color(0xff1A333F) else Color(0xffF0F4EA)

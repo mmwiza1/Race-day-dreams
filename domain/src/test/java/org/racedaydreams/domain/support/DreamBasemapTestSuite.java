@@ -43,8 +43,8 @@ public final class DreamBasemapTestSuite {
         if (!Files.isDirectory(assets)) assets = Path.of("../app/src/main/assets/dream-basemaps");
         for (var city : DreamRoutes.routes()) {
             var route = DreamRoutes.currentGeometry(city);
-            try (var input = Files.newInputStream(assets.resolve(route.id()+".rddmap"))) {
-                var data = DreamBasemap.read(input, route.id());
+            try (var input = Files.newInputStream(assets.resolve(DreamRoutes.basemapId(route)+".rddmap"))) {
+                var data = DreamBasemap.read(input, DreamRoutes.basemapId(route));
                 check(data.features().size() > 100, "Genuine city context, not placeholder shapes");
                 for (var kind : DreamBasemap.Kind.values())
                     check(data.features().stream().anyMatch(f -> f.kind() == kind), "Water, streets and green space retained");

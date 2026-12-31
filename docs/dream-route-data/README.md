@@ -8,7 +8,8 @@ No raw trace length, course landmark or city geometry becomes an actual run metr
 
 | Dataset | Retained positions | Licence | Exact provenance |
 | --- | ---: | --- | --- |
-| London historical line | 164 | MIT | [london-historical.json](london-historical.json) |
+| London 2026 course, roads | 742 | ODbL-1.0 | [london-2026.json](london-2026.json) |
+| London historical line (earlier runs only) | 164 | MIT | [london-historical.json](london-historical.json) |
 | Berlin participant trace, 2014 | 191 | MIT | [berlin-2014-candidate.json](berlin-2014-candidate.json) |
 | Tokyo participant trace, 2026 | 91 | CC0-1.0 | [tokyo-2026.json](tokyo-2026.json) |
 | New York road centreline, 2026 context | 371 | ODbL-1.0 | [new-york-2026.json](new-york-2026.json) |
@@ -20,6 +21,15 @@ Original notices ship in the APK and are readable in Settings. ODbL databases an
 derived coordinate arrays retain ODbL separately from the original MIT application.
 
 ### London
+
+Since 0.44 the London course is `london-2026`: the streets the organiser published for 2026, along
+road centre lines of [Overture Maps](https://docs.overturemaps.org/guides/transportation/) release
+2026-12-16.0 (OpenStreetMap data, ODbL-1.0). It is 42.08 km long, has no straight jump and is drawn in the
+frame of the earlier line, so the same offline map lies under it. The start is one of three; the others join
+it later. `scripts/generate-london-2026-geometry.py --check` rebuilds it without a network.
+
+The earlier line stays for runs that were shown on it:
+
 
 Source: Georgios Karamanis' `gkaramanis/tidytuesday`, week 17 of 2023, commit
 `f56d74b9e21891c67a9f616b2ccfc7bbcba74a74`, GeoJSON blob

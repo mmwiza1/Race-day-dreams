@@ -51,6 +51,12 @@ import org.racedaydreams.data.RecordingStore
                 val state by model.state.collectAsState()
                 DiagnosticExport(state)
             },
+            journey = {
+                val state by model.state.collectAsState()
+                org.racedaydreams.coach.journeys.LiveJourney(
+                    model.journeys, it.metres(), rememberJourneyLook(state)
+                )
+            },
         )
         return
     }

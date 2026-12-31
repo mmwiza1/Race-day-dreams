@@ -24,6 +24,7 @@ import kotlinx.datetime.TimeZone
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.activity.*
 import org.racedaydreams.coach.documents.AppleBackupDocuments
+import org.racedaydreams.coach.journeys.*
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.activity.ActivitySources
@@ -86,7 +87,12 @@ fun AppleHistoryScreen(
 }
 
 @Composable
-fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIViewController) {
+fun AppleRunDetails(
+    session: AppleCoachSession<*>,
+    id: String,
+    presenter: UIViewController,
+    openJourney: (String) -> Unit = {},
+) {
     val scope = rememberCoroutineScope()
     var exporting by remember(id) { mutableStateOf(false) }
     var exportStatus by remember(id) { mutableStateOf<String?>(null) }
@@ -138,6 +144,11 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
             loading = false
         }
     }
+    val journeys = session.services.journeys
+    // Read again whenever the run changes, so that a correction shows here too.
+    LaunchedEffect(journeys, activity) { journeys.reload() }
+    val journeyState by journeys.state.collectAsState()
+    val journeyLook = rememberAppleJourneyLook(state)
     var analysisFailed by remember(id) { mutableStateOf(false) }
     // One published snapshot, so that no card appears before the evidence behind it was read.
     LaunchedEffect(id, activity, imperial) {
@@ -159,11 +170,12 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                     ) to
                         if (metres > 0)
                             session.runningSupport
-                                .dreamAssignment(id, metres, now) { distance, cities ->
+                                .dreamAssignment(id, metres, now) { distance, cities, begin ->
                                     DreamRoutes.assign(
                                         distance,
                                         DreamRandoms.seeded(now.getEpochSecond()),
                                         cities,
+                                        begin,
                                     )
                                 }
                                 ?.let { DreamRouteProgress.shown(it, metres) }
@@ -222,6 +234,9 @@ fun AppleRunDetails(session: AppleCoachSession<*>, id: String, presenter: UIView
                             splitMiles,
                             { splitMiles = it },
                             dream?.let { { AppleSavedDreamRoute(it) } },
+                            if (journeyState.has(id))
+                                ({ JourneyRunCards(journeys, id, journeyLook, openJourney) })
+                            else null,
                         ) {
                             TextButton(
                                 enabled = !exporting,

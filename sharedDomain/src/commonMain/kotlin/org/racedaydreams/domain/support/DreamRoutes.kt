@@ -55,6 +55,17 @@ object DreamRoutes {
 
         fun vertices(): List<Vertex> = vertices!!
 
+        /**
+         * Drawn length up to each vertex, measured once (0.44); the last value is the whole line.
+         */
+        internal val along: DoubleArray by lazy {
+            val points = vertices()
+            DoubleArray(points.size).also {
+                for (i in 1 until points.size) it[i] =
+                    it[i - 1] + dreamDistance(points[i - 1], points[i])
+            }
+        }
+
         override fun toString(): String = "Route[id=$id, name=$name, vertices=$vertices]"
     }
 
@@ -118,11 +129,16 @@ object DreamRoutes {
         when (city.id()) {
             "paris-v2" -> forId("paris-2026-geo-v1")
             "new-york-v2" -> forId("new-york-2026-geo-v1")
-            "london-v2" -> forId("london-historical-geo-v1")
+            "london-v2" -> forId("london-2026-geo-v1")
             "berlin-v2" -> forId("berlin-2014-geo-v1")
             "tokyo-v2" -> forId("tokyo-2026-geo-v1")
             else -> city
         }
+
+    /** The bundled offline map under a line. London 2026 is drawn in the older London frame. */
+    @JvmStatic
+    fun basemapId(route: Route): String =
+        if (route.id() == "london-2026-geo-v1") "london-historical-geo-v1" else route.id()
 
     @JvmStatic fun provenance(route: Route): String = dreamProvenance(route.id())
 
@@ -131,6 +147,7 @@ object DreamRoutes {
         when (route.id()) {
             "paris-2026-geo-v1",
             "new-york-2026-geo-v1",
+            "london-2026-geo-v1",
             "london-historical-geo-v1",
             "berlin-2014-geo-v1",
             "tokyo-2026-geo-v1" ->
@@ -164,28 +181,53 @@ object DreamRoutes {
         return Assignment(route.id(), random.nextDouble() * max(0.0, 42195 - metres), metres)
     }
 
+    /**
+     * Where a single run is shown on its course (0.44). A random stretch is the athlete's choice.
+     */
+    enum class Begin(val label: String) {
+        START("At the start line"),
+        HALFWAY("From halfway"),
+        FINISH("The last stretch, to the finish"),
+        RANDOM("A random stretch"),
+    }
+
+    @JvmStatic
+    fun assign(
+        metres: Double,
+        random: DreamRandom,
+        eligible: Set<String>,
+        begin: Begin,
+    ): Assignment {
+        val drawn = assign(metres, random, eligible)
+        val latest = max(0.0, 42195 - metres)
+        return when (begin) {
+            Begin.RANDOM -> drawn
+            Begin.START -> Assignment(drawn.routeId(), 0.0, metres)
+            Begin.HALFWAY -> Assignment(drawn.routeId(), min(42195.0 / 2, latest), metres)
+            Begin.FINISH -> Assignment(drawn.routeId(), latest, metres)
+        }
+    }
+
     @JvmStatic
     fun at(route: Route, metres: Double): Vertex {
         require(metres.isFinite()) { "Invalid route progress" }
         val vertices = route.vertices()
         if (metres <= 0) return vertices.first()
         if (metres >= 42195) return vertices.last()
-        var length = 0.0
-        for (i in 1 until vertices.size) length += dreamDistance(vertices[i - 1], vertices[i])
-        var left = max(0.0, min(1.0, metres / 42195)) * length
-        for (i in 1 until vertices.size) {
-            val a = vertices[i - 1]
-            val b = vertices[i]
-            val distance = dreamDistance(a, b)
-            if (distance == 0.0) continue
-            if (left <= distance)
-                return Vertex(
-                    a.x() + (b.x() - a.x()) * left / distance,
-                    a.y() + (b.y() - a.y()) * left / distance,
-                )
-            left -= distance
+        val along = route.along
+        val target = metres / 42195 * along.last()
+        var low = 0
+        var high = along.lastIndex
+        while (high - low > 1) {
+            val middle = (low + high) / 2
+            if (along[middle] < target) low = middle else high = middle
         }
-        return vertices.last()
+        val a = vertices[low]
+        val b = vertices[high]
+        val distance = along[high] - along[low]
+        if (distance == 0.0) return b
+        val share = (target - along[low]) / distance
+        return Vertex(a.x() + (b.x() - a.x()) * share, a.y() + (b.y() - a.y()) * share)
     }
 
     /**
@@ -199,12 +241,10 @@ object DreamRoutes {
         val points = mutableListOf(at(route, low))
         if (high == low) return coachingReadOnlyList(points)
         val vertices = route.vertices()
-        var total = 0.0
-        for (i in 1 until vertices.size) total += dreamDistance(vertices[i - 1], vertices[i])
-        var cumulative = 0.0
+        val along = route.along
+        val total = along.last()
         for (i in 1 until vertices.size) {
-            cumulative += dreamDistance(vertices[i - 1], vertices[i])
-            val equivalent = cumulative / total * 42195
+            val equivalent = along[i] / total * 42195
             if (equivalent > low && equivalent < high && vertices[i] != points.last())
                 points.add(vertices[i])
         }
@@ -228,6 +268,7 @@ private object DreamGeometryRegistry {
         routes.add(Berlin2014Geometry.route())
         routes.add(Tokyo2026Geometry.route())
         routes.add(LondonHistoricalGeometry.route())
+        routes.add(London2026Geometry.route())
         routes.add(NewYork2026Geometry.route())
         routes.add(Paris2024Geometry.route())
         routes.add(Paris2026Geometry.route())

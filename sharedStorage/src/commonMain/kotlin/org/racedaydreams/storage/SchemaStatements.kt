@@ -186,5 +186,9 @@ internal object SchemaStatements {
                 "CREATE TABLE imported_workouts (id TEXT PRIMARY KEY NOT NULL, provider TEXT NOT NULL, record_id TEXT NOT NULL, start_seconds INTEGER NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 16384), answers TEXT CHECK(answers IS NULL OR length(CAST(answers AS BLOB)) <= 65536), UNIQUE(provider, record_id))",
                 "CREATE TABLE imported_workout_measures (id TEXT PRIMARY KEY NOT NULL REFERENCES imported_workouts(id) ON DELETE CASCADE, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 262144))",
             ),
+            // 0.44: virtual journeys. Only the athlete's choices; progress comes from the runs.
+            listOf(
+                "CREATE TABLE dream_journeys (id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL CHECK(length(CAST(payload AS BLOB)) <= 4194304))"
+            ),
         )
 }

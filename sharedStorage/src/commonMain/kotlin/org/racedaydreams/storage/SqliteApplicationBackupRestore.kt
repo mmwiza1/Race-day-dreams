@@ -95,6 +95,8 @@ internal class SqliteApplicationBackupRestore(
             SqliteTrainingPlaces(database).replaceFromBackup(parent.places)
             SqliteStrengthChoices(database).replaceNamesFromBackup(parent.exerciseNames)
             SqliteImportedWorkouts(database).replaceFromBackup(parent.importedWorkouts)
+            SqliteDreamJourneys(database) { error("Restore cannot re-date a journey") }
+                .replaceFromBackup(parent.journeys)
             // Invalidate old approvals BEFORE loading a legitimately unfinished imported gym
             // session.
             SqliteRetentionRestore(database, freshEpoch).replace(retention)

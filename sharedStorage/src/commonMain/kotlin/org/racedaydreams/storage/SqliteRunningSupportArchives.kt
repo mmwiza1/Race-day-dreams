@@ -98,13 +98,20 @@ class SqliteRunningSupportArchives(
             },
         )
 
-    data class DreamPreferences(val enabled: Boolean, val cities: Set<String>)
+    data class DreamPreferences(
+        val enabled: Boolean,
+        val cities: Set<String>,
+        /** 0.44: runs are shown from the start line unless the athlete chooses otherwise. */
+        val begin: DreamRoutes.Begin = DreamRoutes.Begin.START,
+    )
 
     fun dreamPreferences(): DreamPreferences =
         configuration("dream")?.let {
             DreamPreferences(
                 it.getValue("enabled").jsonPrimitive.boolean,
                 it.getValue("cities").jsonArray.map { city -> city.jsonPrimitive.content }.toSet(),
+                it["begin"]?.jsonPrimitive?.content?.let(DreamRoutes.Begin::valueOf)
+                    ?: DreamRoutes.Begin.START,
             )
         } ?: DreamPreferences(dreamRoutesByDefault, DreamRoutes.routes().map { it.id() }.toSet())
 
@@ -117,6 +124,8 @@ class SqliteRunningSupportArchives(
                 put("type", "dream")
                 put("enabled", preferences.enabled)
                 put("cities", JsonArray(preferences.cities.sorted().map(::JsonPrimitive)))
+                if (preferences.begin != DreamRoutes.Begin.START)
+                    put("begin", preferences.begin.name)
             },
         )
 
@@ -269,8 +278,9 @@ class SqliteRunningSupportArchives(
     fun recordingOrigin(mode: String, at: Instant): String {
         require(mode in setOf("free", "quick", "custom", "repeat", "workout", "race"))
         val preferences = dreamPreferences()
+        // A run that goes to a journey is shown on that course, not on a second one.
         val route =
-            if (preferences.enabled) {
+            if (preferences.enabled && SqliteDreamJourneys(database) { at }.receiving() == null) {
                 DreamRoutes.routes()
                     .filter { it.id() in preferences.cities }
                     .randomOrNull()
@@ -326,7 +336,7 @@ class SqliteRunningSupportArchives(
         activityId: String,
         metres: Double,
         at: Instant,
-        assign: (Double, Set<String>) -> DreamRoutes.Assignment,
+        assign: (Double, Set<String>, DreamRoutes.Begin) -> DreamRoutes.Assignment,
     ): DreamRoutes.Assignment? =
         database.transaction {
             dreamAssignment(activityId)?.let {
@@ -338,7 +348,11 @@ class SqliteRunningSupportArchives(
             }
             val choices = dreamPreferences()
             if (!choices.enabled || choices.cities.isEmpty()) return@transaction null
-            assign(metres, choices.cities).also {
+            // A run that already moves a journey is shown there, not on a second course as well.
+            val journeys = SqliteDreamJourneys(database) { at }.progress()
+            if (journeys.any { j -> j.shares.any { activityId in it.run.ids } })
+                return@transaction null
+            assign(metres, choices.cities, choices.begin).also {
                 saveSupport(
                     "dream",
                     activityId,

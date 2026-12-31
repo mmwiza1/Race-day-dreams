@@ -73,6 +73,15 @@ notice is preserved in docs/dream-route-data/LONDON_SOURCE_LICENCE.txt and
 assets/licences/london-historical-MIT.txt. See london-historical.json for frozen
 source commit/blob and transformation. No current/official-course claim is made.
 
+## London 2026 course line (0.44, ODbL-1.0)
+
+New London runs and journeys use `london-2026-geo-v1`: 742 positions along the streets that
+the organiser publishes, taken from road centre lines of the Overture Maps transportation
+theme, release 2026-12-16.0. © OpenStreetMap contributors, Overture Maps Foundation. The road
+data and this line stay under ODbL-1.0, separate from the application's MIT code. No organiser
+map, logo or GPX was copied. Segment identities, street order and limitations are in
+docs/dream-route-data/london-2026.json. Runs shown on the earlier line keep it.
+
 ## New York2026 geographic course data (ODbL-1.0)
 
 New assignments use `new-york-2026-geo-v1`,371 retained XY positions from

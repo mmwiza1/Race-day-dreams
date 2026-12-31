@@ -67,6 +67,7 @@ fun AppleSettingsScreen(
     lastOpened: MutableState<String?>? = null,
     openWidgets: () -> Unit = {},
     openExercises: () -> Unit = {},
+    openJourneys: () -> Unit = {},
     deleteData: () -> Unit = {},
     training: @Composable () -> Unit = {},
     health: @Composable () -> Unit = {},
@@ -223,7 +224,8 @@ fun AppleSettingsScreen(
             org.racedaydreams.coach.strength.TrainingPlacesRow(session.services.trainingPlaces)
             training()
             AppleScheduleSettings(session.runningSupport)
-            AppleDreamSettings(session.runningSupport)
+            org.racedaydreams.coach.journeys.JourneysRow(openJourneys)
+            org.racedaydreams.coach.journeys.DreamRouteSettings(session.runningSupport)
         }
         SettingsSection(SettingsCategory.HEALTH, lastOpened) { health() }
         SettingsSection(SettingsCategory.REMINDERS, lastOpened) { AppleReminders(session, state) }

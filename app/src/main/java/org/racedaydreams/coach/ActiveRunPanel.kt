@@ -23,6 +23,7 @@ fun ActiveRunPanel(
     imperial: Boolean,
     send: (String) -> Unit,
     diagnostics: (@Composable () -> Unit)? = null,
+    journey: @Composable () -> Unit = {},
 ) {
     SharedActiveRunPanel(
         s,
@@ -43,6 +44,7 @@ fun ActiveRunPanel(
         routeContent = { LiveRecordedRoute() },
         diagnostics = diagnostics,
         dreamContent = {
+            journey()
             val dream by RunRecordingService.dreamRoute.collectAsState()
             dream?.let { route ->
                 var show by remember { mutableStateOf(false) }

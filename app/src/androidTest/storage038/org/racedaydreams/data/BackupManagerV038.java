@@ -196,6 +196,8 @@ public final class BackupManagerV038 {
                 throw new IOException("This backup is missing its exercise names.");
             if (((Integer) version) >= 21 && !envelope.getJSONObject("data").has("importedWorkouts"))
                 throw new IOException("This backup is missing its imported workouts.");
+            if (((Integer) version) >= 22 && !envelope.getJSONObject("data").has("dreamJourneys"))
+                throw new IOException("This backup is missing its journeys.");
             if (((Integer) version) >= 17
                     && !envelope.getJSONObject("data").has("structureTemplates"))
                 throw new IOException("This backup is missing its saved session structures.");

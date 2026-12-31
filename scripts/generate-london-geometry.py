@@ -27,3 +27,7 @@ if '--check' in sys.argv:
     print('London geometry projection matches164 retained source positions')
 else:
     target.write_text(source)
+
+# The current line; the historical one above stays for runs that were saved with it.
+import runpy
+runpy.run_path('scripts/generate-london-2026-geometry.py', run_name='__main__')

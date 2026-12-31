@@ -52,7 +52,12 @@ fun ActivityHistoryScreen(
 }
 
 @Composable
-fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?) {
+fun ActivityDetailScreen(
+    state: CoachUiState,
+    model: CoachViewModel,
+    id: String?,
+    openJourney: (String) -> Unit = {},
+) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val retained by
         produceState<ActivityRecord?>(null, id, state.activities) {
@@ -121,6 +126,9 @@ fun ActivityDetailScreen(state: CoachUiState, model: CoachViewModel, id: String?
             { imperial = it },
             state.profile?.preferences()?.units() == UnitSystem.IMPERIAL,
             gpsDistanceStands = retained?.let { it.samples().isNotEmpty() } ?: true,
+            journeys = model.journeys,
+            look = rememberJourneyLook(state),
+            openJourney = openJourney,
         )
         SharedRunLaps(activity) { formatDistance(it, state) }
         StructuredRunSection(state, model, activity)

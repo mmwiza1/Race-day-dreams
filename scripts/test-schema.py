@@ -82,8 +82,8 @@ def create_schema(connection, version=14, frozen=False):
 def migrate_to_latest(connection, target=14):
     old = connection.execute("PRAGMA user_version").fetchone()[0]
     # Match the Java preflight guard before running any intermediate DDL.
-    if target not in (14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28) or old < 1 or old >= target:
-        raise ValueError("Only explicit upgrades to historical 14–27 or current 28 are supported")
+    if target not in (14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 26, 27, 28, 29) or old < 1 or old >= target:
+        raise ValueError("Only explicit upgrades to historical 14–28 or current 29 are supported")
     # SQLiteOpenHelper invokes the whole onUpgrade in one transaction. A failure
     # in the second migration must roll back the first migration as well.
     with connection:
@@ -471,7 +471,7 @@ class AnnotationMigrationSchemaTest(unittest.TestCase):
             db.close()
 
     def test_unsupported_source_and_target_paths_are_rejected_before_writes(self):
-        for source, target in ((0,6), (6,6), (99,6), (1,2), (2,2), (1,11), (2,11), (1,29), (2,29), (14,14)):
+        for source, target in ((0,6), (6,6), (99,6), (1,2), (2,2), (1,11), (2,11), (1,30), (2,30), (14,14)):
             with self.subTest(source=source, target=target):
                 db = self.make_v2()
                 try:
@@ -1363,6 +1363,20 @@ class TrainingPlaceSchemaTest(unittest.TestCase):
         db.execute('CREATE TABLE imported_workouts (conflict TEXT)');db.commit()
         with self.assertRaises(sqlite3.OperationalError):migrate_to_latest(db,28)
         self.assertEqual(27,db.execute('PRAGMA user_version').fetchone()[0]);db.close()
+    def test_journeys_start_empty_from_every_schema_and_change_nothing(self):
+        for old in range(1,29):
+            with self.subTest(old=old):
+                db=sqlite3.connect(':memory:');create_schema(db,old)
+                tables=[r[0] for r in db.execute("SELECT name FROM sqlite_master WHERE type='table'")]
+                migrate_to_latest(db,29)
+                self.assertEqual(0,db.execute('SELECT COUNT(*) FROM dream_journeys').fetchone()[0])
+                for table in tables:db.execute(f'SELECT COUNT(*) FROM "{table}"')
+                self.assertEqual('ok',db.execute('PRAGMA integrity_check').fetchone()[0]);db.close()
+    def test_failed_migration_keeps_schema_twenty_eight(self):
+        db=sqlite3.connect(':memory:');create_schema(db,28)
+        db.execute('CREATE TABLE dream_journeys (conflict TEXT)');db.commit()
+        with self.assertRaises(sqlite3.OperationalError):migrate_to_latest(db,29)
+        self.assertEqual(28,db.execute('PRAGMA user_version').fetchone()[0]);db.close()
 
 if __name__ == "__main__":
     unittest.main(verbosity=2)

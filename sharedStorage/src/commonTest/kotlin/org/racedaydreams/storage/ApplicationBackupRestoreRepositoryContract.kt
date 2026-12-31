@@ -291,7 +291,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
         )
     }
 
-    private fun envelope(data: JsonObject, version: Int = 21) =
+    private fun envelope(data: JsonObject, version: Int = 22) =
         buildJsonObject {
                 put("format", BackupEnvelopeJson.FORMAT)
                 put("version", version)
@@ -351,7 +351,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
         assertEquals(whole.decodeToString(), written.toByteArray().decodeToString())
         // The file is closed before its data is put in place, as it is after a review.
         val parent = inspectLong(whole)
-        assertEquals(21, parent.version)
+        assertEquals(22, parent.version)
         replacement(target).replaceValidated(parent.snapshot)
         assertEquals(snapshot(source), snapshot(target))
     }
@@ -422,7 +422,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
         val other = LocalBackupOperations(target, { at }, { error("Unexpected replacement") })
         val reviewed = owner.reviewApp(bytes(source))
         SqliteSettings(target).putSetting("old", "retain until confirmation")
-        assertEquals(21, reviewed.version)
+        assertEquals(22, reviewed.version)
         assertEquals("retain until confirmation", SqliteSettings(target).getSetting("old"))
         assertFailsWith<IllegalArgumentException> { other.restoreReviewed(reviewed) }
         owner.writeApp("only a long backup needs a folder") {
@@ -458,6 +458,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
                     "trainingPlaces" to 20,
                     "exerciseNames" to 20,
                     "importedWorkouts" to 21,
+                    "dreamJourneys" to 22,
                 )
             val old =
                 JsonObject(
@@ -493,7 +494,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
             val bad =
                 listOf(
                     "{".encodeToByteArray(),
-                    envelope(data, 22),
+                    envelope(data, 23),
                     envelope(JsonObject(data - "climbing")),
                     envelope(JsonObject(data - "season")),
                     envelope(JsonObject(data - "strengthGoals")),
@@ -501,6 +502,7 @@ abstract class ApplicationBackupRestoreRepositoryContract {
                     envelope(JsonObject(data - "trainingPlaces")),
                     envelope(JsonObject(data - "exerciseNames")),
                     envelope(JsonObject(data - "importedWorkouts")),
+                    envelope(JsonObject(data - "dreamJourneys")),
                     envelope(JsonObject(data - "gymTools")),
                     envelope(
                         JsonObject(

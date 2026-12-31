@@ -20,6 +20,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import org.racedaydreams.coach.*
 import org.racedaydreams.coach.DestructiveConfirmation
+import org.racedaydreams.coach.journeys.LiveJourney
 import org.racedaydreams.domain.PaceCalculator
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.polish.CustomWorkout
@@ -165,7 +166,14 @@ fun AppleRecordingScreen(
                 }
                 SharedLiveRecordedRoute(route, unavailable = false)
             },
-            dreamContent = {},
+            dreamContent = {
+                val state by session.services.operations.state.collectAsState()
+                LiveJourney(
+                    session.services.journeys,
+                    live.metres(),
+                    rememberAppleJourneyLook(state),
+                )
+            },
         )
         return
     }

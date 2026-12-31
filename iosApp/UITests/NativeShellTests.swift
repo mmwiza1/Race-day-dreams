@@ -227,6 +227,110 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(labelled("Exercises mainly for this come first", in: app).waitForExistence(timeout: 15))
     }
 
+    /// 0.44: a virtual journey from the choice of a course to its finish, over saved runs.
+    func testAVirtualJourneyOverRealRunsLight() { virtualJourney(appearance: "light") }
+
+    func testAVirtualJourneyOverRealRunsDark() { virtualJourney(appearance: "dark") }
+
+    private func openJourneys(in app: XCUIApplication) {
+        selectTab("Progress", in: app)
+        settle()
+        tapBarButton("Settings", in: app)
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
+        if !labelled("Cover a marathon course", in: app).exists { tap("Training", in: app) }
+        let entry = labelled("Cover a marathon course", in: app)
+        XCTAssertTrue(entry.waitForExistence(timeout: 15))
+        XCTAssertTrue(tapVisible(entry, in: app))
+        XCTAssertTrue(app.navigationBars["Virtual journeys"].waitForExistence(timeout: 15))
+    }
+
+    private func virtualJourney(appearance: String) {
+        let app = freshApp(appearance: appearance, runs: true)
+        openJourneys(in: app)
+        let course = labelled("London Marathon", in: app)
+        XCTAssertTrue(course.waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-journey-routes-\(appearance)", app)
+        XCTAssertTrue(tapVisible(course, in: app))
+        XCTAssertTrue(labelled("Map of the", in: app).waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-journey-course-\(appearance)", app)
+        tap("Start this journey", in: app)
+        XCTAssertTrue(app.navigationBars["Journey"].waitForExistence(timeout: 20))
+        XCTAssertTrue(labelled("New runs count by themselves", in: app).waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-journey-active-\(appearance)", app)
+        // Three of the five runs of 9 km, then the rest, which passes the finish.
+        tap("Add earlier runs", in: app)
+        for total in ["9.00 km of", "18.00 km of", "27.00 km of"] {
+            addARun(in: app)
+            XCTAssertTrue(labelled(total, in: app).waitForExistence(timeout: 20), "Not at \(total)")
+        }
+        settle()
+        attachScreenshot("ios-journey-add-runs-\(appearance)", app)
+        scrollToTop(app)
+        attachScreenshot("ios-journey-partial-\(appearance)", app)
+        addARun(in: app)
+        XCTAssertTrue(labelled("36.00 km of", in: app).waitForExistence(timeout: 20))
+        addARun(in: app)
+        XCTAssertTrue(control("Course completed", in: app).waitForExistence(timeout: 20))
+        scrollToTop(app)
+        attachScreenshot("ios-journey-completed-\(appearance)", app)
+        app.navigationBars["Journey"].buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(control("Completed", in: app).waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-journey-history-\(appearance)", app)
+    }
+
+    private func addARun(in app: XCUIApplication) {
+        let button = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "label BEGINSWITH %@", "Add the run of")).firstMatch
+        XCTAssertTrue(button.waitForExistence(timeout: 20), "No run to add")
+        for _ in 0..<8 where !isVisible(button, in: app) {
+            scrollOn(app)
+            settle()
+        }
+        XCTAssertTrue(tapVisible(button, in: app))
+        settle()
+    }
+
+    private func scrollToTop(_ app: XCUIApplication) {
+        for _ in 0..<6 { app.swipeDown(velocity: .fast) }
+        settle()
+        settle()
+    }
+
+    /// OUT-02: the Dream Route card of one run on the iPhone; and a journey in large text.
+    func testTheDreamRouteCardOfARunAndJourneysInLargeText() {
+        var app = freshApp(runs: true)
+        selectTab("Progress", in: app)
+        tap("Run history", in: app)
+        let run = labelled("9.0 km", in: app)
+        XCTAssertTrue(run.waitForExistence(timeout: 20), "No run: \(app.debugDescription.prefix(6000))")
+        XCTAssertTrue(tapVisible(run, in: app))
+        tap("Dream Route", in: app)
+        settle()
+        for _ in 0..<3 {
+            scrollOn(app)
+            settle()
+        }
+        attachScreenshot("ios-dream-route-card", app)
+        app.terminate()
+        app = freshApp(runs: true, largeText: true)
+        openJourneys(in: app)
+        settle()
+        attachScreenshot("ios-journey-routes-large", app)
+        let course = labelled("London Marathon", in: app)
+        XCTAssertTrue(tapVisible(course, in: app))
+        XCTAssertTrue(labelled("Map of the", in: app).waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-journey-course-large", app)
+        tap("Start this journey", in: app)
+        XCTAssertTrue(app.navigationBars["Journey"].waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-journey-active-large", app)
+    }
+
     /// OUT-08: an imported gym workout on the iPhone, from the history to its page.
     func testAnImportedWorkoutIsListedAndOpens() {
         let app = freshApp(importing: true)
@@ -967,7 +1071,9 @@ final class NativeShellTests: XCTestCase {
         reminder: String? = nil,
         returnControl: String? = nil,
         backup: String? = nil,
-        importing: Bool = false
+        importing: Bool = false,
+        runs: Bool = false,
+        largeText: Bool = false
     ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["RDD_UI_TEST_DATABASE"] = "uitest-\(UUID().uuidString).sqlite"
@@ -976,6 +1082,12 @@ final class NativeShellTests: XCTestCase {
         if let returnControl { app.launchEnvironment["RDD_UI_TEST_RETURN_CONTROL"] = returnControl }
         if let backup { app.launchEnvironment["RDD_UI_TEST_BACKUP"] = backup }
         if importing { app.launchEnvironment["RDD_UI_TEST_IMPORT"] = "1" }
+        if runs { app.launchEnvironment["RDD_UI_TEST_RUNS"] = "1" }
+        if largeText {
+            app.launchArguments += [
+                "-UIPreferredContentSizeCategoryName", "UICTContentSizeCategoryAccessibilityXXXL",
+            ]
+        }
         if resettingLocation { app.resetAuthorizationStatus(for: .location) }
         app.launch()
         XCTAssertTrue(

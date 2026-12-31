@@ -34,6 +34,8 @@ private val pageTitles =
         "races" to "Your races",
         "race?id={id}" to "Race day",
         "shoes" to "Your shoes",
+        "journeys" to "Virtual journeys",
+        "journey/{id}" to "Journey",
         "routines" to "Warm-ups and mobility",
         "routine/{id}?related={related}" to "Routine",
         // Progress

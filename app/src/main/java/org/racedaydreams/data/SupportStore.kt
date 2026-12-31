@@ -21,13 +21,22 @@ class SupportStore(private val context: Context) {
     private val database = AndroidSqlConnection.forApplication(context)
     private val shared = SqliteRunningSupportArchives(database, dreamRoutesByDefault = true)
 
+    companion object {
+        /** The shared settings page reads and writes the choices itself. */
+        fun archives(context: Context) =
+            SqliteRunningSupportArchives(
+                AndroidSqlConnection.forApplication(context.applicationContext),
+                dreamRoutesByDefault = true,
+            )
+    }
+
     fun structuredRun(id: String) = shared.structuredRun(id)
 
     fun recordingMode(id: String) = shared.recordingMode(id)
 
     fun dream(activity: String, metres: Double): DreamRoutes.Assignment? =
-        shared.dreamAssignment(activity, metres, Instant.now()) { distance, cities ->
-            DreamRoutes.assign(distance, SecureRandom(), cities)
+        shared.dreamAssignment(activity, metres, Instant.now()) { distance, cities, begin ->
+            DreamRoutes.assign(distance, SecureRandom(), cities, begin)
         }
 
     fun routineCount(from: Instant, routine: String? = null, related: String? = null) =
@@ -76,10 +85,10 @@ class Release08Store(context: Context) {
 
     fun dreamPreferences() = shared.dreamPreferences()
 
-    fun saveDreamPreferences(enabled: Boolean, cities: Set<String>) =
-        shared.saveDreamPreferences(
-            SqliteRunningSupportArchives.DreamPreferences(enabled, cities)
-        )
+    fun saveDreamPreferences(preferences: SqliteRunningSupportArchives.DreamPreferences) =
+        shared.saveDreamPreferences(preferences)
+
+    fun recordingOrigin(mode: String, at: Instant) = shared.recordingOrigin(mode, at)
 
     fun schedule() = shared.schedule()
 

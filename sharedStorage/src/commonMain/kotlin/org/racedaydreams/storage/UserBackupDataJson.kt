@@ -38,6 +38,8 @@ object UserBackupDataJson {
         val exerciseNames: Map<String, List<String>>,
         /** Gym workouts from a health app (root 21+), without what was measured. */
         val importedWorkouts: List<org.racedaydreams.domain.workouts.ImportedWorkout>,
+        /** Virtual journeys (root 22+); an older backup has none. */
+        val journeys: List<org.racedaydreams.domain.journeys.DreamJourney>,
         internal val payload: JsonObject,
     ) {
         val programming =
@@ -143,6 +145,7 @@ object UserBackupDataJson {
             places,
             exerciseNames,
             imported,
+            DreamJourneysJson.decode(section("dreamJourneys")),
             if (owned) data else JsonText.copy(data),
         )
     }
@@ -272,6 +275,7 @@ object UserBackupDataJson {
         fill("trainingPlaces") { TrainingWeekJson.element(emptyList()) }
         fill("exerciseNames") { ExerciseNamesJson.element(emptyMap()) }
         fill("importedWorkouts") { ImportedWorkoutsJson.element(emptyList()) }
+        fill("dreamJourneys") { DreamJourneysJson.element(emptyList()) }
         return JsonObject(values)
     }
 

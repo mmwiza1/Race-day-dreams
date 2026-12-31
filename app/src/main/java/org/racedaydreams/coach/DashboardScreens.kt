@@ -102,6 +102,7 @@ import org.racedaydreams.domain.UnitSystem
             ProgressLink.TRENDS -> "progress/trends"
             ProgressLink.PBS -> "progress/pbs"
             ProgressLink.WEEKLY_REVIEW -> "weekly"
+            ProgressLink.JOURNEYS -> "journeys"
             ProgressLink.MILESTONES -> "achievements"
             ProgressLink.HEALTH -> "progress/health"
             ProgressLink.BODY_WEIGHT -> "progress/weight"

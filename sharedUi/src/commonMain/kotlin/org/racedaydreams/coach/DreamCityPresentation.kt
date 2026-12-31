@@ -68,6 +68,7 @@ fun dreamCityPresentation(
         when (route.id()) {
             "london-historical-geo-v1" -> "Historical course · edition unspecified"
             "berlin-2014-geo-v1" -> "2014 course"
+            "london-2026-geo-v1",
             "paris-2026-geo-v1",
             "tokyo-2026-geo-v1",
             "new-york-2026-geo-v1" -> "2026 course"

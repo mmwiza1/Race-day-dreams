@@ -60,7 +60,7 @@ internal fun AppleSavedDreamRoute(saved: DreamRoutes.Assignment) {
     LaunchedEffect(route.id()) {
         basemap =
             withContext(applicationIoDispatcher()) {
-                runCatching { loadAppleDreamBasemap(route.id()) }.getOrNull()
+                runCatching { loadAppleDreamBasemap(DreamRoutes.basemapId(route)) }.getOrNull()
             }
         basemapLoaded = true
     }

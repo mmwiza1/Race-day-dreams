@@ -4,6 +4,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.*
 import org.racedaydreams.coach.activity.*
+import org.racedaydreams.coach.journeys.*
 import org.racedaydreams.data.AndroidDataLifecycle
 import org.racedaydreams.data.RecordingStore
 import org.racedaydreams.data.SupportStore
@@ -24,6 +25,9 @@ fun RecordedRunAnalysis(
     imperial: Boolean,
     /** False after a distance correction, which removes the GPS samples (UX26-002). */
     gpsDistanceStands: Boolean,
+    journeys: Journeys,
+    look: JourneyLook,
+    openJourney: (String) -> Unit,
 ) {
     val context = LocalContext.current.applicationContext
     // One published snapshot, so that no card appears before the evidence behind it was read.
@@ -59,6 +63,10 @@ fun RecordedRunAnalysis(
                     )
                 }
         }
+    // Read again whenever the run changes, so that a correction shows here too.
+    LaunchedEffect(journeys, activity) { journeys.reload() }
+    val journeyState by journeys.state.collectAsState()
+    val id = activity.id()
     SharedRunAnalysis(
         loaded?.run,
         splits,
@@ -67,5 +75,6 @@ fun RecordedRunAnalysis(
         loaded?.dream?.let { dream ->
             { DreamRouteExperience(DreamRoutes.forId(dream.routeId()), dream) }
         },
+        if (journeyState.has(id!!)) ({ JourneyRunCards(journeys, id, look, openJourney) }) else null,
     )
 }
