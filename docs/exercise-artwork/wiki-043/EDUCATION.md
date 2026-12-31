@@ -2,7 +2,7 @@
 
 [Prioritised 516-row register](education.tsv) · [Seven proposals](PROPOSALS.md) · [Reconciled requests](../../assurance/MISSING_EXERCISES.md) · [Visual evidence](review.tsv) · [Panel proposals](PANELS.md)
 
-Scope is published 0.42.0-test1 build 60. Main 557bef2 adds closeout documentation since the draft base, with no change to the strength sources or assets. Retain the five hidden IDs for older sessions. **Seven gaps under 15A identity rules, artwork on hold.** Confirm the batch and whether the two paired lifts remain separate identities before any commission. No code, drawables, programme behaviour or production metadata changed.
+Published 0.42.0-test1 build 60. Main 557bef2 adds closeout documentation with unchanged strength sources and assets. [Approved artwork batch and identity decisions](batch/README.md). The audit remains a pre-integration baseline.
 
 ## What was measured
 

@@ -1,6 +1,6 @@
 # Exercise Wiki 0.43 · illustration handover
 
-**Next checkpoint:** [Educational audit and Claude handover](EDUCATION.md) · [516 guides](education.tsv) · [Seven proposals](PROPOSALS.md). The artwork threshold has been reached on the broader historical scope. Await owner approval. No new-exercise art prepared.
+**Ready for independent review.** [Seven approved movements and mobile previews](batch/README.md) · [Educational audit](EDUCATION.md) · [516 guides](education.tsv) · [Wiki copy](PROPOSALS.md). The two earlier corrections below remain separate.
 
 Development-only candidates against 0.42.0-test1 / 60, main 66eb5050610879eea705354742500fc54f3091a3. No production files changed.
 

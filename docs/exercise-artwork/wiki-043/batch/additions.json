@@ -1,0 +1,51 @@
+[
+  {
+    "file": "app/src/main/res/drawable-nodpi/guide_banded_kettlebell_goblet_squat.webp",
+    "bytes": 36754,
+    "sha256": "2f7ddf2c023351273ebc6da3866dff23357f6ab209161f057de2d140d2a379a9",
+    "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/banded_kettlebell_goblet_squat.png SHA-256 a824574cd6bf56e5038271fcebe3b7ff53d76bf505b2b717e70f4778d0226d7f. WebP quality 84.",
+    "licence": "MIT project contribution"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/guide_barbell_split_squat.webp",
+    "bytes": 46688,
+    "sha256": "ad4964a4ce27f0d07dbf1294707db8a42890b0ae623d78a2cded65b2fe3e1ccd",
+    "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/barbell_split_squat.png SHA-256 e4900120003cdf8c5516acb1152b4901aef12ef8868344119021b26dd221e134. WebP quality 84.",
+    "licence": "MIT project contribution"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/guide_double_kettlebell_clean.webp",
+    "bytes": 47140,
+    "sha256": "004a0e1154612026ac27e293837be39c25400419c629c0f5acf9c978d5aa51bf",
+    "creation": "Original Race Day Dreams #91 f3fd492b905fb97d91f048b2af236961ff317b5d docs/exercise-artwork/functional-conditioning/assets/guide_064_kettlebell_clean.webp. Unchanged from source/bells-169f.png export documented in artwork.json.",
+    "licence": "MIT project contribution"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/guide_double_kettlebell_swing.webp",
+    "bytes": 50004,
+    "sha256": "e4f60578d601810c82d27978bc34ff2e5a9148ed058e3ffaaf7809a818be2779",
+    "creation": "Original Race Day Dreams #91 f3fd492b905fb97d91f048b2af236961ff317b5d docs/exercise-artwork/functional-conditioning/assets/guide_065_kettlebell_swing.webp. Unchanged from source/bells-169f.png export documented in artwork.json.",
+    "licence": "MIT project contribution"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/guide_landmine_clean_press.webp",
+    "bytes": 37876,
+    "sha256": "34f34bb902864693ee6a990e779a42ed004be10aad917b39223b83b76d4790db",
+    "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/landmine_clean_press.png SHA-256 808aa8c99e0e42cce4cb8ffda547b48e6fec6fb140b4105ebd9234c190950619. WebP quality 84.",
+    "licence": "MIT project contribution"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/guide_plate_squat_thrust.webp",
+    "bytes": 49756,
+    "sha256": "cabeef277d027e1f7f97dbfe8b4d05bcb12399f0115e3178f7d05fdf54d44398",
+    "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/plate_squat_thrust.png SHA-256 36bc3c89dc05f9deee6193e7e7b9a14190c23a2165d3e779ca2f14555ffe2d6b. WebP quality 84.",
+    "licence": "MIT project contribution"
+  },
+  {
+    "file": "app/src/main/res/drawable-nodpi/guide_three_point_supported_dumbbell_row.webp",
+    "bytes": 52604,
+    "sha256": "080bccafd06691eab7d733261f91af82239ac98ed6c6d9c7d673d0e555ce7af2",
+    "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/three_point_supported_dumbbell_row.png SHA-256 5d918f18987536757577d568fa6dfc958ec1112e383714215572d229477eee1a. WebP quality 84.",
+    "licence": "MIT project contribution"
+  }
+]
