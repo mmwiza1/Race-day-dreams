@@ -12,7 +12,7 @@ Minutes per job from GitHub, cancelled and failed jobs included, waiting not inc
 | Separate walks | 0 | 0 |
 | **Together** | **288** | **236** |
 
-## 0.43: 698 minutes, a third more than 0.42
+## 0.43: 712 minutes, a third more than 0.42
 
 | | Linux | Mac |
 | --- | ---: | ---: |
@@ -20,7 +20,9 @@ Minutes per job from GitHub, cancelled and failed jobs included, waiting not inc
 | First full run, failed (52957923361) | 118 | 118 |
 | Second full run, passed (52973529455) | 195 | 121 |
 | Separate walks | 0 | 0 |
-| **Together, before publication** | **363** | **335** |
+| Closing check, everything reused (52999808444) | 5 | 0 |
+| Publication, nothing built (53000309466) | 9 | 0 |
+| **Together** | **377** | **335** |
 
 Every machine is counted once, rounded up to whole minutes, also when it failed. Before the pull request was ready nothing ran on GitHub.
 
