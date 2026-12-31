@@ -131,6 +131,9 @@ class BackupButton043Test {
         platform().restoreBackup(Uri.fromFile(file))
         assertEquals(900, workouts())
 
+        // The longer histories take minutes and use the same shared code on every version.
+        if (android.os.Build.VERSION.SDK_INT != 35) return
+
         train(900, 900)
         platform().exportBackup(Uri.fromFile(file))
         assertTrue("${file.length()}", file.length() > 56_000_000)

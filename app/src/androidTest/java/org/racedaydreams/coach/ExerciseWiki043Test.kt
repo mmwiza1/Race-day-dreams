@@ -100,7 +100,10 @@ class ExerciseWiki043Test {
         picture("wiki-home")
         compose.onNodeWithTag("wiki-wish-Improve my balance").performScrollTo().performClick()
         await(hasTestTag("wiki-understood"))
-        compose.onNodeWithTag("wiki-understood").assertTextContains("Balance", substring = true)
+        compose
+            .onNodeWithTag("wiki-understood")
+            .assertIsDisplayed()
+            .assertTextContains("Balance", substring = true)
         picture("wiki-capability-balance")
 
         openRow("single-leg-rdl")
@@ -137,8 +140,8 @@ class ExerciseWiki043Test {
         back()
         await(hasText("Main benefit: balance"))
         back()
-        await(hasTestTag("wiki-understood"))
-        compose.onNodeWithTag("exercise-search").performScrollTo()
+        await(hasTestTag("exercise-row-single-leg-rdl"))
+        list().performScrollToNode(hasTestTag("exercise-search"))
         compose.onNodeWithTag("exercise-search").assertTextContains("Improve my balance")
 
         assertEquals(

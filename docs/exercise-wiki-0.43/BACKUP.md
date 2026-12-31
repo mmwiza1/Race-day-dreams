@@ -21,7 +21,7 @@ Memory still grows with the history, because the finished file is read back and 
 | Case | Result |
 | --- | --- |
 | 900 workouts, saved with the button and restored | All 900 are back |
-| 1,800 and 3,600 | Saved, or refused in words when the device lacks memory; no workout is lost and no private file is left behind |
+| 1,800 and 3,600 (Android 15 only; the code is the same everywhere) | Saved, or refused in words when the device lacks memory; no workout is lost and no private file is left behind |
 | The chosen place is full or closes halfway | The app says so; the training stays |
 | The place cannot be opened | The app says so |
 | A damaged file is restored | Refused before anything changes |
