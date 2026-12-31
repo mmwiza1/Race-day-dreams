@@ -13,6 +13,12 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 
 ## Entries
 
+### 31 December 2026 — the owner accepts 0.43 and closes it
+
+- **Closed with proof:** C1-30, [second look at the picture](../exercise-wiki-0.43/ARTWORK.md); OUT-08, [real pictures of the watch workout pages](../exercise-wiki-0.43/PICTURES.md#watch-workouts-out-08). PR #136 is integrated: [its record](../exercise-artwork/wiki-043/ORIGIN.md).
+- **Kept open:** OUT-09, although the Android backup button is accepted; OUT-10 to OUT-13 and REL-05, new lines; every phone and watch check, GPS issue #54 included; C1-09 stays deferred.
+- **Decided:** the teaching is a workstream of [campaign 002](CAMPAIGN_002.md). A [list before "ready"](../DEVELOPMENT_WORKFLOW.md#before-a-pull-request-is-marked-ready). The rehearsal is a line of every release's requirement list; that of 0.43 was missed.
+
 ### 31 December 2026 — 0.43.0-test1 published
 
 - **Result:** 51 of 51 requirements done, C1-30 among them. [Evidence](../exercise-wiki-0.43/PUBLICATION_EVIDENCE.md).

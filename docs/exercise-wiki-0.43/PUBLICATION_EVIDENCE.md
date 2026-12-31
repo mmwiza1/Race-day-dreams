@@ -13,11 +13,18 @@ Published 31 December 2026, 16:39 UTC, as **Latest Development Build**. No stabl
 | Shared tests, Android 9, 15 and 16, iPhone | [52973529455](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52973529455) | Passed: [counts](ASSURANCE.md#the-release-run). One Android 9 test failed once and passed when repeated; cause not proven |
 | Gate with every requirement | [52999808444](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52999808444) | Accepted, every test result reused |
 | Signed update from the published 0.42.0, 60 to 61 | Publishing run | Passed. All 284 rows, every preference and 6 diagnostic events kept; database 28 unchanged |
-| Rehearsal of the publication | None | **Forgotten before the merge**, although AGENTS.md asks for it. The publication itself passed at the first attempt |
+| Rehearsal of the publication | None | **Not done. A deviation from the process**, see below |
 | Backup | Storage tests in 52973529455 | Older formats read; format 21 unchanged. [The Android button](BACKUP.md) |
 | Real pictures | 52957923361 and 52973529455 | [Opened and read](PICTURES.md), with what they do not show |
 
 **Nothing was tried on a real phone or watch.**
+
+## Deviations from the process
+
+| What | Effect | What changes |
+| --- | --- | --- |
+| **The rehearsal before the merge was not done**, although `AGENTS.md` asks for it. It is not done afterwards either: that the publication succeeded does not replace it | None seen. A fault in reusing the files would have shown only on `main` | It is a line of every release's [requirement list](../TESTING_AND_ASSURANCE.md#the-gate), with its run number, before the merge |
+| **The candidate was pushed three seconds before the pull request was marked ready** | 146 machine minutes for a check of a draft that the full run repeated | [A short list and a fixed order](../DEVELOPMENT_WORKFLOW.md#before-a-pull-request-is-marked-ready) |
 
 ## Published files
 
@@ -35,6 +42,7 @@ Downloaded again from the public links; each matched its checksum. All carry 0.4
 Requirements, 0.43.0-test1
 - Asked for: 51. Done: 51
 - Deferred: none
+- Process steps missed: the rehearsal
 - Open by the brief's own words: memory growth and the 128 MB limit of backups (OUT-09); every check with a real phone or watch
 ```
 

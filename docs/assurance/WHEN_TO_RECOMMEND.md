@@ -19,8 +19,8 @@ The count starts again at 0 only when a campaign's report is accepted. A targete
 | | |
 | --- | --- |
 | Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0** |
-| Cycles since | **0** |
-| Mandatory assessment | After five more published versions. A small campaign for coaching and storage is advised after 0.41 |
+| Cycles since | See [the record](RECORD.md#now) |
+| Mandatory assessment | After five more published versions. Already decided for the next one: [campaign 002](CAMPAIGN_002.md) |
 
 ## The assessment
 

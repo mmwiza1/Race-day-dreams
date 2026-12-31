@@ -49,7 +49,7 @@
 | J6 | Release efficiency | done | [Machine time](EFFICIENCY.md): more than 0.42, and why |
 | K1 | Acceptance reconciliation | done | This page, checked by the gate |
 | K2 | Final acceptance conditions | done | Every condition of the brief has its row above |
-| K3 | Release preparation | done | README, release notes, roadmap, registers and handover updated in the pull request |
+| K3 | Release preparation | done | README, release notes, roadmap, registers and handover updated in the pull request. **The rehearsal was missed**: [deviation](PUBLICATION_EVIDENCE.md#deviations-from-the-process) |
 | K4 | Publication | done | [Evidence](PUBLICATION_EVIDENCE.md) |
 | K5 | Final report on the publication | done | Given to the owner on 31 December 2026; its figures: [evidence](PUBLICATION_EVIDENCE.md) |
 | C1-30 | Overhead Dumbbell Lunge picture corrected | done | [Artwork](ARTWORK.md) |

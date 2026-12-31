@@ -26,6 +26,26 @@ Choose the lowest safe tier based on actual impact, **not prompt length**. Escal
 6. **Finish:** owner-authorised release → green applicable source-bound checks → merge PR → verify equivalence and outstanding release-specific checks → verify version-matched published APK and SHA-256. Ordinary documentation/wording work does **not** require a release unless explicitly requested.
 7. **Resume efficiently:** if interrupted, record changed files, the smallest next action, pending targeted tests, and *which* completed results are still valid. The one-line resume prompt stays `Read CONTINUE_CODEX.md and continue from the current repo state`.
 
+## Before a pull request is marked ready
+
+A ready pull request starts every check, on Linux and Mac. A minute with this list comes first. It is read by the agent; no script or job belongs to it (owner, 31 December 2026).
+
+- [ ] Every checkpoint of the brief that belongs in the pull request is built. No known fault or correction is waiting.
+- [ ] `scripts/before-full-run.sh` passed on this exact source. Tests of changed pages were run here where a computer can run them.
+- [ ] `RECONCILIATION.md` has a state and a proof for every line, except what only the full run or publication can give. It has a line for the **rehearsal**.
+- [ ] Release notes, version, registers and handover are written, so that no later commit is needed for them.
+- [ ] `main` is merged into the branch. Nothing is uncommitted.
+
+**Then in this order, because it decides what GitHub starts:**
+
+1. The last pushed commit still has `[skip ci]`. Mark the pull request ready. Nothing starts.
+2. Look that GitHub no longer shows it as a draft.
+3. Push the release candidate as a commit **without** `[skip ci]`. One full run starts.
+
+Any ordinary push to a draft starts the shorter draft check, which a full run repeats. In 0.43 the candidate was pushed three seconds *before* the pull request was marked ready: 146 minutes.
+
+**Before each later push to a ready pull request:** collect the corrections of the whole run first. Documents alone go with `[skip ci]`, and never as the last commit before the gate.
+
 ## Real-storage journeys (permanent, 0.34.1)
 
 Significant new functionality adds a journey with real production persistence to `CriticalJourneysTest`; see AGENTS.md. Stand-ins are for speed and rare errors, never the
@@ -108,7 +128,7 @@ from the published app, package contents, sizes, checksums and the live download
 1. Merge `main` into the branch first. If `main` moved in a way that matters, everything is built again.
 2. Let the ready pull request pass. A later commit that changes only documents or screenshots is fine, also before the picture commit has arrived.
    The gate's line "Release pictures" must be passed or not needed. Pull before you go on: the pictures come as a commit of their own.
-3. Run the rehearsal: start **Shared Android and iOS checks** on the branch with `rehearse_promotion`. It makes the real decision
+3. Run the rehearsal and write its run number in `RECONCILIATION.md`; without it, do not merge. Start **Shared Android and iOS checks** on the branch with `rehearse_promotion`. It makes the real decision
    and publishes nothing.
 4. Merge with a clean title and no CI-skip marker.
 

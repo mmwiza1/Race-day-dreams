@@ -12,6 +12,10 @@ Last changed: 31 December 2026, for 0.43.0-test1 / 61.
 | **OUT-02** | **iPhone run charts were never seen.** The pictures show the headings of Pace, Heart rate and Elevation; the charts are below the edge. Nor is there a picture of the route in pace colours or of the Dream Route card. Shared tests pass **In 0.41:** the three iPhone charts were seen in light and read right (run 52769785122). A recorded route, plain and by pace, and a chart in dark were seen in run 52805290872. The pace chart at the largest text reads right (run 52827311827). **Still not seen: the Dream Route card on iPhone** (off until chosen in Settings; 0.41 did not change it). `k041-route.txt` is ready for it; no session is started for this one picture | Low | The next ordinary iPhone run | Pictures of the three charts, a recorded route by pace and the Dream Route card, in light, dark and largest text; one chart touched and read |
 | **OUT-04** | The recorded GPS run was tried on an earlier 0.40 build (run 52650596077), not on the published file | Low | A real phone | Phone checks C1 and C2 on the published app |
 | **OUT-09** | **Large backups are only partly solved (rest of C1-20).** Memory still grows with the history, and 128 MB is the limit. Saved training is not at risk. The Android button was corrected in 0.43: it copies the finished file in blocks. [Details](../exercise-wiki-0.43/BACKUP.md) | Low | Looked at again with every change to storage or backup and in every campaign, not only when a real history comes near the limit | Memory no longer grows with the history and the 128 MB ceiling is gone, or the owner accepts it. One large backup is made and restored on a real phone |
+| **OUT-10** | **The whole muscle map in an Android article was never in one picture.** Its parts were seen. [Details](../exercise-wiki-0.43/PICTURES.md#not-seen) | Low | The next ordinary Android 15 run or campaign 002 | One picture of the article shows the complete map and its colour key |
+| **OUT-11** | **The Wiki on iPhone with large text was never seen**, nor its equipment filter and a search by name | Low | The next ordinary iPhone run or campaign 002 | Wiki home, an article and the results read at the largest text size, nothing cut off |
+| **OUT-12** | **The Wiki on a tablet was never seen** | Low | The next ordinary run with a wide screen or campaign 002 | Wiki home and an article read on a wide screen, on Android and iPad |
+| **OUT-13** | **An Android 9 test failed once with a disk error** (`CoachCompletionStateTest`, run 52973529455) and passed when repeated. Probably a late reader after the data was deleted, **not proven. Not resolved.** [What is known](../exercise-wiki-0.43/ASSURANCE.md#the-release-run). Belongs to REL-03 | Unknown | Watched in every Android 9 run | The cause is shown and corrected, with a test that failed before. Passing again is not enough |
 | **OUT-05** | Reading a long plan with VoiceOver (C1-34). The cause is guarded and tested, but not tried on a real iPhone | High if it fails | A real iPhone | Phone check I7, ten times without closing |
 
 ## Only a real phone can answer
@@ -21,14 +25,19 @@ Last changed: 31 December 2026, for 0.43.0-test1 / 61.
 | **REL-01** | Health Connect, Samsung Health and Apple Health with real data | [Checklist](campaign-001/DEVICE_CHECKLIST.md) A2 to A7, I8 |
 | **G1 to G10** | Gym workouts from a real watch (0.42). Tested only with invented records. The owner will try them with a Galaxy Watch during normal gym use (31 December 2026) | [Checklist](campaign-001/DEVICE_CHECKLIST.md#d2-gym-workouts-from-the-watch) D2 |
 | **REL-02** | Timers, notifications, widgets, battery, long recordings. From 0.41 also the get-ready, exercise and block timers: sound, vibration and locked screen | Checklist A8 to A13, B, C, D, I3 to I5; the timer checks are added with 0.41 |
-| **REL-04** | **GPS recording, normally and while saving power. Required before any public release**, see below | Checklist C1 to C8 on Android; I4, I9 and I10 on iPhone |
+| **REL-04** | **GPS recording, [issue #54](https://github.com/mmwiza1/Race-day-dreams/issues/54), normally and while saving power. Required before any public release**, see below | Checklist C1 to C8 on Android; I4, I9 and I10 on iPhone |
+| **REL-05** | TalkBack and VoiceOver in the Exercise Wiki: articles, muscle map, search and filters. Only labels and order were tested by computer | Read from start to end with each, on a real phone |
 | | Restoring a whole history on iPhone | Checklist I6 |
 
 ## Planned work
 
 The findings of campaign 001 that remain are listed once, with their release, in the [roadmap](../reliability-0.40/ROADMAP.md#findings-left-after-040). REL-03, tests that fail now and then, is watched at every release. In 0.43: one Android 9 test, a disk error right after its data was deleted, [cause not proven](../exercise-wiki-0.43/ASSURANCE.md#the-release-run).
 
-**Moved past 0.42 by the owner on 30 December 2026:** C1-09, known security notices in tools that only run on build machines, waits for a build tool update of its own.
+**Moved past 0.42 by the owner on 30 December 2026:** C1-09, known security notices in tools that only run on build machines, waits for a build tool update of its own. Confirmed again on 31 December 2026.
+
+**The words of the Exercise Wiki** have not been reviewed by a qualified coach. That is a [part of campaign 002](CAMPAIGN_002.md).
+
+OUT-10 to OUT-13 start no run of their own (owner, 31 December 2026).
 
 ## Being watched
 

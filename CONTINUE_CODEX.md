@@ -24,7 +24,8 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 - Published and verified on 31 December 2026: PR #137, `dbe45482e`. Evidence: `docs/exercise-wiki-0.43/PUBLICATION_EVIDENCE.md`. Articles for all 517 exercises, search by ability, six exercises, the Android backup button. Database 28, backup 21.
 - Open: `docs/assurance/OUTSTANDING.md`, first the owner's watch check (G1 to G10).
 - **Do not begin 0.44 without the owner's brief.** It needs its own `RECONCILIATION.md`, which the gate reads. The next update test starts from 0.43.0.
-- After a push, wait until GitHub shows the new commit before marking a pull request ready: too early cost 146 machine minutes in 0.43.
+- Before a pull request is marked ready, go through [the list](docs/DEVELOPMENT_WORKFLOW.md#before-a-pull-request-is-marked-ready). Mark it ready first, then push the candidate. The rehearsal, missed in 0.43, is a line of `RECONCILIATION.md`.
+- Codex PR #136 is integrated and closed: `docs/exercise-artwork/wiki-043/ORIGIN.md`. Decided for the next campaign: `docs/assurance/CAMPAIGN_002.md`.
 
 ## Previous checkpoint — 0.42.0-test1 / 60 published
 
