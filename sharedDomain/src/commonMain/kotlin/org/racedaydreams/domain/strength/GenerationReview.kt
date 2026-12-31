@@ -137,7 +137,8 @@ internal object GenerationReview {
             PreparationCatalogue026.ids().associateWith {
                 "Preparation and conditioning are kept out of automatic strength slots."
             } +
-            GenerationReview0311.retained
+            GenerationReview0311.retained +
+            CatalogueAdditions043.retained
 
     /** Mobility and stretching entries are never generated as strength work (Part 7C policy). */
     fun excluded(id: String?): Boolean {
@@ -148,6 +149,7 @@ internal object GenerationReview {
             id in CatalogueAdditions025.ids() ||
             id in MobilityCatalogue025.ids() ||
             id in PreparationCatalogue026.ids() ||
-            id in CatalogueAdditions0311.ids()
+            id in CatalogueAdditions0311.ids() ||
+            id in CatalogueAdditions043.ids()
     }
 }

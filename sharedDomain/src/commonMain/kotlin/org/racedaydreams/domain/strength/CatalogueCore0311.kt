@@ -127,7 +127,7 @@ internal object CatalogueCore0311 {
                     ),
                     listOf("Keep knees tracking over toes.", "Stay braced while you pause."),
                     listOf(
-                        "Bouncing or forcing the knees far outward.",
+                        "Letting the loop roll, or forcing the knees far outward.",
                         "Bouncing out of the bottom.",
                     ),
                     "Inhale down and exhale as you stand.",

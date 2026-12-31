@@ -41,6 +41,8 @@ fun SharedExerciseDetail(
     /** 0.41: adds or removes a name of the athlete's own; null hides them. */
     onAddName: ((String, String) -> Unit)? = null,
     onRemoveName: (String, String) -> Unit = { _, _ -> },
+    /** 0.43: opens another exercise's article as its own page; Back returns here. */
+    openExercise: ((String) -> Unit)? = null,
 ) {
     val e = state.exercises.firstOrNull { it.id() == id } ?: return
     var section by
@@ -93,31 +95,25 @@ fun SharedExerciseDetail(
             }
         }
         CoachSectionTabs(exerciseSections, section) { section = it }
-        if (section == "Overview")
-            org.racedaydreams.coach.strength.ExerciseExclusionControl(
-                e.name(),
-                state.exerciseExclusions.any { it.exerciseId() == e.id() },
-                state.busy,
-            ) {
-                onExclusion(e.id(), it)
-            }
         when (section) {
             "Overview" -> {
-                // UX26-017: what the movement is, at a glance, before the reference details.
-                val picture = illustration?.invoke(e.id())
-                val instructions = ExerciseInstructionCatalog.find(e.id())
-                picture?.invoke()
-                if (instructions != null || picture != null) {
-                    instructions?.let {
-                        Text(it.overview(), style = MaterialTheme.typography.bodyLarge)
-                    }
-                    // Outlined: Favourite stays the screen's one filled action.
-                    OutlinedButton(
-                        onClick = { section = "How to do it" },
+                // UX26-017: what the movement is, at a glance; 0.43: then the whole article.
+                ExerciseArticle(e.id(), illustration?.invoke(e.id()), openExercise)
+                if (sessions.isNotEmpty())
+                // Outlined: Favourite stays the screen's one filled action.
+                OutlinedButton(
+                        onClick = { section = "History" },
                         modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
                     ) {
-                        Text("Steps, muscles and tips")
+                        Text("Your history with this exercise")
                     }
+                SectionLabel("Your choices", Glyph.SETTINGS, ChartHue.TEAL)
+                org.racedaydreams.coach.strength.ExerciseExclusionControl(
+                    e.name(),
+                    state.exerciseExclusions.any { it.exerciseId() == e.id() },
+                    state.busy,
+                ) {
+                    onExclusion(e.id(), it)
                 }
                 Panel {
                     Text(
@@ -197,7 +193,16 @@ fun SharedExerciseDetail(
                     }
                 }
             }
-            "How to do it" -> technique(e.id())
+            "How to do it" -> {
+                technique(e.id())
+                if (ExerciseInstructionCatalog.find(e.id()) != null)
+                    OutlinedButton(
+                        onClick = { section = "Overview" },
+                        modifier = Modifier.fillMaxWidth().heightIn(min = CoachSpace.Touch),
+                    ) {
+                        Text("Read the full article")
+                    }
+            }
             "History" -> {
                 if (sessions.isEmpty())
                     Text(

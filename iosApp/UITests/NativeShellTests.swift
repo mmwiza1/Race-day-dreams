@@ -175,6 +175,80 @@ final class NativeShellTests: XCTestCase {
         XCTAssertTrue(app.navigationBars["Settings"].exists)
     }
 
+    /// 0.43: the Exercise Wiki from Settings, in light, dark and by a wish, with its article.
+    func testExerciseWikiFromSettingsLight() { exerciseWiki(appearance: "light") }
+
+    func testExerciseWikiFromSettingsDark() { exerciseWiki(appearance: "dark") }
+
+    private func exerciseWiki(appearance: String) {
+        let app = freshApp(appearance: appearance)
+        selectTab("Progress", in: app)
+        XCTAssertTrue(control("No runs yet", in: app).waitForExistence(timeout: 15))
+        tapBarButton("Settings", in: app)
+        XCTAssertTrue(app.navigationBars["Settings"].waitForExistence(timeout: 15))
+        let entry = labelled("Exercise Wiki", in: app)
+        XCTAssertTrue(entry.waitForExistence(timeout: 15))
+        XCTAssertTrue(tapVisible(entry, in: app))
+        XCTAssertTrue(control("What would you like to improve?", in: app).waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-wiki-home-\(appearance)", app)
+        tap("Improve my balance", in: app)
+        XCTAssertTrue(labelled("Exercises mainly for this come first", in: app).waitForExistence(timeout: 15))
+        settle()
+        attachScreenshot("ios-wiki-capability-\(appearance)", app)
+        let row = labelled("Bird Dog", in: app)
+        XCTAssertTrue(row.waitForExistence(timeout: 15))
+        XCTAssertTrue(tapVisible(row, in: app))
+        XCTAssertTrue(control("What it is for", in: app).waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-wiki-article-\(appearance)", app)
+        for (heading, name) in [
+            ("Muscles worked", "muscles"), ("Step by step", "technique"),
+            ("Mistakes and how to put them right", "mistakes"), ("Easier and harder", "related"),
+        ] {
+            let part = control(heading, in: app)
+            for _ in 0..<10 where !(isVisible(part, in: app) && part.frame.minY < app.frame.height * 0.45) {
+                scrollOn(app)
+                settle()
+            }
+            XCTAssertTrue(part.exists, "No \(heading)")
+            attachScreenshot("ios-wiki-\(name)-\(appearance)", app)
+        }
+        // One article leads to another; Back returns to the first, and then to the same answers.
+        let harder = labelled("Harder: ", in: app)
+        XCTAssertTrue(harder.waitForExistence(timeout: 10))
+        XCTAssertTrue(tapVisible(harder, in: app))
+        settle()
+        attachScreenshot("ios-wiki-linked-\(appearance)", app)
+        app.navigationBars["Exercise"].buttons.element(boundBy: 0).tap()
+        settle()
+        XCTAssertTrue(control("Easier and harder", in: app).waitForExistence(timeout: 15))
+        app.navigationBars["Exercise"].buttons.element(boundBy: 0).tap()
+        XCTAssertTrue(labelled("Exercises mainly for this come first", in: app).waitForExistence(timeout: 15))
+    }
+
+    /// OUT-08: an imported gym workout on the iPhone, from the history to its page.
+    func testAnImportedWorkoutIsListedAndOpens() {
+        let app = freshApp(importing: true)
+        selectTab("Strength", in: app)
+        tap("Workout history", in: app)
+        let row = labelled("Circuit training", in: app)
+        XCTAssertTrue(row.waitForExistence(timeout: 30), "Not listed: \(app.debugDescription.prefix(6000))")
+        settle()
+        attachScreenshot("ios-imported-history", app)
+        XCTAssertTrue(tapVisible(row, in: app))
+        XCTAssertTrue(control("Total calories", in: app).waitForExistence(timeout: 20))
+        settle()
+        attachScreenshot("ios-imported-workout", app)
+        scrollOn(app)
+        settle()
+        attachScreenshot("ios-imported-workout-lower", app)
+    }
+
+    private func labelled(_ part: String, in app: XCUIApplication) -> XCUIElement {
+        app.descendants(matching: .any).matching(NSPredicate(format: "label CONTAINS %@", part)).firstMatch
+    }
+
     func testRecordingMinimisesAndReturnsToTheSameRunLight() {
         minimiseAndReturn(appearance: "light")
     }
@@ -892,7 +966,8 @@ final class NativeShellTests: XCTestCase {
         appearance: String = "light",
         reminder: String? = nil,
         returnControl: String? = nil,
-        backup: String? = nil
+        backup: String? = nil,
+        importing: Bool = false
     ) -> XCUIApplication {
         let app = XCUIApplication()
         app.launchEnvironment["RDD_UI_TEST_DATABASE"] = "uitest-\(UUID().uuidString).sqlite"
@@ -900,6 +975,7 @@ final class NativeShellTests: XCTestCase {
         if let reminder { app.launchEnvironment["RDD_UI_TEST_REMINDER"] = reminder }
         if let returnControl { app.launchEnvironment["RDD_UI_TEST_RETURN_CONTROL"] = returnControl }
         if let backup { app.launchEnvironment["RDD_UI_TEST_BACKUP"] = backup }
+        if importing { app.launchEnvironment["RDD_UI_TEST_IMPORT"] = "1" }
         if resettingLocation { app.resetAuthorizationStatus(for: .location) }
         app.launch()
         XCTAssertTrue(

@@ -105,9 +105,12 @@ object ExerciseAnalytics {
     private fun variantOf(fact: StrengthSetFacts.SetFact): Triple<String, String?, Boolean> {
         val id = fact.exercise.id()
         if (ExerciseConfigurations.of(id).isNotEmpty()) {
-            val configuration =
-                fact.configuration?.takeIf { ExerciseConfigurations.find(id, it) != null }
-            return Triple(configuration ?: NOT_RECORDED, configuration, false)
+            val found = ExerciseConfigurations.find(id, fact.configuration)
+            return Triple(
+                found?.id ?: NOT_RECORDED,
+                ExerciseConfigurations.stored(id, found?.id),
+                false,
+            )
         }
         fact.set.measures()?.assistance?.let {
             return Triple(HELP + it.identity().words(), null, false)
@@ -135,7 +138,11 @@ object ExerciseAnalytics {
         }
 
     private fun matches(key: StrengthRecords.Key, variant: Variant): Boolean {
-        if (variant.configuration != null || variant.id == NOT_RECORDED)
+        if (
+            variant.configuration != null ||
+                variant.id == NOT_RECORDED ||
+                ExerciseConfigurations.of(key.exerciseId()).any { it.id == variant.id }
+        )
             return key.configuration() == variant.configuration
         val help = key.assistance()?.let { HELP + it.words() }
         if (help != null || variant.id.startsWith(HELP)) return help == variant.id
@@ -170,7 +177,10 @@ object ExerciseAnalytics {
             else -> {}
         }
         if (exercise.measurement().usesLoad()) {
-            val configuration = variant?.configuration?.let { ExerciseConfigurations.find(id, it) }
+            val configuration =
+                variant?.let { shown ->
+                    ExerciseConfigurations.of(id).firstOrNull { it.id == shown.id }
+                }
             out +=
                 when {
                     variant?.asRecorded == true ->

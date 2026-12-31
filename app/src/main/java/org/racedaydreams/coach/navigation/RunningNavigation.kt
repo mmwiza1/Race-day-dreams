@@ -35,7 +35,7 @@ fun NavGraphBuilder.runningGraph(
         RunNowScreen(
             readState(),
             model.preparation,
-            { nav.navigate("exercise/${Uri.encode(it)}") },
+            { nav.navigate(exerciseGuideRoute(it)) },
             treadmill = {
                 AndroidTreadmillEntry(model, null, null, startOpen = true) {
                     nav.openSavedActivity("run-now", it)
@@ -75,7 +75,7 @@ fun NavGraphBuilder.runningGraph(
             { nav.navigate("progress/pbs") },
             { r -> nav.navigate("routine/$r") },
             model.preparation,
-            { nav.navigate("exercise/${Uri.encode(it)}") },
+            { nav.navigate(exerciseGuideRoute(it)) },
             d.arguments?.getString("id"),
             { nav.navigate("races") { launchSingleTop = true } },
             org.racedaydreams.coach.hyrox.HyroxActions(
@@ -83,7 +83,7 @@ fun NavGraphBuilder.runningGraph(
                     gymModel().review(workout, refused) { nav.navigate("gym-workout-builder") }
                 },
                 save = { race, saved, failed -> model.runningPlan.saveRace(race, saved, failed) },
-                openExercise = { nav.navigate("exercise/${Uri.encode(it)}") },
+                openExercise = { nav.navigate(exerciseGuideRoute(it)) },
             ),
         )
     }
@@ -186,7 +186,7 @@ fun NavGraphBuilder.runningGraph(
             { nav.navigate("activity/${Uri.encode(it)}") },
             { v, w -> nav.navigate("execute/${Uri.encode(v)}/${Uri.encode(w)}") },
             { r, w -> nav.navigate("routine/$r?related=${Uri.encode(w?:"")}") },
-            { nav.navigate("exercise/${Uri.encode(it)}") },
+            { nav.navigate(exerciseGuideRoute(it)) },
         )
     }
 

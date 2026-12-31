@@ -3785,7 +3785,7 @@ internal object CatalogueFunctional0311 {
                     ),
                     listOf("Keep your shoulders level.", "Grow tall before each knee lift."),
                     listOf("Leaning away from the weight.", "Swinging the weight."),
-                    Breathing.CARRY,
+                    Breathing.MARCH,
                     null,
                     setOf(MuscleRegion.FOREARM_FLEXORS, MuscleRegion.OBLIQUES),
                     setOf(

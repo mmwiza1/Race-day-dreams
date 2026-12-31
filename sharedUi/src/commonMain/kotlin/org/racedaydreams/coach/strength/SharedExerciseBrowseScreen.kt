@@ -68,8 +68,10 @@ import org.racedaydreams.domain.strength.CustomStrengthExercise
 import org.racedaydreams.domain.strength.ExerciseCatalog
 import org.racedaydreams.domain.strength.ExerciseMetadata
 import org.racedaydreams.domain.strength.ExerciseMetadataCatalog
-import org.racedaydreams.domain.strength.ExerciseSearch
 import org.racedaydreams.domain.strength.StrengthExercise
+import org.racedaydreams.domain.strength.lessons.ExerciseLessons
+import org.racedaydreams.domain.strength.lessons.SportUse
+import org.racedaydreams.domain.strength.lessons.TrainingBenefit
 
 /** Browse static metadata; historical exercise definitions and programming rules are untouched. */
 @Composable
@@ -90,6 +92,8 @@ fun SharedExerciseBrowseScreen(
     var area by rememberSaveable { mutableStateOf<String?>(null) }
     var role by rememberSaveable { mutableStateOf<String?>(null) }
     var equipment by rememberSaveable { mutableStateOf<String?>(null) }
+    var benefit by rememberSaveable { mutableStateOf<String?>(null) }
+    var sport by rememberSaveable { mutableStateOf<String?>(null) }
     var showArchived by rememberSaveable { mutableStateOf(false) }
     var custom by rememberSaveable { mutableStateOf(false) }
     var refineSearch by rememberSaveable { mutableStateOf(false) }
@@ -173,7 +177,8 @@ fun SharedExerciseBrowseScreen(
                 .take(12)
                 .toSet()
         }
-    val advancedMetadataFilter = area != null || role != null || equipment != null
+    val advancedMetadataFilter =
+        area != null || role != null || equipment != null || benefit != null || sport != null
     val metadataFilter = advancedMetadataFilter || quickCategory != "All"
     val found =
         remember(
@@ -191,61 +196,73 @@ fun SharedExerciseBrowseScreen(
             area,
             role,
             equipment,
+            benefit,
+            sport,
             relevant,
             customMetadata,
         ) {
-            ExerciseSearch.find(
-                    ExerciseCatalog.selectable(state.exercises, favourites + recent + programmed),
-                    query,
-                    favourites,
-                    recent,
-                    if (showArchived || shortcut == "Excluded") emptySet() else archived,
-                    state.exerciseNames,
-                )
-                .only { exercise ->
-                    val id = exercise.id()
-                    val personal =
-                        when (shortcut) {
-                            "Excluded" -> id in excluded
-                            "Favourites" -> id in favourites
-                            "Recent" -> id in recent
-                            "In my programme" -> id in programmed
-                            "For you" ->
-                                query.isNotBlank() ||
-                                    (id !in excluded && (metadataFilter || id in relevant))
-                            else -> true
-                        }
-                    val metadata = ExerciseMetadataCatalog.find(id)
-                    val custom = customMetadata[id]
-                    val exerciseAreas =
-                        metadata?.primaryAreas()
-                            ?: custom?.let { setOf(it.bodyArea()) }
-                            ?: emptySet()
-                    val exerciseRoles =
-                        metadata?.roles() ?: custom?.let { setOf(it.role()) } ?: emptySet()
-                    val requirements = metadata?.equipment() ?: custom?.equipment()
-                    personal &&
-                        libraryCategoryMatches(quickCategory, exerciseAreas, exerciseRoles) &&
-                        (area == null || exerciseAreas.any { it.name == area }) &&
-                        (role == null || exerciseRoles.any { it.name == role }) &&
-                        (equipment == null ||
-                            requirements != null &&
-                                when (equipment) {
-                                    "BODYWEIGHT" -> requirements.equipmentFree()
-                                    "Q_ROPE" ->
-                                        requirements.alternatives().any {
-                                            ExerciseMetadata.Equipment.Q_ROPE in it
-                                        }
-                                    "ENDLESS_ROPE_MACHINE" ->
-                                        requirements.alternatives().any {
-                                            ExerciseMetadata.Equipment.ENDLESS_ROPE_MACHINE in it
-                                        }
-                                    else ->
-                                        requirements.alternatives().any { setup ->
-                                            setup.any { it.group().name == equipment }
-                                        }
-                                })
-                }
+            val selectable =
+                ExerciseCatalog.selectable(state.exercises, favourites + recent + programmed)
+            val hidden =
+                if (showArchived || shortcut == "Excluded") emptySet<String>() else archived
+            val keep: (StrengthExercise) -> Boolean = { exercise ->
+                val id = exercise.id()
+                val personal =
+                    when (shortcut) {
+                        "Excluded" -> id in excluded
+                        "Favourites" -> id in favourites
+                        "Recent" -> id in recent
+                        "In my programme" -> id in programmed
+                        "For you" ->
+                            query.isNotBlank() ||
+                                (id !in excluded && (metadataFilter || id in relevant))
+                        else -> true
+                    }
+                val metadata = ExerciseMetadataCatalog.find(id)
+                val custom = customMetadata[id]
+                val exerciseAreas =
+                    metadata?.primaryAreas() ?: custom?.let { setOf(it.bodyArea()) } ?: emptySet()
+                val exerciseRoles =
+                    metadata?.roles() ?: custom?.let { setOf(it.role()) } ?: emptySet()
+                val requirements = metadata?.equipment() ?: custom?.equipment()
+                personal &&
+                    libraryCategoryMatches(quickCategory, exerciseAreas, exerciseRoles) &&
+                    (benefit == null ||
+                        ExerciseLessons.find(id)?.develops(TrainingBenefit.valueOf(benefit!!)) ==
+                            true) &&
+                    (sport == null ||
+                        ExerciseLessons.find(id)?.sports?.containsKey(SportUse.valueOf(sport!!)) ==
+                            true) &&
+                    (area == null || exerciseAreas.any { it.name == area }) &&
+                    (role == null || exerciseRoles.any { it.name == role }) &&
+                    (equipment == null ||
+                        requirements != null &&
+                            when (equipment) {
+                                "BODYWEIGHT" -> requirements.equipmentFree()
+                                "Q_ROPE" ->
+                                    requirements.alternatives().any {
+                                        ExerciseMetadata.Equipment.Q_ROPE in it
+                                    }
+                                "ENDLESS_ROPE_MACHINE" ->
+                                    requirements.alternatives().any {
+                                        ExerciseMetadata.Equipment.ENDLESS_ROPE_MACHINE in it
+                                    }
+                                else ->
+                                    requirements.alternatives().any { setup ->
+                                        setup.any { it.group().name == equipment }
+                                    }
+                            })
+            }
+            WikiFound.of(
+                selectable,
+                query,
+                favourites,
+                recent,
+                hidden,
+                state.exerciseNames,
+                benefit,
+                keep,
+            )
         }
     val hasFilters = shortcut != "For you" || query.isNotBlank() || metadataFilter || showArchived
 
@@ -270,8 +287,8 @@ fun SharedExerciseBrowseScreen(
             ScreenHeader(
                 discipline = Discipline.STRENGTH,
                 glyph = if (shortcut == "Excluded") Glyph.LIST else Glyph.DUMBBELL,
-                eyebrow = "Strength exercises",
-                title = if (shortcut == "Excluded") "Excluded exercises" else "Exercise Library",
+                eyebrow = "What, how, why and when",
+                title = if (shortcut == "Excluded") "Excluded exercises" else "Exercise Wiki",
             ) {
                 IconButton(
                     onClick = {
@@ -370,6 +387,20 @@ fun SharedExerciseBrowseScreen(
                             modifier = Modifier.heightIn(min = 48.dp),
                         )
                     }
+                    benefit?.let { selected ->
+                        CoachFilterChip(
+                            selected = true,
+                            onClick = { benefit = null },
+                            label = { Text("${TrainingBenefit.valueOf(selected).label} · clear") },
+                        )
+                    }
+                    sport?.let { selected ->
+                        CoachFilterChip(
+                            selected = true,
+                            onClick = { sport = null },
+                            label = { Text("${SportUse.valueOf(selected).label} · clear") },
+                        )
+                    }
                     equipment?.let { selected ->
                         CoachFilterChip(
                             selected = true,
@@ -408,6 +439,8 @@ fun SharedExerciseBrowseScreen(
                                         area = null
                                         role = null
                                         equipment = null
+                                        benefit = null
+                                        sport = null
                                     }
                                 },
                                 label = { Text(value) },
@@ -443,18 +476,47 @@ fun SharedExerciseBrowseScreen(
                             horizontalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
                             verticalArrangement = Arrangement.spacedBy(CoachSpace.Chip),
                         ) {
-                            listOf("Body area", "Movement", "Equipment").forEach { value ->
-                                CoachFilterChip(
-                                    selected = category == value,
-                                    onClick = { category = if (category == value) null else value },
-                                    label = { Text(value) },
-                                    modifier =
-                                        Modifier.heightIn(min = 48.dp)
-                                            .testTag("exercise-browse-$value"),
-                                )
-                            }
+                            listOf("Benefit", "Body area", "Movement", "Equipment", "Sport")
+                                .forEach { value ->
+                                    CoachFilterChip(
+                                        selected = category == value,
+                                        onClick = {
+                                            category = if (category == value) null else value
+                                        },
+                                        label = { Text(value) },
+                                        modifier =
+                                            Modifier.heightIn(min = 48.dp)
+                                                .testTag("exercise-browse-$value"),
+                                    )
+                                }
                         }
                         when (category) {
+                            "Benefit" -> {
+                                Text(
+                                    "What the exercise develops. Those it is mainly for come first.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                WikiChoices(
+                                    TrainingBenefit.entries.map { it.name to it.label },
+                                    benefit,
+                                    "exercise-benefit",
+                                ) {
+                                    benefit = it
+                                }
+                            }
+                            "Sport" -> {
+                                Text(
+                                    "Exercises whose article explains their use for this sport.",
+                                    style = MaterialTheme.typography.bodySmall,
+                                )
+                                WikiChoices(
+                                    SportUse.entries.map { it.name to it.label },
+                                    sport,
+                                    "exercise-sport",
+                                ) {
+                                    sport = it
+                                }
+                            }
                             "Body area" -> {
                                 Text(
                                     "Primary involvement · broad training categories",
@@ -555,6 +617,8 @@ fun SharedExerciseBrowseScreen(
                         if (metadataFilter) {
                             Text(
                                 listOfNotNull(
+                                        benefit?.let { TrainingBenefit.valueOf(it).label },
+                                        sport?.let { SportUse.valueOf(it).label },
                                         area?.let { ExerciseMetadata.BodyArea.valueOf(it).label() },
                                         role?.let { ExerciseMetadata.Role.valueOf(it).label() },
                                         equipment?.let {
@@ -572,6 +636,8 @@ fun SharedExerciseBrowseScreen(
                                     area = null
                                     role = null
                                     equipment = null
+                                    benefit = null
+                                    sport = null
                                     quickCategory = "All"
                                 },
                                 modifier = Modifier.heightIn(min = 48.dp),
@@ -582,6 +648,19 @@ fun SharedExerciseBrowseScreen(
                     }
                 }
         }
+        if (query.isBlank() && shortcut == "For you" && !metadataFilter && !refineSearch)
+            item(key = "wiki-home") {
+                WikiHome(
+                    ask = {
+                        query = it
+                        focus.clearFocus()
+                    },
+                    browse = {
+                        category = it
+                        refineSearch = true
+                    },
+                )
+            }
         item(key = "result-summary") {
             Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
                 // Results are a labelled section: label outside, borderless rows below.
@@ -605,6 +684,8 @@ fun SharedExerciseBrowseScreen(
                             area = null
                             role = null
                             equipment = null
+                            benefit = null
+                            sport = null
                             quickCategory = "All"
                             showArchived = false
                             category = null
@@ -613,6 +694,22 @@ fun SharedExerciseBrowseScreen(
                     ) {
                         Text("Reset browsing")
                     }
+                found.understood?.let {
+                    Text(
+                        "$it. Exercises mainly for this come first, then those that also help.",
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        modifier = Modifier.testTag("wiki-understood"),
+                    )
+                }
+                found.offer?.let { offer ->
+                    TextButton(
+                        onClick = { query = "improve $query" },
+                        modifier = Modifier.heightIn(min = CoachSpace.Touch).testTag("wiki-offer"),
+                    ) {
+                        Text("Show what develops ${offer.lowercase()}")
+                    }
+                }
                 if (approximate)
                     Text(
                         "Nothing is spelled exactly like that. These names are close.",
@@ -632,7 +729,7 @@ fun SharedExerciseBrowseScreen(
                                 "In my programme" ->
                                     "No matching programme exercises. Create a gym programme or clear the current filters."
                                 else ->
-                                    "No matching exercises. Try another name, alias or category. Custom exercises without classified metadata can be found through search."
+                                    "No matching exercises. Try another name, a wish such as \"improve my balance\", or another category. Custom exercises without classified metadata can be found through search."
                             },
                     )
             }
@@ -688,15 +785,21 @@ fun SharedExerciseBrowseScreen(
                                 fontWeight = androidx.compose.ui.text.font.FontWeight.Bold,
                             )
                         Text(
-                            if (
-                                query.isNotBlank() ||
-                                    advancedMetadataFilter ||
-                                    refineSearch ||
-                                    customMetadata[exercise.id()] != null ||
-                                    ExerciseMetadataCatalog.find(exercise.id()) == null
-                            )
-                                exerciseBrowseContext(exercise, customMetadata[exercise.id()])
-                            else exerciseCompactContext(exercise),
+                            found.why[exercise.id()]
+                                ?: sport?.let {
+                                    ExerciseLessons.find(exercise.id())
+                                        ?.sports
+                                        ?.get(SportUse.valueOf(it))
+                                }
+                                ?: if (
+                                    query.isNotBlank() ||
+                                        advancedMetadataFilter ||
+                                        refineSearch ||
+                                        customMetadata[exercise.id()] != null ||
+                                        ExerciseMetadataCatalog.find(exercise.id()) == null
+                                )
+                                    exerciseBrowseContext(exercise, customMetadata[exercise.id()])
+                                else exerciseCompactContext(exercise),
                             style = MaterialTheme.typography.bodyMedium,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
@@ -743,7 +846,7 @@ fun SharedExerciseBrowseScreen(
                     Text("Explore all exercises")
                 }
             Text(
-                "Technique guides, history and PBs remain on each exercise page.",
+                "Reading an article never starts a workout or changes your plan. History and PBs are on each exercise page.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.padding(top = CoachSpace.Tiny),

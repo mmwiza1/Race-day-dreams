@@ -61,7 +61,11 @@ object StrengthGoalEvidence {
         if (fact.exercise.id() != target.exerciseId) return false
         if (!fact.working || !fact.recordEligible) return false
         if (!StrengthProgressionAdvisor.evidence(fact.exercise, set)) return false
-        if (fact.configuration != target.configuration) return false
+        if (
+            fact.configuration !=
+                ExerciseConfigurations.stored(target.exerciseId, target.configuration)
+        )
+            return false
         if (fact.countBasis == null) return false
         val catalogued = ExerciseCatalog.definition(target.exerciseId) != null
         if (

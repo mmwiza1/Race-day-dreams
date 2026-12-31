@@ -31,13 +31,16 @@ object Bands {
             "banded-clamshell" to mini,
             "banded-glute-bridge" to mini,
             "banded-pause-squat" to mini,
+            "banded-kettlebell-goblet-squat" to mini,
         )
 
     /** The kinds of band [id] can be done with; empty when it needs none. */
     @JvmStatic fun suiting(id: String): Set<Equipment> = kinds[id].orEmpty()
 
     /** True when a band is the resistance, so it is a stronger band that makes it harder. */
-    @JvmStatic fun resists(id: String): Boolean = id in kinds && id != "shoulder-pass-through"
+    @JvmStatic
+    fun resists(id: String): Boolean =
+        id in kinds && id != "shoulder-pass-through" && id != "banded-kettlebell-goblet-squat"
 
     /** Two sets were done with the same band, as far as the athlete said. */
     internal fun name(set: StrengthSession.SetEntry): String? =

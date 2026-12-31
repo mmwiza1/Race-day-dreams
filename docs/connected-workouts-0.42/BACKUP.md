@@ -2,6 +2,8 @@
 
 Checked again on 31 December 2026, after publication, because the owner asked whether the limit had only been raised. **Mostly fixed, not completely.**
 
+**Update, 0.43:** the Android button is corrected and [measured again](../exercise-wiki-0.43/BACKUP.md).
+
 ## What changed
 
 | | 0.41 | 0.42 |

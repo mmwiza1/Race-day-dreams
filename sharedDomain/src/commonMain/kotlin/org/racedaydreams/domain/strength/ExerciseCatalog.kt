@@ -2878,6 +2878,7 @@ object ExerciseCatalog {
         out.addAll(CatalogueAdditions025.entries.map { it.definition })
         out.addAll(PreparationCatalogue026.entries.map { it.definition })
         out.addAll(CatalogueAdditions0311.entries.map { it.definition })
+        out.addAll(CatalogueAdditions043.entries.map { it.definition })
         for ((id, names) in CatalogueAdditions0311.extraAliases) {
             val index = out.indexOfFirst { it.exercise().id() == id }
             val found = out[index]

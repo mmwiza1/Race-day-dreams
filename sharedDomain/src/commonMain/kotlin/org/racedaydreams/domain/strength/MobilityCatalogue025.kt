@@ -141,7 +141,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid forcing your front shin parallel with the mat or dropping your hips to one side.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -194,7 +194,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid pushing your knees down or rounding your back to fold farther.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -243,7 +243,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid pulling on the crossed knee or lifting the head off the mat.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -390,7 +390,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid locking the front knee or rounding your back towards the toes.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -439,7 +439,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid pulling hard on your foot or rounding the back to reach farther.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -541,7 +541,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid arching your lower back to come upright or driving the rear knee into a hard floor.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -643,7 +643,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid widening the knees beyond a comfortable range or letting the feet twist inward.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -840,7 +840,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid forcing your hips to your heels or pinning the shoulders down.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -889,7 +889,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid levering your crossed knee down or letting the opposite shoulder lift.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -938,7 +938,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid spreading your elbows or arching your lower back to lower your chest.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1036,7 +1036,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid forcing the knees wider with your elbows or rocking onto your toes.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1186,7 +1186,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid forcing your heels down at the expense of a long spine.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1235,7 +1235,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid straightening the back knee or lifting the rear heel.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1386,7 +1386,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid yanking the toes or pressing into a painful spot in the arch.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1633,7 +1633,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid shrugging the supported shoulder or turning so far that the front of the joint pinches.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1682,7 +1682,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid pulling the supported arm down or arching your lower back.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1786,7 +1786,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid shrugging the working shoulder or pulling on the elbow joint itself.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1835,7 +1835,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid pushing into shoulder pinching or rolling your torso forwards.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1933,7 +1933,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid bending the elbow or pulling sharply on the fingers.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -1982,7 +1982,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid twisting the forearm or levering the wrist into pain.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -2180,7 +2180,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid pulling your head down with the upper hand or raising the anchored shoulder.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",
@@ -2229,7 +2229,7 @@ internal object MobilityCatalogue025 {
                     ),
                     listOf(
                         "Avoid rotating your trunk or forcefully pulling your head.",
-                        "Reduce the range if the position makes it hard to breathe steadily.",
+                        "Going so far that you cannot breathe steadily.",
                     ),
                     "Breathe slowly and evenly as you hold the position.",
                     "Use a stable surface and work within a comfortable range.",

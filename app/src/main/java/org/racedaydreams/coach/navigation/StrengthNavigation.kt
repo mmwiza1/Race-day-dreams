@@ -130,7 +130,7 @@ fun NavGraphBuilder.strengthGraph(
     composable("gym-workout") {
         GymWorkoutScreen(
             gymModel(),
-            { nav.navigate("exercise/${Uri.encode(it)}") },
+            { nav.navigate(exerciseGuideRoute(it)) },
             { nav.navigate("routine/$it") },
         ) {
             model.refresh()
@@ -324,6 +324,7 @@ fun NavGraphBuilder.strengthGraph(
             id,
             customMetadata = authoring.customExercises[id],
             section = destination.arguments?.getString("section") ?: "Overview",
+            openExercise = { nav.navigate("exercise/${Uri.encode(it)}") },
         ) {
             nav.navigate("strength/source/${Uri.encode(it)}")
         }

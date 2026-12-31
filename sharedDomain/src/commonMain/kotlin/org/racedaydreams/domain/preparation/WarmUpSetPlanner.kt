@@ -83,7 +83,8 @@ object WarmUpSetPlanner {
         now: Instant,
     ): Pair<Double, StrengthSetFacts.LoadBasis>? {
         val configured = ExerciseConfigurations.of(exercise.id()).isNotEmpty()
-        if (configured && configuration == null) return null
+        if (configuration == null && ExerciseConfigurations.mustChoose(exercise.id())) return null
+        val stored = ExerciseConfigurations.stored(exercise.id(), configuration)
         val from = Instants.ofEpochSecond(now.getEpochSecond() - HISTORY_DAYS * 86400, 0)
         val sessions =
             history
@@ -102,7 +103,7 @@ object WarmUpSetPlanner {
                         it.set.reps() in 1..20 &&
                         (it.loadBasis == StrengthSetFacts.LoadBasis.TOTAL ||
                             it.loadBasis == StrengthSetFacts.LoadBasis.EACH_IMPLEMENT) &&
-                        (!configured || it.configuration == configuration)
+                        (!configured || it.configuration == stored)
                 }
             if (facts.size < 2) continue
             val basis = facts.first().loadBasis
@@ -118,11 +119,13 @@ object WarmUpSetPlanner {
             ExerciseMetadataCatalog.find(id)?.equipment()?.alternatives() ?: return false
         return alternatives.isNotEmpty() &&
             alternatives.all { set ->
-                set.any {
-                    it.group() == EquipmentGroup.RESISTANCE_BANDS ||
-                        it == Equipment.Q_ROPE ||
-                        it == Equipment.ENDLESS_ROPE_MACHINE
-                }
+                // A band around the knees does not make the kettlebell a band exercise.
+                Equipment.KETTLEBELLS !in set &&
+                    set.any {
+                        it.group() == EquipmentGroup.RESISTANCE_BANDS ||
+                            it == Equipment.Q_ROPE ||
+                            it == Equipment.ENDLESS_ROPE_MACHINE
+                    }
             }
     }
 
@@ -362,7 +365,9 @@ object WarmUpSetPlanner {
                 },
             )
         if (!numericCandidate(id)) return qualitative(qualitativeReason(exercise))
-        val configured = ExerciseConfigurations.of(id).isNotEmpty()
+        val configured =
+            ExerciseConfigurations.mustChoose(id) ||
+                ExerciseConfigurations.stored(id, configuration) != null
         if (configured && configuration == null)
             return qualitative(Qualitative.UNKNOWN_CONFIGURATION)
         val catalogueLoad = ExerciseConventions.load(id)

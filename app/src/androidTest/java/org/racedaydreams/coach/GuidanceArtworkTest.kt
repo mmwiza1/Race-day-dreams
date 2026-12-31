@@ -14,7 +14,6 @@ class GuidanceArtworkTest : AndroidTestCase() {
             "guide_diamond_push_up" to (506 to 318),
             "guide_oblique_crunch" to (506 to 318),
             "guide_floor_crunch" to (506 to 335),
-            "guide_plank_hip_dip" to (506 to 335),
             "guide_spiderman_crunch" to (506 to 335),
             "guide_forward_step_down" to (506 to 350),
             "guide_ski_erg" to (506 to 350),

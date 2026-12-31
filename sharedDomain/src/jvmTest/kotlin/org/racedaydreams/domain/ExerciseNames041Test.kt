@@ -95,9 +95,10 @@ class ExerciseNames041Test {
         val marches = find("kettlebell marches")
         assertEquals("suitcase-march", marches.rows.first().id())
         assertTrue(marches.rows.take(marches.named).any { it.id() == "overhead-march" })
-        // Two different exercises are near it, and neither is said to be it.
+        // 0.43: it is now an exercise itself; the two near it follow as related.
         val plate = find("plate squat thrust")
-        assertEquals(0, plate.named)
+        assertEquals("plate-squat-thrust", plate.rows.first().id())
+        assertEquals(1, plate.named)
         assertTrue(
             plate.rows.map { it.id() }.containsAll(listOf("squat-thrust", "plate-squat-to-press"))
         )

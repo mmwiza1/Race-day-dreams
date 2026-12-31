@@ -98,7 +98,14 @@ internal object ExerciseOtherNames {
             "dumbbell-overhead-extension" to
                 listOf("Overhead Triceps Extension", "Dumbbell Overhead Triceps Extension"),
             "bench-dip" to listOf("Triceps Bench Dip"),
-            "kettlebell-swing" to listOf("Russian Kettlebell Swing", "Russian Swing"),
+            "kettlebell-swing" to
+                listOf(
+                    "Russian Kettlebell Swing",
+                    "Russian Swing",
+                    // 0.43: a choice of equipment on this exercise, not another one.
+                    "Double Kettlebell Swing",
+                    "Two Kettlebell Swing",
+                ),
             "american-kettlebell-swing" to listOf("Overhead Kettlebell Swing"),
             "wall-ball" to listOf("Wall Ball Shot"),
             "devil-press" to listOf("Devil's Press"),

@@ -16,8 +16,7 @@ class CatalogueAdditions0311ContractTest {
     fun additionsAreAppendedAfterEveryEarlierIdentity() {
         val all = ExerciseCatalog.definitions().map { it.exercise().id() }
         assertEquals(134, ids.size)
-        assertEquals(ids.toList(), all.takeLast(134))
-        assertFalse("landmine-clean-press" in all, "Its picture was rejected, so it is deferred.")
+        assertEquals(ids.toList(), all.takeLast(134 + CatalogueAdditions043.ids().size).take(134))
     }
 
     @Test

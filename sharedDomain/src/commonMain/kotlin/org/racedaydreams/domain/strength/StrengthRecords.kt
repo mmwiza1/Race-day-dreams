@@ -356,7 +356,7 @@ object StrengthRecords {
     @JvmStatic
     fun qualifiers(key: Key): List<String> =
         listOfNotNull(
-            ExerciseConfigurations.find(key.exerciseId(), key.configuration())?.label,
+            key.configuration()?.let { ExerciseConfigurations.find(key.exerciseId(), it)?.label },
             when (key.loadBasis()) {
                 StrengthSetFacts.LoadBasis.EACH_IMPLEMENT ->
                     if (

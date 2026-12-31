@@ -102,7 +102,10 @@ object SetDetailsPolicy {
                 count,
                 load,
             )
-            .withConfiguration(equipment?.id ?: set.configuration())
+            .withConfiguration(
+                if (equipment != null) ExerciseConfigurations.stored(exerciseId, equipment.id)
+                else set.configuration()
+            )
     }
 
     /** Edits keep the recorded count, load and equipment unless the user changes a known choice. */
@@ -116,7 +119,10 @@ object SetDetailsPolicy {
         chosenLoad: ExerciseConventions.Load?,
         configuration: String?,
     ): StrengthSession.SetEntry {
-        if (configuration != original.configuration()) {
+        if (
+            ExerciseConfigurations.stored(exerciseId, configuration) !=
+                ExerciseConfigurations.stored(exerciseId, original.configuration())
+        ) {
             return stamp(exerciseId, replacement, setting, dropSet, chosenLoad, configuration)
         }
         val load =

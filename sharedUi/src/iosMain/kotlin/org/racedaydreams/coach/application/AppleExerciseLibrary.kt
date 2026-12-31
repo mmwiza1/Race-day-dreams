@@ -74,54 +74,58 @@ internal fun AppleExerciseLibrary(
                 // An exercise with its own page has the page's Back (UI-07).
                 if (id != initialExercise)
                     androidx.compose.material3.TextButton(onClick = { exerciseId = null }) {
-                        Text("Back to exercise library")
+                        Text("Back to the Exercise Wiki")
                     }
                 Box(Modifier.weight(1f)) {
                     if (state.exercises.none { it.id() == id }) Text("Exercise unavailable")
                     else
-                        SharedExerciseDetail(
-                            state,
-                            id,
-                            strength::exerciseChoice,
-                            strength::exerciseExclusion,
-                            strength::saveExercise,
-                            strength::deleteHistorical,
-                            openRecord ?: { sourceId = it },
-                            AppleCalendarDates::label,
-                            ::number,
-                            ::displaySet,
-                            initialSection =
-                                if (id == initialExercise) initialSection else "Overview",
-                            today = AppleCalendarDates.today(),
-                            asOf = org.racedaydreams.recording.AppleRecordingClock.now(),
-                            shortDate = AppleCalendarDates::label,
-                            technique = { exercise ->
-                                if (
-                                    !org.racedaydreams.coach.ConfigurableExerciseTechnique(
-                                        exercise,
-                                        false,
-                                    )
-                                ) {
-                                    val art = TechniqueIllustrations.forExercise(exercise)
-                                    SharedTechniqueContent(
-                                        TechniqueGuide.forExercise(exercise),
-                                        art?.phases(),
-                                        false,
-                                        exercise,
+                    // Each article starts at its top, also when one leads to another.
+                    key(id) {
+                            SharedExerciseDetail(
+                                state,
+                                id,
+                                strength::exerciseChoice,
+                                strength::exerciseExclusion,
+                                strength::saveExercise,
+                                strength::deleteHistorical,
+                                openRecord ?: { sourceId = it },
+                                AppleCalendarDates::label,
+                                ::number,
+                                ::displaySet,
+                                initialSection =
+                                    if (id == initialExercise) initialSection else "Overview",
+                                today = AppleCalendarDates.today(),
+                                asOf = org.racedaydreams.recording.AppleRecordingClock.now(),
+                                shortDate = AppleCalendarDates::label,
+                                technique = { exercise ->
+                                    if (
+                                        !org.racedaydreams.coach.ConfigurableExerciseTechnique(
+                                            exercise,
+                                            false,
+                                        )
                                     ) {
-                                        AppleGuidanceArtwork(art)
+                                        val art = TechniqueIllustrations.forExercise(exercise)
+                                        SharedTechniqueContent(
+                                            TechniqueGuide.forExercise(exercise),
+                                            art?.phases(),
+                                            false,
+                                            exercise,
+                                        ) {
+                                            AppleGuidanceArtwork(art)
+                                        }
                                     }
-                                }
-                            },
-                            customMetadata = metadata?.get(id),
-                            onAddName = strength::addExerciseName,
-                            onRemoveName = strength::removeExerciseName,
-                            illustration = { exercise ->
-                                TechniqueIllustrations.forExercise(exercise)?.let { art ->
-                                    { AppleGuidanceArtwork(art) }
-                                }
-                            },
-                        )
+                                },
+                                customMetadata = metadata?.get(id),
+                                onAddName = strength::addExerciseName,
+                                onRemoveName = strength::removeExerciseName,
+                                openExercise = open,
+                                illustration = { exercise ->
+                                    TechniqueIllustrations.forExercise(exercise)?.let { art ->
+                                        { AppleGuidanceArtwork(art) }
+                                    }
+                                },
+                            )
+                        }
                 }
             }
         }

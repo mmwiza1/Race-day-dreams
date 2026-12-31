@@ -160,6 +160,8 @@ class SharedExerciseDetailTest {
             .onNodeWithText("Custom exercise name")
             .performScrollTo()
             .performTextReplacement("Renamed row")
+        // The page moves while the keyboard opens; a tap in that moment misses the button.
+        androidx.test.espresso.Espresso.closeSoftKeyboard()
         compose.onNodeWithText("Save exercise name").performScrollTo().performClick()
         compose.runOnIdle {
             assertEquals(original.copy(name = "Renamed row"), saved.get())

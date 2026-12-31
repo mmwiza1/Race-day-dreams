@@ -219,6 +219,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_banded_kettlebell_goblet_squat.webp",
+      "bytes": 36754,
+      "sha256": "2f7ddf2c023351273ebc6da3866dff23357f6ab209161f057de2d140d2a379a9",
+      "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/banded_kettlebell_goblet_squat.png SHA-256 a824574cd6bf56e5038271fcebe3b7ff53d76bf505b2b717e70f4778d0226d7f. WebP quality 84.",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_banded_pallof_press.webp",
       "bytes": 20124,
       "sha256": "f2d5be77ee8b189e13323e0f8188f817d2407fa369057b06d7b9505cc8696108",
@@ -272,6 +279,13 @@
       "bytes": 66168,
       "sha256": "62e74724feb1ee216215aecd6b37b2dc3c25a22e2566636a5a65d8d387b70da2",
       "creation": "Original project image generation,23 October2026; reviewed before bundling",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_barbell_split_squat.webp",
+      "bytes": 46688,
+      "sha256": "ad4964a4ce27f0d07dbf1294707db8a42890b0ae623d78a2cded65b2fe3e1ccd",
+      "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/barbell_split_squat.png SHA-256 e4900120003cdf8c5516acb1152b4901aef12ef8868344119021b26dd221e134. WebP quality 84.",
       "licence": "MIT project contribution"
     },
     {
@@ -972,6 +986,20 @@
       "bytes": 40188,
       "sha256": "443cccfede23a9aceedd240c39741e3934f85e44db230b667c792f749bcc87fd",
       "creation": "Original project image generation using the approved 0.24 athlete reference. Author reviewed. Owner visual review pending. Preparation source: https://github.com/mmwiza1/Race-day-dreams/blob/a5e82f6fe20935e7ca27760680c39670363bd9de/docs/exercise-preparation-0.25/artwork/gym/guide_double_elevated_single_leg_hip_thrust.webp",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_double_kettlebell_clean.webp",
+      "bytes": 47140,
+      "sha256": "004a0e1154612026ac27e293837be39c25400419c629c0f5acf9c978d5aa51bf",
+      "creation": "Original Race Day Dreams #91 f3fd492b905fb97d91f048b2af236961ff317b5d docs/exercise-artwork/functional-conditioning/assets/guide_064_kettlebell_clean.webp. Unchanged from source/bells-169f.png export documented in artwork.json.",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_double_kettlebell_swing.webp",
+      "bytes": 50004,
+      "sha256": "e4f60578d601810c82d27978bc34ff2e5a9148ed058e3ffaaf7809a818be2779",
+      "creation": "Original Race Day Dreams #91 f3fd492b905fb97d91f048b2af236961ff317b5d docs/exercise-artwork/functional-conditioning/assets/guide_065_kettlebell_swing.webp. Unchanged from source/bells-169f.png export documented in artwork.json.",
       "licence": "MIT project contribution"
     },
     {
@@ -1682,6 +1710,13 @@
       "licence": "MIT project contribution"
     },
     {
+      "file": "app/src/main/res/drawable-nodpi/guide_landmine_clean_press.webp",
+      "bytes": 37876,
+      "sha256": "34f34bb902864693ee6a990e779a42ed004be10aad917b39223b83b76d4790db",
+      "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/landmine_clean_press.png SHA-256 808aa8c99e0e42cce4cb8ffda547b48e6fec6fb140b4105ebd9234c190950619. WebP quality 84.",
+      "licence": "MIT project contribution"
+    },
+    {
       "file": "app/src/main/res/drawable-nodpi/guide_landmine_press.webp",
       "bytes": 35612,
       "sha256": "d3e3033325fd6fe16a224a7efd73fc1d2f5935f60ca53e9cabb83fedc6904cbd",
@@ -2075,9 +2110,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_overhead_dumbbell_lunge.webp",
-      "bytes": 36706,
-      "sha256": "573d8f25fc3abf6be09b648406f9b36598a0b74a7bb9c5c3f1cf381710e4219b",
-      "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-06/candidates/overhead-dumbbell-lunge.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "bytes": 31628,
+      "sha256": "58d63be796e81cdc6d4ba5f8d1fba2bf2dfa052fc3824d33a2e74c6e350a09e7",
+      "creation": "Original project OpenAI ImageGen illustration for 0.43, source docs/exercise-artwork/wiki-043/source/lunge.png (SHA-256 4c6a4d088faf13959d05a9792a0b123b227a099b118be68d1e9ecec55251c5e5), WebP quality 84. Author visual review in docs/exercise-artwork/wiki-043/README.md.",
       "licence": "MIT project contribution"
     },
     {
@@ -2215,9 +2250,9 @@
     },
     {
       "file": "app/src/main/res/drawable-nodpi/guide_plank_hip_dip.webp",
-      "bytes": 13768,
-      "sha256": "768ce4bdeccb1afc7f47b8b544edc394bb03f268668d35e0e0aade7094faf315",
-      "creation": "Original project image generation, 25 November 2026; reviewed posture, equipment and instructional phases before bundling",
+      "bytes": 45918,
+      "sha256": "2b659776e57b593121bc7865af14ebf062791dabcc6d78da383734ea1a3abbf3",
+      "creation": "Original project OpenAI ImageGen illustration for 0.43, source docs/exercise-artwork/wiki-043/source/dip.png (SHA-256 42de84ccc919625c99d85120e3fe0328ff9de2079e5a04625b4b1accadfbe046), WebP quality 84. Author visual review in docs/exercise-artwork/wiki-043/README.md.",
       "licence": "MIT project contribution"
     },
     {
@@ -2246,6 +2281,13 @@
       "bytes": 25274,
       "sha256": "bd257f7b7f1b0e1ec562fbd805c337c590bf9e1ac731d962be9b3d7ba5ea6e43",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/exercise-artwork/functional-conditioning/assets/guide_022_plate_pinch_carry.webp at f3fd492b9; independently reviewed for 0.31.1 (docs/catalogue-progress-0.31.1/artwork-review.tsv, number 69)",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_plate_squat_thrust.webp",
+      "bytes": 49756,
+      "sha256": "cabeef277d027e1f7f97dbfe8b4d05bcb12399f0115e3178f7d05fdf54d44398",
+      "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/plate_squat_thrust.png SHA-256 36bc3c89dc05f9deee6193e7e7b9a14190c23a2165d3e779ca2f14555ffe2d6b. WebP quality 84.",
       "licence": "MIT project contribution"
     },
     {
@@ -3471,6 +3513,13 @@
       "bytes": 40594,
       "sha256": "4ced65dab5d52df6330d1d4e8b99e8995fab40600b4225ceac7166f351b03925",
       "creation": "Original project image generation from the project reference library, December 2026; source docs/strength-mobility-0.24/artwork-review/batch-01/candidates/tall-kneeling-overhead-press.webp; independently reviewed and owner-approved for integration on 10 December 2026",
+      "licence": "MIT project contribution"
+    },
+    {
+      "file": "app/src/main/res/drawable-nodpi/guide_three_point_supported_dumbbell_row.webp",
+      "bytes": 52604,
+      "sha256": "080bccafd06691eab7d733261f91af82239ac98ed6c6d9c7d673d0e555ce7af2",
+      "creation": "OpenAI ImageGen for Race Day Dreams. Master docs/exercise-artwork/wiki-043/batch/source/three_point_supported_dumbbell_row.png SHA-256 5d918f18987536757577d568fa6dfc958ec1112e383714215572d229477eee1a. WebP quality 84.",
       "licence": "MIT project contribution"
     },
     {

@@ -338,7 +338,7 @@ internal object PullGuides {
                 "close-grip-pulldown",
                 "A lat pulldown with a close neutral-grip handle, palms facing each other.",
                 "Lat pulldown station with a close neutral-grip handle.",
-                "Set the thigh pad, grip the handle with palms facing each other and sit with arms straight overhead.",
+                "Set the thigh pad snugly so that you cannot lift off the seat, grip the handle with palms facing each other and sit with arms straight overhead.",
                 listOf(
                     "Pull the handle to your upper chest, elbows travelling down in front of your body.",
                     "Pause briefly.",

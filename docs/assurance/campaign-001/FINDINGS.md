@@ -491,7 +491,7 @@
 | Advice | Write the backup piece by piece |
 | Test | The growth test |
 | Decision | Owner, 30 Dec 2026: fix in 0.42 |
-| Result | **Partly fixed in 0.42;** the rest is [OUT-09](../OUTSTANDING.md). A backup can be 128 MB. In the storage code the growth test holds 3,600 detailed workouts (125 MB) in 192 MB of memory, and 900 in 64 MB. [Table](../../connected-workouts-0.42/backup-growth.tsv) |
+| Result | **Partly fixed in 0.42 and 0.43** (the Android button, [measured](../../exercise-wiki-0.43/BACKUP.md)); the rest is [OUT-09](../OUTSTANDING.md). A backup can be 128 MB. In the storage code the growth test holds 3,600 detailed workouts (125 MB) in 192 MB of memory, and 900 in 64 MB. [Table](../../connected-workouts-0.42/backup-growth.tsv) |
 | Accepted when | A backup, or a way to get the data out. Proof: the growth test |
 | Needs first | None |
 
@@ -652,7 +652,8 @@
 | Cause | The picture |
 | Advice | Correct the picture |
 | Test | A second look at the picture |
-| Decision | Deferred past 0.42 by the owner, 30 Dec 2026 |
+| Decision | Owner: 0.43, with the picture from PR #136 |
+| Result | **Fixed in 0.43.** One dumbbell, same arm in both positions. [Second look](../../exercise-wiki-0.43/ARTWORK.md) |
 | Accepted when | One dumbbell, as the guide says. Proof: a second look at the picture |
 | Needs first | Artwork |
 

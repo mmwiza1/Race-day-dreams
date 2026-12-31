@@ -33,8 +33,8 @@ enum class SettingsCategory(
         opensPage = true,
     ),
     EXERCISES(
-        "Exercise Library",
-        "Search exercises, with pictures, guides and muscle maps",
+        "Exercise Wiki",
+        "What each exercise is for, how to do it and what to choose instead",
         Glyph.DUMBBELL,
         opensPage = true,
     ),

@@ -54,6 +54,7 @@ object TechniqueIllustrations {
                 ?: MobilityCatalogue025.find(id)?.artwork
                 ?: CatalogueAdditions025.find(id)?.artwork
                 ?: CatalogueAdditions0311.find(id)?.artwork
+                ?: CatalogueAdditions043.find(id)?.artwork
                 ?: PreparationCatalogue026.find(id)?.artwork
                 ?: ExerciseConfigurations.exampleArtwork(id)
                 ?: ExpandedExerciseGuides.artwork(id)
@@ -273,12 +274,6 @@ object TechniqueIllustrations {
                         "Align knee pivot; hips supported",
                         "Curl the pad; lower smoothly",
                     ),
-                )
-            "kettlebell-swing" ->
-                Artwork(
-                    "guide_kettlebell_swing",
-                    "Two-handed kettlebell swing: hinge with the bell passing back between the legs, then extend hips to float the bell to around chest height with relaxed arms. Keep feet planted and ribs controlled; return to a hinge as the bell falls. This is not an overhead swing.",
-                    Immutable.list("Hinge; bell travels behind", "Extend hips; bell floats forward"),
                 )
 
             "hip-thrust" ->

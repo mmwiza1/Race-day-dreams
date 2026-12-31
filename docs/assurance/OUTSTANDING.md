@@ -1,7 +1,7 @@
 # Outstanding
 
 **The one list of what is still open.** Other pages keep the history; this one says what is true now. A line leaves only when its last column is met, with a link to the proof in [RECORD.md](RECORD.md).
-Last changed: 31 December 2026, after the owner's questions about 0.42.0-test1 / 60.
+Last changed: 31 December 2026, for 0.43.0-test1 / 61.
 
 **A missing picture is never a passed check.** iPhone pages without a picture, and charts nobody has seen, count as *not verified* in every report and score, even when shared tests pass or Android looks right.
 
@@ -11,8 +11,7 @@ Last changed: 31 December 2026, after the owner's questions about 0.42.0-test1 /
 | --- | --- | --- | --- | --- |
 | **OUT-02** | **iPhone run charts were never seen.** The pictures show the headings of Pace, Heart rate and Elevation; the charts are below the edge. Nor is there a picture of the route in pace colours or of the Dream Route card. Shared tests pass **In 0.41:** the three iPhone charts were seen in light and read right (run 52769785122). A recorded route, plain and by pace, and a chart in dark were seen in run 52805290872. The pace chart at the largest text reads right (run 52827311827). **Still not seen: the Dream Route card on iPhone** (off until chosen in Settings; 0.41 did not change it). `k041-route.txt` is ready for it; no session is started for this one picture | Low | The next ordinary iPhone run | Pictures of the three charts, a recorded route by pace and the Dream Route card, in light, dark and largest text; one chart touched and read |
 | **OUT-04** | The recorded GPS run was tried on an earlier 0.40 build (run 52650596077), not on the published file | Low | A real phone | Phone checks C1 and C2 on the published app |
-| **OUT-08** | **The watch workout pages of 0.42 were never seen on a device.** [Previews made from code](../connected-workouts-0.42/pictures/README.md) looked right on 31 December, but they are not screenshots of the app. **Still missing:** real screenshots on Android and on iPhone | Low | 0.43, or a real phone | The test's pictures are saved with the others, one iPhone picture is taken in the next ordinary iPhone run, and both are looked at; or phone checks G1 to G10 for Android |
-| **OUT-09** | **Large backups are only partly solved (rest of C1-20).** On Android the app backup button holds the whole file in memory: 63 MB needs 256 MB of memory instead of 96. Everywhere memory still grows with the history, and 128 MB is the limit. Saved training is not at risk. [Details](../connected-workouts-0.42/BACKUP.md) | Low | **0.43 for the button** (owner, 31 December 2026). The rest stays here: looked at again with every change to storage or backup and in every campaign, not only when a real history comes near the limit | **Button:** the finished file is copied to the chosen place in blocks, and the button's own path is tested with large histories, interruption and storage failures (full, refused, cut off). **Rest:** memory no longer grows with the history and the 128 MB ceiling is gone, or the owner accepts it. One large backup is made and restored on a real phone |
+| **OUT-09** | **Large backups are only partly solved (rest of C1-20).** Memory still grows with the history, and 128 MB is the limit. Saved training is not at risk. The Android button was corrected in 0.43: it copies the finished file in blocks. [Details](../exercise-wiki-0.43/BACKUP.md) | Low | Looked at again with every change to storage or backup and in every campaign, not only when a real history comes near the limit | Memory no longer grows with the history and the 128 MB ceiling is gone, or the owner accepts it. One large backup is made and restored on a real phone |
 | **OUT-05** | Reading a long plan with VoiceOver (C1-34). The cause is guarded and tested, but not tried on a real iPhone | High if it fails | A real iPhone | Phone check I7, ten times without closing |
 
 ## Only a real phone can answer
@@ -27,9 +26,9 @@ Last changed: 31 December 2026, after the owner's questions about 0.42.0-test1 /
 
 ## Planned work
 
-The findings of campaign 001 that remain are listed once, with their release, in the [roadmap](../reliability-0.40/ROADMAP.md#findings-left-after-040). REL-03, tests that fail now and then, is watched at every release.
+The findings of campaign 001 that remain are listed once, with their release, in the [roadmap](../reliability-0.40/ROADMAP.md#findings-left-after-040). REL-03, tests that fail now and then, is watched at every release. In 0.43: one Android 9 test, a disk error right after its data was deleted, [cause not proven](../exercise-wiki-0.43/ASSURANCE.md#the-release-run).
 
-**Moved past 0.42 by the owner on 30 December 2026:** C1-09, known security notices in tools that only run on build machines, waits for a build tool update of its own. C1-30, the Overhead Dumbbell Lunge picture with two dumbbells instead of one, is planned for **0.43**: a replacement is ready in draft PR #136 and closes it only after an independent review and integration.
+**Moved past 0.42 by the owner on 30 December 2026:** C1-09, known security notices in tools that only run on build machines, waits for a build tool update of its own.
 
 ## Being watched
 
@@ -39,6 +38,7 @@ The findings of campaign 001 that remain are listed once, with their release, in
 | --- | --- | --- | --- |
 | 0.41.0-test1 | Yes | Yes: rest timers, timer settings and programme pages changed. 28 of 531 pictures differ visibly | None: taken in the Android 15 job, which had to run (52815955331) |
 | 0.42.0-test1 | Yes | Yes: workout form, history and wide screens changed. 29 of 531 pictures differ by more than 1% | None: taken in the Android 15 job, which had to run (52878446020) |
+| 0.43.0-test1 | Yes | Yes: the Exercise Wiki and the exercise pages changed. 27 new pictures, and 18 of the 531 older ones differ by more than 1% | None: taken in the Android 15 job, which had to run (52973529455) |
 
 "Not needed" means that the change could not alter any page in the set. Count only minutes that would not have been spent otherwise: the Android 15 job usually runs anyway.
 

@@ -70,7 +70,7 @@ class Parity0351Test {
                 "Appearance",
                 "Widgets",
                 "Training words",
-                "Exercise Library",
+                "Exercise Wiki",
                 "Data and storage",
                 "Privacy, safety and licences",
                 "App updates",

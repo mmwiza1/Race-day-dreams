@@ -11,12 +11,12 @@ GROUPS = ('Running', 'Strength', 'Bouldering', 'One plan for everything', 'Progr
 # Real app captures, and widget sheets that must say they are design previews.
 CAPTURES = re.compile(r'docs/(screenshots|[\w.-]+/screenshots)/[\w.-]+\.png')
 PREVIEWS = 'docs/product-maturity-0.31/widget-previews/'
-CATALOGUE_CONTRACT = 'sharedDomain/src/commonTest/kotlin/org/racedaydreams/domain/strength/CatalogueAdditions024ContractTest.kt'
+CATALOGUE_CONTRACT = 'sharedDomain/src/commonTest/kotlin/org/racedaydreams/domain/strength/ExerciseLessonsTest.kt'
 
 
 def catalogue_size(root):
-    """The number the production catalogue is tested against, so README cannot drift from the app."""
-    return int(re.search(r'assertEquals\((\d+), all\.size\)', (root / CATALOGUE_CONTRACT).read_text()).group(1))
+    """How many exercises can be chosen, as the app is tested; hidden earlier duplicates never count."""
+    return int(re.search(r'assertEquals\((\d+), offered\.size\)', (root / CATALOGUE_CONTRACT).read_text()).group(1))
 
 
 def validate(text, root):

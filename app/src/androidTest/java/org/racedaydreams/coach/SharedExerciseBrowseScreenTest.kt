@@ -261,7 +261,7 @@ class SharedExerciseBrowseScreenTest {
         }
         compose.onNodeWithTag("screen-header").assertIsDisplayed()
         compose
-            .onAllNodes(hasText("Exercise Library") and isHeading())
+            .onAllNodes(hasText("Exercise Wiki") and isHeading())
             .assertCountEquals(1)
             .onFirst()
             .assertIsDisplayed()
