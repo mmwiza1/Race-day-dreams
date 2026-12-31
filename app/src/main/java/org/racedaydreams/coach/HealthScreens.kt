@@ -15,6 +15,7 @@ import org.racedaydreams.domain.health.HealthMeasure
 import org.racedaydreams.health.HealthConnectGateway
 import org.racedaydreams.health.signals.HealthConnectExportTarget
 import org.racedaydreams.health.signals.HealthConnectSignalSource
+import org.racedaydreams.health.workouts.HealthConnectGymSource
 
 private val moment = DateTimeFormatter.ofPattern("d MMM, HH:mm", Locale.UK)
 
@@ -31,11 +32,18 @@ private fun rememberHealthActions(model: CoachViewModel): HealthScreenActions {
             model.healthExport.choose(adding.map(HealthExportKind::valueOf).toSet())
         }
     val export by model.healthExport.state.collectAsStateWithLifecycle()
+    val gym by model.gymImport.state.collectAsStateWithLifecycle()
+    // Whatever was allowed is used; the measurements are all optional.
+    val gymLauncher =
+        rememberLauncherForActivityResult(model.health.permissionContract()) {
+            model.gymImport.turnOn()
+        }
     LaunchedEffect(model) {
+        model.gymImport.refresh()
         model.healthSignals.refresh()
         model.healthExport.refresh()
     }
-    return remember(model, launcher, writeLauncher, export) {
+    return remember(model, launcher, writeLauncher, export, gym) {
         HealthScreenActions(
             provider = "Health Connect",
             hidesRefusal = false,
@@ -62,6 +70,23 @@ private fun rememberHealthActions(model: CoachViewModel): HealthScreenActions {
             forgetTurnedOff = model.healthSignals::forgetTurnedOff,
             moment = { it.atZone(ZoneId.systemDefault()).format(moment) },
             zone = androidZone,
+            gym =
+                GymImportActions(
+                    gym,
+                    turnOn = {
+                        val asked =
+                            HealthConnectGymSource.permissions.values + HealthConnectGymSource.SESSIONS
+                        gymLauncher.launch(
+                            (if (model.health.extendedHistoryAvailable())
+                                    asked + HealthConnectGateway.HISTORY_PERMISSION
+                                else asked)
+                                .toSet()
+                        )
+                    },
+                    turnOff = model.gymImport::turnOff,
+                    sync = model.gymImport::sync,
+                    answer = model.gymImport::answer,
+                ),
             export =
                 HealthExportActions(
                     export,

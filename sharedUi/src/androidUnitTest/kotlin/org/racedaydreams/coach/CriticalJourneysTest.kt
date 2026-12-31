@@ -8,6 +8,8 @@ import java.time.ZoneOffset
 import java.util.concurrent.atomic.AtomicInteger
 import kotlin.test.*
 import kotlinx.coroutines.*
+import org.racedaydreams.coach.application.CoachOperationRunner
+import org.racedaydreams.coach.application.StrengthCoordinator
 import org.racedaydreams.coach.strength.*
 import org.racedaydreams.coach.widgets.WidgetPage
 import org.racedaydreams.coach.widgets.WidgetScene
@@ -24,6 +26,7 @@ import org.racedaydreams.domain.race.RaceState
 import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.LocalZone
+import org.racedaydreams.domain.workouts.*
 import org.racedaydreams.storage.*
 
 /**
@@ -1773,6 +1776,320 @@ class CriticalJourneysTest {
         assertNull(time.running)
         assertEquals(90.0, time.transitions)
         assertEquals(2.0, BlockParts.extraKilometres(listOf(stored), emptyList()), 1e-9)
+    }
+
+    /**
+     * 0.42 K: the owner's board of 29 December 2026 (R6) on a watch, with details added at home.
+     * The board is real; EVERY RESULT HERE IS INVENTED. Import, draft, restart, plan, records,
+     * repeated and changed synchronisation, deletion at the source, and a backup, all in the app's
+     * storage.
+     */
+    @Test
+    fun aWatchWorkoutBecomesTheWorkoutThatWasReallyDone() {
+        val file = java.nio.file.Files.createTempFile("watch", ".db").toFile()
+        file.delete()
+        val typed = mutableMapOf<String, Any?>()
+        var app = App(JdbcDatabase("jdbc:sqlite:$file"), typed)
+        app.act { app.model.refresh() }
+        val days = setOf(DayOfWeek.MONDAY, DayOfWeek.THURSDAY)
+        val planner = planner(app)
+        val programme = plan(planner, 4, days, null).draft!!
+        settle(planner) { activate(programme, "accept", {}) }
+
+        // The watch: 30 minutes on this Monday morning. One reading a minute, no exercise names.
+        fun record(from: Long = -3600, seconds: Long = 1800, beats: Int = 128): SourceWorkout {
+            val begin =
+                org.racedaydreams.domain.time.Instants.ofEpochSecond(start.epochSecond + from)
+            return SourceWorkout(
+                ImportedWorkout(
+                    ImportedWorkouts.id("hc", "record"),
+                    "hc",
+                    "record",
+                    "com.example.watch",
+                    "Watch",
+                    ImportedKind.STRENGTH,
+                    "STRENGTH_TRAINING",
+                    null,
+                    begin,
+                    org.racedaydreams.domain.time.Instants.ofEpochSecond(
+                        begin.getEpochSecond() + seconds
+                    ),
+                    0,
+                    measures =
+                        WorkoutMeasures.of(
+                            seconds,
+                            activeCalories = 240.0,
+                            heart = (0..29).map { HeartSample(it * 60, beats + it % 7) },
+                        ),
+                )
+            )
+        }
+        fun sync(vararg found: SourceWorkout, gone: Set<String> = emptySet()) =
+            SqliteImportedWorkouts(app.db)
+                .commit(
+                    WorkoutChange(found.toList(), gone),
+                    WorkoutImportState(
+                        org.racedaydreams.domain.health.HealthImportOutcome.IMPORTED,
+                        now(),
+                        now(),
+                        "marker",
+                    ),
+                )
+        fun sessions() = app.coaching.strength()
+        fun links() = SqliteCoachingContext(app.db, ::now, ::id).strengthLinks()
+        sync(record())
+        val bare = sessions().single()
+        assertEquals(30 * 60, bare.duration().seconds)
+        assertTrue(bare.exercises().isEmpty() && bare.rpe() == null, "Nothing is invented")
+
+        // Linked to the planned Monday, which marks none of its exercises as done.
+        val current =
+            app.programmes.currentReference()!!.let {
+                app.programmes.programme(it.id(), it.revision())!!
+            }
+        val planned = current.workouts().first { it.date() == today() }
+        val offered =
+            ImportedPlanMatch.suggestions(
+                SqliteImportedWorkouts(app.db).all().single(),
+                current,
+                emptySet(),
+            )
+        assertEquals(planned.id(), offered.first().workout.id())
+        fun strength() =
+            StrengthCoordinator(
+                app.programmes,
+                SqliteStrengthChoices(app.db),
+                SqliteExerciseExclusions(app.db),
+                CoachOperationRunner(scope, { CoachUiState() }, Dispatchers.Unconfined),
+                app.coaching,
+                SqliteCoachingContext(app.db, ::now, ::id),
+                ::now,
+                ::today,
+                ::id,
+            )
+        strength().linkImported(bare.id()!!, planned.id())
+        assertEquals(today(), links()[bare.id()])
+        assertEquals(bare, sessions().single())
+
+        // Half the board is typed, then the phone closes the app.
+        val catalogue = ExerciseCatalog.exercises()
+        fun form(from: StrengthSession) =
+            HistoricalStrengthForm(from, today(), catalogue, MassUnit.KG, false, ::id)
+        fun retained() =
+            object : GymNowRetainedState {
+                override fun get(key: String): Any? = typed[key]
+
+                override fun set(key: String, value: Any?) {
+                    typed[key] = value
+                }
+
+                override fun remove(key: String) {
+                    typed.remove(key)
+                }
+
+                override fun strings(key: String): List<String>? = null
+            }
+        fun HistoricalStrengthForm.sets(id: String, vararg sets: Pair<String, String>) {
+            openExercise(id)
+            for ((load, amount) in sets) {
+                if (load.isNotEmpty()) enterLoad(load)
+                enterMeasure(amount)
+                assertTrue(commitSet(false), "$id: $setError")
+            }
+            assertTrue(saveExercise(false), "$id: $setError")
+        }
+        fun name(id: String) = catalogue.first { it.id() == id }
+        val first = form(bare)
+        first.sets("bench-press", "50" to "10", "55" to "8", "60" to "6", "55" to "8", "50" to "10")
+        first.sets("medicine-ball-slam", "6" to "6")
+        HistoricalLogDraft(retained(), bare.id()).write(first.snapshot())
+        assertEquals(bare, sessions().single(), "A draft is not a result")
+        process = "after-restart"
+        app.db.close()
+        app = App(JdbcDatabase("jdbc:sqlite:$file"), typed)
+        sync(record(beats = 131)) // the watch corrects its readings while the form is open
+        val form = form(sessions().single())
+        form.restore(HistoricalLogDraft(retained(), bare.id()).read(catalogue)!!)
+        assertEquals(2, form.groups.size)
+
+        // Block 1 as really done: one round less than the ladder on the ball, no squats at all.
+        assertNull(
+            form.saveBlock(
+                null,
+                PastBlockEntry("Block 1", length = "14:00", exercises = setOf(0, 1)),
+            )
+        )
+        form.sets("dumbbell-row", "22.5" to "10", "22.5" to "10")
+        assertNull(
+            form.remember(null, name("split-squat"), "3", "", "", "Barbell, weight forgotten")
+        )
+        assertNull(
+            form.saveBlock(
+                null,
+                PastBlockEntry("Block 2", length = "7:00", exercises = setOf(2, 3)),
+            )
+        )
+        form.sets("romanian-deadlift", "70" to "8", "70" to "8", "75" to "8")
+        form.sets("dumbbell-shoulder-press", "16" to "8", "16" to "7")
+        form.sets("plank", "" to "20", "" to "20")
+        assertNull(
+            form.saveBlock(
+                null,
+                PastBlockEntry(
+                    "Finisher",
+                    WorkoutBlock.Kind.ROUNDS,
+                    rounds = "2",
+                    exercises =
+                        form.blockExercises.indices
+                            .filter { form.blockExercises[it].id() == "plank" }
+                            .toSet(),
+                ),
+            )
+        )
+        val done = form.finish(form.editing?.id() ?: id(), now(), LocalZone.SYSTEM)
+        assertEquals(bare.id(), done.id())
+        repeat(2) { strength().saveStrength(done) } // pressed twice
+        val saved = sessions().single()
+        assertEquals(
+            listOf(
+                "bench-press",
+                "medicine-ball-slam",
+                "dumbbell-row",
+                "romanian-deadlift",
+                "dumbbell-shoulder-press",
+                "plank",
+            ),
+            saved.exercises().map { it.exercise().id() },
+        )
+        assertEquals(listOf("split-squat"), saved.remembered().map { it.exercise.id() })
+        assertEquals(3, saved.blocks().size)
+        assertEquals(today(), links()[bare.id()])
+
+        // Records, weekly sets and the coach's evidence are those of any other workout.
+        fun bests() =
+            StrengthRecords.best(StrengthRecords.progression(sessions(), now())).associate {
+                (it.exercise()!!.id() to it.key()) to it.value()
+            }
+        fun week() = StrengthVolume.weekly(sessions(), today(), 1, now()).single()
+        val heaviest = bests().filterKeys { it.first == "bench-press" }
+        assertTrue(60.0 in heaviest.values, heaviest.toString())
+        assertTrue(bests().keys.none { it.first == "split-squat" }, "Remembered is no record")
+        assertEquals(15, week().workingSets())
+        val before = bests() to week().toString()
+
+        // The app that recorded it changes its times and readings, then deletes it.
+        sync(record(seconds = 1920, beats = 190))
+        assertEquals(1920, sessions().single().duration().seconds)
+        assertEquals(saved.exercises(), sessions().single().exercises())
+        assertEquals(before, bests() to week().toString(), "Heart rate changes no coaching")
+        sync(gone = setOf("record"))
+        assertEquals(saved.exercises(), sessions().single().exercises())
+        assertEquals(today(), links()[bare.id()])
+        sync(record())
+        assertEquals(1, sessions().size)
+        assertTrue(SqliteHealthExports(app.db) { now() }.workouts().isEmpty(), "Never sent back")
+
+        // On a new phone: everything typed, no readings, and the next import adds no second one.
+        var bytes = ByteArray(0)
+        app.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val last = sessions().single()
+        app.db.close()
+        file.delete()
+        app = App()
+        app.lifecycle.restoreApplication(bytes)
+        assertEquals(last, sessions().single())
+        assertEquals(today(), links()[bare.id()])
+        assertTrue(SqliteImportedWorkouts(app.db).all().single().measures.empty)
+        sync(record())
+        assertEquals(before, bests() to week().toString())
+        assertFalse(SqliteImportedWorkouts(app.db).all().single().measures.empty)
+    }
+
+    /** 0.42 K1, scenarios 7 to 9: extra weight, a band and an EMOM added to a watch workout. */
+    @Test
+    fun aWatchWorkoutTakesWeightedBandAndEveryMinuteWork() {
+        val app = App()
+        val begin = org.racedaydreams.domain.time.Instants.ofEpochSecond(start.epochSecond - 3600)
+        val end = org.racedaydreams.domain.time.Instants.ofEpochSecond(start.epochSecond - 1200)
+        val imports = SqliteImportedWorkouts(app.db)
+        val import =
+            ImportedWorkout(
+                ImportedWorkouts.id("hk", "record"),
+                "hk",
+                "record",
+                "com.example.watch",
+                null,
+                ImportedKind.CIRCUIT,
+                "crossTraining",
+                null,
+                begin,
+                end,
+                0,
+                // Energy without heart rate.
+                measures = WorkoutMeasures.of(2400, activeCalories = 310.0),
+            )
+        val state =
+            WorkoutImportState(
+                org.racedaydreams.domain.health.HealthImportOutcome.IMPORTED,
+                now(),
+                now(),
+                null,
+            )
+        imports.commit(WorkoutChange(listOf(SourceWorkout(import)), emptySet()), state)
+        val form =
+            HistoricalStrengthForm(
+                app.coaching.strength().single(),
+                today(),
+                ExerciseCatalog.exercises(),
+                MassUnit.KG,
+                false,
+                ::id,
+            )
+        form.openExercise("weighted-pull-up")
+        form.enterLoad("10")
+        form.enterMeasure("5")
+        assertTrue(form.commitSet(false) && form.saveExercise(false), form.setError)
+        form.openExercise("pull-up")
+        form.enterMeasure("8")
+        form.enterMeasures(MeasureDraft(help = Assistance.Kind.BAND, helpDetail = "Green"))
+        assertTrue(form.commitSet(false) && form.saveExercise(false), form.setError)
+        form.openExercise("kettlebell-swing")
+        form.enterLoad("16")
+        form.enterMeasure("12")
+        assertTrue(form.commitSet(false) && form.saveExercise(false), form.setError)
+        assertNull(
+            form.saveBlock(
+                null,
+                PastBlockEntry(
+                    "Every minute",
+                    WorkoutBlock.Kind.EMOM,
+                    planned = "10",
+                    work = "1:00",
+                    outcome = BlockOutcome.PARTIAL,
+                    rounds = "7",
+                    exercises = setOf(2),
+                ),
+            )
+        )
+        app.coaching.saveStrength(form.finish(import.id, now(), LocalZone.SYSTEM))
+
+        var bytes = ByteArray(0)
+        app.lifecycle.withApplicationBackup(now()) { bytes = it }
+        val restored = App()
+        restored.lifecycle.restoreApplication(bytes)
+        for (from in listOf(app, restored)) {
+            val session = from.coaching.strength().single()
+            val (weighted, banded, _) = session.exercises().map { it.sets().single() }
+            assertEquals(10.0, weighted.kilograms())
+            assertEquals(
+                Assistance(Assistance.Kind.BAND, band = "Green"),
+                banded.measures()!!.assistance,
+            )
+            val block = session.blocks().single()
+            assertEquals(WorkoutBlock.Kind.EMOM to 10, block.block.kind to block.block.rounds)
+            assertEquals(7 to BlockOutcome.PARTIAL, block.rounds to block.outcome)
+        }
+        assertNull(imports.all().single().measures.averageHeartRate, "Not measured is not zero")
     }
 
     /** 0.35: a programme with conditioning can be accepted, not only previewed. */

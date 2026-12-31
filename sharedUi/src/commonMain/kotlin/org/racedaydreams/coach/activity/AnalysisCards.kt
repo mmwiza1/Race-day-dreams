@@ -128,8 +128,9 @@ class AnalysisScale(
 )
 
 /**
- * A measurement against distance. Both axes are labelled, a break in the recording is a break in
- * the line, and the place read out above the drawing can be moved by touch or by a screen reader.
+ * A measurement against distance, or against time with a unit of 60 seconds. Both axes are
+ * labelled, a break in the recording is a break in the line, and the place read out above the
+ * drawing can be moved by touch or by a screen reader.
  */
 @Composable
 fun AnalysisLineChart(
@@ -138,10 +139,12 @@ fun AnalysisLineChart(
     scale: AnalysisScale,
     unitMetres: Double,
     unit: String,
+    /** How the chosen place is read out; a distance unless the chart runs against time. */
+    at: (Double) -> String = { "${RunDetailText.decimal(it / unitMetres)} $unit" },
 ) {
     val places = remember(curve) { curve.stretches.flatten() }
-    var at by rememberSaveable(title, places.size) { mutableIntStateOf(places.size / 2) }
-    val index = at.coerceIn(places.indices)
+    var chosenIndex by rememberSaveable(title, places.size) { mutableIntStateOf(places.size / 2) }
+    val index = chosenIndex.coerceIn(places.indices)
     val top = curve.high.coerceAtMost(scale.limit).coerceAtLeast(curve.low)
     val rows = remember(curve, scale.limit) { RunAnalysis.ticks(curve.low, top, scale.steps) }
     val end = places.last().metres / unitMetres
@@ -155,8 +158,7 @@ fun AnalysisLineChart(
     val tones = chartAccent(scale.hue)
     val measurer = rememberTextMeasurer()
     val label = MaterialTheme.typography.labelSmall.copy(color = colours.onSurfaceVariant)
-    fun describe(place: RunAnalysis.Place) =
-        "${RunDetailText.decimal(place.metres / unitMetres)} $unit · ${scale.format(place.value)}"
+    fun describe(place: RunAnalysis.Place) = "${at(place.metres)} · ${scale.format(place.value)}"
     Text(
         describe(places[index]),
         style = MaterialTheme.typography.titleLarge,
@@ -178,7 +180,7 @@ fun AnalysisLineChart(
                 setProgress { target ->
                     // A screen reader asks for a twentieth more or less; go at least one place.
                     val wanted = target.toInt().coerceIn(places.indices)
-                    at =
+                    chosenIndex =
                         if (wanted == index && target != index.toFloat())
                             (index + if (target > index) 1 else -1).coerceIn(places.indices)
                         else wanted
@@ -190,7 +192,7 @@ fun AnalysisLineChart(
                     val gutter =
                         gutter(rows.maxOf { measurer.measure(scale.format(it), label).size.width })
                     val metres = (touch.x - gutter) / (size.width - gutter) * places.last().metres
-                    at = places.indices.minBy { abs(places[it].metres - metres) }
+                    chosenIndex = places.indices.minBy { abs(places[it].metres - metres) }
                 }
             }
     ) {

@@ -931,6 +931,9 @@ object DashboardAnalytics {
         }
     }
 
+    /** 0.42: one workout on its own page, by the same rule as the dashboards. */
+    fun workout(session: StrengthSession): RecentWorkout = recentWorkout(session)
+
     /** A workout's working sets and load volume (null when no set applies). */
     private fun recentWorkout(session: StrengthSession): RecentWorkout {
         var working = 0

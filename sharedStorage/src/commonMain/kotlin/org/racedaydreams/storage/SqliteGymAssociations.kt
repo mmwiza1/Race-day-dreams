@@ -310,7 +310,8 @@ fun completedGymSessions(
             database
                 .query(
                     "SELECT programme_key,session_id FROM strength_association_targets WHERE substr(programme_key,1,length(?))=? AND session_id IS NOT NULL AND actual_id<>?" +
-                        if (recordedOnly) " AND actual_id IN (SELECT id FROM strength_sessions)"
+                        if (recordedOnly)
+                            " AND (actual_id IN (SELECT id FROM strength_sessions) OR actual_id IN (SELECT id FROM imported_workouts))"
                         else "",
                     listOf(
                         SqlValue.Text(prefix),

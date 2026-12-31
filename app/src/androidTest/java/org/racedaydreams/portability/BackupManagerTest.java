@@ -77,7 +77,7 @@ public final class BackupManagerTest extends AndroidTestCase {
         String text = new String(snapshot, StandardCharsets.UTF_8);
         JSONObject envelope = new JSONObject(text);
         assertEquals(BackupEnvelopeJson.FORMAT, envelope.getString("format"));
-        assertEquals(20, envelope.getInt("version"));
+        assertEquals(21, envelope.getInt("version"));
         store.saveShoe(shoe("extra"));
         manager.restoreFrom(new ByteArrayInputStream(snapshot));
         assertEquals(Collections.singletonList(shoe), store.shoes());
@@ -250,7 +250,7 @@ public final class BackupManagerTest extends AndroidTestCase {
         rejected(deep.toString());
         InputStream tooLarge =
                 new InputStream() {
-                    private int remaining = BackupEnvelopeJson.MAX_BYTES + 1;
+                    private int remaining = (int) BackupEnvelopeJson.MAX_LONG_BYTES + 1;
 
                     @Override
                     public int read() {

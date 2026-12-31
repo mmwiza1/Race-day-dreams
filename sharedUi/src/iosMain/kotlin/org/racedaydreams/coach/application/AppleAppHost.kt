@@ -235,6 +235,9 @@ private fun checkHealthReadingsWhenActive(runtime: IosAppRuntime<AppleCoachSessi
         null,
         platform.Foundation.NSOperationQueue.mainQueue,
     ) { _ ->
-        runtime.session?.healthSignals?.coordinator?.foreground()
+        runtime.session?.healthSignals?.run {
+            coordinator.foreground()
+            gym.foreground()
+        }
     }
 }

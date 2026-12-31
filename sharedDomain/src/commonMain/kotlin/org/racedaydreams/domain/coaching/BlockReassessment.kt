@@ -143,6 +143,16 @@ internal object BlockReassessment {
         val upcoming = week(version, end) + week(version, end.plusWeeks(1))
         val nextAverage = upcoming.sumOf { it.distanceKm() ?: 0.0 } / 2
         val recorded = evidence.recordedAverage()
+        // 0.42: one run missed now and then says nothing about the length of the others, so the
+        // coming weeks are compared with a full week of the runs that were done.
+        val full =
+            if (
+                evidence.completed in 1 until evidence.planned &&
+                    evidence.recordedWeeks == 4 &&
+                    RunFollowThrough.occasional(evidence.planned, evidence.completed)
+            )
+                evidence.planned.toDouble() / evidence.completed
+            else 1.0
 
         if (evidence.recordedWeeks == 0) {
             if (evidence.planned >= 2)
@@ -188,7 +198,7 @@ internal object BlockReassessment {
         // Rebuild: recent running is well below the coming weeks.
         if (
             evidence.distanceWeeks() >= 2 &&
-                recorded < nextAverage * .75 &&
+                recorded * full < nextAverage * .75 &&
                 (daysToRace == null || daysToRace >= 14)
         ) {
             // Misses on a recurring day mean reduced availability, not lower fitness: the fix is
@@ -255,7 +265,7 @@ internal object BlockReassessment {
         // Part 3, hold: the coming weeks rise above anything recently recorded while planned runs
         // were being missed. Calendar weeks passing are not evidence that the progression was
         // tolerated, so the runner may hold near their recent level for two weeks instead.
-        val tolerated = evidence.toleratedWeek()
+        val tolerated = evidence.toleratedWeek() * full
         if (
             evidence.distanceWeeks() >= 2 &&
                 tolerated > 0 &&

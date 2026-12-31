@@ -11,6 +11,7 @@ import org.racedaydreams.domain.time.Instant
 class SqliteCompleteBackup(private val database: SqlDatabase) {
     fun export(privateDirectory: String, createdAt: Instant): BackupStagingFile {
         var raw: BackupStagingFile? = null
+        var long: BackupStagingFile? = null
         var output: BackupStagingFile? = null
         try {
             val app =
@@ -26,17 +27,23 @@ class SqliteCompleteBackup(private val database: SqlDatabase) {
                     ) {
                         "Finish or recover the current run before complete backup."
                     }
-                    val bytes = SqliteApplicationBackup(database).encode(createdAt)
+                    val backup = SqliteApplicationBackup(database)
+                    long = backup.long(privateDirectory, createdAt)
+                    val bytes = if (long == null) backup.encode(createdAt) else ByteArray(0)
                     raw = SqliteRecordingArchive(database).export(privateDirectory)
                     bytes
                 }
-            val appSource =
-                object : BackupArchiveSource {
-                    override val size = app.size.toLong()
+            val appSource: BackupArchiveSource =
+                long
+                    ?: object : BackupArchiveSource {
+                        override val size = app.size.toLong()
 
-                    override fun read(offset: Long, maximum: Int) =
-                        app.copyOfRange(offset.toInt(), minOf(app.size, offset.toInt() + maximum))
-                }
+                        override fun read(offset: Long, maximum: Int) =
+                            app.copyOfRange(
+                                offset.toInt(),
+                                minOf(app.size, offset.toInt() + maximum),
+                            )
+                    }
             val inputs =
                 listOf(
                     BackupZipWriter.Source("app.json", appSource),
@@ -82,9 +89,10 @@ class SqliteCompleteBackup(private val database: SqlDatabase) {
             )
             file.seal()
             raw?.close()
+            long?.close()
             return file
         } catch (error: Throwable) {
-            for (file in listOfNotNull(output, raw)) try {
+            for (file in listOfNotNull(output, raw, long)) try {
                 file.close()
             } catch (cleanup: Throwable) {
                 error.addSuppressed(cleanup)
@@ -92,6 +100,7 @@ class SqliteCompleteBackup(private val database: SqlDatabase) {
             throw error
         } finally {
             raw?.close()
+            long?.close()
         }
     }
 

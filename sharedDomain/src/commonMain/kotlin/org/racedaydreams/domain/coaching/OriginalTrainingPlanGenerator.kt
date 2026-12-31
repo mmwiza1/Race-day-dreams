@@ -187,6 +187,17 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
             base = usualWeek
             historicalBase = max(historicalBase, usualWeek)
         }
+        // 0.42: a run missed now and then lowers the weekly total but not the length of the others.
+        val kept =
+            if (!established || manualCurrent || reentry != null) null
+            else
+                request.followThrough()?.weeklyKm(recentLevel ?: base, frequency)?.takeIf {
+                    it > base
+                }
+        if (kept != null) {
+            base = kept
+            historicalBase = max(historicalBase, kept)
+        }
         // Part 3: after a break with no representative week since (for example one short comeback
         // run), the restart is held for the first two plan weeks until it has been tolerated.
         val confirmTolerance = reentry != null && reentry.unconfirmed() && returning
@@ -390,6 +401,9 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     "Starting weekly distance: ${rounded(base)} km, from running you entered more than ${MANUAL_REVIEW_DAYS} days ago. If it is still accurate, confirm it on your running baseline; if not, update it. "
                 else
                     "Starting weekly distance: ${rounded(base)} km, from your recorded runs (adjusted to your running days). ") +
+                    (if (kept != null)
+                        "You did ${request.followThrough()!!.done} of ${request.followThrough()!!.asked} planned runs in the last four weeks, so your runs keep their usual length. Missed running is not made up. "
+                    else "") +
                     (if (incompleteWeeks > 0 && weeklyProvenance != BaselineProvenance.MANUAL)
                         "$incompleteWeeks recent week${if (incompleteWeeks == 1) " has" else "s have"} incomplete or time-only recordings, so ${if (incompleteWeeks == 1) "it is" else "they are"} not counted in that average rather than counted as less running. "
                     else "")
@@ -401,6 +415,21 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                 baseline.typicalRunMinutes()?.let { ((it - 15) / 2).toInt().coerceIn(0, 7) * 2 }
                     ?: request.seasonWeeks()
                     ?: 0
+        // 0.42 (C1-05): one session a week grows towards the time a first 5 km takes, walking
+        // included. It starts near what the runner does now and adds three minutes a week, less
+        // than the usual nine-week beginner courses, whose sessions last 28 to 40 minutes. Races
+        // beyond 5 km go on from there at the slower pace below. Nobody has to run without a break.
+        val firstRaceMinutes = beginnerRaceMinutes(baseline.easyPaceSecondsPerKm())
+        val comfortable =
+            if (!recent || baseline.typicalRunMinutes() == null) FIRST_LONGER_MINUTES
+            else
+                max(
+                        baseline.typicalRunMinutes() ?: 0.0,
+                        (request.recentLongestKm() ?: 0.0) *
+                            (baseline.easyPaceSecondsPerKm() ?: 0.0) / 60,
+                    )
+                    .toInt()
+                    .coerceIn(15, firstRaceMinutes)
         var previousDemanding: LocalDate? = null
         val easyPaceForLong = baseline.easyPaceSecondsPerKm()
         val templateCounts = mutableMapOf<QualityWorkouts.Template, Int>()
@@ -782,7 +811,7 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                         RaceDistance.HALF_MARATHON -> 70
                         RaceDistance.TEN_K,
                         RaceDistance.HYROX -> 50
-                        RaceDistance.FIVE_K -> 35
+                        RaceDistance.FIVE_K -> firstRaceMinutes
                         // General fitness: the longer session grows only with Distance First.
                         else -> if (gentleProgression) 40 else 30
                     }
@@ -798,7 +827,18 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                                     15,
                                     (min(
                                             maximumMinutes ?: walkLongCap,
-                                            min(walkLongCap, 15 + (index + timeOffset) / 2 * 3),
+                                            min(
+                                                walkLongCap,
+                                                max(
+                                                    15 + (index + timeOffset) / 2 * 3,
+                                                    if (race == null) 0
+                                                    else
+                                                        min(
+                                                            firstRaceMinutes,
+                                                            comfortable + index * 3,
+                                                        ),
+                                                ),
+                                            ),
                                         ) * taperFactor * lighter)
                                         .toInt(),
                                 )
@@ -932,7 +972,10 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                             else evidenceNote) +
                                 "This week's budget: ${rounded(weekly)} km. Busiest week this plan builds towards: about ${rounded(volumeCap)} km, reached gradually and then held. "
                         else
-                            "Current workload evidence is missing, low or stale, so this is a short run/walk session rather than a mileage prescription. ") +
+                            "Current workload evidence is missing, low or stale, so this is a short run/walk session rather than a mileage prescription. " +
+                                (if (isLong && race != null)
+                                    "This is the week's longer session. It grows by a few minutes a week, because a first 5 km often takes 35 to 45 minutes. Walk as much as you like. "
+                                else "")) +
                         // Part 2: why a returning runner is below their earlier mileage.
                         (if (recentCredit != null)
                             "Your recent complete weeks average about ${rounded(recentCredit)} km, above your longer-term average, so the plan starts from them. "
@@ -1104,6 +1147,13 @@ class OriginalTrainingPlanGenerator : TrainingPlanGenerator {
                     else -> "keep to easy running for a few days before any harder session."
                 } +
                 " Recovery varies from person to person; take longer if you are sore or tired. Set your next goal when you feel recovered, and your new plan starts from your recent running."
+
+        /** Where a new runner's one longer session starts, walks included. */
+        private const val FIRST_LONGER_MINUTES = 20
+
+        /** The time a first 5 km may take: from the runner's own pace when known, 35 to 45. */
+        internal fun beginnerRaceMinutes(easyPaceSecondsPerKm: Double?): Int =
+            easyPaceSecondsPerKm?.let { (it * 5 / 60).toInt().coerceIn(35, 45) } ?: 40
 
         private fun weeksSince(r: ReturningRunner.Reentry): String =
             if (r.representativeWeeks == 1) "your one complete week of running since"

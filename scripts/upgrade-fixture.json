@@ -27,6 +27,8 @@
     "detail_retention_preferences": "Detail retention preferences",
     "detail_retention_state": "Detail retention state",
     "exercise_names": "An own name for an exercise",
+    "imported_workouts": "A gym workout from a health app",
+    "imported_workout_measures": "What was measured in it",
     "gym_current": "An older gym block in use, which 0.36 turns into the current programme",
     "gym_plan_versions": "The versions of that older block",
     "gym_progression_decisions": "A progression choice in the older kind of programme",

@@ -30,10 +30,13 @@ internal class GymPattern(val lowerBodyDays: Set<DayOfWeek>, val lightDays: Set<
         ): GymPattern {
             val from = start.minusDays(28).toEpochDay()
             val recent =
-                sessions.filter {
-                    val day = CalendarDates.atOffset(it.startedAt(), it.offset()).toEpochDay()
-                    day >= from && day < start.toEpochDay()
-                }
+                // 0.42: without exercises a day cannot be called heavy or light.
+                sessions
+                    .filter { it.exercises().isNotEmpty() }
+                    .filter {
+                        val day = CalendarDates.atOffset(it.startedAt(), it.offset()).toEpochDay()
+                        day >= from && day < start.toEpochDay()
+                    }
             val byDay =
                 recent.groupBy {
                     CalendarDates.atOffset(it.startedAt(), it.offset()).getDayOfWeek()

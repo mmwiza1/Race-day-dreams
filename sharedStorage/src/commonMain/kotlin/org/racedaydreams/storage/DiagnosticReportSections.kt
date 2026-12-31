@@ -67,6 +67,7 @@ object DiagnosticReportSections {
     fun healthReadings(
         imports: List<HealthImportState>,
         exports: List<HealthExportRecord>,
+        gym: SqliteImportedWorkouts? = null,
     ): JsonObject = buildJsonObject {
         putJsonArray("imports") {
             for (state in imports) add(
@@ -83,11 +84,40 @@ object DiagnosticReportSections {
                 }
             )
         }
+        gym?.let { put("gymWorkouts", gymWorkouts(it)) }
         putJsonObject("added") {
             for (state in HealthExportRecord.State.entries) put(
                 state.name,
                 exports.count { it.state == state },
             )
+        }
+    }
+
+    /** No times of workouts, heart rate, calories, names, places or apps. */
+    private fun gymWorkouts(store: SqliteImportedWorkouts): JsonObject = buildJsonObject {
+        val state = store.state()
+        val workouts = store.all()
+        val reading = store.reading(workouts)
+        put("outcome", state?.outcome?.name)
+        put("lastAttemptAt", state?.lastAttempt?.toString())
+        put("lastSuccessAt", state?.lastSuccess?.toString())
+        put("skipped", state?.skipped)
+        put("markerRecoveries", state?.recovered)
+        put("failure", state?.failure)
+        put("kept", workouts.size)
+        put("counted", reading.counted.size)
+        put("questions", reading.questions.size)
+        put("takenOut", workouts.count { it.answers.removed })
+        put("deletedAtSource", workouts.count { it.goneAtSource })
+        put("withHeartRate", workouts.count { it.measures.averageHeartRate != null })
+        put(
+            "withCalories",
+            workouts.count {
+                it.measures.activeCalories != null || it.measures.totalCalories != null
+            },
+        )
+        putJsonObject("kinds") {
+            for ((kind, of) in workouts.groupBy { it.kind }) put(kind.name, of.size)
         }
     }
 

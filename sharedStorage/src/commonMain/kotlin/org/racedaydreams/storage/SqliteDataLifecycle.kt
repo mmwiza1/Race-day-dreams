@@ -39,8 +39,9 @@ class SqliteDataLifecycle(
     fun approveCleanup(preview: DetailRetention.Preview, now: Instant) =
         operations.review { policy.approve(preview, now) }
 
+    /** [consume] gets the whole backup, or its blocks in order when it is long. */
     fun withApplicationBackup(at: Instant, consume: (ByteArray) -> Unit) =
-        operations.backup { consume(SqliteApplicationBackup(database).encode(at)) }
+        operations.backup { SqliteApplicationBackup(database).write(privateDirectory, at, consume) }
 
     fun withRecordingArchive(consume: (BackupArchiveSource) -> Unit) =
         operations.backup {
@@ -64,6 +65,13 @@ class SqliteDataLifecycle(
 
     fun restoreApplication(bytes: ByteArray) =
         operations.replace { SqliteApplicationBackupRestore(database, freshEpoch).replace(bytes) }
+
+    /** An app backup of any supported size, checked in full before anything is replaced. */
+    fun restoreApplication(source: BackupArchiveSource) =
+        operations.replace {
+            SqliteApplicationBackupRestore(database, freshEpoch)
+                .replaceValidated(UserBackupDataJson.inspect(source).snapshot)
+        }
 
     fun restoreRecordingArchive(source: BackupArchiveSource) =
         operations.replace {

@@ -4,6 +4,7 @@ import kotlin.jvm.JvmOverloads
 import kotlin.jvm.JvmStatic
 import org.racedaydreams.domain.coaching.Immutable
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.workouts.ImportedWorkouts
 
 /** Actual retained workout evidence. Prescriptions and recommendations do not create these sets. */
 data class StrengthSession
@@ -18,6 +19,8 @@ constructor(
     private var exercises: List<ExerciseSets>?,
     /** 0.34: the blocks of a structured workout as they were done. Empty for an ordinary one. */
     private var blocks: List<BlockRecord>? = emptyList(),
+    /** 0.42: exercises the athlete remembers without a full result. They are never sets. */
+    private var remembered: List<RememberedExercise>? = emptyList(),
 ) {
     data class SetEntry
     @JvmOverloads
@@ -346,7 +349,14 @@ constructor(
         notes = notes ?: ""
         require(notes!!.length <= 10000) { "Notes are too long." }
         exercises = Immutable.copyList(exercises ?: throw NullPointerException())
-        require(exercises!!.size in 1..100) { "Record 1–100 exercises." }
+        remembered = Immutable.copyList(remembered ?: throw NullPointerException())
+        require(exercises!!.size <= 100 && remembered!!.size <= 100) { "Record 1–100 exercises." }
+        // 0.42: a workout from a health app is known to have happened, whatever is remembered.
+        require(
+            exercises!!.isNotEmpty() || remembered!!.isNotEmpty() || ImportedWorkouts.owns(id)
+        ) {
+            "Record 1–100 exercises."
+        }
         val ids = mutableSetOf<String>()
         for (exercise in exercises!!) for (set in exercise.sets()) require(ids.add(set.id())) {
             "Set IDs must be unique within a workout."
@@ -379,9 +389,12 @@ constructor(
 
     fun blocks(): List<BlockRecord> = blocks!!
 
+    fun remembered(): List<RememberedExercise> = remembered!!
+
     override fun toString(): String =
         "StrengthSession[id=$id, startedAt=$startedAt, offset=$offset, duration=$duration, rpe=$rpe, notes=$notes, exercises=$exercises" +
             (if (blocks!!.isNotEmpty()) ", blocks=$blocks" else "") +
+            (if (remembered!!.isNotEmpty()) ", remembered=$remembered" else "") +
             "]"
 
     companion object {

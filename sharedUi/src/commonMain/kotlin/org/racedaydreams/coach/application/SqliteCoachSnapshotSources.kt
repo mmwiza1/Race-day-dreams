@@ -89,6 +89,10 @@ class SqliteCoachSnapshotSources(
 
     override fun strengthLinks() = context.strengthLinks()
 
+    override fun imports() = SqliteImportedWorkouts(database).described()
+
+    override fun savedWorkouts() = SqliteGymWorkouts(database).favourites(20)
+
     override fun partialStrengthSessionIds() = GymPartialFinishes.ids(database)
 
     override fun gymLinks() = context.gymLinks()

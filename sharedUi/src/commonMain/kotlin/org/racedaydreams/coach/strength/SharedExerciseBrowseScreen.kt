@@ -8,7 +8,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -62,6 +62,7 @@ import org.racedaydreams.coach.accent
 import org.racedaydreams.coach.container
 import org.racedaydreams.coach.hostDialogKeyboard
 import org.racedaydreams.coach.onContainer
+import org.racedaydreams.coach.readableWidth
 import org.racedaydreams.coach.rememberHostDialogKeyboard
 import org.racedaydreams.domain.strength.CustomStrengthExercise
 import org.racedaydreams.domain.strength.ExerciseCatalog
@@ -258,7 +259,7 @@ fun SharedExerciseBrowseScreen(
     androidx.compose.runtime.LaunchedEffect(dragged) { if (dragged) focus.clearFocus() }
 
     LazyColumn(
-        Modifier.fillMaxSize().testTag("exercise-browser-list"),
+        Modifier.fillMaxHeight().readableWidth().testTag("exercise-browser-list"),
         state = list,
         contentPadding = PaddingValues(CoachSpace.Screen),
         verticalArrangement = Arrangement.spacedBy(CoachSpace.Card),

@@ -203,6 +203,7 @@ public final class SqliteBackupRepositoryV038 extends SqliteStoreAccessV038 impl
             out.put("structureTemplates", AndroidStructureTemplates.exportData(db));
             out.put("trainingPlaces", AndroidTrainingPlaces.exportData(db));
             out.put("exerciseNames", AndroidTrainingPlaces.exportNames(db));
+            out.put("importedWorkouts", AndroidTrainingPlaces.exportImported(db));
             db.setTransactionSuccessful();
             return out;
         } catch (JSONException e) {
@@ -262,7 +263,8 @@ public final class SqliteBackupRepositoryV038 extends SqliteStoreAccessV038 impl
             org.racedaydreams.domain.strength.StrengthGoals goals,
             List<org.racedaydreams.domain.strength.StructureTemplate> structures,
             List<org.racedaydreams.domain.strength.TrainingPlace> places,
-            java.util.Map<String, List<String>> exerciseNames) {}
+            java.util.Map<String, List<String>> exerciseNames,
+            List<org.racedaydreams.domain.workouts.ImportedWorkout> imported) {}
 
     private record SourceKey(String provider, String recordId) {}
 
@@ -511,6 +513,10 @@ public final class SqliteBackupRepositoryV038 extends SqliteStoreAccessV038 impl
                     AndroidTrainingPlaces.validateNames(
                             data.has("exerciseNames")
                                     ? data.getJSONObject("exerciseNames")
+                                    : null),
+                    AndroidTrainingPlaces.validateImported(
+                            data.has("importedWorkouts")
+                                    ? data.getJSONObject("importedWorkouts")
                                     : null));
         } catch (JSONException | java.time.DateTimeException e) {
             throw FeatureJson.invalid(e);
@@ -673,6 +679,7 @@ public final class SqliteBackupRepositoryV038 extends SqliteStoreAccessV038 impl
             AndroidStructureTemplates.restore(db, snapshot.structures());
             AndroidTrainingPlaces.restore(db, snapshot.places());
             AndroidTrainingPlaces.restoreNames(db, snapshot.exerciseNames());
+            AndroidTrainingPlaces.restoreImported(db, snapshot.imported());
             SupportStoreV038.restore(db, snapshot.support());
             Release08StoreV038.restore(db, data.optJSONObject("release08"));
             RecordingStoreV038.restoreRetainedSamples(db);

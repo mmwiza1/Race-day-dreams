@@ -103,7 +103,7 @@ class DiagnosticIsolation031Test {
 
                 // A backup, which never contains the diagnostic history.
                 val backup = StringBuilder()
-                LocalBackupOperations(db, { now }, { "id" }).writeApp {
+                LocalBackupOperations(db, { now }, { "id" }).writeApp("unused") {
                     backup.append(it.decodeToString())
                 }
                 assertTrue(backup.isNotEmpty())

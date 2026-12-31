@@ -41,6 +41,9 @@ class LocalBackupOperations(
     fun reviewApp(bytes: ByteArray): ReviewedBackup =
         ReviewedAppBackup(this, UserBackupDataJson.inspect(bytes))
 
+    fun reviewApp(source: BackupArchiveSource): ReviewedBackup =
+        ReviewedAppBackup(this, UserBackupDataJson.inspect(source))
+
     fun reviewComplete(source: BackupArchiveSource, privateDirectory: String): ReviewedBackup =
         ReviewedCompleteBackup(this, InspectedBackupPackage.inspect(source, privateDirectory))
 
@@ -86,8 +89,10 @@ class LocalBackupOperations(
     fun recordingInventory(): SqliteRecordingInventory.Inventory =
         operations.review { SqliteRecordingInventory(database).inspect() }
 
-    fun writeApp(write: (ByteArray) -> Unit) {
-        operations.backup { write(SqliteApplicationBackup(database).encode(now())) }
+    fun writeApp(privateDirectory: String, write: (ByteArray) -> Unit) {
+        operations.backup {
+            SqliteApplicationBackup(database).write(privateDirectory, now(), write)
+        }
     }
 
     fun writeComplete(privateDirectory: String, write: (ByteArray) -> Unit) {

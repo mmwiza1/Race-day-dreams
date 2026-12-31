@@ -115,6 +115,7 @@ class RunningYear041Test {
 
         init {
             val runs = mutableListOf<ActivityRecord>()
+            val askedFor = mutableListOf<PlannedWorkout>()
             runs +=
                 CoachingFixtures.history(
                     start.minusDays(1),
@@ -129,13 +130,14 @@ class RunningYear041Test {
                 val days = if (who.life == Life.ONE_DAY_LESS && week >= 8) three else who.days
                 if (week % 4 == 0)
                     plan =
-                        runCatching { make(monday, days, runs) }
+                        runCatching { make(monday, days, runs, askedFor) }
                             .onFailure { refused += "week ${week + 1}: ${it.message}" }
                             .getOrNull()
                 val planned =
                     plan?.workouts().orEmpty().filter {
                         it.date().toEpochDay() - monday.toEpochDay() in 0..6
                     }
+                askedFor += planned
                 planned.forEachIndexed { i, w ->
                     val km =
                         w.distanceKm()
@@ -160,6 +162,7 @@ class RunningYear041Test {
             from: LocalDate,
             days: Set<DayOfWeek>,
             runs: List<ActivityRecord>,
+            asked: List<PlannedWorkout>,
         ): TrainingPlan {
             val season = RaceSeason(who.races)
             val goal =
@@ -176,6 +179,7 @@ class RunningYear041Test {
                     "BALANCED",
                     PlanRequest.recentLongestKm(runs, from),
                     null,
+                    followThrough = RunFollowThrough.of(asked, runs, emptyList(), from),
                 )
             return if (who.races.none { it.isAhead(from) })
                 OriginalTrainingPlanGenerator().generate(request)

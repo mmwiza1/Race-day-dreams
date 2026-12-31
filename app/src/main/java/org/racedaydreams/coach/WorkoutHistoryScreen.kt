@@ -26,6 +26,8 @@ fun WorkoutHistoryScreen(
     openRun: (String) -> Unit,
     openStrength: (String) -> Unit,
     initialKind: String = "ALL",
+    /** 0.42: imported gym workouts that need an answer. */
+    imports: @Composable () -> Unit = {},
 ) {
     var filter by
         rememberSaveable(stateSaver = WorkoutHistoryFilter.Saver) {
@@ -50,6 +52,7 @@ fun WorkoutHistoryScreen(
             filter,
             state.activities,
             state.strengthSessions,
+            state.imports,
             state.planVersions,
             state.exerciseNames,
         )
@@ -121,6 +124,7 @@ fun WorkoutHistoryScreen(
                         seen = 0
                     }
                 }
+                item(key = "imports") { imports() }
                 error?.let { message ->
                     item {
                         Text(message)
@@ -210,10 +214,14 @@ private fun WorkoutHistoryRow(
         }
         entry.minutes?.let {
             Text(
-                "${entry.exerciseCount} exercises · $it min",
+                if (entry.exerciseCount == 0) "$it min"
+                else "${entry.exerciseCount} exercises · $it min",
                 style = MaterialTheme.typography.titleMedium,
                 fontWeight = FontWeight.Bold,
             )
+        }
+        entry.source?.let {
+            RowDetail("From ${org.racedaydreams.coach.health.ImportedText.app(it)}")
         }
         if (running && entry.distanceMetres == null) RowDetail("Distance unavailable")
         Text(

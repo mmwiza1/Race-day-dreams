@@ -92,8 +92,10 @@ data class WorkoutHistoryFilter(
                     else
                         ExerciseSearch.search(
                                 state.strengthSessions
-                                    .flatMap { it.exercises() }
-                                    .map { it.exercise() }
+                                    .flatMap { session ->
+                                        session.exercises().map { it.exercise() } +
+                                            session.remembered().map { it.exercise }
+                                    }
                                     .distinctBy { it.id() },
                                 search,
                                 emptySet(),
@@ -105,7 +107,9 @@ data class WorkoutHistoryFilter(
                 state.strengthSessions.filter { session ->
                     inRange(ActivityDates.localDate(session.startedAt(), session.offset())) &&
                         (exercises == null ||
-                            session.exercises().any { it.exercise().id() in exercises })
+                            (session.exercises().map { it.exercise().id() } +
+                                    session.remembered().map { it.exercise.id() })
+                                .any { it in exercises })
                 }
             }
         val climbs =

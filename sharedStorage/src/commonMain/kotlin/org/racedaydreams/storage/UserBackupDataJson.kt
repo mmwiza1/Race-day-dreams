@@ -36,6 +36,8 @@ object UserBackupDataJson {
         val places: List<org.racedaydreams.domain.strength.TrainingPlace>,
         /** The athlete's own names for exercises (root 20+), by exercise. */
         val exerciseNames: Map<String, List<String>>,
+        /** Gym workouts from a health app (root 21+), without what was measured. */
+        val importedWorkouts: List<org.racedaydreams.domain.workouts.ImportedWorkout>,
         internal val payload: JsonObject,
     ) {
         val programming =
@@ -53,7 +55,10 @@ object UserBackupDataJson {
     /**
      * File callers must enter through inspect; DOM callers must validate parent syntax/size first.
      */
-    fun decode(data: JsonObject): Snapshot {
+    fun decode(data: JsonObject): Snapshot = decode(data, owned = false)
+
+    /** [owned]: nobody else holds [data], so it is kept as it is instead of being copied. */
+    internal fun decode(data: JsonObject, owned: Boolean): Snapshot {
         fun section(name: String): JsonObject? =
             if (name !in data) null
             else
@@ -63,6 +68,7 @@ object UserBackupDataJson {
         val coaching = section("coaching")?.let { CoachingArchiveJson.decode(it) }
         if (coaching != null) CoreBackupDataJson.validateRunningMirror(core, coaching)
         val development = section("development")?.let { DevelopmentArchiveJson.decode(it) }
+        val imported = ImportedWorkoutsJson.decode(section("importedWorkouts"))
         val choices = section("strengthState")?.let { StrengthChoicesArchiveJson.decode(it) }
         val legacy = section("gymProgramming")?.let { LegacyGymProgrammeArchiveJson.decode(it) }
         val programming =
@@ -81,7 +87,8 @@ object UserBackupDataJson {
         LegacyGymProgrammeArchiveJson.validateLinks(
             legacy ?: LegacyGymProgrammeArchiveJson.decode(null),
             development,
-            coaching?.sessions?.keys.orEmpty(),
+            // 0.42: an imported workout can be linked to the plan before it has any detail.
+            coaching?.sessions?.keys.orEmpty() + imported.map { it.id },
             programming?.programmes.orEmpty(),
         )
         val engine =
@@ -93,6 +100,7 @@ object UserBackupDataJson {
                     GymExecutionArchiveJson.links(development),
                     programming?.programmes.orEmpty(),
                     PortableLegacyStrengthFingerprint,
+                    owned,
                 )
             }
         val tools =
@@ -109,6 +117,7 @@ object UserBackupDataJson {
         val structures = StructureTemplateJson.decode(section("structureTemplates"))
         val places = TrainingWeekJson.decodePlaces(section("trainingPlaces"))
         val exerciseNames = ExerciseNamesJson.decode(section("exerciseNames"))
+        ImportedWorkoutsJson.requireOwners(imported, coaching?.sessions?.keys.orEmpty())
         val support = section("support")?.let { SupportArchiveJson.decode(it) }
         val release = section("release08")?.let { Release08ArchiveJson.decode(it) }
         // Protect original optional fields, payload strings, fingerprints and retained row
@@ -133,12 +142,30 @@ object UserBackupDataJson {
             structures,
             places,
             exerciseNames,
-            JsonText.copy(data),
+            imported,
+            if (owned) data else JsonText.copy(data),
         )
     }
 
     fun inspect(bytes: ByteArray): BackupEnvelopeJson.Checked<Snapshot> =
-        BackupEnvelopeJson.inspect(bytes, ::decode)
+        BackupEnvelopeJson.inspect(bytes) { decode(it) }
+
+    /** A file of any supported size. [source] is no longer needed when this returns. */
+    fun inspect(source: BackupArchiveSource): BackupEnvelopeJson.Checked<Snapshot> {
+        val size = source.size
+        if (size >= BackupEnvelopeJson.LONG_FROM)
+            return LongBackup.inspect(source) { decode(it, owned = true) }
+        val bytes = ByteArray(size.toInt())
+        var at = 0
+        while (at < bytes.size) {
+            val part =
+                source.read(at.toLong(), minOf(BackupStagingFile.BLOCK_BYTES, bytes.size - at))
+            require(part.isNotEmpty()) { "The backup changed while it was being read." }
+            part.copyInto(bytes, at)
+            at += part.size
+        }
+        return inspect(bytes)
+    }
 
     fun element(snapshot: Snapshot): JsonObject = snapshot.payload
 
@@ -244,6 +271,7 @@ object UserBackupDataJson {
         fill("structureTemplates") { StructureTemplateJson.element(emptyList()) }
         fill("trainingPlaces") { TrainingWeekJson.element(emptyList()) }
         fill("exerciseNames") { ExerciseNamesJson.element(emptyMap()) }
+        fill("importedWorkouts") { ImportedWorkoutsJson.element(emptyList()) }
         return JsonObject(values)
     }
 

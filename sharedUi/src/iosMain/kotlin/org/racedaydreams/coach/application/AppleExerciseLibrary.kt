@@ -18,6 +18,7 @@ import org.racedaydreams.coach.strength.SharedExerciseBrowseScreen
 import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.body.MassUnit
 import org.racedaydreams.domain.strength.*
+import org.racedaydreams.domain.workouts.WorkoutMeasures
 import platform.Foundation.NSUUID
 
 @Composable
@@ -54,7 +55,7 @@ internal fun AppleExerciseLibrary(
     val source = sourceId
     val strength = session.services.strength
     when {
-        source != null -> AppleStrengthRecord(state, source) { sourceId = null }
+        source != null -> AppleStrengthRecord(state, source, session = session) { sourceId = null }
         custom -> {
             LaunchedEffect(session.authoring) { session.authoring.reload() }
             SharedCustomStrengthExerciseScreen(
@@ -209,6 +210,7 @@ internal fun AppleStrengthRecord(
     source: String,
     edit: (() -> Unit)? = null,
     openExercise: ((String) -> Unit)? = null,
+    session: AppleCoachSession<*>? = null,
     back: () -> Unit,
 ) = CoachPage {
     if (!org.racedaydreams.coach.LocalHostProvidesNavigation.current) CoachButton("Back", back)
@@ -216,10 +218,18 @@ internal fun AppleStrengthRecord(
     val workout = state.strengthSessions.firstOrNull { it.id() == source }
     val newPbs = org.racedaydreams.coach.strength.rememberWorkoutPbs(state.strengthSessions)[source]
     val badges = org.racedaydreams.coach.strength.pastSetBadges(newPbs)
-    if (workout == null) Text("This source workout is unavailable.")
+    if (workout == null)
+        Text(
+            "This workout is not in your training now. If you took it out, you can bring it back under Health and recovery."
+        )
     else {
+        val import = state.imports[source]
+        val measures = session?.let { appleMeasures(it, source) } ?: WorkoutMeasures.NONE
+        if (import != null && session != null && edit != null)
+            AppleImportedWorkout(session, state, import.copy(measures = measures), workout, edit)
         // 0.24 Part 7D: edit or delete, as on Android.
-        if (edit != null) CoachButton("Edit or delete workout", edit)
+        else if (edit != null) CoachButton("Edit or delete workout", edit)
+        org.racedaydreams.coach.strength.GymAnalysis(workout, measures, state.massUnit)
         org.racedaydreams.coach.strength.WorkoutPbBadge(newPbs)
         CoachCard {
             org.racedaydreams.coach.strength.RecordedWorkout(

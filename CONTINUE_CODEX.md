@@ -19,11 +19,16 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.41.0-test1 / 59 published
+## Current checkpoint — 0.42 Connected Workout Intelligence, in development
+
+- Branch `feature/0.42-connected-workouts`, one draft pull request. Start with `docs/connected-workouts-0.42/README.md`: the owner's brief, state of each checkpoint, research, architecture and the list of requirements.
+- Publication as 0.42.0-test1 is authorised once **every** line of `RECONCILIATION.md` is done or its deferral approved by the owner. Do not begin 0.43.
+- The update test starts from the published 0.41.0.
+
+## Previous checkpoint — 0.41.0-test1 / 59 published
 
 - Published and verified on 30 December 2026: PR #131, `e6ee48666`. Evidence: `docs/adaptive-coaching-0.41/PUBLICATION_EVIDENCE.md`. What was built: `docs/adaptive-coaching-0.41/README.md`. Database 27, backup 20.
 - Open: `docs/assurance/OUTSTANDING.md`, first of all C1-05 (OUT-07), planned for 0.41 and not done.
-- **Do not begin 0.42 without the owner's word.** The next update test starts from 0.41.0.
 
 ## Previous checkpoint — 0.40.0-test1 / 58 published
 

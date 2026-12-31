@@ -61,8 +61,12 @@ private fun BackupArchiveSource.copyTo(output: OutputStream) {
 }
 
 /** Keeps a private copy while [use] reads it: an archive is checked before anything is replaced. */
-private fun InputStream.asArchive(context: Context, use: (BackupArchiveSource) -> Unit) {
-    val copy = File.createTempFile("restore-", ".zip", context.cacheDir)
+private fun InputStream.asArchive(
+    context: Context,
+    maximum: Long = BackupStagingFile.MAX_BYTES,
+    use: (BackupArchiveSource) -> Unit,
+) {
+    val copy = File.createTempFile("restore-", ".backup", context.cacheDir)
     try {
         copy.outputStream().use { output ->
             val block = ByteArray(BackupStagingFile.BLOCK_BYTES)
@@ -71,7 +75,7 @@ private fun InputStream.asArchive(context: Context, use: (BackupArchiveSource) -
                 val count = read(block)
                 if (count < 0) break
                 total += count
-                require(total <= BackupStagingFile.MAX_BYTES) { "This backup is too large." }
+                require(total <= maximum) { "This backup is too large." }
                 output.write(block, 0, count)
             }
         }
@@ -95,7 +99,9 @@ private fun InputStream.asArchive(context: Context, use: (BackupArchiveSource) -
 }
 
 /** The app backup: one JSON document without raw GPS points. Call from IO. */
-class BackupManager @JvmOverloads constructor(context: Context, clock: Clock = Clock.systemUTC()) {
+class BackupManager
+@JvmOverloads
+constructor(private val context: Context, clock: Clock = Clock.systemUTC()) {
     private val lifecycle = AndroidDataLifecycle.of(context)
     private val now = clock::instant
 
@@ -120,9 +126,10 @@ class BackupManager @JvmOverloads constructor(context: Context, clock: Clock = C
     @Throws(IOException::class)
     fun restoreFrom(input: InputStream) {
         requireIo()
-        val bytes = input.readBounded()
         try {
-            lifecycle.restoreApplication(bytes)
+            input.asArchive(context, BackupEnvelopeJson.MAX_LONG_BYTES) {
+                lifecycle.restoreApplication(it)
+            }
         } catch (refused: RestoreRefusedException) {
             throw IOException(refused.message, refused)
         } catch (invalid: RuntimeException) {
@@ -132,18 +139,6 @@ class BackupManager @JvmOverloads constructor(context: Context, clock: Clock = C
             throw IOException(INVALID, invalid)
         } catch (invalid: CharacterCodingException) {
             throw IOException("The backup is not valid UTF-8 text.", invalid)
-        }
-    }
-
-    private fun InputStream.readBounded(): ByteArray {
-        val bytes = java.io.ByteArrayOutputStream()
-        val block = ByteArray(8192)
-        while (true) {
-            val count = read(block)
-            if (count < 0) return bytes.toByteArray()
-            if (bytes.size() + count > BackupEnvelopeJson.MAX_BYTES)
-                throw IOException("The backup exceeds the supported 32 MiB limit.")
-            bytes.write(block, 0, count)
         }
     }
 }
@@ -162,7 +157,7 @@ class CompleteBackup(private val context: Context) {
 
     fun restoreFrom(input: InputStream) {
         requireIo()
-        input.asArchive(context, lifecycle::restoreCompleteBackup)
+        input.asArchive(context, use = lifecycle::restoreCompleteBackup)
     }
 }
 
@@ -177,6 +172,6 @@ class RecordingArchive(private val context: Context) {
 
     fun restoreFrom(input: InputStream) {
         requireIo()
-        input.asArchive(context, lifecycle::restoreRecordingArchive)
+        input.asArchive(context, use = lifecycle::restoreRecordingArchive)
     }
 }

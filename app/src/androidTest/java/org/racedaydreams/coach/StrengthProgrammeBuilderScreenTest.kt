@@ -86,7 +86,7 @@ class StrengthProgrammeBuilderScreenTest {
             val manager = org.racedaydreams.data.BackupManager(app)
             val output = java.io.ByteArrayOutputStream()
             manager.exportTo(output)
-            assertEquals(20, org.json.JSONObject(output.toString("UTF-8")).getInt("version"))
+            assertEquals(21, org.json.JSONObject(output.toString("UTF-8")).getInt("version"))
             SqliteUserPreferencesRepository(app).clear()
             manager.restoreFrom(java.io.ByteArrayInputStream(output.toByteArray()))
         }

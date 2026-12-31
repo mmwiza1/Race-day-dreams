@@ -10,6 +10,7 @@ import org.racedaydreams.domain.hyrox.RunSegment
 import org.racedaydreams.domain.presentation.EntryNumbers
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.workouts.ImportedWorkouts
 
 /**
  * Everything the past-workout form knows and may do (0.31, PA26-018/019). Android and iPhone show
@@ -51,6 +52,113 @@ class HistoricalStrengthForm(
     var blocks by mutableStateOf(editing?.blocks().orEmpty())
         private set
 
+    /** 0.42: a workout from the health app, which already counts without any detail. */
+    val imported: Boolean = editing != null && ImportedWorkouts.owns(editing.id())
+
+    /** 0.42: exercises done, of which the sets are not fully known. */
+    var remembered by mutableStateOf(editing?.remembered().orEmpty())
+        private set
+
+    /** 0.42: a saved or planned workout taken as a reminder. None of it is a result. */
+    var outline by mutableStateOf<GymWorkoutDefinition?>(null)
+        private set
+
+    private var skipped by mutableStateOf(emptySet<String>())
+
+    /** What the outline has that the athlete has not answered yet; it is never saved. */
+    val unanswered: List<GymWorkoutDefinition.Slot>
+        get() {
+            val answered =
+                (draftGroups().map { it.exercise().id() } + remembered.map { it.exercise.id() })
+                    .toMutableList()
+            return outline?.slots().orEmpty().filter {
+                it.id() !in skipped && !answered.remove(it.exercise().id())
+            }
+        }
+
+    fun startFrom(definition: GymWorkoutDefinition) {
+        outline = definition
+        skipped = emptySet()
+        notice = "Nothing is filled in yet. Say for each exercise what you did."
+    }
+
+    fun forgetOutline() {
+        outline = null
+        skipped = emptySet()
+    }
+
+    fun notDone(slotId: String) {
+        skipped = skipped + slotId
+    }
+
+    /** Adds one, or corrects the one at [index]. Returns what to correct, or null. */
+    fun remember(
+        index: Int?,
+        exercise: StrengthExercise,
+        sets: String,
+        repetitions: String,
+        load: String,
+        note: String,
+        kilograms: Double? = null,
+    ): String? =
+        try {
+            fun whole(text: String) =
+                text
+                    .trim()
+                    .takeIf { it.isNotEmpty() }
+                    ?.let {
+                        requireNotNull(it.toIntOrNull()) {
+                            "Enter whole numbers, or leave them empty."
+                        }
+                    }
+            val entry =
+                RememberedExercise(
+                    exercise,
+                    whole(sets),
+                    whole(repetitions),
+                    kilograms
+                        ?: load
+                            .trim()
+                            .takeIf { it.isNotEmpty() }
+                            ?.let {
+                                enteredUnit.toKilograms(
+                                    requireNotNull(EntryNumbers.decimal(it)) {
+                                        "Enter the weight as a number, or leave it empty."
+                                    }
+                                )
+                            },
+                    note.trim(),
+                )
+            require(index != null || remembered.size < 50) { "Up to 50 exercises fit here." }
+            remembered =
+                if (index == null) remembered + entry
+                else remembered.mapIndexed { i, old -> if (i == index) entry else old }
+            null
+        } catch (e: IllegalArgumentException) {
+            e.message ?: "Check these values."
+        }
+
+    fun forgetRemembered(index: Int) {
+        remembered = remembered.filterIndexed { i, _ -> i != index }
+    }
+
+    /** 0.42: puts the exercise at [index] one place earlier or later. */
+    fun moveExercise(index: Int, later: Boolean) {
+        val to = if (later) index + 1 else index - 1
+        if (index !in groups.indices || to !in groups.indices) return
+        groups =
+            groups.toMutableList().also {
+                val moved = it.removeAt(index)
+                it.add(to, moved)
+            }
+        active =
+            when (active) {
+                index -> to
+                to -> index
+                else -> active
+            }
+    }
+
     private val withoutBlock =
         editing
             ?.let { session ->
@@ -66,6 +174,10 @@ class HistoricalStrengthForm(
     fun reconciledBlocks(): List<BlockRecord> =
         HistoricalBlocks.reconciled(blocks, draftGroups(), withoutBlock + released)
 
+    /** Those with sets first, then those only remembered; blocks count them in this order. */
+    val blockExercises: List<StrengthExercise>
+        get() = groups.map { it.exercise() } + remembered.map { it.exercise }
+
     /** Adds a block, or corrects the one with [id]. Returns what to correct, or null. */
     fun saveBlock(id: String?, entry: PastBlockEntry): String? =
         try {
@@ -77,6 +189,7 @@ class HistoricalStrengthForm(
                     groups,
                     now.filter { it.block.id != id },
                     newId,
+                    remembered.map { it.exercise },
                 )
             blocks =
                 if (id == null) now + record else now.map { if (it.block.id == id) record else it }
@@ -170,6 +283,8 @@ class HistoricalStrengthForm(
             pendingEntry ||
                 draftGroups() != existing ||
                 blocks != editing?.blocks().orEmpty() ||
+                remembered != editing?.remembered().orEmpty() ||
+                outline != null ||
                 date != originalDate ||
                 notes != originalNotes ||
                 rpe != originalRpe ||
@@ -457,7 +572,9 @@ class HistoricalStrengthForm(
     fun finish(workoutId: String, now: Instant, zone: LocalZone): StrengthSession {
         require(!pendingEntry) { "Add, update or clear the current set before saving." }
         val kept = draftGroups()
-        require(kept.isNotEmpty()) { "Add at least one completed set." }
+        require(kept.isNotEmpty() || remembered.isNotEmpty() || imported) {
+            "Add at least one completed set."
+        }
         val day = requireNotNull(isoDateOrNull(date)) { "Choose a valid session date." }
         val timing = HistoricalStrengthTiming.resolve(day, minutes, editing, now, zone)
         val sessionEffort =
@@ -476,6 +593,7 @@ class HistoricalStrengthForm(
             notes,
             kept,
             reconciledBlocks(),
+            remembered,
         )
     }
 
@@ -508,6 +626,9 @@ class HistoricalStrengthForm(
                     "dirty" to dirty.toString(),
                 ),
             blocks,
+            remembered,
+            outline,
+            skipped,
         )
 
     fun restore(saved: HistoricalLogDraft.Snapshot) {
@@ -517,6 +638,9 @@ class HistoricalStrengthForm(
         rpe = saved.rpe
         groups = saved.groups
         blocks = saved.blocks
+        remembered = saved.remembered
+        outline = saved.outline
+        skipped = saved.skipped
         released = emptySet()
         val current = saved.current
         exercise = current ?: definition(exercise.id()) ?: exercises.first()
@@ -555,6 +679,7 @@ class HistoricalStrengthForm(
                 if (existing.isEmpty()) -1 else 0,
                 existing.isNotEmpty(),
                 blocks = editing?.blocks().orEmpty(),
+                remembered = editing?.remembered().orEmpty(),
             )
         )
         notice = null

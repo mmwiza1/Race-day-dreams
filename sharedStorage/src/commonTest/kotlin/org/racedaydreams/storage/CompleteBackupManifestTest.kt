@@ -62,11 +62,11 @@ class CompleteBackupManifestTest {
     fun originalDistinctAppAndRawContainerBoundsAreEnforcedWithoutTruncation() {
         read(
             root(
-                entry(BackupEnvelopeJson.MAX_BYTES.toLong()),
+                entry(BackupEnvelopeJson.MAX_LONG_BYTES),
                 entry(CompleteBackupManifest.MAX_RECORDINGS_ZIP_BYTES),
             )
         )
-        assertFails { read(root(entry(BackupEnvelopeJson.MAX_BYTES.toLong() + 1))) }
+        assertFails { read(root(entry(BackupEnvelopeJson.MAX_LONG_BYTES + 1))) }
         assertFails { read(root(raw = entry(CompleteBackupManifest.MAX_RECORDINGS_ZIP_BYTES + 1))) }
         assertFails { read(root(entry(-1))) }
         assertFails { read(root(entry(sha = "invalid"))) }

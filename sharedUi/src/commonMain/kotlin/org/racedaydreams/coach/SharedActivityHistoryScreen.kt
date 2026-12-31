@@ -50,6 +50,8 @@ fun SharedActivityHistoryScreen(
     movingPace: (ActivityRecord, Boolean) -> String? = { _, _ -> null },
     /** The history page starts with its filters on this kind; null is the calendar's plain list. */
     filterFrom: WorkoutHistoryQuery.Kind? = null,
+    /** 0.42: imported gym workouts that need an answer; draws nothing when there are none. */
+    imports: @Composable () -> Unit = {},
 ) {
     var filter by
         rememberSaveable(stateSaver = WorkoutHistoryFilter.Saver) {
@@ -184,6 +186,7 @@ fun SharedActivityHistoryScreen(
                     )
                 }
             if (syncStatus != null) item { syncStatus() }
+            item(key = "imports") { imports() }
             if (failed)
                 item {
                     Text("History could not be loaded. Your records are safe.")
@@ -222,7 +225,11 @@ fun SharedActivityHistoryScreen(
                 }
                 items(entries, key = { it.key }) { entry ->
                     if (entry is RecordedWorkout.Strength) {
-                        RecordedStrengthRow(entry.session, workoutPbs[entry.session.id()]) {
+                        RecordedStrengthRow(
+                            entry.session,
+                            workoutPbs[entry.session.id()],
+                            import = state.imports[entry.session.id()],
+                        ) {
                             openStrength(entry.session.id())
                         }
                         return@items
@@ -380,6 +387,7 @@ internal fun RecordedStrengthRow(
     session: StrengthSession,
     pbs: List<org.racedaydreams.domain.strength.StrengthAchievements.Achievement>?,
     date: String? = null,
+    import: org.racedaydreams.domain.workouts.ImportedWorkout? = null,
     open: () -> Unit,
 ) =
     RecordedWorkoutRow(Discipline.STRENGTH, Glyph.DUMBBELL, onClick = open) {
@@ -391,25 +399,35 @@ internal fun RecordedStrengthRow(
             )
         }
         Text(
-            "Strength workout",
+            import?.chosenKind?.label ?: "Strength workout",
             style = MaterialTheme.typography.titleMedium,
             fontWeight = FontWeight.SemiBold,
         )
-        val exercises = session.exercises().size
-        val count = "$exercises ${if (exercises == 1) "exercise" else "exercises"}"
+        val exercises = session.exercises().size + session.remembered().size
+        val count =
+            if (exercises == 0) null
+            else "$exercises ${if (exercises == 1) "exercise" else "exercises"}"
         Text(
             if (session.hasRecordedDuration())
-                "${session.duration().getSeconds() / 60} min · $count"
-            else count,
+                listOfNotNull("${session.duration().getSeconds() / 60} min", count)
+                    .joinToString(" · ")
+            else count.orEmpty(),
             style = MaterialTheme.typography.titleSmall,
             fontWeight = FontWeight.Bold,
         )
         // The workout itself lists everything; a row stays short.
-        val names = session.exercises().map { it.exercise().name() }
-        RowDetail(
-            names.take(4).joinToString(", ") +
-                if (names.size > 4) " and ${names.size - 4} more" else ""
-        )
+        val names =
+            session.exercises().map { it.exercise().name() } +
+                session.remembered().map { it.exercise.name() }
+        import?.let {
+            RowDetail("From ${org.racedaydreams.coach.health.HealthText.source(it.sourceApp)}")
+        }
+        if (names.isEmpty()) RowDetail("Open it to add exercise details")
+        else
+            RowDetail(
+                names.take(4).joinToString(", ") +
+                    if (names.size > 4) " and ${names.size - 4} more" else ""
+            )
         org.racedaydreams.coach.strength.WorkoutPbBadge(pbs)
         RowDetail("Completed")
     }

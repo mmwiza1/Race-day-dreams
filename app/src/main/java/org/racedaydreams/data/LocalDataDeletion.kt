@@ -27,6 +27,7 @@ internal object LocalDataDeletion {
             "recording-readiness",
             "live-coach",
             "health_export",
+            "health_gym",
             "health-sync-state",
             "widgets",
             TypedDraftStore.NAME,

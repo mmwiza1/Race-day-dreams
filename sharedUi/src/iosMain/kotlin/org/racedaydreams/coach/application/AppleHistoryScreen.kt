@@ -79,6 +79,7 @@ fun AppleHistoryScreen(
         movingPace = { activity, miles ->
             sharedRecordedMovingPace(activity, miles, RunDetailText::pace)
         },
+        imports = { AppleImportQuestions(session) },
         emptyMessage =
             "No completed workouts yet. Record a run or import selected workouts from Apple Health.",
     )

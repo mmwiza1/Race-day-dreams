@@ -34,6 +34,10 @@ class HistoricalLogDraft(
         val entry: Map<String, String> = emptyMap(),
         /** 0.34: the blocks the exercises were done in. */
         val blocks: List<org.racedaydreams.domain.strength.BlockRecord> = emptyList(),
+        /** 0.42: exercises without full results, and the workout taken as a reminder. */
+        val remembered: List<org.racedaydreams.domain.strength.RememberedExercise> = emptyList(),
+        val outline: org.racedaydreams.domain.strength.GymWorkoutDefinition? = null,
+        val skipped: Set<String> = emptySet(),
     )
 
     private val prefix = "log.${editingId ?: plannedDay?.let { "day-$it" } ?: "new"}."
@@ -71,6 +75,13 @@ class HistoricalLogDraft(
                 (store[prefix + "blocks"] as? String)
                     ?.let(org.racedaydreams.storage.WorkoutStructureJson::readRecords)
                     .orEmpty(),
+                (store[prefix + "remembered"] as? String)
+                    ?.let(StrengthEvidenceJson::decodeRemembered)
+                    .orEmpty(),
+                (store[prefix + "outline"] as? String)?.let(
+                    org.racedaydreams.storage.FrozenGymWorkoutJson::decode
+                ),
+                (store[prefix + "skipped"] as? String)?.split("\n").orEmpty().toSet(),
             )
         } catch (_: IllegalArgumentException) {
             clear()
@@ -103,6 +114,20 @@ class HistoricalLogDraft(
         else
             store[prefix + "blocks"] =
                 org.racedaydreams.storage.WorkoutStructureJson.writeRecords(snapshot.blocks)
+        fun keep(field: String, value: String?) {
+            if (value == null) store.remove(prefix + field) else store[prefix + field] = value
+        }
+        keep(
+            "remembered",
+            snapshot.remembered
+                .takeIf { it.isNotEmpty() }
+                ?.let(StrengthEvidenceJson::encodeRemembered),
+        )
+        keep(
+            "outline",
+            snapshot.outline?.let(org.racedaydreams.storage.FrozenGymWorkoutJson::encode),
+        )
+        keep("skipped", snapshot.skipped.takeIf { it.isNotEmpty() }?.joinToString("\n"))
         ENTRY_FIELDS.forEach { field ->
             val value = snapshot.entry[field]
             if (value.isNullOrEmpty()) store.remove("${prefix}entry.$field")
@@ -122,6 +147,9 @@ class HistoricalLogDraft(
                 "active",
                 "exerciseSaved",
                 "blocks",
+                "remembered",
+                "outline",
+                "skipped",
             ) + ENTRY_FIELDS.map { "entry.$it" })
             .forEach { store.remove(prefix + it) }
     }

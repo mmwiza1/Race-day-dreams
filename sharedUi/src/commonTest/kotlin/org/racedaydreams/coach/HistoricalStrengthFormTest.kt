@@ -375,4 +375,153 @@ class HistoricalStrengthFormTest {
         assertEquals(91.44, MeasureDraft(distance = "100").parse(exercise, true)!!.metres)
         assertNull(MeasureDraft().parse(exercise))
     }
+
+    private fun watchWorkout() =
+        StrengthSession(
+            "import:hc:a",
+            Instants.ofEpochSecond(now.getEpochSecond() - 7200),
+            LocalZone.SYSTEM.offsetAt(now),
+            Durations.ofSeconds(2437),
+            null,
+            "",
+            emptyList(),
+        )
+
+    private fun circuit(vararg exercises: StrengthExercise): GymWorkoutDefinition {
+        val slots =
+            exercises.mapIndexed { i, e -> GymWorkoutDefinition.Slot("slot-$i", e, null, null) }
+        return GymWorkoutDefinition(
+            "plan",
+            1,
+            now,
+            "Tuesday circuit",
+            slots,
+            WorkoutStructure(
+                null,
+                0,
+                0,
+                listOf(
+                    WorkoutBlock(
+                        "b",
+                        "Main circuit",
+                        WorkoutBlock.Kind.ROUNDS,
+                        slotIds = slots.map { it.id() },
+                        rounds = 4,
+                    )
+                ),
+            ),
+        )
+    }
+
+    @Test
+    fun aWatchWorkoutKeepsItsTimeAndIdentityWhenDetailsAreAdded() {
+        val watch = watchWorkout()
+        val form = form(watch)
+        assertTrue(form.imported)
+        assertFalse(form.changed)
+        assertEquals(watch, form.finish(watch.id(), now, LocalZone.SYSTEM))
+        form.openExercise(bench.id())
+        form.add("60", "8")
+        assertTrue(form.saveExercise(false))
+        val saved = form.finish(watch.id(), now, LocalZone.SYSTEM)
+        assertEquals(watch.id(), saved.id())
+        assertEquals(watch.startedAt(), saved.startedAt())
+        assertEquals(2437L, saved.duration().getSeconds())
+        assertEquals(1, saved.exercises().size)
+    }
+
+    @Test
+    fun partlyRememberedExercisesAreKeptApartFromResults() {
+        val form = form()
+        assertNotNull(form.remember(null, bench, "three", "", "", ""))
+        assertNull(form.remember(null, bench, "3", "", "60,5", "felt fine"))
+        assertNull(form.remember(null, squat, "", "", "", ""))
+        val saved = form.finish()
+        assertTrue(saved.exercises().isEmpty())
+        assertEquals(60.5, saved.remembered().first().kilograms)
+        assertNull(saved.remembered().first().repetitions)
+        assertTrue(StrengthAnalytics.progression(listOf(saved)).isEmpty())
+        assertNull(form.remember(0, bench, "4", "", "", ""))
+        form.forgetRemembered(1)
+        assertEquals(listOf(4), form.remembered.map { it.sets })
+    }
+
+    @Test
+    fun aPlanIsAReminderAndNeverAResult() {
+        val form = form(watchWorkout())
+        form.startFrom(circuit(bench, squat, timed))
+        assertEquals(3, form.unanswered.size)
+        assertTrue(form.finish("import:hc:a", now, LocalZone.SYSTEM).exercises().isEmpty())
+        form.openExercise(bench.id())
+        form.add("50", "10")
+        assertTrue(form.saveExercise(false))
+        assertNull(form.remember(null, squat, "", "", "", ""))
+        form.notDone("slot-2")
+        assertTrue(form.unanswered.isEmpty())
+        val saved = form.finish("import:hc:a", now, LocalZone.SYSTEM)
+        assertEquals(listOf(bench.id()), saved.exercises().map { it.exercise().id() })
+        assertEquals(listOf(squat.id()), saved.remembered().map { it.exercise.id() })
+    }
+
+    @Test
+    fun roundsCanBeKnownWithoutTheSets() {
+        val form = form(watchWorkout())
+        val plan = circuit(bench, squat)
+        form.startFrom(plan)
+        assertNull(form.remember(null, bench, "", "", "", ""))
+        assertNull(form.remember(null, squat, "", "", "", ""))
+        val entry =
+            HistoricalBlocks.planned(plan.structure()!!.blocks.single(), plan, form.blockExercises)
+        assertEquals("", entry.rounds)
+        assertEquals("Say how this block ended.", form.saveBlock(null, entry))
+        assertNull(
+            form.saveBlock(
+                null,
+                entry.copy(rounds = "3", outcome = BlockOutcome.PARTIAL, answered = true),
+            )
+        )
+        val block = form.finish("import:hc:a", now, LocalZone.SYSTEM).blocks().single()
+        assertEquals(3, block.rounds)
+        assertNull(block.elapsedSeconds)
+        assertEquals(2, block.stations.size)
+        assertEquals(
+            setOf(0, 1),
+            HistoricalBlocks.entry(block, form.groups, form.remembered.map { it.exercise })
+                .exercises,
+        )
+    }
+
+    @Test
+    fun exercisesCanChangePlacesAndTheOpenOneStaysOpen() {
+        val form = form()
+        for (exercise in listOf(bench, squat)) {
+            form.openExercise(exercise.id())
+            form.add("60", "5")
+            assertTrue(form.saveExercise(false))
+        }
+        form.moveExercise(1, later = false)
+        assertEquals(listOf(squat.id(), bench.id()), form.groups.map { it.exercise().id() })
+        assertEquals(0, form.active)
+        assertEquals(squat.id(), form.exercise.id())
+        form.moveExercise(0, later = false)
+        form.moveExercise(1, later = true)
+        assertEquals(listOf(squat.id(), bench.id()), form.groups.map { it.exercise().id() })
+        assertEquals(2, form.finish().exercises().size)
+    }
+
+    @Test
+    fun aDraftKeepsReminderAnswersAndPartialDetails() {
+        val form = form(watchWorkout())
+        form.startFrom(circuit(bench, squat, timed))
+        form.notDone("slot-2")
+        form.remember(null, bench, "3", "", "", "light")
+        val saver = HistoricalStrengthForm.saver { form(watchWorkout()) }
+        val saved = with(saver) { SaverScope { true }.save(form) }
+        val restored = saver.restore(saved!!)!!
+        assertTrue(restored.changed)
+        assertEquals(form.remembered, restored.remembered)
+        assertEquals(listOf("slot-1"), restored.unanswered.map { it.id() })
+        restored.reset()
+        assertFalse(restored.changed)
+    }
 }

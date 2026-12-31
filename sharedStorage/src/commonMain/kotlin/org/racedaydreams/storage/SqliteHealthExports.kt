@@ -2,6 +2,7 @@ package org.racedaydreams.storage
 
 import org.racedaydreams.domain.health.*
 import org.racedaydreams.domain.time.Instant
+import org.racedaydreams.domain.workouts.WorkoutTwin
 
 /** What this app added to the health app (`health_exports`, schema 22). Never part of a backup. */
 class SqliteHealthExports(private val database: SqlDatabase, private val now: () -> Instant) :
@@ -36,9 +37,25 @@ class SqliteHealthExports(private val database: SqlDatabase, private val now: ()
     /** Every finished workout that may be written; imported ones are never among them. */
     fun workouts(): List<HealthExportWorkout> {
         val runs = SqliteActivities(database, now).activitySummaries()
-        return HealthExports.runs(runs) +
-            HealthExports.strength(SqliteCoachSnapshotReads(database, now).strength(), runs) +
-            HealthExports.climbs(SqliteClimbing(database).sessions())
+        // 0.42: the athlete said another app's record is this same training, so it is there
+        // already.
+        val there =
+            SqliteImportedWorkouts(database)
+                .described()
+                .filterNot { it.answers.removed }
+                .mapNotNull { it.answers.sameAs }
+                .toSet()
+        fun new(kind: WorkoutTwin.Kind, id: String) = WorkoutTwin(kind, id) !in there
+        return HealthExports.runs(runs.filter { new(WorkoutTwin.Kind.RUN, it.id()) }) +
+            HealthExports.strength(
+                SqliteCoachSnapshotReads(database, now).strength().filter {
+                    new(WorkoutTwin.Kind.STRENGTH, it.id())
+                },
+                runs,
+            ) +
+            HealthExports.climbs(
+                SqliteClimbing(database).sessions().filter { new(WorkoutTwin.Kind.CLIMB, it.id) }
+            )
     }
 
     companion object {

@@ -14,6 +14,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 
+/** A readable column in the middle of a wide screen (C1-08); no change on a phone. */
+fun Modifier.readableWidth(): Modifier =
+    fillMaxWidth()
+        .wrapContentWidth(androidx.compose.ui.Alignment.CenterHorizontally)
+        .widthIn(max = 840.dp)
+        .fillMaxWidth()
+
 @Composable
 fun CoachPage(content: @Composable ColumnScope.() -> Unit) {
     val scroll = rememberScrollState()

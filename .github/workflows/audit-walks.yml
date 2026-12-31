@@ -36,6 +36,9 @@ jobs:
       ios_run: ${{ steps.app.outputs.run }}
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09 # v5.1.0
+      # A walk must need a running app, and press words that are still there. This costs seconds, not a Mac.
+      - run: python3 scripts/audit/check-walks.py | tee -a "$GITHUB_STEP_SUMMARY"
+        shell: bash # stops on a refusal: pipefail
       - id: p
         run: python3 -c "import json;p=json.load(open('scripts/audit/walks/plan.json'));w='${{ inputs.platform || 'both' }}';[print(f'{k}={json.dumps(p[k] if w in (k,\"both\") else [])}') for k in ('ios','android')]" >> "$GITHUB_OUTPUT"
       # Build once: an empty answer, for whatever reason, means that the next job builds the app.

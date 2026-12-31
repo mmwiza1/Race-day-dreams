@@ -44,6 +44,10 @@ every release. It replaces the policy of 23 December and keeps its principles: *
 - A pull request that changes a feature, page, state or journey updates [docs/assurance/coverage.csv](docs/assurance/coverage.csv) in the same pull request.
 - Every release report has the CI efficiency and Product assurance sections of the [template](docs/assurance/RELEASE_REPORT_TEMPLATE.md). After five published versions, or earlier when a listed sign appears,
   assess and recommend a campaign. Never start one without the owner. Record a deferral, and do not repeat the request without something new.
+- **Every requirement before the merge (0.42):** keep the release's `RECONCILIATION.md` true from the first checkpoint. The gate refuses a release with a forgotten requirement. Only the owner defers one.
+- **Before the first full run:** `scripts/before-full-run.sh`.
+- **No patch release by habit (0.42):** a fault that is not critical goes into the next planned release. Recommend a release of its own only for severity, urgency, data integrity, security, a serious regression,
+  or a wait that is not acceptable, and name its cost in checks, packaging and publication. The owner decides, and every check stays.
 - Stage 2 (Android 15 first, checks chosen by risk) is **observation only** until the owner approves it. So is any further reduction.
 
 ## Efficient implementation and validation — standing owner policy

@@ -40,6 +40,8 @@ internal class Season037(val who: Athlete) {
         /** Weeks (from 0) of illness, after which running is planned again from what was done. */
         val illWeek: Int? = null,
         val longDay: DayOfWeek? = DayOfWeek.SUNDAY,
+        /** Fewer gym sessions than [gymDays], so the coach picks among them. */
+        val gymSessions: Int = gymDays.size,
     )
 
     class Day(
@@ -221,7 +223,7 @@ internal class Season037(val who: Athlete) {
                         who.priority,
                         who.level,
                         who.gymDays,
-                        who.gymDays.size,
+                        who.gymSessions,
                         who.minutes,
                         GymNowWorkouts.capabilities(who.kit),
                     ),

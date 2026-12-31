@@ -35,6 +35,13 @@ class CompleteBackupManifest private constructor(files: Map<String, Entry>) {
         }
     }
 
+    fun requireSizes(actual: Map<String, Long>) =
+        require(
+            files.all { (name, entry) -> actual[name] == null || actual[name] == entry.bytes }
+        ) {
+            "Complete backup size/checksum mismatch."
+        }
+
     companion object {
         const val MAX_MANIFEST_BYTES = 8192
         const val MAX_RECORDINGS_ZIP_BYTES = RecordingArchiveRows.MAX_BYTES + 1024 * 1024
@@ -58,7 +65,7 @@ class CompleteBackupManifest private constructor(files: Map<String, Entry>) {
             // Original readers ignore unknown manifest metadata. Unknown ZIP entries still reject.
             val known =
                 listOf(
-                    "app.json" to BackupEnvelopeJson.MAX_BYTES.toLong(),
+                    "app.json" to BackupEnvelopeJson.MAX_LONG_BYTES,
                     "recordings.zip" to MAX_RECORDINGS_ZIP_BYTES,
                 )
             return CompleteBackupManifest(

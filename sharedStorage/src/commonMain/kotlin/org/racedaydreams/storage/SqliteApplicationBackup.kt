@@ -15,24 +15,40 @@ import org.racedaydreams.domain.time.Instant
 class SqliteApplicationBackup(private val database: SqlDatabase) {
     fun snapshot(): UserBackupDataJson.Snapshot =
         database.transaction {
+            val root = root(false)
+            require(JsonText.bytes(root) <= BackupEnvelopeJson.MAX_BYTES) {
+                "Complete app backup exceeds 32 MiB."
+            }
+            StoredJsonSyntax(root.toString(), 32, 2000000, 1024 * 1024) {
+                    throw IllegalArgumentException("Invalid complete app backup: $it")
+                }
+                .validate()
+            UserBackupDataJson.decode(root)
+        }
+
+    /** [long]: the two long lists are read one row at a time, so use it inside one transaction. */
+    private fun root(long: Boolean): JsonObject =
+        database.transaction {
             val core = SqliteCoreBackup(database).snapshot()
             val values = core.data.toMutableMap()
             var bytes = JsonText.bytes(core.data)
             fun section(name: String, value: JsonObject) {
+                values[name] = value
+                if (long && name in LONG) return
                 val next = JsonText.bytes(value)
                 require(next <= BackupEnvelopeJson.MAX_BYTES - bytes) {
                     "Complete app data exceeds the supported backup size; nothing was truncated."
                 }
                 bytes += next
-                values[name] = value
             }
             val noClock: () -> Instant = {
                 error("Backup capture cannot create training timestamps.")
             }
             val legacy = SqliteLegacyGymProgrammes(database).archiveSnapshot()
+            val coaching = SqliteCoachingArchive(database)
             section(
                 "coaching",
-                CoachingArchiveJson.element(SqliteCoachingArchive(database).snapshot()),
+                if (long) coaching.root(true) else CoachingArchiveJson.element(coaching.snapshot()),
             )
             section(
                 "development",
@@ -50,9 +66,9 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
             val support = SqliteRunningSupportArchives(database).snapshot()
             section("support", SupportArchiveJson.element(support.support))
             section("release08", Release08ArchiveJson.element(support.release08))
-            programmingBudget()
+            if (!long) programmingBudget()
             section("strengthProgramming", programming())
-            section("strengthEngine", executions(noClock))
+            section("strengthEngine", executions(noClock, long))
             section("gymTools", GymToolsPayloadJson.element(SqliteGymTools(database).snapshot()))
             section("achievements", achievements())
             section("bodyMeasurements", body())
@@ -81,19 +97,66 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
                 "exerciseNames",
                 ExerciseNamesJson.element(SqliteStrengthChoices(database).names()),
             )
-            val root = JsonObject(values)
-            require(JsonText.bytes(root) <= BackupEnvelopeJson.MAX_BYTES) {
-                "Complete app backup exceeds 32 MiB."
-            }
-            StoredJsonSyntax(root.toString(), 32, 2000000, 1024 * 1024) {
-                    throw IllegalArgumentException("Invalid complete app backup: $it")
-                }
-                .validate()
-            UserBackupDataJson.decode(root)
+            section(
+                "importedWorkouts",
+                ImportedWorkoutsJson.element(SqliteImportedWorkouts(database).described()),
+            )
+            JsonObject(values)
         }
 
+    /** The whole backup in memory, up to [BackupEnvelopeJson.MAX_BYTES]. */
     fun encode(createdAt: Instant): ByteArray =
         UserBackupDataJson.encodeCurrent(::snapshot, createdAt)
+
+    /**
+     * The same document as a private file, once the gym history is [from] bytes or more; null for a
+     * smaller history, which [encode] writes. The caller closes the file.
+     */
+    fun long(
+        privateDirectory: String,
+        createdAt: Instant,
+        from: Long = BackupEnvelopeJson.LONG_FROM,
+    ): BackupStagingFile? =
+        database.transaction {
+            if (gymBytes() < from) null
+            else LongBackup.write(privateDirectory, createdAt, root(true))
+        }
+
+    /** Hands over a complete and checked backup: in one piece, or in blocks when it is long. */
+    fun write(privateDirectory: String, createdAt: Instant, consume: (ByteArray) -> Unit) {
+        val file = long(privateDirectory, createdAt) ?: return consume(encode(createdAt))
+        try {
+            val size = file.size
+            var at = 0L
+            while (at < size) {
+                val block = file.read(at, BackupStagingFile.BLOCK_BYTES)
+                consume(block)
+                at += block.size
+            }
+        } finally {
+            file.close()
+        }
+    }
+
+    private fun gymBytes(): Long =
+        listOf(
+                "strength_sessions" to "payload",
+                "strength_executions" to "header",
+                "strength_executions" to "accepted_actual",
+                "strength_execution_sets" to "payload",
+                "strength_execution_events" to "payload",
+            )
+            .sumOf { (table, field) ->
+                database
+                    .query("SELECT COALESCE(SUM(LENGTH(CAST($field AS BLOB))),0) FROM $table")
+                    .single()
+                    .single()
+                    .sqlLong()
+            }
+
+    private companion object {
+        val LONG = setOf("coaching", "strengthEngine")
+    }
 
     /** Same original unavoidable JSON fragments; count/lower-bound checks precede hydration. */
     private fun programmingBudget() {
@@ -173,7 +236,7 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
         )
     }
 
-    private fun executions(noClock: () -> Instant): JsonObject {
+    private fun executions(noClock: () -> Instant, long: Boolean): JsonObject {
         val workouts =
             keys(
                     "SELECT payload FROM strength_workout_versions ORDER BY workout_id,revision",
@@ -190,30 +253,36 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
                 }
             }
         val repository = SqliteGymExecutionRecords(database)
-        val executions =
-            keys(
-                    "SELECT id,accepted_actual,actual_edited_at FROM strength_executions ORDER BY started_at,id",
-                    100000,
+        val ids = keys("SELECT id FROM strength_executions ORDER BY started_at,id", 100000)
+        fun execution(index: Int): JsonObject {
+            val stored = requireNotNull(repository.load(ids[index].single().sqlText()))
+            val row =
+                database
+                    .query(
+                        "SELECT accepted_actual,actual_edited_at FROM strength_executions WHERE id=?",
+                        ids[index],
+                    )
+                    .single()
+            return buildJsonObject {
+                put("revision", stored.revision())
+                put("snapshot", GymExecutionSnapshotJson.element(stored.execution()))
+                put(
+                    "currentActual",
+                    row[0].nullableSqlText()?.let { StoredJson.objectValue(it) } ?: JsonNull,
                 )
-                .map { row ->
-                    val stored = requireNotNull(repository.load(row[0].sqlText()))
-                    buildJsonObject {
-                        put("revision", stored.revision())
-                        put("snapshot", GymExecutionSnapshotJson.element(stored.execution()))
-                        put(
-                            "currentActual",
-                            row[1].nullableSqlText()?.let { StoredJson.objectValue(it) } ?: JsonNull,
-                        )
-                        put("actualEditedAt", StoredJson.nullable(row[2].nullableSqlText()))
-                    }
-                }
+                put("actualEditedAt", StoredJson.nullable(row[1].nullableSqlText()))
+            }
+        }
+        val executions =
+            if (long) LongBackup.rows(ids.size, ::execution)
+            else JsonArray(ids.indices.map(::execution))
         keys("SELECT id FROM strength_association_decisions", 100000)
         keys("SELECT actual_id FROM strength_association_targets", 100000)
         return buildJsonObject {
             put("version", 2)
             put("workouts", JsonArray(workouts))
             put("preferences", JsonArray(preferences))
-            put("executions", JsonArray(executions))
+            put("executions", executions)
             put(
                 "associations",
                 GymAssociationArchiveJson.element(

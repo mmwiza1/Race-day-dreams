@@ -348,6 +348,7 @@ fun StrengthHomeNotes(
     quick: (String) -> Unit,
     noteActions: NoteActions?,
 ) {
+    org.racedaydreams.coach.health.RecentImportCard(state, today, quick)
     if (state.intendedStrengthDay(today, today))
         SemanticCard(Tile.Planned) {
             Text("Strength day", style = MaterialTheme.typography.titleMedium)

@@ -18,7 +18,9 @@ private fun rememberActions(
     val scope = rememberCoroutineScope()
     val signals = session.healthSignals
     val export by signals.export.state.collectAsState()
+    val gym by signals.gym.state.collectAsState()
     LaunchedEffect(signals) {
+        signals.gym.refresh()
         signals.coordinator.refresh()
         signals.export.refresh()
     }
@@ -34,7 +36,7 @@ private fun rememberActions(
             }
         }
     }
-    return remember(signals, export) {
+    return remember(signals, export, gym) {
         HealthScreenActions(
             provider = "Apple Health",
             hidesRefusal = true,
@@ -46,6 +48,14 @@ private fun rememberActions(
             forgetTurnedOff = signals.coordinator::forgetTurnedOff,
             moment = ::appleMoment,
             zone = LocalZone.SYSTEM,
+            gym =
+                GymImportActions(
+                    gym,
+                    turnOn = { ask { signals.chooseGym() } },
+                    turnOff = signals.gym::turnOff,
+                    sync = signals.gym::sync,
+                    answer = signals.gym::answer,
+                ),
             export =
                 HealthExportActions(
                     export,

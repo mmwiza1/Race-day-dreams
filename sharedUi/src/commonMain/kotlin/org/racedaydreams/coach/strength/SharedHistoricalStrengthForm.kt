@@ -57,6 +57,11 @@ fun SharedHistoricalStrengthForm(
     onChanged: (Boolean) -> Unit = {},
     /** System Back: while enabled, asks before leaving. Used with [onLeave]. */
     onLeave: (() -> Unit)? = null,
+    /** 0.42: a workout from the health app: where it came from and what was measured. */
+    source: String? = null,
+    /** 0.42: planned, saved and earlier workouts that can serve as a reminder. */
+    starts: List<HistoricalStarts.Start> = emptyList(),
+    dateLabel: (LocalDate) -> String = { it.toString() },
     backHandler: @Composable (enabled: Boolean, ask: () -> Unit) -> Unit = { _, _ -> },
 ) {
     val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
@@ -165,13 +170,15 @@ fun SharedHistoricalStrengthForm(
         )
     if (confirmDelete && delete != null) {
         val explanation =
-            "Its sets are removed from history and personal bests. This cannot be undone."
+            if (form.imported)
+                "Exercises, effort and notes are removed and personal bests recalculated. The workout itself stays."
+            else "Its sets are removed from history and personal bests. This cannot be undone."
         val confirmed = {
             confirmDelete = false
             delete()
         }
         DestructiveConfirmation(
-            "Delete this workout?",
+            if (form.imported) "Remove the details you added?" else "Delete this workout?",
             explanation,
             "Delete",
             "Keep",
@@ -180,7 +187,12 @@ fun SharedHistoricalStrengthForm(
         ) {
             AlertDialog(
                 onDismissRequest = { confirmDelete = false },
-                title = { Text("Delete this workout?") },
+                title = {
+                    Text(
+                        if (form.imported) "Remove the details you added?"
+                        else "Delete this workout?"
+                    )
+                },
                 text = { Text(explanation) },
                 confirmButton = { TextButton(onClick = confirmed) { Text("Delete") } },
                 dismissButton = { TextButton(onClick = { confirmDelete = false }) { Text("Keep") } },
@@ -189,7 +201,24 @@ fun SharedHistoricalStrengthForm(
     }
 
     Column(verticalArrangement = Arrangement.spacedBy(CoachSpace.Card)) {
-        StrengthWorkoutTitle(if (editing != null) "Edit strength workout" else "Log a past workout")
+        StrengthWorkoutTitle(
+            when {
+                form.imported &&
+                    editing!!.exercises().isEmpty() &&
+                    editing.remembered().isEmpty() -> "Add exercise details"
+                editing != null -> "Edit strength workout"
+                else -> "Log a past workout"
+            }
+        )
+        if (source != null)
+            CoachCard {
+                Text(source, style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    "Add only what you know. The recorded time and measurements stay as they are.",
+                    style = MaterialTheme.typography.bodySmall,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+            }
         if (restored)
             CoachCard {
                 Text(
@@ -206,12 +235,20 @@ fun SharedHistoricalStrengthForm(
                     Text("Discard unsaved entries")
                 }
             }
-        CoachDateField(
-            "Session date",
-            form.date,
-            { form.date = it },
-            latest = deviceToday(),
-            compact = true,
+        if (!form.imported)
+            CoachDateField(
+                "Session date",
+                form.date,
+                { form.date = it },
+                latest = deviceToday(),
+                compact = true,
+            )
+        HistoricalReminderSection(
+            form,
+            starts,
+            !saving && !busy,
+            dateLabel,
+            open = { switchExercise(it) },
         )
         StrengthExerciseHeader(
             exercise.name(),
@@ -546,6 +583,11 @@ fun SharedHistoricalStrengthForm(
                         .lastOrNull { !it.warmUp() }
                         ?.let { strengthSetSummary(it, unit, imperial) }
                 val remove = { form.removeExercise(index) }
+                val earlier = { form.moveExercise(index, later = false) }.takeIf { index > 0 }
+                val later =
+                    { form.moveExercise(index, later = true) }.takeIf {
+                        index < form.groups.lastIndex
+                    }
                 Surface(
                     shape = MaterialTheme.shapes.large,
                     color = MaterialTheme.colorScheme.surfaceContainerLow,
@@ -573,20 +615,25 @@ fun SharedHistoricalStrengthForm(
                             if (!enlarged)
                                 SavedExerciseActions(
                                     name,
-                                    edit = { switchExercise(id, index) },
-                                    remove = remove,
+                                    { switchExercise(id, index) },
+                                    remove,
+                                    earlier,
+                                    later,
                                 )
                         }
                         if (enlarged)
                             SavedExerciseActions(
                                 name,
-                                edit = { switchExercise(id, index) },
-                                remove = remove,
+                                { switchExercise(id, index) },
+                                remove,
+                                earlier,
+                                later,
                             )
                     }
                 }
             }
         }
+        HistoricalRememberedSection(form, unit, exercisePicker, !saving && !busy)
         HistoricalBlockSection(form, !saving && !busy)
         StrengthDetailsToggle("Session details (optional)", sessionDetails, Glyph.NOTES) {
             sessionDetails = !sessionDetails
@@ -610,6 +657,15 @@ fun SharedHistoricalStrengthForm(
                 CoachTextInput("Notes (optional)", form.notes, { form.notes = it })
             }
         FormMessage(error)
+        val unanswered = form.unanswered
+        if (unanswered.isNotEmpty())
+            Text(
+                if (unanswered.size == 1)
+                    "1 exercise from the reminder has no answer. It will not be saved."
+                else
+                    "${unanswered.size} exercises from the reminder have no answer. They will not be saved.",
+                style = MaterialTheme.typography.bodySmall,
+            )
         val exerciseCount = form.groups.size
         if (exerciseCount > 0) {
             val setCount = form.groups.sumOf { it.sets().size }
@@ -690,10 +746,16 @@ fun SharedHistoricalStrengthForm(
                 }
             },
             enabled =
-                !saving && !busy && (form.groups.isNotEmpty() || sets.isNotEmpty() || form.dirty),
+                !saving &&
+                    !busy &&
+                    (form.groups.isNotEmpty() ||
+                        sets.isNotEmpty() ||
+                        form.dirty ||
+                        form.remembered.isNotEmpty() ||
+                        form.imported && form.changed),
             modifier = Modifier.fillMaxWidth().heightIn(min = 56.dp),
         ) {
-            Text("Finish workout")
+            Text(if (form.imported) "Save details" else "Finish workout")
         }
         if (delete != null)
             TextButton(
@@ -701,7 +763,10 @@ fun SharedHistoricalStrengthForm(
                 enabled = !saving && !busy,
                 modifier = Modifier.heightIn(min = CoachSpace.Touch),
             ) {
-                Text("Delete workout", color = MaterialTheme.colorScheme.error)
+                Text(
+                    if (form.imported) "Remove exercise details" else "Delete workout",
+                    color = MaterialTheme.colorScheme.error,
+                )
             }
     }
 }
@@ -758,7 +823,13 @@ internal fun historicalSetText(
 }
 
 @Composable
-private fun SavedExerciseActions(name: String, edit: () -> Unit, remove: () -> Unit) {
+private fun SavedExerciseActions(
+    name: String,
+    edit: () -> Unit,
+    remove: () -> Unit,
+    earlier: (() -> Unit)?,
+    later: (() -> Unit)?,
+) {
     var expanded by remember { mutableStateOf(false) }
     Box {
         IconButton(
@@ -776,6 +847,17 @@ private fun SavedExerciseActions(name: String, edit: () -> Unit, remove: () -> U
                 },
                 modifier = Modifier.semantics { contentDescription = "Edit $name" },
             )
+            for ((label, move) in listOf("Move up" to earlier, "Move down" to later)) if (
+                move != null
+            )
+                DropdownMenuItem(
+                    text = { Text(label) },
+                    onClick = {
+                        expanded = false
+                        move()
+                    },
+                    modifier = Modifier.semantics { contentDescription = "$label, $name" },
+                )
             DropdownMenuItem(
                 text = { Text("Remove") },
                 onClick = {

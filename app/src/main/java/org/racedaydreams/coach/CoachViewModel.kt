@@ -74,6 +74,45 @@ class CoachViewModel(application: Application, private val savedState: SavedStat
             automatic = { !org.racedaydreams.data.LocalDataDeletion.healthPaused(application) },
             asked = { org.racedaydreams.data.LocalDataDeletion.resumeHealth(application) },
         )
+    /** Opt-in: gym workouts recorded by a watch or another app (0.42). */
+    val gymImport =
+        org.racedaydreams.storage
+            .SqliteImportedWorkouts(
+                org.racedaydreams.data.AndroidSqlConnection.forApplication(application)
+            )
+            .let { store ->
+                org.racedaydreams.coach.health.SharedGymImportCoordinator(
+                    store,
+                    org.racedaydreams.health.workouts.GymWorkoutImport(
+                        org.racedaydreams.health.workouts.HealthConnectGymSource({
+                            androidx.health.connect.client.HealthConnectClient.getOrCreate(
+                                application
+                            )
+                        }),
+                        store,
+                        java.time.Instant::now,
+                        androidZone,
+                    ),
+                    { gymChoice.getBoolean("on", false) },
+                    { gymChoice.edit().putBoolean("on", it).commit() },
+                    {
+                        health.availability() ==
+                            org.racedaydreams.health.HealthAvailability.AVAILABLE
+                    },
+                    viewModelScope,
+                    java.time.Instant::now,
+                    changed = ::refresh,
+                    automatic = {
+                        !org.racedaydreams.data.LocalDataDeletion.healthPaused(application)
+                    },
+                    asked = { org.racedaydreams.data.LocalDataDeletion.resumeHealth(application) },
+                )
+            }
+    private val gymChoice
+        get() =
+            getApplication<Application>()
+                .getSharedPreferences("health_gym", android.content.Context.MODE_PRIVATE)
+
     /** Opt-in: finished workouts added to Health Connect, corrected and removed with this app. */
     val healthExport =
         org.racedaydreams.coach.health.SharedHealthExportCoordinator(

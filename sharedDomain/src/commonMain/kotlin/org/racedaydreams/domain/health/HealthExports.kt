@@ -4,6 +4,7 @@ import org.racedaydreams.domain.activity.ActivityRecord
 import org.racedaydreams.domain.climbing.ClimbingSession
 import org.racedaydreams.domain.strength.StrengthSession
 import org.racedaydreams.domain.time.*
+import org.racedaydreams.domain.workouts.ImportedWorkouts
 
 /** What the person may choose to add to Health Connect or Apple Health (0.32). */
 enum class HealthExportKind(val label: String) {
@@ -113,6 +114,8 @@ object HealthExports {
     ): List<HealthExportWorkout> =
         sessions
             .filter { it.duration().getSeconds() > 0 }
+            // 0.42: it came from the health app, so adding exercises does not make it a new one.
+            .filterNot { ImportedWorkouts.owns(it.id()) }
             .filter { session ->
                 !mixed(session) ||
                     runs.none { run ->

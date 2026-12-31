@@ -4,6 +4,7 @@ import kotlinx.serialization.json.*
 import org.racedaydreams.domain.strength.*
 import org.racedaydreams.domain.strength.GymExecutionRepository.*
 import org.racedaydreams.domain.time.Instant
+import org.racedaydreams.domain.workouts.ImportedWorkouts
 
 /** Enough for eight weeks of near-daily training, the longest window coaching compares. */
 const val RECENT_LIMIT = 100
@@ -231,10 +232,23 @@ class SqliteGymExecutions(
     }
 
     /**
+     * 0.42: the health app removed the workout while its details were being entered. What the
+     * athlete typed is kept as a workout of their own; the same retry gives the same one.
+     */
+    private fun withOwner(session: StrengthSession): StrengthSession {
+        val id = requireNotNull(session.id())
+        val gone =
+            ImportedWorkouts.owns(id) &&
+                database.query("SELECT 1 FROM imported_workouts WHERE id=?", texts(id)).isEmpty()
+        return if (gone) session.copy(id = "entered-$id") else session
+    }
+
+    /**
      * Same operation as original CoachingStore.saveStrength; edited actual is never original
      * execution.
      */
-    fun saveActual(edited: StrengthSession) {
+    fun saveActual(session: StrengthSession) {
+        val edited = withOwner(session)
         require(!edited.startedAt().isAfter(now())) {
             "A completed strength session cannot be in the future."
         }

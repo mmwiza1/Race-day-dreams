@@ -91,8 +91,8 @@ object PlanFeasibility {
     private fun reference(distance: RaceDistance): Reference? =
         when (distance) {
             RaceDistance.FIVE_K -> Reference(4.0, 0.0, 12.0, 0, "about 4–8 km", 6)
-            RaceDistance.HYROX -> Reference(8.0, 5.0, 20.0, 20, "about 8–14 km", 8)
-            RaceDistance.TEN_K -> Reference(8.0, 5.0, 20.0, 20, "about 8–14 km", 8)
+            RaceDistance.HYROX -> Reference(8.0, 5.0, 20.0, 30, "about 8–14 km", 8)
+            RaceDistance.TEN_K -> Reference(8.0, 5.0, 20.0, 30, "about 8–14 km", 8)
             RaceDistance.HALF_MARATHON -> Reference(15.0, 10.0, 28.0, 60, "about 16–19 km", 12)
             RaceDistance.MARATHON -> Reference(26.0, 20.0, 40.0, 120, "about 26–32 km", 16)
             else -> null
@@ -142,7 +142,12 @@ object PlanFeasibility {
             // Run/walk minutes show time on your feet, not the ability to run continuously.
             lower(
                 if (longestMinutes < ref.minimumMinutes) Level.NOT_SUPPORTED else Level.LIMITED,
-                "We don't have enough recent running history to plan distances, so every session is run/walk of up to $longestMinutes minutes. That builds the habit, but doesn't yet show you can run the whole $label.",
+                "We don't have enough recent running history to plan distances, so every session is run/walk of up to $longestMinutes minutes. That builds the habit, but doesn't yet show you can run the whole $label." +
+                    if (goal.distance() != RaceDistance.FIVE_K) ""
+                    else if (longestMinutes >= 35)
+                        " A first 5K often takes 35 to 45 minutes, so you will have been moving for about that long before race day."
+                    else
+                        " A first 5K often takes 35 to 45 minutes, so race day will be longer than any session here. Plan to walk parts of it.",
             )
         } else {
             val peakWeek =

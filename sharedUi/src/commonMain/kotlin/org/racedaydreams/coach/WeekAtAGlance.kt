@@ -180,14 +180,12 @@ object WeekAtAGlance {
                 sessions += DaySession(Discipline.BOULDERING, SessionMark.PLANNED, "Bouldering")
             }
             if (dateOf != null) {
-                val recorded =
-                    state.strengthSessions.count {
-                        it.id() !in linkedActualIds && dateOf(it.startedAt()) == day
+                state.strengthSessions
+                    .filter { it.id() !in linkedActualIds && dateOf(it.startedAt()) == day }
+                    .forEach {
+                        val name = state.imports[it.id()]?.chosenKind?.label ?: "Strength workout"
+                        sessions += DaySession(Discipline.STRENGTH, SessionMark.DONE, name)
                     }
-                repeat(recorded) {
-                    sessions +=
-                        DaySession(Discipline.STRENGTH, SessionMark.DONE, "Strength workout")
-                }
             }
             WeekDay(day, weekday(day), sessions)
         }

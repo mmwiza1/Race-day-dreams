@@ -37,7 +37,7 @@ internal fun CoachUiState.trainingSessions(today: LocalDate): List<Session> {
             if (ahead(it.date()) && it.id() !in doneStrength) add(HybridCoordination.strength(it))
         }
         strengthSessions.forEach {
-            val session = HybridCoordination.strength(it)
+            val session = HybridCoordination.strength(it, imports[it.id()])
             if (near(session.date)) add(session)
         }
         climbingSessions.forEach { if (near(it.date())) add(HybridCoordination.climb(it)) }

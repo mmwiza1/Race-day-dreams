@@ -10,6 +10,7 @@ import java.time.LocalDate
 import java.util.UUID
 import org.racedaydreams.coach.strength.HistoricalLogDraft
 import org.racedaydreams.coach.strength.SharedHistoricalStrengthForm
+import org.racedaydreams.coach.strength.historicalStarts
 import org.racedaydreams.domain.strength.StrengthSession
 
 /** Android's date picker, exercise picker and system Back around the shared past-workout form. */
@@ -56,6 +57,20 @@ internal fun StrengthForm(
         draft = draft,
         onChanged = onDraftChanged,
         onLeave = onLeave,
+        source =
+            s.imports[editing?.id()]?.let {
+                org.racedaydreams.coach.health.ImportedText.summary(it, ::friendlyDate)
+            },
+        starts =
+            remember(s.gymProgramme, s.savedWorkouts, s.strengthSessions, editing?.id()) {
+                s.historicalStarts(
+                    editing?.let { it.startedAt().atOffset(it.offset()).toLocalDate() }
+                        ?: plannedDate
+                        ?: today,
+                    editing?.id(),
+                )
+            },
+        dateLabel = ::friendlyDate,
         backHandler = { enabled, ask -> BackHandler(enabled, ask) },
     )
 }

@@ -11,6 +11,7 @@ import androidx.compose.ui.semantics.LiveRegionMode
 import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import java.time.*
 import java.util.UUID
 import org.racedaydreams.coach.strength.StrengthRowState
@@ -105,14 +106,32 @@ import org.racedaydreams.domain.strength.*
         if (savedWorkout) StrengthSavedNotice()
         var historyLimit by rememberSaveable{mutableIntStateOf(20)}
         if(state.strengthSessions.isEmpty())Text("No strength workouts yet. Log your first workout from Strength.")
+        if(sourceId!=null&&state.strengthSessions.none{it.id()==sourceId})Text("This workout is not in your training now. If you took it out, you can bring it back under Health and recovery.")
         state.strengthSessions.filter{sourceId==null||it.id()==sourceId}.sortedByDescending{it.startedAt()}.take(historyLimit).forEach{s->CoachCard{
+            val import=state.imports[s.id()]
+            var editing by rememberSaveable(s.id()){mutableStateOf(sourceId==s.id()&&import==null)}
+            if(import!=null&&sourceId!=null&&!editing){
+                val gym by model.gymImport.state.collectAsStateWithLifecycle()
+                val places by model.trainingPlaces.state.collectAsStateWithLifecycle()
+                LaunchedEffect(s.id()){model.gymImport.refresh();model.trainingPlaces.reload()}
+                org.racedaydreams.coach.health.ImportedWorkoutSection(state,import.copy(measures=gym.workout(s.id())?.measures?:import.measures),s,
+                    org.racedaydreams.coach.health.ImportedWorkoutActions(
+                        answer=model.gymImport::answer,
+                        saveEffort={model.strength.saveStrength(it)},
+                        link=model.strength::linkImported,
+                        addDetails={editing=true;savedWorkout=false},
+                        date=::friendlyDate,
+                        distance={formatDistance(it,state)},
+                        places=places.places))
+            } else if(import!=null)Text("${import.chosenKind.label} · from ${org.racedaydreams.coach.health.ImportedText.app(import.sourceApp)}",style=MaterialTheme.typography.titleMedium)
+            if(sourceId!=null&&!editing)org.racedaydreams.coach.strength.GymAnalysis(s,if(import==null)org.racedaydreams.domain.workouts.WorkoutMeasures.NONE else model.gymImport.state.collectAsStateWithLifecycle().value.workout(s.id())?.measures?:org.racedaydreams.domain.workouts.WorkoutMeasures.NONE,state.massUnit)
             Text(friendlyDate(s.startedAt().atOffset(s.offset()).toLocalDate()) + if (s.hasRecordedDuration()) " · ${s.duration().toMinutes()} min" else "")
             state.strengthPlannedDates[s.id()]?.let{Text("Planned for ${friendlyDate(it)}",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant) }
             state.gymLinks[s.id()]?.let{Text("From your programme",style=MaterialTheme.typography.bodyMedium,color=MaterialTheme.colorScheme.onSurfaceVariant)}
             org.racedaydreams.coach.strength.WorkoutPbBadge(pbsByWorkout[s.id()])
             // How the workout was classified for recovery and run planning: available on request.
             val context=StrengthAnalytics.context(s)
-            WhyDetails((listOf("${requireNotNull(context.region()).name.lowercase().replace('_',' ').replaceFirstChar{it.uppercase()}} · ${context.effort()} · lower-body load ${requireNotNull(context.lowerBody()).name.lowercase()}")+requireNotNull(context.reasons())).joinToString("\n"),"Why this strength context?")
+            WhyDetails((listOf(listOfNotNull(context.region()?.name?.lowercase()?.replace('_',' ')?.replaceFirstChar{it.uppercase()},context.effort(),context.lowerBody()?.let{"lower-body load ${it.name.lowercase()}"}).joinToString(" · "))+requireNotNull(context.reasons())).joinToString("\n"),"Why this strength context?")
             org.racedaydreams.coach.strength.RecordedWorkout(
                 s, state.massUnit,
                 state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL,
@@ -121,8 +140,7 @@ import org.racedaydreams.domain.strength.*
                 openExercise,
             )
             if(s.notes().isNotBlank())Text(s.notes())
-            var editing by rememberSaveable(s.id()){mutableStateOf(sourceId==s.id())}
-            TextButton(onClick={editing=!editing; if (editing) savedWorkout = false}){Text("Edit source workout")}
+            TextButton(onClick={editing=!editing; if (editing) savedWorkout = false}){Text(if(import!=null)"Edit exercise details" else "Edit source workout")}
             if(editing)key(s.id()){
                 draftState.SaveableStateProvider("edit:${s.id()}") {
                     StrengthForm(state,model,state.strengthPlannedDates[s.id()],s,onLeave=onLeave){
@@ -134,24 +152,25 @@ import org.racedaydreams.domain.strength.*
             }
             var deleteMenu by remember { mutableStateOf(false) }
             var confirmDelete by remember { mutableStateOf(false) }
-            Box {
+            // An import itself is taken out on its own page; here only its details can go.
+            if(import==null||org.racedaydreams.domain.workouts.WorkoutDetail.of(s)!=org.racedaydreams.domain.workouts.WorkoutDetail.NONE||s.rpe()!=null)Box {
                 TextButton(onClick = { deleteMenu = true }) { Text("Workout options") }
                 DropdownMenu(deleteMenu, { deleteMenu = false }) {
                     DropdownMenuItem(
-                        text = { Text("Delete workout") },
+                        text = { Text(if(import==null)"Delete workout" else "Remove exercise details") },
                         onClick = { deleteMenu = false; confirmDelete = true },
                     )
                 }
             }
             if (confirmDelete) AlertDialog(
                 onDismissRequest = { confirmDelete = false },
-                title = { Text("Delete this workout?") },
-                text = { Text("The recorded sets will be removed and personal bests recalculated.") },
+                title = { Text(if(import==null)"Delete this workout?" else "Remove the details you added?") },
+                text = { Text(if(import==null)"The recorded sets will be removed and personal bests recalculated." else "Exercises, effort and notes will be removed and personal bests recalculated. The workout itself stays.") },
                 confirmButton = {
                     TextButton(onClick = {
                         confirmDelete = false
                         model.strength.deleteStrength(s.id())
-                    }) { Text("Delete workout") }
+                    }) { Text(if(import==null)"Delete workout" else "Remove details") }
                 },
                 dismissButton = {
                     TextButton(onClick = { confirmDelete = false }) { Text("Cancel") }

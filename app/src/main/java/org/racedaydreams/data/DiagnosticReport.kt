@@ -76,6 +76,7 @@ object DiagnosticReport {
                     DiagnosticReportSections.healthReadings(
                             SqliteHealthSignals(database).states(),
                             SqliteHealthExports(database, java.time.Instant::now).records(),
+                            org.racedaydreams.storage.SqliteImportedWorkouts(database),
                         )
                         .toString()
                 )

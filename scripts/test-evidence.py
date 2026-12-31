@@ -30,7 +30,7 @@ PAPERS = (
 DOCUMENTS = PAPERS + (
     DATA_IN_DOCS,
     # Decide what is reused, reported or started; they are part of no build. Their own tests run every time.
-    re.compile(r'scripts/(test-)?(test-evidence|validation-plan|release-gate|ci-report|release-artifacts)\.py'),
+    re.compile(r'scripts/(test-)?(test-evidence|validation-plan|release-gate|release-requirements|ci-report|release-artifacts)\.py'),
     # Writes the release page only. Its own test runs in release-ready every time.
     re.compile(r'scripts/(test-)?release-notes\.py'),
     # Walks finished apps and keeps pictures. No build, test or release job reads these files.
@@ -52,7 +52,7 @@ ANDROID_CODE = (r'app/src/(main/java|test|androidTest)/.+',)
 HOST_TEST_SOURCES = (r'shared(Domain|Health|Storage|Ui)/src/(jvmTest|androidUnitTest)/.+', r'(domain|app)/src/test/.+')
 # Tools, by the jobs that read them. Traced job by job in December 2026; a script that is not listed affects everything.
 # Release tools: no build or app test reads them. Their own tests run in every plan. release-artifacts.py is stricter.
-RELEASE_TOOLS = (r'scripts/(test-)?(app-version|development-assets|format-code)\.py', r'scripts/sign-distribution-apk\.sh',
+RELEASE_TOOLS = (r'scripts/(test-)?(app-version|development-assets|format-code|outdated-tests)\.py', r'scripts/(sign-distribution-apk|before-full-run)\.sh',
                  r'scripts/test-(android-gate|release-tools|screenshot-source|showcase|upgrade-snapshot|ios-ui-scope)\.py',
                  # Compares pictures with their source, after the tests. The Android job only reads its answer, on main.
                  r'scripts/screenshot-source\.py',

@@ -346,5 +346,64 @@ class GateTest(unittest.TestCase):
         self.assertIn('group: kmp-${{ github.workflow }}-${{ github.ref }}-', WORKFLOWS[evidence.MULTIPLATFORM])
 
 
+class RequirementsTest(unittest.TestCase):
+    """0.42: a requirement that was forgotten stops the release, as C1-05 did not in 0.41."""
+    BRIEF = 'Checkpoint A — Coaching\n\nA1 — First 5K\n\nA2 — Missed runs\n\nCheckpoint B — Publication\n'
+    LIST = ('| ID | Requirement | State | Proof |\n| --- | --- | --- | --- |\n| A1 | First 5K | done | Test |\n'
+            '| A2 | Missed runs | done | Test |\n| C1-05 | Finding | done | See A1 |\n| B1 | Publication | after the merge |  |\n')
+    FINDINGS = '## C1-05. Plan stops short\n\n**Medium** · planned for 0.42\n\n| | |\n\n## C1-06. Other\n\n**Low** · planned for 0.43\n'
+
+    def problems(self, listed=None, brief=BRIEF, findings=FINDINGS, outstanding='', name='0.42.0-test1'):
+        source = load('release-requirements')
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            files = {'app/build.gradle': f"versionCode 60\nversionName '{name}'\n", source.FINDINGS: findings,
+                     source.OUTSTANDING: outstanding, 'docs/a-0.42/BRIEF.md': brief,
+                     'docs/a-0.42/RECONCILIATION.md': self.LIST if listed is None else listed}
+            for path, text in files.items():
+                if text is not None:
+                    (root / path).parent.mkdir(parents=True, exist_ok=True)
+                    (root / path).write_text(text)
+            return source.problems(root)[0]
+
+    def test_a_complete_list_is_accepted(self):
+        self.assertEqual([], self.problems())
+
+    def test_a_forgotten_finding_checkpoint_or_part_is_refused(self):
+        self.assertIn('C1-05 is planned', self.problems(self.LIST.replace('| C1-05 | Finding | done | See A1 |\n', ''))[0])
+        self.assertIn('A2 of the brief', self.problems(self.LIST.replace('| A2 | Missed runs | done | Test |\n', ''))[0])
+        self.assertIn('checkpoint B', self.problems(self.LIST.replace('| B1 | Publication | after the merge |  |\n', ''))[0])
+        row = '| **OUT-07** | **Short plan (C1-07).** | Medium | **0.42**, moved | Tested |\n'
+        self.assertIn('OUT-07 is planned', self.problems(outstanding=row)[0])
+        self.assertEqual([], self.problems(outstanding=row.replace('C1-07', 'C1-05')))
+
+    def test_only_a_proof_or_the_owner_settles_a_requirement(self):
+        def state(text):
+            return self.problems(self.LIST.replace('| A2 | Missed runs | done | Test |', '| A2 | Missed runs | ' + text + ' |'))
+        for refused in ('open |', 'done |', ' | Test', 'partly | nearly', 'unverified | no phone', 'deferred by the owner | later',
+                        'deferred by the owner | Claude, 30 Dec 2026', 'after the merge | soon', 'Done? | Test'):
+            self.assertEqual(1, len(state(refused)), refused)
+        for accepted in ('deferred by the owner | Owner, 30 Dec 2026: later', 'unverified | Owner, 30 Dec 2026: needs a phone'):
+            self.assertEqual([], state(accepted), accepted)
+
+    def test_a_missing_list_brief_or_a_repeated_row_is_refused(self):
+        self.assertTrue(self.problems(listed=''))
+        self.assertTrue(self.problems(brief=None))
+        self.assertTrue(self.problems(brief='No checkpoints'))
+        self.assertTrue(self.problems(self.LIST + '| A1 | Again | done | Test |\n'))
+        self.assertTrue(self.problems(name='0.43.0-test1'))
+        self.assertEqual([], self.problems(name='0.41.0-test1'))
+
+    def test_the_gate_asks_only_when_the_version_rises_and_always_on_main(self):
+        class Source:
+            version = staticmethod(lambda root: '0.42.0-test1')
+            problems = staticmethod(lambda root: (['A2 is "open"'], 4, []))
+        at = lambda name: lambda *arguments: f"versionName '{name}'"
+        self.assertEqual('missing', gate.requirements('pull_request', 'b' * 40, at('0.41.0-test1'), Source)[1])
+        self.assertEqual('not_needed', gate.requirements('pull_request', 'b' * 40, at('0.42.0-test1'), Source)[1])
+        self.assertEqual('missing', gate.requirements('push', '', at('0.42.0-test1'), Source)[1])
+        self.assertIn('requirements(arguments.event, arguments.base)', (ROOT / 'scripts/release-gate.py').read_text())
+
+
 if __name__ == '__main__':
     unittest.main()

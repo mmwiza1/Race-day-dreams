@@ -9,8 +9,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.composable
@@ -193,7 +196,15 @@ fun NavGraphBuilder.runningGraph(
             { nav.navigate("activity/${Uri.encode(it)}") },
             { nav.navigate("strength/source/${Uri.encode(it)}") },
             d.arguments?.getString("kind") ?: "ALL",
-        )
+        ) {
+            val gym by model.gymImport.state.collectAsStateWithLifecycle()
+            LaunchedEffect(model) { model.gymImport.refresh() }
+            org.racedaydreams.coach.health.ImportedQuestions(
+                gym,
+                ::friendlyDate,
+                model.gymImport::answer,
+            )
+        }
     }
 
     composable("calendar") {

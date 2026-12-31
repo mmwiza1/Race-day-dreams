@@ -114,7 +114,7 @@ intact. Replacing local data is refused while a local unfinished gym execution e
 the athlete must first finish or discard it. An unfinished stage from a valid backup
 remains recoverable evidence rather than an automatically running workout.
 
-The JSON reader is bounded to 32 MiB, depth 32, two million structural tokens and a
+The JSON reader is bounded to 32 MiB (since 0.42 workouts of an application backup are read one by one, up to 128 MiB for the file), depth 32, two million structural tokens and a
 1 MiB serialised-string limit. Export fails before truncating a destination if the
 supported size is exceeded. These limits accommodate larger strength histories without
 claiming unbounded scale. Tests that measure heap before and after a fixture are not

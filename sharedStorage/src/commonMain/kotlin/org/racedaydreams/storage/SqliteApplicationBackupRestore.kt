@@ -94,6 +94,7 @@ internal class SqliteApplicationBackupRestore(
             SqliteStructureTemplates(database).replaceFromBackup(parent.structures)
             SqliteTrainingPlaces(database).replaceFromBackup(parent.places)
             SqliteStrengthChoices(database).replaceNamesFromBackup(parent.exerciseNames)
+            SqliteImportedWorkouts(database).replaceFromBackup(parent.importedWorkouts)
             // Invalidate old approvals BEFORE loading a legitimately unfinished imported gym
             // session.
             SqliteRetentionRestore(database, freshEpoch).replace(retention)

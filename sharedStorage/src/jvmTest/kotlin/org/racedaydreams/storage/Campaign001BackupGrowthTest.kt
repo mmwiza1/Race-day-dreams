@@ -17,7 +17,7 @@ class Campaign001BackupGrowthTest {
         val out = File(System.getenv("CAMPAIGN_OUT") ?: return, "backup-growth.tsv")
         val folder = File(out.parentFile, "growth").apply { mkdirs() }
         out.writeText("workouts\tbackup bytes\tdatabase bytes\ttask\tmemory MB\tresult\tms\n")
-        for (count in listOf(225, 450, 900, 1800)) {
+        for (count in listOf(225, 450, 900, 1800, 3600, 7200)) {
             val source = File(folder, "source-$count.db").apply { delete() }
             LargeBackup.open(source).use { db ->
                 db.transaction { repeat(count / 225) { BackupGrowth.seed(db, it * 225, 225) } }
@@ -67,14 +67,14 @@ internal object BackupGrowth {
     fun main(arguments: Array<String>) {
         val (task, database, file) = arguments
         LargeBackup.open(File(database)).use {
-            if (task == "export") File(file).writeBytes(SqliteApplicationBackup(it).encode(at))
-            else SqliteApplicationBackupRestore(it) { "restored" }.replace(File(file).readBytes())
+            if (task == "export") LargeBackup.write(it, File(file))
+            else LargeBackup.read(it, File(file))
         }
     }
 
     /** The workouts of [LargeBackup.seed], each with a note of 9,500 letters. */
     fun seed(database: SqlDatabase, first: Int, count: Int) {
-        val later = Instants.ofEpochSecond(at.getEpochSecond() + 900_000L, 0L)
+        val later = Instants.ofEpochSecond(at.getEpochSecond() + 90_000_000L, 0L)
         val workouts = SqliteGymExecutions(database, { later }, PortableLegacyStrengthFingerprint)
         for (index in first until first + count) {
             val from = index * 10_000L

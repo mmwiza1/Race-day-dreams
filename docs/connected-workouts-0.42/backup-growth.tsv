@@ -1,0 +1,21 @@
+workouts	backup bytes	database bytes	task	memory MB	result	ms
+225	7826810	9175040	export	64	works	2137
+225	7826810	9175040	restore	64	works	1820
+450	15652085	17551360	export	64	works	2412
+450	15652085	17551360	restore	64	works	2028
+900	31302635	34316288	export	64	works	3697
+900	31302635	34316288	restore	64	works	3565
+1800	0	67895296	export	64	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	11696
+1800	62608635	67895296	export	96	works	8070
+1800	62608635	67895296	restore	64	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	9908
+1800	62608635	67895296	restore	96	works	9479
+3600	0	135020544	export	64	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	7806
+3600	0	135020544	export	96	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	15393
+3600	0	135020544	export	128	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	20634
+3600	125221635	135020544	export	192	works	13316
+3600	125221635	135020544	restore	64	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	3929
+3600	125221635	135020544	restore	96	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	11537
+3600	125221635	135020544	restore	128	Exception in thread "main" java.lang.OutOfMemoryError: Java heap space	16344
+3600	125221635	135020544	restore	192	works	14146
+7200	0	269316096	export	64	Exception in thread "main" org.racedaydreams.storage.RestoreRefusedException: The backup exceeds the supported 128 MiB l	4056
+7200	0	269316096	restore	64	Exception in thread "main" java.lang.IllegalArgumentException: Invalid backup JSON: root object.	447

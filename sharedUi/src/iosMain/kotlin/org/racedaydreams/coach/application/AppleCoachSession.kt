@@ -97,7 +97,10 @@ private constructor(
                     )
                 // Coaching reads the same readings; the services that refresh it are built below.
                 var readingsImported = {}
-                val healthSignals = AppleHealthSignals(database, scope, now) { readingsImported() }
+                val healthSignals =
+                    AppleHealthSignals(database, scope, now, bundleIdentifier) {
+                        readingsImported()
+                    }
                 val body =
                     SharedBodyMeasurementsCoordinator(
                         SqliteBodyMeasurements(database, now, newId),

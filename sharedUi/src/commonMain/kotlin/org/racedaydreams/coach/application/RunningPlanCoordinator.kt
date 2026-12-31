@@ -12,10 +12,12 @@ import org.racedaydreams.domain.coaching.PlanRequest
 import org.racedaydreams.domain.coaching.PlanVersion
 import org.racedaydreams.domain.coaching.PostRaceRecovery
 import org.racedaydreams.domain.coaching.RaceSeasonPlanner
+import org.racedaydreams.domain.coaching.RunFollowThrough
 import org.racedaydreams.domain.coaching.WeeklyCoaching
 import org.racedaydreams.domain.coaching.WorkoutDecision
 import org.racedaydreams.domain.diagnostics.DiagnosticSubsystem
 import org.racedaydreams.domain.diagnostics.Diagnostics
+import org.racedaydreams.domain.presentation.PlanSchedule
 import org.racedaydreams.domain.race.SeasonRace
 import org.racedaydreams.domain.time.Instant
 import org.racedaydreams.domain.time.LocalDate
@@ -108,6 +110,14 @@ class RunningPlanCoordinator(
         recentRace: org.racedaydreams.domain.coaching.PostRaceRecovery.CompletedRace?,
     ): PlanRequest {
         val schedule = release.schedule()
+        val recorded = activities.activities()
+        val asked =
+            PlanSchedule.of(
+                    coaching.versions(),
+                    emptyList(),
+                    recorded.mapNotNull { it.plannedWorkoutId() }.toSet(),
+                )
+                .workouts
         return PlanRequest(
             profile,
             baseline,
@@ -116,8 +126,9 @@ class RunningPlanCoordinator(
             coaching.strength(),
             schedule?.maximumMinutes,
             schedule?.distribution ?: "BALANCED",
-            PlanRequest.recentLongestKm(activities.activities(), today()),
+            PlanRequest.recentLongestKm(recorded, today()),
             recentRace,
+            followThrough = RunFollowThrough.of(asked, recorded, races.checkIns(), today()),
         )
     }
 
