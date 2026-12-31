@@ -13,6 +13,7 @@ Published 31 December 2026, 16:39 UTC, as **Latest Development Build**. No stabl
 | Shared tests, Android 9, 15 and 16, iPhone | [52973529455](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52973529455) | Passed: [counts](ASSURANCE.md#the-release-run). One Android 9 test failed once and passed when repeated; cause not proven |
 | Gate with every requirement | [52999808444](https://github.com/mmwiza1/Race-day-dreams/actions/runs/52999808444) | Accepted, every test result reused |
 | Signed update from the published 0.42.0, 60 to 61 | Publishing run | Passed. All 284 rows, every preference and 6 diagnostic events kept; database 28 unchanged |
+| Rehearsal of the publication | None | **Forgotten before the merge**, although AGENTS.md asks for it. The publication itself passed at the first attempt |
 | Backup | Storage tests in 52973529455 | Older formats read; format 21 unchanged. [The Android button](BACKUP.md) |
 | Real pictures | 52957923361 and 52973529455 | [Opened and read](PICTURES.md), with what they do not show |
 

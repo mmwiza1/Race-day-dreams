@@ -16,7 +16,7 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 ### 31 December 2026 — 0.43.0-test1 published
 
 - **Result:** 51 of 51 requirements done, C1-30 among them. [Evidence](../exercise-wiki-0.43/PUBLICATION_EVIDENCE.md).
-- **Closed:** OUT-08, the watch workout pages were seen on both phones' test devices. [Pictures](../exercise-wiki-0.43/PICTURES.md).
+- **Closed:** OUT-08, the watch workout pages were seen in the running app, on the Android emulator and the iPhone simulator. [Pictures](../exercise-wiki-0.43/PICTURES.md).
 - **Open:** OUT-09, memory growth and the 128 MB limit; every check with a real watch or phone; one Android 9 test that failed once with a disk error (REL-03).
 - **Assurance:** no campaign advised now. The watch check first; the full assessment after the next version. The owner decides.
 
