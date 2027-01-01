@@ -1,6 +1,6 @@
 # Campaign 002: what it must include
 
-**Not started and not commissioned.** This page collects what the owner has already decided to put in it. When to recommend it: [the rules](WHEN_TO_RECOMMEND.md).
+**Not started and not commissioned.** Recommended on 1 January 2027: [assessment](ASSESSMENT_0_44.md). This page collects what the owner has already decided to put in it. When to recommend it: [the rules](WHEN_TO_RECOMMEND.md).
 
 ## Workstream: is the teaching right?
 
@@ -32,4 +32,4 @@ Start with the 399 articles that nobody has read a second time. A qualified coac
 
 ## Also
 
-- Everything still open in [OUTSTANDING.md](OUTSTANDING.md): OUT-09 to OUT-13 and the phone checks.
+- Everything still open in [OUTSTANDING.md](OUTSTANDING.md): OUT-02, OUT-09 to OUT-14 and the phone checks.

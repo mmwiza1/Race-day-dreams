@@ -42,10 +42,10 @@
 | H6 | CI efficiency | done | [Machine time](EFFICIENCY.md): what was spent, what could have been saved, and how the new order worked |
 | I1 | Acceptance reconciliation | done | This page, checked by the gate |
 | I2 | Final acceptance conditions | done | Every condition of the brief has its row above |
-| I3 | Publication | after the merge |  |
+| I3 | Publication | done | [Evidence](PUBLICATION_EVIDENCE.md) |
 | I4 | Documentation | done | README, release notes, roadmap, [courses, sources and licences](COURSES.md), register, assurance and handover are in the pull request |
-| I5 | Final delivery report on the publication | after the merge |  |
-| I6 | Assurance Campaign 002 assessment, after publication | after the merge |  |
+| I5 | Final delivery report on the publication | done | Given to the owner on 1 January 2027; its figures: [evidence](PUBLICATION_EVIDENCE.md) |
+| I6 | Assurance Campaign 002 assessment, after publication | done | [Assessment](../assurance/ASSESSMENT_0_44.md). Nothing started |
 | OUT-02 | iPhone picture of the Dream Route card | done | [Seen in the running app](PICTURES.md) |
 | READY | The order before a pull request is marked ready | done | [Machine time](EFFICIENCY.md): no duplicate draft check |
 | REHEARSAL | Rehearsal of the publication, before the merge | done | [Run 53069351866](https://github.com/mmwiza1/Race-day-dreams/actions/runs/53069351866), 1 January 2027: every release file can be taken from the tested builds; published nothing |

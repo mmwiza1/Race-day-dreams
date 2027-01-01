@@ -19,12 +19,12 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
-## Current checkpoint — 0.44 Dream Route 2.0, PR #139
+## Current checkpoint — 0.44.0-test1 / 62 published
 
-- Branch `feature/0.44-dream-route-2`, authorised by the owner up to publication of 0.44.0-test1 / 62. Brief: `docs/dream-route-0.44/BRIEF.md`. What is done and open: `docs/dream-route-0.44/RECONCILIATION.md`.
+- Published and verified on 1 January 2027: PR #139, `3fd343aca`. Evidence: `docs/dream-route-0.44/PUBLICATION_EVIDENCE.md`. Marathon courses over many ordinary runs, the 2026 London line, landmarks. Database 29, backup 22.
 - Owner, 31 December 2026: geography in proportion. A recognisable course is enough; approximate places are fine if marked so; distances and the counting of runs must be exact.
-- Built: the 2026 London line, landmarks, journeys over many runs with storage and backup, their pages on both phones. Database 29, backup 22.
-- **Do not begin 0.45, and do not start campaign 002.**
+- **Waits for the owner:** campaign 002, recommended in `docs/assurance/ASSESSMENT_0_44.md`. Do not start it, and do not begin 0.45, without the owner's word.
+- Open: `docs/assurance/OUTSTANDING.md`. The next update test starts from 0.44.0.
 
 ## Previous checkpoint — 0.43.0-test1 / 61 published
 

@@ -9,7 +9,9 @@ Minutes per job from GitHub, failed jobs included, each job rounded up. 0.43 too
 | Second full run: Android passed, three iPhone screen tests failed (53042610974) | 163 | 107 |
 | iPhone run with the corrected tests, passed (53057075680) | 6 | 104 |
 | Rehearsal of the publication, passed (53069351866) | 1 | 0 |
-| **Before the merge: 634** | **368** | **266** |
+| Closing check, with one repeat after a refused download (53069544583) | 9 | 0 |
+| Publication (53070257500) | 8 | 0 |
+| **Together: 651** | **385** | **266** |
 
 **The draft check was a choice.** It was started for the new pages, before the ready list. It found six tests that did not fit the app and no fault of the app. After it, the same Android journeys ran on the development computer in under a minute, with the real app and storage. Doing that first would have saved most of these 86 minutes.
 
