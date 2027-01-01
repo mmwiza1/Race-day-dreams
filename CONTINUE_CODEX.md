@@ -22,6 +22,7 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 ## Draft recorded route · 0.45 integration only
 
 See [PR 141 handover](docs/recorded-route-045/RECONCILIATION.md) and [approved design](docs/recorded-route-045/README.md). Shared presentation only. Keep draft, preserve #54 and REL-04, no Campaign 002 or release actions.
+Implementation 69222cb. [Capture evidence and remaining checks](docs/recorded-route-045/EVIDENCE.md). Apple passed but the captured summary excludes the canvas. Android timed out. S080 inventory corrected locally. Keep the existing draft for 0.45.
 
 ## Current checkpoint — 0.44.0-test1 / 62 published
 

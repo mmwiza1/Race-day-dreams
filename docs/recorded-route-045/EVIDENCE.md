@@ -17,3 +17,17 @@ Temporary Robolectric 4.15.1 API 35 native graphics harness, xhdpi, 392 dp width
 Compared to the study the summary uses the measured 6.19 km and explicit moving time. The gradient, graph, labels and story remain readable in both themes. The large type render wraps the marker toggle and metrics and replaces tight endpoint captions with a key. The numeric legend, chart height, checks, readout and step actions supplement colour. The active ring can cover a nearby distance badge. At a crossing use the profile to disambiguate. Real small-phone scroll, switch control, TalkBack and VoiceOver remain device checks.
 
 Local evidence includes 12 RunAnalysis040Test cases, three RecordedRouteTest cases and the Android host render exercise passing. The iPhone Kotlin script compiled shared production and test sources. It does not execute XCTest. Do not infer full history performance, hardware GPS reliability or physical accessibility results.
+
+## Draft checks on 69222cb
+
+[Apple job](https://github.com/mmwiza1/Race-day-dreams/actions/runs/53152287838/job/164593965742) passed. Original PNG attachments from ios-review-screenshots artifact 18411079573, iPhone 17 Pro simulator.
+
+| Short simulated recording | Separate virtual course |
+|---|---|
+| ![Activity summary with Route selected](iphone-simulator/ios-recorded-route-synthetic.png) | ![Dream Route Tokyo](iphone-simulator/ios-dream-route-card.png) |
+
+The recording capture ends at the summary. It confirms entry to the selected route and shows a rounding difference between the overall distance (one decimal) and card (two). It cannot verify the canvas. The follow-up XCTest scrolls once and attaches ios-recorded-route-canvas before GPX export. Inspect that attachment on the next run. Also review a longer trace with timed HR on iPhone.
+
+[Android emulator](https://github.com/mmwiza1/Race-day-dreams/actions/runs/53152287838/job/164593965543) exceeded the existing 20-minute step limit. Last progress 669/1038 with zero failures reported. No completion evidence for GpsRunDetailTest. Run that class first at integration, including selection and large dark text, then the full required set. No workflow edits. Local Android instrumentation compilation and all 30 gate script tests passed.
+
+[Inventory check](https://github.com/mmwiza1/Race-day-dreams/actions/runs/53152287837/job/164593965887) caught S080's stale generated status. Regenerated it and synchronised INVENTORY.md (14 changed, 137 potentially reusable). All nine scripts/test-ci-report.py tests passed locally after correction. Remote formatting passed. No release sign-off.
