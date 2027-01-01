@@ -56,3 +56,20 @@ Run 53025980557, 31 December 2026, failed. The app was right in every case; the 
 - Android was stopped after 20 minutes with 1,035 tests planned, and the iPhone screen tests did not start.
 
 The corrected journey tests were then run on this computer, with the real app, its real storage and its real pages: all three passed. The local pictures are for finding faults only and are not evidence of a phone.
+
+## The release run
+
+Android and computer: [run 53042610974](https://github.com/mmwiza1/Race-day-dreams/actions/runs/53042610974). iPhone: [run 53057075680](https://github.com/mmwiza1/Race-day-dreams/actions/runs/53057075680). 31 December 2026 and 1 January 2027. Between them only iPhone screen tests, documents and pictures changed.
+
+| Check | Passed | In 0.43 |
+| --- | --- | --- |
+| Shared, storage and screen tests on the computer | 2,574 | 2,546 |
+| Android 9 and 16, each | 1,018 (1 left out by its own condition), and 31 in the first group | 1,016 and 31 |
+| Android 15 | 1,050 (1 left out), 31 in the first group, 1,035 (1 left out) on the optimised release code | 1,048, 31, 1,033 |
+| iPhone | 2,008 shared, 257 shared screen tests and 44 through the app | 1,983 and 257 |
+
+The test left out measures speed on a file that is not in the repository. It was left out before as well.
+
+**Regression.** All earlier tests of recording, runs, plans, coaching, strength, climbing, HYROX, imports, health, backups, widgets, records and the Wiki still run. Expected values changed only where 0.44 changed the fact: backup version 22, two more pages, and city maps shared by two editions of a course. The Android 9 disk error of 0.43 (OUT-13) did not come back in the two full Android 9 runs; that does not explain it.
+
+**The athlete's own path.** The three Android journey tests and the three iPhone ones open the real app, tap the real rows and use real storage. The run is corrected and deleted on its own page. The backup is written and restored by the code behind the buttons; the file picker of the phone itself is not part of it.

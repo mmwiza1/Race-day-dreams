@@ -1,7 +1,7 @@
 # Outstanding
 
 **The one list of what is still open.** Other pages keep the history; this one says what is true now. A line leaves only when its last column is met, with a link to the proof in [RECORD.md](RECORD.md).
-Last changed: 31 December 2026, for 0.43.0-test1 / 61.
+Last changed: 1 January 2027, for 0.44.0-test1 / 62.
 
 **A missing picture is never a passed check.** iPhone pages without a picture, and charts nobody has seen, count as *not verified* in every report and score, even when shared tests pass or Android looks right.
 
@@ -9,13 +9,14 @@ Last changed: 31 December 2026, for 0.43.0-test1 / 61.
 
 | ID | What | Weight | Release | Closed when |
 | --- | --- | --- | --- | --- |
-| **OUT-02** | **iPhone run charts were never seen.** The pictures show the headings of Pace, Heart rate and Elevation; the charts are below the edge. Nor is there a picture of the route in pace colours or of the Dream Route card. Shared tests pass **In 0.41:** the three iPhone charts were seen in light and read right (run 52769785122). A recorded route, plain and by pace, and a chart in dark were seen in run 52805290872. The pace chart at the largest text reads right (run 52827311827). **Still not seen: the Dream Route card on iPhone** (off until chosen in Settings; 0.41 did not change it). `k041-route.txt` is ready for it; no session is started for this one picture | Low | The next ordinary iPhone run | Pictures of the three charts, a recorded route by pace and the Dream Route card, in light, dark and largest text; one chart touched and read |
+| **OUT-02** | **iPhone run charts were never seen.** The pictures show the headings of Pace, Heart rate and Elevation; the charts are below the edge. Nor is there a picture of the route in pace colours or of the Dream Route card. Shared tests pass **In 0.41:** the three iPhone charts were seen in light and read right (run 52769785122). A recorded route, plain and by pace, and a chart in dark were seen in run 52805290872. The pace chart at the largest text reads right (run 52827311827). **In 0.44:** the Dream Route card was seen in light and reads right (run 53057075680, [picture](../dream-route-0.44/PICTURES.md)). **Still not seen:** that card in dark and with the largest text | Low | The next ordinary iPhone run | Pictures of the three charts, a recorded route by pace and the Dream Route card, in light, dark and largest text; one chart touched and read |
 | **OUT-04** | The recorded GPS run was tried on an earlier 0.40 build (run 52650596077), not on the published file | Low | A real phone | Phone checks C1 and C2 on the published app |
 | **OUT-09** | **Large backups are only partly solved (rest of C1-20).** Memory still grows with the history, and 128 MB is the limit. Saved training is not at risk. The Android button was corrected in 0.43: it copies the finished file in blocks. [Details](../exercise-wiki-0.43/BACKUP.md) | Low | Looked at again with every change to storage or backup and in every campaign, not only when a real history comes near the limit | Memory no longer grows with the history and the 128 MB ceiling is gone, or the owner accepts it. One large backup is made and restored on a real phone |
 | **OUT-10** | **The whole muscle map in an Android article was never in one picture.** Its parts were seen. [Details](../exercise-wiki-0.43/PICTURES.md#not-seen) | Low | The next ordinary Android 15 run or campaign 002 | One picture of the article shows the complete map and its colour key |
-| **OUT-11** | **The Wiki on iPhone with large text was never seen**, nor its equipment filter and a search by name | Low | The next ordinary iPhone run or campaign 002 | Wiki home, an article and the results read at the largest text size, nothing cut off |
+| **OUT-11** | **The Wiki on iPhone with large text was never seen**, nor its equipment filter and a search by name. **In 0.44:** the Wiki home at the largest size was seen and reads right ([picture](../dream-route-0.44/PICTURES.md)); an article, the filter and the results were not | Low | The next ordinary iPhone run or campaign 002 | Wiki home, an article and the results read at the largest text size, nothing cut off |
 | **OUT-12** | **The Wiki on a tablet was never seen** | Low | The next ordinary run with a wide screen or campaign 002 | Wiki home and an article read on a wide screen, on Android and iPad |
 | **OUT-13** | **An Android 9 test failed once with a disk error** (`CoachCompletionStateTest`, run 52973529455) and passed when repeated. Probably a late reader after the data was deleted, **not proven. Not resolved.** [What is known](../exercise-wiki-0.43/ASSURANCE.md#the-release-run). Belongs to REL-03 | Unknown | Watched in every Android 9 run | The cause is shown and corrected, with a test that failed before. Passing again is not enough |
+| **OUT-14** | **The map of a virtual journey can stay empty for a moment** the first time a course is opened, more than 1.5 seconds on the slow Android 16 test phone (run 53042610974). Everything else on the page is there. Not measured on a real phone | Low | With the next change to the journey pages | The time is measured on a real phone. If anybody notices it, the page says that the map is loading or the map is ready sooner |
 | **OUT-05** | Reading a long plan with VoiceOver (C1-34). The cause is guarded and tested, but not tried on a real iPhone | High if it fails | A real iPhone | Phone check I7, ten times without closing |
 
 ## Only a real phone can answer
@@ -48,6 +49,7 @@ OUT-10 to OUT-13 start no run of their own (owner, 31 December 2026).
 | 0.41.0-test1 | Yes | Yes: rest timers, timer settings and programme pages changed. 28 of 531 pictures differ visibly | None: taken in the Android 15 job, which had to run (52815955331) |
 | 0.42.0-test1 | Yes | Yes: workout form, history and wide screens changed. 29 of 531 pictures differ by more than 1% | None: taken in the Android 15 job, which had to run (52878446020) |
 | 0.43.0-test1 | Yes | Yes: the Exercise Wiki and the exercise pages changed. 27 new pictures, and 18 of the 531 older ones differ by more than 1% | None: taken in the Android 15 job, which had to run (52973529455) |
+| 0.44.0-test1 | Yes | Yes: the journey pages are new and the Dream Route card changed. 16 new pictures, and 8 of the 558 older ones differ by more than 1% | None: taken in the Android 15 job, which had to run (53042610974) |
 
 "Not needed" means that the change could not alter any page in the set. Count only minutes that would not have been spent otherwise: the Android 15 job usually runs anyway.
 
