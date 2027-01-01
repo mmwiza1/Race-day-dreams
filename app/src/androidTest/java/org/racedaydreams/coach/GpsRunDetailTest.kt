@@ -257,4 +257,45 @@ class GpsRunDetailTest : GpsRunDetailFixture() {
         compose.onNodeWithText("Manage and source").assertIsDisplayed()
         compose.onNodeWithText("Moving time").reach().assertIsDisplayed()
     }
+
+
+    @Test
+    fun aProfileSelectionCanBeInspectedAndClearedWithoutDragging() {
+        show(record())
+        card("ROUTE")
+        await("Your recorded route")
+        compose.onNodeWithTag("route-tint-PACE").assertIsSelected().assertHeightIsAtLeast(48.dp)
+        compose.onNodeWithTag("route-markers").reach().performClick()
+        settle()
+        compose.onNodeWithTag("route-markers").assertIsOff()
+        compose.onNodeWithTag("route-profile").reach().performSemanticsAction(
+            SemanticsActions.SetProgress
+        ) {
+            it(2f)
+        }
+        settle()
+        compose.onNodeWithTag("route-readout").reach().assertIsDisplayed()
+        compose.onNodeWithText("Clear").reach().performClick()
+        settle()
+        compose.onNodeWithTag("route-readout").assertDoesNotExist()
+        compose.onNodeWithTag("route-tint-HEART_RATE").reach().performClick()
+        settle()
+        compose.onNodeWithText("Heart rate by distance").reach().assertIsDisplayed()
+        compose.onNodeWithTag("route-tint-PLAIN").reach().performClick()
+        settle()
+        compose.onNodeWithTag("route-profile").assertDoesNotExist()
+        compose.onNodeWithTag("recorded-route").reach().assertIsDisplayed()
+    }
+
+    @Test
+    fun darkRouteAtDoubleTextKeepsModesAndStoryReachable() {
+        dark = true
+        scale = 2f
+        show(record())
+        card("ROUTE")
+        await("Your recorded route")
+        compose.onNodeWithTag("route-tint-HEART_RATE").reach().assertIsDisplayed()
+        compose.onNodeWithTag("route-profile").reach().assertIsDisplayed()
+        compose.onNodeWithText("Route story").reach().assertIsDisplayed()
+    }
 }

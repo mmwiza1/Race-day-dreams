@@ -309,20 +309,69 @@ class CoachingScreenshotTest {
         )
         // A deterministic native trace uses the real store and analysis, never production demo
         // data.
+        // Synthetic irregular 6.2 km circuit. Keep mathematical circles in RunAnalysis040Test.
         val trace = org.racedaydreams.domain.recording.RunMetricsEngine(0, now.minusSeconds(4000))
+        val path =
+            listOf(
+                69 to 239,
+                51 to 216,
+                68 to 190,
+                44 to 161,
+                77 to 125,
+                65 to 107,
+                103 to 79,
+                127 to 103,
+                159 to 79,
+                151 to 67,
+                193 to 39,
+                208 to 42,
+                218 to 65,
+                237 to 74,
+                282 to 78,
+                282 to 105,
+                314 to 107,
+                310 to 145,
+                289 to 144,
+                285 to 172,
+                274 to 185,
+                242 to 182,
+                224 to 186,
+                201 to 213,
+                179 to 226,
+                153 to 231,
+                145 to 210,
+                118 to 220,
+                126 to 244,
+                105 to 252,
+            )
+        val lengths =
+            path.zipWithNext { a, b ->
+                kotlin.math.hypot((b.first - a.first).toDouble(), (b.second - a.second).toDouble())
+            }
+        val total = lengths.sum()
+        var leg = 0
+        var before = 0.0
         for (i in 0..1800) {
-            val angle = i * 2 * Math.PI / 1800
-            trace.heartRate(150.0 + (i % 60) / 4.0, i * 1000L)
+            val t = i / 1800.0
+            val along = total * (.90 * t + .10 * t * t)
+            while (leg < lengths.lastIndex && along > before + lengths[leg]) before +=
+                lengths[leg++]
+            val fraction = (along - before) / lengths[leg]
+            val (x, y) = path[leg]
+            val (nextX, nextY) = path[leg + 1]
+            val scale = 6200 / total
+            val angle = t * 2 * Math.PI
+            trace.heartRate(131 + 30 * t + 4 * kotlin.math.sin(angle * 4), i * 1000L)
             trace.accept(
                 org.racedaydreams.domain.recording.RunMetricsEngine.Fix(
                     now.minusSeconds(4000).plusSeconds(i.toLong()),
                     i * 1000L,
-                    51.5 + .01 * kotlin.math.sin(angle),
-                    -.1 + .017 * kotlin.math.cos(angle),
+                    51.5 - (y + fraction * (nextY - y)) * scale / 111195,
+                    -.1 + (x + fraction * (nextX - x)) * scale / 69220,
                     3.0,
                     30 + 3 * kotlin.math.sin(angle),
                     3.0,
-                    3.0,
+                    6200 / 1800.0 * (.90 + .20 * t),
                 )
             )
         }
@@ -763,6 +812,17 @@ class CoachingScreenshotTest {
         capture("activity-detail")
         alignHeading("Your recorded route")
         capture("post-run-route")
+        compose.onNodeWithTag("route-tint-PACE").assertIsSelected()
+        compose.onNodeWithTag("route-profile").scrollPageTo().performTouchInput { click(center) }
+        compose.onNodeWithTag("route-readout").scrollPageTo().assertIsDisplayed()
+        capture("route-linked-selection")
+        compose.onNodeWithTag("route-tint-HEART_RATE").scrollPageTo().performClick()
+        compose.onNodeWithText("Heart rate by distance").scrollPageTo().assertIsDisplayed()
+        capture("route-heart-profile")
+        compose.onNodeWithTag("route-tint-PLAIN").scrollPageTo().performClick()
+        compose.onNodeWithTag("route-profile").assertDoesNotExist()
+        alignHeading("Your recorded route")
+        capture("route-plain")
         openRunCard("DREAM_ROUTE")
         compose.waitUntil(20000) {
             compose

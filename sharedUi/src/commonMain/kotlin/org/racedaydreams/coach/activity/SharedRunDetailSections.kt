@@ -53,7 +53,7 @@ fun SharedRunSplits(
     onImperial: (Boolean) -> Unit,
 ) {
     val units = if (imperial) "mi" else "km"
-    SectionLabel("Distance splits", Glyph.VOLUME, ChartHue.VIOLET)
+    SectionLabel("Distance splits", Glyph.VOLUME, ChartHue.BLUE)
     if (splitAnalysis?.splits()?.isNotEmpty() == true)
         CheckRow(
             "Show mile splits instead of kilometre splits",
@@ -360,7 +360,7 @@ private fun SplitRow(
     units: String,
     select: () -> Unit,
 ) {
-    val tones = chartAccent(ChartHue.VIOLET)
+    val tones = chartAccent(ChartHue.BLUE)
     Surface(
         onClick = select,
         color = if (selected) tones.soft.copy(alpha = 0.18f) else Color.Transparent,
@@ -393,8 +393,10 @@ private fun SplitRow(
                     style = MaterialTheme.typography.titleSmall,
                     modifier = Modifier.weight(1f),
                 )
-                if (fastest) FigureTag("Fastest", ChartHue.VIOLET)
-                if (slowest) FigureTag("Slowest", ChartHue.VIOLET)
+                if (selected)
+                    Text("✓", color = tones.strong, modifier = Modifier.clearAndSetSemantics {})
+                if (fastest) FigureTag("Fastest", ChartHue.BLUE)
+                if (slowest) FigureTag("Slowest", ChartHue.BLUE)
                 Text(
                     "${RunDetailText.pace(pace)}/$units",
                     style = MaterialTheme.typography.titleMedium,

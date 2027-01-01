@@ -93,20 +93,29 @@ object RoutePresentation {
                 "Fastest complete kilometre: km ${fast.kilometre()} at ${pace(fast.secondsPerKm())}/km."
             )
         }
-        if (km.size >= 4) {
-            var first = 0.0
-            var last = 0.0
-            val count = km.size / 2
-            for (i in 0 until count) {
-                first += km[i].secondsPerKm()
-                last += km[km.size - count + i].secondsPerKm()
-            }
+        comparison(km)?.let { (count, first, last) ->
             val diff = roundedBoundary(last - first)
             out.add(
                 "The final $count complete kilometres took ${abs(diff)} sec ${if (diff <= 0) "less" else "more"} than the opening $count. This describes pacing, not fitness."
             )
         }
         return out
+    }
+
+    /** Equal groups of complete kilometres. Exclude the middle section for odd counts. */
+    data class Comparison(val count: Int, val opening: Double, val closing: Double) {
+        val significant: Boolean
+            get() = abs(closing - opening) >= max(5.0, opening * .01)
+    }
+
+    fun comparison(km: List<Section>): Comparison? {
+        if (km.size < 4) return null
+        val count = km.size / 2
+        return Comparison(
+            count,
+            km.take(count).sumOf { it.secondsPerKm() },
+            km.takeLast(count).sumOf { it.secondsPerKm() },
+        )
     }
 
     private fun pace(value: Double): String {

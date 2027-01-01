@@ -220,4 +220,20 @@ class RunAnalysis040Test {
         assertEquals(37_195.0, longer.startMetres())
         assertEquals(12, DreamRouteProgress.of(longer).percentage())
     }
+
+    @Test
+    fun routeStoryIgnoresTinyDifferencesAndOddMiddle() {
+        fun compare(last: Double) =
+            RoutePresentation.comparison(
+                listOf(300.0, 300.0, 450.0, 300.0, last).mapIndexed { i, v ->
+                    RoutePresentation.Section(i + 1, v)
+                }
+            )!!
+        val small = compare(299.0)
+        assertEquals(600.0, small.opening)
+        assertEquals(599.0, small.closing)
+        assertFalse(small.significant)
+        assertTrue(compare(256.0).significant)
+        assertNull(RoutePresentation.comparison(emptyList()))
+    }
 }

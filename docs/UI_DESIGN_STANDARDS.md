@@ -74,3 +74,7 @@ Answer each question for the actual rendered workflow. Record failed and unverif
 - [ ] Run focused functional and accessibility checks. Record the captures inspected, results, visual defects and unverified conditions. Visual sign-off requires inspecting the rendered result.
 
 Use the existing build and screenshot tools for affected screens. This checklist adds no CI workflow.
+
+## Recorded activity analysis
+
+Use the [approved recorded GPS benchmark](recorded-route-045/README.md) for the route and linked profile on both platforms.

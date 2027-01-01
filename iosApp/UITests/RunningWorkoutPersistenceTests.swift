@@ -361,6 +361,11 @@ final class RunningWorkoutPersistenceTests: XCTestCase {
         XCTAssertTrue(reveal("Run Analysis", in: app))
         tap("Route", in: app)
         XCTAssertTrue(control("Your recorded route", in: app).waitForExistence(timeout: 20))
+        attachScreenshot("ios-recorded-route-synthetic", app)
+        // The header sits just above the tab bar on the 17 Pro. Capture the canvas too.
+        scrollOn(app)
+        settle()
+        attachScreenshot("ios-recorded-route-canvas", app)
         tap("Export recorded route (GPX)", in: app)
         guard waitForFilesSave(in: app) != nil else { return }
         let cancel = control("Cancel", in: app)

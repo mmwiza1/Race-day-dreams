@@ -161,7 +161,7 @@ fun AnalysisLineChart(
     fun describe(place: RunAnalysis.Place) = "${at(place.metres)} · ${scale.format(place.value)}"
     Text(
         describe(places[index]),
-        style = MaterialTheme.typography.titleLarge,
+        style = MaterialTheme.typography.titleMedium,
         fontWeight = FontWeight.SemiBold,
         modifier = Modifier.clearAndSetSemantics {},
     )
@@ -242,7 +242,7 @@ fun AnalysisLineChart(
             drawPath(
                 path,
                 tones.strong,
-                style = Stroke(2.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
+                style = Stroke(3.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round),
             )
         }
         val chosen = places[index]
