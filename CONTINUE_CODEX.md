@@ -23,7 +23,7 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 
 - Published and verified on 1 January 2027: PR #139, `3fd343aca`. Evidence: `docs/dream-route-0.44/PUBLICATION_EVIDENCE.md`. Marathon courses over many ordinary runs, the 2026 London line, landmarks. Database 29, backup 22.
 - Owner, 31 December 2026: geography in proportion. A recognisable course is enough; approximate places are fine if marked so; distances and the counting of runs must be exact.
-- **Waits for the owner:** campaign 002, recommended in `docs/assurance/ASSESSMENT_0_44.md`. Do not start it, and do not begin 0.45, without the owner's word.
+- **Owner, 1 January 2027:** campaign 002 is deferred until the GPS corrections are delivered and verified on real phones; its scope is kept in `docs/assurance/ASSESSMENT_0_44.md`. GPS issue #54 stays open while real evidence is collected. **Do not begin 0.45, GPS corrections, other features or the campaign without the owner's word.**
 - Open: `docs/assurance/OUTSTANDING.md`. The next update test starts from 0.44.0.
 
 ## Previous checkpoint — 0.43.0-test1 / 61 published

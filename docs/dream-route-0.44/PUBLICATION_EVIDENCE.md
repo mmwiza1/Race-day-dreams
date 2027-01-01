@@ -68,5 +68,6 @@ Product assurance
 - Important changes since: how plans develop; places, bands, timers, search; gym workouts from a watch; the Exercise Wiki; journeys; database 29, backup 22
 - Gaps: no phone or watch results; no outside coach has read the articles; the page list does not yet name the changes of 0.41, 0.42 and 0.44
 - Recommended now? Yes, campaign 002 on the published 0.44.0
+- Decision: deferred by the owner, 1 January 2027, until the GPS corrections are delivered and verified on real phones
 - Meanwhile: the usual release checks, and the watch check in the gym
 ```

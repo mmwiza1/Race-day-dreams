@@ -20,7 +20,7 @@ The count starts again at 0 only when a campaign's report is accepted. A targete
 | --- | --- |
 | Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0** |
 | Cycles since | See [the record](RECORD.md#now) |
-| Mandatory assessment | After five more published versions. Already decided for the next one: [campaign 002](CAMPAIGN_002.md) |
+| Mandatory assessment | Done for 0.44.0. [Campaign 002](CAMPAIGN_002.md) is deferred by the owner until the GPS corrections are delivered and verified on real phones |
 
 ## The assessment
 

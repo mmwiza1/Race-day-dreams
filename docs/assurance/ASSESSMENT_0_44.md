@@ -1,6 +1,8 @@
 # Assessment after five versions: 0.44.0-test1
 
-1 January 2027. Required by [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEND.md). **Nothing has been started. The owner decides.**
+1 January 2027. Required by [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEND.md). **Nothing has been started.**
+
+**Deferred by the owner on 1 January 2027** until the GPS reliability corrections are delivered and verified on real phones. Scope and findings are kept: [record](RECORD.md). The text below is the assessment as it was given.
 
 ## Recommendation
 
