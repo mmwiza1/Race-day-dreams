@@ -125,7 +125,18 @@ object RunAnalysis {
      * How each drawn piece of a route is graded: 0 lowest speed or heart rate to 3 highest, null
      * where there is no value. [low] and [high] are the values at the two ends of the legend.
      */
-    data class RouteTint(val steps: List<Int?>, val low: Double, val high: Double)
+    data class RouteTint(
+        val steps: List<Int?>,
+        val low: Double,
+        val high: Double,
+        val values: List<Double?>,
+    ) {
+        /**
+         * Same clipped scale for route, profile and legend. Values remain unclipped for inspection.
+         */
+        fun fraction(index: Int): Float? =
+            values[index]?.let { ((it - low) / (high - low)).coerceIn(0.0, 1.0).toFloat() }
+    }
 
     const val STEPS = 4
 
@@ -152,7 +163,16 @@ object RunAnalysis {
         val values =
             edges.map { edge ->
                 track.stretches
-                    .firstOrNull { edge.from() in it && edge.to() in it }
+                    .getOrNull(
+                        track.stretches.binarySearch { range ->
+                            when {
+                                range.last < edge.from() -> -1
+                                range.first > edge.from() -> 1
+                                else -> 0
+                            }
+                        }
+                    )
+                    ?.takeIf { edge.to() in it }
                     ?.let { stretch ->
                         track.pace(
                             stretch,
@@ -161,7 +181,16 @@ object RunAnalysis {
                     }
             }
         // Fewer seconds per kilometre is faster, so the scale runs the other way.
-        return grade(values, smallest = 10.0, reversed = true)
+        return grade(
+            values.map {
+                it?.takeIf { v ->
+                    v.isFinite() &&
+                        v >= 1000.0 / RecordingEvidence.MAX_RUNNING_SPEED_METRES_PER_SECOND
+                }
+            },
+            smallest = 10.0,
+            reversed = true,
+        )
     }
 
     private fun heartRateTint(
@@ -170,13 +199,17 @@ object RunAnalysis {
     ): RouteTint? {
         // Each reading was stored with the position it was taken at. With many positions missing
         // one, colours would be guesses for much of the route, so the view is not offered.
-        if (points.isEmpty() || points.count { it.heartRate() != null } < points.size * 0.8)
+        if (
+            points.isEmpty() ||
+                points.count { it.heartRate()?.let { bpm -> bpm in 25.0..250.0 } == true } <
+                    points.size * 0.8
+        )
             return null
         val values =
             edges.map { edge ->
                 (edge.from()..edge.to())
-                    .mapNotNull { points[it].heartRate() }
-                    .takeIf { it.isNotEmpty() }
+                    .mapNotNull { points[it].heartRate()?.takeIf { bpm -> bpm in 25.0..250.0 } }
+                    .takeIf { it.size == edge.to() - edge.from() + 1 }
                     ?.average()
             }
         return grade(values, smallest = 4.0, reversed = false)
@@ -200,7 +233,8 @@ object RunAnalysis {
                     if (reversed) STEPS - 1 - step else step
                 }
             }
-        return if (reversed) RouteTint(steps, high, low) else RouteTint(steps, low, high)
+        return if (reversed) RouteTint(steps, high, low, values)
+        else RouteTint(steps, low, high, values)
     }
 
     /** Where a whole kilometre or mile falls: a share of the way from one point to the next. */

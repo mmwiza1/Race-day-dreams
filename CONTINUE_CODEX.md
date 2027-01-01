@@ -19,6 +19,10 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 5. Preserve valid uncommitted and remote work. Do not reset, clean, overwrite unrelated edits, force-push, or rewrite history without explicit owner authorisation. If work is ambiguous or conflicting, explain the blocker before destructive action.
 6. Continue from the smallest safe unfinished step, completing coherent implementation and regression tests. Keep an accurate progress checkpoint in this file if work must stop again.
 
+## Draft recorded route · 0.45 integration only
+
+See [PR 141 handover](docs/recorded-route-045/RECONCILIATION.md) and [approved design](docs/recorded-route-045/README.md). Shared presentation only. Keep draft, preserve #54 and REL-04, no Campaign 002 or release actions.
+
 ## Current checkpoint — 0.44.0-test1 / 62 published
 
 - Published and verified on 1 January 2027: PR #139, `3fd343aca`. Evidence: `docs/dream-route-0.44/PUBLICATION_EVIDENCE.md`. Marathon courses over many ordinary runs, the 2026 London line, landmarks. Database 29, backup 22.
