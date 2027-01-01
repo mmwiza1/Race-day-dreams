@@ -1,5 +1,7 @@
 # Issue #54 — S24 background run under-recorded (investigation, 25 November 2026)
 
+**Newer:** [investigation before 0.45](gps-investigation-0.45/REPORT.md), 1 January 2027, covering all three incidents.
+
 Report: on a Galaxy S24, the same outdoor run of about 33 minutes was recorded twice. Fitbit showed
 5.1 km in 33:30. Race Day Dreams 0.16.0-test1 / 29, running in the background, showed 1.5 km in
 32:57. Fitbit is a comparison, not ground truth.

@@ -25,6 +25,7 @@ Follow [docs/TESTING_AND_ASSURANCE.md](docs/TESTING_AND_ASSURANCE.md). Older che
 - Owner, 31 December 2026: geography in proportion. A recognisable course is enough; approximate places are fine if marked so; distances and the counting of runs must be exact.
 - **Owner, 1 January 2027:** campaign 002 is deferred until the GPS corrections are delivered and verified on real phones; its scope is kept in `docs/assurance/ASSESSMENT_0_44.md`. GPS issue #54 stays open while real evidence is collected. **Do not begin 0.45, GPS corrections, other features or the campaign without the owner's word.**
 - Open: `docs/assurance/OUTSTANDING.md`. The next update test starts from 0.44.0.
+- **GPS investigation delivered, 1 January 2027:** [report](docs/gps-investigation-0.45/REPORT.md), [phone tests](docs/gps-investigation-0.45/PHONE_TESTS.md). Main suspect: Battery Saver location mode 1, which stops GPS when the screen is off; strong for 30 December, not proven. Waiting for the owner: old recording reports, tests T1 to T4, and approval of 0.45. No app code was changed. PR #141 (Codex) is not ours to change or merge.
 
 ## Previous checkpoint — 0.43.0-test1 / 61 published
 

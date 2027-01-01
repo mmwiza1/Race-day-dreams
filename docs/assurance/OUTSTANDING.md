@@ -104,4 +104,6 @@ They are made in different places: open sky, and streets or trees. **Every run i
 
 Android warns before the start when Battery Saver is on, and diagnostics record both settings. That is a help, not proof.
 
+**Needs an owner decision:** the [GPS investigation](../gps-investigation-0.45/REPORT.md#17-acceptance-on-real-phones) found that Android can stop GPS completely while the screen is off and power is being saved. The 3 % limit is then probably out of reach for any app. The gate above is unchanged until the owner decides.
+
 Privacy, signing and shop requirements belong to the release that first goes to a shop; see [opportunities](OPPORTUNITIES.md), O-06.
