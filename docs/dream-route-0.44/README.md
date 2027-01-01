@@ -13,3 +13,4 @@ runs and never changes a distance, pace, record, load or plan.
 | [Assurance](ASSURANCE.md) | What was tested, and how |
 | [Machine time](EFFICIENCY.md) | What the checks cost, and what could have been saved |
 | [Pictures](PICTURES.md) | The real pages on both phones, and what nobody has seen |
+| [Publication](PUBLICATION_EVIDENCE.md) | Files, checksums, the update test and the rehearsal |

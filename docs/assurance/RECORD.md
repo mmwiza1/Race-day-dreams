@@ -7,11 +7,33 @@ Newest first. Nothing is deleted. Rules: [WHEN_TO_RECOMMEND.md](WHEN_TO_RECOMMEN
 | | |
 | --- | --- |
 | Last comprehensive assurance | [Campaign 001](campaign-001/README.md), on **0.39.0**, accepted 29 December 2026 |
-| Published app versions since | **4 of 5** |
-| Assessment | Next after one more published version |
+| Published app versions since | **5 of 5** |
+| Assessment | [Done for 0.44.0](ASSESSMENT_0_44.md): campaign 002 recommended, **deferred by the owner** until the GPS corrections are delivered and verified on real phones |
 | Open | [The one list](OUTSTANDING.md) |
 
 ## Entries
+
+### 1 January 2027 — campaign 002 deferred at 0.44.0
+
+- **Cycles since the last campaign:** 5.
+- **Decision, in the owner's words:** "Defer Assurance Campaign 002 until after the GPS reliability remediation has been delivered and physically verified." The [proposed scope](ASSESSMENT_0_44.md#proposed-scope) and every line of [OUTSTANDING.md](OUTSTANDING.md) are kept.
+- **GPS:** issue #54 and REL-04 stay open. Evidence from real use is still being collected. No correction is authorised yet, and none may be made on a guess.
+- **What stays unverified, and what that could cause:** how coaching, watch workouts, the Wiki and journeys work together, long plans, and the teaching, which no qualified coach has read. Faults there could reach an athlete first.
+- **Checks that must still happen meanwhile:** full suites, run or proved, the signed update and real pictures of changed pages with every release.
+- **Look again at:** the GPS corrections, once published and verified on real phones.
+- **Ask earlier only if:** a [sign in the rules](WHEN_TO_RECOMMEND.md#recommend-earlier-when) appears that is not already in the assessment.
+
+### 1 January 2027 — assessment after five versions
+
+- **Recommended:** campaign 002 on the published 0.44.0-test1 / 62, before new features, opening only changed and never opened pages. [Reasons, scope and cost](ASSESSMENT_0_44.md).
+- **Decision:** deferred the same day, see above. Nothing was started.
+
+### 1 January 2027 — 0.44.0-test1 published
+
+- **Result:** 45 of 45 requirements done. [Evidence](../dream-route-0.44/PUBLICATION_EVIDENCE.md). The rehearsal was done before the merge.
+- **Narrowed:** OUT-02, the Dream Route card was seen on the iPhone in light; OUT-11, the Wiki home with the largest text. Dark, large text and the other pages stay open.
+- **New:** OUT-14, a course map that can stay empty for a moment the first time.
+- **Open:** every check with a real watch or phone; OUT-09; OUT-10 to OUT-13.
 
 ### 31 December 2026 — the owner accepts 0.43 and closes it
 
