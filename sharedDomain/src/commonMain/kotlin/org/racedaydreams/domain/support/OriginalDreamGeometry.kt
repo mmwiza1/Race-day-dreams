@@ -487,6 +487,8 @@ internal fun dreamProvenance(routeId: String): String =
             "Paris2024 Olympic marathon community geometry by Thomas Krakow (Running-tomy), via Wikimedia Commons, ODbL-1.0. This is not the annual Paris Marathon, official/certified geometry or navigation. The marathon-equivalent axis is separate from the source line."
         "new-york-2026-geo-v1" ->
             "Approximate New York2026 road centreline, © OpenStreetMap contributors, prepared by MARATHON TRIP; ODbL-1.0 data. Not official/certified geometry or navigation. The marathon-equivalent axis is separate from the approximate42.67 km retained line."
+        "london-2026-geo-v1" ->
+            "Approximate London Marathon 2026 course: the published street order, routed along roads © OpenStreetMap contributors, Overture Maps Foundation; ODbL-1.0 data. London has three starts; the one on Shooters Hill Road is drawn. Not certified geometry or navigation. The line measures about 42.08 km and is scaled to 42.195 km."
         "london-historical-geo-v1" ->
             "Approximate historical London course line published2023 by Georgios Karamanis under MIT. Course edition and survey accuracy unspecified. Not an official current course or navigation. The marathon-equivalent axis is separate from the approximate42.78 km source line."
         "tokyo-2026-geo-v1" ->

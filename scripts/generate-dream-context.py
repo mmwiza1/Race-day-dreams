@@ -14,6 +14,12 @@ files = {'london-historical-geo-v1':'london-historical.json',
          'paris-2026-geo-v1':'paris-2026.json',
          'new-york-2026-geo-v1':'new-york-2026.json'}
 
+# A newer line drawn in an older line's frame keeps that frame's context.
+SAME_FRAME = {'london-historical-geo-v1':'london-2026-geo-v1'}
+
+def keys(route_id):
+    return ','.join(json.dumps(i) for i in (route_id,SAME_FRAME.get(route_id)) if i)
+
 def projectors(route_id):
     route = json.loads((root/files[route_id]).read_text())
     points = route['geometry']
@@ -56,7 +62,7 @@ for route_id,context in data['cities'].items():
         if not math.isfinite(x+y) or not (-1<x<11 and -1<y<11):
             raise SystemExit('Landmark outside researched city frame: '+l['label'])
         rows.append('DreamRoutes.Landmark(%s,%.8f,%.8f,%s)' % (json.dumps(l['label'],ensure_ascii=False),x,y,json.dumps(l['shape'])))
-    source+='        '+json.dumps(route_id)+' -> Immutable.list('+',\n                '.join(rows)+')\n'
+    source+='        '+keys(route_id)+' -> Immutable.list('+',\n                '.join(rows)+')\n'
 source+='        else -> Immutable.list()\n    }\n    @JvmStatic fun rivers(routeId:String):List<River> = when(routeId){\n'
 for route_id,context in data['cities'].items():
     project=projectors(route_id)
@@ -65,7 +71,7 @@ for route_id,context in data['cities'].items():
         points=[project(*p) for p in river['geometry']]
         assert len(points)>1
         rows.append('River('+json.dumps(river['label'])+',Immutable.list('+',\n                '.join(vertex(p) for p in points)+'))')
-    if rows:source+='        '+json.dumps(route_id)+' -> Immutable.list('+',\n                '.join(rows)+')\n'
+    if rows:source+='        '+keys(route_id)+' -> Immutable.list('+',\n                '.join(rows)+')\n'
 source+='        else -> Immutable.list()\n    }\n}\n'
 source=format_source('DreamCartography',source)
 target=SHARED/'DreamCartography.kt'

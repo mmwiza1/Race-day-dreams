@@ -8,7 +8,9 @@ import kotlinx.serialization.json.jsonObject
 import org.json.JSONObject
 import org.racedaydreams.domain.strength.TrainingPlace
 import org.racedaydreams.storage.ExerciseNamesJson
+import org.racedaydreams.storage.DreamJourneysJson
 import org.racedaydreams.storage.ImportedWorkoutsJson
+import org.racedaydreams.storage.SqliteDreamJourneys
 import org.racedaydreams.storage.SqliteImportedWorkouts
 import org.racedaydreams.storage.SqliteStrengthChoices
 import org.racedaydreams.storage.SqliteTrainingPlaces
@@ -57,6 +59,24 @@ object AndroidTrainingPlaces {
         db: SQLiteDatabase,
         workouts: List<org.racedaydreams.domain.workouts.ImportedWorkout>,
     ) = SqliteImportedWorkouts(AndroidSqlConnection { db }).replaceFromBackup(workouts)
+
+    private fun journeys(db: SQLiteDatabase) =
+        SqliteDreamJourneys(AndroidSqlConnection { db }) { error("No clock is needed") }
+
+    /** Virtual journeys (root 22+). */
+    @JvmStatic
+    fun exportJourneys(db: SQLiteDatabase): JSONObject =
+        JSONObject(DreamJourneysJson.element(journeys(db).all()).toString())
+
+    @JvmStatic
+    fun validateJourneys(section: JSONObject?): List<org.racedaydreams.domain.journeys.DreamJourney> =
+        DreamJourneysJson.decode(section?.let { Json.parseToJsonElement(it.toString()).jsonObject })
+
+    @JvmStatic
+    fun restoreJourneys(
+        db: SQLiteDatabase,
+        saved: List<org.racedaydreams.domain.journeys.DreamJourney>,
+    ) = journeys(db).replaceFromBackup(saved)
 
     private fun choices(db: SQLiteDatabase) = SqliteStrengthChoices(AndroidSqlConnection { db })
 

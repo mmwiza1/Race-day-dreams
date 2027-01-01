@@ -249,6 +249,12 @@ sealed class IosRoute(
     // Settings pages, pushed inside the Settings sheet.
     data object Body : IosRoute("Body measurements", null, "BODY")
 
+    /** 0.44: virtual journeys, and one of them. */
+    data object Journeys : IosRoute("Virtual journeys", ColourDiscipline.RUNNING, "JOURNEYS")
+
+    data class Journey(val journeyId: String) :
+        IosRoute("Journey", ColourDiscipline.RUNNING, "JOURNEY")
+
     data object Shoes : IosRoute("Your shoes", null, "SHOES")
 
     // 0.32: Progress > Health and recovery.
@@ -326,6 +332,9 @@ sealed class IosRoute(
                 "GOALS",
                 // 0.37 additions, with no former page.
                 "ACTIVITY_HISTORY",
+                // 0.44 additions, with no former page.
+                "JOURNEYS",
+                "JOURNEY",
             )
 
         /** One representative route per former page (arguments are sample values). */
@@ -383,6 +392,8 @@ sealed class IosRoute(
                 StrengthGoals,
                 StrengthGoal("goal"),
                 StrengthGoalForm(),
+                Journeys,
+                Journey("journey"),
             )
     }
 }

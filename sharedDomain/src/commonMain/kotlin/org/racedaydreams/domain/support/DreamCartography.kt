@@ -26,7 +26,8 @@ object DreamCartography {
     @JvmStatic
     fun landmarks(routeId: String): List<DreamRoutes.Landmark> =
         when (routeId) {
-            "london-historical-geo-v1" ->
+            "london-historical-geo-v1",
+            "london-2026-geo-v1" ->
                 Immutable.list(
                     DreamRoutes.Landmark("Tower Bridge", 3.37495706, 4.10068193, "bridge"),
                     DreamRoutes.Landmark("Buckingham Palace", 0.42800707, 4.42389407, "palace"),
@@ -78,7 +79,8 @@ object DreamCartography {
     @JvmStatic
     fun rivers(routeId: String): List<River> =
         when (routeId) {
-            "london-historical-geo-v1" ->
+            "london-historical-geo-v1",
+            "london-2026-geo-v1" ->
                 Immutable.list(
                     River(
                         "Thames",

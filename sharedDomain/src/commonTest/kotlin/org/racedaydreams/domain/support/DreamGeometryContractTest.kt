@@ -103,10 +103,10 @@ class DreamGeometryContractTest {
     fun seededAssignmentsKeepOriginalCityOrderAndRandomConsumption() {
         val cases =
             listOf(
-                Triple(0L, "london-historical-geo-v1", 30925.44757793474),
-                Triple(1L, "london-historical-geo-v1", 3737.1012812548256),
+                Triple(0L, "london-2026-geo-v1", 30925.44757793474),
+                Triple(1L, "london-2026-geo-v1", 3737.1012812548256),
                 Triple(-1L, "tokyo-2026-geo-v1", 16349.50888635787),
-                Triple(Long.MIN_VALUE, "london-historical-geo-v1", 30925.44757793474),
+                Triple(Long.MIN_VALUE, "london-2026-geo-v1", 30925.44757793474),
                 Triple(Long.MAX_VALUE, "tokyo-2026-geo-v1", 16349.50888635787),
             )
         for ((seed, id, start) in cases) {

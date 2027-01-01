@@ -125,7 +125,7 @@ abstract class UnfinishedWorkContract {
         val off = SqliteRunningSupportArchives(db)
         val route = DreamRoutes.Assignment(DreamRoutes.routes().first().id(), 0.0, 5000.0)
         var asked = 0
-        val assign = { _: Double, _: Set<String> -> route.also { asked++ } }
+        val assign = { _: Double, _: Set<String>, _: DreamRoutes.Begin -> route.also { asked++ } }
         assertNull(off.dreamAssignment("a", 5000.0, at, assign))
         assertEquals(route, on.dreamAssignment("a", 5000.0, at, assign))
         assertEquals(route, off.dreamAssignment("a", 9000.0, at, assign))

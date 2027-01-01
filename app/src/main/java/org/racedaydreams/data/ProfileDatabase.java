@@ -9,7 +9,7 @@ import android.database.sqlite.SQLiteOpenHelper;
 /** Owns the local schema. Future versions must supply explicit, non-destructive migrations. */
 final class ProfileDatabase extends SQLiteOpenHelper {
     static final String NAME = "racedaydreams.db";
-    static final int VERSION = 28;
+    static final int VERSION = 29;
     private static ProfileDatabase shared;
 
     /** A shared helper ensures confirmed reset closes every repository's connection pool. */
@@ -77,6 +77,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         migrateTwentyFiveToTwentySix(db);
         migrateTwentySixToTwentySeven(db);
         migrateTwentySevenToTwentyEight(db);
+        migrateTwentyEightToTwentyNine(db);
         // Only truly new databases receive the new-install default. Upgrades stay protected.
         db.execSQL(
                 "UPDATE detail_retention_preferences SET policy='LAST_24_MONTHS',"
@@ -788,10 +789,18 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         // V28_SCHEMA_END
     }
 
+    private static void migrateTwentyEightToTwentyNine(SQLiteDatabase db) {
+        // V29_SCHEMA_BEGIN - virtual journeys: only the athlete's choices, never a distance.
+        db.execSQL(
+                "CREATE TABLE dream_journeys (id TEXT PRIMARY KEY NOT NULL, payload TEXT NOT NULL"
+                        + " CHECK(length(CAST(payload AS BLOB)) <= 4194304))");
+        // V29_SCHEMA_END
+    }
+
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
         // Reject unsupported paths before executing any DDL or touching existing rows.
-        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 27)) {
+        if (newVersion != VERSION || (oldVersion < 1 || oldVersion > 28)) {
             throw new SQLiteException(
                     "An explicit migration is required from schema "
                             + oldVersion
@@ -825,6 +834,7 @@ final class ProfileDatabase extends SQLiteOpenHelper {
         if (oldVersion <= 24) migrateTwentyFourToTwentyFive(db);
         if (oldVersion <= 25) migrateTwentyFiveToTwentySix(db);
         if (oldVersion <= 26) migrateTwentySixToTwentySeven(db);
-        migrateTwentySevenToTwentyEight(db);
+        if (oldVersion <= 27) migrateTwentySevenToTwentyEight(db);
+        migrateTwentyEightToTwentyNine(db);
     }
 }

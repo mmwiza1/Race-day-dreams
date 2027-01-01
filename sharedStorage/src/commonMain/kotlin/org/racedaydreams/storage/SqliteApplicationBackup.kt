@@ -101,6 +101,12 @@ class SqliteApplicationBackup(private val database: SqlDatabase) {
                 "importedWorkouts",
                 ImportedWorkoutsJson.element(SqliteImportedWorkouts(database).described()),
             )
+            section(
+                "dreamJourneys",
+                DreamJourneysJson.element(
+                    SqliteDreamJourneys(database) { error("A backup needs no clock") }.all()
+                ),
+            )
             JsonObject(values)
         }
 

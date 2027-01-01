@@ -34,12 +34,6 @@ fun SpontaneousAssociation(state: CoachUiState, model: CoachViewModel, activity:
     )
 }
 
-@Composable fun DreamPreferences(){
-    val context=LocalContext.current;val scope=rememberCoroutineScope();var loaded by remember{mutableStateOf(false)};var enabled by remember{mutableStateOf(true)};var cities by remember{mutableStateOf<Set<String>>(emptySet())};var error by remember{mutableStateOf<String?>(null)}
-    LaunchedEffect(Unit){val p=withContext(Dispatchers.IO){Release08Store(context).dreamPreferences()};enabled=p.enabled;cities=p.cities;loaded=true}
-    SemanticCard(Tile.Race){Text("Dream Routes",style=MaterialTheme.typography.titleLarge);if(loaded){CheckRow("Dream Routes",enabled){enabled=it};DreamRoutes.routes().forEach{r->CheckRow(r.name(),r.id() in cities){checked->cities=if(checked)cities+r.id()else cities-r.id()}};Text("Future assignments only. Existing run assignments never reroll. No city selected uses standard activity presentation.");CoachButton("Save Dream Route choices"){scope.launch{try{withContext(Dispatchers.IO){Release08Store(context).saveDreamPreferences(enabled,cities)};error="Choices saved."}catch(_:Exception){error="Choices could not be saved."}}};error?.let{Text(it)}}}
-}
-
 @Composable fun StartingPath(model:CoachViewModel,choose:(String)->Unit)=SharedStartingPath(
     {model.settings.startingPath("record"){choose("home")}},
     {model.settings.startingPath("race"){choose("baseline")}},

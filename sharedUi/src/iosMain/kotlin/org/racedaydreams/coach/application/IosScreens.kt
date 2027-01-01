@@ -22,6 +22,8 @@ import org.racedaydreams.coach.*
 import org.racedaydreams.coach.activity.SharedShoesScreen
 import org.racedaydreams.coach.health.ImportedText
 import org.racedaydreams.coach.health.appleHealthStatusText
+import org.racedaydreams.coach.journeys.JourneyScreen
+import org.racedaydreams.coach.journeys.JourneysScreen
 import org.racedaydreams.coach.strength.SharedHistoricalPbScreen
 import org.racedaydreams.coach.strength.SharedHistoricalStrengthForm
 import org.racedaydreams.coach.strength.SharedStrengthAnalyticsScreen
@@ -127,6 +129,7 @@ internal fun IosRouteScreen(
                 lastOpened = services.settingsSection,
                 openWidgets = { nav.open(IosRoute.Widgets) },
                 openExercises = { nav.open(IosRoute.Exercises) },
+                openJourneys = { nav.open(IosRoute.Journeys) },
                 deleteData = services.deleteData,
                 training = {
                     ActionGroup(null) {
@@ -408,6 +411,7 @@ internal fun IosRouteScreen(
                     ProgressLink.TRENDS,
                     ProgressLink.PBS,
                     ProgressLink.WEEKLY_REVIEW,
+                    ProgressLink.JOURNEYS,
                     ProgressLink.MILESTONES,
                     ProgressLink.HEALTH,
                     ProgressLink.BODY_GUIDANCE,
@@ -429,6 +433,7 @@ internal fun IosRouteScreen(
                         ProgressLink.TRENDS -> IosRoute.RunningTrends
                         ProgressLink.PBS -> IosRoute.Results
                         ProgressLink.WEEKLY_REVIEW -> IosRoute.Weekly
+                        ProgressLink.JOURNEYS -> IosRoute.Journeys
                         ProgressLink.MILESTONES -> IosRoute.Achievements
                         ProgressLink.STRENGTH_GOALS -> IosRoute.StrengthGoals
                         ProgressLink.STRENGTH_ANALYTICS -> IosRoute.StrengthAnalytics
@@ -763,7 +768,21 @@ internal fun IosRouteScreen(
                     }
                 }
         }
-        is IosRoute.Activity -> AppleRunDetails(session, route.activityId, presenter)
+        is IosRoute.Activity ->
+            AppleRunDetails(session, route.activityId, presenter) { nav.open(IosRoute.Journey(it)) }
+        IosRoute.Journeys ->
+            JourneysScreen(session.services.journeys, rememberAppleJourneyLook(state)) {
+                nav.open(IosRoute.Journey(it))
+            }
+        is IosRoute.Journey ->
+            JourneyScreen(
+                session.services.journeys,
+                route.journeyId,
+                rememberAppleJourneyLook(state),
+                openRun = openActivity,
+                open = { nav.open(IosRoute.Journey(it)) },
+                gone = { nav.back() },
+            )
         IosRoute.Home -> IosHome(session, state, nav, chrome, services)
     }
 }

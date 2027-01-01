@@ -76,5 +76,24 @@ fun NavGraphBuilder.progressGraph(
         if (measure != null) HealthMeasureScreen(measure, readState(), model)
     }
 
+    composable("journeys") {
+        org.racedaydreams.coach.journeys.JourneysScreen(
+            model.journeys,
+            rememberJourneyLook(readState()),
+        ) {
+            nav.navigate("journey/${Uri.encode(it)}")
+        }
+    }
+    composable("journey/{id}") { entry ->
+        org.racedaydreams.coach.journeys.JourneyScreen(
+            model.journeys,
+            entry.arguments?.getString("id").orEmpty(),
+            rememberJourneyLook(readState()),
+            openRun = { nav.navigate("activity/${Uri.encode(it)}") },
+            open = { nav.navigate("journey/${Uri.encode(it)}") },
+            gone = { nav.popBackStack() },
+        )
+    }
+
     composable("shoes") { ShoesScreen(readState(), model) }
 }

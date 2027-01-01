@@ -54,6 +54,7 @@ class DreamRoutePresentationTest {
     @Test fun historicalAndArchivedGeometryKeepTheirEdition() {
         assertEquals("2014 course", dreamCityPresentation(DreamRoutes.forId("berlin-2014-geo-v1")).edition)
         assertEquals("Historical course · edition unspecified", dreamCityPresentation(DreamRoutes.forId("london-historical-geo-v1")).edition)
+        assertEquals("2026 course", dreamCityPresentation(DreamRoutes.forId("london-2026-geo-v1")).edition)
         for (city in DreamRoutes.routes()) {
             val spec = dreamCityPresentation(city)
             assertFalse(spec.geographic)

@@ -43,6 +43,7 @@ fun SettingsScreen(
     storage: (() -> Unit)? = null,
     widgets: () -> Unit = {},
     exercises: () -> Unit = {},
+    journeys: () -> Unit = {},
     exportComplete: (() -> Unit)? = null,
 ) = CoachPage {
     SettingsIntroduction()
@@ -63,7 +64,10 @@ fun SettingsScreen(
             ActionRow("Shoes and mileage", onClick = shoes)
         }
         SchedulePreferences()
-        DreamPreferences()
+        org.racedaydreams.coach.journeys.JourneysRow(journeys)
+        org.racedaydreams.coach.journeys.DreamRouteSettings(
+            remember(context) { org.racedaydreams.data.SupportStore.archives(context) }
+        )
     }
 
     SettingsSection(SettingsCategory.HEALTH, model.settingsSection) {

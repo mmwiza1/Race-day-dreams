@@ -34,8 +34,10 @@ public final class GeographicDreamRouteTestSuite {
         check(DreamRoutes.section(geographic, 0, 42195).size() == 91, "Full polyline keeps retained corners");
         var londonOld = new DreamRoutes.Assignment("london-v2", 1000, 5000);
         var londonFresh = DreamRoutes.assign(5020, new Random(19), Set.of("london-v2"));
-        check(londonFresh.routeId().equals("london-historical-geo-v1"), "London preference selects geographic source only for future assignments");
-        var london = DreamRoutes.forId(londonFresh.routeId());
+        check(londonFresh.routeId().equals("london-2026-geo-v1"), "London preference selects the 2026 line only for future assignments");
+        check(DreamRoutes.landmarks(DreamRoutes.forId(londonFresh.routeId())).equals(DreamRoutes.landmarks(DreamRoutes.forId("london-historical-geo-v1"))),"Both London lines share one frame and its landmarks");
+        // A run shown on the earlier line keeps it, unchanged.
+        var london = DreamRoutes.forId("london-historical-geo-v1");
         check(london.vertices().size()==164,"All source line positions retained, without fabricated densification");
         check(DreamRoutes.forId(londonOld.routeId()).vertices().get(0).equals(new DreamRoutes.Vertex(7,8)),"Old London drawings remain unchanged");
         check(DreamRoutes.at(london,0).equals(london.vertices().get(0)),"London start exact");

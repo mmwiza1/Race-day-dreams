@@ -87,6 +87,8 @@ fun SharedRunAnalysis(
     splitMiles: Boolean,
     onSplitMiles: (Boolean) -> Unit,
     dreamRoute: (@Composable () -> Unit)?,
+    /** 0.44: what this run gave to a virtual journey; null when it is on none. */
+    journey: (@Composable () -> Unit)? = null,
     routeActions: @Composable () -> Unit = {},
 ) {
     if (prepared == null || splits == null) {
@@ -128,6 +130,7 @@ fun SharedRunAnalysis(
             }
             if (prepared.hasRoute)
                 add(AnalysisCard("ROUTE", "Route") { RouteCard(prepared, routeActions) })
+            journey?.let { add(AnalysisCard("JOURNEY", "Virtual journey", it)) }
             dreamRoute?.let { add(AnalysisCard("DREAM_ROUTE", "Dream Route", it)) }
         },
         id,

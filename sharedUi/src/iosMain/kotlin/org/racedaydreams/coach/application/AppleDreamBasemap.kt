@@ -2,9 +2,15 @@
 
 package org.racedaydreams.coach.application
 
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.graphics.Path
 import kotlinx.cinterop.addressOf
 import kotlinx.cinterop.usePinned
+import kotlinx.coroutines.withContext
+import org.racedaydreams.coach.CoachUiState
+import org.racedaydreams.coach.journeys.JourneyLook
+import org.racedaydreams.domain.UnitSystem
 import org.racedaydreams.domain.support.BasemapInput
 import org.racedaydreams.domain.support.DreamBasemap
 import org.racedaydreams.domain.support.DreamRoutes
@@ -57,4 +63,23 @@ internal fun Path.appendDreamVertices(vertices: List<DreamRoutes.Vertex>) {
         val y = vertex.y().toFloat()
         if (index == 0) moveTo(x, y) else lineTo(x, y)
     }
+}
+
+/** The last city map stays prepared, so that going back to a page does not read it again. */
+private var lastCityMap: Pair<String, Map<DreamBasemap.Kind, Path>>? = null
+
+private suspend fun appleCityMap(id: String): Map<DreamBasemap.Kind, Path>? {
+    lastCityMap?.let { if (it.first == id) return it.second }
+    val read =
+        withContext(applicationIoDispatcher()) {
+            runCatching { loadAppleDreamBasemap(id) }.getOrNull()
+        }
+    if (read != null) lastCityMap = id to read
+    return read
+}
+
+@Composable
+internal fun rememberAppleJourneyLook(state: CoachUiState): JourneyLook {
+    val imperial = state.profile?.preferences()?.units() == UnitSystem.IMPERIAL
+    return remember(imperial) { JourneyLook(imperial, AppleCalendarDates::label, ::appleCityMap) }
 }

@@ -1,4 +1,8 @@
-# Dream Routes — 0.8.2-test1
+# Dream Routes
+
+0.44 added virtual journeys over many runs, a new London line and a choice of where a single run starts.
+Read [Dream Route 2.0](dream-route-0.44/README.md) first; the rest of this page describes the single-run card
+and its data since 0.8.2.
 
 Dream Routes show how a completed run compares with a section of a marathon-distance
 course. They never claim that the runner physically visited the city. All geometry,
@@ -9,7 +13,8 @@ permission. They are not official race maps or suitable for navigation.
 
 | City choice | Geometry ID | Source and limitation |
 | --- | --- | --- |
-| London | `london-historical-geo-v1` | 164 original positions from Georgios Karamanis' MIT-licensed historical GeoJSON, published in 2023. Race edition and survey accuracy are unspecified. |
+| London | `london-2026-geo-v1` | 742 positions along the published 2026 streets, from Overture Maps road centre lines (ODbL). |
+| London, earlier runs | `london-historical-geo-v1` | 164 original positions from Georgios Karamanis' MIT-licensed historical GeoJSON, published in 2023. Race edition and survey accuracy are unspecified. |
 | Berlin | `berlin-2014-geo-v1` | 191 retained positions from an MIT-licensed 2014 participant trace by Alexandre Donciu-Julin. Historical approximate GPS evidence. |
 | Tokyo | `tokyo-2026-geo-v1` | 91 retained original positions from kekomat's explicitly CC0 2026 participant trace, simplified at 25 m. |
 | New York | `new-york-2026-geo-v1` | All 371 delivered projected positions from MARATHON TRIP's explicitly ODbL-offered road-centreline data. Approximate 2026 context, not certified geometry. |
@@ -28,14 +33,14 @@ coordinates are in [dream-route-data](dream-route-data/README.md).
 
 **In short: the lines are real geography, the kilometre positions on them are proportional.**
 
-1. Each course is a chain of real map points, 91 in Tokyo to 1,960 in Paris. It is not a sketch. London is the coarsest: its source has one gap of 1.4 km, drawn straight.
+1. Each course is a chain of real map points, 91 in Tokyo to 1,960 in Paris. It is not a sketch. Until 0.44 London had one gap of 1.4 km, drawn straight; its new line has none.
 2. The app measures along that chain and finds the point at *run distance ÷ 42.195 km* of its whole length, between two map points where needed. Every bend in between is drawn. So 10 km follows the streets for 10/42.195 of the course; it is not a bar bent into a shape.
-3. There are **no surveyed kilometre marks** behind it. The drawn chains measure 42.67 to 43.2 km, because of GPS wander, simplification and road centre lines. Spreading that small error evenly means a mark can stand some
+3. There are **no surveyed kilometre marks** behind it. The drawn chains measure 42.08 to 43.2 km, because of GPS wander, simplification and road centre lines. Spreading that small error evenly means a mark can stand some
    hundred metres from the official one. The map says it is approximate.
-4. The section starts at a random point that is saved with the run, so it usually does not begin at the start line. Correcting the distance keeps the city and the start where possible.
-5. It shows **one run**, not a journey added up over many runs. A run longer than a marathon fills the course and says how much was left over.
+4. Since 0.44 the section begins at the start line, unless the athlete chooses halfway, the last stretch or a random part. Earlier runs keep the random part they were given. Correcting the distance keeps the city and the start where possible.
+5. The card of a run shows **one run**. A journey adds up many ([rules](dream-route-0.44/ARCHITECTURE.md)). A run longer than a marathon fills the course and says how much was left over.
 
-Exact positions would need official kilometre coordinates for each course and permission to use them. Better lines, verified marks, a start at the real start line and a course over many runs are kept for later: [O-18 to O-21](assurance/OPPORTUNITIES.md).
+Exact positions would need official kilometre coordinates for each course and permission to use them. 0.44 delivered the better London line, landmarks, the start line and journeys ([O-18 to O-21](assurance/OPPORTUNITIES.md)).
 
 0.40 changed the place of the drawing (its own card), and iPhone shows it for imported and treadmill runs too. It did not change the courses or this calculation, which are older.
 

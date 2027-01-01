@@ -105,6 +105,7 @@ object Release08ArchiveJson {
                             when (type) {
                                 "dream" -> {
                                     bool(p, "enabled")
+                                    if ("begin" in p) DreamRoutes.Begin.valueOf(text(p, "begin"))
                                     val cities =
                                         array(p, "cities", 5).map {
                                             (it as? JsonPrimitive)?.content ?: it.toString()

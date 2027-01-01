@@ -48,6 +48,28 @@ class SqliteActivities(private val database: SqlDatabase, private val now: () ->
     override fun coachingActivities(today: LocalDate): List<ActivityRecord> =
         coachingActivities(today) { rows -> rows.map(::readAnnotatedActivity) }
 
+    internal fun activitySummary(id: String): ActivityRecord? =
+        snapshot(false, onlyId = id).firstOrNull()
+
+    /** Summaries that start in a period, and named ones wherever they are; no recorded detail. */
+    internal fun activitySummariesFrom(
+        from: Instant,
+        also: Set<String>,
+        until: Instant? = null,
+    ): List<ActivityRecord> {
+        val found =
+            database
+                .query(
+                    "SELECT a.payload,n.provider,n.notes,n.rpe,n.shoe_id,r.planned_workout_id FROM activities a LEFT JOIN activity_annotations n ON a.provider=n.provider AND a.record_id=n.record_id LEFT JOIN run_responses r ON r.activity_id=a.id WHERE a.start_millis>=?" +
+                        (if (until == null) "" else " AND a.start_millis<=?") +
+                        " ORDER BY a.start_millis,a.id",
+                    listOfNotNull(from, until).map { SqlValue.Integer(storedEpochMillis(it)) },
+                )
+                .map(::readAnnotatedActivity)
+        val known = found.map { it.id() }.toSet()
+        return found + (also - known).mapNotNull(::activitySummary)
+    }
+
     internal fun coachingActivities(
         today: LocalDate,
         decodeSummary: (List<List<SqlValue>>) -> List<ActivityRecord>,

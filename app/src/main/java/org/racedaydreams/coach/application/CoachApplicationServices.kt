@@ -98,6 +98,7 @@ class CoachApplicationServices(app: Application, scope: CoroutineScope, savedDra
     val runningEvidence = shared.runningEvidence
     val preparation = shared.preparation
     val trainingPlaces = shared.trainingPlaces
+    val journeys = shared.journeys
     val strength = shared.strength
     val progress = shared.progress
     val health = shared.health

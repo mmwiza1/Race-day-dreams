@@ -10,13 +10,13 @@ import org.racedaydreams.storage.StoredJson.string
 class RestoreRefusedException(message: String) : IllegalArgumentException(message)
 
 /**
- * Supported root1–21 file envelope. A COMPLETE snapshot validator is mandatory: this boundary does
+ * Supported root1–22 file envelope. A COMPLETE snapshot validator is mandatory: this boundary does
  * not implement replacement, raw archive restoration, consent or section-level graph validation.
  * Platform file adapters must bound their reads before constructing this byte array.
  */
 object BackupEnvelopeJson {
     const val FORMAT = "race-day-dreams-backup"
-    const val VERSION = 21
+    const val VERSION = 22
     const val MAX_BYTES = 32 * 1024 * 1024
 
     /** A whole file, whose long lists are written and read one row at a time ([LongBackup]). */
@@ -187,6 +187,7 @@ object BackupEnvelopeJson {
             17 to listOf("structureTemplates"),
             20 to listOf("trainingPlaces", "exerciseNames"),
             21 to listOf("importedWorkouts"),
+            22 to listOf("dreamJourneys"),
         )
 
     /** Same original root budgets; standalone gym limits must not narrow whole-backup support. */

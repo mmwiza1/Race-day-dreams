@@ -227,7 +227,9 @@ fun NavGraphBuilder.runningGraph(
     }
 
     composable("activity/{id}") { destination ->
-        ActivityDetailScreen(readState(), model, destination.arguments?.getString("id"))
+        ActivityDetailScreen(readState(), model, destination.arguments?.getString("id")) {
+            nav.navigate("journey/${Uri.encode(it)}")
+        }
     }
 }
 

@@ -45,7 +45,6 @@ import org.racedaydreams.domain.recording.AutoPausePolicy
 import org.racedaydreams.domain.recording.NotificationUpdateGate
 import org.racedaydreams.domain.recording.RunMetricsEngine
 import org.racedaydreams.domain.recording.RunTroubleshooting
-import org.racedaydreams.domain.support.DreamRoutes
 import org.racedaydreams.storage.SupportArchiveJson
 
 /** The service owns the Android recording lifetime; UI sends explicit actions only. */
@@ -303,18 +302,13 @@ class RunRecordingService : Service() {
                 require(snapshot.getString("mode") in listOf("quick", "custom", "repeat"))
                 executionContext = snapshot
             }
-            val preferences = Release08Store(this@RunRecordingService).dreamPreferences()
-            dreamRoute.value =
-                if (preferences.enabled && preferences.cities.isNotEmpty()) {
-                    DreamRoutes.assign(42195.0, java.security.SecureRandom(), preferences.cities)
-                        .routeId()
-                } else null
+            // The same shared choice as on iPhone: no second course for a run of a journey.
             val origin =
-                JSONObject()
-                    .put("version", 1)
-                    .put("mode", executionContext?.optString("mode") ?: "free")
-                    .put("at", wall.toString())
-                    .put("dreamRoute", dreamRoute.value)
+                JSONObject(
+                    Release08Store(this@RunRecordingService)
+                        .recordingOrigin(executionContext?.optString("mode") ?: "free", wall)
+                )
+            dreamRoute.value = origin.optString("dreamRoute").ifEmpty { null }
             store.start(session.id, wall, now, executionContext, origin)
         }
         executionContext?.let {

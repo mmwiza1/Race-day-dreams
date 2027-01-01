@@ -109,6 +109,25 @@ private object DreamCourseCache {
     }
 }
 
+/** The same prepared city map for the shared journey pages. */
+fun journeyCityMap(context: Context): org.racedaydreams.coach.journeys.CityMap {
+    val app = context.applicationContext
+    return { id ->
+        DreamBasemapCache.get(app, id)?.let {
+            mapOf(DreamBasemap.Kind.ROAD to it.roads, DreamBasemap.Kind.WATER to it.water,
+                DreamBasemap.Kind.GREEN to it.green)
+        }
+    }
+}
+
+@Composable internal fun rememberJourneyLook(state: CoachUiState): org.racedaydreams.coach.journeys.JourneyLook {
+    val context = LocalContext.current
+    val imperial = state.profile?.preferences()?.units() == org.racedaydreams.domain.UnitSystem.IMPERIAL
+    return remember(context, imperial) {
+        org.racedaydreams.coach.journeys.JourneyLook(imperial, ::friendlyDate, journeyCityMap(context))
+    }
+}
+
 @Composable internal fun rememberDreamBasemap(id: String): DreamMapPaths? {
     val context = LocalContext.current.applicationContext
     val paths by produceState<DreamMapPaths?>(null, id) { value = DreamBasemapCache.get(context, id) }

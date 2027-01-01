@@ -40,6 +40,7 @@ enum class ProgressLink(val title: String, val summary: String) {
     TRENDS("Training trends", "Distance, pace and time by week"),
     PBS("Running PBs", "Ranked results and recorded pace"),
     WEEKLY_REVIEW("Weekly coaching review", "What it is based on, and your decisions"),
+    JOURNEYS("Virtual journeys", "Cover a marathon course with your runs"),
     MILESTONES("Recorded milestones", "What your running and strength show"),
     HEALTH("Health and recovery", "Sleep, heart, fitness and daily activity"),
     BODY_WEIGHT("Body weight", "Recorded measurements"),
@@ -431,7 +432,13 @@ fun SharedProgressDashboard(
             )
         )
     }
-    val runningLinks = listOf(ProgressLink.TRENDS, ProgressLink.PBS, ProgressLink.WEEKLY_REVIEW)
+    val runningLinks =
+        listOf(
+            ProgressLink.TRENDS,
+            ProgressLink.PBS,
+            ProgressLink.WEEKLY_REVIEW,
+            ProgressLink.JOURNEYS,
+        )
     val bodyLinks =
         listOf(
             ProgressLink.HEALTH,

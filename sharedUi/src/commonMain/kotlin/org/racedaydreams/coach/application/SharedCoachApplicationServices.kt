@@ -178,6 +178,8 @@ class SharedCoachApplicationServices<File>(
             newId,
         )
     val trainingPlaces = org.racedaydreams.coach.strength.TrainingPlaces(database, scope, newId)
+    /** 0.44: virtual journeys over many runs. */
+    val journeys = org.racedaydreams.coach.journeys.Journeys(database, scope, now, newId)
     val preparation = PreparationSettingsCoordinator(repositories.settings, scope, now)
 
     init {
